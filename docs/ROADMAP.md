@@ -1226,6 +1226,9 @@ packages/admin/src/
 - [ ] 設定画面からのリンク
 
 **ストア提出の準備**
+- [x] Expo SDK を 58 に上げる（2026-12-26 追加）
+  - SDK 54 → 55 → 56 → 57 → 58 と1世代ずつ更新（React Native 0.88、React 19.3）
+  - iPhone の Expo Go（SDK 58 のみ対応）で動作確認できるようにするため
 - [ ] `eas.json` の作成
 - [ ] `buildNumber` / `versionCode` の設定
 - [ ] `supportsTablet` の見直し
