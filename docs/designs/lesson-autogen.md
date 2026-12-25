@@ -204,18 +204,115 @@ lessonFullExport の JSON ＋ 盤面図レポート
 free-move と to-target は置く範囲を絞っているので、不採用は出ていない（不採用条件は安全網として残している）。
 金1枚だけの型は局面の種類が少ない（25〜28通り）。1レッスンの中で同じ局面が重なることは今のところ確認していない（下の課題を参照）。
 
-### DB・APIでの表示確認
+### 実際の画面での確認（ローカル）
 
-**できていない。** この環境には PostgreSQL がない（Postgres.app 未インストール、Docker もなし）ため、
-ローカルの API を起動して取り込み・画面表示・スクリーンショットはしていない。オーナーの環境を大きく変えないよう、DB のセットアップもしていない。
-代わりに、取り込みと同じスキーマでの検証と、アプリの判定ロジックでのテストで確認した。
+Homebrew の PostgreSQL 16 を入れたローカル環境で、取り込みからプレイまで確認した（本番のDB・APIには触れていない）。
 
-Postgres.app がある環境での確認手順:
+1. \`POST /api/admin/backup/lesson/import/upload?duplicateAction=skip\` で取り込み → \`created: 1\`
+2. 管理画面で4問の盤面・指示文・解説・手順ツリーが表示される（問1は手順ツリーに6分岐、問4は解答設定で1五の歩を取った局面になる）
+3. コースを published にし、アプリ（Expo Web）でコース一覧 → セクション → レッスンを開けた
+4. 正解・不正解の判定はすべて期待どおり
 
-1. `packages/api` で `pnpm db:migrate` → `pnpm dev`
-2. 管理画面（`packages/admin`、`pnpm dev`）でログインし、バックアップ → レッスンのアップロードで `kin-lesson.json` を **skip** で取り込む
-3. 管理画面のレッスン管理で「駒の動かし方（試作）/ 金 / 金の動き」を開き、盤面・解答設定を確認
-4. アプリで表示するにはコースを published にする（draft のまま取り込んでいるため）
+| 問 | 指した手 | 判定 |
+|---|---|---|
+| 1 | ５六→５五 | 正解 |
+| 2 | １七→１六 | 正解 |
+| 3 | ５四→４四（横） | 不正解（×が出て盤面が戻る） |
+| 3 | ５四→５五 | 正解 |
+| 4 | 味方の歩 ２五→２四 | 不正解 |
+| 4 | 金 ２六→２七 | 不正解 |
+| 4 | 金 ２六→１五（歩を取る） | 正解 |
+
+完了後は学習記録が保存され（\`lesson_records\` に4問正解・23秒）、ストリーク画面に移った。
+
+スクリーンショット（\`docs/designs/images/lesson-autogen/\`）:
+
+| 画面 | ファイル |
+|---|---|
+| 管理画面: 問1（初期配置・手順ツリー） | ![](images/lesson-autogen/admin-problem1.png) |
+| 管理画面: 問4（解答設定） | ![](images/lesson-autogen/admin-problem4-answer.png) |
+| アプリ: コース一覧 | ![](images/lesson-autogen/app-courses.png) |
+| アプリ: 問1 / ヒント / 正解と解説 | ![](images/lesson-autogen/app-q1.png) ![](images/lesson-autogen/app-q1-hint.png) ![](images/lesson-autogen/app-q1-explanation.png) |
+| アプリ: 問3 不正解 / 正解 | ![](images/lesson-autogen/app-q3-wrong.png) ![](images/lesson-autogen/app-q3-correct.png) |
+| アプリ: 問4 不正解（歩・金）/ 正解と解説 | ![](images/lesson-autogen/app-q4-wrong-pawn.png) ![](images/lesson-autogen/app-q4-wrong-gold.png) ![](images/lesson-autogen/app-q4-explanation.png) |
+
+#### 画面で見て気になった点
+
+- **ヒントで何も分からない**: ヒントは「動かす駒のマス」だけを光らせる（\`ShogiBoard\` の \`hintHighlight.from\` のみ。移動先は光らない）。盤に金が1枚しかない問1〜3では、ヒントを押しても金が光るだけで情報がない。特に問3（指定マスへ）は、ヒントでも目標マスが分からない
+- **座標の指示が分かりにくい**: 問3の「金を５五に動かすにゃ！」は、盤の上の筋の数字（算用数字）と右の段の漢数字を読み合わせる必要がある。盤上に目標マスの印がないので、初心者には難しい
+- **取った駒が見えにくい**: 問4で歩を取った直後は解説パネルが盤の下半分を覆うため、先手の駒台に入った歩が見えない（管理画面の解答設定では駒台に歩が表示される）
+- **問1・問2は「不正解」が起こらない**: 金1枚だけなので、指せる手はすべて正解。学習としては「動ける所を確かめる」だけになる。斜め後ろなど行けないマスを押したときは何も起きない（不正解の表示もない）ので、「行けない」ことが伝わりにくい
+
+### ローカルで見るための手順（オーナー用）
+
+ローカル専用のダミー設定。**本番の値は使わない。\`packages/api/.env\` は .gitignore 済みでコミットしない。**
+
+#### 初回だけ
+
+\`\`\`bash
+# PostgreSQL 16（Homebrew）
+brew install postgresql@16
+brew services start postgresql@16
+/opt/homebrew/opt/postgresql@16/bin/createdb komaneko_dev
+
+# 依存関係と共有パッケージ
+pnpm install
+pnpm --filter @komaneko/shared build
+
+# API の .env（ローカル用ダミー値）
+cat > packages/api/.env <<'EOF'
+DATABASE_URL="postgresql://maikishinbo@localhost:5432/komaneko_dev"   # Homebrew の PostgreSQL は macOS のユーザー名でパスワードなし接続
+JWT_SECRET="local-dev-dummy-jwt-secret-change-me-0123456789"
+JWT_EXPIRES_IN="7d"
+NODE_ENV="development"
+PORT=3000
+HOST="0.0.0.0"
+ADMIN_EMAIL="admin@komaneko.local"
+ADMIN_PASSWORD="LocalAdmin123"
+EOF
+
+cd packages/api
+npx prisma generate
+npx prisma migrate deploy
+npx tsx --env-file=.env prisma/seed.ts   # 管理者アカウントと詰将棋30問を作る
+\`\`\`
+
+#### 起動（ターミナルを3つ）
+
+\`\`\`bash
+# 1. API（http://localhost:3000）
+#    pnpm dev は .env を読まないため、--env-file を付けて起動する
+cd packages/api && npx tsx watch --env-file=.env src/index.ts
+
+# 2. 管理画面（http://localhost:5173）
+cd packages/admin && pnpm dev
+
+# 3. アプリ（Expo Web, http://localhost:8081）
+#    EXPO_PUBLIC_API_URL を付けないと本番APIにつながるので必ず付ける
+cd packages/app && EXPO_PUBLIC_API_URL=http://localhost:3000 npx expo start --web
+\`\`\`
+
+#### ログイン（ローカル用ダミー）
+
+| 項目 | 値 |
+|---|---|
+| メール | \`admin@komaneko.local\` |
+| パスワード | \`LocalAdmin123\` |
+
+管理画面・アプリのどちらも、このアカウントでログインできる。
+
+#### レッスンの取り込みと公開
+
+1. 管理画面 → バックアップ → レッスンのアップロードで \`packages/admin/scripts/lesson-autogen/output/kin-lesson.json\` を選び、**skip** で取り込む
+2. 管理画面のレッスン管理で「駒の動かし方（試作）」を published にする（アプリには published のコースだけ出る）
+3. アプリの「駒塾」タブ → 駒の動かし方（試作） → 金 → 金の動き
+
+#### 片付け
+
+\`\`\`bash
+brew services stop postgresql@16                               # 止める
+/opt/homebrew/opt/postgresql@16/bin/dropdb komaneko_dev        # DBごと消す場合
+\`\`\`
 
 ## 型を増やすとき（銀・飛・取る・成る・打つ）
 
@@ -245,9 +342,9 @@ Postgres.app がある環境での確認手順:
 
 ## 残っている課題
 
-- **実機・管理画面での表示確認ができていない**（DB がない）。取り込み→表示→プレイの確認と、スクリーンショットは未実施
+- **iOS/Android の実機では未確認**: 確認したのは Expo Web と管理画面だけ
 - **目標マスの示し方**: 問3は「金を５五に動かすにゃ」と座標で指示している。アプリには目標マスを盤上で示す仕組みがないため、座標を読めない初心者には難しい。盤上の印（ハイライト）を足すか、座標の読み方のレッスンを先に置く必要がある
-- **ヒントが moveTree の最初の手**: 「どこでも正解」の問題では、ヒントで1つの手だけが光る。違和感がないか要確認
+- **ヒントが移動先を示さない**: 上の「画面で見て気になった点」のとおり。生成側では直せないので、アプリのヒント表示に移動先のハイライトを足すかを決める必要がある
 - **局面の重複・多様性**: 金1枚の型は25通り程度しかない。1レッスン内や複数レッスン間で似た局面が続かないようにする仕組み（使用済み局面の記録など）はまだない
 - **文章が固定**: テンプレートのため毎回同じ言い回しになる。言い回しの候補を複数持たせて乱数で選ぶ程度の工夫は可能
 - **取り込みの検証が弱い**: `lessonProblemExportSchema` の moveTree は `z.unknown()`（省略も可）で、SFEN の形式も見ていない。今回は生成側で問題作成スキーマに通しているが、取り込み側でも `moveTreeSchema` と SFEN の正規表現を使うべき
