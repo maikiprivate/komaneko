@@ -12,6 +12,7 @@ import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { type MoveHighlight, useSolutionPlayback } from '@/hooks/useSolutionPlayback'
+import { movesMatch } from '@/lib/lesson/moveJudge'
 import {
   getDropPositions,
   getPossibleMoves,
@@ -25,27 +26,6 @@ import type { SequenceLesson, SequenceMove, SequenceProblem } from '@/mocks/less
 
 /** 相手の応手までの遅延時間（ミリ秒） */
 const OPPONENT_DELAY_MS = 800
-
-/**
- * 2つのSequenceMoveが一致するか判定
- */
-function movesMatch(a: SequenceMove, b: SequenceMove): boolean {
-  if (a.type !== b.type) return false
-  if (a.to.row !== b.to.row || a.to.col !== b.to.col) return false
-
-  if (a.type === 'drop' && b.type === 'drop') {
-    return a.piece === b.piece
-  }
-
-  if (a.type === 'move' && b.type === 'move') {
-    if (!a.from || !b.from) return false
-    if (a.from.row !== b.from.row || a.from.col !== b.from.col) return false
-    // promote は undefined と false を同一視
-    return (a.promote ?? false) === (b.promote ?? false)
-  }
-
-  return false
-}
 
 /** フィードバック状態 */
 export type FeedbackType = 'none' | 'correct' | 'incorrect'
