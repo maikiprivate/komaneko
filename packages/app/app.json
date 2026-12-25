@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "komaneko",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.komaneko.app"
@@ -17,7 +16,6 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#FFF8F0"
       },
-      "edgeToEdgeEnabled": true,
       "package": "com.komaneko.app"
     },
     "web": {
@@ -43,7 +41,9 @@
           }
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
