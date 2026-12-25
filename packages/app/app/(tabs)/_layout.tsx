@@ -18,7 +18,7 @@ const TAB_ICON_SIZE = 28
 
 function TabBarIcon(props: {
   name: React.ComponentProps<typeof FontAwesome>['name']
-  color: React.ComponentProps<typeof FontAwesome>['color']
+  color: string | undefined
 }) {
   return <FontAwesome size={TAB_ICON_SIZE} style={styles.tabIcon} {...props} />
 }
@@ -59,7 +59,10 @@ export default function TabLayout() {
           options={{
             title: '',
             tabBarLabel: 'ホーム',
-            tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />,
+            // 色は palette の文字列が渡る（ColorValue の型を FontAwesome の型に合わせる）
+            tabBarIcon: ({ color }) => (
+              <TabBarIcon name="home" color={typeof color === 'string' ? color : undefined} />
+            ),
             headerLeft: () => (
               <View style={styles.headerLeft}>
                 <LogoHeader width={119} height={27} />

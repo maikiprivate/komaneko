@@ -332,7 +332,7 @@ export default function TsumeshogiScreen() {
                   読み込みに失敗しました。タップして再試行
                 </Text>
               </TouchableOpacity>
-            ) : null
+            ) : undefined
           }
         />
       )}
