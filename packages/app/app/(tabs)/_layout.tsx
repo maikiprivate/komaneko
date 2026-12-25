@@ -18,7 +18,7 @@ const TAB_ICON_SIZE = 28
 
 function TabBarIcon(props: {
   name: React.ComponentProps<typeof FontAwesome>['name']
-  color: string
+  color: React.ComponentProps<typeof FontAwesome>['color']
 }) {
   return <FontAwesome size={TAB_ICON_SIZE} style={styles.tabIcon} {...props} />
 }
