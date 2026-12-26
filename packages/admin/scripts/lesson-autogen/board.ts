@@ -8,7 +8,14 @@
 import { dropToSfenMove, positionToSfenMove } from '../../src/lib/lesson/moveTreeUtils'
 import { getAllLegalMoves } from '../../src/lib/shogi/rules'
 import { boardStateToSfen, createEmptyBoardState } from '../../src/lib/shogi/sfen'
-import type { BoardState, Move, PieceType, Player, Position } from '../../src/lib/shogi/types'
+import type {
+  BoardState,
+  CapturedPieces,
+  Move,
+  PieceType,
+  Player,
+  Position,
+} from '../../src/lib/shogi/types'
 import { PIECE_NAMES } from '../../src/lib/shogi/types'
 
 /** 盤上に置く駒1つ */
@@ -18,9 +25,10 @@ export interface Placement {
   pos: Position
 }
 
-/** 配置から盤面を作る（先手番・持ち駒なし） */
-export function buildState(placements: Placement[]): BoardState {
+/** 配置から盤面を作る（先手番。持ち駒は先手の分だけ指定できる） */
+export function buildState(placements: Placement[], hand: CapturedPieces = {}): BoardState {
   const state = createEmptyBoardState()
+  state.capturedPieces.sente = { ...hand }
   for (const p of placements) {
     if (state.board[p.pos.row][p.pos.col]) {
       throw new Error(`同じマスに2つ駒を置こうとした: ${squareName(p.pos)}`)

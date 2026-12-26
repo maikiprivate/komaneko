@@ -11,7 +11,7 @@
  * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
  */
 
-import type { BoardState, Move, Position } from '../../src/lib/shogi/types'
+import type { BoardState, CapturedPieces, Move, Position } from '../../src/lib/shogi/types'
 import { type Placement, buildState, hasDeadPiece, legalMoves, renderBoard, toSfen } from './board'
 import type { Rng } from './rng'
 
@@ -24,6 +24,8 @@ export interface LegalMove {
 /** 型の判定に渡す局面情報 */
 export interface PatternContext {
   placements: Placement[]
+  /** 先手の持ち駒 */
+  hand: CapturedPieces
   /** 主役の駒（この型で教える駒）の位置 */
   subject: Position
   state: BoardState
@@ -38,6 +40,8 @@ export interface PatternContext {
 export interface Sampled {
   placements: Placement[]
   subject: Position
+  /** 先手の持ち駒（打つ型で使う） */
+  hand?: CapturedPieces
   /** 型固有の情報（目標マスなど） */
   params?: Record<string, unknown>
 }
@@ -56,6 +60,31 @@ export interface Pattern {
   solve(ctx: PatternContext, params: Record<string, unknown>): string[][]
   instruction(ctx: PatternContext, params: Record<string, unknown>): string
   explanation(ctx: PatternContext, params: Record<string, unknown>, moveTree: string[][]): string
+  /** 盤面図で色を付けるマス（省略時は正解手の移動元・移動先から作る） */
+  marks?(ctx: PatternContext, params: Record<string, unknown>, moveTree: string[][]): BoardMarks
+  /**
+   * 問題の「形」（同じレッスンで同じ形の問題を続けないため。省略時は SFEN）
+   * reject() が null を返した後に呼ばれる
+   */
+  signature?(ctx: PatternContext, params: Record<string, unknown>): string
+}
+
+/** 盤面図で色を付けるマス */
+export interface BoardMarks {
+  /** 動かす駒（打つ手なら持ち駒なので空） */
+  from: Position[]
+  /** 正解の行き先 */
+  to: Position[]
+  /** ねらう／取られる相手の駒 */
+  targets: Position[]
+}
+
+/** 捨てた候補の例（レポート用） */
+export interface RejectedExample {
+  sfen: string
+  reason: string
+  diagram: string
+  marks: BoardMarks
 }
 
 /** 生成された1問 */
@@ -72,30 +101,46 @@ export interface GeneratedProblem {
   rejections: Record<string, number>
   /** 盤面図（正解の移動先に印付き） */
   diagram: string
+  /** 盤面図で色を付けるマス */
+  marks: BoardMarks
+  /** 捨てた候補の最初の1つ（型の条件で捨てたもの。なければ undefined） */
+  rejectedExample?: RejectedExample
+  /** 問題の形（同じレッスンでの重なりの判定用） */
+  signature: string
 }
 
 const MAX_ATTEMPTS = 1000
 
 /** 駒の配置から、型の判定に渡す局面情報を作る */
-export function buildContext(placements: Placement[], subject: Position): PatternContext {
-  const state = buildState(placements)
+export function buildContext(
+  placements: Placement[],
+  subject: Position,
+  hand: CapturedPieces = {},
+): PatternContext {
+  const state = buildState(placements, hand)
   const legal = legalMoves(state, 'sente')
   const subjectMoves = legal.filter(
     (m) =>
       m.move.type === 'move' && m.move.from.row === subject.row && m.move.from.col === subject.col,
   )
-  return { placements, subject, state, sfen: toSfen(state), legal, subjectMoves }
+  return { placements, hand, subject, state, sfen: toSfen(state), legal, subjectMoves }
 }
 
 /** 型から1問を作る。条件に合う局面が見つからなければ例外 */
-export function generateProblem(pattern: Pattern, rng: Rng): GeneratedProblem {
+export function generateProblem(
+  pattern: Pattern,
+  rng: Rng,
+  /** 同じレッスンですでに使った局面・形（重ならないようにする） */
+  used: Set<string> = new Set(),
+): GeneratedProblem {
   const rejections: Record<string, number> = {}
+  let rejectedExample: RejectedExample | undefined
   const reject = (reason: string) => {
     rejections[reason] = (rejections[reason] ?? 0) + 1
   }
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const { placements, subject, params = {} } = pattern.sample(rng)
+    const { placements, subject, hand = {}, params = {} } = pattern.sample(rng)
 
     // 共通チェック
     const keys = placements.map((p) => `${p.pos.row},${p.pos.col}`)
@@ -108,16 +153,29 @@ export function generateProblem(pattern: Pattern, rng: Rng): GeneratedProblem {
       continue
     }
 
-    const ctx = buildContext(placements, subject)
+    const ctx = buildContext(placements, subject, hand)
     if (ctx.legal.length === 0) {
       reject('先手に合法手がない')
       continue
     }
     const { state, legal } = ctx
+    if (used.has(ctx.sfen)) {
+      reject('同じレッスンで同じ局面がすでに出ている')
+      continue
+    }
 
     const reason = pattern.reject(ctx, params)
     if (reason) {
       reject(reason)
+      if (!rejectedExample) {
+        const marks = pattern.marks?.(ctx, params, []) ?? { from: [], to: [], targets: [] }
+        rejectedExample = { sfen: ctx.sfen, reason, diagram: renderBoard(state, marks.to), marks }
+      }
+      continue
+    }
+    const signature = pattern.signature?.(ctx, params) ?? ctx.sfen
+    if (used.has(signature)) {
+      reject('同じレッスンに同じ形の問題がすでにある')
       continue
     }
 
@@ -127,11 +185,17 @@ export function generateProblem(pattern: Pattern, rng: Rng): GeneratedProblem {
       continue
     }
 
-    const targets = moveTree.map((seq) => {
+    const firstMoves = moveTree.map((seq) => {
       const first = legal.find((m) => m.sfen === seq[0])
       if (!first) throw new Error(`solve() が合法手以外を返した: ${seq[0]}`)
-      return first.move.to
+      return first.move
     })
+    const targets = firstMoves.map((m) => m.to)
+    const marks: BoardMarks = pattern.marks?.(ctx, params, moveTree) ?? {
+      from: firstMoves.flatMap((m) => (m.type === 'move' ? [m.from] : [])),
+      to: targets,
+      targets: targets.filter((p) => state.board[p.row][p.col]?.owner === 'gote'),
+    }
 
     return {
       patternId: pattern.id,
@@ -143,6 +207,9 @@ export function generateProblem(pattern: Pattern, rng: Rng): GeneratedProblem {
       attempts: attempt,
       rejections,
       diagram: renderBoard(state, targets),
+      marks,
+      rejectedExample,
+      signature,
     }
   }
 
@@ -225,4 +292,73 @@ export function generateLesson(
     ],
   }
   return { data, problems }
+}
+
+/** 1コースに複数のセクション・レッスンを持たせる定義 */
+export interface CourseSpec {
+  courseOrder: number
+  courseTitle: string
+  courseDescription: string
+  sections: { title: string; lessons: { title: string; patterns: Pattern[] }[] }[]
+}
+
+/** 生成した1レッスン分（レポート用） */
+export interface GeneratedLesson {
+  sectionTitle: string
+  lessonTitle: string
+  patterns: Pattern[]
+  problems: GeneratedProblem[]
+}
+
+/** コース定義から、複数レッスンをまとめた lessonFullExport を作る */
+export function generateCourse(
+  spec: CourseSpec,
+  rng: Rng,
+  exportedAt: string,
+): { data: LessonFullExport; lessons: GeneratedLesson[] } {
+  const lessons: GeneratedLesson[] = []
+  const sections = spec.sections.map((section, si) => ({
+    order: si + 1,
+    title: section.title,
+    lessons: section.lessons.map((lesson, li) => {
+      const used = new Set<string>()
+      const problems = lesson.patterns.map((pattern) => {
+        const p = generateProblem(pattern, rng, used)
+        used.add(p.sfen)
+        used.add(p.signature)
+        return p
+      })
+      lessons.push({
+        sectionTitle: section.title,
+        lessonTitle: lesson.title,
+        patterns: lesson.patterns,
+        problems,
+      })
+      return {
+        order: li + 1,
+        title: lesson.title,
+        problems: problems.map((p, i) => ({
+          order: i + 1,
+          sfen: p.sfen,
+          playerTurn: p.playerTurn,
+          moveTree: p.moveTree,
+          instruction: p.instruction,
+          explanation: p.explanation,
+        })),
+      }
+    }),
+  }))
+  const data: LessonFullExport = {
+    meta: { version: '1.0', exportedAt, type: 'lesson', count: 1 },
+    items: [
+      {
+        order: spec.courseOrder,
+        title: spec.courseTitle,
+        description: spec.courseDescription,
+        status: 'draft',
+        sections,
+      },
+    ],
+  }
+  return { data, lessons }
 }

@@ -2,8 +2,11 @@
  * 生成結果を Markdown のレポートにする
  */
 
-import { sfenMoveToJapanese } from '../../src/lib/lesson/moveTreeUtils'
-import type { GeneratedProblem, LessonSpec } from './generator'
+import { applyMoveFromSfen, sfenMoveToJapanese } from '../../src/lib/lesson/moveTreeUtils'
+import { parseSfen } from '../../src/lib/shogi/sfen'
+import type { PieceType } from '../../src/lib/shogi/types'
+import { PIECE_NAMES, SFEN_TO_PIECE } from '../../src/lib/shogi/types'
+import type { CourseSpec, GeneratedLesson, GeneratedProblem, LessonSpec } from './generator'
 
 /** "5e5d" → "５五→５四"（移動元も書く） */
 export function describeMove(sfenMove: string): string {
@@ -43,6 +46,99 @@ export function renderReport(spec: LessonSpec, problems: GeneratedProblem[], see
       `- 採用までの試行: ${p.attempts}回${rej.length > 0 ? `（不採用: ${rej.map(([r, n]) => `${r} ×${n}`).join('、')}）` : ''}`,
     )
     lines.push('')
+  }
+  return lines.join('\n')
+}
+
+// =============================================================================
+// 複数手の手順・コース全体のレポート（手筋・囲い）
+// =============================================================================
+
+const FILE_ZEN = ['', '１', '２', '３', '４', '５', '６', '７', '８', '９']
+const RANK_KANJI = ['一', '二', '三', '四', '五', '六', '七', '八', '九']
+
+/** 手順を「▲３五桂打 △３二玉 ▲２三桂成」のように書く（駒の名前は盤面から読む） */
+export function describeSequence(sfen: string, sequence: string[]): string {
+  let state = parseSfen(sfen)
+  const parts: string[] = []
+  for (const [i, move] of sequence.entries()) {
+    const mark = i % 2 === 0 ? '▲' : '△'
+    const to = FILE_ZEN[Number(move[2])]
+    const toRank = RANK_KANJI[move.charCodeAt(3) - 97]
+    let text: string
+    if (move[1] === '*') {
+      text = `${to}${toRank}${PIECE_NAMES[SFEN_TO_PIECE[move[0]]]}打`
+    } else {
+      const from = { row: move.charCodeAt(1) - 97, col: 9 - Number(move[0]) }
+      const piece = state.board[from.row][from.col]
+      const name = piece ? PIECE_NAMES[piece.type] : '?'
+      text = `${to}${toRank}${name}${move.endsWith('+') ? '成' : ''}（${move[0]}${move.charCodeAt(1) - 96}）`
+    }
+    parts.push(`${mark}${text}`)
+    const next = applyMoveFromSfen(state, move)
+    if (!next) break
+    state = next
+  }
+  return parts.join(' ')
+}
+
+/** 持ち駒の表記（例: "桂"、なければ "なし"） */
+export function describeHand(sfen: string): string {
+  const hand = parseSfen(sfen).capturedPieces.sente
+  const items = Object.entries(hand)
+    .filter(([, n]) => (n ?? 0) > 0)
+    .map(([t, n]) => `${PIECE_NAMES[t as PieceType]}${(n ?? 0) > 1 ? n : ''}`)
+  return items.length > 0 ? items.join('、') : 'なし'
+}
+
+export function renderCourseReport(
+  spec: CourseSpec,
+  lessons: GeneratedLesson[],
+  seed: number,
+): string {
+  const lines: string[] = []
+  lines.push(`# ${spec.courseTitle}`)
+  lines.push('')
+  lines.push(`- seed: ${seed}`)
+  lines.push(
+    `- レッスン数: ${lessons.length}、問題数: ${lessons.reduce((s, l) => s + l.problems.length, 0)}`,
+  )
+  lines.push('- 盤面図の記号: `v` = 相手の駒、`◎` = 正解の行き先、`*` = 正解で取る相手の駒')
+  lines.push('- 手順の記号: ▲ = 自分（先手）、△ = 相手（アプリが自動で指す）')
+  lines.push('')
+  for (const lesson of lessons) {
+    lines.push(`## ${lesson.sectionTitle} / ${lesson.lessonTitle}`)
+    lines.push('')
+    for (const [i, p] of lesson.problems.entries()) {
+      lines.push(`### 問${i + 1}: ${p.patternId}`)
+      lines.push('')
+      lines.push(`型: ${lesson.patterns[i].description}`)
+      lines.push('')
+      lines.push('```')
+      lines.push(p.diagram)
+      lines.push('```')
+      lines.push('')
+      lines.push(`- SFEN: \`${p.sfen}\``)
+      lines.push(`- 持ち駒: ${describeHand(p.sfen)}`)
+      lines.push(`- 指示文: ${p.instruction}`)
+      lines.push(`- 正解（${p.moveTree.length}通り）:`)
+      for (const seq of p.moveTree) {
+        lines.push(`  - ${describeSequence(p.sfen, seq)} \`${seq.join(' ')}\``)
+      }
+      lines.push(`- 解説: ${p.explanation}`)
+      const rej = Object.entries(p.rejections)
+      lines.push(
+        `- 採用までの試行: ${p.attempts}回${rej.length > 0 ? `（不採用: ${rej.map(([r, n]) => `${r} ×${n}`).join('、')}）` : ''}`,
+      )
+      if (p.rejectedExample) {
+        lines.push(`- 捨てた候補の例: ${p.rejectedExample.reason}`)
+        lines.push('')
+        lines.push('```')
+        lines.push(p.rejectedExample.diagram)
+        lines.push('```')
+      }
+      lines.push('')
+    }
   }
   return lines.join('\n')
 }

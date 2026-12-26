@@ -6,16 +6,19 @@
  *   pnpm generate:lesson -- --seed 42 --out scripts/lesson-autogen/output
  *
  * 出力:
- *   <out>/kin-lesson.json  … 管理画面のバックアップのアップロードで取り込める lessonFullExport
- *   <out>/kin-lesson.md    … 盤面図・指示文・正解手のレポート
+ *   <out>/kin-lesson.json       … 「金の動き」。管理画面のバックアップのアップロードで取り込める lessonFullExport
+ *   <out>/kin-lesson.md         … 盤面図・指示文・正解手のレポート
+ *   <out>/advanced-lesson.json  … 「手筋と囲い」（手筋3レッスン・囲い2レッスン）
+ *   <out>/advanced-lesson.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { generateLesson } from './generator'
+import { generateCourse, generateLesson } from './generator'
+import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
-import { renderReport } from './report'
+import { renderCourseReport, renderReport } from './report'
 import { createRng } from './rng'
 import { validateExport } from './validate'
 
@@ -35,9 +38,11 @@ if (!Number.isInteger(seed)) {
 }
 
 // exportedAt も固定し、同じシードなら出力ファイルが完全に一致するようにする
-const { data, problems } = generateLesson(kinLesson, createRng(seed), '2026-01-01T00:00:00.000Z')
+const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
+const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
+const advanced = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
 
-const errors = validateExport(data)
+const errors = [...validateExport(data), ...validateExport(advanced.data)]
 if (errors.length > 0) {
   console.error('検証エラー:')
   for (const e of errors) console.error(`  - ${e}`)
@@ -48,10 +53,22 @@ const outDir = values.out as string
 mkdirSync(outDir, { recursive: true })
 writeFileSync(join(outDir, 'kin-lesson.json'), `${JSON.stringify(data, null, 2)}\n`)
 writeFileSync(join(outDir, 'kin-lesson.md'), renderReport(kinLesson, problems, seed))
+writeFileSync(join(outDir, 'advanced-lesson.json'), `${JSON.stringify(advanced.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'advanced-lesson.md'),
+  renderCourseReport(advancedCourse, advanced.lessons, seed),
+)
 
-console.log(`seed=${seed}: ${problems.length}問を生成し、検証に通りました → ${outDir}`)
+console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {
   console.log(
-    `  問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}手 / ${p.sfen}`,
+    `  金の動き 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
   )
+}
+for (const lesson of advanced.lessons) {
+  for (const [i, p] of lesson.problems.entries()) {
+    console.log(
+      `  ${lesson.lessonTitle} 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
+    )
+  }
 }

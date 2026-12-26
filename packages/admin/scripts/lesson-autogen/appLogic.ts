@@ -25,3 +25,6 @@ export const appGetPossibleMoves = moveGen.getPossibleMoves
 /** アプリの盤面で持ち駒を選んだときに出る打てる先 */
 export const appGetDropPositions = moveGen.getDropPositions
 export const appGetPromotionOptions = moveGen.getPromotionOptions
+/** アプリの盤面で手を指したときの盤面の更新（駒を取ると持ち駒に入る） */
+export const appMakeMove = moveGen.makeMove
+export const appMakeDrop = moveGen.makeDrop
