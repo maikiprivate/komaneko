@@ -1,7 +1,7 @@
 /**
  * ゲーム画面共通フッター
  *
- * 詰将棋・駒塾で共通のアクション: 副ボタン「やり直し」「ヒント」（等分）＋ 文字ボタン「答えを見る」
+ * 詰将棋・駒塾で共通のアクション: 副ボタン「やり直し」「ヒント」（等分）＋ 文字ボタン「答えを見る」を1行に
  */
 
 import { StyleSheet, View } from 'react-native'
@@ -24,22 +24,20 @@ interface GameFooterProps {
 export function GameFooter({ onReset, onHint, onSolution, disabled = false }: GameFooterProps) {
   return (
     <View style={styles.footer}>
-      <View style={styles.row}>
-        <SecondaryButton
-          label="やり直し"
-          icon={<RetryIcon />}
-          onPress={onReset}
-          disabled={disabled}
-          style={styles.button}
-        />
-        <SecondaryButton
-          label="ヒント"
-          icon={<HintIcon />}
-          onPress={onHint}
-          disabled={disabled}
-          style={styles.button}
-        />
-      </View>
+      <SecondaryButton
+        label="やり直し"
+        icon={<RetryIcon />}
+        onPress={onReset}
+        disabled={disabled}
+        style={styles.button}
+      />
+      <SecondaryButton
+        label="ヒント"
+        icon={<HintIcon />}
+        onPress={onHint}
+        disabled={disabled}
+        style={styles.button}
+      />
       <TextButton label="答えを見る" onPress={onSolution} disabled={disabled} />
     </View>
   )
@@ -47,13 +45,12 @@ export function GameFooter({ onReset, onHint, onSolution, disabled = false }: Ga
 
 const styles = StyleSheet.create({
   footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: spacing.screen,
     paddingTop: 8,
-    gap: 2,
-  },
-  row: {
-    flexDirection: 'row',
-    gap: 12,
+    paddingBottom: spacing.md,
+    gap: 10,
   },
   button: {
     flex: 1,

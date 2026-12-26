@@ -1,14 +1,8 @@
-import { Stack, router, useLocalSearchParams } from 'expo-router'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Alert,
-  Animated,
-  StyleSheet,
-  View,
-  useWindowDimensions,
-} from 'react-native'
 import { HeartIcon, RetryIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, SecondaryButton, Text } from '@/components/ui'
+import { Stack, router, useLocalSearchParams } from 'expo-router'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Alert, Animated, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { KomanekoComment } from '@/components/KomanekoComment'
@@ -17,7 +11,6 @@ import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
-import { getDialogueMessage } from '@/lib/dialogue'
 import { type TsumeshogiProblemForGame, useTsumeshogiGame } from '@/hooks/useTsumeshogiGame'
 import { ApiError } from '@/lib/api/client'
 import {
@@ -26,6 +19,7 @@ import {
   getTsumeshogiList,
   recordTsumeshogi,
 } from '@/lib/api/tsumeshogi'
+import { getDialogueMessage } from '@/lib/dialogue'
 import { checkHeartsAvailable } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
@@ -153,7 +147,7 @@ export default function TsumeshogiPlayScreen() {
 
   // 駒猫のセリフ（フィードバック状態に応じて変化）
   const [komanekoMessage, setKomanekoMessage] = useState(() =>
-    getDialogueMessage('tsumeshogi_start')
+    getDialogueMessage('tsumeshogi_start'),
   )
 
   // アニメーション用
@@ -322,13 +316,7 @@ export default function TsumeshogiPlayScreen() {
   // ローディング中
   if (heartsLoading || isLoadingProblem) {
     return (
-      <View
-        style={[
-          styles.container,
-          styles.centerContent,
-          { backgroundColor: palette.cream },
-        ]}
-      >
+      <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
         <Text style={[styles.loadingText, { color: colors.text.secondary }]}>読み込み中...</Text>
       </View>
     )
@@ -337,19 +325,18 @@ export default function TsumeshogiPlayScreen() {
   // エラー発生時
   if (heartsError || problemError) {
     return (
-      <View
-        style={[
-          styles.container,
-          styles.centerContent,
-          { backgroundColor: palette.cream },
-        ]}
-      >
+      <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
         <Text style={[styles.errorText, { color: colors.text.primary }]}>
           {problemError || heartsError || 'データの取得に失敗しました'}
         </Text>
         <View style={styles.errorButtons}>
           {problemError && (
-            <PrimaryButton label="再試行" size="small" onPress={handleRetry} style={styles.errorButton} />
+            <PrimaryButton
+              label="再試行"
+              size="small"
+              onPress={handleRetry}
+              style={styles.errorButton}
+            />
           )}
           <SecondaryButton label="戻る" onPress={() => router.back()} style={styles.errorButton} />
         </View>
@@ -360,13 +347,7 @@ export default function TsumeshogiPlayScreen() {
   // ハート不足の場合
   if (hasInsufficientHearts) {
     return (
-      <View
-        style={[
-          styles.container,
-          styles.centerContent,
-          { backgroundColor: palette.cream },
-        ]}
-      >
+      <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
         <HeartIcon size={48} />
         <Text style={[styles.insufficientTitle, { color: colors.text.primary }]}>
           ハートが足りません
@@ -428,7 +409,7 @@ export default function TsumeshogiPlayScreen() {
             <PieceStand
               pieces={bottomStand.pieces}
               isOpponent={bottomStand.isOpponent}
-              label={bottomStand.label}
+              label="あなた"
               width={boardWidth}
               onPiecePress={game.handleCapturedPress}
               selectedPiece={game.selectedCaptured}
