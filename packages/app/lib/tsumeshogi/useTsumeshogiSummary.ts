@@ -1,9 +1,9 @@
 /**
- * ホームの詰将棋の行に出す、手数ごとの進み具合
+ * 手数ごとの詰将棋の進み具合（ホームの詰将棋の行・詰将棋タブの進み具合のカード）
  *
  * - total: 問題の数
  * - solved: 解いた数
- * - next: つぎの問題（解いていない一番小さい番号。挑戦中も含む）
+ * - next: つぎの問題（まだ手を付けていない一番小さい番号。それがなければ挑戦中の一番小さい番号）
  */
 
 import { useFocusEffect } from 'expo-router'
@@ -32,10 +32,9 @@ export function useTsumeshogiSummary(moveCount: number): TsumeshogiSummary | nul
             getTsumeshogiList({ moveCount, statusFilter: 'in_progress', limit: 1 }),
             getTsumeshogiList({ moveCount, statusFilter: 'unsolved', limit: 1 }),
           ])
-          const candidates = [inProgress.problems[0], unsolved.problems[0]].filter(
-            (p): p is TsumeshogiProblem => p !== undefined,
-          )
-          const next = candidates.sort((a, b) => a.problemNumber - b.problemNumber)[0] ?? null
+          // 案では挑戦中の11を飛ばして「問題13 にちょうせん」なので、未着手を先にする
+          const next: TsumeshogiProblem | null =
+            unsolved.problems[0] ?? inProgress.problems[0] ?? null
           if (!cancelled) {
             setSummary({
               moveCount,
@@ -55,5 +54,6 @@ export function useTsumeshogiSummary(moveCount: number): TsumeshogiSummary | nul
     }, [moveCount]),
   )
 
-  return summary
+  // 手数を切り替えた直後は、前の手数の結果を出さない
+  return summary?.moveCount === moveCount ? summary : null
 }
