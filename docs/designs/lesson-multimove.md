@@ -159,3 +159,21 @@ type SequenceStep =
 | 手筋（`patterns/tesuji.ts`） | 3手目のステップを `{ move, instruction: "残った〇〇を取るにゃ！" }` にする（〇〇はねらった駒のうち残ったもの） |
 | 検証（`validate.ts`） | shared の `validateMoveTree` を使う。合法手の再生では pass のとき盤を動かさず手番だけ戻す |
 | アプリの判定テスト（`appLogic.ts`） | pass を「相手の手を指さずに次へ」として扱う。間違えたあとは直前の局面に戻る前提にする |
+
+---
+
+## 画面での確認（iOS シミュレータ）
+
+例題をローカル DB（komaneko_dev）に、この形式の取り込み検証（`lessonFullExportSchema`）を通して `skip` で取り込んだ（`created: 1`、コースの order は 990）。
+iPhone 18 Pro シミュレータの Expo Go で、Metro をポート 8085 で起動（`EXPO_PUBLIC_API_URL=http://localhost:3000`）して開いた。
+タップは自動化できないので、レッスン画面はディープリンクで開き、コミットしない一時変更（クエリで指定した数だけ正解手順を自動で指し、そのあと決めた悪い手を指す）で途中の局面を作った。
+
+| 画面 | ファイル |
+|---|---|
+| 美濃囲い: 最初の指示文 | ![](images/lesson-multimove/ios-mino-1-start.png) |
+| 美濃囲い: ▲２八玉のあと（相手は pass）、すぐ自分の手番で指示文が変わる | ![](images/lesson-multimove/ios-mino-2-after-pass.png) |
+| 美濃囲い: ▲３八銀で正解 | ![](images/lesson-multimove/ios-mino-3-solved.png) |
+| 王手飛車: ▲５五角打のあと、相手が考え中 | ![](images/lesson-multimove/ios-oute-1-opponent.png) |
+| 王手飛車: △７一玉のあと、指示文が「残った飛車を取るにゃ！」に変わる | ![](images/lesson-multimove/ios-oute-2-instruction.png) |
+| 王手飛車: 3手目で間違えた（▲４四角） | ![](images/lesson-multimove/ios-oute-3-wrong.png) |
+| 王手飛車: 3手目の直前の局面に戻る（最初には戻らない） | ![](images/lesson-multimove/ios-oute-4-retry.png) |
