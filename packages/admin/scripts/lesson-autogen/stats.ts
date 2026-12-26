@@ -84,7 +84,9 @@ const runs = to - from + 1
 console.log(
   `seed ${from}〜${to}（${runs}回）、検証エラー: ${invalid}件、${((Date.now() - started) / runs).toFixed(0)}ms/シード`,
 )
-console.log('| 問題 | 型 | 平均試行回数 | 最大試行回数 | 異なる局面の数 | 不採用の理由（合計回数） |')
+console.log(
+  '| 問題 | 型 | 平均試行回数 | 最大試行回数 | 異なる局面の数 | 不採用の理由（合計回数） |',
+)
 console.log('|---|---|---|---|---|---|')
 for (const [key, s] of stats) {
   const rej = Object.entries(s.rejections)

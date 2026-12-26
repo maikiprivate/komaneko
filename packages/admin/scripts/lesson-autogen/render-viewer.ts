@@ -97,8 +97,20 @@ const problems: ViewProblem[] = []
 const PIECE_DIR = fileURLToPath(new URL('../../../app/assets/images/pieces', import.meta.url))
 /** 駒の画像は CSS に1回だけ埋め込み、盤面ではクラス名で参照する（HTML を軽くするため） */
 const PIECE_TYPES: PieceType[] = [
-  'fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi', 'ou',
-  'to', 'narikyo', 'narikei', 'narigin', 'uma', 'ryu',
+  'fu',
+  'kyo',
+  'kei',
+  'gin',
+  'kin',
+  'kaku',
+  'hi',
+  'ou',
+  'to',
+  'narikyo',
+  'narikei',
+  'narigin',
+  'uma',
+  'ryu',
 ]
 const PIECE_CSS = PIECE_TYPES.map((t) => {
   const data = readFileSync(join(PIECE_DIR, `${t}.png`)).toString('base64')
@@ -131,7 +143,11 @@ function handHtml(state: BoardState, owner: 'sente' | 'gote'): string {
   return `<div class="hand"><span>${label}:</span> ${pieces}</div>`
 }
 
-function boardHtml(state: BoardState, marks: BoardMarks, size: 'large' | 'small' = 'large'): string {
+function boardHtml(
+  state: BoardState,
+  marks: BoardMarks,
+  size: 'large' | 'small' = 'large',
+): string {
   const cells: string[] = []
   cells.push('<div class="corner"></div>')
   for (const f of FILES) cells.push(`<div class="file">${f}</div>`)
@@ -144,7 +160,8 @@ function boardHtml(state: BoardState, marks: BoardMarks, size: 'large' | 'small'
       const isFrom = has(marks.from, row, col)
       const isTo = has(marks.to, row, col)
       if (has(marks.targets, row, col)) cls.push('m-target')
-      else if (isFrom && isTo) cls.push('m-both') // 動かす駒がいて、別の駒の行き先にもなる（囲い）
+      else if (isFrom && isTo)
+        cls.push('m-both') // 動かす駒がいて、別の駒の行き先にもなる（囲い）
       else if (isTo) cls.push('m-to')
       else if (isFrom) cls.push('m-from')
       if (piece?.owner === 'gote') cls.push('gote-cell')
@@ -174,7 +191,9 @@ function problemHtml(v: ViewProblem): string {
   const p = v.problem
   const state = parseSfen(p.sfen)
   const seqs = p.moveTree
-    .map((seq) => `<li>${esc(describeSequence(p.sfen, seq))} <code>${esc(seq.join(' '))}</code></li>`)
+    .map(
+      (seq) => `<li>${esc(describeSequence(p.sfen, seq))} <code>${esc(seq.join(' '))}</code></li>`,
+    )
     .join('')
   const multi = p.moveTree[0].length > 1
   const after = multi

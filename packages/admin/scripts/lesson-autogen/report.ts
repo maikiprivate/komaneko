@@ -71,7 +71,12 @@ export function describeSequence(sfen: string, sequence: string[]): string {
     } else {
       const from = { row: move.charCodeAt(1) - 97, col: 9 - Number(move[0]) }
       const piece = state.board[from.row][from.col]
-      const name = piece ? PIECE_NAMES[piece.type] : '?'
+      // 玉将（自分）と王将（相手）を書き分ける
+      const name = !piece
+        ? '?'
+        : piece.type === 'ou' && piece.owner === 'sente'
+          ? '玉'
+          : PIECE_NAMES[piece.type]
       text = `${to}${toRank}${name}${move.endsWith('+') ? '成' : ''}（${move[0]}${move.charCodeAt(1) - 96}）`
     }
     parts.push(`${mark}${text}`)
