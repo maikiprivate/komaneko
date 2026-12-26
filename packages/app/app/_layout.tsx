@@ -3,7 +3,6 @@ import {
   ZenMaruGothic_700Bold,
   ZenMaruGothic_900Black,
 } from '@expo-google-fonts/zen-maru-gothic'
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
 import { DefaultTheme, ThemeProvider } from 'expo-router/react-navigation'
@@ -42,7 +41,6 @@ SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    ...FontAwesome.font,
     // キーは constants/Theme.ts の fontFamily と同じ名前にする
     ZenMaruGothic_500Medium,
     ZenMaruGothic_700Bold,

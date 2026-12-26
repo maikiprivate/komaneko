@@ -10,6 +10,7 @@ import { useCallback, useRef, useState } from 'react'
 
 import { getCourse, getCourses } from '../api/lesson'
 import { type ContinueLesson, findContinueLesson, pickCourseToContinue } from './continueLesson'
+import { readSelectedCourseId } from './selectedCourse'
 
 export type ContinueLessonState =
   | { status: 'loading' }
@@ -27,7 +28,9 @@ export function useContinueLesson(): ContinueLessonState {
       let cancelled = false
       const load = async () => {
         try {
-          const course = pickCourseToContinue(await getCourses())
+          // 駒塾で選んだコースを優先する（駒塾の道と同じコースを出す）
+          const [courses, selectedId] = await Promise.all([getCourses(), readSelectedCourseId()])
+          const course = pickCourseToContinue(courses, selectedId)
           if (!course) {
             if (!cancelled) setState({ status: 'done' })
             hasDataRef.current = true

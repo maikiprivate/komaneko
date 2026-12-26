@@ -7,12 +7,11 @@
  * この画面ではストリーク関連の処理は行わない。
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { HeartIcon } from '@/components/icons/AppIcons'
+import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, ProgressBar, SecondaryButton, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
 import { useHearts } from '@/lib/hearts/useHearts'
@@ -150,7 +149,9 @@ export default function LessonResultScreen() {
                 { backgroundColor: colors.card.background, borderColor: colors.card.border },
               ]}
             >
-              <FontAwesome name="check-circle" size={18} color={palette.green} />
+              <View style={[styles.statCheck, { backgroundColor: palette.green }]}>
+                <CheckIcon size={12} strokeWidth={3.5} />
+              </View>
               <View style={styles.statValueRow}>
                 <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
                   {correctCount}
@@ -167,7 +168,7 @@ export default function LessonResultScreen() {
                 { backgroundColor: colors.card.background, borderColor: colors.card.border },
               ]}
             >
-              <FontAwesome name="clock-o" size={18} color={palette.orange} />
+              <ClockIcon size={20} color={palette.orange} />
               <View style={styles.statValueRow}>
                 <Text style={[styles.statValueTime, { color: colors.text.primary }]}>
                   {timeString}
@@ -212,6 +213,13 @@ export default function LessonResultScreen() {
 }
 
 const styles = StyleSheet.create({
+  statCheck: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   background: {
     flex: 1,
   },

@@ -6,7 +6,6 @@
  * 画面に戻るたびに読み直して、終えたレッスンを道に反映する。
  */
 
-import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
@@ -25,24 +24,8 @@ import {
 } from '@/lib/api/lesson'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
+import { readSelectedCourseId, storeSelectedCourseId } from '@/lib/lesson/selectedCourse'
 import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
-
-/** 最後に選んだコース（アプリを開き直しても同じコースの道を出す） */
-const SELECTED_COURSE_KEY = 'juku.selectedCourseId'
-
-async function readStoredCourseId(): Promise<string | null> {
-  try {
-    return await AsyncStorage.getItem(SELECTED_COURSE_KEY)
-  } catch {
-    return null
-  }
-}
-
-function storeCourseId(courseId: string) {
-  AsyncStorage.setItem(SELECTED_COURSE_KEY, courseId).catch(() => {
-    // 保存できなくても、つぎに開いたとき別のコースが出るだけ
-  })
-}
 
 export default function JukuScreen() {
   const { colors } = useTheme()
@@ -67,7 +50,7 @@ export default function JukuScreen() {
     if (showSpinner) setIsLoading(true)
     setError(null)
     try {
-      const [list, storedId] = await Promise.all([getCourses(), readStoredCourseId()])
+      const [list, storedId] = await Promise.all([getCourses(), readSelectedCourseId()])
       if (request !== requestRef.current) return
       setCourses(list)
       const target =
@@ -108,7 +91,7 @@ export default function JukuScreen() {
   useEffect(() => {
     if (!params.courseId || params.courseId === selectedIdRef.current) return
     setSelectedId(params.courseId)
-    storeCourseId(params.courseId)
+    storeSelectedCourseId(params.courseId)
     if (loadedOnceRef.current) load(params.courseId, true)
   }, [params.courseId, load])
 
@@ -116,7 +99,7 @@ export default function JukuScreen() {
     (id: string) => {
       if (id === selectedIdRef.current) return
       setSelectedId(id)
-      storeCourseId(id)
+      storeSelectedCourseId(id)
       load(id, true)
     },
     [load],

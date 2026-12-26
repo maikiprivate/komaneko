@@ -22,15 +22,21 @@ export interface ContinueLesson {
   sectionTotalLessons: number
 }
 
-/** コース一覧から、つづきをやるコースを選ぶ（終わっていない最初のコース） */
-export function pickCourseToContinue(courses: CourseData[]): CourseData | null {
-  return (
-    courses.find(
-      (course) =>
-        course.sections.some((section) => section.lessons.length > 0) &&
-        course.progress.progressPercent < 100,
-    ) ?? null
-  )
+const isUnfinished = (course: CourseData) =>
+  course.sections.some((section) => section.lessons.length > 0) &&
+  course.progress.progressPercent < 100
+
+/**
+ * コース一覧から、つづきをやるコースを選ぶ
+ * 駒塾で選んだコース（preferredId）が終わっていなければそれ、なければ終わっていない最初のコース
+ */
+export function pickCourseToContinue(
+  courses: CourseData[],
+  preferredId: string | null = null,
+): CourseData | null {
+  const preferred = courses.find((course) => course.id === preferredId)
+  if (preferred && isUnfinished(preferred)) return preferred
+  return courses.find(isUnfinished) ?? null
 }
 
 /** コース詳細（completedLessonIds 付き）から、つぎにやるレッスンを探す */

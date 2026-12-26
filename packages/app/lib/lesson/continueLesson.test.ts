@@ -92,6 +92,23 @@ describe('pickCourseToContinue', () => {
     expect(pickCourseToContinue([done])).toBeNull()
     expect(pickCourseToContinue([])).toBeNull()
   })
+
+  it('駒塾で選んだコースが終わっていなければ、そのコースを選ぶ', () => {
+    const first = course({ id: 'first' })
+    const chosen = course({ id: 'chosen' })
+    expect(pickCourseToContinue([first, chosen], 'chosen')?.id).toBe('chosen')
+  })
+
+  it('選んだコースが終わっている・見つからないときは、終わっていない最初のコース', () => {
+    const first = course({ id: 'first' })
+    const finished = course({
+      id: 'finished',
+      progress: { completedLessons: 3, totalLessons: 3, progressPercent: 100 },
+    })
+    expect(pickCourseToContinue([first, finished], 'finished')?.id).toBe('first')
+    expect(pickCourseToContinue([first, finished], 'missing')?.id).toBe('first')
+    expect(pickCourseToContinue([first, finished], null)?.id).toBe('first')
+  })
 })
 
 describe('pieceTypeForLessonTitle', () => {

@@ -196,6 +196,25 @@ export function LockIcon({ size = 14, color = palette.white, strokeWidth = 2.6 }
   )
 }
 
+/** 時計（かかった時間） */
+export function ClockIcon({ size = 18, color = palette.orange, strokeWidth = 2.4 }: IconProps) {
+  return (
+    <Svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <Circle cx="12" cy="12" r="8.5" />
+      <Path d="M12 7.5V12l3 2" />
+    </Svg>
+  )
+}
+
 /** ↺（やり直し） */
 export function RetryIcon({ size = 18, color = palette.ink, strokeWidth = 2.4 }: IconProps) {
   return (
