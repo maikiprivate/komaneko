@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@expo-google-fonts/zen-maru-gothic": "^0.4.2",
-    "@expo/vector-icons": "^15.0.3",
     "@komaneko/shared": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.5",
