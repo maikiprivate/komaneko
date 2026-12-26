@@ -1,68 +1,136 @@
 /**
- * コース一覧画面（駒塾タブ）
+ * 駒塾タブ（すごろくの道）
+ *
+ * 以前の「コース一覧 → コース詳細」の2段をこの画面1枚にまとめた。
+ * コースはヘッダー下のボタンで切り替える（2つ以上あるとき）。
+ * 画面に戻るたびに読み直して、終えたレッスンを道に反映する。
  */
 
-import { useRouter } from 'expo-router'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native'
+import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
-import { BookIcon, ChevronIcon } from '@/components/icons/AppIcons'
-import {
-  Card,
-  PrimaryButton,
-  ProgressBar,
-  ScreenHeader,
-  StatusBadge,
-  Text,
-} from '@/components/ui'
+import { CourseBanner } from '@/components/lesson/CourseBanner'
+import { JukuPath } from '@/components/lesson/JukuPath'
+import { PrimaryButton, ScreenHeader, StatusBadge, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
-import { radius, spacing } from '@/constants/Theme'
-import { type CourseData, getCourses } from '@/lib/api/lesson'
+import { spacing } from '@/constants/Theme'
+import {
+  type CourseData,
+  type CourseDetailData,
+  type LessonSummary,
+  getCourse,
+  getCourses,
+} from '@/lib/api/lesson'
 import { useHearts } from '@/lib/hearts/useHearts'
+import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
 import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
 
-export default function LessonScreen() {
-  const { colors, palette } = useTheme()
+/** 最後に選んだコース（アプリを開き直しても同じコースの道を出す） */
+const SELECTED_COURSE_KEY = 'juku.selectedCourseId'
+
+async function readStoredCourseId(): Promise<string | null> {
+  try {
+    return await AsyncStorage.getItem(SELECTED_COURSE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function storeCourseId(courseId: string) {
+  AsyncStorage.setItem(SELECTED_COURSE_KEY, courseId).catch(() => {
+    // 保存できなくても、つぎに開いたとき別のコースが出るだけ
+  })
+}
+
+export default function JukuScreen() {
+  const { colors } = useTheme()
   const router = useRouter()
+  const { width } = useWindowDimensions()
+  const params = useLocalSearchParams<{ courseId?: string }>()
   const streakInfo = useWeeklyStreak()
   const { hearts } = useHearts()
+
   const [courses, setCourses] = useState<CourseData[]>([])
+  /** 選んでいるコースの詳細（completedLessonIds 付き。進捗は一覧の courses から取る） */
+  const [course, setCourse] = useState<CourseDetailData | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(params.courseId ?? null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const cancelledRef = useRef(false)
+  const requestRef = useRef(0)
+  const selectedIdRef = useRef(selectedId)
+  selectedIdRef.current = selectedId
 
-  const fetchCourses = useCallback(() => {
-    cancelledRef.current = false
-    setIsLoading(true)
+  const load = useCallback(async (preferredId: string | null, showSpinner: boolean) => {
+    const request = ++requestRef.current
+    if (showSpinner) setIsLoading(true)
     setError(null)
-
-    getCourses()
-      .then((data) => {
-        if (cancelledRef.current) return
-        setCourses(data)
-      })
-      .catch((err) => {
-        if (!cancelledRef.current) setError(err.message || 'データの取得に失敗しました')
-      })
-      .finally(() => {
-        if (!cancelledRef.current) setIsLoading(false)
-      })
+    try {
+      const [list, storedId] = await Promise.all([getCourses(), readStoredCourseId()])
+      if (request !== requestRef.current) return
+      setCourses(list)
+      const target =
+        list.find((c) => c.id === (preferredId ?? storedId)) ??
+        pickCourseToContinue(list) ??
+        list[0] ??
+        null
+      if (!target) {
+        setCourse(null)
+        return
+      }
+      const detail = await getCourse(target.id)
+      if (request !== requestRef.current) return
+      setSelectedId(target.id)
+      setCourse(detail)
+    } catch (err) {
+      if (request !== requestRef.current) return
+      setError(err instanceof Error && err.message ? err.message : 'データの取得に失敗しました')
+    } finally {
+      if (request === requestRef.current) setIsLoading(false)
+    }
   }, [])
 
+  // 画面に来るたびに読み直す（初回だけぐるぐるを出す）
+  const loadedOnceRef = useRef(false)
+  useFocusEffect(
+    useCallback(() => {
+      load(selectedIdRef.current, !loadedOnceRef.current)
+      loadedOnceRef.current = true
+      return () => {
+        // 画面を離れたら、遅れて届いた結果は捨てる
+        requestRef.current++
+      }
+    }, [load]),
+  )
+
+  // 別の画面から courseId 付きで開かれたら、そのコースにする
   useEffect(() => {
-    fetchCourses()
-    return () => {
-      cancelledRef.current = true
-    }
-  }, [fetchCourses])
+    if (!params.courseId || params.courseId === selectedIdRef.current) return
+    setSelectedId(params.courseId)
+    storeCourseId(params.courseId)
+    if (loadedOnceRef.current) load(params.courseId, true)
+  }, [params.courseId, load])
 
-  const handleRetry = useCallback(() => {
-    fetchCourses()
-  }, [fetchCourses])
+  const handleSelectCourse = useCallback(
+    (id: string) => {
+      if (id === selectedIdRef.current) return
+      setSelectedId(id)
+      storeCourseId(id)
+      load(id, true)
+    },
+    [load],
+  )
 
-  const handleCoursePress = (course: CourseData) => {
-    router.push(`/lesson/${course.id}`)
-  }
+  const handleLessonPress = useCallback(
+    (lesson: LessonSummary) => {
+      if (!course) return
+      router.push(`/lesson/${course.id}/${lesson.id}`)
+    },
+    [course, router],
+  )
+
+  const courseSummary = course ? courses.find((c) => c.id === course.id) : undefined
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
@@ -75,66 +143,38 @@ export default function LessonScreen() {
           </>
         }
       />
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        {isLoading ? (
-          <ActivityIndicator style={styles.loader} color={colors.button.primary} />
-        ) : error ? (
-          <View style={styles.errorContainer}>
-            <Text style={[styles.errorText, { color: colors.text.secondary }]}>{error}</Text>
-            <PrimaryButton label="再試行" size="small" onPress={handleRetry} style={styles.retryButton} />
+      {isLoading ? (
+        <ActivityIndicator style={styles.loader} color={colors.button.primary} />
+      ) : error ? (
+        <View style={styles.message}>
+          <Text style={[styles.messageText, { color: colors.text.secondary }]}>{error}</Text>
+          <PrimaryButton
+            label="再試行"
+            size="small"
+            onPress={() => load(selectedIdRef.current, true)}
+            style={styles.retryButton}
+          />
+        </View>
+      ) : !course || !courseSummary ? (
+        <Text style={[styles.messageText, styles.message, { color: colors.text.secondary }]}>
+          コースがありません
+        </Text>
+      ) : (
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+        >
+          <CourseBanner course={courseSummary} courses={courses} onSelect={handleSelectCourse} />
+          <View style={styles.path}>
+            {course.sections.length === 0 ? (
+              <Text style={[styles.messageText, { color: colors.text.secondary }]}>準備中</Text>
+            ) : (
+              <JukuPath course={course} width={width} onLessonPress={handleLessonPress} />
+            )}
           </View>
-        ) : courses.length === 0 ? (
-          <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
-            コースがありません
-          </Text>
-        ) : (
-          courses.map((course) => (
-            <Card
-              key={course.id}
-              radius={radius.tile}
-              contentStyle={styles.courseCard}
-              onPress={() => handleCoursePress(course)}
-              accessibilityLabel={`${course.title} ${course.progress.completedLessons} / ${course.progress.totalLessons} レッスン`}
-            >
-              <View style={[styles.iconContainer, { backgroundColor: palette.orange }]}>
-                <BookIcon color={palette.white} size={24} />
-              </View>
-              <View style={styles.cardBody}>
-                <Text style={[styles.courseTitle, { color: colors.text.primary }]} numberOfLines={1}>
-                  {course.title}
-                </Text>
-                {course.description ? (
-                  <Text
-                    style={[styles.courseDescription, { color: colors.text.secondary }]}
-                    numberOfLines={2}
-                  >
-                    {course.description}
-                  </Text>
-                ) : null}
-                {course.sections.length > 0 ? (
-                  <View style={styles.progressRow}>
-                    <ProgressBar
-                      progress={course.progress.progressPercent / 100}
-                      height={8}
-                      style={styles.progressBar}
-                    />
-                    <Text style={[styles.progressText, { color: colors.text.secondary }]}>
-                      {course.progress.completedLessons} / {course.progress.totalLessons} レッスン
-                    </Text>
-                  </View>
-                ) : (
-                  <Text style={[styles.progressText, { color: colors.text.secondary }]}>準備中</Text>
-                )}
-              </View>
-              <ChevronIcon />
-            </Card>
-          ))
-        )}
-      </ScrollView>
+        </ScrollView>
+      )}
     </View>
   )
 }
@@ -143,69 +183,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  scrollView: {
+  scroll: {
     flex: 1,
   },
   content: {
-    paddingHorizontal: spacing.screen,
     paddingTop: 4,
     paddingBottom: spacing.xxl,
-    gap: 14,
+  },
+  path: {
+    marginTop: 14,
   },
   loader: {
     marginTop: 24,
   },
-  errorContainer: {
+  message: {
     alignItems: 'center',
     marginTop: 24,
     gap: 16,
+    paddingHorizontal: spacing.screen,
   },
-  errorText: {
+  messageText: {
     textAlign: 'center',
   },
   retryButton: {
     minWidth: 160,
-  },
-  emptyText: {
-    textAlign: 'center',
-    marginTop: 24,
-  },
-  courseCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 14,
-  },
-  iconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.small,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  cardBody: {
-    flex: 1,
-    gap: 4,
-  },
-  courseTitle: {
-    fontSize: 16,
-    fontWeight: '900',
-  },
-  courseDescription: {
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  progressRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginTop: 2,
-  },
-  progressBar: {
-    flex: 1,
-  },
-  progressText: {
-    fontSize: 12,
-    fontWeight: '700',
   },
 })

@@ -5,7 +5,7 @@
  * 「順番で最初の未完了のレッスン」がつぎにやるレッスンになる。
  */
 
-import type { CourseData } from '../api/lesson'
+import type { CourseData, CourseDetailData } from '../api/lesson'
 import type { PieceType } from '../shogi/types'
 
 export interface ContinueLesson {
@@ -34,8 +34,8 @@ export function pickCourseToContinue(courses: CourseData[]): CourseData | null {
 }
 
 /** コース詳細（completedLessonIds 付き）から、つぎにやるレッスンを探す */
-export function findContinueLesson(course: CourseData): ContinueLesson | null {
-  const completed = new Set(course.completedLessonIds ?? [])
+export function findContinueLesson(course: CourseDetailData): ContinueLesson | null {
+  const completed = new Set(course.completedLessonIds)
 
   for (const [sectionIndex, section] of course.sections.entries()) {
     const next = section.lessons.find((lesson) => !completed.has(lesson.id))

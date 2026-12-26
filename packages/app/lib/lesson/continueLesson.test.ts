@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import type { CourseData } from '../api/lesson'
+import type { CourseData, CourseDetailData } from '../api/lesson'
 import { findContinueLesson, pickCourseToContinue, pieceTypeForLessonTitle } from './continueLesson'
 
-function course(overrides: Partial<CourseData> = {}): CourseData {
+type CourseFixture = CourseData & CourseDetailData
+
+function course(overrides: Partial<CourseFixture> = {}): CourseFixture {
   return {
     id: 'c1',
+    completedLessonIds: [],
     title: '駒の動かし方',
     description: '',
     progress: { completedLessons: 0, totalLessons: 3, progressPercent: 0 },

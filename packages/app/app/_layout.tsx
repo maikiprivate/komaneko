@@ -124,10 +124,7 @@ function RootLayoutNav() {
           name="tsumeshogi/[id]"
           options={{ ...stackHeaderOptions, headerShown: true, title: '詰将棋' }}
         />
-        <Stack.Screen
-          name="lesson/[courseId]/index"
-          options={{ ...stackHeaderOptions, headerShown: true }}
-        />
+        <Stack.Screen name="lesson/[courseId]/index" options={{ headerShown: false }} />
         <Stack.Screen
           name="lesson/[courseId]/[lessonId]"
           options={{
