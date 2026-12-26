@@ -72,19 +72,21 @@ komaneko/
 ├── packages/
 │   ├── api/              # バックエンドAPI（Fastify）【優先度1】
 │   │   ├── prisma/       # スキーマ・マイグレーション
+│   │   ├── scripts/      # import-tsumeshogi.ts など
 │   │   └── src/
 │   │       ├── modules/  # 機能モジュール
+│   │       │   ├── admin/       # 管理者用（lesson/, backup/）
 │   │       │   ├── auth/
 │   │       │   ├── lesson/      # 駒塾（将棋学習）
 │   │       │   ├── tsumeshogi/
-│   │       │   ├── joseki/      # 後回し
 │   │       │   ├── hearts/
-│   │       │   ├── streak/
-│   │       │   └── views/       # BFF（画面用API）
+│   │       │   ├── learning/    # 学習記録・ストリーク
+│   │       │   ├── joseki/      # 【未着手・当面やらない】ディレクトリなし
+│   │       │   └── views/       # 【未着手・当面やらない】BFF。ディレクトリなし
 │   │       └── shared/
 │   │           ├── errors/
 │   │           ├── middleware/
-│   │           └── shogi/       # 将棋ロジック
+│   │           └── utils/       # JWT、パスワード等
 │   ├── app/              # モバイルアプリ（React Native）【優先度2】
 │   ├── admin/            # 管理画面（React + Vite）【優先度3】
 │   └── shared/           # 共有型定義
@@ -128,8 +130,8 @@ Router → Service → Repository（一方向のみ）
 - **Service**: ビジネスロジック、認可チェック、TDDで実装
 - **Repository**: Prismaによるデータアクセス
 
-### BFFパターン
-画面ごとに必要なデータをまとめて返すエンドポイント：
+### BFFパターン（未着手・当面やらない）
+画面ごとに必要なデータをまとめて返すエンドポイント（構想のみ。現状は未実装）：
 - `GET /api/home/status` - ホーム画面用
 - `GET /api/lesson/:id/study` - 駒塾学習画面用
 - `GET /api/tsumeshogi/:id/play` - 詰将棋プレイ画面用
@@ -220,11 +222,53 @@ users ─────┬──── sessions（匿名対応）
 
 | 項目 | 内容 |
 |------|------|
-| フェーズ | Phase 17（作業中） |
-| 最終更新 | 2026-01-10 |
+| フェーズ | Phase 18（リリース範囲 合意済み 2026-12-25） |
+| 最終更新 | 2026-12-25 |
 | 開発方針 | **機能単位で「モック画面 → API → 連携」を繰り返す** |
 
-### Phase 17（作業中）- 管理画面バックアップ機能
+### Phase 18（作業中）- リリース範囲（合意済み 2026-12-25）
+
+詳細: `docs/ROADMAP.md` の Phase 18
+
+**リリース前に必要:**
+- [ ] 駒塾の最小コース（駒8種の動き＋基本ルール、約14レッスン・約50問）
+  - レッスン自動生成スクリプト（型から盤面を組み立て、正解は合法手の生成で計算、lessonFullExport 形式の JSON を出力して管理画面から取り込む）
+  - 1手詰めは3手詰めから2手進めて作る
+  - 取り込み時の moveTree・sfen の検証を強化
+- [ ] 入門向けのAI対局（端末内。合法手＋簡単な評価＋重み付きの乱択。強さ3〜5段階。手番・投了・千日手）
+- [ ] レッスン結果画面の「次のレッスンへ」
+- [ ] プライバシーポリシー・利用規約と、設定からのリンク
+- [ ] ストア提出準備（eas.json、buildNumber/versionCode、supportsTablet の見直し、Bundle ID の確認、強制アップデートのストアURL差し替え）
+- [ ] 本番環境の確認（本番DBの中身、Railway でのバックアップ保存先、`backups/` を .gitignore に追加）
+- [ ] 詰将棋の問題数を増やす（既存のインポートスクリプトで）
+- [ ] レッスンのハート消費: ハートを消費するレッスンと消費しないレッスンを、管理画面でレッスンごとに設定できるようにする（Lesson に設定項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）
+
+**リリース後:**
+- ログインなしで始める（匿名ユーザー）
+- パスワードリセット
+- 詰将棋の解答表示
+- 標準コース（約22レッスン）、クイズ型の問題、後手番のレッスン
+- 管理画面の詰将棋管理、統計、プレビュー
+- 9手・11手の詰将棋
+- セクション・レッスンごとの公開状態
+
+**やらない（当面）:**
+- 定跡
+- 強いエンジン（やねうら王など）を使った対局
+- LLMによる解説
+- BFF の views
+- Redis、Sentry、プッシュ通知、ソーシャル機能
+- ソーシャルログイン、トークンリフレッシュ
+
+### ロードマップ外で実装済みの機能
+
+- **強制アップデート**（`e3f1c2b`、`8c28a3f`）: サーバーが全レスポンスに `X-Min-App-Version` ヘッダを付与（`MIN_APP_VERSION`、既定 `0.0.0` で無効）。アプリは `ForceUpdateModal` を表示。比較ロジックは `@komaneko/shared`。ストアURLは仮の値
+- **駒猫の動的セリフシステム**（`ae6a5e1`、`c9988c7`、`fa71865`）: `packages/app/lib/dialogue/`。時間帯・ストリーク・状況でセリフを選択（ホーム・詰将棋・レッスン）
+- **詰将棋のカーソル型ページネーション**（`problemNumber` + `afterNumber`）、**ステータスフィルタ**（`statusFilter`: solved / in_progress / unsolved）、**後手番対応**（SFEN の手番から視点を決定）
+- **詰将棋インポートスクリプト**: `packages/api/scripts/import-tsumeshogi.ts`（`pnpm import:tsumeshogi --count N [--replace]`、3・5・7手）
+- **レッスンの復習モード**: 間違えた問題だけを解き直す（API記録はスキップ）
+
+### Phase 17（完了）- 管理画面バックアップ機能
 
 **目標**: 管理画面にデータのインポート/エクスポート機能を実装
 
@@ -235,23 +279,27 @@ users ─────┬──── sessions（匿名対応）
 - 災害復旧（バックアップ・リストア）
 
 **実装内容:**
-- [ ] 詰将棋エクスポート（バックエンド）
-- [ ] 詰将棋インポート（バックエンド）
-- [ ] 詰将棋バックアップUI（フロントエンド）
-- [ ] レッスンエクスポート（バックエンド）
-- [ ] レッスンインポート（バックエンド）
-- [ ] レッスンバックアップUI（フロントエンド）
+- [x] 詰将棋エクスポート（バックエンド）
+- [x] 詰将棋インポート（バックエンド）
+- [x] 詰将棋バックアップUI（フロントエンド）
+- [x] レッスンエクスポート（バックエンド）
+- [x] レッスンインポート（バックエンド）
+- [x] レッスンバックアップUI（フロントエンド）
 
-**実装予定エンドポイント（管理者用）:**
+**関連コミット:** `72f6da5`、`4387f4f`、`53ca4dc` → `4535499` で main にマージ。`97e1c86`（詰将棋インポートの重複判定修正）
+
+**実装済みエンドポイント（管理者用）:**
 | メソッド | パス | 説明 |
 |---------|------|------|
 | GET | /api/admin/backup/files | バックアップファイル一覧 |
 | DELETE | /api/admin/backup/files/:filename | ファイル削除 |
-| POST | /api/admin/backup/tsumeshogi/export | 詰将棋エクスポート |
-| POST | /api/admin/backup/tsumeshogi/import | 詰将棋インポート |
-| POST | /api/admin/backup/lesson/export | レッスンエクスポート |
-| POST | /api/admin/backup/lesson/import | レッスンインポート |
 | GET | /api/admin/backup/files/:filename/download | ファイルダウンロード |
+| POST | /api/admin/backup/tsumeshogi/export | 詰将棋エクスポート |
+| POST | /api/admin/backup/tsumeshogi/import | 詰将棋インポート（サーバー上のファイルから） |
+| POST | /api/admin/backup/tsumeshogi/import/upload | 詰将棋インポート（ファイルアップロード）※計画外で追加 |
+| POST | /api/admin/backup/lesson/export | レッスンエクスポート |
+| POST | /api/admin/backup/lesson/import | レッスンインポート（サーバー上のファイルから） |
+| POST | /api/admin/backup/lesson/import/upload | レッスンインポート（ファイルアップロード）※計画外で追加 |
 
 ### Phase 16（完了）- 機能改善・UX向上
 
