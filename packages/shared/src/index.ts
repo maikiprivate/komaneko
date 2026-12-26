@@ -10,3 +10,6 @@ export * from './validation/index.js'
 
 // バージョンユーティリティ
 export * from './utils/version.js'
+
+// レッスンの手順（moveTree）
+export * from './lesson/moveTree.js'

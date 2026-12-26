@@ -33,20 +33,37 @@ export interface SequenceMove {
   piece?: PieceType
 }
 
+/** 相手が指さない（自分が続けて指す）ことを表すステップ */
+export interface SequencePass {
+  type: 'pass'
+}
+
+/**
+ * 正解手順の1ステップ
+ *
+ * - 自分・相手の手（instruction は自分の手番だけ。その手番になったら吹き出しを切り替える）
+ * - 相手の pass（相手は指さず、自分が続けて指す）
+ *
+ * 詳細: docs/designs/lesson-multimove.md
+ */
+export type SequenceStep = (SequenceMove & { instruction?: string }) | SequencePass
+
 /**
  * 問題（複数手順対応）
  *
  * correctSequences: 複数の正解バリエーション
- * 各バリエーションは手順配列 [自分の手, 相手の手, 自分の手, ...]
+ * 各バリエーションは手順配列 [自分の手, 相手の手, 自分の手, ...]（偶数番目 = 自分、奇数番目 = 相手）
  *
  * 例: [["5e5d", "5c5d", "G*5c"]] - 1パターンの3手シーケンス
  * 例: [["5e5d"], ["6e6d"]] - 2つの正解パターン（各1手）
+ * 例: [["5i4h", "pass", "4h3h"]] - 自分が2手続けて指す
  */
 export interface SequenceProblem {
   id: string
   sfen: string
+  /** 最初の指示文（手ごとの指示文がない手番ではこれ、または直前の指示文を出す） */
   instruction: string
-  correctSequences: SequenceMove[][]
+  correctSequences: SequenceStep[][]
   /** 解説文（正解後に表示、空文字の場合は表示しない） */
   explanation: string
 }

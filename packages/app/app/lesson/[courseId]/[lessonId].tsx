@@ -27,144 +27,15 @@ import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
 import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
-import { type LessonData, type ProblemData, getLesson, recordLesson } from '@/lib/api/lesson'
+import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
 import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
+import { convertApiProblemToSequenceProblem } from '@/lib/lesson/convertProblem'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
-import type { Perspective, PieceType, Position } from '@/lib/shogi/types'
-import { SFEN_TO_PIECE } from '@/lib/shogi/types'
+import type { Perspective } from '@/lib/shogi/types'
 import { getTodayDateString, saveStreakFromApi } from '@/lib/streak/streakStorage'
-import type { SequenceLesson, SequenceMove, SequenceProblem } from '@/mocks/lessonData'
-
-/**
- * パースされた手の型
- * - 移動: type='move', from/to/promote
- * - 駒打ち: type='drop', to/piece
- */
-interface ParsedMove {
-  type: 'move' | 'drop'
-  from?: Position
-  to: Position
-  promote?: boolean
-  piece?: PieceType
-}
-
-/**
- * SFEN形式の手を ParsedMove 形式に変換
- *
- * 移動の例:
- *   "5e5d" → { type: 'move', from: {row: 4, col: 4}, to: {row: 3, col: 4} }
- *   "5c5b+" → { type: 'move', from: {row: 2, col: 4}, to: {row: 1, col: 4}, promote: true }
- *
- * 駒打ちの例:
- *   "P*5e" → { type: 'drop', to: {row: 4, col: 4}, piece: 'fu' }
- *   "G*3c" → { type: 'drop', to: {row: 2, col: 6}, piece: 'kin' }
- */
-function parseSfenMove(move: string): ParsedMove | null {
-  if (!move || move.length < 4) return null
-
-  // 駒打ち判定: "X*YZ" 形式 (例: "P*5e")
-  if (move[1] === '*') {
-    const pieceChar = move[0].toUpperCase()
-    const pieceType = SFEN_TO_PIECE[pieceChar]
-    if (!pieceType) return null
-
-    const toCol = 9 - Number.parseInt(move[2], 10)
-    const toRow = move.charCodeAt(3) - 'a'.charCodeAt(0)
-
-    // 範囲チェック
-    if (toCol < 0 || toCol > 8 || toRow < 0 || toRow > 8 || isNaN(toCol)) {
-      return null
-    }
-
-    return { type: 'drop', to: { row: toRow, col: toCol }, piece: pieceType }
-  }
-
-  // 通常移動: "XaYb" または "XaYb+" 形式
-  const promote = move.endsWith('+')
-  const cleanMove = promote ? move.slice(0, -1) : move
-
-  // SFEN列: 1-9 (9が左端、1が右端) → col: 0-8 (0が右端相当)
-  // SFEN行: a-i (aが上端) → row: 0-8
-  const fromCol = 9 - Number.parseInt(cleanMove[0], 10)
-  const fromRow = cleanMove.charCodeAt(1) - 'a'.charCodeAt(0)
-  const toCol = 9 - Number.parseInt(cleanMove[2], 10)
-  const toRow = cleanMove.charCodeAt(3) - 'a'.charCodeAt(0)
-
-  // 範囲チェック（列・行ともに0-8の範囲内）
-  if (
-    isNaN(fromCol) ||
-    isNaN(toCol) ||
-    fromCol < 0 ||
-    fromCol > 8 ||
-    toCol < 0 ||
-    toCol > 8 ||
-    fromRow < 0 ||
-    fromRow > 8 ||
-    toRow < 0 ||
-    toRow > 8
-  ) {
-    return null
-  }
-
-  return {
-    type: 'move',
-    from: { row: fromRow, col: fromCol },
-    to: { row: toRow, col: toCol },
-    ...(promote && { promote: true }),
-  }
-}
-
-/**
- * API の ProblemData を useLessonGame が期待する SequenceProblem 形式に変換
- *
- * moveTree: string[][] を SequenceMove[][] に変換
- * 各バリエーションは [自分の手, 相手の手, 自分の手, ...] のシーケンス
- */
-function convertApiProblemToSequenceProblem(problem: ProblemData): SequenceProblem | null {
-  const moveTree = problem.moveTree as string[][] | undefined
-  if (!moveTree || moveTree.length === 0) {
-    if (__DEV__) {
-      console.warn(`[convertApiProblemToSequenceProblem] Problem ${problem.id} has no moveTree`)
-    }
-    return null
-  }
-
-  // 各バリエーションを SequenceMove[] に変換
-  const correctSequences: SequenceMove[][] = moveTree
-    .map((sequence, varIndex) => {
-      const moves = sequence.map((moveStr, moveIndex) => {
-        const parsed = parseSfenMove(moveStr)
-        if (!parsed && __DEV__) {
-          console.warn(
-            `[convertApiProblemToSequenceProblem] Failed to parse move "${moveStr}" ` +
-              `in problem ${problem.id}, variation ${varIndex}, move ${moveIndex}`,
-          )
-        }
-        return parsed
-      })
-      return moves.filter((move): move is SequenceMove => move !== null)
-    })
-    .filter((seq) => seq.length > 0)
-
-  if (correctSequences.length === 0) {
-    if (__DEV__) {
-      console.warn(
-        `[convertApiProblemToSequenceProblem] Problem ${problem.id} has no valid sequences after parsing`,
-      )
-    }
-    return null
-  }
-
-  return {
-    id: problem.id,
-    sfen: problem.sfen,
-    instruction: problem.instruction || '',
-    correctSequences,
-    explanation: problem.explanation || '',
-  }
-}
+import type { SequenceLesson, SequenceProblem } from '@/mocks/lessonData'
 
 /**
  * API の LessonData を useLessonGame が期待する SequenceLesson 形式に変換
@@ -488,9 +359,7 @@ export default function LessonPlayScreen() {
             variant="peek"
             label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
             message={
-              game.isOpponentThinking
-                ? getDialogueMessage('lesson_opponent')
-                : (game.problem.current?.instruction ?? '')
+              game.isOpponentThinking ? getDialogueMessage('lesson_opponent') : game.instruction
             }
           />
         </View>

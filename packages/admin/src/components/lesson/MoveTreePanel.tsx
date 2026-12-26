@@ -2,7 +2,9 @@
  * 手順ツリーパネルコンポーネント
  */
 
+import { isPassMove } from '@komaneko/shared'
 import { useState } from 'react'
+
 import {
   type EditorMoveNode,
   getBranchInfoAtPath,
@@ -23,6 +25,10 @@ interface MoveTreePanelProps {
   currentPath: BranchPath[]
   /** 分岐切り替え時のコールバック */
   onBranchSwitch?: (nodeIndex: number, newBranchIndex: number) => void
+  /** 相手はパス（自分が続けて指す）。相手の手番のときだけ渡す */
+  onOpponentPass?: () => void
+  /** 手ごとの指示文の変更（自分の手を選んでいるとき） */
+  onStepInstructionChange?: (nodeIndex: number, value: string) => void
 }
 
 export function MoveTreePanel({
@@ -34,7 +40,13 @@ export function MoveTreePanel({
   fullMoveTree,
   currentPath,
   onBranchSwitch,
+  onOpponentPass,
+  onStepInstructionChange,
 }: MoveTreePanelProps) {
+  // 選んでいる自分の手（手ごとの指示文を書ける）
+  const selectedNode = selectedNodeIndex >= 0 ? nodes[selectedNodeIndex] : undefined
+  const selectedPlayerNode = selectedNode?.isPlayerMove ? selectedNode : undefined
+
   // 分岐ポップオーバーの状態
   const [popoverNodeIndex, setPopoverNodeIndex] = useState<number | null>(null)
 
@@ -107,10 +119,21 @@ export function MoveTreePanel({
                   >
                     <span className="text-slate-400 w-5">{index + 1}.</span>
                     <span
-                      className={`flex-1 ${node.isPlayerMove ? 'text-blue-700' : 'text-orange-700'}`}
+                      className={`flex-1 ${node.isPlayerMove ? 'text-blue-700' : 'text-orange-700'} ${
+                        isPassMove(node.move) ? 'italic text-orange-400' : ''
+                      }`}
                     >
                       {node.isPlayerMove ? '▲' : '△'} {sfenMoveToJapanese(node.move)}
                     </span>
+                    {/* 手ごとの指示文がある手 */}
+                    {node.instruction?.trim() && (
+                      <span
+                        className="px-1.5 rounded bg-primary/10 text-[10px] text-primary"
+                        title={node.instruction}
+                      >
+                        指示文
+                      </span>
+                    )}
                     {/* 分岐バッジ */}
                     {branchCount > 1 && (
                       <button
@@ -164,6 +187,41 @@ export function MoveTreePanel({
           </div>
         )}
       </div>
+      {/* 相手はパス（自分が続けて指す） */}
+      {onOpponentPass && (
+        <div className="px-4 py-2 border-t border-slate-100">
+          <button
+            type="button"
+            onClick={onOpponentPass}
+            className="w-full px-3 py-1.5 rounded-lg text-xs font-medium bg-orange-50 text-orange-700 hover:bg-orange-100 transition-colors"
+            title="相手は指さずに、自分が続けて指す手順にする"
+          >
+            △ 相手はパス（自分が続けて指す）
+          </button>
+        </div>
+      )}
+      {/* 手ごとの指示文 */}
+      {selectedPlayerNode && onStepInstructionChange && (
+        <div className="px-4 py-3 border-t border-slate-100">
+          <label
+            htmlFor="step-instruction"
+            className="block text-xs font-medium text-slate-600 mb-1"
+          >
+            {selectedNodeIndex + 1}手目の指示文
+          </label>
+          <textarea
+            id="step-instruction"
+            value={selectedPlayerNode.instruction ?? ''}
+            onChange={(e) => onStepInstructionChange(selectedNodeIndex, e.target.value)}
+            rows={2}
+            className="w-full px-2 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-y"
+            placeholder="空なら直前の指示文のまま"
+          />
+          <p className="mt-1 text-[11px] text-slate-400">
+            この手番になったら吹き出しを切り替えます
+          </p>
+        </div>
+      )}
       <div className="px-4 py-3 border-t border-slate-100 flex justify-between">
         <button
           className="flex items-center gap-2 text-xs text-primary hover:text-primary-dark transition-colors"

@@ -2,6 +2,14 @@
  * 手順ツリーのユーティリティ関数
  */
 
+import {
+  type MoveTreeData,
+  PASS_MOVE,
+  isPassMove,
+  normalizeMoveTree,
+  serializeMoveStep,
+} from '@komaneko/shared'
+
 import { makeDrop, makeMove } from '../shogi/moveGenerator'
 import { EMPTY_BOARD_SFEN, parseSfen } from '../shogi/sfen'
 import type { BoardState, PieceType, Position } from '../shogi/types'
@@ -96,6 +104,11 @@ function pieceTypeToSfenChar(pieceType: string): string {
  * 例: "7g7f" => "７六歩"（駒名は別途必要）
  */
 export function sfenMoveToJapanese(move: SfenMove): string {
+  // 相手が指さない（自分が続けて指す）
+  if (isPassMove(move)) {
+    return 'パス（相手は指さない）'
+  }
+
   // 駒打ちの場合
   if (move.includes('*')) {
     const [piece, pos] = move.split('*')
@@ -148,12 +161,15 @@ function pieceToJapanese(piece: string): string {
 /**
  * 手順ツリーを全パス（シーケンス配列）に変換
  * API保存用
+ *
+ * 指示文のない手は文字列（既存の形と同じ）、指示文のある自分の手は { move, instruction }。
  */
-export function serializeMoveTree(tree: MoveTree): SfenMove[][] {
-  const result: SfenMove[][] = []
+export function serializeMoveTree(tree: MoveTree): MoveTreeData {
+  const result: MoveTreeData = []
 
-  function traverse(node: MoveNode, path: SfenMove[]) {
-    const currentPath = [...path, node.move]
+  function traverse(node: MoveNode, path: MoveTreeData[number]) {
+    const step = serializeMoveStep(node.move, node.isPlayerMove ? node.instruction : undefined)
+    const currentPath = [...path, step]
 
     if (node.children.length === 0) {
       // 葉ノード = 完結したシーケンス
@@ -174,19 +190,19 @@ export function serializeMoveTree(tree: MoveTree): SfenMove[][] {
 
 /**
  * シーケンス配列を手順ツリーに変換
- * API読み込み用
+ * API読み込み用（各手は文字列か { move, instruction }）
  */
-export function deserializeMoveTree(sequences: SfenMove[][], rootSfen: string): MoveTree {
+export function deserializeMoveTree(sequences: MoveTreeData, rootSfen: string): MoveTree {
   const tree: MoveTree = {
     rootSfen,
     branches: [],
   }
 
-  for (const sequence of sequences) {
+  for (const sequence of normalizeMoveTree(sequences)) {
     let currentLevel = tree.branches
 
     for (let i = 0; i < sequence.length; i++) {
-      const move = sequence[i]
+      const { move, instruction } = sequence[i]
       const isPlayerMove = i % 2 === 0
 
       // 既存ノードを探す
@@ -195,6 +211,9 @@ export function deserializeMoveTree(sequences: SfenMove[][], rootSfen: string): 
       if (!node) {
         node = createMoveNode(move, isPlayerMove)
         currentLevel.push(node)
+      }
+      if (isPlayerMove && instruction && !node.instruction) {
+        node.instruction = instruction
       }
 
       currentLevel = node.children
@@ -268,6 +287,7 @@ export function editorNodesToMoveTree(nodes: EditorMoveNode[], rootSfen: string)
       id: node.id,
       move: node.move,
       isPlayerMove: node.isPlayerMove,
+      ...(node.instruction !== undefined && { instruction: node.instruction }),
       children: currentNode ? [currentNode] : [],
     }
     currentNode = newNode
@@ -645,6 +665,11 @@ export function sfenCharToPieceType(char: string): PieceType {
  * @returns 新しい盤面状態、または失敗時はnull
  */
 export function applyMoveFromSfen(boardState: BoardState, sfenMove: string): BoardState | null {
+  // 相手が指さない: 盤はそのまま、手番だけ入れ替える
+  if (isPassMove(sfenMove)) {
+    return { ...boardState, turn: boardState.turn === 'sente' ? 'gote' : 'sente' }
+  }
+
   // 駒打ちの場合: "P*5e" 形式
   if (sfenMove.includes('*')) {
     const pieceChar = sfenMove[0]
@@ -694,6 +719,7 @@ export function replayMoveTreeWithPath(tree: MoveTree, path: BranchPath[]): Edit
         id: node.id,
         move: node.move,
         isPlayerMove: node.isPlayerMove,
+        ...(node.instruction !== undefined && { instruction: node.instruction }),
         children: node.children,
         boardState: newBoardState,
       })
@@ -702,4 +728,39 @@ export function replayMoveTreeWithPath(tree: MoveTree, path: BranchPath[]): Edit
   }
 
   return result
+}
+
+// =============================================================================
+// 連続手（pass）・手ごとの指示文
+// =============================================================================
+
+/** 相手が指さない手（自分が続けて指す） */
+export { PASS_MOVE }
+
+/**
+ * パス上のノードの指示文を書きかえる
+ *
+ * 空文字（空白のみ）なら指示文を消す（直前の指示文のままになる）。自分の手以外は何もしない。
+ *
+ * @param tree ツリー（変更しない）
+ * @param path 現在のパス
+ * @param nodeIndex パス内のインデックス
+ * @param instruction 指示文
+ * @returns 新しいツリー
+ */
+export function setInstructionAtPath(
+  tree: MoveTree,
+  path: BranchPath[],
+  nodeIndex: number,
+  instruction: string,
+): MoveTree {
+  if (nodeIndex < 0 || nodeIndex >= path.length) return tree
+
+  const newTree: MoveTree = structuredClone(tree)
+  const node = getNodesAlongPath(newTree, path.slice(0, nodeIndex + 1))[nodeIndex]
+  if (!node || !node.isPlayerMove) return tree
+
+  // 空なら指示文を持たない（直前の指示文のまま）
+  node.instruction = instruction.trim() ? instruction : undefined
+  return newTree
 }

@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "version": "1.0",
+    "exportedAt": "2026-12-26T00:00:00.000Z",
+    "type": "lesson",
+    "count": 1
+  },
+  "items": [
+    {
+      "order": 990,
+      "title": "何手も続く問題（確認用）",
+      "description": "自分が続けて指す問題と、途中で指示文が変わる問題の確認用",
+      "status": "published",
+      "sections": [
+        {
+          "order": 1,
+          "title": "連続手と手ごとの指示文",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "美濃囲いと王手飛車",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1K2/LN3GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2h",
+                      "pass",
+                      {
+                        "move": "3i3h",
+                        "instruction": "次は銀を３八に上げて、玉のとなりを固めるにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "美濃囲いを完成させるにゃ！相手は待ってくれるから、2手続けて指すにゃ。まずは玉を２八へ寄せるにゃ。",
+                  "explanation": "玉２八・銀３八・金４九・金５八で美濃囲いの完成にゃ！囲いは相手が攻めてくる前に、何手か続けて組むものにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/1k5r1/9/9/9/9/9/9/4K4 b B 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "B*5e",
+                      "8b7a",
+                      {
+                        "move": "5e2b+",
+                        "instruction": "玉が逃げたにゃ。残った飛車を取るにゃ！"
+                      }
+                    ],
+                    [
+                      "B*5e",
+                      "8b7a",
+                      {
+                        "move": "5e2b",
+                        "instruction": "玉が逃げたにゃ。残った飛車を取るにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "持ち駒の角を打って、王手をしながら飛車もねらうにゃ！",
+                  "explanation": "５五に角を打つと、玉に王手をかけながら飛車もねらえるにゃ。相手は玉を逃がすのが先だから、飛車を取れたにゃ！これを「王手飛車取り」というにゃ。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 
 import { z } from 'zod'
 
+import { moveTreeSchema } from '../lesson/lesson.schema.js'
+
 // =============================================================================
 // 共通
 // =============================================================================
@@ -57,7 +59,8 @@ export const lessonProblemExportSchema = z.object({
   order: z.number(),
   sfen: z.string(),
   playerTurn: z.enum(['black', 'white']),
-  moveTree: z.unknown(),
+  /** 手順（省略時は空。形式は moveTreeSchema と同じ） */
+  moveTree: moveTreeSchema.default([]),
   instruction: z.string(),
   explanation: z.string(),
 })

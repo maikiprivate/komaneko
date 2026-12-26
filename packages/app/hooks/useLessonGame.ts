@@ -13,6 +13,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { type MoveHighlight, useSolutionPlayback } from '@/hooks/useSolutionPlayback'
 import {
+  allPathIndices,
+  getStepInstruction,
+  isSequenceComplete,
+  matchPlayerMove,
+  pickOpponentStep,
+} from '@/lib/lesson/sequence'
+import {
   getDropPositions,
   getPossibleMoves,
   getPromotionOptions,
@@ -21,31 +28,15 @@ import {
 } from '@/lib/shogi/moveGenerator'
 import { parseSfen } from '@/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '@/lib/shogi/types'
-import type { SequenceLesson, SequenceMove, SequenceProblem } from '@/mocks/lessonData'
+import type {
+  SequenceLesson,
+  SequenceMove,
+  SequenceProblem,
+  SequenceStep,
+} from '@/mocks/lessonData'
 
 /** 相手の応手までの遅延時間（ミリ秒） */
 const OPPONENT_DELAY_MS = 800
-
-/**
- * 2つのSequenceMoveが一致するか判定
- */
-function movesMatch(a: SequenceMove, b: SequenceMove): boolean {
-  if (a.type !== b.type) return false
-  if (a.to.row !== b.to.row || a.to.col !== b.to.col) return false
-
-  if (a.type === 'drop' && b.type === 'drop') {
-    return a.piece === b.piece
-  }
-
-  if (a.type === 'move' && b.type === 'move') {
-    if (!a.from || !b.from) return false
-    if (a.from.row !== b.from.row || a.from.col !== b.from.col) return false
-    // promote は undefined と false を同一視
-    return (a.promote ?? false) === (b.promote ?? false)
-  }
-
-  return false
-}
 
 /** フィードバック状態 */
 export type FeedbackType = 'none' | 'correct' | 'incorrect'
@@ -97,6 +88,9 @@ interface UseLessonGameReturn {
 
   /** 相手の思考中フラグ */
   isOpponentThinking: boolean
+
+  /** いまの手番で駒猫が出す指示文（手ごとの指示文があれば切り替わる） */
+  instruction: string
 
   /** スコア */
   score: {
@@ -224,7 +218,12 @@ export function useLessonGame({
 
   // フィードバック
   const [feedback, setFeedback] = useState<FeedbackType>('none')
-  const [pendingAction, setPendingAction] = useState<'advance' | 'reset' | null>(null)
+  // advance: 次の問題へ / retry: 間違えた手の直前の局面に戻す
+  const [pendingAction, setPendingAction] = useState<'advance' | 'retry' | null>(null)
+  // 間違えた手の直前の局面（盤面と最後の手の印）。手番の位置と残っているパスは変えていない
+  const retryPointRef = useRef<{ boardState: BoardState; lastMove: MoveHighlight | null } | null>(
+    null,
+  )
 
   // ヒントのハイライト
   const [hintHighlight, setHintHighlight] = useState<MoveHighlight | null>(null)
@@ -265,9 +264,18 @@ export function useLessonGame({
     if (currentProblem) {
       setSequenceIndex(0)
       // 全バリエーションをアクティブにする
-      setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
+      setActiveVariationIndices(allPathIndices(currentProblem))
     }
   }, [currentProblem])
+
+  // いまの手番の指示文
+  const instruction = useMemo(
+    () =>
+      currentProblem
+        ? getStepInstruction(currentProblem, activeVariationIndices, sequenceIndex)
+        : '',
+    [currentProblem, activeVariationIndices, sequenceIndex],
+  )
 
   // アンマウント時のクリーンアップ
   useEffect(() => {
@@ -304,7 +312,7 @@ export function useLessonGame({
     setUsedSolution(false)
     // シーケンスリセット
     setSequenceIndex(0)
-    setActiveVariationIndices(nextProblem.correctSequences.map((_, i) => i))
+    setActiveVariationIndices(allPathIndices(nextProblem))
   }, [currentProblemIndex, problems, clearSelection])
 
   // レッスン完了処理
@@ -404,12 +412,14 @@ export function useLessonGame({
         setFeedback('none')
         return
       }
-    } else if (pendingAction === 'reset' && currentProblem) {
-      // 盤面とシーケンス状態を同時にリセット
-      setBoardState(parseSfen(currentProblem.sfen))
-      setLastMove(null)
-      setSequenceIndex(0)
-      setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
+    } else if (pendingAction === 'retry') {
+      // 間違えた手の直前の局面に戻す（同じ手番からやり直す。手番の位置と残っているパスはそのまま）
+      const retryPoint = retryPointRef.current
+      if (retryPoint) {
+        setBoardState(retryPoint.boardState)
+        setLastMove(retryPoint.lastMove)
+      }
+      retryPointRef.current = null
     }
 
     setPendingAction(null)
@@ -428,55 +438,100 @@ export function useLessonGame({
     handleLessonComplete,
   ])
 
+  /** 盤面とシーケンスを問題の最初に戻す */
+  const resetToProblemStart = useCallback(() => {
+    if (!currentProblem) return
+    setBoardState(parseSfen(currentProblem.sfen))
+    setLastMove(null)
+    setSequenceIndex(0)
+    setActiveVariationIndices(allPathIndices(currentProblem))
+  }, [currentProblem])
+
+  /** 問題を解き終えた（最後に自分が動かした駒をワンポイントの図に使う） */
+  const finishProblem = useCallback((solvedPieceType: PieceType | null) => {
+    setSolvedPiece(solvedPieceType)
+    setFeedback('correct')
+    setPendingAction('advance')
+  }, [])
+
   /**
-   * 相手の応手を自動実行
+   * 相手の手番を進める
+   *
+   * - pass: 待たずに次の自分の手番へ（盤面はそのまま。手番だけ自分に戻す）
+   * - 手: 少し待ってから指し、その手と同じパスだけを残す
    *
    * @param varIndices アクティブな正解バリエーションのインデックス配列
-   * @param moveIndex 実行する手のシーケンス内インデックス
+   * @param moveIndex 相手の手番のシーケンス内インデックス
    * @param updatedBoardState ユーザーの手適用後の盤面状態（Reactの非同期更新対策）
+   * @param solvedPieceType 直前に自分が動かした駒（相手の手で手順が終わる場合に使う）
    */
-  const executeOpponentMove = useCallback(
-    (varIndices: number[], moveIndex: number, updatedBoardState: BoardState) => {
+  const runOpponentStep = useCallback(
+    (
+      varIndices: number[],
+      moveIndex: number,
+      updatedBoardState: BoardState,
+      solvedPieceType: PieceType | null,
+    ) => {
       if (!currentProblem) return
 
-      setIsOpponentThinking(true)
+      const picked = pickOpponentStep(currentProblem, varIndices, moveIndex)
+      if (!picked) {
+        console.warn('[useLessonGame] Missing opponent step:', moveIndex)
+        resetToProblemStart()
+        return
+      }
 
-      opponentTimerRef.current = setTimeout(() => {
-        // アクティブなバリエーションから相手の手を取得（どれも同じ手のはず）
-        const opponentMove = currentProblem.correctSequences[varIndices[0]][moveIndex]
-
-        // 盤面を更新（updatedBoardStateを使用）
+      const applyStep = (step: SequenceStep): BoardState | null => {
+        if (step.type === 'pass') {
+          return {
+            ...updatedBoardState,
+            turn: updatedBoardState.turn === 'sente' ? 'gote' : 'sente',
+          }
+        }
         // TODO: 現在は先手視点のみ対応。後手視点のレッスン追加時は
         // opponent の owner を動的に決定する必要がある（'gote' → perspective に応じて切り替え）
-        let newState: BoardState
-        if (opponentMove.type === 'drop' && opponentMove.piece) {
-          newState = makeDrop(updatedBoardState, opponentMove.piece, opponentMove.to, 'gote')
-        } else if (opponentMove.type === 'move' && opponentMove.from) {
-          newState = makeMove(
-            updatedBoardState,
-            opponentMove.from,
-            opponentMove.to,
-            opponentMove.promote ?? false,
-          )
-        } else {
+        if (step.type === 'drop' && step.piece) {
+          return makeDrop(updatedBoardState, step.piece, step.to, 'gote')
+        }
+        if (step.type === 'move' && step.from) {
+          return makeMove(updatedBoardState, step.from, step.to, step.promote ?? false)
+        }
+        return null
+      }
+
+      const finishStep = () => {
+        const newState = applyStep(picked.step)
+        if (!newState) {
           // 不正な手 - エラーログを出力して初期状態にリセット
-          console.warn('[useLessonGame] Invalid opponent move:', opponentMove)
+          console.warn('[useLessonGame] Invalid opponent move:', picked.step)
           setIsOpponentThinking(false)
-          // 盤面とシーケンス状態をリセットして再試行可能にする
-          setBoardState(parseSfen(currentProblem.sfen))
-          setLastMove(null)
-          setSequenceIndex(0)
-          setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
+          resetToProblemStart()
           return
         }
 
         setBoardState(newState)
-        setLastMove({ from: opponentMove.from, to: opponentMove.to })
+        if (picked.step.type !== 'pass') {
+          setLastMove({ from: picked.step.from, to: picked.step.to })
+        }
+        setActiveVariationIndices(picked.activePathIndices)
         setSequenceIndex(moveIndex + 1)
         setIsOpponentThinking(false)
-      }, OPPONENT_DELAY_MS)
+
+        // 相手の手で手順が終わるデータ（古い管理画面で作れた形）は、そこで正解にする
+        if (isSequenceComplete(currentProblem, picked.activePathIndices, moveIndex + 1)) {
+          finishProblem(solvedPieceType)
+        }
+      }
+
+      if (picked.step.type === 'pass') {
+        finishStep()
+        return
+      }
+
+      setIsOpponentThinking(true)
+      opponentTimerRef.current = setTimeout(finishStep, OPPONENT_DELAY_MS)
     },
-    [currentProblem],
+    [currentProblem, resetToProblemStart, finishProblem],
   )
 
   /**
@@ -499,12 +554,12 @@ export function useLessonGame({
       const expectedMoveIndex = sequenceIndex
 
       // アクティブなバリエーションをフィルタリング
-      const matchingVariations = activeVariationIndices.filter((varIdx) => {
-        const sequence = currentProblem.correctSequences[varIdx]
-        if (expectedMoveIndex >= sequence.length) return false
-        const expectedMove = sequence[expectedMoveIndex]
-        return movesMatch(userMove, expectedMove)
-      })
+      const matchingVariations = matchPlayerMove(
+        currentProblem,
+        activeVariationIndices,
+        expectedMoveIndex,
+        userMove,
+      )
 
       // まずユーザーの手を盤面に反映（正解/不正解どちらでも表示するため）
       let newState: BoardState
@@ -517,15 +572,19 @@ export function useLessonGame({
         return
       }
 
+      // 不正解のときに戻す局面（この手を指す直前）
+      const retryPoint = { boardState, lastMove }
+
       setBoardState(newState)
       setLastMove({ from: userMove.from, to: userMove.to })
       clearSelection()
 
       if (matchingVariations.length === 0) {
-        // 不正解 - 盤面は既に更新済み、フィードバック後に盤面とシーケンスをリセット
+        // 不正解 - 盤面は既に更新済み。フィードバック後にこの手の直前の局面に戻す
+        retryPointRef.current = retryPoint
         setHasAttemptedWrong(true)
         setFeedback('incorrect')
-        setPendingAction('reset')
+        setPendingAction('retry')
         return
       }
 
@@ -533,32 +592,27 @@ export function useLessonGame({
       setActiveVariationIndices(matchingVariations)
 
       const nextIndex = expectedMoveIndex + 1
-      const sequenceLength = currentProblem.correctSequences[matchingVariations[0]].length
+      const movedPiece = newState.board[userMove.to.row][userMove.to.col]?.type ?? null
 
-      if (nextIndex >= sequenceLength) {
+      if (isSequenceComplete(currentProblem, matchingVariations, nextIndex)) {
         // シーケンス完了 → 問題クリア
-        setSolvedPiece(newState.board[userMove.to.row][userMove.to.col]?.type ?? null)
-        setFeedback('correct')
-        setPendingAction('advance')
+        finishProblem(movedPiece)
       } else {
-        // 相手の手を自動実行
+        // 相手の手番（奇数インデックス）を進める。pass なら待たずに次の自分の手番へ
         setSequenceIndex(nextIndex)
-        // ※相手の手は奇数インデックス（1, 3, 5, ...）
-        // 次のインデックスが相手の手なら自動実行、そうでなければユーザーのターン
-        const isOpponentTurn = nextIndex % 2 === 1
-        if (isOpponentTurn) {
-          // ユーザーの手適用後の盤面状態を渡す（Reactの非同期更新対策）
-          executeOpponentMove(matchingVariations, nextIndex, newState)
-        }
+        // ユーザーの手適用後の盤面状態を渡す（Reactの非同期更新対策）
+        runOpponentStep(matchingVariations, nextIndex, newState, movedPiece)
       }
     },
     [
       currentProblem,
       boardState,
+      lastMove,
       sequenceIndex,
       activeVariationIndices,
       clearSelection,
-      executeOpponentMove,
+      runOpponentStep,
+      finishProblem,
     ],
   )
 
@@ -737,13 +791,14 @@ export function useLessonGame({
     clearOpponentTimer()
     solutionPlayback.reset()
 
+    retryPointRef.current = null
     setBoardState(parseSfen(currentProblem.sfen))
     setLastMove(null)
     clearSelection()
     setHintHighlight(null)
     // シーケンスをリセット
     setSequenceIndex(0)
-    setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
+    setActiveVariationIndices(allPathIndices(currentProblem))
     setIsOpponentThinking(false)
   }, [currentProblem, clearSelection, clearOpponentTimer, solutionPlayback])
 
@@ -761,6 +816,10 @@ export function useLessonGame({
 
     const expectedMove = firstVariation[sequenceIndex]
 
+    if (expectedMove.type === 'pass') {
+      // 自分の手番に pass は来ない（検証で弾いている）
+      return
+    }
     if (expectedMove.type === 'drop') {
       // 駒打ちの場合はto位置と駒種をハイライト
       setHintHighlight({
@@ -817,7 +876,8 @@ export function useLessonGame({
         onMove: (move, moveIndex) => {
           const turn = moveIndex % 2 === 0 ? 'sente' : 'gote'
 
-          // 手を実行
+          // 手を実行（pass は再生側で飛ばすので来ないが、念のため盤を動かさない）
+          if (move.type === 'pass') return
           if (move.type === 'drop' && move.piece) {
             currentState = makeDrop(currentState, move.piece, move.to, turn)
           } else if (move.type === 'move' && move.from) {
@@ -831,7 +891,7 @@ export function useLessonGame({
           setBoardState(parseSfen(sfen))
           // シーケンス状態もリセット（再挑戦できるようにする）
           setSequenceIndex(0)
-          setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
+          setActiveVariationIndices(allPathIndices(currentProblem))
         },
       },
     )
@@ -840,6 +900,7 @@ export function useLessonGame({
   return {
     isReady,
     isOpponentThinking,
+    instruction,
     problem: {
       current: currentProblem ?? null,
       index: currentProblemIndex,

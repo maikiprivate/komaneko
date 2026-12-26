@@ -4,6 +4,7 @@
  * エクスポート・インポートのビジネスロジック。
  */
 
+import type { MoveTreeData } from '@komaneko/shared'
 import type { Prisma } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
@@ -205,7 +206,8 @@ export class BackupService {
               order: problem.order,
               sfen: problem.sfen,
               playerTurn: problem.playerTurn as 'black' | 'white',
-              moveTree: problem.moveTree,
+              // DB の Json をそのまま書き出す（取り込み時に moveTreeSchema で検査する）
+              moveTree: problem.moveTree as MoveTreeData,
               instruction: problem.instruction,
               explanation: problem.explanation,
             })),

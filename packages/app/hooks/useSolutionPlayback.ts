@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { PieceType, Position } from '@/lib/shogi/types'
-import type { SequenceMove } from '@/mocks/lessonData'
+import type { SequenceStep } from '@/mocks/lessonData'
 
 // =============================================================================
 // 型定義
@@ -26,16 +26,16 @@ export interface MoveHighlight {
 
 /** 解答再生の設定 */
 interface SolutionPlaybackConfig {
-  /** 正解の手順（単一手または複数手） */
-  moves: SequenceMove[]
+  /** 正解の手順（単一手または複数手。相手の pass を含んでよい） */
+  moves: SequenceStep[]
   /** 盤面のSFEN */
   sfen: string
 }
 
 /** 解答再生のコールバック */
 interface SolutionPlaybackCallbacks {
-  /** 手を実行する（移動または駒打ち） */
-  onMove: (move: SequenceMove, moveIndex: number) => void
+  /** 手を実行する（移動または駒打ち。pass は渡さない。moveIndex は pass を含めた位置） */
+  onMove: (move: SequenceStep, moveIndex: number) => void
   /** 盤面をリセットする */
   onBoardReset: (sfen: string) => void
   /** 再生開始前の準備処理 */
@@ -137,7 +137,19 @@ export function useSolutionPlayback() {
           }, SOLUTION_TIMING.AFTER_LAST_MOVE)
         }
 
+        // 相手の pass は待ち時間を入れずに飛ばす
+        const skipPasses = () => {
+          while (currentMoveIndex < moves.length && moves[currentMoveIndex].type === 'pass') {
+            currentMoveIndex++
+          }
+        }
+
         const playNextMove = () => {
+          skipPasses()
+          if (currentMoveIndex >= moves.length) {
+            finishPlayback()
+            return
+          }
           const move = moves[currentMoveIndex]
 
           // 手を実行
@@ -151,6 +163,7 @@ export function useSolutionPlayback() {
           }
 
           currentMoveIndex++
+          skipPasses()
 
           // 次の手があれば続行、なければ完了処理へ
           if (currentMoveIndex < moves.length) {
