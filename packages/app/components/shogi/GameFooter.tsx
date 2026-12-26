@@ -1,13 +1,14 @@
 /**
  * ゲーム画面共通フッター
  *
- * 詰将棋・駒塾で共通のアクションボタン（やり直し/ヒント/解答）を提供
+ * 詰将棋・駒塾で共通のアクション: 副ボタン「やり直し」「ヒント」（等分）＋ 文字ボタン「答えを見る」を1行に
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
-import { useTheme } from '@/components/useTheme'
+import { HintIcon, RetryIcon } from '@/components/icons/AppIcons'
+import { SecondaryButton, TextButton } from '@/components/ui'
+import { spacing } from '@/constants/Theme'
 
 interface GameFooterProps {
   /** やり直しボタン押下時 */
@@ -21,43 +22,23 @@ interface GameFooterProps {
 }
 
 export function GameFooter({ onReset, onHint, onSolution, disabled = false }: GameFooterProps) {
-  const { colors, palette } = useTheme()
-
-  const disabledOpacity = disabled ? 0.4 : 1
-
   return (
-    <View
-      style={[
-        styles.footer,
-        { backgroundColor: colors.background.primary, borderTopColor: palette.orange },
-      ]}
-    >
-      <TouchableOpacity
-        style={[styles.actionButton, { opacity: disabledOpacity }]}
+    <View style={styles.footer}>
+      <SecondaryButton
+        label="やり直し"
+        icon={<RetryIcon />}
         onPress={onReset}
         disabled={disabled}
-      >
-        <FontAwesome name="refresh" size={20} color={colors.gamification.success} />
-        <Text style={[styles.actionButtonText, { color: colors.text.primary }]}>やり直し</Text>
-      </TouchableOpacity>
-      <View style={[styles.footerDivider, { backgroundColor: colors.border }]} />
-      <TouchableOpacity
-        style={[styles.actionButton, { opacity: disabledOpacity }]}
+        style={styles.button}
+      />
+      <SecondaryButton
+        label="ヒント"
+        icon={<HintIcon />}
         onPress={onHint}
         disabled={disabled}
-      >
-        <FontAwesome name="lightbulb-o" size={20} color={palette.orange} />
-        <Text style={[styles.actionButtonText, { color: colors.text.primary }]}>ヒント</Text>
-      </TouchableOpacity>
-      <View style={[styles.footerDivider, { backgroundColor: colors.border }]} />
-      <TouchableOpacity
-        style={[styles.actionButton, { opacity: disabledOpacity }]}
-        onPress={onSolution}
-        disabled={disabled}
-      >
-        <FontAwesome name="key" size={20} color={colors.gamification.heart} />
-        <Text style={[styles.actionButtonText, { color: colors.text.primary }]}>解答</Text>
-      </TouchableOpacity>
+        style={styles.button}
+      />
+      <TextButton label="答えを見る" onPress={onSolution} disabled={disabled} />
     </View>
   )
 }
@@ -65,23 +46,13 @@ export function GameFooter({ onReset, onHint, onSolution, disabled = false }: Ga
 const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderTopWidth: 2,
-  },
-  actionButton: {
     alignItems: 'center',
-    gap: 4,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: spacing.screen,
+    paddingTop: 8,
+    paddingBottom: spacing.md,
+    gap: 10,
   },
-  actionButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  footerDivider: {
-    width: 1,
-    height: 32,
+  button: {
+    flex: 1,
   },
 })

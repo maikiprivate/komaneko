@@ -6,60 +6,63 @@
 import { StyleSheet } from 'react-native'
 
 import Colors from '@/constants/Colors'
+import { borderWidth, radius, typography } from '@/constants/Theme'
 
 const { palette } = Colors
 
 export const authFormStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: palette.gameBackground,
+    backgroundColor: palette.cream,
   },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 24,
-    paddingBottom: 40,
+    paddingBottom: 32,
   },
   backButton: {
     position: 'absolute',
-    left: 20,
-    padding: 8,
+    left: 12,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
     zIndex: 10,
   },
   characterContainer: {
     alignItems: 'center',
-    marginTop: 24,
-    marginBottom: 32,
+    marginTop: 4,
+    marginBottom: 20,
   },
   character: {
-    width: 200,
-    height: 200,
+    width: 130,
+    height: 151,
   },
   greeting: {
-    marginTop: 16,
-    fontSize: 30,
-    fontWeight: '700',
-    color: palette.gray800,
+    ...typography.title,
+    marginTop: 8,
+    color: palette.ink,
   },
   formContainer: {
-    gap: 20,
+    gap: 14,
   },
   inputWrapper: {
-    gap: 8,
+    gap: 6,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: palette.gray800,
+    fontSize: 13,
+    fontWeight: '700',
+    color: palette.inkSub,
   },
   input: {
     backgroundColor: palette.white,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: palette.gray200,
+    borderRadius: radius.small,
+    borderWidth: borderWidth.card,
+    borderColor: palette.line,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 13,
     fontSize: 16,
-    color: palette.gray800,
+    color: palette.ink,
   },
   inputError: {
     borderColor: palette.red,
@@ -69,9 +72,9 @@ export const authFormStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: palette.white,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: palette.gray200,
+    borderRadius: radius.small,
+    borderWidth: borderWidth.card,
+    borderColor: palette.line,
   },
   passwordContainerError: {
     borderColor: palette.red,
@@ -79,18 +82,18 @@ export const authFormStyles = StyleSheet.create({
   passwordInput: {
     flex: 1,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 13,
     fontSize: 16,
-    color: palette.gray800,
+    color: palette.ink,
   },
   passwordToggle: {
     paddingHorizontal: 12,
-    paddingVertical: 14,
+    paddingVertical: 12,
   },
   passwordToggleIcon: {
     width: 24,
     height: 24,
-    tintColor: palette.gray400,
+    tintColor: palette.inkFaint,
   },
   fieldError: {
     color: palette.red,
@@ -102,19 +105,7 @@ export const authFormStyles = StyleSheet.create({
     textAlign: 'center',
   },
   submitButton: {
-    backgroundColor: palette.orange,
-    borderRadius: 999,
-    paddingVertical: 16,
-    alignItems: 'center',
-    marginTop: 12,
-  },
-  submitButtonDisabled: {
-    opacity: 0.6,
-  },
-  submitButtonText: {
-    color: palette.white,
-    fontSize: 17,
-    fontWeight: '700',
+    marginTop: 8,
   },
   linkContainer: {
     flexDirection: 'row',
@@ -124,11 +115,13 @@ export const authFormStyles = StyleSheet.create({
   },
   linkText: {
     fontSize: 14,
-    color: palette.gray600,
+    fontWeight: '500',
+    color: palette.inkSub,
   },
   link: {
     fontSize: 14,
-    fontWeight: '600',
-    color: palette.orange,
+    fontWeight: '900',
+    color: palette.orangeInk,
+    paddingVertical: 12,
   },
 })

@@ -89,6 +89,8 @@ interface UseLessonGameReturn {
     selectedPosition: Position | null
     selectedCaptured: PieceType | null
     possibleMoves: Position[]
+    /** 最後に指した手（自分・相手とも。正解のシートの下で動いた先が見えるように） */
+    lastMove: MoveHighlight | null
     onCellPress: (row: number, col: number) => void
     onCapturedPress: (pieceType: PieceType) => void
   }
@@ -113,6 +115,8 @@ interface UseLessonGameReturn {
     text: string
     /** 最後の問題かどうか */
     isLastProblem: boolean
+    /** 問題を解いた最後の手で動かした駒（ワンポイントの図に使う） */
+    pieceType: PieceType | null
     /** 次へ押下時のコールバック */
     onDismiss: () => void
   }
@@ -177,9 +181,15 @@ export function useLessonGame({
   // 盤面の状態
   const [boardState, setBoardState] = useState<BoardState>(initialState)
 
+  // 最後に指した手と、問題を解いた手で動かした駒
+  const [lastMove, setLastMove] = useState<MoveHighlight | null>(null)
+  const [solvedPiece, setSolvedPiece] = useState<PieceType | null>(null)
+
   // 問題が変わったら盤面をリセット（外部からのインデックス変更にも対応）
   useEffect(() => {
     setBoardState(initialState)
+    setLastMove(null)
+    setSolvedPiece(null)
   }, [initialState])
 
   const [selectedPosition, setSelectedPosition] = useState<Position | null>(null)
@@ -265,6 +275,8 @@ export function useLessonGame({
     const nextProblem = problems[nextIndex]
     setCurrentProblemIndex(nextIndex)
     setBoardState(parseSfen(nextProblem.sfen))
+    setLastMove(null)
+    setSolvedPiece(null)
     clearSelection()
     // フラグリセット
     setHasAttemptedWrong(false)
@@ -375,6 +387,7 @@ export function useLessonGame({
     } else if (pendingAction === 'reset' && currentProblem) {
       // 盤面とシーケンス状態を同時にリセット
       setBoardState(parseSfen(currentProblem.sfen))
+      setLastMove(null)
       setSequenceIndex(0)
       setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
     }
@@ -431,12 +444,14 @@ export function useLessonGame({
           setIsOpponentThinking(false)
           // 盤面とシーケンス状態をリセットして再試行可能にする
           setBoardState(parseSfen(currentProblem.sfen))
+          setLastMove(null)
           setSequenceIndex(0)
           setActiveVariationIndices(currentProblem.correctSequences.map((_, i) => i))
           return
         }
 
         setBoardState(newState)
+        setLastMove({ from: opponentMove.from, to: opponentMove.to })
         setSequenceIndex(moveIndex + 1)
         setIsOpponentThinking(false)
       }, OPPONENT_DELAY_MS)
@@ -483,6 +498,7 @@ export function useLessonGame({
       }
 
       setBoardState(newState)
+      setLastMove({ from: userMove.from, to: userMove.to })
       clearSelection()
 
       if (matchingVariations.length === 0) {
@@ -501,6 +517,7 @@ export function useLessonGame({
 
       if (nextIndex >= sequenceLength) {
         // シーケンス完了 → 問題クリア
+        setSolvedPiece(newState.board[userMove.to.row][userMove.to.col]?.type ?? null)
         setFeedback('correct')
         setPendingAction('advance')
       } else {
@@ -701,6 +718,7 @@ export function useLessonGame({
     solutionPlayback.reset()
 
     setBoardState(parseSfen(currentProblem.sfen))
+    setLastMove(null)
     clearSelection()
     setHintHighlight(null)
     // シーケンスをリセット
@@ -770,6 +788,8 @@ export function useLessonGame({
         onPrepare: () => {
           clearSelection()
           setHintHighlight(null)
+          // 解答の再生中は再生側の手を光らせる
+          setLastMove(null)
           // 盤面を初期状態にリセット（途中まで解いていた場合のため）
           setBoardState(parseSfen(initialSfen))
           currentState = parseSfen(initialSfen)
@@ -814,6 +834,7 @@ export function useLessonGame({
       selectedPosition,
       selectedCaptured,
       possibleMoves,
+      lastMove,
       onCellPress: handleCellPress,
       onCapturedPress: handleCapturedPress,
     },
@@ -829,6 +850,7 @@ export function useLessonGame({
       visible: showExplanation,
       text: currentProblem?.explanation ?? '',
       isLastProblem: currentProblemIndex >= totalProblems - 1,
+      pieceType: solvedPiece,
       onDismiss: handleExplanationDismiss,
     },
     hint: {

@@ -5,9 +5,10 @@
  */
 
 import { router } from 'expo-router'
-import { ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { ImageBackground, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { PrimaryButton, SecondaryButton } from '@/components/ui'
 import Colors from '@/constants/Colors'
 
 const { palette } = Colors
@@ -30,25 +31,8 @@ export default function WelcomeScreen() {
       resizeMode="cover"
     >
       <View style={[styles.buttonContainer, { paddingBottom: insets.bottom + 24 }]}>
-        <TouchableOpacity
-          style={styles.primaryButton}
-          onPress={handleSignup}
-          activeOpacity={0.8}
-          accessibilityRole="button"
-          accessibilityLabel="新規登録"
-        >
-          <Text style={styles.primaryButtonText}>新規登録</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.secondaryButton}
-          onPress={handleLogin}
-          activeOpacity={0.8}
-          accessibilityRole="button"
-          accessibilityLabel="ログイン"
-        >
-          <Text style={styles.secondaryButtonText}>ログイン</Text>
-        </TouchableOpacity>
+        <PrimaryButton label="新規登録" onPress={handleSignup} />
+        <SecondaryButton label="ログイン" onPress={handleLogin} />
       </View>
     </ImageBackground>
   )
@@ -57,7 +41,7 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    backgroundColor: palette.gameBackground,
+    backgroundColor: palette.cream,
   },
   buttonContainer: {
     position: 'absolute',
@@ -66,29 +50,5 @@ const styles = StyleSheet.create({
     right: 0,
     paddingHorizontal: 24,
     gap: 12,
-  },
-  primaryButton: {
-    backgroundColor: palette.orange,
-    borderRadius: 999,
-    paddingVertical: 16,
-    alignItems: 'center',
-  },
-  primaryButtonText: {
-    color: palette.white,
-    fontSize: 17,
-    fontWeight: '700',
-  },
-  secondaryButton: {
-    backgroundColor: palette.white,
-    borderWidth: 2,
-    borderColor: palette.orange,
-    borderRadius: 999,
-    paddingVertical: 16,
-    alignItems: 'center',
-  },
-  secondaryButtonText: {
-    color: palette.orange,
-    fontSize: 17,
-    fontWeight: '700',
   },
 })

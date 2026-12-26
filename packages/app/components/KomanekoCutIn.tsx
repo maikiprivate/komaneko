@@ -3,10 +3,12 @@
  * Duolingo風のキャラクター演出UI
  */
 
+import { Text } from '@/components/ui/Text'
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, Text, View } from 'react-native'
+import { Animated, Image, StyleSheet, View } from 'react-native'
 
 import { useTheme } from '@/components/useTheme'
+import Colors from '@/constants/Colors'
 
 const characterImage = require('@/assets/images/character/peek.png')
 
@@ -92,9 +94,7 @@ export function KomanekoCutIn({ message, visible }: KomanekoCutInProps) {
         {/* 吹き出し */}
         <View style={[styles.bubble, { backgroundColor: palette.white }]}>
           <View style={[styles.bubbleTail, { borderRightColor: palette.white }]} />
-          <Text style={[styles.message, { color: colors.text.primary }]}>
-            {displayedMessage}
-          </Text>
+          <Text style={[styles.message, { color: colors.text.primary }]}>{displayedMessage}</Text>
         </View>
       </Animated.View>
     </Animated.View>
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: Colors.palette.scrim,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 150,
@@ -133,11 +133,8 @@ const styles = StyleSheet.create({
     paddingRight: 24,
     paddingVertical: 20,
     borderRadius: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 8,
+    borderWidth: 1.5,
+    borderColor: Colors.palette.line,
   },
   bubbleTail: {
     position: 'absolute',

@@ -29,15 +29,22 @@ export interface CourseProgress {
   progressPercent: number
 }
 
-/** コース */
+/** コース（一覧の1件。進捗を含む） */
 export interface CourseData {
   id: string
   title: string
   description: string
   progress: CourseProgress
   sections: SectionData[]
-  /** 完了済みレッスンIDリスト（コース詳細取得時のみ） */
-  completedLessonIds?: string[]
+}
+
+/** コース詳細（進捗の代わりに完了済みレッスンIDを含む。progress は返らない） */
+export interface CourseDetailData {
+  id: string
+  title: string
+  description: string
+  sections: SectionData[]
+  completedLessonIds: string[]
 }
 
 /** 問題（レッスン詳細内のネスト） */
@@ -74,8 +81,8 @@ export async function getCourses(): Promise<CourseData[]> {
  *
  * @param courseId コースID
  */
-export async function getCourse(courseId: string): Promise<CourseData> {
-  return apiRequest<CourseData>(`/api/lesson/courses/${courseId}`)
+export async function getCourse(courseId: string): Promise<CourseDetailData> {
+  return apiRequest<CourseDetailData>(`/api/lesson/courses/${courseId}`)
 }
 
 /**
@@ -131,9 +138,7 @@ export interface RecordLessonResponse {
  *
  * @param request レッスンIDと問題ごとの詳細
  */
-export async function recordLesson(
-  request: RecordLessonRequest
-): Promise<RecordLessonResponse> {
+export async function recordLesson(request: RecordLessonRequest): Promise<RecordLessonResponse> {
   return apiRequest<RecordLessonResponse>('/api/lesson/record', {
     method: 'POST',
     body: request,

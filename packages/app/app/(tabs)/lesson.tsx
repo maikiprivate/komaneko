@@ -1,138 +1,164 @@
 /**
- * コース一覧画面（駒塾タブ）
+ * 駒塾タブ（すごろくの道）
+ *
+ * 以前の「コース一覧 → コース詳細」の2段をこの画面1枚にまとめた。
+ * コースはヘッダー下のボタンで切り替える（2つ以上あるとき）。
+ * 画面に戻るたびに読み直して、終えたレッスンを道に反映する。
  */
 
-import { useRouter } from 'expo-router'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
+import { CourseBanner } from '@/components/lesson/CourseBanner'
+import { JukuPath } from '@/components/lesson/JukuPath'
+import { PrimaryButton, ScreenHeader, StatusBadge, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
-import { getCourses, type CourseData } from '@/lib/api/lesson'
+import { spacing } from '@/constants/Theme'
+import {
+  type CourseData,
+  type CourseDetailData,
+  type LessonSummary,
+  getCourse,
+  getCourses,
+} from '@/lib/api/lesson'
+import { useHearts } from '@/lib/hearts/useHearts'
+import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
+import { readSelectedCourseId, storeSelectedCourseId } from '@/lib/lesson/selectedCourse'
+import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
 
-const textbookIcon = require('@/assets/images/icons/textbook.png')
-
-export default function LessonScreen() {
-  const { colors, palette } = useTheme()
+export default function JukuScreen() {
+  const { colors } = useTheme()
   const router = useRouter()
+  const { width } = useWindowDimensions()
+  const params = useLocalSearchParams<{ courseId?: string }>()
+  const streakInfo = useWeeklyStreak()
+  const { hearts } = useHearts()
+
   const [courses, setCourses] = useState<CourseData[]>([])
+  /** 選んでいるコースの詳細（completedLessonIds 付き。進捗は一覧の courses から取る） */
+  const [course, setCourse] = useState<CourseDetailData | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(params.courseId ?? null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const cancelledRef = useRef(false)
+  const requestRef = useRef(0)
+  const selectedIdRef = useRef(selectedId)
+  selectedIdRef.current = selectedId
 
-  const fetchCourses = useCallback(() => {
-    cancelledRef.current = false
-    setIsLoading(true)
+  const load = useCallback(async (preferredId: string | null, showSpinner: boolean) => {
+    const request = ++requestRef.current
+    if (showSpinner) setIsLoading(true)
     setError(null)
-
-    getCourses()
-      .then((data) => {
-        if (cancelledRef.current) return
-        setCourses(data)
-      })
-      .catch((err) => {
-        if (!cancelledRef.current) setError(err.message || 'データの取得に失敗しました')
-      })
-      .finally(() => {
-        if (!cancelledRef.current) setIsLoading(false)
-      })
+    try {
+      const [list, storedId] = await Promise.all([getCourses(), readSelectedCourseId()])
+      if (request !== requestRef.current) return
+      setCourses(list)
+      const target =
+        list.find((c) => c.id === (preferredId ?? storedId)) ??
+        pickCourseToContinue(list) ??
+        list[0] ??
+        null
+      if (!target) {
+        setCourse(null)
+        return
+      }
+      const detail = await getCourse(target.id)
+      if (request !== requestRef.current) return
+      setSelectedId(target.id)
+      setCourse(detail)
+    } catch (err) {
+      if (request !== requestRef.current) return
+      setError(err instanceof Error && err.message ? err.message : 'データの取得に失敗しました')
+    } finally {
+      if (request === requestRef.current) setIsLoading(false)
+    }
   }, [])
 
+  // 画面に来るたびに読み直す（初回だけぐるぐるを出す）
+  const loadedOnceRef = useRef(false)
+  useFocusEffect(
+    useCallback(() => {
+      load(selectedIdRef.current, !loadedOnceRef.current)
+      loadedOnceRef.current = true
+      return () => {
+        // 画面を離れたら、遅れて届いた結果は捨てる
+        requestRef.current++
+      }
+    }, [load]),
+  )
+
+  // 別の画面から courseId 付きで開かれたら、そのコースにする
   useEffect(() => {
-    fetchCourses()
-    return () => {
-      cancelledRef.current = true
-    }
-  }, [fetchCourses])
+    if (!params.courseId || params.courseId === selectedIdRef.current) return
+    setSelectedId(params.courseId)
+    storeSelectedCourseId(params.courseId)
+    if (loadedOnceRef.current) load(params.courseId, true)
+  }, [params.courseId, load])
 
-  const handleRetry = useCallback(() => {
-    fetchCourses()
-  }, [fetchCourses])
+  const handleSelectCourse = useCallback(
+    (id: string) => {
+      if (id === selectedIdRef.current) return
+      setSelectedId(id)
+      storeSelectedCourseId(id)
+      load(id, true)
+    },
+    [load],
+  )
 
-  const handleCoursePress = (course: CourseData) => {
-    router.push(`/lesson/${course.id}`)
-  }
+  const handleLessonPress = useCallback(
+    (lesson: LessonSummary) => {
+      if (!course) return
+      router.push(`/lesson/${course.id}/${lesson.id}`)
+    },
+    [course, router],
+  )
+
+  const courseSummary = course ? courses.find((c) => c.id === course.id) : undefined
 
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.background.secondary }]}
-      edges={[]}
-    >
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        {isLoading ? (
-          <ActivityIndicator style={styles.loader} color={colors.button.primary} />
-        ) : error ? (
-          <View style={styles.errorContainer}>
-            <Text style={[styles.errorText, { color: colors.text.secondary }]}>{error}</Text>
-            <TouchableOpacity
-              style={[styles.retryButton, { backgroundColor: colors.button.primary }]}
-              onPress={handleRetry}
-            >
-              <Text style={[styles.retryButtonText, { color: '#FFFFFF' }]}>再試行</Text>
-            </TouchableOpacity>
+    <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
+      <ScreenHeader
+        title="駒塾"
+        right={
+          <>
+            <StatusBadge kind="streak" value={streakInfo.currentStreak} />
+            <StatusBadge kind="hearts" value={hearts?.current ?? null} />
+          </>
+        }
+      />
+      {isLoading ? (
+        <ActivityIndicator style={styles.loader} color={colors.button.primary} />
+      ) : error ? (
+        <View style={styles.message}>
+          <Text style={[styles.messageText, { color: colors.text.secondary }]}>{error}</Text>
+          <PrimaryButton
+            label="再試行"
+            size="small"
+            onPress={() => load(selectedIdRef.current, true)}
+            style={styles.retryButton}
+          />
+        </View>
+      ) : !course || !courseSummary ? (
+        <Text style={[styles.messageText, styles.message, { color: colors.text.secondary }]}>
+          コースがありません
+        </Text>
+      ) : (
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+        >
+          <CourseBanner course={courseSummary} courses={courses} onSelect={handleSelectCourse} />
+          <View style={styles.path}>
+            {course.sections.length === 0 ? (
+              <Text style={[styles.messageText, { color: colors.text.secondary }]}>準備中</Text>
+            ) : (
+              <JukuPath course={course} width={width} onLessonPress={handleLessonPress} />
+            )}
           </View>
-        ) : courses.length === 0 ? (
-          <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
-            コースがありません
-          </Text>
-        ) : (
-          courses.map((course) => (
-            <TouchableOpacity
-              key={course.id}
-              style={[styles.courseCard, { backgroundColor: colors.card.background }]}
-              onPress={() => handleCoursePress(course)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.cardHeader}>
-                <View style={[styles.iconContainer, { backgroundColor: palette.orange }]}>
-                  <Image source={textbookIcon} style={styles.iconImage} resizeMode="contain" />
-                </View>
-                <View style={styles.cardTitleContainer}>
-                  <Text style={[styles.courseTitle, { color: colors.text.primary }]}>
-                    {course.title}
-                  </Text>
-                  <Text style={[styles.courseDescription, { color: colors.text.secondary }]}>
-                    {course.description}
-                  </Text>
-                  <Text style={[styles.sectionCount, { color: colors.text.secondary }]}>
-                    {course.sections.length > 0 ? `${course.sections.length}セクション` : '準備中'}
-                  </Text>
-                </View>
-              </View>
-
-              <View style={styles.progressSection}>
-                <View style={[styles.progressBar, { backgroundColor: colors.background.secondary }]}>
-                  <View
-                    style={[
-                      styles.progressFill,
-                      {
-                        width: `${course.progress.progressPercent}%`,
-                        backgroundColor: course.progress.progressPercent === 100 ? palette.green : palette.orange,
-                      },
-                    ]}
-                  />
-                </View>
-                <Text style={[styles.progressText, { color: colors.text.secondary }]}>
-                  {course.progress.progressPercent}%
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      )}
+    </View>
   )
 }
 
@@ -140,99 +166,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  scrollView: {
+  scroll: {
     flex: 1,
   },
   content: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 24,
-    gap: 12,
+    paddingTop: 4,
+    paddingBottom: spacing.xxl,
+  },
+  path: {
+    marginTop: 14,
   },
   loader: {
     marginTop: 24,
   },
-  errorContainer: {
+  message: {
     alignItems: 'center',
     marginTop: 24,
     gap: 16,
+    paddingHorizontal: spacing.screen,
   },
-  errorText: {
+  messageText: {
     textAlign: 'center',
   },
   retryButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  retryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  emptyText: {
-    textAlign: 'center',
-    marginTop: 24,
-  },
-  courseCard: {
-    padding: 16,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
-  iconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  iconImage: {
-    width: 24,
-    height: 24,
-  },
-  cardTitleContainer: {
-    flex: 1,
-  },
-  courseTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 2,
-  },
-  courseDescription: {
-    fontSize: 13,
-  },
-  sectionCount: {
-    fontSize: 12,
-    marginTop: 4,
-  },
-  progressSection: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 12,
-    gap: 8,
-  },
-  progressBar: {
-    flex: 1,
-    height: 8,
-    borderRadius: 4,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    borderRadius: 4,
-  },
-  progressText: {
-    fontSize: 12,
-    fontWeight: '600',
-    minWidth: 32,
-    textAlign: 'right',
+    minWidth: 160,
   },
 })

@@ -2,24 +2,22 @@
  * 解説オーバーレイコンポーネント（ボトムシート形式）
  *
  * 問題正解後に画面下部からスライドアップして表示。
- * 駒猫が解説を表示する。
+ * 盤は暗くしない（駒が動いた先が見えるように）。上の帯で「正解！」、下に駒猫のワンポイント。
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useEffect, useRef } from 'react'
-import {
-  Animated,
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Animated, Image, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { useTheme } from '@/components/useTheme'
+import { CheckIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, Text } from '@/components/ui'
+import Colors from '@/constants/Colors'
+import { radius, spacing } from '@/constants/Theme'
+import { type OnePointDiagram, buildOnePointDiagram } from '@/lib/lesson/onePointDiagram'
+import type { PieceType } from '@/lib/shogi/types'
 
-const characterImage = require('@/assets/images/character/sitting.png')
+const { palette } = Colors
+const characterImage = require('@/assets/images/character/peek.png')
 
 interface ExplanationOverlayProps {
   /** 表示するかどうか */
@@ -30,6 +28,10 @@ interface ExplanationOverlayProps {
   onNext: () => void
   /** 最後の問題かどうか（ボタンラベル切り替え用） */
   isLastProblem: boolean
+  /** 「2 / 4 クリア」の数字（何問目か・全部で何問か） */
+  progress?: { current: number; total: number }
+  /** 解いた手で動かした駒。1マスずつ動く駒なら 3x3 の図を出す */
+  pieceType?: PieceType | null
 }
 
 export function ExplanationOverlay({
@@ -37,9 +39,11 @@ export function ExplanationOverlay({
   explanation,
   onNext,
   isLastProblem,
+  progress,
+  pieceType,
 }: ExplanationOverlayProps) {
-  const { colors, palette } = useTheme()
   const insets = useSafeAreaInsets()
+  const diagram = pieceType ? buildOnePointDiagram(pieceType) : null
 
   const translateY = useRef(new Animated.Value(400)).current
   const backdropOpacity = useRef(new Animated.Value(0)).current
@@ -72,68 +76,93 @@ export function ExplanationOverlay({
 
   return (
     <View style={styles.overlay}>
-      {/* 半透明背景 */}
-      <Animated.View
-        style={[
-          styles.backdrop,
-          { opacity: Animated.multiply(backdropOpacity, 0.3) },
-        ]}
-      />
+      {/* 盤は暗くせず、タップだけ止める */}
+      <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]} />
 
       {/* ボトムシート */}
       <Animated.View
         style={[
           styles.bottomSheet,
-          {
-            backgroundColor: palette.correctLight,
-            paddingBottom: insets.bottom + 16,
-            transform: [{ translateY }],
-          },
+          { paddingBottom: insets.bottom + 26, transform: [{ translateY }] },
         ]}
       >
-        {/* 正解ヘッダー */}
+        {/* 正解の帯 */}
         <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <View style={[styles.checkIcon, { backgroundColor: palette.correctFeedback }]}>
-              <FontAwesome name="check" size={16} color="#fff" />
-            </View>
-            <Text style={[styles.headerText, { color: palette.correctFeedback }]}>
+          <View style={styles.checkIcon}>
+            <CheckIcon size={24} strokeWidth={3.2} />
+          </View>
+          <View style={styles.headerTexts}>
+            <Text style={styles.headerText} accessibilityRole="header">
               正解！
             </Text>
+            {progress ? (
+              <Text style={styles.headerSub}>
+                {progress.current} / {progress.total} クリア
+              </Text>
+            ) : null}
           </View>
+          <Image source={characterImage} style={styles.characterImage} resizeMode="contain" />
         </View>
 
-        {/* 解説カード */}
-        <View style={[styles.card, { backgroundColor: colors.card.background, borderColor: colors.border }]}>
-          <Image
-            source={characterImage}
-            style={styles.characterImage}
-            resizeMode="contain"
-          />
-          <View style={styles.cardContent}>
-            <Text style={[styles.cardTitle, { color: palette.orange }]}>
-              駒猫のワンポイント
-            </Text>
-            <Text style={[styles.explanationText, { color: colors.text.primary }]}>
-              {explanation}
-            </Text>
+        {/* ワンポイント */}
+        {explanation ? (
+          <View style={styles.onePoint}>
+            {diagram ? <OnePointBoard diagram={diagram} /> : null}
+            <View style={styles.onePointTexts}>
+              <Text style={styles.cardTitle}>駒猫のワンポイント</Text>
+              <Text style={styles.explanationText}>{explanation}</Text>
+            </View>
           </View>
-        </View>
+        ) : null}
 
-        {/* 次へボタン */}
-        <TouchableOpacity
-          style={[styles.nextButton, { backgroundColor: palette.orange }]}
+        <PrimaryButton
+          label={isLastProblem ? '完了' : 'つぎの問題へ'}
           onPress={onNext}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.nextButtonText}>
-            {isLastProblem ? '完了' : '次の問題へ'}
-          </Text>
-        </TouchableOpacity>
+          style={styles.nextButton}
+        />
       </Animated.View>
     </View>
   )
 }
+
+/** 3x3 の小さな図: 動けるマス・駒のマス・行けないマス（×） */
+function OnePointBoard({ diagram }: { diagram: OnePointDiagram }) {
+  const movable = diagram.cells.flat().filter((c) => c === 'movable').length
+  return (
+    <View
+      style={styles.diagram}
+      accessible
+      accessibilityLabel={`${diagram.label}が動けるマスの図（まわり8マスのうち${movable}マス）`}
+    >
+      {diagram.cells.map((row, r) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: 3x3 の位置そのものがキー
+        <View key={r} style={styles.diagramRow}>
+          {row.map((cell, c) => (
+            <View
+              // biome-ignore lint/suspicious/noArrayIndexKey: 3x3 の位置そのものがキー
+              key={c}
+              style={[
+                styles.diagramCell,
+                cell === 'piece' && styles.diagramPiece,
+                cell === 'movable' && styles.diagramMovable,
+                cell === 'blocked' && styles.diagramBlocked,
+              ]}
+            >
+              {cell === 'piece' ? (
+                <Text style={styles.diagramLabel}>{diagram.label}</Text>
+              ) : cell === 'blocked' ? (
+                <Text style={styles.diagramCross}>×</Text>
+              ) : null}
+            </View>
+          ))}
+        </View>
+      ))}
+    </View>
+  )
+}
+
+const DIAGRAM_CELL = 22
+const DIAGRAM_GAP = 2
 
 const styles = StyleSheet.create({
   overlay: {
@@ -151,69 +180,120 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#000',
+    backgroundColor: palette.transparent,
   },
   bottomSheet: {
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    paddingTop: 24,
-    paddingHorizontal: 20,
+    backgroundColor: palette.white,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    // 例外: 正解シートだけ上向きにぼかした影
+    shadowColor: palette.shadow,
+    shadowOffset: { width: 0, height: -6 },
+    shadowOpacity: 0.14,
+    shadowRadius: 24,
+    elevation: 12,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  headerLeft: {
+    height: 76,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
+    paddingHorizontal: 20,
+    backgroundColor: palette.greenSoft,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
   },
   checkIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: palette.green,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  headerText: {
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  card: {
-    flexDirection: 'row',
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    marginBottom: 20,
-  },
-  characterImage: {
-    width: 80,
-    height: 80,
-    marginRight: 16,
-  },
-  cardContent: {
+  headerTexts: {
     flex: 1,
+  },
+  headerText: {
+    fontSize: 26,
+    fontWeight: '900',
+    lineHeight: 32,
+    color: palette.greenInk,
+  },
+  headerSub: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: palette.greenInk,
+  },
+  // 帯の右に、上へはみ出させてのせる
+  characterImage: {
+    position: 'absolute',
+    right: 20,
+    bottom: 0,
+    width: 92,
+    height: 108,
+  },
+  onePoint: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingVertical: spacing.lg,
+    paddingHorizontal: spacing.xl,
+    gap: 14,
+  },
+  onePointTexts: {
+    flex: 1,
+    gap: 4,
+  },
+  diagram: {
+    padding: DIAGRAM_GAP,
+    gap: DIAGRAM_GAP,
+    borderRadius: 10,
+    backgroundColor: Colors.light.shogi.frame,
+    marginTop: 2,
+  },
+  diagramRow: {
+    flexDirection: 'row',
+    gap: DIAGRAM_GAP,
+  },
+  diagramCell: {
+    width: DIAGRAM_CELL,
+    height: DIAGRAM_CELL,
+    borderRadius: 4,
+    alignItems: 'center',
     justifyContent: 'center',
   },
+  diagramPiece: {
+    backgroundColor: palette.white,
+  },
+  diagramMovable: {
+    backgroundColor: Colors.light.shogi.selected,
+  },
+  diagramBlocked: {
+    backgroundColor: palette.board,
+  },
+  diagramLabel: {
+    fontSize: 12,
+    fontWeight: '900',
+    color: palette.ink,
+  },
+  diagramCross: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: palette.inkSub,
+  },
   cardTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 8,
+    fontSize: 13,
+    fontWeight: '900',
+    color: palette.orangeInk,
   },
   explanationText: {
     fontSize: 15,
+    fontWeight: '500',
     lineHeight: 24,
+    color: palette.ink,
   },
   nextButton: {
-    paddingVertical: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  nextButtonText: {
-    color: '#fff',
-    fontSize: 17,
-    fontWeight: '600',
+    marginTop: spacing.sm,
+    marginHorizontal: spacing.screen,
   },
 })

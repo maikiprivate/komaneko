@@ -1,5 +1,6 @@
+import { Text } from '@/components/ui/Text'
 import { Link, Stack } from 'expo-router'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import { useTheme } from '@/components/useTheme'
 

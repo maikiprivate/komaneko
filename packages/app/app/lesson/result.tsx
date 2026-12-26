@@ -7,11 +7,12 @@
  * この画面ではストリーク関連の処理は行わない。
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
-import { Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native'
+import { Image, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, ProgressBar, SecondaryButton, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
 import { useHearts } from '@/lib/hearts/useHearts'
 
@@ -35,17 +36,12 @@ export default function LessonResultScreen() {
   // 必須パラメータの検証
   if (!params.courseId || !params.lessonId) {
     return (
-      <View style={[styles.background, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.background, { backgroundColor: palette.cream }]}>
         <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
           <Text style={[styles.title, { color: colors.text.primary }]}>
             パラメータが不足しています
           </Text>
-          <TouchableOpacity
-            style={[styles.button, styles.primaryButton, { backgroundColor: palette.orange }]}
-            onPress={() => router.dismissAll()}
-          >
-            <Text style={[styles.buttonText, { color: palette.white }]}>ホームに戻る</Text>
-          </TouchableOpacity>
+          <PrimaryButton label="ホームに戻る" onPress={() => router.dismissAll()} />
         </View>
       </View>
     )
@@ -71,14 +67,16 @@ export default function LessonResultScreen() {
   }
 
   // 間違えた問題を復習
-  // dismissTo + push: スタックをセクション一覧まで戻してから新画面を開く
-  // これにより「戻る」でセクション一覧に戻れる正しいスタック構造になる
+  // dismissAll + push: スタックを駒塾タブ（すごろくの道）まで戻してから新画面を開く
+  // これにより「戻る」で駒塾タブに戻れる正しいスタック構造になる
   // isReview=true: 復習時はAPI記録しない（ハート消費なし）
   // incorrectIds: 復習対象の問題ID（カンマ区切り）
   const handleRetry = () => {
-    router.dismissTo(`/lesson/${params.courseId}`)
+    router.dismissAll()
     const incorrectIds = params.incorrectIds || ''
-    router.push(`/lesson/${params.courseId}/${params.lessonId}?isReview=true&incorrectIds=${incorrectIds}`)
+    router.push(
+      `/lesson/${params.courseId}/${params.lessonId}?isReview=true&incorrectIds=${incorrectIds}`,
+    )
   }
 
   // 次のレッスンへ
@@ -88,8 +86,8 @@ export default function LessonResultScreen() {
 
   const handleNextLesson = () => {
     if (nextLesson) {
-      // dismissTo + push: スタックをセクション一覧まで戻してから次のレッスンを開く
-      router.dismissTo(`/lesson/${params.courseId}`)
+      // dismissAll + push: スタックを駒塾タブまで戻してから次のレッスンを開く
+      router.dismissAll()
       router.push(`/lesson/${params.courseId}/${nextLesson.id}`)
     }
   }
@@ -101,7 +99,7 @@ export default function LessonResultScreen() {
           headerShown: false,
         }}
       />
-      <View style={[styles.background, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.background, { backgroundColor: palette.cream }]}>
         <View style={styles.confettiContainer}>
           <Image
             source={confettiBackground}
@@ -118,111 +116,96 @@ export default function LessonResultScreen() {
             },
           ]}
         >
-        <View style={styles.spacerTop} />
+          <View style={styles.spacerTop} />
 
-        {/* 駒猫キャラクター（丸フレーム付き） */}
-        <View style={styles.characterSection}>
-          <View style={[styles.characterFrame, { backgroundColor: palette.greenLight }]}>
-            <Image source={characterImage} style={styles.characterImage} resizeMode="contain" />
-          </View>
-        </View>
-
-        {/* タイトルとメッセージ */}
-        <View style={styles.messageSection}>
-          <Text style={[styles.title, { color: palette.orange }]}>レッスン完了！</Text>
-          <Text style={[styles.comment, { color: colors.text.secondary }]}>{getMessage()}</Text>
-        </View>
-
-        {/* 正答率プログレスバー */}
-        <View style={styles.progressSection}>
-          <View style={styles.progressBarContainer}>
-            <View style={[styles.progressBarBg, { backgroundColor: colors.background.primary }]}>
-              <View
-                style={[
-                  styles.progressBarFill,
-                  {
-                    width: `${percentage}%`,
-                    backgroundColor: isPerfect ? palette.green : palette.orange,
-                  },
-                ]}
-              />
+          {/* 駒猫キャラクター（丸フレーム付き） */}
+          <View style={styles.characterSection}>
+            <View style={[styles.characterFrame, { backgroundColor: palette.greenSoft }]}>
+              <Image source={characterImage} style={styles.characterImage} resizeMode="contain" />
             </View>
-            <Text
+          </View>
+
+          {/* タイトルとメッセージ */}
+          <View style={styles.messageSection}>
+            <Text style={[styles.title, { color: palette.orange }]}>レッスン完了！</Text>
+            <Text style={[styles.comment, { color: colors.text.secondary }]}>{getMessage()}</Text>
+          </View>
+
+          {/* 正答率プログレスバー */}
+          <View style={styles.progressSection}>
+            <View style={styles.progressBarContainer}>
+              <ProgressBar progress={percentage / 100} height={16} style={styles.progressBarBg} />
+              <Text style={[styles.progressPercent, { color: palette.orangeInk }]}>
+                {percentage}%
+              </Text>
+            </View>
+          </View>
+
+          {/* 統計情報カード */}
+          <View style={styles.statsSection}>
+            <View
               style={[
-                styles.progressPercent,
-                { color: isPerfect ? palette.green : palette.orange },
+                styles.statCard,
+                { backgroundColor: colors.card.background, borderColor: colors.card.border },
               ]}
             >
-              {percentage}%
-            </Text>
-          </View>
-        </View>
-
-        {/* 統計情報カード */}
-        <View style={styles.statsSection}>
-          <View style={[styles.statCard, { backgroundColor: colors.background.primary }]}>
-            <FontAwesome name="check-circle" size={18} color={palette.green} />
-            <View style={styles.statValueRow}>
-              <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
-                {correctCount}
-              </Text>
-              <Text style={[styles.statValueSub, { color: colors.text.secondary }]}>
-                /{totalCount}
-              </Text>
+              <View style={[styles.statCheck, { backgroundColor: palette.green }]}>
+                <CheckIcon size={12} strokeWidth={3.5} />
+              </View>
+              <View style={styles.statValueRow}>
+                <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
+                  {correctCount}
+                </Text>
+                <Text style={[styles.statValueSub, { color: colors.text.secondary }]}>
+                  /{totalCount}
+                </Text>
+              </View>
+              <Text style={[styles.statLabel, { color: colors.text.secondary }]}>正答数</Text>
             </View>
-            <Text style={[styles.statLabel, { color: colors.text.secondary }]}>正答数</Text>
-          </View>
-          <View style={[styles.statCard, { backgroundColor: colors.background.primary }]}>
-            <FontAwesome name="clock-o" size={18} color={palette.orange} />
-            <View style={styles.statValueRow}>
-              <Text style={[styles.statValueTime, { color: colors.text.primary }]}>
-                {timeString}
-              </Text>
-            </View>
-            <Text style={[styles.statLabel, { color: colors.text.secondary }]}>完了時間</Text>
-          </View>
-          <View style={[styles.statCard, { backgroundColor: colors.background.primary }]}>
-            <FontAwesome name="heart" size={18} color={palette.red} />
-            <View style={styles.statValueRow}>
-              <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
-                {hearts?.current ?? '-'}
-              </Text>
-              <Text style={[styles.statValueSub, { color: colors.text.secondary }]}>
-                /{hearts?.max ?? 10}
-              </Text>
-            </View>
-            <Text style={[styles.statLabel, { color: colors.text.secondary }]}>体力</Text>
-          </View>
-        </View>
-
-        <View style={styles.spacerBottom} />
-
-        {/* アクションボタン */}
-        {/* TODO: accessibilityLabel と accessibilityRole を追加する */}
-        <View style={styles.actions}>
-          {!isPerfect && (
-            <TouchableOpacity
+            <View
               style={[
-                styles.button,
-                styles.secondaryButton,
-                { backgroundColor: colors.background.primary },
+                styles.statCard,
+                { backgroundColor: colors.card.background, borderColor: colors.card.border },
               ]}
-              onPress={handleRetry}
             >
-              <Text style={[styles.buttonText, { color: colors.text.primary }]}>
-                間違えた問題を復習
-              </Text>
-            </TouchableOpacity>
-          )}
-          <TouchableOpacity
-            style={[styles.button, styles.primaryButton, { backgroundColor: palette.orange }]}
-            onPress={isPerfect && nextLesson ? handleNextLesson : handleGoHome}
-          >
-            <Text style={[styles.buttonText, { color: palette.white }]}>
-              {isPerfect && nextLesson ? '次のレッスンへ' : '終了する'}
-            </Text>
-          </TouchableOpacity>
-        </View>
+              <ClockIcon size={20} color={palette.orange} />
+              <View style={styles.statValueRow}>
+                <Text style={[styles.statValueTime, { color: colors.text.primary }]}>
+                  {timeString}
+                </Text>
+              </View>
+              <Text style={[styles.statLabel, { color: colors.text.secondary }]}>完了時間</Text>
+            </View>
+            <View
+              style={[
+                styles.statCard,
+                { backgroundColor: colors.card.background, borderColor: colors.card.border },
+              ]}
+            >
+              <HeartIcon size={18} />
+              <View style={styles.statValueRow}>
+                <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
+                  {hearts?.current ?? '-'}
+                </Text>
+                <Text style={[styles.statValueSub, { color: colors.text.secondary }]}>
+                  /{hearts?.max ?? 10}
+                </Text>
+              </View>
+              <Text style={[styles.statLabel, { color: colors.text.secondary }]}>体力</Text>
+            </View>
+          </View>
+
+          <View style={styles.spacerBottom} />
+
+          {/* アクションボタン */}
+          <View style={styles.actions}>
+            {!isPerfect && <SecondaryButton label="間違えた問題を復習" onPress={handleRetry} />}
+            <PrimaryButton
+              label={isPerfect && nextLesson ? '次のレッスンへ' : '終了する'}
+              showChevron={isPerfect && !!nextLesson}
+              onPress={isPerfect && nextLesson ? handleNextLesson : handleGoHome}
+            />
+          </View>
         </View>
       </View>
     </>
@@ -230,6 +213,13 @@ export default function LessonResultScreen() {
 }
 
 const styles = StyleSheet.create({
+  statCheck: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   background: {
     flex: 1,
   },
@@ -269,9 +259,9 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   title: {
-    fontSize: 36,
-    fontWeight: '800',
-    letterSpacing: 2,
+    fontSize: 32,
+    fontWeight: '900',
+    letterSpacing: 1,
     marginBottom: 8,
   },
   comment: {
@@ -291,13 +281,6 @@ const styles = StyleSheet.create({
   },
   progressBarBg: {
     flex: 1,
-    height: 20,
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: '100%',
-    borderRadius: 10,
   },
   progressPercent: {
     fontSize: 24,
@@ -315,7 +298,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     paddingHorizontal: 8,
-    borderRadius: 16,
+    borderRadius: 18,
+    borderWidth: 1.5,
     gap: 4,
   },
   statValueRow: {
@@ -326,8 +310,7 @@ const styles = StyleSheet.create({
   },
   statValueMain: {
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 1,
+    fontWeight: '900',
   },
   statValueSub: {
     fontSize: 18,
@@ -340,30 +323,13 @@ const styles = StyleSheet.create({
     lineHeight: 34,
   },
   statLabel: {
-    fontSize: 11,
-    fontWeight: '500',
+    fontSize: 12,
+    fontWeight: '700',
   },
   spacerBottom: {
     flex: 1,
   },
   actions: {
     gap: 12,
-  },
-  button: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 16,
-    borderRadius: 12,
-  },
-  primaryButton: {
-    // backgroundColor set dynamically
-  },
-  secondaryButton: {
-    // backgroundColor set dynamically
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '700',
-    letterSpacing: 0.5,
   },
 })

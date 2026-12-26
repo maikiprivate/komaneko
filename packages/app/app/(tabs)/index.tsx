@@ -1,53 +1,53 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome'
-import { useFocusEffect } from 'expo-router'
-import { useCallback, useMemo, useState } from 'react'
-import { ActivityIndicator, Image, ImageBackground, StyleSheet, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+/**
+ * ホーム画面
+ *
+ * 上から: ヘッダー（ロゴ・連続日数・体力・設定）/ 駒猫と吹き出し /
+ * 「つづきから」カード（主ボタンはこの画面でこれだけ）/ 週間カード / 詰将棋への行
+ */
 
-import { useTheme } from '@/components/useTheme'
+import { useRouter } from 'expo-router'
+import { useMemo, useState } from 'react'
+import { ActivityIndicator, Image, ScrollView, StyleSheet, View } from 'react-native'
+
 import { WeeklyStreakProgress } from '@/components/WeeklyStreakProgress'
+import { ChevronIcon, GearIcon } from '@/components/icons/AppIcons'
+import { SettingsModal } from '@/components/settings/SettingsModal'
+import {
+  Card,
+  IconButton,
+  PrimaryButton,
+  ProgressBar,
+  ScreenHeader,
+  SpeechBubble,
+  StatusBadge,
+  Text,
+} from '@/components/ui'
 import Colors from '@/constants/Colors'
-import { useDialogueWithPriority, type DialogueCategory } from '@/lib/dialogue'
+import { radius, spacing, typography } from '@/constants/Theme'
+import { type DialogueCategory, useDialogueWithPriority } from '@/lib/dialogue'
 import { formatRecoveryTime } from '@/lib/hearts/heartsUtils'
 import { useHearts } from '@/lib/hearts/useHearts'
-import {
-  calculateWeeklyProgress,
-  getDemoToday,
-  getStreakData,
-  type WeeklyStreakInfo,
-} from '@/lib/streak/streakStorage'
+import { pieceTypeForLessonTitle } from '@/lib/lesson/continueLesson'
+import { type ContinueLessonState, useContinueLesson } from '@/lib/lesson/useContinueLesson'
+import { getPieceImage } from '@/lib/shogi/pieceImages'
+import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
+import { useTsumeshogiSummary } from '@/lib/tsumeshogi/useTsumeshogiSummary'
 
+const { palette } = Colors
 const characterSitting = require('@/assets/images/character/sitting.png')
-const homeBackground = require('@/assets/images/background/home.jpg')
 
 /** ホーム画面のセリフカテゴリ（優先度順） */
 const HOME_DIALOGUE_CATEGORIES: DialogueCategory[] = ['comeback', 'home_greeting']
 
+/** ホームの詰将棋の行に出す手数 */
+const HOME_TSUMESHOGI_MOVE_COUNT = 3
+
 export default function HomeScreen() {
-  const { colors } = useTheme()
-
-  // ハートデータ（useHeartsフックで管理）
+  const [isSettingsVisible, setIsSettingsVisible] = useState(false)
   const { hearts, isLoading: heartsLoading, error: heartsError } = useHearts()
-
-  // ストリークデータ（AsyncStorageから読み込み）
-  const [streakInfo, setStreakInfo] = useState<WeeklyStreakInfo>({
-    weeklyProgress: [],
-    todayIndex: 0,
-    currentStreak: 0,
-  })
-
-  // 画面フォーカス時にストリークデータを再読み込み
-  useFocusEffect(
-    useCallback(() => {
-      const loadStreak = async () => {
-        const data = await getStreakData()
-        const demoToday = await getDemoToday()
-        const info = calculateWeeklyProgress(data, demoToday)
-        setStreakInfo(info)
-      }
-      loadStreak()
-    }, [])
-  )
+  const streakInfo = useWeeklyStreak()
+  const continueLesson = useContinueLesson()
+  const tsumeshogi = useTsumeshogiSummary(HOME_TSUMESHOGI_MOVE_COUNT)
 
   // 駒猫セリフ（コンテキストに応じて選択）
   const dialogueContext = useMemo(
@@ -56,191 +56,350 @@ export default function HomeScreen() {
       currentHearts: hearts?.current,
       maxHearts: hearts?.max,
     }),
-    [streakInfo.currentStreak, hearts?.current, hearts?.max]
+    [streakInfo.currentStreak, hearts?.current, hearts?.max],
   )
   const { message: komanekoMessage } = useDialogueWithPriority(
     HOME_DIALOGUE_CATEGORIES,
-    dialogueContext
+    dialogueContext,
   )
 
-  return (
-    <ImageBackground source={homeBackground} style={styles.backgroundImage} resizeMode="cover">
-      <SafeAreaView style={styles.container} edges={[]}>
-        {/* ストリーク（カレンダー式） */}
-        <View style={[styles.streakCard, { backgroundColor: colors.card.background }]}>
-          {/* ヘッダー */}
-          <View style={styles.streakHeader}>
-            <FontAwesome name="fire" size={16} color={colors.gamification.streak} />
-            <Text style={[styles.streakDays, { color: colors.gamification.streak }]}>
-              {streakInfo.currentStreak}日連続
-            </Text>
-          </View>
+  const heartsText = heartsLoading
+    ? '体力 …'
+    : heartsError || !hearts
+      ? '体力 -'
+      : hearts.isFull
+        ? `体力 ${hearts.current}/${hearts.max} ・ MAX`
+        : `体力 ${hearts.current}/${hearts.max} ・ 回復まで${formatRecoveryTime(hearts.nextRecoveryMinutes)}`
 
-          {/* 週カレンダー */}
+  return (
+    <View style={styles.screen}>
+      <ScreenHeader
+        right={
+          <>
+            <StatusBadge kind="streak" value={streakInfo.currentStreak} />
+            <StatusBadge kind="hearts" value={hearts?.current ?? null} />
+            <IconButton accessibilityLabel="設定" onPress={() => setIsSettingsVisible(true)}>
+              <GearIcon />
+            </IconButton>
+          </>
+        }
+      />
+
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {/* 駒猫と吹き出し */}
+        <View style={styles.characterRow}>
+          <Image
+            source={characterSitting}
+            style={styles.character}
+            resizeMode="contain"
+            accessibilityLabel="駒猫"
+          />
+          <SpeechBubble style={styles.bubble}>{komanekoMessage}</SpeechBubble>
+        </View>
+
+        {/* つづきから */}
+        <ContinueCard state={continueLesson} />
+
+        {/* 週間カード */}
+        <Card style={styles.weekCard} contentStyle={styles.weekCardContent}>
+          <View style={styles.weekHeader}>
+            <Text style={styles.weekTitle}>
+              {streakInfo.currentStreak}日連続
+              <Text style={styles.weekTitleSub}> ・ 今週</Text>
+            </Text>
+            <Text style={styles.heartsText}>{heartsText}</Text>
+          </View>
           <WeeklyStreakProgress
             weeklyProgress={streakInfo.weeklyProgress}
             todayIndex={streakInfo.todayIndex}
-            compact={true}
           />
-        </View>
+        </Card>
 
-        {/* 体力ゲージ */}
-        <View style={[styles.heartsCard, { backgroundColor: colors.card.background }]}>
-          <View style={styles.heartsLabelRow}>
-            <FontAwesome name="heart" size={14} color={colors.gamification.heart} />
-            {!heartsLoading && !heartsError && hearts && (
-              hearts.isFull ? (
-                <Text style={[styles.recoveryText, { color: colors.gamification.heart }]}>
-                  体力MAX
-                </Text>
-              ) : (
-                <Text style={[styles.recoveryText, { color: colors.text.secondary }]}>
-                  次の回復まで {formatRecoveryTime(hearts.nextRecoveryMinutes)}
-                </Text>
-              )
-            )}
-          </View>
-          {heartsLoading ? (
-            <ActivityIndicator size="small" color={colors.gamification.heart} />
-          ) : heartsError ? (
-            <Text style={[styles.recoveryText, { color: colors.text.secondary }]}>
-              {heartsError}
-            </Text>
-          ) : hearts && (
-            <View style={[styles.gaugeBackground, { backgroundColor: colors.border }]}>
-              <View
-                style={[
-                  styles.gaugeFill,
-                  {
-                    backgroundColor: colors.gamification.heart,
-                    width: `${(hearts.current / hearts.max) * 100}%`,
-                  },
-                ]}
-              />
-              {Array.from({ length: hearts.max - 1 }).map((_, i) => (
-                <View
-                  key={i}
-                  style={[
-                    styles.gaugeTick,
-                    {
-                      left: `${((i + 1) / hearts.max) * 100}%`,
-                      backgroundColor: colors.card.background,
-                    },
-                  ]}
-                />
-              ))}
-            </View>
-          )}
-        </View>
+        {/* 詰将棋への行（仮: 「今日の1問」の仕組みはまだなく、3手詰めのつぎの問題へ進む） */}
+        <TsumeshogiRow summary={tsumeshogi} />
+      </ScrollView>
 
-        {/* キャラクター表示 */}
-        <View style={styles.characterArea}>
-          <Image source={characterSitting} style={styles.characterImage} resizeMode="contain" />
-          {/* ゲーム風セリフボックス */}
-          <View style={styles.dialogBox}>
-            <Text style={styles.dialogText}>{komanekoMessage}</Text>
-          </View>
+      <SettingsModal visible={isSettingsVisible} onClose={() => setIsSettingsVisible(false)} />
+    </View>
+  )
+}
+
+/** 「つづきから」カード */
+function ContinueCard({ state }: { state: ContinueLessonState }) {
+  const router = useRouter()
+
+  if (state.status === 'loading') {
+    return (
+      <Card
+        raised
+        style={styles.continueCard}
+        contentStyle={[styles.continueContent, styles.continueLoading]}
+      >
+        <ActivityIndicator color={palette.orange} />
+      </Card>
+    )
+  }
+
+  if (state.status === 'error' || state.status === 'done') {
+    const isDone = state.status === 'done'
+    return (
+      <Card raised style={styles.continueCard} contentStyle={styles.continueContent}>
+        <Text style={styles.continueLabel}>{isDone ? 'ぜんぶクリア！' : 'つづきから'}</Text>
+        <Text style={styles.continueTitleSmall}>
+          {isDone ? 'いまあるレッスンは全部終えたにゃ' : 'レッスンを読み込めませんでした'}
+        </Text>
+        <PrimaryButton
+          label="駒塾をひらく"
+          showChevron
+          style={styles.continueButton}
+          onPress={() => router.navigate('/(tabs)/lesson')}
+        />
+      </Card>
+    )
+  }
+
+  const { lesson } = state
+  const pieceType = pieceTypeForLessonTitle(lesson.lessonTitle) ?? 'fu'
+  const progress =
+    lesson.sectionTotalLessons > 0 ? lesson.sectionCompletedLessons / lesson.sectionTotalLessons : 0
+
+  return (
+    <Card raised style={styles.continueCard} contentStyle={styles.continueContent}>
+      <View style={styles.continueHeader}>
+        <View style={styles.pieceBox}>
+          <Image source={getPieceImage(pieceType)} style={styles.pieceImage} resizeMode="contain" />
         </View>
-      </SafeAreaView>
-    </ImageBackground>
+        <View style={styles.continueText}>
+          <Text style={styles.continueLabel}>つづきから</Text>
+          <Text style={styles.continueTitle} numberOfLines={1}>
+            {lesson.lessonTitle}
+          </Text>
+          <Text style={styles.continueMeta} numberOfLines={1}>
+            {lesson.courseTitle} ・ セクション{lesson.sectionNumber}
+          </Text>
+        </View>
+      </View>
+      {/* セクションの中で終えたレッスンの数 */}
+      <View style={styles.progressRow}>
+        <ProgressBar progress={progress} height={12} style={styles.progressBar} />
+        <Text style={styles.progressText}>
+          {lesson.sectionCompletedLessons} / {lesson.sectionTotalLessons}
+        </Text>
+      </View>
+      <PrimaryButton
+        label={
+          lesson.sectionCompletedLessons === 0 && lesson.sectionNumber === 1
+            ? 'はじめる'
+            : 'つづきからはじめる'
+        }
+        showChevron
+        style={styles.continueButton}
+        onPress={() => router.push(`/lesson/${lesson.courseId}/${lesson.lessonId}`)}
+      />
+    </Card>
+  )
+}
+
+/** 詰将棋への行カード */
+function TsumeshogiRow({ summary }: { summary: ReturnType<typeof useTsumeshogiSummary> }) {
+  const router = useRouter()
+  const next = summary?.next ?? null
+
+  const subText = summary
+    ? next
+      ? `つぎは 問題${next.problemNumber} ・ ${summary.solved}/${summary.total} 解いた`
+      : `${summary.solved}/${summary.total} 解いた`
+    : ' '
+
+  const handlePress = () => {
+    if (next) {
+      router.push({ pathname: '/tsumeshogi/[id]', params: { id: next.id } })
+    } else {
+      router.navigate('/(tabs)/tsumeshogi')
+    }
+  }
+
+  return (
+    <Card
+      style={styles.tsumeCard}
+      contentStyle={styles.tsumeContent}
+      onPress={handlePress}
+      accessibilityLabel={`詰将棋 ${HOME_TSUMESHOGI_MOVE_COUNT}手詰め ${subText}`}
+    >
+      <View style={styles.tsumeIconBox}>
+        <Image source={getPieceImage('ou')} style={styles.tsumeIcon} resizeMode="contain" />
+      </View>
+      <View style={styles.tsumeText}>
+        <Text style={styles.tsumeTitle}>詰将棋 {HOME_TSUMESHOGI_MOVE_COUNT}手詰め</Text>
+        <Text style={styles.tsumeSub}>{subText}</Text>
+      </View>
+      <ChevronIcon />
+    </Card>
   )
 }
 
 const styles = StyleSheet.create({
-  backgroundImage: {
+  screen: {
     flex: 1,
+    backgroundColor: palette.cream,
   },
-  container: {
-    flex: 1,
-    paddingHorizontal: 16,
+  content: {
+    paddingBottom: spacing.xxl,
   },
-  // 体力ゲージカード
-  heartsCard: {
-    marginTop: 8,
-    paddingVertical: 16,
+  // 駒猫と吹き出し
+  characterRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 4,
     paddingHorizontal: 20,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
+    height: 128,
   },
-  heartsLabelRow: {
+  character: {
+    width: 110,
+    height: 128,
+  },
+  bubble: {
+    flexShrink: 1,
+    marginBottom: 44,
+  },
+  // つづきから
+  continueCard: {
+    marginHorizontal: spacing.screen,
+  },
+  continueContent: {
+    padding: 18,
+  },
+  continueLoading: {
+    height: 220,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  continueHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  pieceBox: {
+    width: 60,
+    height: 60,
+    borderRadius: 16,
+    backgroundColor: palette.orangeTint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pieceImage: {
+    width: 38,
+    height: 40,
+  },
+  continueText: {
+    flex: 1,
+    minWidth: 0,
+  },
+  continueLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: palette.orangeInk,
+  },
+  continueTitle: {
+    ...typography.title,
+    color: palette.ink,
+  },
+  continueTitleSmall: {
+    ...typography.heading,
+    marginTop: 4,
+    color: palette.ink,
+  },
+  continueMeta: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: palette.inkSub,
+  },
+  progressRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 16,
+  },
+  progressBar: {
+    flex: 1,
+  },
+  progressText: {
+    fontSize: 14,
+    fontWeight: '900',
+    color: palette.ink,
+  },
+  continueButton: {
+    marginTop: 18,
+  },
+  // 週間カード
+  weekCard: {
+    marginTop: 18,
+    marginHorizontal: spacing.screen,
+  },
+  weekCardContent: {
+    paddingTop: 14,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    gap: 12,
+  },
+  weekHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6,
+    alignItems: 'baseline',
+    gap: 8,
   },
-  gaugeBackground: {
-    height: 14,
-    borderRadius: 7,
-    overflow: 'hidden',
-    position: 'relative',
+  weekTitle: {
+    fontSize: 15,
+    fontWeight: '900',
+    color: palette.ink,
   },
-  gaugeFill: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    borderRadius: 7,
+  weekTitleSub: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: palette.inkSub,
   },
-  gaugeTick: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    width: 2,
-    marginLeft: -1,
+  heartsText: {
+    flexShrink: 1,
+    fontSize: 13,
+    fontWeight: '700',
+    color: palette.inkSub,
+    textAlign: 'right',
   },
-  recoveryText: {
-    fontSize: 11,
+  // 詰将棋の行
+  tsumeCard: {
+    marginTop: 14,
+    marginHorizontal: spacing.screen,
   },
-  // ストリークカード
-  streakCard: {
-    marginTop: 12,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
-    overflow: 'hidden',
-  },
-  streakHeader: {
+  tsumeContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingTop: 12,
-    paddingHorizontal: 12,
+    gap: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
   },
-  streakDays: {
-    fontSize: 14,
-    fontWeight: 'bold',
-  },
-  // キャラクター
-  characterArea: {
+  tsumeIconBox: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.small,
+    backgroundColor: palette.orangeTint,
     alignItems: 'center',
-    marginTop: 24,
+    justifyContent: 'center',
   },
-  dialogBox: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    paddingVertical: 14,
-    paddingHorizontal: 20,
-    borderRadius: 12,
-    marginTop: -40,
-    marginHorizontal: 16,
-    borderWidth: 2,
-    borderColor: Colors.palette.orange,
+  tsumeIcon: {
+    width: 28,
+    height: 30,
   },
-  dialogText: {
-    color: Colors.palette.gray800,
-    fontSize: 16,
+  tsumeText: {
+    flex: 1,
+  },
+  tsumeTitle: {
+    fontSize: 15,
+    fontWeight: '900',
+    color: palette.ink,
+  },
+  tsumeSub: {
+    fontSize: 13,
     fontWeight: '500',
-    textAlign: 'center',
-    lineHeight: 22,
-  },
-  characterImage: {
-    width: 320,
-    height: 320,
+    color: palette.inkSub,
   },
 })

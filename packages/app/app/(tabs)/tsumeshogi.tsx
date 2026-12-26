@@ -1,18 +1,45 @@
 import { useFocusEffect, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from 'react-native'
 
+import { ProblemTile, tileStateOf } from '@/components/tsumeshogi/ProblemTile'
+import {
+  Card,
+  Chip,
+  PrimaryButton,
+  ProgressBar,
+  ScreenHeader,
+  Segment,
+  StatusBadge,
+  Text,
+} from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import { spacing } from '@/constants/Theme'
 import {
   type StatusFilter,
   type TsumeshogiProblem,
   type TsumeshogiStatus,
   getTsumeshogiList,
 } from '@/lib/api/tsumeshogi'
+import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
 import { applyStatusUpdatesToCache } from '@/lib/tsumeshogi/cacheUpdater'
 import { setProblemsListCache } from '@/lib/tsumeshogi/problemsCache'
 import { consumeStatusUpdates } from '@/lib/tsumeshogi/statusCache'
+import { type TsumeshogiSummary, useTsumeshogiSummary } from '@/lib/tsumeshogi/useTsumeshogiSummary'
+
+const characterImage = require('@/assets/images/character/sitting.png')
+
+/** タイルの列の数と間隔 */
+const TILE_COLUMNS = 4
+const TILE_GAP = 10
 
 /** 手数のオプション */
 const MOVES_OPTIONS = [3, 5, 7] as const
@@ -33,26 +60,16 @@ const STATUS_LABELS: Record<TsumeshogiStatus, string> = {
 }
 
 const STATUS_FILTER_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: 'すべて' },
   { value: 'unsolved', label: STATUS_LABELS.unsolved },
   { value: 'in_progress', label: STATUS_LABELS.in_progress },
   { value: 'solved', label: STATUS_LABELS.solved },
-  { value: 'all', label: 'すべて' },
 ]
 
-/** ステータスに応じた背景色を取得 */
-function getStatusBackgroundColor(
-  status: TsumeshogiStatus,
-  colors: ReturnType<typeof useTheme>['colors'],
-) {
-  switch (status) {
-    case 'solved':
-      return colors.gamification.success
-    case 'in_progress':
-      return colors.gamification.streak
-    default:
-      return colors.border // グレー
-  }
-}
+const MOVES_SEGMENT_OPTIONS = MOVES_OPTIONS.map((moves) => ({
+  value: moves,
+  label: MOVES_LABELS[moves],
+}))
 
 /** キャッシュ構造（カーソルベースページネーション対応） */
 interface ProblemsCache {
@@ -71,9 +88,13 @@ const LOAD_MORE_DEBOUNCE_MS = 500
 
 export default function TsumeshogiScreen() {
   const { colors } = useTheme()
+  const { width } = useWindowDimensions()
+  const tileWidth = (width - spacing.screen * 2 - TILE_GAP * (TILE_COLUMNS - 1)) / TILE_COLUMNS
+  const streakInfo = useWeeklyStreak()
   const router = useRouter()
   const [selectedMoves, setSelectedMoves] = useState<MovesOption>(3)
   const [selectedStatus, setSelectedStatus] = useState<StatusFilter>('all')
+  const summary = useTsumeshogiSummary(selectedMoves)
 
   // {moveCount}-{status}ごとのキャッシュ
   const [cache, setCache] = useState<Partial<Record<CacheKey, ProblemsCache>>>({})
@@ -214,129 +235,150 @@ export default function TsumeshogiScreen() {
     })
   }
 
-  return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.background.secondary }]}
-      edges={[]}
-    >
-      {/* 手数タブ */}
-      <View style={[styles.tabContainer, { borderBottomColor: colors.border }]}>
-        {MOVES_OPTIONS.map((moves) => (
-          <TouchableOpacity
-            key={moves}
-            style={[
-              styles.tab,
-              selectedMoves === moves && [
-                styles.tabSelected,
-                { borderBottomColor: colors.button.primary },
-              ],
-            ]}
-            onPress={() => setSelectedMoves(moves)}
-          >
-            <Text
-              style={[
-                styles.tabText,
-                { color: selectedMoves === moves ? colors.button.primary : colors.text.secondary },
-              ]}
-            >
-              {MOVES_LABELS[moves]}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      {/* ステータスフィルタボタン */}
+  const header = (
+    <>
+      <ProgressCard
+        moveLabel={MOVES_LABELS[selectedMoves]}
+        summary={summary}
+        onStart={(problem) => handleProblemPress(problem)}
+      />
       <View style={styles.statusFilterContainer}>
         {STATUS_FILTER_OPTIONS.map((option) => (
-          <TouchableOpacity
+          <Chip
             key={option.value}
-            style={[
-              styles.statusButton,
-              selectedStatus === option.value
-                ? { backgroundColor: colors.button.primary, borderColor: colors.button.primary }
-                : { backgroundColor: colors.card.background, borderColor: colors.border },
-            ]}
+            label={option.label}
+            selected={selectedStatus === option.value}
             onPress={() => setSelectedStatus(option.value)}
-          >
-            <Text
-              style={[
-                styles.statusButtonText,
-                { color: selectedStatus === option.value ? '#FFFFFF' : colors.text.secondary },
-              ]}
-            >
-              {option.label}
-            </Text>
-          </TouchableOpacity>
+          />
         ))}
       </View>
+    </>
+  )
 
-      {/* 問題リスト */}
-      {isLoading && !currentCache ? (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color={colors.button.primary} />
-        </View>
-      ) : error && !currentCache ? (
-        <View style={styles.centerContainer}>
-          <Text style={[styles.errorText, { color: colors.text.secondary }]}>{error}</Text>
-          <TouchableOpacity
-            style={[styles.retryButton, { backgroundColor: colors.button.primary }]}
-            onPress={handleRetry}
-          >
-            <Text style={[styles.retryButtonText, { color: '#FFFFFF' }]}>再試行</Text>
-          </TouchableOpacity>
-        </View>
-      ) : (
-        <FlatList
-          key={cacheKey}
-          data={problems}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item: problem }) => (
-            <TouchableOpacity
-              style={[styles.card, { backgroundColor: colors.card.background }]}
-              onPress={() => handleProblemPress(problem)}
-              activeOpacity={0.7}
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
+      <ScreenHeader
+        title="詰将棋"
+        right={<StatusBadge kind="streak" value={streakInfo.currentStreak} />}
+      />
+
+      {/* 手数 */}
+      <Segment
+        options={MOVES_SEGMENT_OPTIONS}
+        value={selectedMoves}
+        onChange={setSelectedMoves}
+        style={styles.segment}
+      />
+
+      {/* 進み具合のカード・状態のチップ・問題のタイル */}
+      <FlatList
+        key={cacheKey}
+        data={currentCache ? problems : []}
+        keyExtractor={(item) => item.id}
+        numColumns={TILE_COLUMNS}
+        columnWrapperStyle={styles.tileRow}
+        ListHeaderComponent={header}
+        renderItem={({ item: problem }) => (
+          <ProblemTile
+            number={problem.problemNumber}
+            state={tileStateOf(problem.status, problem.id === summary?.next?.id)}
+            width={tileWidth}
+            onPress={() => handleProblemPress(problem)}
+          />
+        )}
+        contentContainerStyle={styles.listContent}
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          isLoading && !currentCache ? (
+            <ActivityIndicator
+              style={styles.listMessage}
+              size="large"
+              color={colors.button.primary}
+            />
+          ) : error && !currentCache ? (
+            <View style={[styles.listMessage, styles.errorContainer]}>
+              <Text style={[styles.messageText, { color: colors.text.secondary }]}>{error}</Text>
+              <PrimaryButton
+                label="再試行"
+                size="small"
+                onPress={handleRetry}
+                style={styles.retryButton}
+              />
+            </View>
+          ) : (
+            <Text
+              style={[styles.listMessage, styles.messageText, { color: colors.text.secondary }]}
             >
-              <Text style={[styles.cardTitle, { color: colors.text.primary }]}>
-                問題 {problem.problemNumber}
-              </Text>
-              <View
-                style={[
-                  styles.statusBadge,
-                  { backgroundColor: getStatusBackgroundColor(problem.status, colors) },
-                ]}
-              >
-                <Text style={[styles.statusBadgeText, { color: colors.text.inverse }]}>
-                  {STATUS_LABELS[problem.status]}
-                </Text>
-              </View>
-            </TouchableOpacity>
-          )}
-          contentContainerStyle={styles.listContent}
-          onEndReached={loadMore}
-          onEndReachedThreshold={0.5}
-          ListEmptyComponent={
-            <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
               該当する問題がありません
             </Text>
-          }
-          ListFooterComponent={
-            isLoadingMore ? (
-              <ActivityIndicator
-                style={styles.loadingMore}
-                size="small"
-                color={colors.button.primary}
-              />
-            ) : loadMoreError ? (
-              <TouchableOpacity style={styles.loadMoreRetry} onPress={loadMore}>
-                <Text style={[styles.loadMoreRetryText, { color: colors.text.secondary }]}>
-                  読み込みに失敗しました。タップして再試行
-                </Text>
-              </TouchableOpacity>
-            ) : undefined
-          }
+          )
+        }
+        ListFooterComponent={
+          isLoadingMore ? (
+            <ActivityIndicator
+              style={styles.loadingMore}
+              size="small"
+              color={colors.button.primary}
+            />
+          ) : loadMoreError ? (
+            <TouchableOpacity style={styles.loadMoreRetry} onPress={loadMore}>
+              <Text style={[styles.loadMoreRetryText, { color: colors.text.secondary }]}>
+                読み込みに失敗しました。タップして再試行
+              </Text>
+            </TouchableOpacity>
+          ) : undefined
+        }
+      />
+    </View>
+  )
+}
+
+/** 進み具合のカード: 駒猫 ＋「3手詰め」「11 / 30 解いた」＋ 進捗バー ＋「問題13 にちょうせん」 */
+function ProgressCard({
+  moveLabel,
+  summary,
+  onStart,
+}: {
+  moveLabel: string
+  summary: TsumeshogiSummary | null
+  onStart: (problem: TsumeshogiProblem) => void
+}) {
+  const { colors } = useTheme()
+  const next = summary?.next ?? null
+  const allSolved = summary !== null && summary.total > 0 && summary.solved >= summary.total
+  return (
+    <Card raised style={styles.progressCard} contentStyle={styles.progressCardContent}>
+      <Image source={characterImage} style={styles.progressCharacter} resizeMode="contain" />
+      <View style={styles.progressBody}>
+        <View style={styles.progressTitleRow}>
+          <Text style={styles.progressTitle}>{moveLabel}</Text>
+          <Text style={[styles.progressCount, { color: colors.text.secondary }]}>
+            {summary ? `${summary.solved} / ${summary.total} 解いた` : ' '}
+          </Text>
+        </View>
+        <ProgressBar
+          progress={summary && summary.total > 0 ? summary.solved / summary.total : 0}
+          height={10}
+          style={styles.progressBar}
         />
-      )}
-    </SafeAreaView>
+        {next ? (
+          <PrimaryButton
+            label={`問題${next.problemNumber} にちょうせん`}
+            size="small"
+            onPress={() => onStart(next)}
+            style={styles.progressButton}
+          />
+        ) : allSolved ? (
+          <Text style={[styles.progressDone, { color: colors.text.secondary }]}>
+            ぜんぶ解いたにゃ！
+          </Text>
+        ) : (
+          <View style={styles.progressButtonPlaceholder} />
+        )}
+      </View>
+    </Card>
   )
 }
 
@@ -344,49 +386,82 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  tabContainer: {
+  segment: {
+    marginHorizontal: spacing.screen,
+    marginTop: 4,
+  },
+  progressCard: {
+    marginTop: 14,
+  },
+  progressCardContent: {
     flexDirection: 'row',
-    borderBottomWidth: 1,
-  },
-  tab: {
-    flex: 1,
-    paddingVertical: 12,
     alignItems: 'center',
+    gap: 12,
+    padding: 16,
   },
-  tabSelected: {
-    borderBottomWidth: 2,
+  progressCharacter: {
+    width: 72,
+    height: 84,
   },
-  tabText: {
+  progressBody: {
+    flex: 1,
+  },
+  progressTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  progressTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '900',
+  },
+  progressCount: {
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  progressBar: {
+    marginTop: 10,
+  },
+  progressButton: {
+    marginTop: 12,
+  },
+  progressButtonPlaceholder: {
+    height: 46 + 12,
+  },
+  progressDone: {
+    marginTop: 12,
+    fontSize: 14,
+    fontWeight: '700',
   },
   statusFilterContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    flexWrap: 'wrap',
+    paddingTop: 18,
+    // 下はリストの gap（10）と合わせて 14
+    paddingBottom: 4,
     gap: 8,
   },
-  statusButton: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    borderWidth: 1,
-  },
-  statusButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
   listContent: {
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-    gap: 12,
+    paddingHorizontal: spacing.screen,
+    paddingBottom: spacing.lg,
+    gap: TILE_GAP,
   },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
+  tileRow: {
+    gap: TILE_GAP,
+  },
+  listMessage: {
+    marginTop: 24,
+  },
+  errorContainer: {
     alignItems: 'center',
     gap: 16,
+  },
+  messageText: {
+    textAlign: 'center',
+  },
+  retryButton: {
+    minWidth: 160,
   },
   loadingMore: {
     paddingVertical: 16,
@@ -398,46 +473,5 @@ const styles = StyleSheet.create({
   loadMoreRetryText: {
     fontSize: 14,
     textAlign: 'center',
-  },
-  errorText: {
-    textAlign: 'center',
-  },
-  retryButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  retryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  emptyText: {
-    textAlign: 'center',
-    marginTop: 24,
-  },
-  card: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  statusBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  statusBadgeText: {
-    fontSize: 13,
-    fontWeight: '600',
   },
 })

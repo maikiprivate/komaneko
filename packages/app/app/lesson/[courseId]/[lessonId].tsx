@@ -4,13 +4,13 @@
  * 問題を順番に解いていくレッスン形式の学習画面
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
+import { CloseIcon, HeartIcon } from '@/components/icons/AppIcons'
+import { SegmentedProgress, Text } from '@/components/ui'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   useWindowDimensions,
@@ -26,25 +26,16 @@ import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
-import {
-  type LessonCompletionData,
-  useLessonGame,
-} from '@/hooks/useLessonGame'
-import { getLesson, recordLesson, type LessonData, type ProblemData } from '@/lib/api/lesson'
+import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
+import { type LessonData, type ProblemData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
-import {
-  checkHeartsAvailable,
-  hasEnoughHearts,
-} from '@/lib/hearts/checkHeartsAvailable'
+import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { parseSfenMove } from '@/lib/lesson/moveJudge'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Perspective } from '@/lib/shogi/types'
-import {
-  getTodayDateString,
-  saveStreakFromApi,
-} from '@/lib/streak/streakStorage'
-import type { SequenceLesson, SequenceProblem, SequenceMove } from '@/mocks/lessonData'
+import { getTodayDateString, saveStreakFromApi } from '@/lib/streak/streakStorage'
+import type { SequenceLesson, SequenceMove, SequenceProblem } from '@/mocks/lessonData'
 
 /**
  * API の ProblemData を useLessonGame が期待する SequenceProblem 形式に変換
@@ -69,7 +60,7 @@ function convertApiProblemToSequenceProblem(problem: ProblemData): SequenceProbl
         if (!parsed && __DEV__) {
           console.warn(
             `[convertApiProblemToSequenceProblem] Failed to parse move "${moveStr}" ` +
-            `in problem ${problem.id}, variation ${varIndex}, move ${moveIndex}`
+              `in problem ${problem.id}, variation ${varIndex}, move ${moveIndex}`,
           )
         }
         return parsed
@@ -80,7 +71,9 @@ function convertApiProblemToSequenceProblem(problem: ProblemData): SequenceProbl
 
   if (correctSequences.length === 0) {
     if (__DEV__) {
-      console.warn(`[convertApiProblemToSequenceProblem] Problem ${problem.id} has no valid sequences after parsing`)
+      console.warn(
+        `[convertApiProblemToSequenceProblem] Problem ${problem.id} has no valid sequences after parsing`,
+      )
     }
     return null
   }
@@ -138,7 +131,12 @@ export default function LessonPlayScreen() {
   }, [incorrectIds])
 
   // ハート管理
-  const { hearts, isLoading: heartsLoading, error: heartsError, updateFromConsumeResponse } = useHearts()
+  const {
+    hearts,
+    isLoading: heartsLoading,
+    error: heartsError,
+    updateFromConsumeResponse,
+  } = useHearts()
 
   // レッスンデータの状態
   const [lessonData, setLessonData] = useState<LessonData | null>(null)
@@ -187,9 +185,7 @@ export default function LessonPlayScreen() {
 
     // 復習モードで復習対象IDがある場合はフィルタリング
     if (isReviewMode && reviewProblemIds) {
-      const filteredProblems = converted.problems.filter((p) =>
-        reviewProblemIds.has(p.id)
-      )
+      const filteredProblems = converted.problems.filter((p) => reviewProblemIds.has(p.id))
       if (filteredProblems.length === 0) {
         return { lesson: undefined, hasNoReviewProblems: true }
       }
@@ -302,7 +298,7 @@ export default function LessonPlayScreen() {
         return false
       }
     },
-    [lessonId, courseId, isReviewMode, updateFromConsumeResponse]
+    [lessonId, courseId, isReviewMode, updateFromConsumeResponse],
   )
 
   /**
@@ -318,16 +314,8 @@ export default function LessonPlayScreen() {
   // ローディング中
   if (isLoading) {
     return (
-      <View
-        style={[
-          styles.container,
-          styles.centerContent,
-          { backgroundColor: palette.gameBackground },
-        ]}
-      >
-        <Text style={[styles.loadingText, { color: colors.text.secondary }]}>
-          読み込み中...
-        </Text>
+      <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
+        <Text style={[styles.loadingText, { color: colors.text.secondary }]}>読み込み中...</Text>
       </View>
     )
   }
@@ -335,10 +323,10 @@ export default function LessonPlayScreen() {
   // エラー発生時
   if (error) {
     return (
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-            <FontAwesome name="times" size={24} color={colors.text.secondary} />
+            <CloseIcon />
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer}>
@@ -358,16 +346,14 @@ export default function LessonPlayScreen() {
       : 'レッスンが見つかりません'
 
     return (
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-            <FontAwesome name="times" size={24} color={colors.text.secondary} />
+            <CloseIcon />
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer}>
-          <Text style={[styles.errorText, { color: colors.text.primary }]}>
-            {notFoundMessage}
-          </Text>
+          <Text style={[styles.errorText, { color: colors.text.primary }]}>{notFoundMessage}</Text>
         </View>
       </View>
     )
@@ -384,7 +370,7 @@ export default function LessonPlayScreen() {
   const { top: topStand, bottom: bottomStand } = getPieceStandOrder(
     game.board.state.capturedPieces.sente,
     game.board.state.capturedPieces.gote,
-    perspective
+    perspective,
   )
 
   return (
@@ -394,35 +380,34 @@ export default function LessonPlayScreen() {
           headerShown: false,
         }}
       />
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         {/* ヘッダー */}
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-            <FontAwesome name="times" size={24} color={colors.text.secondary} />
+            <CloseIcon />
           </TouchableOpacity>
           <View style={styles.progressContainer}>
+            <SegmentedProgress
+              total={game.problem.total}
+              completed={game.problem.index}
+              style={styles.progressBar}
+            />
             <View
-              style={[styles.progressBar, { backgroundColor: colors.background.primary }]}
+              style={styles.hearts}
+              accessible
+              accessibilityLabel={`ハート ${hearts?.current ?? '-'}`}
             >
-              <View
-                style={[
-                  styles.progressFill,
-                  {
-                    width: `${game.problem.progressPercent}%`,
-                    backgroundColor: palette.orange,
-                  },
-                ]}
-              />
+              <HeartIcon size={20} />
+              <Text style={styles.heartsText}>{hearts?.current ?? '-'}</Text>
             </View>
-            <Text style={[styles.progressText, { color: colors.text.secondary }]}>
-              {game.problem.index + 1}/{game.problem.total}
-            </Text>
           </View>
         </View>
 
         {/* 駒猫の指示 */}
         <View style={styles.commentArea}>
           <KomanekoComment
+            variant="peek"
+            label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
             message={
               game.isOpponentThinking
                 ? getDialogueMessage('lesson_opponent')
@@ -448,12 +433,12 @@ export default function LessonPlayScreen() {
               selectedPosition={game.board.selectedPosition}
               possibleMoves={game.board.possibleMoves}
               hintHighlight={game.hint.highlight}
-              lastMove={game.solutionPlayback.lastMove}
+              lastMove={game.board.lastMove ?? game.solutionPlayback.lastMove}
             />
             <PieceStand
               pieces={bottomStand.pieces}
               isOpponent={bottomStand.isOpponent}
-              label={bottomStand.label}
+              label="あなた"
               width={boardWidth}
               onPiecePress={game.board.onCapturedPress}
               selectedPiece={game.board.selectedCaptured}
@@ -482,6 +467,8 @@ export default function LessonPlayScreen() {
           explanation={game.explanation.text}
           onNext={game.explanation.onDismiss}
           isLastProblem={game.explanation.isLastProblem}
+          progress={{ current: game.problem.index + 1, total: game.problem.total }}
+          pieceType={game.explanation.pieceType}
         />
 
         {/* フッター */}
@@ -491,12 +478,7 @@ export default function LessonPlayScreen() {
           onSolution={game.footer.onSolution}
           disabled={game.footer.disabled}
         />
-        <View
-          style={[
-            styles.homeIndicatorArea,
-            { backgroundColor: colors.background.primary, height: insets.bottom },
-          ]}
-        />
+        <View style={{ height: insets.bottom }} />
       </View>
     </>
   )
@@ -509,12 +491,15 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    gap: 12,
+    minHeight: 56,
+    paddingHorizontal: 12,
+    gap: 8,
   },
   closeButton: {
-    padding: 8,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   progressContainer: {
     flex: 1,
@@ -524,21 +509,22 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     flex: 1,
-    height: 8,
-    borderRadius: 4,
-    overflow: 'hidden',
   },
-  progressFill: {
-    height: '100%',
-    borderRadius: 4,
+  hearts: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minWidth: 40,
+    justifyContent: 'flex-end',
+    paddingRight: 4,
   },
-  progressText: {
-    fontSize: 14,
-    fontWeight: '600',
-    minWidth: 32,
+  heartsText: {
+    fontSize: 16,
+    fontWeight: '900',
   },
   commentArea: {
-    paddingVertical: 8,
+    paddingTop: 18,
+    paddingBottom: 8,
   },
   boardSection: {
     position: 'relative',
@@ -549,9 +535,6 @@ const styles = StyleSheet.create({
   },
   spacer: {
     flex: 1,
-  },
-  homeIndicatorArea: {
-    // height is set dynamically using insets.bottom
   },
   errorContainer: {
     flex: 1,
