@@ -122,6 +122,20 @@ function RootLayoutNav() {
           name="tsumeshogi/[id]"
           options={{ ...stackHeaderOptions, headerShown: true, title: '詰将棋' }}
         />
+        <Stack.Screen
+          name="vs-cpu/index"
+          options={{ ...stackHeaderOptions, headerShown: true, title: 'ねこと対局' }}
+        />
+        <Stack.Screen
+          name="vs-cpu/play"
+          options={{
+            ...stackHeaderOptions,
+            headerShown: true,
+            title: 'ねこと対局',
+            // 対局中にスワイプで戻って対局が消えないように
+            gestureEnabled: false,
+          }}
+        />
         <Stack.Screen name="lesson/[courseId]/index" options={{ headerShown: false }} />
         <Stack.Screen
           name="lesson/[courseId]/[lessonId]"

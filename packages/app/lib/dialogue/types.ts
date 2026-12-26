@@ -20,6 +20,15 @@ export type DialogueCategory =
   | 'lesson_wrong'
   | 'lesson_complete'
   | 'lesson_opponent'
+  // ねこと対局
+  | 'game_start'
+  | 'game_thinking'
+  | 'game_player_check'
+  | 'game_cpu_check'
+  | 'game_win'
+  | 'game_lose'
+  | 'game_draw'
+  | 'game_undo'
   // ストリーク
   | 'streak_continue'
   | 'streak_milestone'

@@ -2,7 +2,7 @@
  * ホーム画面
  *
  * 上から: ヘッダー（ロゴ・連続日数・体力・設定）/ 駒猫と吹き出し /
- * 「つづきから」カード（主ボタンはこの画面でこれだけ）/ 週間カード / 詰将棋への行
+ * 「つづきから」カード（主ボタンはこの画面でこれだけ）/ 週間カード / 詰将棋への行 / ねこと対局への行
  */
 
 import { useRouter } from 'expo-router'
@@ -117,6 +117,9 @@ export default function HomeScreen() {
 
         {/* 詰将棋への行（仮: 「今日の1問」の仕組みはまだなく、3手詰めのつぎの問題へ進む） */}
         <TsumeshogiRow summary={tsumeshogi} />
+
+        {/* ねこと対局（CPU 対局） */}
+        <VsCpuRow />
       </ScrollView>
 
       <SettingsModal visible={isSettingsVisible} onClose={() => setIsSettingsVisible(false)} />
@@ -232,6 +235,28 @@ function TsumeshogiRow({ summary }: { summary: ReturnType<typeof useTsumeshogiSu
       <View style={styles.tsumeText}>
         <Text style={styles.tsumeTitle}>詰将棋 {HOME_TSUMESHOGI_MOVE_COUNT}手詰め</Text>
         <Text style={styles.tsumeSub}>{subText}</Text>
+      </View>
+      <ChevronIcon />
+    </Card>
+  )
+}
+
+/** ねこと対局への行カード */
+function VsCpuRow() {
+  const router = useRouter()
+  return (
+    <Card
+      style={styles.tsumeCard}
+      contentStyle={styles.tsumeContent}
+      onPress={() => router.push('/vs-cpu')}
+      accessibilityLabel="ねこと対局"
+    >
+      <View style={styles.tsumeIconBox}>
+        <Image source={characterSitting} style={styles.vsCpuIcon} resizeMode="contain" />
+      </View>
+      <View style={styles.tsumeText}>
+        <Text style={styles.tsumeTitle}>ねこと対局</Text>
+        <Text style={styles.tsumeSub}>強さを選んで1局 ・ ハートは使わない</Text>
       </View>
       <ChevronIcon />
     </Card>
@@ -388,6 +413,10 @@ const styles = StyleSheet.create({
   tsumeIcon: {
     width: 28,
     height: 30,
+  },
+  vsCpuIcon: {
+    width: 36,
+    height: 40,
   },
   tsumeText: {
     flex: 1,
