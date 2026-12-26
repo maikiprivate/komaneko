@@ -3,12 +3,14 @@
  *
  *   pnpm exec tsx scripts/lesson-autogen/stats.ts --from 1 --to 1000                    # 金の動き
  *   pnpm exec tsx scripts/lesson-autogen/stats.ts --from 1 --to 1000 --course advanced  # 手筋と囲い
+ *   pnpm exec tsx scripts/lesson-autogen/stats.ts --from 1 --to 1000 --course minimum   # 最小コース
  */
 
 import { parseArgs } from 'node:util'
 import { type GeneratedProblem, generateCourse, generateLesson } from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
+import { minimumCourse } from './patterns/minimum'
 import { createRng } from './rng'
 import { validateExport } from './validate'
 
@@ -27,8 +29,9 @@ const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 
 /** 1シード分を生成し、[問題の見出し, 問題] の並びと検証エラーを返す */
 function run(seed: number): { rows: [string, GeneratedProblem][]; errors: string[] } {
-  if (values.course === 'advanced') {
-    const { data, lessons } = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
+  if (values.course === 'advanced' || values.course === 'minimum') {
+    const course = values.course === 'advanced' ? advancedCourse : minimumCourse
+    const { data, lessons } = generateCourse(course, createRng(seed), EXPORTED_AT)
     return {
       rows: lessons.flatMap((l) =>
         l.problems.map((p, i) => [`${l.lessonTitle} 問${i + 1}`, p] as [string, GeneratedProblem]),

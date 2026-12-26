@@ -3,6 +3,10 @@
  *
  *   pnpm exec tsx scripts/lesson-autogen/render-viewer.ts --seed 42
  *
+ *   pnpm exec tsx scripts/lesson-autogen/render-viewer.ts --seed 42 --course minimum --out scripts/lesson-autogen/output/viewer-minimum
+ *
+ * --course: all（既定。最小コース＋試作2コース）/ minimum（最小コースだけ）/ poc（試作2コースだけ）
+ *
  * 出力（scripts/lesson-autogen/output/viewer/）:
  *   index.html        … 全問題を1枚で見られる HTML（外部読み込みなし。駒の画像は埋め込み）
  *   png/*.png         … 問題ごとの盤面図（Google Chrome のヘッドレスモードで index.html と同じ盤面を撮る）
@@ -23,6 +27,7 @@ import { PIECE_NAMES } from '../../src/lib/shogi/types'
 import { type BoardMarks, type GeneratedProblem, generateCourse, generateLesson } from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
+import { minimumCourse } from './patterns/minimum'
 import { describeSequence } from './report'
 import { createRng } from './rng'
 
@@ -32,6 +37,7 @@ const { values } = parseArgs({
     seed: { type: 'string', default: '42' },
     out: { type: 'string', default: 'scripts/lesson-autogen/output/viewer' },
     'no-png': { type: 'boolean', default: false },
+    course: { type: 'string', default: 'all' },
   },
 })
 const seed = Number(values.seed)
@@ -54,7 +60,23 @@ interface ViewProblem {
 }
 
 const problems: ViewProblem[] = []
-{
+if (values.course === 'all' || values.course === 'minimum') {
+  const { lessons } = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
+  lessons.forEach((l, li) =>
+    l.problems.forEach((p, i) =>
+      problems.push({
+        key: `min${String(li + 1).padStart(2, '0')}-${i + 1}`,
+        course: minimumCourse.courseTitle,
+        section: l.sectionTitle,
+        lesson: l.lessonTitle,
+        order: i + 1,
+        description: l.patterns[i].description,
+        problem: p,
+      }),
+    ),
+  )
+}
+if (values.course === 'all' || values.course === 'poc') {
   const { problems: kin } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
   kin.forEach((p, i) =>
     problems.push({
@@ -271,10 +293,10 @@ function pageHtml(): string {
     .join('')
   return `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>駒塾 自動生成レッスン（試作）問題一覧</title><style>${CSS}
+<title>駒塾 自動生成レッスン 問題一覧</title><style>${CSS}
 ${PIECE_CSS}</style></head>
 <body><main>
-<h1>駒塾 自動生成レッスン（試作）問題一覧</h1>
+<h1>駒塾 自動生成レッスン 問題一覧</h1>
 <p class="muted">seed=${seed} で生成した全${problems.length}問。盤面・正解・解説はすべて生成スクリプトが計算したもの（手では書いていない）。</p>
 ${LEGEND}
 <nav>${nav}</nav>

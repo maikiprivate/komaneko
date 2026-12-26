@@ -10,6 +10,8 @@
  *   <out>/kin-lesson.md         … 盤面図・指示文・正解手のレポート
  *   <out>/advanced-lesson.json  … 「手筋と囲い」（手筋3レッスン・囲い2レッスン）
  *   <out>/advanced-lesson.md
+ *   <out>/minimum-course.json   … 最小コース「駒の動かし方」（14レッスン・49問）
+ *   <out>/minimum-course.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -18,6 +20,7 @@ import { parseArgs } from 'node:util'
 import { generateCourse, generateLesson } from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
+import { minimumCourse } from './patterns/minimum'
 import { renderCourseReport, renderReport } from './report'
 import { createRng } from './rng'
 import { validateExport } from './validate'
@@ -41,8 +44,13 @@ if (!Number.isInteger(seed)) {
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
 const advanced = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
+const minimum = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
 
-const errors = [...validateExport(data), ...validateExport(advanced.data)]
+const errors = [
+  ...validateExport(data),
+  ...validateExport(advanced.data),
+  ...validateExport(minimum.data),
+]
 if (errors.length > 0) {
   console.error('検証エラー:')
   for (const e of errors) console.error(`  - ${e}`)
@@ -59,13 +67,19 @@ writeFileSync(
   renderCourseReport(advancedCourse, advanced.lessons, seed),
 )
 
+writeFileSync(join(outDir, 'minimum-course.json'), `${JSON.stringify(minimum.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'minimum-course.md'),
+  renderCourseReport(minimumCourse, minimum.lessons, seed),
+)
+
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {
   console.log(
     `  金の動き 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
   )
 }
-for (const lesson of advanced.lessons) {
+for (const lesson of [...advanced.lessons, ...minimum.lessons]) {
   for (const [i, p] of lesson.problems.entries()) {
     console.log(
       `  ${lesson.lessonTitle} 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,

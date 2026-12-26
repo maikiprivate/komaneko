@@ -25,10 +25,15 @@ export interface Placement {
   pos: Position
 }
 
-/** 配置から盤面を作る（先手番。持ち駒は先手の分だけ指定できる） */
-export function buildState(placements: Placement[], hand: CapturedPieces = {}): BoardState {
+/** 配置から盤面を作る（先手番） */
+export function buildState(
+  placements: Placement[],
+  hand: CapturedPieces = {},
+  goteHand: CapturedPieces = {},
+): BoardState {
   const state = createEmptyBoardState()
   state.capturedPieces.sente = { ...hand }
+  state.capturedPieces.gote = { ...goteHand }
   for (const p of placements) {
     if (state.board[p.pos.row][p.pos.col]) {
       throw new Error(`同じマスに2つ駒を置こうとした: ${squareName(p.pos)}`)
@@ -81,6 +86,25 @@ export function hasDeadPiece(placements: Placement[]): boolean {
   })
 }
 
+/** 同じ筋に同じ持ち主の歩が2枚ある（二歩の局面）か */
+export function hasDoublePawn(placements: Placement[]): boolean {
+  const seen = new Set<string>()
+  for (const { type, owner, pos } of placements) {
+    if (type !== 'fu') continue
+    const key = `${owner}:${pos.col}`
+    if (seen.has(key)) return true
+    seen.add(key)
+  }
+  return false
+}
+
+/** 盤面図で成駒を1文字で区別する（KIF と同じ略字） */
+const BOARD_CHAR: Partial<Record<PieceType, string>> = {
+  narikyo: '杏',
+  narikei: '圭',
+  narigin: '全',
+}
+
 /**
  * 盤面図（KIF風）を文字列で返す
  * marks に入れたマス（正解の移動先）は、空マスなら "◎"、駒があれば先頭を "*" にする（取る手）
@@ -98,7 +122,7 @@ export function renderBoard(state: BoardState, marks: Position[] = []): string {
         line += marked ? ' ◎' : ' ・'
       } else {
         const prefix = marked ? '*' : piece.owner === 'gote' ? 'v' : ' '
-        line += `${prefix}${PIECE_NAMES[piece.type].slice(-1)}`
+        line += `${prefix}${BOARD_CHAR[piece.type] ?? PIECE_NAMES[piece.type].slice(-1)}`
       }
     }
     line += `|${RANK_KANJI[row]}`

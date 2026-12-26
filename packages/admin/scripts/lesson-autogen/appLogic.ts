@@ -8,6 +8,9 @@
 
 import * as judgeNs from '../../../app/lib/lesson/moveJudge'
 import * as moveGenNs from '../../../app/lib/shogi/moveGenerator'
+import * as pieceValueNs from '../../../app/lib/shogi/pieceValue'
+import * as rulesNs from '../../../app/lib/shogi/rules'
+import * as sfenNs from '../../../app/lib/shogi/sfen'
 
 function unwrap<T extends object>(ns: T, key: string): T {
   return key in ns ? ns : (ns as unknown as { default: T }).default
@@ -28,3 +31,17 @@ export const appGetPromotionOptions = moveGen.getPromotionOptions
 /** アプリの盤面で手を指したときの盤面の更新（駒を取ると持ち駒に入る） */
 export const appMakeMove = moveGen.makeMove
 export const appMakeDrop = moveGen.makeDrop
+
+// 最小コースのテストで、アプリ側のルール（王手・詰み・合法手）を「生成とは別の実装」として使う
+
+const rules = unwrap(rulesNs, 'getAllLegalMoves')
+const sfen = unwrap(sfenNs, 'parseSfen')
+const pieceValue = unwrap(pieceValueNs, 'PIECE_VALUES')
+
+/** アプリのレッスン画面が問題の SFEN を読むときのパーサー */
+export const appParseSfen = sfen.parseSfen
+export const appGetAllLegalMoves = rules.getAllLegalMoves
+export const appIsCheck = rules.isCheck
+export const appIsCheckmate = rules.isCheckmate
+export const appIsDropPawnMate = rules.isDropPawnMate
+export const appPieceValues = pieceValue.PIECE_VALUES

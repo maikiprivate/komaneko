@@ -11,8 +11,18 @@
  * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
  */
 
+import { isCheck } from '../../src/lib/shogi/rules'
 import type { BoardState, CapturedPieces, Move, Position } from '../../src/lib/shogi/types'
-import { type Placement, buildState, hasDeadPiece, legalMoves, renderBoard, toSfen } from './board'
+import {
+  type Placement,
+  buildState,
+  hasDeadPiece,
+  hasDoublePawn,
+  inBoard,
+  legalMoves,
+  renderBoard,
+  toSfen,
+} from './board'
 import type { Rng } from './rng'
 
 /** 合法手1つ（Move と SFEN文字列） */
@@ -42,6 +52,8 @@ export interface Sampled {
   subject: Position
   /** 先手の持ち駒（打つ型で使う） */
   hand?: CapturedPieces
+  /** 後手の持ち駒（1手詰めで使う。合い駒に関わる） */
+  goteHand?: CapturedPieces
   /** 型固有の情報（目標マスなど） */
   params?: Record<string, unknown>
 }
@@ -116,8 +128,9 @@ export function buildContext(
   placements: Placement[],
   subject: Position,
   hand: CapturedPieces = {},
+  goteHand: CapturedPieces = {},
 ): PatternContext {
-  const state = buildState(placements, hand)
+  const state = buildState(placements, hand, goteHand)
   const legal = legalMoves(state, 'sente')
   const subjectMoves = legal.filter(
     (m) =>
@@ -140,9 +153,13 @@ export function generateProblem(
   }
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const { placements, subject, hand = {}, params = {} } = pattern.sample(rng)
+    const { placements, subject, hand = {}, goteHand = {}, params = {} } = pattern.sample(rng)
 
     // 共通チェック
+    if (placements.some((p) => !inBoard(p.pos))) {
+      reject('盤の外に駒を置こうとした')
+      continue
+    }
     const keys = placements.map((p) => `${p.pos.row},${p.pos.col}`)
     if (new Set(keys).size !== keys.length) {
       reject('同じマスに駒が重なった')
@@ -152,13 +169,28 @@ export function generateProblem(
       reject('行き場のない駒がある')
       continue
     }
+    if (hasDoublePawn(placements)) {
+      reject('同じ筋に歩が2枚ある（二歩）')
+      continue
+    }
+    const kings = (owner: string) =>
+      placements.filter((p) => p.type === 'ou' && p.owner === owner).length
+    if (kings('sente') > 1 || kings('gote') > 1) {
+      reject('玉が2枚ある')
+      continue
+    }
 
-    const ctx = buildContext(placements, subject, hand)
+    const ctx = buildContext(placements, subject, hand, goteHand)
     if (ctx.legal.length === 0) {
       reject('先手に合法手がない')
       continue
     }
     const { state, legal } = ctx
+    if (isCheck(state.board, 'gote')) {
+      // 先手の番なのに相手の玉が王手されている（ありえない局面）
+      reject('相手の玉が王手されたまま先手の番になっている')
+      continue
+    }
     if (used.has(ctx.sfen)) {
       reject('同じレッスンで同じ局面がすでに出ている')
       continue
