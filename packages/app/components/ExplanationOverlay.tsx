@@ -11,10 +11,10 @@ import {
   Animated,
   Image,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useTheme } from '@/components/useTheme'
@@ -85,7 +85,7 @@ export function ExplanationOverlay({
         style={[
           styles.bottomSheet,
           {
-            backgroundColor: palette.correctLight,
+            backgroundColor: palette.greenSoft,
             paddingBottom: insets.bottom + 16,
             transform: [{ translateY }],
           },
@@ -94,10 +94,10 @@ export function ExplanationOverlay({
         {/* 正解ヘッダー */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <View style={[styles.checkIcon, { backgroundColor: palette.correctFeedback }]}>
+            <View style={[styles.checkIcon, { backgroundColor: palette.green }]}>
               <FontAwesome name="check" size={16} color="#fff" />
             </View>
-            <Text style={[styles.headerText, { color: palette.correctFeedback }]}>
+            <Text style={[styles.headerText, { color: palette.green }]}>
               正解！
             </Text>
           </View>

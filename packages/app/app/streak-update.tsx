@@ -7,7 +7,8 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Image, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useTheme } from '@/components/useTheme'
@@ -155,7 +156,7 @@ export default function StreakUpdateScreen() {
           animation: 'fade',
         }}
       />
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View
           style={[
             styles.content,
@@ -172,7 +173,7 @@ export default function StreakUpdateScreen() {
               { transform: [{ scale: fireScale }] },
             ]}
           >
-            <View style={[styles.fireCircle, { backgroundColor: palette.streakOrange }]}>
+            <View style={[styles.fireCircle, { backgroundColor: palette.orange }]}>
               <FontAwesome name="fire" size={48} color={palette.white} />
             </View>
           </Animated.View>
@@ -193,7 +194,7 @@ export default function StreakUpdateScreen() {
               { transform: [{ scale: countScale }] },
             ]}
           >
-            <Text style={[styles.countNumber, { color: palette.streakOrange }]}>
+            <Text style={[styles.countNumber, { color: palette.orange }]}>
               {streakCount}
             </Text>
             <Text style={[styles.countLabel, { color: colors.text.primary }]}>
@@ -273,12 +274,12 @@ const styles = StyleSheet.create({
   },
   countNumber: {
     fontSize: 64,
-    fontFamily: 'Nunito_800ExtraBold',
+    fontWeight: '900',
     letterSpacing: -2,
   },
   countLabel: {
     fontSize: 28,
-    fontFamily: 'Nunito_700Bold',
+    fontWeight: '900',
     marginLeft: 8,
   },
   weekCard: {

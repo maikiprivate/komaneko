@@ -5,7 +5,8 @@
  */
 
 import FontAwesome from '@expo/vector-icons/FontAwesome'
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import { useTheme } from '@/components/useTheme'
 

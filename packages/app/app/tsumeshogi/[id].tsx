@@ -5,11 +5,11 @@ import {
   Alert,
   Animated,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   useWindowDimensions,
 } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { KomanekoComment } from '@/components/KomanekoComment'
@@ -327,7 +327,7 @@ export default function TsumeshogiPlayScreen() {
         style={[
           styles.container,
           styles.centerContent,
-          { backgroundColor: palette.gameBackground },
+          { backgroundColor: palette.cream },
         ]}
       >
         <Text style={[styles.loadingText, { color: colors.text.secondary }]}>読み込み中...</Text>
@@ -342,7 +342,7 @@ export default function TsumeshogiPlayScreen() {
         style={[
           styles.container,
           styles.centerContent,
-          { backgroundColor: palette.gameBackground },
+          { backgroundColor: palette.cream },
         ]}
       >
         <Text style={[styles.errorText, { color: colors.text.primary }]}>
@@ -375,7 +375,7 @@ export default function TsumeshogiPlayScreen() {
         style={[
           styles.container,
           styles.centerContent,
-          { backgroundColor: palette.gameBackground },
+          { backgroundColor: palette.cream },
         ]}
       >
         <FontAwesome name="heart-o" size={48} color={colors.gamification.heart} />
@@ -419,7 +419,7 @@ export default function TsumeshogiPlayScreen() {
   return (
     <>
       <Stack.Screen options={{ title: headerTitle }} />
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={styles.commentArea}>
           <KomanekoComment message={komanekoMessage} />
         </View>
@@ -510,7 +510,7 @@ export default function TsumeshogiPlayScreen() {
         <View
           style={[
             styles.homeIndicatorArea,
-            { backgroundColor: palette.gameBackground, height: insets.bottom },
+            { backgroundColor: palette.cream, height: insets.bottom },
           ]}
         />
       </View>

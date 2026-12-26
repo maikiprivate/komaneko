@@ -11,11 +11,10 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native'
+import { Text, TextInput } from '@/components/ui/Text'
 
 const visibleIcon = require('../../assets/images/icons/visible.png')
 const hideIcon = require('../../assets/images/icons/hide.png')
@@ -121,7 +120,7 @@ export default function LoginScreen() {
                 }}
                 onBlur={validateEmail}
                 placeholder="例）komaneko@shogi.com"
-                placeholderTextColor={palette.gray400}
+                placeholderTextColor={palette.inkMute}
                 keyboardType="email-address"
                 textContentType="emailAddress"
                 autoCapitalize="none"
@@ -143,7 +142,7 @@ export default function LoginScreen() {
                   }}
                   onBlur={validatePassword}
                   placeholder="パスワードを入力"
-                  placeholderTextColor={palette.gray400}
+                  placeholderTextColor={palette.inkMute}
                   textContentType="oneTimeCode"
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
@@ -193,7 +192,7 @@ export default function LoginScreen() {
         accessibilityRole="button"
         accessibilityLabel="戻る"
       >
-        <FontAwesome name="chevron-left" size={20} color={palette.black} />
+        <FontAwesome name="chevron-left" size={20} color={palette.ink} />
       </TouchableOpacity>
     </KeyboardAvoidingView>
   )

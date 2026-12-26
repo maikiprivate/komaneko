@@ -2,7 +2,8 @@
  * 将棋盤コンポーネント
  */
 
-import { StyleSheet, View, Text, TouchableOpacity } from 'react-native'
+import { StyleSheet, View, TouchableOpacity } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import Colors from '@/constants/Colors'
 import type { Board, Perspective, Position } from '../../lib/shogi/types'
@@ -222,10 +223,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   selectedCell: {
-    backgroundColor: Colors.palette.shogiSelected,
+    backgroundColor: Colors.light.shogi.selected,
   },
   possibleCell: {
-    backgroundColor: Colors.palette.greenLight,
+    backgroundColor: Colors.palette.greenSoft,
   },
   lastMoveFromCell: {
     backgroundColor: '#FFE4B5',  // 薄いオレンジ（移動元）

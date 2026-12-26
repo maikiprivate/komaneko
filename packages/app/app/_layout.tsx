@@ -1,19 +1,36 @@
-import { Nunito_700Bold, Nunito_800ExtraBold } from '@expo-google-fonts/nunito'
-import { Poppins_700Bold, Poppins_800ExtraBold } from '@expo-google-fonts/poppins'
+import {
+  ZenMaruGothic_500Medium,
+  ZenMaruGothic_700Bold,
+  ZenMaruGothic_900Black,
+} from '@expo-google-fonts/zen-maru-gothic'
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router/react-navigation'
+import { DefaultTheme, ThemeProvider } from 'expo-router/react-navigation'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
 import 'react-native-reanimated'
 
 import { ForceUpdateModal } from '@/components/ForceUpdateModal'
-import { useColorScheme } from '@/components/useColorScheme'
 import { useTheme } from '@/components/useTheme'
+import Colors from '@/constants/Colors'
+import { fontFamily } from '@/constants/Theme'
 import { getStreak } from '@/lib/api/learning'
 import { AuthProvider, useAuth } from '@/lib/auth/AuthContext'
 import { saveStreakData } from '@/lib/streak/streakStorage'
+
+/** ナビゲーションの背景もクリームにそろえる（画面遷移中に白が見えないように） */
+const navigationTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: Colors.palette.cream,
+    card: Colors.palette.cream,
+    text: Colors.palette.ink,
+    border: Colors.palette.line,
+    primary: Colors.palette.orange,
+  },
+}
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -25,12 +42,11 @@ SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
     ...FontAwesome.font,
-    Poppins_700Bold,
-    Poppins_800ExtraBold,
-    Nunito_700Bold,
-    Nunito_800ExtraBold,
+    // キーは constants/Theme.ts の fontFamily と同じ名前にする
+    ZenMaruGothic_500Medium,
+    ZenMaruGothic_700Bold,
+    ZenMaruGothic_900Black,
   })
 
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
@@ -50,7 +66,6 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme()
   const { palette } = useTheme()
   const { isLoading, isAuthenticated } = useAuth()
 
@@ -86,31 +101,30 @@ function RootLayoutNav() {
     return null
   }
 
+  // 戻る付きの画面のヘッダー: 帯なし（クリームの背景に、こげ茶の見出し）
+  const stackHeaderOptions = {
+    headerStyle: { backgroundColor: palette.cream },
+    headerShadowVisible: false,
+    headerTintColor: palette.ink,
+    headerTitleStyle: { fontFamily: fontFamily.black, fontSize: 18, color: palette.ink },
+    headerBackButtonDisplayMode: 'minimal' as const,
+    contentStyle: { backgroundColor: palette.cream },
+  }
+
   // 常に同じStack構造をレンダリング
   // 認証ガードは各グループのネストレイアウトで行う
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack screenOptions={{ headerShown: false }}>
+    <ThemeProvider value={navigationTheme}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.cream } }}>
         <Stack.Screen name="(tabs)" options={{ animation: 'none' }} />
         <Stack.Screen name="(auth)" options={{ animation: 'none' }} />
         <Stack.Screen
           name="tsumeshogi/[id]"
-          options={{
-            headerShown: true,
-            title: '詰将棋',
-            headerStyle: { backgroundColor: palette.orange },
-            headerTintColor: '#FFFFFF',
-            headerBackButtonDisplayMode: 'minimal',
-          }}
+          options={{ ...stackHeaderOptions, headerShown: true, title: '詰将棋' }}
         />
         <Stack.Screen
           name="lesson/[courseId]/index"
-          options={{
-            headerShown: true,
-            headerStyle: { backgroundColor: palette.orange },
-            headerTintColor: '#FFFFFF',
-            headerBackButtonDisplayMode: 'minimal',
-          }}
+          options={{ ...stackHeaderOptions, headerShown: true }}
         />
         <Stack.Screen
           name="lesson/[courseId]/[lessonId]"

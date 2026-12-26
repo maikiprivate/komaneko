@@ -2,7 +2,8 @@
  * 駒台コンポーネント（持ち駒表示）
  */
 
-import { StyleSheet, View, Text, TouchableOpacity } from 'react-native'
+import { StyleSheet, View, TouchableOpacity } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import Colors from '@/constants/Colors'
 import type { CapturedPieces, PieceType } from '../../lib/shogi/types'
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
     padding: 2,
   },
   selectedPiece: {
-    backgroundColor: Colors.palette.shogiSelected,
+    backgroundColor: Colors.light.shogi.selected,
   },
   hintPiece: {
     backgroundColor: '#FF9800',  // オレンジ（ヒント）

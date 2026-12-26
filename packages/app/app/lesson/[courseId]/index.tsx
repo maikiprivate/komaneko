@@ -12,10 +12,10 @@ import {
   ActivityIndicator,
   SectionList,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useTheme } from '@/components/useTheme'
@@ -176,7 +176,7 @@ export default function SectionListScreen() {
     return (
       <>
         <Stack.Screen options={{ title: '読み込み中...' }} />
-        <View style={[styles.container, styles.centerContent, { backgroundColor: palette.gameBackground }]}>
+        <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
           <ActivityIndicator color={colors.button.primary} />
         </View>
       </>
@@ -188,7 +188,7 @@ export default function SectionListScreen() {
     return (
       <>
         <Stack.Screen options={{ title: 'エラー' }} />
-        <View style={[styles.container, styles.centerContent, { backgroundColor: palette.gameBackground }]}>
+        <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
           <Text style={[styles.errorText, { color: colors.text.secondary }]}>
             {error || 'コースが見つかりません'}
           </Text>
@@ -208,7 +208,7 @@ export default function SectionListScreen() {
     return (
       <>
         <Stack.Screen options={{ title: course.title }} />
-        <View style={[styles.container, styles.centerContent, { backgroundColor: palette.gameBackground }]}>
+        <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
           <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
             セクションがありません
           </Text>
@@ -220,7 +220,7 @@ export default function SectionListScreen() {
   return (
     <>
       <Stack.Screen options={{ title: course.title }} />
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <SectionList
           sections={sections}
           stickySectionHeadersEnabled={true}

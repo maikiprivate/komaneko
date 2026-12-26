@@ -6,7 +6,8 @@
 
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useEffect, useState } from 'react'
-import { Alert, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import Colors from '@/constants/Colors'
@@ -258,12 +259,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: '500',
-    color: palette.gray600,
+    color: palette.inkSub,
     marginBottom: 8,
   },
   sectionSpacer: {
     height: 8,
-    backgroundColor: palette.gray100,
+    backgroundColor: palette.line,
   },
   sectionLastSpacer: {
     flex: 1,
@@ -274,20 +275,20 @@ const styles = StyleSheet.create({
   },
   listItemLabel: {
     fontSize: 13,
-    color: palette.gray600,
+    color: palette.inkSub,
     marginBottom: 4,
   },
   listItemValue: {
     fontSize: 18,
-    color: palette.gray800,
+    color: palette.ink,
   },
   listItemText: {
     fontSize: 18,
-    color: palette.gray800,
+    color: palette.ink,
   },
   linkText: {
     fontSize: 15,
-    color: palette.gray600,
+    color: palette.inkSub,
     textDecorationLine: 'underline',
   },
 })

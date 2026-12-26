@@ -6,7 +6,8 @@
  */
 
 import { useEffect, useState } from 'react'
-import { Alert, Linking, Modal, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Linking, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import { isUpdateRequired, subscribeToUpdateStatus } from '../lib/version/updateStore'
 import { getAppVersion } from '../lib/version/versionUtils'

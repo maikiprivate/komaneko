@@ -10,11 +10,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
   useWindowDimensions,
 } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { ExplanationOverlay } from '@/components/ExplanationOverlay'
@@ -401,7 +401,7 @@ export default function LessonPlayScreen() {
         style={[
           styles.container,
           styles.centerContent,
-          { backgroundColor: palette.gameBackground },
+          { backgroundColor: palette.cream },
         ]}
       >
         <Text style={[styles.loadingText, { color: colors.text.secondary }]}>
@@ -414,7 +414,7 @@ export default function LessonPlayScreen() {
   // エラー発生時
   if (error) {
     return (
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
             <FontAwesome name="times" size={24} color={colors.text.secondary} />
@@ -437,7 +437,7 @@ export default function LessonPlayScreen() {
       : 'レッスンが見つかりません'
 
     return (
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
             <FontAwesome name="times" size={24} color={colors.text.secondary} />
@@ -473,7 +473,7 @@ export default function LessonPlayScreen() {
           headerShown: false,
         }}
       />
-      <View style={[styles.container, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
         {/* ヘッダー */}
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>

@@ -4,7 +4,8 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, Text, View } from 'react-native'
+import { Animated, Image, StyleSheet, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import { useTheme } from '@/components/useTheme'
 

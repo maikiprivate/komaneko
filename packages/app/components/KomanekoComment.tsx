@@ -3,7 +3,8 @@
  * Duolingoチェス風のキャラクター + 吹き出しUI
  */
 
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { Image, StyleSheet, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import { useTheme } from '@/components/useTheme'
 

@@ -5,7 +5,8 @@
  * Modalを使用して画面全体にオーバーレイを表示
  */
 
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 
 import { useTheme } from '@/components/useTheme'
 

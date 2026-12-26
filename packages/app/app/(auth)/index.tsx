@@ -5,7 +5,8 @@
  */
 
 import { router } from 'expo-router'
-import { ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { ImageBackground, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import Colors from '@/constants/Colors'
@@ -57,7 +58,7 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    backgroundColor: palette.gameBackground,
+    backgroundColor: palette.cream,
   },
   buttonContainer: {
     position: 'absolute',

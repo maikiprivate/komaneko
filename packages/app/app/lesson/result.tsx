@@ -9,7 +9,8 @@
 
 import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
-import { Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native'
+import { Image, StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native'
+import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useTheme } from '@/components/useTheme'
@@ -35,7 +36,7 @@ export default function LessonResultScreen() {
   // 必須パラメータの検証
   if (!params.courseId || !params.lessonId) {
     return (
-      <View style={[styles.background, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.background, { backgroundColor: palette.cream }]}>
         <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
           <Text style={[styles.title, { color: colors.text.primary }]}>
             パラメータが不足しています
@@ -101,7 +102,7 @@ export default function LessonResultScreen() {
           headerShown: false,
         }}
       />
-      <View style={[styles.background, { backgroundColor: palette.gameBackground }]}>
+      <View style={[styles.background, { backgroundColor: palette.cream }]}>
         <View style={styles.confettiContainer}>
           <Image
             source={confettiBackground}
@@ -122,7 +123,7 @@ export default function LessonResultScreen() {
 
         {/* 駒猫キャラクター（丸フレーム付き） */}
         <View style={styles.characterSection}>
-          <View style={[styles.characterFrame, { backgroundColor: palette.greenLight }]}>
+          <View style={[styles.characterFrame, { backgroundColor: palette.greenSoft }]}>
             <Image source={characterImage} style={styles.characterImage} resizeMode="contain" />
           </View>
         </View>

@@ -75,7 +75,7 @@ export function FeedbackOverlay({ type, onComplete }: FeedbackOverlayProps) {
         style={[
           styles.symbol,
           {
-            color: type === 'correct' ? palette.correctFeedback : colors.gamification.error,
+            color: type === 'correct' ? palette.green : colors.gamification.error,
             transform: [{ scale }],
           },
         ]}
