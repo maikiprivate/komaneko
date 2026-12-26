@@ -4,25 +4,28 @@
 
 import { useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native'
+
+import { BookIcon, ChevronIcon } from '@/components/icons/AppIcons'
 import {
-  ActivityIndicator,
-  Image,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { Text } from '@/components/ui/Text'
-import { SafeAreaView } from 'react-native-safe-area-context'
-
+  Card,
+  PrimaryButton,
+  ProgressBar,
+  ScreenHeader,
+  StatusBadge,
+  Text,
+} from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
-import { getCourses, type CourseData } from '@/lib/api/lesson'
-
-const textbookIcon = require('@/assets/images/icons/textbook.png')
+import { radius, spacing } from '@/constants/Theme'
+import { type CourseData, getCourses } from '@/lib/api/lesson'
+import { useHearts } from '@/lib/hearts/useHearts'
+import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
 
 export default function LessonScreen() {
   const { colors, palette } = useTheme()
   const router = useRouter()
+  const streakInfo = useWeeklyStreak()
+  const { hearts } = useHearts()
   const [courses, setCourses] = useState<CourseData[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -62,10 +65,16 @@ export default function LessonScreen() {
   }
 
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.background.secondary }]}
-      edges={[]}
-    >
+    <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
+      <ScreenHeader
+        title="駒塾"
+        right={
+          <>
+            <StatusBadge kind="streak" value={streakInfo.currentStreak} />
+            <StatusBadge kind="hearts" value={hearts?.current ?? null} />
+          </>
+        }
+      />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.content}
@@ -76,12 +85,7 @@ export default function LessonScreen() {
         ) : error ? (
           <View style={styles.errorContainer}>
             <Text style={[styles.errorText, { color: colors.text.secondary }]}>{error}</Text>
-            <TouchableOpacity
-              style={[styles.retryButton, { backgroundColor: colors.button.primary }]}
-              onPress={handleRetry}
-            >
-              <Text style={[styles.retryButtonText, { color: '#FFFFFF' }]}>再試行</Text>
-            </TouchableOpacity>
+            <PrimaryButton label="再試行" size="small" onPress={handleRetry} style={styles.retryButton} />
           </View>
         ) : courses.length === 0 ? (
           <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
@@ -89,50 +93,49 @@ export default function LessonScreen() {
           </Text>
         ) : (
           courses.map((course) => (
-            <TouchableOpacity
+            <Card
               key={course.id}
-              style={[styles.courseCard, { backgroundColor: colors.card.background }]}
+              radius={radius.tile}
+              contentStyle={styles.courseCard}
               onPress={() => handleCoursePress(course)}
-              activeOpacity={0.7}
+              accessibilityLabel={`${course.title} ${course.progress.completedLessons} / ${course.progress.totalLessons} レッスン`}
             >
-              <View style={styles.cardHeader}>
-                <View style={[styles.iconContainer, { backgroundColor: palette.orange }]}>
-                  <Image source={textbookIcon} style={styles.iconImage} resizeMode="contain" />
-                </View>
-                <View style={styles.cardTitleContainer}>
-                  <Text style={[styles.courseTitle, { color: colors.text.primary }]}>
-                    {course.title}
-                  </Text>
-                  <Text style={[styles.courseDescription, { color: colors.text.secondary }]}>
+              <View style={[styles.iconContainer, { backgroundColor: palette.orange }]}>
+                <BookIcon color={palette.white} size={24} />
+              </View>
+              <View style={styles.cardBody}>
+                <Text style={[styles.courseTitle, { color: colors.text.primary }]} numberOfLines={1}>
+                  {course.title}
+                </Text>
+                {course.description ? (
+                  <Text
+                    style={[styles.courseDescription, { color: colors.text.secondary }]}
+                    numberOfLines={2}
+                  >
                     {course.description}
                   </Text>
-                  <Text style={[styles.sectionCount, { color: colors.text.secondary }]}>
-                    {course.sections.length > 0 ? `${course.sections.length}セクション` : '準備中'}
-                  </Text>
-                </View>
+                ) : null}
+                {course.sections.length > 0 ? (
+                  <View style={styles.progressRow}>
+                    <ProgressBar
+                      progress={course.progress.progressPercent / 100}
+                      height={8}
+                      style={styles.progressBar}
+                    />
+                    <Text style={[styles.progressText, { color: colors.text.secondary }]}>
+                      {course.progress.completedLessons} / {course.progress.totalLessons} レッスン
+                    </Text>
+                  </View>
+                ) : (
+                  <Text style={[styles.progressText, { color: colors.text.secondary }]}>準備中</Text>
+                )}
               </View>
-
-              <View style={styles.progressSection}>
-                <View style={[styles.progressBar, { backgroundColor: colors.background.secondary }]}>
-                  <View
-                    style={[
-                      styles.progressFill,
-                      {
-                        width: `${course.progress.progressPercent}%`,
-                        backgroundColor: course.progress.progressPercent === 100 ? palette.green : palette.orange,
-                      },
-                    ]}
-                  />
-                </View>
-                <Text style={[styles.progressText, { color: colors.text.secondary }]}>
-                  {course.progress.progressPercent}%
-                </Text>
-              </View>
-            </TouchableOpacity>
+              <ChevronIcon />
+            </Card>
           ))
         )}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   )
 }
 
@@ -144,10 +147,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 24,
-    gap: 12,
+    paddingHorizontal: spacing.screen,
+    paddingTop: 4,
+    paddingBottom: spacing.xxl,
+    gap: 14,
   },
   loader: {
     marginTop: 24,
@@ -161,78 +164,48 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   retryButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  retryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    minWidth: 160,
   },
   emptyText: {
     textAlign: 'center',
     marginTop: 24,
   },
   courseCard: {
-    padding: 16,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: 12,
+    padding: 14,
   },
   iconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 44,
+    height: 44,
+    borderRadius: radius.small,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  iconImage: {
-    width: 24,
-    height: 24,
-  },
-  cardTitleContainer: {
+  cardBody: {
     flex: 1,
+    gap: 4,
   },
   courseTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 2,
+    fontSize: 16,
+    fontWeight: '900',
   },
   courseDescription: {
     fontSize: 13,
+    fontWeight: '500',
   },
-  sectionCount: {
-    fontSize: 12,
-    marginTop: 4,
-  },
-  progressSection: {
+  progressRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 12,
     gap: 8,
+    marginTop: 2,
   },
   progressBar: {
     flex: 1,
-    height: 8,
-    borderRadius: 4,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    borderRadius: 4,
   },
   progressText: {
     fontSize: 12,
-    fontWeight: '600',
-    minWidth: 32,
-    textAlign: 'right',
+    fontWeight: '700',
   },
 })

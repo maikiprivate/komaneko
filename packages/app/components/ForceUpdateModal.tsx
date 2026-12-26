@@ -6,8 +6,11 @@
  */
 
 import { useEffect, useState } from 'react'
-import { Alert, Linking, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { Alert, Linking, Modal, Platform, StyleSheet, View } from 'react-native'
+
+import { PrimaryButton, Text } from '@/components/ui'
+import Colors from '@/constants/Colors'
+import { borderWidth, radius } from '@/constants/Theme'
 
 import { isUpdateRequired, subscribeToUpdateStatus } from '../lib/version/updateStore'
 import { getAppVersion } from '../lib/version/versionUtils'
@@ -59,26 +62,28 @@ export function ForceUpdateModal() {
             アプリを更新してください。
           </Text>
           <Text style={styles.version}>現在のバージョン: {getAppVersion()}</Text>
-          <TouchableOpacity style={styles.button} onPress={handleUpdate} activeOpacity={0.8}>
-            <Text style={styles.buttonText}>ストアを開く</Text>
-          </TouchableOpacity>
+          <PrimaryButton label="ストアを開く" onPress={handleUpdate} style={styles.button} />
         </View>
       </View>
     </Modal>
   )
 }
 
+const { palette } = Colors
+
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: palette.scrim,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
   },
   container: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: palette.white,
+    borderRadius: radius.card,
+    borderWidth: borderWidth.card,
+    borderColor: palette.line,
     padding: 24,
     width: '100%',
     maxWidth: 320,
@@ -86,33 +91,25 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#1F2937',
+    fontWeight: '900',
+    color: palette.ink,
     marginBottom: 12,
   },
   message: {
     fontSize: 15,
-    color: '#4B5563',
+    fontWeight: '500',
+    color: palette.inkSub,
     textAlign: 'center',
     lineHeight: 22,
     marginBottom: 8,
   },
   version: {
     fontSize: 12,
-    color: '#9CA3AF',
+    fontWeight: '700',
+    color: palette.inkMute,
     marginBottom: 20,
   },
   button: {
-    backgroundColor: '#F97316',
-    paddingVertical: 14,
-    paddingHorizontal: 32,
-    borderRadius: 12,
     width: '100%',
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-    textAlign: 'center',
   },
 })

@@ -41,7 +41,7 @@ export function ScreenHeader({ title, right, withSafeArea = true }: ScreenHeader
   )
 }
 
-/** ロゴ: 34px の丸（地 orangeSoft、ふち 2px orange）に peek.png ＋「駒猫」 */
+/** ロゴ: 中身 34px の丸（地 orangeSoft、ふち 2px orange）に peek.png ＋「駒猫」 */
 export function Logo() {
   return (
     <View style={styles.logo} accessible accessibilityRole="header" accessibilityLabel="駒猫">
@@ -79,10 +79,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  // 案は中身 34px ＋ ふち 2px（CSS の content-box）なので、外寸は 38px
   logoCircle: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     backgroundColor: palette.orangeSoft,
     borderWidth: 2,
     borderColor: palette.orange,

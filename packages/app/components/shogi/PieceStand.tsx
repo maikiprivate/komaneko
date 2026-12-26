@@ -26,7 +26,9 @@ interface PieceStandProps {
 
 // 駒台の高さを計算（駒の有無に関わらず一定）
 // pieceSize + pieceWrapper padding(4) + container paddingVertical(8) + border(2)
-const PIECE_STAND_PADDING = 14
+const PIECE_STAND_PADDING = 8
+/** 持ち駒がないときの行の高さ */
+const EMPTY_ROW_HEIGHT = 28
 
 export function PieceStand({
   pieces,
@@ -47,12 +49,16 @@ export function PieceStand({
   const isTappable = !isOpponent && !!onPiecePress
 
   // 駒台の高さ（駒の有無に関わらず一定）
-  const standHeight = pieceSize + PIECE_STAND_PADDING
+  const hasPieces = HAND_PIECE_TYPES.some((pieceType) => (pieces[pieceType] ?? 0) > 0)
+  // 持ち駒がなければ「◯◯の持ち駒 なし」の1行だけ（茶色の帯は出さない）
+  const standHeight = hasPieces ? pieceSize + PIECE_STAND_PADDING : EMPTY_ROW_HEIGHT
 
   return (
     <View style={[styles.container, { flexDirection: containerDirection, height: standHeight }, width ? { width } : undefined]}>
       {label && (
-        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.label}>
+          {label}の持ち駒{hasPieces ? '' : '  なし'}
+        </Text>
       )}
       <View style={[styles.piecesArea, { flexDirection: piecesDirection }]}>
         {HAND_PIECE_TYPES.map((pieceType) => {
@@ -82,25 +88,18 @@ export function PieceStand({
   )
 }
 
-// TODO: ハードコード色をColors.tsのpaletteに移動して一元管理する
-// 対象: #D6B891, #B8956E, #6D4C41, #FF9800, #5D4037, #FFF8E1
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#D6B891',
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#B8956E',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: 4,
     // height is set dynamically based on pieceSize
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#6D4C41',
-    marginHorizontal: 8,
+    fontSize: 12,
+    fontWeight: '700',
+    color: Colors.light.shogi.standText,
+    marginHorizontal: 4,
   },
   piecesArea: {
     flex: 1,
@@ -117,17 +116,17 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.shogi.selected,
   },
   hintPiece: {
-    backgroundColor: '#FF9800',  // オレンジ（ヒント）
+    backgroundColor: Colors.palette.orangeMid,
   },
   count: {
     position: 'absolute',
     bottom: -4,
     right: -6,
     fontSize: 11,
-    fontWeight: 'bold',
-    color: '#5D4037',
-    backgroundColor: '#FFF8E1',
-    borderRadius: 6,
+    fontWeight: '900',
+    color: Colors.light.shogi.countBadgeText,
+    backgroundColor: Colors.light.shogi.countBadge,
+    borderRadius: 7,
     minWidth: 14,
     textAlign: 'center',
     overflow: 'hidden',

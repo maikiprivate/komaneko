@@ -5,7 +5,6 @@
  * - スティッキーセクションヘッダー
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -15,10 +14,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { Text } from '@/components/ui/Text'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { CheckIcon, ChevronIcon, LockIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import { borderWidth, radius } from '@/constants/Theme'
 import { getCourse, type CourseData, type LessonSummary } from '@/lib/api/lesson'
 
 /** レッスンの状態 */
@@ -161,8 +162,8 @@ export default function SectionListScreen() {
           }
         case 'locked':
           return {
-            nodeBg: colors.border,
-            nodeColor: colors.text.secondary,
+            nodeBg: palette.lockFill,
+            nodeColor: palette.inkFaint,
             textColor: colors.text.secondary,
             lineColor: colors.border,
           }
@@ -192,12 +193,7 @@ export default function SectionListScreen() {
           <Text style={[styles.errorText, { color: colors.text.secondary }]}>
             {error || 'コースが見つかりません'}
           </Text>
-          <TouchableOpacity
-            style={[styles.retryButton, { backgroundColor: colors.button.primary }]}
-            onPress={handleRetry}
-          >
-            <Text style={[styles.retryButtonText, { color: '#FFFFFF' }]}>再試行</Text>
-          </TouchableOpacity>
+          <PrimaryButton label="再試行" size="small" onPress={handleRetry} style={styles.retryButton} />
         </View>
       </>
     )
@@ -230,14 +226,10 @@ export default function SectionListScreen() {
             { paddingBottom: insets.bottom + 24 },
           ]}
           renderSectionHeader={({ section }) => (
-            <View style={[styles.sectionHeader, { backgroundColor: colors.background.primary }]}>
-              <Text style={[styles.sectionLabel, { color: palette.orange }]}>
-                セクション {section.sectionNumber}
+            <View style={[styles.sectionHeader, { backgroundColor: palette.orangeSoft }]}>
+              <Text style={[styles.sectionTitle, { color: palette.orangeText }]} numberOfLines={1}>
+                セクション{section.sectionNumber} ・ {section.title}
               </Text>
-              <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-                {section.title}
-              </Text>
-              <View style={[styles.sectionAccentBar, { backgroundColor: palette.orange }]} />
             </View>
           )}
           renderItem={({ item: lesson }) => {
@@ -248,7 +240,7 @@ export default function SectionListScreen() {
               <View
                 style={[
                   styles.lessonItem,
-                  { backgroundColor: colors.background.primary },
+                  { backgroundColor: colors.card.background, borderColor: colors.card.border },
                   lesson.isFirst && styles.lessonItemFirst,
                   lesson.isLast && styles.lessonItemLast,
                 ]}
@@ -270,9 +262,9 @@ export default function SectionListScreen() {
                   {/* ノード（丸） */}
                   <View style={[styles.node, { backgroundColor: style.nodeBg }]}>
                     {lesson.status === 'locked' ? (
-                      <FontAwesome name="lock" size={12} color={style.nodeColor} />
+                      <LockIcon size={13} color={style.nodeColor} />
                     ) : lesson.status === 'completed' ? (
-                      <FontAwesome name="check" size={12} color={style.nodeColor} />
+                      <CheckIcon size={14} color={style.nodeColor} />
                     ) : (
                       <Text style={[styles.nodeNumber, { color: style.nodeColor }]}>
                         {lesson.lessonIndex + 1}
@@ -298,7 +290,10 @@ export default function SectionListScreen() {
                   style={[
                     styles.lessonContent,
                     lesson.status === 'available' && styles.lessonContentActive,
-                    lesson.status === 'available' && { borderColor: palette.orange },
+                    lesson.status === 'available' && {
+                      borderColor: palette.orange,
+                      backgroundColor: palette.orangeTint,
+                    },
                   ]}
                   onPress={() => handleLessonPress(lesson, lesson.status)}
                   activeOpacity={lesson.status === 'locked' ? 1 : 0.7}
@@ -306,12 +301,7 @@ export default function SectionListScreen() {
                   <Text style={[styles.lessonTitle, { color: style.textColor }]}>
                     {lesson.title}
                   </Text>
-                  {lesson.status === 'available' && (
-                    <FontAwesome name="play-circle" size={20} color={palette.orange} />
-                  )}
-                  {lesson.status === 'completed' && (
-                    <FontAwesome name="check-circle" size={20} color={palette.green} />
-                  )}
+                  {lesson.status === 'available' && <ChevronIcon color={palette.orange} />}
                 </TouchableOpacity>
               </View>
             )
@@ -339,61 +329,41 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   retryButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  retryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    minWidth: 160,
   },
   content: {
     paddingHorizontal: 16,
     paddingTop: 16,
   },
   sectionHeader: {
-    padding: 16,
-    borderRadius: 12,
-    marginTop: 8,
-    marginBottom: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    overflow: 'hidden',
-  },
-  sectionLabel: {
-    fontSize: 12,
-    fontWeight: '600',
-    marginBottom: 4,
+    height: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    borderRadius: 14,
+    marginTop: 14,
+    marginBottom: 10,
   },
   sectionTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  sectionAccentBar: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    width: 4,
-    borderTopLeftRadius: 12,
-    borderBottomLeftRadius: 12,
+    fontSize: 15,
+    fontWeight: '900',
   },
   lessonItem: {
     flexDirection: 'row',
     minHeight: 56,
     paddingRight: 16,
+    borderLeftWidth: borderWidth.card,
+    borderRightWidth: borderWidth.card,
   },
   lessonItemFirst: {
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
+    borderTopLeftRadius: radius.card,
+    borderTopRightRadius: radius.card,
+    borderTopWidth: borderWidth.card,
     paddingTop: 16,
   },
   lessonItemLast: {
-    borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 12,
+    borderBottomLeftRadius: radius.card,
+    borderBottomRightRadius: radius.card,
+    borderBottomWidth: borderWidth.card,
     paddingBottom: 16,
   },
   timeline: {
@@ -427,17 +397,16 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     paddingHorizontal: 12,
-    borderRadius: 8,
+    borderRadius: radius.small,
     marginVertical: 4,
   },
   lessonContentActive: {
     borderWidth: 2,
-    backgroundColor: 'rgba(255, 149, 0, 0.05)',
   },
   lessonTitle: {
     flex: 1,
     fontSize: 15,
-    fontWeight: '500',
+    fontWeight: '700',
     marginRight: 8,
   },
 })

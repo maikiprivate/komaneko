@@ -4,14 +4,15 @@
  * その日の最初の学習完了時に表示されるフルスクリーン演出
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, TouchableOpacity, View } from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { Animated, Image, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { FlameIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import { borderWidth, radius } from '@/constants/Theme'
 import { WeeklyStreakProgress } from '@/components/WeeklyStreakProgress'
 import {
   calculateWeeklyProgress,
@@ -174,7 +175,7 @@ export default function StreakUpdateScreen() {
             ]}
           >
             <View style={[styles.fireCircle, { backgroundColor: palette.orange }]}>
-              <FontAwesome name="fire" size={48} color={palette.white} />
+              <FlameIcon size={52} color={palette.white} />
             </View>
           </Animated.View>
 
@@ -208,6 +209,7 @@ export default function StreakUpdateScreen() {
               styles.weekCard,
               {
                 backgroundColor: colors.card.background,
+                borderColor: colors.card.border,
                 transform: [{ translateY: cardSlide }],
                 opacity: cardOpacity,
               },
@@ -228,15 +230,7 @@ export default function StreakUpdateScreen() {
 
           {/* 続けるボタン */}
           <Animated.View style={[styles.buttonContainer, { opacity: buttonOpacity }]}>
-            <TouchableOpacity
-              style={[styles.button, { backgroundColor: palette.orange }]}
-              onPress={handleContinue}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.buttonText, { color: palette.white }]}>
-                続ける
-              </Text>
-            </TouchableOpacity>
+            <PrimaryButton label="続ける" onPress={handleContinue} />
           </Animated.View>
         </View>
       </View>
@@ -262,11 +256,6 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#FF9800',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
   },
   countContainer: {
     flexDirection: 'row',
@@ -275,7 +264,6 @@ const styles = StyleSheet.create({
   countNumber: {
     fontSize: 64,
     fontWeight: '900',
-    letterSpacing: -2,
   },
   countLabel: {
     fontSize: 28,
@@ -284,17 +272,14 @@ const styles = StyleSheet.create({
   },
   weekCard: {
     width: '100%',
-    borderRadius: 16,
-    paddingVertical: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    borderRadius: radius.card,
+    borderWidth: borderWidth.card,
+    paddingTop: 14,
+    paddingHorizontal: 16,
   },
   messageDivider: {
-    height: 1,
-    marginHorizontal: 16,
+    height: 1.5,
+    marginTop: 14,
   },
   messageText: {
     fontSize: 15,
@@ -317,15 +302,5 @@ const styles = StyleSheet.create({
   buttonContainer: {
     width: '100%',
   },
-  button: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 16,
-    borderRadius: 12,
-  },
-  buttonText: {
-    fontSize: 18,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-  },
+
 })

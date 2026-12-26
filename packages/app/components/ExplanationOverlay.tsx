@@ -2,24 +2,20 @@
  * 解説オーバーレイコンポーネント（ボトムシート形式）
  *
  * 問題正解後に画面下部からスライドアップして表示。
- * 駒猫が解説を表示する。
+ * 盤は暗くしない（駒が動いた先が見えるように）。上の帯で「正解！」、下に駒猫のワンポイント。
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useEffect, useRef } from 'react'
-import {
-  Animated,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { Animated, Image, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { useTheme } from '@/components/useTheme'
+import { CheckIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, Text } from '@/components/ui'
+import Colors from '@/constants/Colors'
+import { radius, spacing } from '@/constants/Theme'
 
-const characterImage = require('@/assets/images/character/sitting.png')
+const { palette } = Colors
+const characterImage = require('@/assets/images/character/peek.png')
 
 interface ExplanationOverlayProps {
   /** 表示するかどうか */
@@ -38,7 +34,6 @@ export function ExplanationOverlay({
   onNext,
   isLastProblem,
 }: ExplanationOverlayProps) {
-  const { colors, palette } = useTheme()
   const insets = useSafeAreaInsets()
 
   const translateY = useRef(new Animated.Value(400)).current
@@ -72,64 +67,40 @@ export function ExplanationOverlay({
 
   return (
     <View style={styles.overlay}>
-      {/* 半透明背景 */}
-      <Animated.View
-        style={[
-          styles.backdrop,
-          { opacity: Animated.multiply(backdropOpacity, 0.3) },
-        ]}
-      />
+      {/* 盤は暗くせず、タップだけ止める */}
+      <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]} />
 
       {/* ボトムシート */}
       <Animated.View
         style={[
           styles.bottomSheet,
-          {
-            backgroundColor: palette.greenSoft,
-            paddingBottom: insets.bottom + 16,
-            transform: [{ translateY }],
-          },
+          { paddingBottom: insets.bottom + 26, transform: [{ translateY }] },
         ]}
       >
-        {/* 正解ヘッダー */}
+        {/* 正解の帯 */}
         <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <View style={[styles.checkIcon, { backgroundColor: palette.green }]}>
-              <FontAwesome name="check" size={16} color="#fff" />
-            </View>
-            <Text style={[styles.headerText, { color: palette.green }]}>
-              正解！
-            </Text>
+          <View style={styles.checkIcon}>
+            <CheckIcon size={24} strokeWidth={3.2} />
           </View>
-        </View>
-
-        {/* 解説カード */}
-        <View style={[styles.card, { backgroundColor: colors.card.background, borderColor: colors.border }]}>
-          <Image
-            source={characterImage}
-            style={styles.characterImage}
-            resizeMode="contain"
-          />
-          <View style={styles.cardContent}>
-            <Text style={[styles.cardTitle, { color: palette.orange }]}>
-              駒猫のワンポイント
-            </Text>
-            <Text style={[styles.explanationText, { color: colors.text.primary }]}>
-              {explanation}
-            </Text>
-          </View>
-        </View>
-
-        {/* 次へボタン */}
-        <TouchableOpacity
-          style={[styles.nextButton, { backgroundColor: palette.orange }]}
-          onPress={onNext}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.nextButtonText}>
-            {isLastProblem ? '完了' : '次の問題へ'}
+          <Text style={styles.headerText} accessibilityRole="header">
+            正解！
           </Text>
-        </TouchableOpacity>
+          <Image source={characterImage} style={styles.characterImage} resizeMode="contain" />
+        </View>
+
+        {/* ワンポイント */}
+        {explanation ? (
+          <View style={styles.onePoint}>
+            <Text style={styles.cardTitle}>駒猫のワンポイント</Text>
+            <Text style={styles.explanationText}>{explanation}</Text>
+          </View>
+        ) : null}
+
+        <PrimaryButton
+          label={isLastProblem ? '完了' : 'つぎの問題へ'}
+          onPress={onNext}
+          style={styles.nextButton}
+        />
       </Animated.View>
     </View>
   )
@@ -151,69 +122,66 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#000',
+    backgroundColor: palette.transparent,
   },
   bottomSheet: {
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    paddingTop: 24,
-    paddingHorizontal: 20,
+    backgroundColor: palette.white,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    // 例外: 正解シートだけ上向きにぼかした影
+    shadowColor: palette.shadow,
+    shadowOffset: { width: 0, height: -6 },
+    shadowOpacity: 0.14,
+    shadowRadius: 24,
+    elevation: 12,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  headerLeft: {
+    height: 76,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
+    paddingHorizontal: 20,
+    backgroundColor: palette.greenSoft,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
   },
   checkIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: palette.green,
     justifyContent: 'center',
     alignItems: 'center',
   },
   headerText: {
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  card: {
-    flexDirection: 'row',
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    marginBottom: 20,
+    flex: 1,
+    fontSize: 26,
+    fontWeight: '900',
+    color: palette.greenInk,
   },
   characterImage: {
-    width: 80,
-    height: 80,
-    marginRight: 16,
+    width: 92,
+    height: 108,
+    marginTop: -40,
   },
-  cardContent: {
-    flex: 1,
-    justifyContent: 'center',
+  onePoint: {
+    paddingVertical: spacing.lg,
+    paddingHorizontal: spacing.xl,
+    gap: 4,
   },
   cardTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 8,
+    fontSize: 13,
+    fontWeight: '900',
+    color: palette.orangeInk,
   },
   explanationText: {
     fontSize: 15,
+    fontWeight: '500',
     lineHeight: 24,
+    color: palette.ink,
   },
   nextButton: {
-    paddingVertical: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  nextButtonText: {
-    color: '#fff',
-    fontSize: 17,
-    fontWeight: '600',
+    marginTop: spacing.sm,
+    marginHorizontal: spacing.screen,
   },
 })

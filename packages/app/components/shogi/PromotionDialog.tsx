@@ -5,10 +5,11 @@
  * Modalを使用して画面全体にオーバーレイを表示
  */
 
-import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { Modal, StyleSheet, View } from 'react-native'
 
+import { PrimaryButton, SecondaryButton, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import { borderWidth, radius } from '@/constants/Theme'
 
 interface PromotionDialogProps {
   /** ダイアログを表示するか */
@@ -27,24 +28,19 @@ export function PromotionDialog({ visible, onSelect }: PromotionDialogProps) {
       animationType="fade"
       statusBarTranslucent={true}
     >
-      <View style={styles.overlay}>
-        <View style={[styles.dialog, { backgroundColor: colors.background.primary }]}>
+      <View style={[styles.overlay, { backgroundColor: palette.scrim }]}>
+        <View
+          style={[
+            styles.dialog,
+            { backgroundColor: colors.card.background, borderColor: colors.card.border },
+          ]}
+        >
           <Text style={[styles.title, { color: colors.text.primary }]}>
             成りますか？
           </Text>
           <View style={styles.buttons}>
-            <TouchableOpacity
-              style={[styles.button, { backgroundColor: palette.orange }]}
-              onPress={() => onSelect(true)}
-            >
-              <Text style={[styles.buttonText, { color: palette.white }]}>成る</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.button, { backgroundColor: colors.background.secondary, borderWidth: 1, borderColor: colors.border }]}
-              onPress={() => onSelect(false)}
-            >
-              <Text style={[styles.buttonText, { color: colors.text.primary }]}>不成</Text>
-            </TouchableOpacity>
+            <PrimaryButton label="成る" size="small" onPress={() => onSelect(true)} style={styles.button} />
+            <SecondaryButton label="不成" onPress={() => onSelect(false)} style={styles.button} />
           </View>
         </View>
       </View>
@@ -57,29 +53,25 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   dialog: {
     padding: 24,
-    borderRadius: 12,
+    borderRadius: radius.card,
+    borderWidth: borderWidth.card,
     alignItems: 'center',
     gap: 16,
+    minWidth: 280,
   },
   title: {
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '900',
   },
   buttons: {
     flexDirection: 'row',
-    gap: 16,
+    alignItems: 'flex-end',
+    gap: 12,
   },
   button: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    flex: 1,
   },
 })

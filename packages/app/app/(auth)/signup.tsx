@@ -3,7 +3,8 @@
  * - メールアドレスとパスワードで新規登録
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
+import { ChevronIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, Text, TextInput } from '@/components/ui'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import {
@@ -14,7 +15,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { Text, TextInput } from '@/components/ui/Text'
 
 const visibleIcon = require('../../assets/images/icons/visible.png')
 const hideIcon = require('../../assets/images/icons/hide.png')
@@ -136,156 +136,159 @@ export default function SignupScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingTop: insets.top + 44 }]}
         keyboardShouldPersistTaps="handled"
       >
-          <View style={styles.characterContainer}>
-            <Image
-              source={require('../../assets/images/character/sitting.png')}
-              style={styles.character}
-              resizeMode="contain"
+        <View style={styles.characterContainer}>
+          <Image
+            source={require('../../assets/images/character/sitting.png')}
+            style={styles.character}
+            resizeMode="contain"
+          />
+          <Text style={styles.greeting}>駒猫へようこそにゃ！</Text>
+        </View>
+
+        <View style={styles.formContainer}>
+          <View style={styles.inputWrapper}>
+            <Text style={styles.label}>ユーザー名</Text>
+            <TextInput
+              style={[styles.input, usernameError && styles.inputError]}
+              value={username}
+              onChangeText={(text) => {
+                setUsername(text)
+                if (usernameError) setUsernameError(null)
+              }}
+              onBlur={validateUsername}
+              placeholder="例）将棋みけねこ"
+              placeholderTextColor={palette.inkFaint}
+              textContentType="username"
+              autoCapitalize="none"
+              autoCorrect={false}
+              maxLength={MAX_USERNAME_LENGTH}
+              accessibilityLabel="ユーザー名入力"
             />
-            <Text style={styles.greeting}>駒猫へようこそにゃ！</Text>
+            {usernameError && <Text style={styles.fieldError}>{usernameError}</Text>}
           </View>
 
-          <View style={styles.formContainer}>
-            <View style={styles.inputWrapper}>
-              <Text style={styles.label}>ユーザー名</Text>
-              <TextInput
-                style={[styles.input, usernameError && styles.inputError]}
-                value={username}
-                onChangeText={(text) => {
-                  setUsername(text)
-                  if (usernameError) setUsernameError(null)
-                }}
-                onBlur={validateUsername}
-                placeholder="例）将棋みけねこ"
-                placeholderTextColor={palette.inkMute}
-                textContentType="username"
-                autoCapitalize="none"
-                autoCorrect={false}
-                maxLength={MAX_USERNAME_LENGTH}
-                accessibilityLabel="ユーザー名入力"
-              />
-              {usernameError && <Text style={styles.fieldError}>{usernameError}</Text>}
-            </View>
+          <View style={styles.inputWrapper}>
+            <Text style={styles.label}>メールアドレス</Text>
+            <TextInput
+              style={[styles.input, emailError && styles.inputError]}
+              value={email}
+              onChangeText={(text) => {
+                setEmail(text)
+                if (emailError) setEmailError(null)
+              }}
+              onBlur={validateEmail}
+              placeholder="例）komaneko@shogi.com"
+              placeholderTextColor={palette.inkFaint}
+              keyboardType="email-address"
+              textContentType="emailAddress"
+              autoCapitalize="none"
+              autoCorrect={false}
+              accessibilityLabel="メールアドレス入力"
+            />
+            {emailError && <Text style={styles.fieldError}>{emailError}</Text>}
+          </View>
 
-            <View style={styles.inputWrapper}>
-              <Text style={styles.label}>メールアドレス</Text>
-              <TextInput
-                style={[styles.input, emailError && styles.inputError]}
-                value={email}
-                onChangeText={(text) => {
-                  setEmail(text)
-                  if (emailError) setEmailError(null)
-                }}
-                onBlur={validateEmail}
-                placeholder="例）komaneko@shogi.com"
-                placeholderTextColor={palette.inkMute}
-                keyboardType="email-address"
-                textContentType="emailAddress"
-                autoCapitalize="none"
-                autoCorrect={false}
-                accessibilityLabel="メールアドレス入力"
-              />
-              {emailError && <Text style={styles.fieldError}>{emailError}</Text>}
-            </View>
-
-            <View style={styles.inputWrapper}>
-              <Text style={styles.label}>パスワード</Text>
-              <View style={[styles.passwordContainer, passwordError && styles.passwordContainerError]}>
-                <TextInput
-                  style={styles.passwordInput}
-                  value={password}
-                  onChangeText={(text) => {
-                    setPassword(text)
-                    if (passwordError) setPasswordError(null)
-                    if (confirmPasswordError) setConfirmPasswordError(null)
-                  }}
-                  onBlur={validatePassword}
-                  placeholder="パスワードを入力"
-                  placeholderTextColor={palette.inkMute}
-                  textContentType="oneTimeCode"
-                  secureTextEntry={!showPassword}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  accessibilityLabel="パスワード入力"
-                />
-                <TouchableOpacity
-                  style={styles.passwordToggle}
-                  onPress={() => setShowPassword(!showPassword)}
-                  accessibilityRole="button"
-                  accessibilityLabel={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
-                >
-                  <Image
-                    source={showPassword ? hideIcon : visibleIcon}
-                    style={styles.passwordToggleIcon}
-                  />
-                </TouchableOpacity>
-              </View>
-              {passwordError && <Text style={styles.fieldError}>{passwordError}</Text>}
-            </View>
-
-            <View style={styles.inputWrapper}>
-              <Text style={styles.label}>パスワード（確認）</Text>
-              <View style={[styles.passwordContainer, confirmPasswordError && styles.passwordContainerError]}>
-                <TextInput
-                  style={styles.passwordInput}
-                  value={confirmPassword}
-                  onChangeText={(text) => {
-                    setConfirmPassword(text)
-                    if (confirmPasswordError) setConfirmPasswordError(null)
-                  }}
-                  onBlur={validateConfirmPassword}
-                  placeholder="パスワードを再入力"
-                  placeholderTextColor={palette.inkMute}
-                  textContentType="oneTimeCode"
-                  secureTextEntry={!showPassword}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  accessibilityLabel="パスワード確認入力"
-                />
-                <TouchableOpacity
-                  style={styles.passwordToggle}
-                  onPress={() => setShowPassword(!showPassword)}
-                  accessibilityRole="button"
-                  accessibilityLabel={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
-                >
-                  <Image
-                    source={showPassword ? hideIcon : visibleIcon}
-                    style={styles.passwordToggleIcon}
-                  />
-                </TouchableOpacity>
-              </View>
-              {confirmPasswordError && <Text style={styles.fieldError}>{confirmPasswordError}</Text>}
-            </View>
-
-            {apiError && <Text style={styles.errorText}>{apiError}</Text>}
-
-            <TouchableOpacity
-              style={[styles.submitButton, isButtonDisabled && styles.submitButtonDisabled]}
-              onPress={handleSignup}
-              activeOpacity={0.8}
-              disabled={isButtonDisabled}
-              accessibilityRole="button"
-              accessibilityLabel="新規登録"
-              accessibilityState={{ disabled: isButtonDisabled }}
+          <View style={styles.inputWrapper}>
+            <Text style={styles.label}>パスワード</Text>
+            <View
+              style={[styles.passwordContainer, passwordError && styles.passwordContainerError]}
             >
-              <Text style={styles.submitButtonText}>{isLoading ? '登録中...' : '新規登録'}</Text>
-            </TouchableOpacity>
-
-            <View style={styles.linkContainer}>
-              <Text style={styles.linkText}>すでにアカウントをお持ちの方は</Text>
-              <TouchableOpacity onPress={handleLogin} accessibilityRole="link">
-                <Text style={styles.link}>ログイン</Text>
+              <TextInput
+                style={styles.passwordInput}
+                value={password}
+                onChangeText={(text) => {
+                  setPassword(text)
+                  if (passwordError) setPasswordError(null)
+                  if (confirmPasswordError) setConfirmPasswordError(null)
+                }}
+                onBlur={validatePassword}
+                placeholder="パスワードを入力"
+                placeholderTextColor={palette.inkFaint}
+                textContentType="oneTimeCode"
+                secureTextEntry={!showPassword}
+                autoCapitalize="none"
+                autoCorrect={false}
+                accessibilityLabel="パスワード入力"
+              />
+              <TouchableOpacity
+                style={styles.passwordToggle}
+                onPress={() => setShowPassword(!showPassword)}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
+              >
+                <Image
+                  source={showPassword ? hideIcon : visibleIcon}
+                  style={styles.passwordToggleIcon}
+                />
               </TouchableOpacity>
             </View>
+            {passwordError && <Text style={styles.fieldError}>{passwordError}</Text>}
           </View>
-        </ScrollView>
+
+          <View style={styles.inputWrapper}>
+            <Text style={styles.label}>パスワード（確認）</Text>
+            <View
+              style={[
+                styles.passwordContainer,
+                confirmPasswordError && styles.passwordContainerError,
+              ]}
+            >
+              <TextInput
+                style={styles.passwordInput}
+                value={confirmPassword}
+                onChangeText={(text) => {
+                  setConfirmPassword(text)
+                  if (confirmPasswordError) setConfirmPasswordError(null)
+                }}
+                onBlur={validateConfirmPassword}
+                placeholder="パスワードを再入力"
+                placeholderTextColor={palette.inkFaint}
+                textContentType="oneTimeCode"
+                secureTextEntry={!showPassword}
+                autoCapitalize="none"
+                autoCorrect={false}
+                accessibilityLabel="パスワード確認入力"
+              />
+              <TouchableOpacity
+                style={styles.passwordToggle}
+                onPress={() => setShowPassword(!showPassword)}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
+              >
+                <Image
+                  source={showPassword ? hideIcon : visibleIcon}
+                  style={styles.passwordToggleIcon}
+                />
+              </TouchableOpacity>
+            </View>
+            {confirmPasswordError && <Text style={styles.fieldError}>{confirmPasswordError}</Text>}
+          </View>
+
+          {apiError && <Text style={styles.errorText}>{apiError}</Text>}
+
+          <PrimaryButton
+            label={isLoading ? '登録中...' : '新規登録'}
+            onPress={handleSignup}
+            disabled={isButtonDisabled}
+            accessibilityLabel="新規登録"
+            style={styles.submitButton}
+          />
+
+          <View style={styles.linkContainer}>
+            <Text style={styles.linkText}>すでにアカウントをお持ちの方は</Text>
+            <TouchableOpacity onPress={handleLogin} accessibilityRole="link">
+              <Text style={styles.link}>ログイン</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
       <TouchableOpacity
         style={[styles.backButton, { top: insets.top + 8 }]}
         onPress={handleBack}
         accessibilityRole="button"
         accessibilityLabel="戻る"
       >
-        <FontAwesome name="chevron-left" size={20} color={palette.ink} />
+        <ChevronIcon direction="left" color={palette.ink} size={24} strokeWidth={2.6} />
       </TouchableOpacity>
     </KeyboardAvoidingView>
   )

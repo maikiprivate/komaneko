@@ -1,15 +1,14 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
   StyleSheet,
-  TouchableOpacity,
   View,
   useWindowDimensions,
 } from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { HeartIcon, RetryIcon } from '@/components/icons/AppIcons'
+import { PrimaryButton, SecondaryButton, Text } from '@/components/ui'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { KomanekoComment } from '@/components/KomanekoComment'
@@ -350,19 +349,9 @@ export default function TsumeshogiPlayScreen() {
         </Text>
         <View style={styles.errorButtons}>
           {problemError && (
-            <TouchableOpacity
-              style={[styles.retryButton, { backgroundColor: palette.orange }]}
-              onPress={handleRetry}
-            >
-              <Text style={[styles.retryButtonText, { color: palette.white }]}>再試行</Text>
-            </TouchableOpacity>
+            <PrimaryButton label="再試行" size="small" onPress={handleRetry} style={styles.errorButton} />
           )}
-          <TouchableOpacity
-            style={[styles.backButton, { borderColor: palette.orange }]}
-            onPress={() => router.back()}
-          >
-            <Text style={[styles.backButtonText, { color: palette.orange }]}>戻る</Text>
-          </TouchableOpacity>
+          <SecondaryButton label="戻る" onPress={() => router.back()} style={styles.errorButton} />
         </View>
       </View>
     )
@@ -378,19 +367,14 @@ export default function TsumeshogiPlayScreen() {
           { backgroundColor: palette.cream },
         ]}
       >
-        <FontAwesome name="heart-o" size={48} color={colors.gamification.heart} />
+        <HeartIcon size={48} />
         <Text style={[styles.insufficientTitle, { color: colors.text.primary }]}>
           ハートが足りません
         </Text>
         <Text style={[styles.insufficientMessage, { color: colors.text.secondary }]}>
           ハートが回復するまでお待ちください
         </Text>
-        <TouchableOpacity
-          style={[styles.backButton, { borderColor: palette.orange }]}
-          onPress={() => router.back()}
-        >
-          <Text style={[styles.backButtonText, { color: palette.orange }]}>戻る</Text>
-        </TouchableOpacity>
+        <SecondaryButton label="戻る" onPress={() => router.back()} style={styles.errorButton} />
       </View>
     )
   }
@@ -469,50 +453,21 @@ export default function TsumeshogiPlayScreen() {
         <View style={styles.spacer} />
         <View style={styles.footerArea}>
           {isSolved ? (
-            // 正解後: 次の問題へボタン
-            <TouchableOpacity
-              onPress={handleNextProblem}
-              disabled={!nextProblem}
-              activeOpacity={0.8}
-            >
-              <Animated.View
-                style={[
-                  styles.footerButton,
-                  {
-                    transform: [{ scale: scaleAnim }],
-                    backgroundColor: colors.gamification.success,
-                  },
-                ]}
-              >
-                <Text style={[styles.footerButtonText, { color: palette.white }]}>次の問題へ</Text>
-                <FontAwesome name="chevron-right" size={14} color={palette.white} />
-              </Animated.View>
-            </TouchableOpacity>
+            // 正解後: 次の問題へボタン（この画面の主ボタン）
+            <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+              <PrimaryButton
+                label="つぎの問題へ"
+                showChevron
+                onPress={handleNextProblem}
+                disabled={!nextProblem}
+              />
+            </Animated.View>
           ) : (
             // 解答前: やり直しボタン
-            <TouchableOpacity onPress={handleReset} activeOpacity={0.8}>
-              <View
-                style={[
-                  styles.footerButton,
-                  {
-                    backgroundColor: colors.background.primary,
-                    borderWidth: 1,
-                    borderColor: palette.orange,
-                  },
-                ]}
-              >
-                <FontAwesome name="refresh" size={14} color={palette.orange} />
-                <Text style={[styles.footerButtonText, { color: palette.orange }]}>やり直し</Text>
-              </View>
-            </TouchableOpacity>
+            <SecondaryButton label="やり直し" icon={<RetryIcon />} onPress={handleReset} />
           )}
         </View>
-        <View
-          style={[
-            styles.homeIndicatorArea,
-            { backgroundColor: palette.cream, height: insets.bottom },
-          ]}
-        />
+        <View style={{ height: insets.bottom }} />
       </View>
     </>
   )
@@ -537,30 +492,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   progressText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 14,
+    fontWeight: '700',
   },
   spacer: {
     flex: 1,
   },
-  homeIndicatorArea: {
-    // height is set dynamically using insets.bottom
-  },
   footerArea: {
-    paddingHorizontal: 24,
-    paddingBottom: 16,
-  },
-  footerButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 16,
-    borderRadius: 12,
-  },
-  footerButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    paddingHorizontal: 16,
+    paddingBottom: 26,
   },
   centerContent: {
     justifyContent: 'center',
@@ -577,28 +517,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
-  retryButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  retryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  backButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-    borderWidth: 1,
-  },
-  backButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+  errorButton: {
+    minWidth: 140,
   },
   insufficientTitle: {
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: '900',
     marginTop: 16,
     marginBottom: 8,
   },

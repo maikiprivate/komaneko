@@ -5,6 +5,7 @@
 import { StyleSheet, View, TouchableOpacity } from 'react-native'
 import { Text } from '@/components/ui/Text'
 
+import { Raised } from '@/components/ui/Raised'
 import Colors from '@/constants/Colors'
 import type { Board, Perspective, Position } from '../../lib/shogi/types'
 import {
@@ -14,14 +15,12 @@ import {
 } from '../../lib/shogi/perspective'
 import { Piece } from './Piece'
 
-/** 将棋盤の木目色（UIローカル定数） */
-const BOARD_COLORS = {
-  background: '#E8C98E',
-  border: '#CD853F',
-  cellBorder: '#A0826D',
-  star: '#5D4037',
-  label: '#8B7355',
-} as const
+/** 将棋盤の色（constants/Colors.ts の shogi） */
+const BOARD_COLORS = Colors.light.shogi
+
+/** 盤の枠の角丸・下の段 */
+const FRAME_RADIUS = 14
+const FRAME_STEP = 5
 
 /** 最後に指された手（ハイライト用） */
 interface LastMoveHighlight {
@@ -138,7 +137,12 @@ export function ShogiBoard({
   }
 
   return (
-    <View style={styles.board}>
+    <Raised
+      step={FRAME_STEP}
+      stepColor={BOARD_COLORS.frameStep}
+      borderRadius={FRAME_RADIUS}
+      faceStyle={styles.board}
+    >
       {/* 筋の番号（上部） */}
       <View style={[styles.row, { height: labelSize }]}>
         {fileLabels.map((label, index) => (
@@ -174,6 +178,7 @@ export function ShogiBoard({
                 onPress={() => handleCellPress(rowIndex, colIndex)}
                 activeOpacity={0.7}
               >
+                {possible && !piece && <View style={styles.possibleDot} />}
                 {piece && (
                   <Piece
                     type={piece.type}
@@ -193,58 +198,68 @@ export function ShogiBoard({
           </Text>
         </View>
       ))}
-    </View>
+    </Raised>
   )
 }
 
 const styles = StyleSheet.create({
   board: {
-    backgroundColor: BOARD_COLORS.background,
-    padding: 2,
-    borderWidth: 2,
-    borderColor: BOARD_COLORS.border,
-    borderRadius: 4,
+    backgroundColor: BOARD_COLORS.frame,
+    paddingTop: 2,
+    paddingBottom: 6,
+    paddingHorizontal: 6,
   },
   row: {
     flexDirection: 'row',
   },
   label: {
     fontSize: 10,
-    color: BOARD_COLORS.label,
+    fontWeight: '700',
+    color: BOARD_COLORS.mark,
     textAlign: 'center',
   },
   rankLabel: {
     paddingLeft: 2,
   },
   cell: {
+    backgroundColor: BOARD_COLORS.board,
     borderWidth: 0.5,
-    borderColor: BOARD_COLORS.cellBorder,
+    borderColor: BOARD_COLORS.line,
     alignItems: 'center',
     justifyContent: 'center',
   },
   selectedCell: {
-    backgroundColor: Colors.light.shogi.selected,
+    backgroundColor: BOARD_COLORS.selected,
   },
   possibleCell: {
-    backgroundColor: Colors.palette.greenSoft,
+    backgroundColor: BOARD_COLORS.movable,
+  },
+  possibleDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: BOARD_COLORS.movableDot,
+    opacity: 0.6,
   },
   lastMoveFromCell: {
-    backgroundColor: '#FFE4B5',  // 薄いオレンジ（移動元）
+    backgroundColor: BOARD_COLORS.lastFrom,
   },
   lastMoveToCell: {
-    backgroundColor: '#FFDAB9',  // 少し濃いオレンジ（移動先）
+    backgroundColor: BOARD_COLORS.lastTo,
   },
   hintCell: {
-    backgroundColor: '#FF9800',  // オレンジ（ヒント）
+    backgroundColor: Colors.palette.orangeMid,
   },
   star: {
     position: 'absolute',
     bottom: -2,
     right: -2,
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: BOARD_COLORS.star,
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
+    marginBottom: -0.5,
+    marginRight: -0.5,
+    backgroundColor: BOARD_COLORS.mark,
     zIndex: 10,
   },
 })

@@ -4,7 +4,6 @@
  * 問題を順番に解いていくレッスン形式の学習画面
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -14,7 +13,8 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { CloseIcon } from '@/components/icons/AppIcons'
+import { SegmentedProgress, Text } from '@/components/ui'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { ExplanationOverlay } from '@/components/ExplanationOverlay'
@@ -417,7 +417,7 @@ export default function LessonPlayScreen() {
       <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-            <FontAwesome name="times" size={24} color={colors.text.secondary} />
+            <CloseIcon />
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer}>
@@ -440,7 +440,7 @@ export default function LessonPlayScreen() {
       <View style={[styles.container, { backgroundColor: palette.cream }]}>
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-            <FontAwesome name="times" size={24} color={colors.text.secondary} />
+            <CloseIcon />
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer}>
@@ -477,22 +477,14 @@ export default function LessonPlayScreen() {
         {/* ヘッダー */}
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-            <FontAwesome name="times" size={24} color={colors.text.secondary} />
+            <CloseIcon />
           </TouchableOpacity>
           <View style={styles.progressContainer}>
-            <View
-              style={[styles.progressBar, { backgroundColor: colors.background.primary }]}
-            >
-              <View
-                style={[
-                  styles.progressFill,
-                  {
-                    width: `${game.problem.progressPercent}%`,
-                    backgroundColor: palette.orange,
-                  },
-                ]}
-              />
-            </View>
+            <SegmentedProgress
+              total={game.problem.total}
+              completed={game.problem.index}
+              style={styles.progressBar}
+            />
             <Text style={[styles.progressText, { color: colors.text.secondary }]}>
               {game.problem.index + 1}/{game.problem.total}
             </Text>
@@ -570,12 +562,7 @@ export default function LessonPlayScreen() {
           onSolution={game.footer.onSolution}
           disabled={game.footer.disabled}
         />
-        <View
-          style={[
-            styles.homeIndicatorArea,
-            { backgroundColor: colors.background.primary, height: insets.bottom },
-          ]}
-        />
+        <View style={{ height: insets.bottom }} />
       </View>
     </>
   )
@@ -588,12 +575,15 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    gap: 12,
+    paddingHorizontal: 12,
+    paddingBottom: 8,
+    gap: 8,
   },
   closeButton: {
-    padding: 8,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   progressContainer: {
     flex: 1,
@@ -603,13 +593,6 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     flex: 1,
-    height: 8,
-    borderRadius: 4,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    borderRadius: 4,
   },
   progressText: {
     fontSize: 14,
@@ -628,9 +611,6 @@ const styles = StyleSheet.create({
   },
   spacer: {
     flex: 1,
-  },
-  homeIndicatorArea: {
-    // height is set dynamically using insets.bottom
   },
   errorContainer: {
     flex: 1,

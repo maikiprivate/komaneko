@@ -1,16 +1,26 @@
 import { useFocusEffect, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, View } from 'react-native'
-import { Text } from '@/components/ui/Text'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
+import { ChevronIcon } from '@/components/icons/AppIcons'
+import {
+  Card,
+  Chip,
+  PrimaryButton,
+  ScreenHeader,
+  Segment,
+  StatusBadge,
+  Text,
+} from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import { radius, spacing } from '@/constants/Theme'
 import {
   type StatusFilter,
   type TsumeshogiProblem,
   type TsumeshogiStatus,
   getTsumeshogiList,
 } from '@/lib/api/tsumeshogi'
+import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
 import { applyStatusUpdatesToCache } from '@/lib/tsumeshogi/cacheUpdater'
 import { setProblemsListCache } from '@/lib/tsumeshogi/problemsCache'
 import { consumeStatusUpdates } from '@/lib/tsumeshogi/statusCache'
@@ -34,24 +44,29 @@ const STATUS_LABELS: Record<TsumeshogiStatus, string> = {
 }
 
 const STATUS_FILTER_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: 'すべて' },
   { value: 'unsolved', label: STATUS_LABELS.unsolved },
   { value: 'in_progress', label: STATUS_LABELS.in_progress },
   { value: 'solved', label: STATUS_LABELS.solved },
-  { value: 'all', label: 'すべて' },
 ]
 
-/** ステータスに応じた背景色を取得 */
-function getStatusBackgroundColor(
+const MOVES_SEGMENT_OPTIONS = MOVES_OPTIONS.map((moves) => ({
+  value: moves,
+  label: MOVES_LABELS[moves],
+}))
+
+/** ステータスのラベルの色（解いた=緑、挑戦中=オレンジ、未解答=茶） */
+function getStatusBadgeStyle(
   status: TsumeshogiStatus,
-  colors: ReturnType<typeof useTheme>['colors'],
+  palette: ReturnType<typeof useTheme>['palette'],
 ) {
   switch (status) {
     case 'solved':
-      return colors.gamification.success
+      return { backgroundColor: palette.greenTint, color: palette.greenInk }
     case 'in_progress':
-      return colors.gamification.streak
+      return { backgroundColor: palette.orangeTint, color: palette.orangeText }
     default:
-      return colors.border // グレー
+      return { backgroundColor: palette.track, color: palette.inkSub }
   }
 }
 
@@ -71,7 +86,8 @@ const getCacheKey = (moves: MovesOption, status: StatusFilter): CacheKey => `${m
 const LOAD_MORE_DEBOUNCE_MS = 500
 
 export default function TsumeshogiScreen() {
-  const { colors } = useTheme()
+  const { colors, palette } = useTheme()
+  const streakInfo = useWeeklyStreak()
   const router = useRouter()
   const [selectedMoves, setSelectedMoves] = useState<MovesOption>(3)
   const [selectedStatus, setSelectedStatus] = useState<StatusFilter>('all')
@@ -216,58 +232,29 @@ export default function TsumeshogiScreen() {
   }
 
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.background.secondary }]}
-      edges={[]}
-    >
-      {/* 手数タブ */}
-      <View style={[styles.tabContainer, { borderBottomColor: colors.border }]}>
-        {MOVES_OPTIONS.map((moves) => (
-          <TouchableOpacity
-            key={moves}
-            style={[
-              styles.tab,
-              selectedMoves === moves && [
-                styles.tabSelected,
-                { borderBottomColor: colors.button.primary },
-              ],
-            ]}
-            onPress={() => setSelectedMoves(moves)}
-          >
-            <Text
-              style={[
-                styles.tabText,
-                { color: selectedMoves === moves ? colors.button.primary : colors.text.secondary },
-              ]}
-            >
-              {MOVES_LABELS[moves]}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+    <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
+      <ScreenHeader
+        title="詰将棋"
+        right={<StatusBadge kind="streak" value={streakInfo.currentStreak} />}
+      />
 
-      {/* ステータスフィルタボタン */}
+      {/* 手数 */}
+      <Segment
+        options={MOVES_SEGMENT_OPTIONS}
+        value={selectedMoves}
+        onChange={setSelectedMoves}
+        style={styles.segment}
+      />
+
+      {/* ステータスフィルタ */}
       <View style={styles.statusFilterContainer}>
         {STATUS_FILTER_OPTIONS.map((option) => (
-          <TouchableOpacity
+          <Chip
             key={option.value}
-            style={[
-              styles.statusButton,
-              selectedStatus === option.value
-                ? { backgroundColor: colors.button.primary, borderColor: colors.button.primary }
-                : { backgroundColor: colors.card.background, borderColor: colors.border },
-            ]}
+            label={option.label}
+            selected={selectedStatus === option.value}
             onPress={() => setSelectedStatus(option.value)}
-          >
-            <Text
-              style={[
-                styles.statusButtonText,
-                { color: selectedStatus === option.value ? '#FFFFFF' : colors.text.secondary },
-              ]}
-            >
-              {option.label}
-            </Text>
-          </TouchableOpacity>
+          />
         ))}
       </View>
 
@@ -279,39 +266,38 @@ export default function TsumeshogiScreen() {
       ) : error && !currentCache ? (
         <View style={styles.centerContainer}>
           <Text style={[styles.errorText, { color: colors.text.secondary }]}>{error}</Text>
-          <TouchableOpacity
-            style={[styles.retryButton, { backgroundColor: colors.button.primary }]}
+          <PrimaryButton
+            label="再試行"
+            size="small"
             onPress={handleRetry}
-          >
-            <Text style={[styles.retryButtonText, { color: '#FFFFFF' }]}>再試行</Text>
-          </TouchableOpacity>
+            style={styles.retryButton}
+          />
         </View>
       ) : (
         <FlatList
           key={cacheKey}
           data={problems}
           keyExtractor={(item) => item.id}
-          renderItem={({ item: problem }) => (
-            <TouchableOpacity
-              style={[styles.card, { backgroundColor: colors.card.background }]}
-              onPress={() => handleProblemPress(problem)}
-              activeOpacity={0.7}
-            >
-              <Text style={[styles.cardTitle, { color: colors.text.primary }]}>
-                問題 {problem.problemNumber}
-              </Text>
-              <View
-                style={[
-                  styles.statusBadge,
-                  { backgroundColor: getStatusBackgroundColor(problem.status, colors) },
-                ]}
+          renderItem={({ item: problem }) => {
+            const badge = getStatusBadgeStyle(problem.status, palette)
+            return (
+              <Card
+                onPress={() => handleProblemPress(problem)}
+                contentStyle={styles.card}
+                accessibilityLabel={`問題 ${problem.problemNumber} ${STATUS_LABELS[problem.status]}`}
               >
-                <Text style={[styles.statusBadgeText, { color: colors.text.inverse }]}>
-                  {STATUS_LABELS[problem.status]}
+                <Text style={[styles.cardTitle, { color: colors.text.primary }]}>
+                  問題 {problem.problemNumber}
                 </Text>
-              </View>
-            </TouchableOpacity>
-          )}
+                <View style={[styles.statusBadge, { backgroundColor: badge.backgroundColor }]}>
+                  <Text style={[styles.statusBadgeText, { color: badge.color }]}>
+                    {STATUS_LABELS[problem.status]}
+                  </Text>
+                </View>
+                <ChevronIcon size={18} />
+              </Card>
+            )
+          }}
           contentContainerStyle={styles.listContent}
           onEndReached={loadMore}
           onEndReachedThreshold={0.5}
@@ -337,7 +323,7 @@ export default function TsumeshogiScreen() {
           }
         />
       )}
-    </SafeAreaView>
+    </View>
   )
 }
 
@@ -345,43 +331,22 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  tabContainer: {
-    flexDirection: 'row',
-    borderBottomWidth: 1,
-  },
-  tab: {
-    flex: 1,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  tabSelected: {
-    borderBottomWidth: 2,
-  },
-  tabText: {
-    fontSize: 16,
-    fontWeight: '600',
+  segment: {
+    marginHorizontal: spacing.screen,
+    marginTop: 4,
   },
   statusFilterContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    flexWrap: 'wrap',
+    paddingHorizontal: spacing.screen,
+    paddingTop: 18,
+    paddingBottom: 14,
     gap: 8,
   },
-  statusButton: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    borderWidth: 1,
-  },
-  statusButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
   listContent: {
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-    gap: 12,
+    paddingHorizontal: spacing.screen,
+    paddingBottom: spacing.lg,
+    gap: 10,
   },
   centerContainer: {
     flex: 1,
@@ -404,13 +369,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   retryButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  retryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    minWidth: 160,
   },
   emptyText: {
     textAlign: 'center',
@@ -418,27 +377,23 @@ const styles = StyleSheet.create({
   },
   card: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
+    gap: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
   },
   cardTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    flex: 1,
+    fontSize: 16,
+    fontWeight: '900',
   },
   statusBadge: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 12,
+    borderRadius: radius.pill,
   },
   statusBadgeText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 12,
+    fontWeight: '700',
   },
 })

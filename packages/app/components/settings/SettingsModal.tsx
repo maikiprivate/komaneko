@@ -4,13 +4,14 @@
  * - ログアウト、退会機能を提供
  */
 
-import FontAwesome from '@expo/vector-icons/FontAwesome'
 import { useEffect, useState } from 'react'
-import { Alert, Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
-import { Text } from '@/components/ui/Text'
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { ChevronIcon, CloseIcon } from '@/components/icons/AppIcons'
+import { Card, IconButton, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
+import { borderWidth, spacing, typography } from '@/constants/Theme'
 import { ApiError, getErrorMessage } from '@/lib/api/client'
 import { useAuth } from '@/lib/auth/AuthContext'
 import {
@@ -109,28 +110,25 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
       presentationStyle="fullScreen"
       onRequestClose={onClose}
     >
-      <View style={styles.container}>
-        {/* ステータスバーエリア（オレンジ） */}
-        <View style={[styles.statusBarArea, { height: insets.top }]} />
-
-        {/* ヘッダー */}
+      <View style={[styles.container, { paddingTop: insets.top }]}>
+        {/* ヘッダー（帯なし。左に閉じる、真ん中に見出し） */}
         <View style={styles.header}>
-          <TouchableOpacity
-            style={styles.closeButton}
-            onPress={onClose}
-            accessibilityRole="button"
-            accessibilityLabel="閉じる"
-          >
-            <FontAwesome name="times" size={22} color={palette.white} />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>設定</Text>
+          <IconButton accessibilityLabel="閉じる" onPress={onClose}>
+            <CloseIcon />
+          </IconButton>
+          <Text style={styles.headerTitle} accessibilityRole="header">
+            設定
+          </Text>
           <View style={styles.headerRight} />
         </View>
 
-        <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
-          {/* 会員情報セクション */}
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>会員情報</Text>
+        <ScrollView
+          style={styles.content}
+          contentContainerStyle={[styles.contentContainer, { paddingBottom: insets.bottom + 24 }]}
+        >
+          {/* 会員情報 */}
+          <Text style={styles.sectionTitle}>会員情報</Text>
+          <Card contentStyle={styles.card}>
             {user?.username && (
               <View style={styles.listItem}>
                 <Text style={styles.listItemLabel}>ユーザー名</Text>
@@ -138,156 +136,142 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
               </View>
             )}
             {user?.email && (
-              <View style={styles.listItem}>
+              <View style={[styles.listItem, user?.username ? styles.listItemDivider : null]}>
                 <Text style={styles.listItemLabel}>メールアドレス</Text>
                 <Text style={styles.listItemValue}>{user.email}</Text>
               </View>
             )}
-          </View>
+          </Card>
 
-          {/* セクション区切り */}
-          <View style={styles.sectionSpacer} />
+          {/* アカウント */}
+          <Text style={styles.sectionTitle}>アカウント</Text>
+          <Card contentStyle={styles.card}>
+            <SettingsRow label="ログアウト" onPress={handleLogout} />
+            <SettingsRow label="退会" onPress={handleDeleteAccount} subtle divider />
+          </Card>
 
-          {/* アカウントセクション */}
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>アカウント</Text>
-            <TouchableOpacity
-              style={styles.listItem}
-              onPress={handleLogout}
-              activeOpacity={0.7}
-              accessibilityRole="button"
-              accessibilityLabel="ログアウト"
-            >
-              <Text style={styles.listItemText}>ログアウト</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.listItem}
-              onPress={handleDeleteAccount}
-              activeOpacity={0.7}
-              accessibilityRole="button"
-              accessibilityLabel="退会"
-            >
-              <Text style={styles.linkText}>退会</Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* 開発用セクション（DEVモードのみ） */}
+          {/* 開発用（DEVモードのみ） */}
           {__DEV__ && (
             <>
-              <View style={styles.sectionSpacer} />
-              <View style={styles.sectionLast}>
-                <Text style={styles.sectionTitle}>開発用</Text>
-                <TouchableOpacity
-                  style={styles.listItem}
-                  onPress={handleResetStreak}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  accessibilityLabel="ストリークリセット"
-                >
-                  <Text style={styles.listItemText}>ストリークリセット</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.listItem}
-                  onPress={handleSetDemoData}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  accessibilityLabel="デモデータ設定"
-                >
-                  <Text style={styles.listItemText}>デモデータ設定</Text>
-                </TouchableOpacity>
-              </View>
+              <Text style={styles.sectionTitle}>開発用</Text>
+              <Card contentStyle={styles.card}>
+                <SettingsRow label="ストリークリセット" onPress={handleResetStreak} />
+                <SettingsRow label="デモデータ設定" onPress={handleSetDemoData} divider />
+              </Card>
             </>
           )}
-
-          {/* 開発用セクションがない場合、アカウントセクションを最後まで伸ばす */}
-          {!__DEV__ && <View style={styles.sectionLastSpacer} />}
         </ScrollView>
       </View>
     </Modal>
   )
 }
 
+/** 設定の1行（押せる） */
+function SettingsRow({
+  label,
+  onPress,
+  subtle = false,
+  divider = false,
+}: {
+  label: string
+  onPress: () => void
+  /** 退会など、目立たせない行 */
+  subtle?: boolean
+  /** 上に区切り線を引く */
+  divider?: boolean
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [
+        styles.listItem,
+        styles.row,
+        divider && styles.listItemDivider,
+        pressed && styles.pressed,
+      ]}
+    >
+      <Text style={subtle ? styles.subtleText : styles.listItemText}>{label}</Text>
+      {!subtle && <ChevronIcon size={18} />}
+    </Pressable>
+  )
+}
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: palette.white,
-  },
-  statusBarArea: {
-    backgroundColor: palette.orange,
+    backgroundColor: palette.cream,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    height: 48,
-    backgroundColor: palette.orange,
-  },
-  closeButton: {
-    padding: 8,
-    marginLeft: -8,
+    paddingHorizontal: 8,
+    paddingTop: 8,
+    minHeight: 56,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: palette.white,
+    ...typography.title,
+    fontSize: 20,
+    color: palette.ink,
   },
   headerRight: {
-    width: 36,
+    width: 44,
   },
   content: {
     flex: 1,
   },
   contentContainer: {
-    flexGrow: 1,
-  },
-  section: {
-    backgroundColor: palette.white,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 8,
-  },
-  sectionLast: {
-    backgroundColor: palette.white,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 8,
-    flex: 1,
+    paddingHorizontal: spacing.screen,
   },
   sectionTitle: {
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: '700',
     color: palette.inkSub,
+    marginTop: 18,
     marginBottom: 8,
+    marginLeft: 4,
   },
-  sectionSpacer: {
-    height: 8,
-    backgroundColor: palette.line,
-  },
-  sectionLastSpacer: {
-    flex: 1,
-    backgroundColor: palette.white,
+  card: {
+    paddingVertical: 0,
   },
   listItem: {
     paddingVertical: 14,
+    minHeight: 52,
+    justifyContent: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  listItemDivider: {
+    borderTopWidth: borderWidth.card,
+    borderTopColor: palette.line,
+  },
+  pressed: {
+    opacity: 0.6,
   },
   listItemLabel: {
-    fontSize: 13,
+    fontSize: 12,
+    fontWeight: '700',
     color: palette.inkSub,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   listItemValue: {
-    fontSize: 18,
+    fontSize: 16,
+    fontWeight: '700',
     color: palette.ink,
   },
   listItemText: {
-    fontSize: 18,
+    fontSize: 16,
+    fontWeight: '700',
     color: palette.ink,
   },
-  linkText: {
-    fontSize: 15,
+  subtleText: {
+    fontSize: 14,
+    fontWeight: '700',
     color: palette.inkSub,
     textDecorationLine: 'underline',
   },

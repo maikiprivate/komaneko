@@ -115,7 +115,9 @@ function RootLayoutNav() {
   // 認証ガードは各グループのネストレイアウトで行う
   return (
     <ThemeProvider value={navigationTheme}>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.cream } }}>
+      <Stack
+        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.cream } }}
+      >
         <Stack.Screen name="(tabs)" options={{ animation: 'none' }} />
         <Stack.Screen name="(auth)" options={{ animation: 'none' }} />
         <Stack.Screen
