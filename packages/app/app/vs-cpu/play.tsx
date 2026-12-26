@@ -152,25 +152,27 @@ export default function VsCpuPlayScreen() {
         <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
           {game.result ? (
             <Card raised contentStyle={styles.resultCard}>
-              <Text style={styles.resultTitle}>{resultTitle(game.result, playerSide)}</Text>
-              <Text style={styles.resultReason}>
-                {REASON_LABELS[game.result.reason]} ・ {game.moves.length}手
-              </Text>
-              <PrimaryButton
-                label="もう一度"
-                size="small"
-                onPress={g.restart}
-                style={styles.resultButton}
-              />
-              <View style={styles.resultSubRow}>
+              <View style={styles.resultHeader}>
+                <View style={styles.resultHeading}>
+                  <Text style={styles.resultTitle}>{resultTitle(game.result, playerSide)}</Text>
+                  <Text style={styles.resultReason}>
+                    {REASON_LABELS[game.result.reason]} ・ {game.moves.length}手
+                  </Text>
+                </View>
+                {g.canUndo && <TextButton label="1手もどす" onPress={g.undo} />}
+              </View>
+              <View style={styles.resultButtons}>
                 <SecondaryButton
                   label="やめる"
                   onPress={() => router.back()}
-                  style={styles.resultSubButton}
+                  style={styles.resultButton}
                 />
-                {g.canUndo && (
-                  <TextButton label="1手もどす" onPress={g.undo} style={styles.resultSubButton} />
-                )}
+                <PrimaryButton
+                  label="もう一度"
+                  size="small"
+                  onPress={g.restart}
+                  style={styles.resultButton}
+                />
               </View>
             </Card>
           ) : (
@@ -293,29 +295,35 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   resultCard: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    gap: 10,
+  },
+  resultHeader: {
+    flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    gap: 8,
+  },
+  resultHeading: {
+    flex: 1,
   },
   resultTitle: {
     ...typography.title,
+    fontSize: 22,
     color: palette.ink,
   },
   resultReason: {
     ...typography.body,
+    fontSize: 13,
+    lineHeight: 18,
     color: palette.inkSub,
   },
-  resultButton: {
-    alignSelf: 'stretch',
-    marginTop: 12,
-  },
-  resultSubRow: {
-    alignSelf: 'stretch',
+  resultButtons: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     gap: 12,
-    marginTop: 10,
   },
-  resultSubButton: {
+  resultButton: {
     flex: 1,
   },
 })
