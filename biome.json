@@ -28,6 +28,14 @@
     }
   },
   "files": {
-    "ignore": ["node_modules", "dist", "build", "coverage", ".git", "*.min.js"]
+    "ignore": [
+      "node_modules",
+      "dist",
+      "build",
+      "coverage",
+      ".git",
+      "*.min.js",
+      "packages/admin/scripts/lesson-autogen/output"
+    ]
   }
 }

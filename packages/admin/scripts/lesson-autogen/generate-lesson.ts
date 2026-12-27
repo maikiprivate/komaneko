@@ -1,0 +1,88 @@
+/**
+ * 駒塾レッスン自動生成スクリプト（試作）
+ *
+ * 使い方（packages/admin で実行）:
+ *   pnpm generate:lesson -- --seed 42
+ *   pnpm generate:lesson -- --seed 42 --out scripts/lesson-autogen/output
+ *
+ * 出力:
+ *   <out>/kin-lesson.json       … 「金の動き」。管理画面のバックアップのアップロードで取り込める lessonFullExport
+ *   <out>/kin-lesson.md         … 盤面図・指示文・正解手のレポート
+ *   <out>/advanced-lesson.json  … 「手筋と囲い」（手筋3レッスン・囲い2レッスン）
+ *   <out>/advanced-lesson.md
+ *   <out>/minimum-course.json   … 最小コース「駒の動かし方」（15レッスン・88問）
+ *   <out>/minimum-course.md
+ */
+
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { parseArgs } from 'node:util'
+import { generateCourse, generateLesson } from './generator'
+import { advancedCourse } from './patterns/advanced'
+import { kinLesson } from './patterns/kin'
+import { minimumCourse } from './patterns/minimum'
+import { renderCourseReport, renderReport } from './report'
+import { createRng } from './rng'
+import { validateExport } from './validate'
+
+const { values } = parseArgs({
+  // `pnpm generate:lesson -- --seed 1` の `--` を読み飛ばす
+  args: process.argv.slice(2).filter((a) => a !== '--'),
+  options: {
+    seed: { type: 'string', default: '42' },
+    out: { type: 'string', default: 'scripts/lesson-autogen/output' },
+  },
+})
+
+const seed = Number(values.seed)
+if (!Number.isInteger(seed)) {
+  console.error(`--seed は整数で指定してください: ${values.seed}`)
+  process.exit(1)
+}
+
+// exportedAt も固定し、同じシードなら出力ファイルが完全に一致するようにする
+const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
+const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
+const advanced = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
+const minimum = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
+
+const errors = [
+  ...validateExport(data),
+  ...validateExport(advanced.data),
+  ...validateExport(minimum.data, minimumCourse),
+]
+if (errors.length > 0) {
+  console.error('検証エラー:')
+  for (const e of errors) console.error(`  - ${e}`)
+  process.exit(1)
+}
+
+const outDir = values.out as string
+mkdirSync(outDir, { recursive: true })
+writeFileSync(join(outDir, 'kin-lesson.json'), `${JSON.stringify(data, null, 2)}\n`)
+writeFileSync(join(outDir, 'kin-lesson.md'), renderReport(kinLesson, problems, seed))
+writeFileSync(join(outDir, 'advanced-lesson.json'), `${JSON.stringify(advanced.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'advanced-lesson.md'),
+  renderCourseReport(advancedCourse, advanced.lessons, seed),
+)
+
+writeFileSync(join(outDir, 'minimum-course.json'), `${JSON.stringify(minimum.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'minimum-course.md'),
+  renderCourseReport(minimumCourse, minimum.lessons, seed),
+)
+
+console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
+for (const [i, p] of problems.entries()) {
+  console.log(
+    `  金の動き 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
+  )
+}
+for (const lesson of [...advanced.lessons, ...minimum.lessons]) {
+  for (const [i, p] of lesson.problems.entries()) {
+    console.log(
+      `  ${lesson.lessonTitle} 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
+    )
+  }
+}

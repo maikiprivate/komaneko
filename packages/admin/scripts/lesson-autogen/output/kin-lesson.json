@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "version": "1.0",
+    "exportedAt": "2026-01-01T00:00:00.000Z",
+    "type": "lesson",
+    "count": 1
+  },
+  "items": [
+    {
+      "order": 900,
+      "title": "駒の動かし方（試作）",
+      "description": "型から自動生成したレッスンの試作です",
+      "status": "draft",
+      "sections": [
+        {
+          "order": 1,
+          "title": "金",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "金の動き",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/4G4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f6e"
+                    ],
+                    [
+                      "5f5e"
+                    ],
+                    [
+                      "5f4e"
+                    ],
+                    [
+                      "5f6f"
+                    ],
+                    [
+                      "5f4f"
+                    ],
+                    [
+                      "5f5g"
+                    ]
+                  ],
+                  "instruction": "金を好きなマスに1つ動かしてみるにゃ！",
+                  "explanation": "金は前・斜め前・横・真後ろの6方向に1マスずつ動けるにゃ。斜め後ろには行けないから気をつけるにゃ！"
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/8G/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1g2f"
+                    ],
+                    [
+                      "1g1f"
+                    ],
+                    [
+                      "1g2g"
+                    ],
+                    [
+                      "1g1h"
+                    ]
+                  ],
+                  "instruction": "１七の金は盤の端っこにいるにゃ。動ける所に動かしてみるにゃ！",
+                  "explanation": "盤の外には出られないから、端っこの金が動けるのは4マスだけにゃ。真ん中なら6マス動けるにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/4G4/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5d5e"
+                    ]
+                  ],
+                  "instruction": "金を５五に動かすにゃ！",
+                  "explanation": "金は真後ろに1マス下がれるにゃ。でも斜め後ろには下がれないにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/7Pp/7G1/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f1e"
+                    ]
+                  ],
+                  "instruction": "相手の歩を金で取るにゃ！",
+                  "explanation": "１五の歩を取れたにゃ！金は動ける所にいる相手の駒を取れるにゃ。２五には味方の歩がいるから、金はそこには動けないにゃ。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
