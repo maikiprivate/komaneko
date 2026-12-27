@@ -382,4 +382,24 @@ iPhone 18 Pro シミュレータで確認（盤の上端の y、吹き出しが1
 | レッスン: 持ち駒なし / 歩1枚 | ![](images/piece-stand-height/before-lesson-empty.png) | 326.3pt ![](images/piece-stand-height/after-lesson-empty.png) / 326.3pt ![](images/piece-stand-height/after-lesson-hand.png) |
 | ねこと対局: 開始時（両方なし） | | ![](images/piece-stand-height/after-vscpu-start.png) |
 
-駒猫の吹き出しの行数が変わると、盤は1行あたり約11pt動く（持ち駒とは別の原因。未対応）。
+## 吹き出しの高さと盤の大きさ（盤の位置を動かさない その2）
+
+駒猫の吹き出しの行数が変わると、盤が1行あたり約11pt動いていた。`KomanekoComment` の吹き出しを固定の高さにし、文字は中で上下中央にそろえる（猫の絵は下にそろえたまま）。
+
+| variant | 使う画面 | 確保する行数 | 吹き出しの高さ | 根拠 |
+|---------|----------|--------------|----------------|------|
+| peek（17px / 行の高さ26） | レッスン | 4行 | 131pt | 指示文の最長は64文字。390pt幅で約14文字/行、SE で約13文字/行 |
+| sitting（16px / 行の高さ24） | 詰将棋・ねこと対局 | 2行 | 75pt | セリフの最長は25文字（2行） |
+
+行数を超えるセリフは `adjustsFontSizeToFit`（最小0.7倍）で縮める。いまのデータで縮むのは、レッスンの指示文のうち 51文字以上の8問（美濃囲い・舟囲いの「あと2手／3手で完成するにゃ。相手も1手ずつ指してくるにゃ。」の3問＝64・64・59文字と、「〜を2回続けて動かせるにゃ。…取る順番がだいじにゃ。」の5問＝51〜52文字）。どこから縮むかは画面の幅と句読点の位置で少し変わる。
+
+あわせて、盤の大きさを「画面の幅」だけでなく「吹き出しと下のボタンのあいだの高さ」からも決めるようにした（`hooks/useBoardLayout.ts`、`lib/shogi/boardLayout.ts`）。盤・駒台をその領域の一番上に置くので、盤の位置は上にあるもの（ヘッダー・吹き出し）だけで決まる。以前は iPhone SE で盤が下のボタンにかぶっていた（下の画像）。ねこと対局の結果カードが出たときは領域を測り直さない（盤の大きさを変えない）。
+
+iPhone SE（3rd gen, 375x667）で確認（盤の上端の y）:
+
+| 画面 | 変更前 | 変更後 |
+|------|--------|--------|
+| レッスン 1行の指示文 | 241.0pt ![](images/board-position/se-before-lesson-short.png) | 304.5pt ![](images/board-position/se-after-lesson-short.png) |
+| レッスン 64文字の指示文 | 357.0pt ![](images/board-position/se-before-lesson-long.png) | 304.5pt ![](images/board-position/se-after-lesson-long.png) |
+| 詰将棋 1行 / 2行のセリフ | ![](images/board-position/se-before-tsume.png) | 237.0pt ![](images/board-position/se-after-tsume-1line.png) / 237.0pt ![](images/board-position/se-after-tsume-2lines.png) |
+| ねこと対局 1行 / 2行のセリフ | ![](images/board-position/se-before-vscpu.png) | 263.0pt ![](images/board-position/se-after-vscpu-1line.png) / 263.0pt ![](images/board-position/se-after-vscpu-2lines.png) |

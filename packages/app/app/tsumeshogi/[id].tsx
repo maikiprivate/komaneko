@@ -2,7 +2,7 @@ import { HeartIcon, RetryIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, SecondaryButton, Text } from '@/components/ui'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, Animated, StyleSheet, View, useWindowDimensions } from 'react-native'
+import { Alert, Animated, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { KomanekoComment } from '@/components/KomanekoComment'
@@ -11,6 +11,7 @@ import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
+import { useBoardLayout } from '@/hooks/useBoardLayout'
 import { type TsumeshogiProblemForGame, useTsumeshogiGame } from '@/hooks/useTsumeshogiGame'
 import { ApiError } from '@/lib/api/client'
 import {
@@ -45,7 +46,8 @@ const HEART_COST = 1
 
 export default function TsumeshogiPlayScreen() {
   const { colors, palette } = useTheme()
-  const { width } = useWindowDimensions()
+  // 盤の下の「1手目 / 3手詰め」の高さも差し引いて、盤の大きさを決める
+  const boardLayout = useBoardLayout({ reservedHeight: PROGRESS_AREA_HEIGHT })
   const params = useLocalSearchParams<{ id: string }>()
   const { id } = params
   const insets = useSafeAreaInsets()
@@ -371,8 +373,7 @@ export default function TsumeshogiPlayScreen() {
   const perspective: Perspective = game.playerSide
 
   // 画面幅から余白を引いて9マスで割る
-  const cellSize = Math.floor((width - 48) / 9)
-  const boardWidth = cellSize * 9 + 8 + 12
+  const { cellSize, boardWidth } = boardLayout
 
   // 視点に応じた駒台の順序
   const { top: topStand, bottom: bottomStand } = getPieceStandOrder(
@@ -388,50 +389,51 @@ export default function TsumeshogiPlayScreen() {
         <View style={styles.commentArea}>
           <KomanekoComment message={komanekoMessage} />
         </View>
-        <View style={styles.boardSection}>
-          <View style={styles.content}>
-            <PieceStand
-              pieces={topStand.pieces}
-              isOpponent={topStand.isOpponent}
-              label={topStand.label}
-              width={boardWidth}
-            />
-            <ShogiBoard
-              board={game.boardState.board}
-              perspective={perspective}
-              cellSize={cellSize}
-              onCellPress={game.handleCellPress}
-              selectedPosition={game.selectedPosition}
-              possibleMoves={game.possibleMoves}
-              lastMove={game.lastMove}
-              hintHighlight={game.hintHighlight}
-            />
-            <PieceStand
-              pieces={bottomStand.pieces}
-              isOpponent={bottomStand.isOpponent}
-              label="あなた"
-              width={boardWidth}
-              onPiecePress={game.handleCapturedPress}
-              selectedPiece={game.selectedCaptured}
-              hintPiece={game.hintHighlight?.piece}
+        <View style={styles.boardArea} onLayout={boardLayout.onAreaLayout}>
+          <View style={[styles.boardSection, !boardLayout.isReady && styles.hidden]}>
+            <View style={styles.content}>
+              <PieceStand
+                pieces={topStand.pieces}
+                isOpponent={topStand.isOpponent}
+                label={topStand.label}
+                width={boardWidth}
+              />
+              <ShogiBoard
+                board={game.boardState.board}
+                perspective={perspective}
+                cellSize={cellSize}
+                onCellPress={game.handleCellPress}
+                selectedPosition={game.selectedPosition}
+                possibleMoves={game.possibleMoves}
+                lastMove={game.lastMove}
+                hintHighlight={game.hintHighlight}
+              />
+              <PieceStand
+                pieces={bottomStand.pieces}
+                isOpponent={bottomStand.isOpponent}
+                label="あなた"
+                width={boardWidth}
+                onPiecePress={game.handleCapturedPress}
+                selectedPiece={game.selectedCaptured}
+                hintPiece={game.hintHighlight?.piece}
+              />
+            </View>
+
+            {/* フィードバックオーバーレイ */}
+            <FeedbackOverlay type={feedback} onComplete={handleFeedbackComplete} />
+
+            {/* 成り選択ダイアログ */}
+            <PromotionDialog
+              visible={!!game.pendingPromotion}
+              onSelect={game.handlePromotionSelect}
             />
           </View>
-
-          {/* フィードバックオーバーレイ */}
-          <FeedbackOverlay type={feedback} onComplete={handleFeedbackComplete} />
-
-          {/* 成り選択ダイアログ */}
-          <PromotionDialog
-            visible={!!game.pendingPromotion}
-            onSelect={game.handlePromotionSelect}
-          />
+          <View style={styles.progressArea}>
+            <Text style={[styles.progressText, { color: colors.text.secondary }]}>
+              {`${game.currentMoveCount}手目 / ${problem.moveCount}手詰め`}
+            </Text>
+          </View>
         </View>
-        <View style={styles.progressArea}>
-          <Text style={[styles.progressText, { color: colors.text.secondary }]}>
-            {`${game.currentMoveCount}手目 / ${problem.moveCount}手詰め`}
-          </Text>
-        </View>
-        <View style={styles.spacer} />
         <View style={styles.footerArea}>
           {isSolved ? (
             // 正解後: 次の問題へボタン（この画面の主ボタン）
@@ -454,6 +456,9 @@ export default function TsumeshogiPlayScreen() {
   )
 }
 
+/** 盤の下の「1手目 / 3手詰め」の行の高さ */
+const PROGRESS_AREA_HEIGHT = 48
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -469,15 +474,19 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   progressArea: {
-    paddingVertical: 16,
+    height: PROGRESS_AREA_HEIGHT,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   progressText: {
     fontSize: 14,
     fontWeight: '700',
   },
-  spacer: {
+  boardArea: {
     flex: 1,
+  },
+  hidden: {
+    opacity: 0,
   },
   footerArea: {
     paddingHorizontal: 16,
