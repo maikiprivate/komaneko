@@ -236,6 +236,7 @@ users ─────┬──── sessions（匿名対応）
   - 1手詰めは3手詰めから2手進めて作る
   - 取り込み時の moveTree・sfen の検証を強化
 - [x] 入門向けのAI対局（`feature/ai-game`、端末内。合法手＋簡単な評価＋重み付きの乱択。強さ3〜5段階。手番・投了・千日手）
+  - CPU の強化（`feature/cpu-strength`、未マージ・オーナー確認待ち）: `lib/cpu/engine/` に αβ探索（反復深化・静止探索・置換表）。5段階（はじめて〜ほんき）。弱い段は評価差に応じた重み付きの乱択。勝率の表は `STRENGTH_GAMES=20 npx vitest run lib/cpu/strength.test.ts`（以前の CPU は `lib/cpu/legacy/` に比較用で残す）
 - [ ] レッスン結果画面の「次のレッスンへ」
 - [ ] プライバシーポリシー・利用規約と、設定からのリンク
 - [ ] ストア提出準備（eas.json、buildNumber/versionCode、supportsTablet の見直し、Bundle ID の確認、強制アップデートのストアURL差し替え）

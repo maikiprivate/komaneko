@@ -111,7 +111,7 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
     const state = currentState(game)
     const think = async () => {
       const [move] = await Promise.all([
-        chooseMoveAsync(state, levelId, { isCancelled: () => cancelled }),
+        chooseMoveAsync(state, levelId, { isCancelled: () => cancelled, game }),
         delay(CPU_MIN_DELAY_MS),
       ])
       if (cancelled || !move) return
