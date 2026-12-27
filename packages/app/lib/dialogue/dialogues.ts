@@ -396,50 +396,6 @@ const lowHearts: DialogueEntry[] = [
 ]
 
 /**
- * ねこと対局
- */
-const gameStart: DialogueEntry[] = [
-  { id: 'game_start_1', message: 'よろしくにゃ！' },
-  { id: 'game_start_2', message: 'よろしくおねがいしますにゃ。楽しく指すにゃ！' },
-  { id: 'game_start_3', message: 'お手やわらかににゃ〜' },
-]
-
-const gameThinking: DialogueEntry[] = [
-  { id: 'game_thinking_1', message: 'うーん、考え中にゃ…' },
-  { id: 'game_thinking_2', message: 'どこに指そうかにゃ…' },
-  { id: 'game_thinking_3', message: 'ふむふむ…にゃ' },
-]
-
-const gamePlayerCheck: DialogueEntry[] = [
-  { id: 'game_player_check_1', message: '王手にゃ！？ にげるにゃ〜' },
-  { id: 'game_player_check_2', message: 'うにゃっ、王手されたにゃ！' },
-]
-
-const gameCpuCheck: DialogueEntry[] = [
-  { id: 'game_cpu_check_1', message: '王手にゃ！ 玉を守るにゃ' },
-  { id: 'game_cpu_check_2', message: '王手にゃ〜。にげられるかにゃ？' },
-]
-
-const gameWin: DialogueEntry[] = [
-  { id: 'game_win_1', message: 'まいりましたにゃ…！ つよいにゃ！' },
-  { id: 'game_win_2', message: 'まけたにゃ〜。きみの勝ちにゃ！' },
-]
-
-const gameLose: DialogueEntry[] = [
-  { id: 'game_lose_1', message: 'ねこの勝ちにゃ！ またやろうにゃ' },
-  { id: 'game_lose_2', message: 'ありがとうございましたにゃ。次はきっと勝てるにゃ！' },
-]
-
-const gameDraw: DialogueEntry[] = [
-  { id: 'game_draw_1', message: '同じ形が4回で、千日手の引き分けにゃ' },
-]
-
-const gameUndo: DialogueEntry[] = [
-  { id: 'game_undo_1', message: '待ったにゃ？ 今回だけにゃ〜' },
-  { id: 'game_undo_2', message: 'もう一回考えてみるにゃ' },
-]
-
-/**
  * カテゴリ別セリフマップ
  */
 export const dialogueMap: Record<DialogueCategory, DialogueEntry[]> = {
@@ -455,14 +411,6 @@ export const dialogueMap: Record<DialogueCategory, DialogueEntry[]> = {
   lesson_wrong: lessonWrong,
   lesson_complete: lessonComplete,
   lesson_opponent: lessonOpponent,
-  game_start: gameStart,
-  game_thinking: gameThinking,
-  game_player_check: gamePlayerCheck,
-  game_cpu_check: gameCpuCheck,
-  game_win: gameWin,
-  game_lose: gameLose,
-  game_draw: gameDraw,
-  game_undo: gameUndo,
   streak_continue: streakContinue,
   streak_milestone: streakMilestone,
   low_hearts: lowHearts,
@@ -471,8 +419,6 @@ export const dialogueMap: Record<DialogueCategory, DialogueEntry[]> = {
 /**
  * カテゴリのセリフ一覧を取得
  */
-export function getDialoguesForCategory(
-  category: DialogueCategory
-): DialogueEntry[] {
+export function getDialoguesForCategory(category: DialogueCategory): DialogueEntry[] {
   return dialogueMap[category] || []
 }
