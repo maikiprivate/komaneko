@@ -7,7 +7,7 @@
  * 正解は手で書かず、読みで決める:
  *   - 1手目: 条件（first）を満たし、ねらいが生まれ（相手が何もしなければゴールに届く）、
  *            相手が「どう応じても」2手目でゴールに届く手すべて
- *   - 相手の応手: 浅い読みで相手にとっていちばん良い手（replyScore。駒を逃がす・取り返す・王手を防ぐ…）。
+ *   - 相手の応手: 浅い読みで相手にとっていちばん良い手（material.ts の replyGain。駒を逃がす・取り返す・王手を防ぐ…）。
  *            同じくらい良い手がいくつあっても、どの応手の後にもゴールに届くことは上で確かめてある
  *   - 2手目: 応手の後、ゴールに届く手すべて
  * ゴール（goal）と1手目の条件（first）は meta に出し、テストが生成とは別にアプリ側のルールで確かめる。
@@ -18,6 +18,7 @@ import { isCheck, isCheckmate } from '../../../src/lib/shogi/rules'
 import type { BoardState, PieceType, Position } from '../../../src/lib/shogi/types'
 import { legalMoves, samePos } from '../board'
 import type { LegalMove, Pattern, PatternContext, Sampled, Step } from '../generator'
+import { checkSeqFirst, checkSingle, replyGain } from '../material'
 import type { Rng } from '../rng'
 import { PIECE_VALUES } from '../tactics'
 import { isPromotion } from './rule'
@@ -118,47 +119,14 @@ export interface Solved {
   replies: LegalMove[]
   /** 正解の1手目の後、相手の応手の後の局面（2手目の局面） */
   seconds: BoardState[]
-  /** 相手の応手の点（replyScore。負ならこちらの得） */
+  /** 相手の応手の点（material.ts の replyGain。相手から見た点） */
   scores: number[]
 }
-
-/** 詰ませられるときの点（どんな駒得よりも大きい） */
-const MATE_SCORE = 1000
 
 /** 動かす（打つ）駒の種類 */
 export function moverType(state: BoardState, m: LegalMove): PieceType | undefined {
   if (m.move.type === 'drop') return m.move.piece
   return state.board[m.move.from.row][m.move.from.col]?.type
-}
-
-/**
- * 自分の手番の局面で、次の1手で得られるいちばん大きい得（浅い読み）
- *   - 詰ませられる: MATE_SCORE
- *   - 駒を取る: 取った駒の価値。取り返されるなら、取った自分の駒の価値を引く
- */
-export function bestNextGain(state: BoardState): number {
-  let best = 0
-  for (const m of legalMoves(state, 'sente')) {
-    if (matesAfter(state, m)) return MATE_SCORE
-    const gain = value(state, m)
-    if (gain === 0) continue
-    const next = asGote(applyMove(state, m.move))
-    const lost = legalMoves(next, 'gote').some((r) => samePos(r.move.to, m.move.to))
-      ? PIECE_VALUES[moverType(state, m) ?? 'fu']
-      : 0
-    best = Math.max(best, gain - lost)
-  }
-  return best
-}
-
-/**
- * 相手の応手の点（相手から見て。大きいほど相手に良い）:
- * 応手で取った自分の駒の価値 − その後に自分が次の1手で得られるいちばん大きい得
- */
-export function replyScore(before: BoardState, reply: LegalMove): number {
-  const target = before.board[reply.move.to.row][reply.move.to.col]
-  const taken = target?.owner === 'sente' ? PIECE_VALUES[target.type] : 0
-  return taken - bestNextGain(asSente(applyMove(asGote(before), reply.move)))
 }
 
 export function solve<P extends Params>(spec: SeqSpec<P>, ctx: PatternContext, p: P): Solved {
@@ -197,7 +165,7 @@ export function solve<P extends Params>(spec: SeqSpec<P>, ctx: PatternContext, p
       }
       // 相手は浅い読みでいちばん良い応手を選ぶ。同じ点なら、こちらが取れる駒の数が少ない方
       // （逃げた駒をわざわざ取られる所に置かない）、さらに同じなら正解の手が少ない方、手の文字の順
-      const score = replyScore(s1, reply)
+      const score = replyGain(s1, reply)
       const exposed = legalMoves(s2, 'sente').filter((m) => value(s2, m) > 0).length
       const better =
         !best ||
@@ -226,6 +194,7 @@ export function seqPattern<P extends Params>(spec: SeqSpec<P>): Pattern {
     id: spec.id,
     description: spec.description,
     sample: spec.sample,
+    material: 'seq',
     reject: (ctx, params) => {
       const p = asP(params)
       const forbid = (spec.promotion ?? 'forbid') === 'forbid'
@@ -238,9 +207,6 @@ export function seqPattern<P extends Params>(spec: SeqSpec<P>): Pattern {
       if (firsts.length === ctx.legal.length) return '1手目に間違えようがない'
       if (firsts.length > (spec.maxFirst ?? 2)) return '正解の1手目が多すぎる'
       if (paths.length > (spec.maxPaths ?? 6)) return '正解の手順が多すぎる'
-      // 相手がいちばん良く応じても、こちらが得をする（取られた駒より取る駒の方が大きい）
-      if (solved.scores.some((x) => x >= 0))
-        return '相手がいちばん良く応じると、こちらが得にならない'
       if (forbid && seconds.some((s) => legalMoves(s, 'sente').some(isPromotion))) {
         return '2手目で成る/成らないの選択が出る'
       }
@@ -251,7 +217,21 @@ export function seqPattern<P extends Params>(spec: SeqSpec<P>): Pattern {
         )
         if (goals.length === legalMoves(s, 'sente').length) return '2手目に間違えようがない'
       }
-      return spec.check?.(ctx, p, solved) ?? null
+      const own = spec.check?.(ctx, p, solved)
+      if (own) return own
+      // 駒の損得: 正解の1手目は、相手がいちばん良く応じてもこちらが得で、ほかのどの1手目より得。
+      // 応手の後の2手目も、正解の手がほかのどの手より得
+      const first = checkSeqFirst(ctx.state, ctx.legal, new Set(firsts.map((m) => m.sfen)))
+      if (!first.ok) return first.reason ?? '駒の損得が合わない'
+      for (const [i, s2] of seconds.entries()) {
+        const m1 = firsts[i].sfen
+        const goodSeconds = new Set(
+          paths.filter((path) => path[0] === m1).map((path) => (path[2] as { move: string }).move),
+        )
+        const second = checkSingle(s2, legalMoves(s2, 'sente'), goodSeconds)
+        if (!second.ok) return `2手目: ${second.reason ?? '駒の損得が合わない'}`
+      }
+      return null
     },
     solve: (ctx, params) => solve(spec, ctx, asP(params)).paths,
     instruction: (ctx, params) => spec.instruction(ctx, asP(params)),

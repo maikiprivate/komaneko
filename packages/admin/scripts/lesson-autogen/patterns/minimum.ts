@@ -7,6 +7,7 @@
  * 盤面も正解もここには書かず、型を並べるだけ。並びと狙いは docs/designs/lesson-autogen.md の一覧を参照。
  */
 
+import type { PieceType } from '../../../src/lib/shogi/types'
 import type { CourseSpec, Pattern } from '../generator'
 import {
   ikidokoro,
@@ -42,9 +43,9 @@ import {
   mateKyoDrop,
 } from './mateTemplates'
 import {
-  fuBlocked,
   fuCapture,
   fuFree,
+  fuSafe,
   ginBack,
   ginCapture,
   ginFree,
@@ -85,6 +86,15 @@ import {
 } from './practice'
 import { level } from './rule'
 
+/**
+ * レッスンで盤に置いてよい駒（まだ習っていない駒は、自分・相手・持ち駒のどれにも出さない）。
+ * 駒の動きは 歩→香→桂→銀→金→角→飛車→玉 の順に1つずつ増やす。玉は玉のレッスンから。
+ * ルールのレッスンは全部の駒。成った駒は「成る」のレッスンから
+ */
+const BASE: PieceType[] = ['fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi', 'ou']
+const PROMOTED: PieceType[] = ['to', 'narikyo', 'narikei', 'narigin', 'uma', 'ryu']
+const upTo = (last: PieceType): PieceType[] => BASE.slice(0, BASE.indexOf(last) + 1)
+
 const easy = (p: Pattern) => level(p, 1)
 const mid = (p: Pattern) => level(p, 2)
 const hard = (p: Pattern) => level(p, 3)
@@ -103,17 +113,14 @@ export const minimumCourse: CourseSpec = {
       lessons: [
         {
           title: '歩の動き',
-          patterns: [
-            easy(fuFree),
-            mid(fuCapture),
-            mid(fuBlocked),
-            mid(bestCapture('fu')),
-            hard(freeCapture('fu')),
-            hard(chase('fu')),
-          ],
+          pieces: upTo('fu'),
+          // 歩しか置けない。相手の歩は真下しか守れず、守る歩は同じ筋に並ぶ（二歩）ので、
+          // 「守られた駒」「強さのちがう駒」「2手の型」は作れない（4問）
+          patterns: [easy(fuFree), mid(fuCapture), mid(fuSafe(2)), hard(fuSafe(3))],
         },
         {
           title: '香の動き',
+          pieces: upTo('kyo'),
           patterns: [
             easy(kyoFree),
             mid(kyoCapture),
@@ -125,6 +132,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '桂の動き',
+          pieces: upTo('kei'),
           patterns: [
             easy(keiFree),
             mid(keiJump),
@@ -136,6 +144,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '銀の動き',
+          pieces: upTo('gin'),
           patterns: [
             easy(ginFree),
             mid(ginBack),
@@ -147,6 +156,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '金の動き',
+          pieces: upTo('kin'),
           patterns: [
             easy(kinFree),
             mid(kinTarget),
@@ -158,6 +168,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '角の動き',
+          pieces: upTo('kaku'),
           patterns: [
             easy(kakuFree),
             mid(kakuCapture),
@@ -169,6 +180,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '飛車の動き',
+          pieces: upTo('hi'),
           patterns: [
             easy(hiFree),
             mid(hiSide),
@@ -180,6 +192,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '玉の動き',
+          pieces: upTo('ou'),
           patterns: [
             easy(ouFree),
             mid(ouSafe),
@@ -196,6 +209,7 @@ export const minimumCourse: CourseSpec = {
       lessons: [
         {
           title: '駒を取る',
+          pieces: BASE,
           patterns: [
             easy(takeToHand),
             mid(takeValue),
@@ -207,6 +221,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '成る',
+          pieces: [...BASE, ...PROMOTED],
           patterns: [
             easy(naruFu),
             mid(naruHi),
@@ -218,6 +233,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '持ち駒を打つ',
+          pieces: [...BASE, ...PROMOTED],
           patterns: [
             easy(utsuFree),
             mid(utsuFu),
@@ -229,6 +245,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '王手',
+          pieces: [...BASE, ...PROMOTED],
           patterns: [
             easy(outeGive),
             mid(outeEscape),
@@ -240,6 +257,7 @@ export const minimumCourse: CourseSpec = {
         },
         {
           title: '反則（禁じ手）',
+          pieces: [...BASE, ...PROMOTED],
           patterns: [
             easy(nifuAll),
             mid(nifuTarget),

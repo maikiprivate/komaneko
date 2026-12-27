@@ -50,6 +50,8 @@ export interface RuleSpec<P extends Params = Params> {
   marks?(ctx: PatternContext, params: P, correct: LegalMove[]): BoardMarks
   /** 問題の意図（テスト用。生成とは別にアプリ側のルールで確かめるための情報） */
   meta?(ctx: PatternContext, params: P): unknown
+  /** 駒の損得が関わる型（正解の手が、ほかのどの手より駒の損得で得な局面だけを使う。material.ts） */
+  material?: boolean
 }
 
 function correctMoves<P extends Params>(
@@ -66,6 +68,7 @@ export function rulePattern<P extends Params>(spec: RuleSpec<P>): Pattern {
     id: spec.id,
     description: spec.description,
     sample: spec.sample,
+    ...(spec.material && { material: 'single' as const }),
     reject: (ctx, params) => {
       const p = asP(params)
       if ((spec.promotion ?? 'forbid') === 'forbid' && ctx.legal.some(isPromotion)) {

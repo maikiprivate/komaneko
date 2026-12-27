@@ -12,8 +12,15 @@
  */
 
 import type { MoveTreeStep } from '@komaneko/shared'
+import { applyMove } from '../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../src/lib/shogi/rules'
-import type { BoardState, CapturedPieces, Move, Position } from '../../src/lib/shogi/types'
+import type {
+  BoardState,
+  CapturedPieces,
+  Move,
+  PieceType,
+  Position,
+} from '../../src/lib/shogi/types'
 import {
   type Placement,
   buildState,
@@ -24,6 +31,8 @@ import {
   renderBoard,
   toSfen,
 } from './board'
+import { checkSingle } from './material'
+import { isAllowedPiece, piecesIn, withPieces } from './pieces'
 import type { Rng } from './rng'
 
 /** moveTree の1手（SFEN の文字列か { move, instruction }。相手の手番には "pass" も書ける） */
@@ -94,6 +103,12 @@ export interface Pattern {
    */
   meta?(ctx: PatternContext, params: Record<string, unknown>): unknown
   /**
+   * 駒の損得が関わる型（material.ts）。
+   *   - single: 正解の手がどれも、ほかのどの手より駒の損得で歩1枚分以上得（生成器が確かめる）
+   *   - seq: 2手の問題。1手目・2手目とも同じ（seqPattern の中で確かめる）
+   */
+  material?: 'single' | 'seq'
+  /**
    * 問題の「形」（同じレッスンで同じ形の問題を続けないため。省略時は SFEN）
    * reject() が null を返した後に呼ばれる
    */
@@ -142,6 +157,8 @@ export interface GeneratedProblem {
   rejectedExample?: RejectedExample
   /** 問題の形（同じレッスンでの重なりの判定用） */
   signature: string
+  /** 駒の損得が関わる型か（テスト用） */
+  material?: 'single' | 'seq'
 }
 
 const MAX_ATTEMPTS = 3000
@@ -196,6 +213,15 @@ export function generateProblem(
       reject('同じ筋に歩が2枚ある（二歩）')
       continue
     }
+    const pieceTypes = [
+      ...placements.map((p) => p.type),
+      ...Object.keys(hand),
+      ...Object.keys(goteHand),
+    ] as PieceType[]
+    if (!pieceTypes.every(isAllowedPiece)) {
+      reject('まだ習っていない駒がある')
+      continue
+    }
     const kings = (owner: string) =>
       placements.filter((p) => p.type === 'ou' && p.owner === owner).length
     if (kings('sente') > 1 || kings('gote') > 1) {
@@ -240,6 +266,19 @@ export function generateProblem(
       continue
     }
 
+    if (moveTree.some((seq) => reachesUnlearned(state, seq))) {
+      reject('手順を進めると、まだ習っていない駒が出る')
+      continue
+    }
+
+    if (pattern.material === 'single') {
+      const check = checkSingle(state, legal, new Set(moveTree.map((seq) => stepMove(seq[0]))))
+      if (!check.ok) {
+        reject(check.reason ?? '駒の損得が合わない')
+        continue
+      }
+    }
+
     const firstMoves = moveTree.map((seq) => {
       const first = legal.find((m) => m.sfen === stepMove(seq[0]))
       if (!first) throw new Error(`solve() が合法手以外を返した: ${stepMove(seq[0])}`)
@@ -267,6 +306,7 @@ export function generateProblem(
       marks,
       rejectedExample,
       signature,
+      ...(pattern.material && { material: pattern.material }),
     }
   }
 
@@ -363,7 +403,29 @@ export interface CourseSpec {
   courseOrder: number
   courseTitle: string
   courseDescription: string
-  sections: { title: string; lessons: { title: string; patterns: Pattern[] }[] }[]
+  sections: {
+    title: string
+    lessons: {
+      title: string
+      patterns: Pattern[]
+      /** 盤に置いてよい駒（自分・相手・持ち駒。省略時は制限なし。pieces.ts） */
+      pieces?: PieceType[]
+    }[]
+  }[]
+}
+
+/** 手順を進めたあとの局面に、いま置いてよくない駒（相手が成った駒など）が出るか */
+function reachesUnlearned(state: BoardState, seq: Step[]): boolean {
+  let s = state
+  for (const [i, step] of seq.entries()) {
+    const player = i % 2 === 0 ? 'sente' : 'gote'
+    const turn = { ...s, turn: player } as BoardState
+    const m = legalMoves(turn, player).find((x) => x.sfen === stepMove(step))
+    if (!m) return false
+    s = applyMove(turn, m.move)
+    if (![...piecesIn(s)].every(isAllowedPiece)) return true
+  }
+  return false
 }
 
 /** 生成した1レッスン分（レポート用） */
@@ -386,12 +448,14 @@ export function generateCourse(
     title: section.title,
     lessons: section.lessons.map((lesson, li) => {
       const used = new Set<string>()
-      const problems = lesson.patterns.map((pattern) => {
-        const p = generateProblem(pattern, rng, used)
-        used.add(p.sfen)
-        used.add(p.signature)
-        return p
-      })
+      const problems = withPieces(lesson.pieces, () =>
+        lesson.patterns.map((pattern) => {
+          const p = generateProblem(pattern, rng, used)
+          used.add(p.sfen)
+          used.add(p.signature)
+          return p
+        }),
+      )
       lessons.push({
         sectionTitle: section.title,
         lessonTitle: lesson.title,

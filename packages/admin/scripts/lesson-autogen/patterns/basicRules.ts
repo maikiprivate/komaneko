@@ -58,6 +58,7 @@ function typeAt(ctx: PatternContext, pos: Position): PieceType {
 
 export const takeToHand = rulePattern({
   id: 'take-to-hand',
+  material: true,
   description: '金と銀が1枚ずつ、相手の駒が1つ。相手の駒を取る手なら正解（取った駒は持ち駒になる）',
   sample: (rng) => {
     const kin = cell(rng, [4, 6], [1, 7])
@@ -79,6 +80,7 @@ export const takeToHand = rulePattern({
 
 export const takeValue = rulePattern<{ high: PieceType; low: PieceType }>({
   id: 'take-value',
+  material: true,
   description: '1枚の駒で、強さのちがう相手の駒を2つ取れる。強い方を取れば正解',
   sample: (rng) => {
     const type = rng.pick(['kin', 'gin'] as const)
@@ -110,6 +112,7 @@ export const takeValue = rulePattern<{ high: PieceType; low: PieceType }>({
 
 export const takeSafe = rulePattern<{ guarded: Position; guard: Position; target: PieceType }>({
   id: 'take-safe',
+  material: true,
   description:
     '金で同じ種類の相手の駒を2つ取れる。片方は別の相手の駒に守られている。取り返されない方を取れば正解',
   sample: (rng) => {
@@ -173,6 +176,7 @@ export const naruFu = rulePattern({
 
 export const naruHi = rulePattern<{ e: PieceType }>({
   id: 'naru-hi',
+  material: true,
   description: '飛車のまっすぐ前の、相手の陣地に相手の駒。取って成れば正解（成らないと不正解）',
   promotion: 'allow',
   sample: (rng) => {
@@ -360,6 +364,7 @@ export const outeEscape = rulePattern<{ checker: PieceType }>({
 
 export const outeCapture = rulePattern<{ checker: PieceType }>({
   id: 'oute-capture',
+  material: true,
   description:
     '玉が王手されていて、こちらの駒で王手している駒を取れる。取れば正解（玉が逃げるのは不正解）',
   sample: (rng) => {

@@ -289,6 +289,9 @@ const BY_META: Record<string, (m: SequenceMove, c: Ctx, meta: Record<string, unk
       return aims && !recapturable(c.state, m)
     },
     mate: mates,
+    // 取らずに進めて、進んだ駒が取られない
+    'safe-move': (m, c, meta) =>
+      pieceOf(c.state, m) === meta.piece && !captures(m, c) && !recapturable(c.state, m),
   }
 
 // --- 2手の型（seq.ts）。ゴールと1手目の条件を、アプリのルールで読み直す ---
@@ -324,27 +327,99 @@ function seqFirstOk(meta: SeqMeta, s: BoardState, m: SequenceMove): boolean {
   return replies.length > 0 && replies.every((r) => reach(appApply(asTurn(s1, 'gote'), r, 'gote')))
 }
 
-/**
- * 相手の応手の点（相手から見て。生成とは別にアプリのルールで数える）:
- * 応手で取った駒の価値 − その後に先手が次の1手で得られるいちばん大きい得
- * （詰ませられるなら 1000。取った駒を取り返されるなら、取った駒の価値を引く）
- */
-function appReplyScore(s1: BoardState, r: SequenceMove): number {
-  const hit = r.type === 'move' ? s1.board[r.to.row][r.to.col] : null
-  const taken = hit?.owner === 'sente' ? appPieceValues[hit.type] : 0
-  const s2 = asTurn(appApply(asTurn(s1, 'gote'), r, 'gote'), 'sente')
+// --- 駒の損得（material.ts と同じ読みを、アプリのルールで書き直したもの） ---
+
+type Side = 'sente' | 'gote'
+const otherSide = (p: Side): Side => (p === 'sente' ? 'gote' : 'sente')
+const MATE_GAIN = 1000
+const EXCHANGE_PLIES = 4
+
+/** player の手 m で取る相手の駒の価値 */
+function takenBy(s: BoardState, m: SequenceMove, player: Side): number {
+  const p = m.type === 'move' ? s.board[m.to.row][m.to.col] : null
+  return p && p.owner !== player ? appPieceValues[p.type] : 0
+}
+
+/** player が取る手だけを続けたときの、いちばん大きい得（取らずにやめれば 0） */
+function appExchange(s: BoardState, player: Side, depth = EXCHANGE_PLIES): number {
+  if (depth <= 0) return 0
   let best = 0
-  for (const m of appLegal(s2, 'sente')) {
-    const next = appApply(s2, m)
-    if (appIsCheck(next.board, 'gote') && appIsCheckmate(asTurn(next, 'gote'), 'gote')) {
-      return taken - 1000
-    }
-    const gain = capturedValue(s2, m)
-    if (gain === 0) continue
-    const mover = pieceOf(s2, m) ?? 'fu'
-    best = Math.max(best, gain - (recapturable(s2, m) ? appPieceValues[mover] : 0))
+  for (const m of appLegal(s, player)) {
+    const v = takenBy(s, m, player)
+    if (v <= best) continue
+    const next = appApply(asTurn(s, player), m, player)
+    best = Math.max(best, v - appExchange(next, otherSide(player), depth - 1))
   }
-  return taken - best
+  return best
+}
+
+/** player の1手 m の点（詰ませる手は MATE_GAIN） */
+function appMoveGain(s: BoardState, m: SequenceMove, player: Side = 'sente'): number {
+  const next = appApply(asTurn(s, player), m, player)
+  const enemy = otherSide(player)
+  if (appIsCheck(next.board, enemy) && appIsCheckmate(asTurn(next, enemy), enemy)) return MATE_GAIN
+  return takenBy(s, m, player) - appExchange(next, enemy)
+}
+
+function appBestMoveGain(s: BoardState): number {
+  const gains = appLegal(s, 'sente').map((m) => appMoveGain(s, m))
+  return gains.length > 0 ? Math.max(...gains) : 0
+}
+
+/** 相手の応手 r の点（相手から見て）: 応手で取った駒の価値 − その後の先手のいちばん良い1手の点 */
+function appReplyGain(s1: BoardState, r: SequenceMove): number {
+  const s2 = asTurn(appApply(asTurn(s1, 'gote'), r, 'gote'), 'sente')
+  return takenBy(s1, r, 'gote') - appBestMoveGain(s2)
+}
+
+/** 2手の問題の1手目の点: 取った駒の価値 − 相手のいちばん良い応手の点 */
+function appSeqGain(s: BoardState, m1: SequenceMove): number {
+  const s1 = appApply(s, m1)
+  const replies = appLegal(s1, 'gote')
+  const worst = replies.length > 0 ? Math.max(...replies.map((r) => appReplyGain(s1, r))) : 0
+  return takenBy(s, m1, 'sente') - worst
+}
+
+/** 1手目 m1 の点が bound 以下か（点を bound 以下にする応手が1つあればよい） */
+function appSeqGainAtMost(s: BoardState, m1: SequenceMove, bound: number): boolean {
+  const s1 = appApply(s, m1)
+  const taken = takenBy(s, m1, 'sente')
+  const replies = appLegal(s1, 'gote')
+  if (replies.length === 0) return taken <= bound
+  return replies.some((r) => {
+    const s2 = asTurn(appApply(asTurn(s1, 'gote'), r, 'gote'), 'sente')
+    const need = bound - taken + takenBy(s1, r, 'gote')
+    return appLegal(s2, 'sente').every((m2) => appMoveGain(s2, m2) <= need)
+  })
+}
+
+/** 成るか成らないかだけがちがう手 */
+const sameSquares = (a: SequenceMove, b: SequenceMove) =>
+  a.type === b.type &&
+  samePos(a.to, b.to) &&
+  (a.type === 'drop' ? a.piece === b.piece : !!a.from && !!b.from && samePos(a.from, b.from))
+
+/**
+ * 駒の損得: 正解の手（good）がどれも1以上得で、ほかのどの手（成る・成らないだけちがう手を除く）より
+ * 歩1枚分以上得か。gain は手の点、atMost(m, bound) は「m の点が bound 以下」
+ */
+function materialErrors(
+  label: string,
+  legal: SequenceMove[],
+  isGood: (m: SequenceMove) => boolean,
+  gain: (m: SequenceMove) => number,
+  atMost: (m: SequenceMove, bound: number) => boolean,
+): string[] {
+  const good = legal.filter(isGood)
+  if (good.length === 0) return [`${label}: 正解の手がない`]
+  const low = Math.min(...good.map(gain))
+  if (low < 1) return [`${label}: 正解の手の駒の損得が ${low}（得にならない）`]
+  return legal
+    .filter((m) => !isGood(m) && !good.some((g) => sameSquares(g, m)))
+    .filter((m) => !atMost(m, low - 1))
+    .map(
+      (m) => `${label}: 正解でない手 ${JSON.stringify(m)} が駒の損得で正解（${low}）と同じくらい得`,
+    )
 }
 
 /** 指せる手がすべて正解でもよい型（「好きな所へ」。どのレッスンでも1問目だけ） */
@@ -404,6 +479,30 @@ function checkProblem(label: string, p: GeneratedProblem, index: number): string
   }
   judge(errors, label, ui, (m) => matched(m).length > 0, expected)
 
+  // 駒の損得: 正解の手が、ほかのどの手より歩1枚分以上得
+  const good = (m: SequenceMove) => matched(m).length > 0
+  if (p.material === 'single') {
+    errors.push(
+      ...materialErrors(
+        label,
+        legal,
+        good,
+        (m) => appMoveGain(state, m),
+        (m, b) => appMoveGain(state, m) <= b,
+      ),
+    )
+  } else if (p.material === 'seq') {
+    errors.push(
+      ...materialErrors(
+        label,
+        legal,
+        good,
+        (m) => appSeqGain(state, m),
+        (m, b) => appSeqGainAtMost(state, m, b),
+      ),
+    )
+  }
+
   // 正解の手はすべてアプリで指せる（指せない正解があると、解けない問題になる）
   for (const seq of p.moveTree) {
     const parsed = parseSfenMove(stepMove(seq[0]))
@@ -444,16 +543,27 @@ function checkProblem(label: string, p: GeneratedProblem, index: number): string
     if (!replies.some((r) => movesMatch(r, step))) {
       errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が合法手でない`)
     }
-    const bestScore = Math.max(...replies.map((r) => appReplyScore(s, r)))
-    if (appReplyScore(s, step) !== bestScore) {
+    const bestScore = Math.max(...replies.map((r) => appReplyGain(s, r)))
+    if (appReplyGain(s, step) !== bestScore) {
       errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が相手にいちばん良い手でない`)
     }
-    if (bestScore >= 0) errors.push(`${label}: 相手がいちばん良く応じると、こちらが得にならない`)
     s = appApply(asTurn(s, 'gote'), step, 'gote')
     const ui2 = allUiMoves(s)
     const legal2 = appLegal(s, 'sente')
     const active2 = picked.activePathIndices
     const matched2 = (m: SequenceMove) => appMatchPlayerMove(problem, active2, 2, m)
+    if (p.material === 'seq') {
+      const s2 = s
+      errors.push(
+        ...materialErrors(
+          `${label} 3手目`,
+          legal2,
+          (m) => matched2(m).length > 0,
+          (m) => appMoveGain(s2, m),
+          (m, b) => appMoveGain(s2, m) <= b,
+        ),
+      )
+    }
     judge(
       errors,
       `${label} 3手目`,
@@ -534,7 +644,7 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
     expect(generated(42).data).toEqual(committed)
   })
 
-  it('コースの構成: 15レッスン・88問、駒とルールのレッスンは6問、1手詰めは5問ずつ', () => {
+  it('コースの構成: 15レッスン・86問、歩は4問、ほかの駒とルールのレッスンは6問、1手詰めは5問ずつ', () => {
     const { data } = generated(42)
     const course = data.items[0]
     expect(course.title).toBe('駒の動かし方')
@@ -543,9 +653,11 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
     const lessons = course.sections.flatMap((s) => s.lessons)
     expect(lessons.map((l) => l.title)).toEqual(LESSON_TITLES)
     for (const l of lessons) {
-      expect(l.problems.length, l.title).toBe(l.title.startsWith('1手詰め') ? 5 : 6)
+      expect(l.problems.length, l.title).toBe(
+        l.title.startsWith('1手詰め') ? 5 : l.title === '歩の動き' ? 4 : 6,
+      )
     }
-    expect(lessons.reduce((n, l) => n + l.problems.length, 0)).toBe(88)
+    expect(lessons.reduce((n, l) => n + l.problems.length, 0)).toBe(86)
   })
 
   it('難しさ: 各レッスンの中は 易→難 の順で、駒とルールのレッスンは最後の2問が ★★★ で2手の問題か実戦の形', () => {
@@ -563,10 +675,67 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
       for (const p of l.problems)
         if (p.moveTree.some((path) => path.length > 1)) multi.add(l.lessonTitle)
     }
-    // 2手の問題が入っていないのは、実戦の形（打ち歩詰め・反則）で終わるレッスンだけ
+    // 2手の問題が入っていないのは、実戦の形（打ち歩詰め・反則）で終わるレッスンと、
+    // 歩だけのレッスン（歩しか使えないと、守られた駒も2手のねらいも作れない）だけ
     expect(LESSON_TITLES.filter((t) => !t.startsWith('1手詰め') && !multi.has(t))).toEqual([
+      '歩の動き',
       '反則（禁じ手）',
     ])
+  })
+
+  it('まだ習っていない駒を使わない（盤の上の駒と、両方の持ち駒。相手の手のあとの局面も）', () => {
+    const order: PieceType[] = ['fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi', 'ou']
+    const promoted: PieceType[] = ['to', 'narikyo', 'narikei', 'narigin', 'uma', 'ryu']
+    const learned = (title: string): Set<PieceType> | null => {
+      const i = LESSON_TITLES.indexOf(title)
+      if (i < order.length) return new Set(order.slice(0, i + 1))
+      if (title === '駒を取る') return new Set(order)
+      if (title.startsWith('1手詰め')) return null
+      return new Set([...order, ...promoted])
+    }
+    const errors: string[] = []
+    for (const seed of [42, ...Array.from({ length: 100 }, (_, k) => k + 1)]) {
+      for (const l of generated(seed).lessons) {
+        const allowed = learned(l.lessonTitle)
+        if (!allowed) continue
+        for (const [i, p] of l.problems.entries()) {
+          for (const s of playerStates(p)) {
+            const used = new Set<PieceType>()
+            for (const row of s.board) for (const piece of row) if (piece) used.add(piece.type)
+            for (const side of ['sente', 'gote'] as const) {
+              for (const [t, n] of Object.entries(s.capturedPieces[side])) {
+                if (n) used.add(t as PieceType)
+              }
+            }
+            for (const t of used) {
+              if (!allowed.has(t)) errors.push(`seed=${seed} ${l.lessonTitle} 問${i + 1}: ${t}`)
+            }
+          }
+        }
+      }
+    }
+    expect(errors).toEqual([])
+  })
+
+  it('検証（validate）は、まだ習っていない駒のある問題を落とす', () => {
+    const data = structuredClone(generated(42).data)
+    const fu = data.items[0].sections[0].lessons[0]
+    expect(fu.title).toBe('歩の動き')
+    expect(validateExport(data, minimumCourse)).toEqual([])
+    // 歩のレッスンの1問目の左上に、相手の飛車を置く
+    const p = fu.problems[0]
+    const [board, ...rest] = p.sfen.split(' ')
+    const ranks = board.split('/')
+    const first = ranks[0].match(/^(\d)(.*)$/)
+    expect(first, ranks[0]).not.toBeNull()
+    if (!first) return
+    ranks[0] = `r${Number(first[1]) - 1 || ''}${first[2]}`
+    p.sfen = [ranks.join('/'), ...rest].join(' ')
+    expect(validateExport(data, minimumCourse).join('\n')).toMatch(
+      /歩の動き 問1: 初期局面にまだ習っていない駒（hi）/,
+    )
+    // コースの定義を渡さなければ、駒の制限は確かめない
+    expect(validateExport(data)).toEqual([])
   })
 
   it('指示文・解説は駒猫の口調で、指示文に座標を使わない（手ごとの指示文も）', () => {
@@ -612,7 +781,7 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
     let problems = 0
     for (let seed = 1; seed <= 100; seed++) {
       const { data, lessons } = generated(seed)
-      errors.push(...validateExport(data).map((e) => `seed=${seed}: ${e}`))
+      errors.push(...validateExport(data, minimumCourse).map((e) => `seed=${seed}: ${e}`))
       errors.push(...checkLessons(seed, lessons))
       for (const l of lessons) {
         for (const [i, p] of l.problems.entries()) {
@@ -628,7 +797,7 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
         }
       }
     }
-    expect(problems).toBe(100 * 88)
+    expect(problems).toBe(100 * 86)
     expect(errors).toEqual([])
   }, 600_000)
 

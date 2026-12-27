@@ -21,6 +21,7 @@ import { isCheck } from '../../../src/lib/shogi/rules'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
 import { type Placement, buildState, inBoard, legalMoves, samePos } from '../board'
 import type { LegalMove, Pattern, PatternContext } from '../generator'
+import { allowedTypes, isAllowedPiece } from '../pieces'
 import type { Rng } from '../rng'
 import { PIECE_VALUES } from '../tactics'
 import { cell, reach } from './pieceMoves'
@@ -64,6 +65,16 @@ const FORK_TARGETS: PieceType[] = ['kin', 'gin', 'kaku', 'hi']
 
 /** 駒の強さの順（やさしい説明用） */
 const STRENGTH = '飛車・角・金・銀・桂・香・歩'
+
+/**
+ * 相手の駒の種類を、レッスンで置いてよい駒から選ぶ（pieces.ts）。
+ * 候補に置いてよい駒がなければ、まだ置ける弱い駒（桂・香・歩）から選ぶ
+ */
+function pickType(rng: Rng, candidates: PieceType[]): PieceType {
+  const pool = allowedTypes(candidates)
+  if (pool.length > 0) return rng.pick(pool)
+  return pickOr(rng, allowedTypes<PieceType>(['kei', 'kyo', 'fu']), 'fu')
+}
 
 /** 候補から1つ選ぶ（空なら fallback。盤の外などで捨てさせる） */
 function pickOr<T>(rng: Rng, items: T[], fallback: T): T {
@@ -112,8 +123,10 @@ function plugSliders(rng: Rng, placements: Placement[]): void {
         }
         open.push(at)
       }
-      if (!reachesZone || open.length === 0) continue
-      const at = rng.pick(open)
+      // 4段目に置く金をまだ習っていなければ、5段目より下の歩だけで止める
+      const spots = isAllowedPiece('kin') ? open : open.filter((q) => q.row >= 4)
+      if (!reachesZone || spots.length === 0) continue
+      const at = rng.pick(spots)
       placements.push({ type: at.row >= 4 ? 'fu' : 'kin', owner: S, pos: at })
     }
   }
@@ -148,9 +161,15 @@ function reachSafe(t: Own, pos: Position): Position[] {
 }
 
 /** 値段のちがう相手の駒を2つ選ぶ（[安い, 高い]） */
-function twoTypes(rng: Rng, from: PieceType[] = TARGETS): [PieceType, PieceType] {
-  const a = rng.pick(from)
-  const b = rng.pick(from.filter((t) => PIECE_VALUES[t] !== PIECE_VALUES[a]))
+function twoTypes(rng: Rng, candidates: PieceType[] = TARGETS): [PieceType, PieceType] {
+  const from = allowedTypes(candidates)
+  const a = pickOr(rng, from, 'fu')
+  // 値段のちがう駒がなければ同じ駒を返す（型の check で捨てる）
+  const b = pickOr(
+    rng,
+    from.filter((t) => PIECE_VALUES[t] !== PIECE_VALUES[a]),
+    a,
+  )
   return PIECE_VALUES[a] < PIECE_VALUES[b] ? [a, b] : [b, a]
 }
 
@@ -208,6 +227,7 @@ export interface DropAimMeta {
 export function bestCapture(t: Own): Pattern {
   return rulePattern({
     id: `best-capture-${t}`,
+    material: true,
     description: `${label(t)}で取れる相手の駒が2つ（値段がちがう）。強い方を取れば正解`,
     sample: (rng) => {
       const { placements, subject, a, b } = twoTargets(rng, t)
@@ -250,13 +270,30 @@ export function bestCapture(t: Own): Pattern {
 export function freeCapture(t: Exclude<Own, 'ou'>): Pattern {
   return rulePattern<{ b: Position }>({
     id: `free-capture-${t}`,
+    material: true,
     description: `${label(t)}で取れる相手の駒が2つ。強い方は別の相手の駒に守られている。タダで取れる方を取れば正解`,
     sample: (rng) => {
       const { placements, subject, a, b } = twoTargets(rng, t)
-      const [low, high] = twoTypes(rng)
+      // 守られている駒（high）を取って取り返されると、high − 主役の駒 の得。
+      // それがタダの駒（low）より小さくなるように選ぶ（歩で取るなら、同じ値段の駒どうし）
+      const pool = allowedTypes(TARGETS)
+      const low = pickOr(rng, pool, 'fu')
+      const high = pickOr(
+        rng,
+        pool.filter(
+          (x) =>
+            PIECE_VALUES[x] >= PIECE_VALUES[low] &&
+            PIECE_VALUES[x] - PIECE_VALUES[t] < PIECE_VALUES[low],
+        ),
+        low,
+      )
       placements.push({ type: low, owner: G, pos: a }, { type: high, owner: G, pos: b })
       // b を守る相手の駒（a は守らない）
-      const guardType = rng.pick(['kin', 'gin', 'kaku', 'hi', 'kei'] as const)
+      const guardType = pickOr(
+        rng,
+        allowedTypes<PieceType>(['kin', 'gin', 'kaku', 'hi', 'kei', 'kyo', 'fu']),
+        'fu',
+      )
       const guard = pickSquare(
         rng,
         (g) =>
@@ -276,7 +313,7 @@ export function freeCapture(t: Exclude<Own, 'ou'>): Pattern {
       if (caps.length !== 2) return '取れる駒が2つでない'
       const trap = caps.find((c) => canRecapture(ctx, c))
       if (!trap) return '取り返される駒がない'
-      if (capValue(ctx, trap) <= capValue(ctx, correct[0])) return '守られている駒の方が安い'
+      if (capValue(ctx, trap) < capValue(ctx, correct[0])) return '守られている駒の方が安い'
       return null
     },
     meta: (): SafeCaptureMeta => ({ kind: 'safe-capture' }),
@@ -295,6 +332,7 @@ export function freeCapture(t: Exclude<Own, 'ou'>): Pattern {
 export function whichPiece(t: Exclude<Own, 'ou'>): Pattern {
   return rulePattern<{ other: Position }>({
     id: `which-${t}`,
+    material: true,
     description: `${label(t)}が2枚と、相手の駒が1つ。相手の駒に届く方の${label(t)}で取れば正解`,
     sample: (rng) => {
       const pos = cell(rng, ROWS[t], [0, 8])
@@ -303,7 +341,7 @@ export function whichPiece(t: Exclude<Own, 'ou'>): Pattern {
       const placements: Placement[] = [
         { type: t, owner: S, pos },
         { type: t, owner: S, pos: other },
-        { type: rng.pick(FORK_TARGETS), owner: G, pos: target },
+        { type: pickType(rng, FORK_TARGETS), owner: G, pos: target },
       ]
       plugSliders(rng, placements)
       return { placements, subject: pos, params: { other } }
@@ -329,6 +367,7 @@ export function whichPiece(t: Exclude<Own, 'ou'>): Pattern {
 /** 取れる駒がいくつかあり、守られている駒もある。タダで取れる駒のうち一番強い駒を取る */
 export const takeBestSafe = rulePattern({
   id: 'take-best-safe',
+  material: true,
   description:
     '金・銀・飛車のどれかで取れる駒が3つ。いちばん強い駒は守られている。取り返されない駒のうち強い方を取れば正解',
   sample: (rng) => {
@@ -392,7 +431,7 @@ export function dropAim(piece: 'gin' | 'kin'): Pattern {
     sample: (rng) => {
       const target = cell(rng, [2, 5], [1, 7])
       const placements: Placement[] = [
-        { type: rng.pick(FORK_TARGETS), owner: G, pos: target },
+        { type: pickType(rng, FORK_TARGETS), owner: G, pos: target },
         {
           type: rng.pick(['kin', 'gin', 'fu'] as const),
           owner: G,
@@ -432,6 +471,7 @@ export function dropAim(piece: 'gin' | 'kin'): Pattern {
 /** 龍（成った飛車）は斜めに1マスも動ける */
 export const ryuDiagonal = rulePattern<{ near: Position; far: Position }>({
   id: 'ryu-diagonal',
+  material: true,
   description: '龍と、斜めのとなりに相手の駒、斜め2マス先にも相手の駒。となりの駒を取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [3, 6], [1, 7])
@@ -443,8 +483,8 @@ export const ryuDiagonal = rulePattern<{ near: Position; far: Position }>({
     return {
       placements: [
         { type: 'ryu', owner: S, pos },
-        { type: rng.pick(FORK_TARGETS), owner: G, pos: near },
-        { type: rng.pick(FORK_TARGETS), owner: G, pos: far },
+        { type: pickType(rng, FORK_TARGETS), owner: G, pos: near },
+        { type: pickType(rng, FORK_TARGETS), owner: G, pos: far },
       ],
       subject: pos,
       params: { near, far },
@@ -468,9 +508,9 @@ export const ryuDiagonal = rulePattern<{ near: Position; far: Position }>({
 // =============================================================================
 
 /** 追いかけて取る: ねらう相手の駒 */
-const CHASE_TARGETS: PieceType[] = ['gin', 'kin', 'kaku', 'hi']
+const CHASE_TARGETS: PieceType[] = ['gin', 'kin', 'kaku', 'hi', 'kei', 'kyo']
 /** 逃げ道を押さえる自分の駒 */
-const HELPERS: PieceType[] = ['kin', 'gin']
+const HELPERS: PieceType[] = ['kin', 'gin', 'kyo', 'fu']
 
 /** placements の上で、from の駒が pos に利いているか（pos に駒があっても、そこを取れる・守れるか） */
 function attacksOn(placements: Placement[], from: Position, pos: Position): boolean {
@@ -525,7 +565,7 @@ export function chase(t: Own): Pattern {
           )
         : []
       const x = pickOr(rng, aims, NOWHERE)
-      const tx = rng.pick(CHASE_TARGETS)
+      const tx = pickType(rng, CHASE_TARGETS)
       if (!inBoard(x)) return { placements: [], subject: pos, params: { x, tx } }
       placements.push({ type: tx, owner: G, pos: x })
       moved.push({ type: tx, owner: G, pos: x })
@@ -541,7 +581,7 @@ export function chase(t: Own): Pattern {
           moved.push({ type: 'fu', owner: G, pos: e })
           continue
         }
-        const ht = rng.pick(HELPERS)
+        const ht = pickType(rng, HELPERS)
         const q = pickSquare(
           rng,
           (q) =>
@@ -551,7 +591,7 @@ export function chase(t: Own): Pattern {
             !samePos(q, pos) &&
             attacksOn([...moved, { type: ht, owner: S, pos: q }], q, e) &&
             !attacksOn([...moved, { type: ht, owner: S, pos: q }], q, x) &&
-            !reach(tx, x, G).some((r) => samePos(r, q)),
+            !attacksOn([...moved, { type: ht, owner: S, pos: q }], x, q),
         )
         if (!inBoard(q)) {
           return { placements: [], subject: pos, params: { x: NOWHERE, tx } }
@@ -643,9 +683,19 @@ function forkShape(ctx: PatternContext, solved: Solved, targets: Position[]): st
  * 桂より強い駒（金・角・飛車）をねらい、取り返されても得になればよい
  */
 function forkTargets(t: PieceType): { types: PieceType[]; safe: boolean } {
-  return t === 'kei'
-    ? { types: ['kin', 'kaku', 'hi'], safe: false }
-    : { types: FORK_TARGETS, safe: true }
+  // 金・角・飛車をまだ習っていないレッスンでは、置いてよい駒（銀・桂・香）をタダで取る
+  const strong = allowedTypes<PieceType>(['kin', 'kaku', 'hi'])
+  if (t === 'kei') {
+    return strong.length > 0
+      ? { types: strong, safe: false }
+      : { types: allowedTypes<PieceType>(['gin', 'kei', 'kyo']), safe: true }
+  }
+  // 角・飛車をまだ習っていなければ、桂・香もねらう（金・銀どうしは近くて守り合いやすい）
+  const far = allowedTypes<PieceType>(['kaku', 'hi'])
+  return {
+    types: allowedTypes<PieceType>(far.length > 0 ? FORK_TARGETS : [...FORK_TARGETS, 'kei', 'kyo']),
+    safe: true,
+  }
 }
 
 function forkExplanation(t: PieceType, ta: PieceType, tb: PieceType, dropped: boolean): string {
@@ -659,7 +709,6 @@ function forkExplanation(t: PieceType, ta: PieceType, tb: PieceType, dropped: bo
 }
 
 export function fork(t: Exclude<Own, 'fu' | 'kyo'>): Pattern {
-  const { types, safe } = forkTargets(t)
   return seqPattern<{ a: Position; b: Position; ta: PieceType; tb: PieceType }>({
     id: `fork-${t}`,
     description: `${label(t)}を動かして、相手の駒2つを同時にねらう（両取り）。相手が1つ逃げたら、残った駒を取る`,
@@ -676,8 +725,10 @@ export function fork(t: Exclude<Own, 'fu' | 'kyo'>): Pattern {
         aims.filter((p) => !samePos(p, a)),
         pos,
       )
-      const ta = rng.pick(types)
-      const tb = rng.pick(types)
+      // ねらう駒はレッスンで置いてよい駒から選ぶので、サンプルのたびに決める
+      const { types } = forkTargets(t)
+      const ta = pickOr(rng, types, 'fu')
+      const tb = pickOr(rng, types, 'fu')
       const placements: Placement[] = [
         { type: t, owner: S, pos },
         { type: ta, owner: G, pos: a },
@@ -689,7 +740,7 @@ export function fork(t: Exclude<Own, 'fu' | 'kyo'>): Pattern {
     goal: (_ctx, p) => ({
       kind: 'capture-value',
       min: Math.min(PIECE_VALUES[p.ta], PIECE_VALUES[p.tb]),
-      safe,
+      safe: forkTargets(t).safe,
     }),
     first: () => ({}),
     maxFirst: 2,
@@ -709,7 +760,6 @@ export function fork(t: Exclude<Own, 'fu' | 'kyo'>): Pattern {
 
 /** 持ち駒を打って両取り */
 export function dropFork(t: 'kin' | 'gin' | 'kei'): Pattern {
-  const { types, safe } = forkTargets(t)
   return seqPattern<{ a: Position; b: Position; ta: PieceType; tb: PieceType }>({
     id: `drop-fork-${t}`,
     description: `持ち駒の${label(t)}を打って、相手の駒2つを同時にねらう。相手が1つ逃げたら、残った駒を取る`,
@@ -722,8 +772,10 @@ export function dropFork(t: 'kin' | 'gin' | 'kei'): Pattern {
         aims.filter((p) => !samePos(p, a)),
         f,
       )
-      const ta = rng.pick(types)
-      const tb = rng.pick(types)
+      // ねらう駒はレッスンで置いてよい駒から選ぶので、サンプルのたびに決める
+      const { types } = forkTargets(t)
+      const ta = pickOr(rng, types, 'fu')
+      const tb = pickOr(rng, types, 'fu')
       return {
         placements: [
           { type: ta, owner: G, pos: a },
@@ -737,7 +789,7 @@ export function dropFork(t: 'kin' | 'gin' | 'kei'): Pattern {
     goal: (_ctx, p) => ({
       kind: 'capture-value',
       min: Math.min(PIECE_VALUES[p.ta], PIECE_VALUES[p.tb]),
-      safe,
+      safe: forkTargets(t).safe,
     }),
     first: () => ({ drop: t }),
     maxFirst: 2,

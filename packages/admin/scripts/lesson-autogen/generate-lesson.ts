@@ -49,7 +49,7 @@ const minimum = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
 const errors = [
   ...validateExport(data),
   ...validateExport(advanced.data),
-  ...validateExport(minimum.data),
+  ...validateExport(minimum.data, minimumCourse),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')

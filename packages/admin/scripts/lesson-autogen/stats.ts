@@ -36,7 +36,7 @@ function run(seed: number): { rows: [string, GeneratedProblem][]; errors: string
       rows: lessons.flatMap((l) =>
         l.problems.map((p, i) => [`${l.lessonTitle} 問${i + 1}`, p] as [string, GeneratedProblem]),
       ),
-      errors: validateExport(data),
+      errors: validateExport(data, course),
     }
   }
   const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)

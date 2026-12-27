@@ -5,12 +5,13 @@
  * 指示文は座標を使わず、駒の名前と「右斜め後ろ」などの向きだけで伝える。
  */
 
-import { getPossibleMoves } from '../../../src/lib/shogi/moveGenerator'
+import { applyMove, getPossibleMoves } from '../../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../../src/lib/shogi/rules'
 import { createEmptyBoard } from '../../../src/lib/shogi/sfen'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, inBoard, samePos } from '../board'
-import type { PatternContext } from '../generator'
+import { type Placement, inBoard, legalMoves, samePos } from '../board'
+import type { Pattern, PatternContext } from '../generator'
+import { allowedTypes, isAllowedPiece } from '../pieces'
 import type { Rng } from '../rng'
 import {
   DIRS,
@@ -40,7 +41,12 @@ export function reach(type: PieceType, pos: Position, owner: 'sente' | 'gote' = 
   return getPossibleMoves(board, pos, { type, owner })
 }
 
-const enemy = (rng: Rng) => rng.pick(ENEMY_TYPES)
+/** 相手の駒の種類（レッスンで置いてよい駒から。pieces.ts） */
+const enemy = (rng: Rng): PieceType => {
+  const strong = allowedTypes(ENEMY_TYPES)
+  const pool = strong.length > 0 ? strong : allowedTypes<PieceType>(['kei', 'kyo', 'fu'])
+  return pool.length > 0 ? rng.pick(pool) : 'fu'
+}
 const label = (t: PieceType) => PIECE_LABEL[t]
 
 /** from から見て to がどの向きのとなりか */
@@ -78,7 +84,8 @@ function onlyOneCapture(ctx: PatternContext): string | null {
 function blockUp(rng: Rng, pos: Position, dir: Dir, placements: Placement[]): void {
   const squares = ray(pos, dir)
   if (!squares.some((p) => p.row <= 2)) return
-  const candidates = squares.filter((p) => p.row >= 3)
+  // 4段目に置く金をまだ習っていなければ、5段目より下の歩だけで止める
+  const candidates = squares.filter((p) => p.row >= (isAllowedPiece('kin') ? 3 : 4))
   if (candidates.length === 0) return
   const at = rng.pick(candidates)
   placements.push({ type: at.row >= 4 ? 'fu' : 'kin', owner: S, pos: at })
@@ -104,6 +111,7 @@ export const fuFree = rulePattern({
 
 export const fuCapture = rulePattern<{ f: PieceType }>({
   id: 'fu-capture',
+  material: true,
   description:
     '歩2枚。片方の正面に相手の駒、もう片方の斜め前に相手の駒。正面の駒を取れば正解（斜め前は取れない）',
   sample: (rng) => {
@@ -149,6 +157,57 @@ export const fuBlocked = rulePattern({
     '前に味方の駒がいると、歩はそこへは進めないにゃ。どの駒も、味方の駒がいるマスには行けないにゃ。',
 })
 
+/** meta: piece の駒を、相手に取られないマスへ動かす手が正解（駒を取る手はない） */
+export interface SafeMoveMeta {
+  kind: 'safe-move'
+  piece: PieceType
+}
+
+/**
+ * 歩が n 枚。1枚だけ、進んでも相手の駒に取られない。その歩を進めれば正解
+ * （ほかの歩は、2マス前に相手の駒がいて、進むとすぐ取られる）
+ */
+export function fuSafe(n: 2 | 3): Pattern {
+  return rulePattern<{ dangers: Position[] }>({
+    id: n === 2 ? 'fu-safe' : `fu-safe-${n}`,
+    description: `歩${n}枚。${n - 1}枚は進むと、すぐ前の相手の駒に取られる。取られない歩を進めれば正解`,
+    sample: (rng) => {
+      const safe = cell(rng, [4, 6], [0, 8])
+      const others = Array.from({ length: n - 1 }, () => cell(rng, [5, 6], [0, 8]))
+      const dangers = others.map((p) => add(p, -2, 0))
+      return {
+        placements: [
+          { type: 'fu', owner: S, pos: safe },
+          ...others.map((pos) => ({ type: 'fu' as const, owner: S, pos })),
+          ...dangers.map((pos) => ({ type: enemy(rng), owner: G, pos })),
+        ],
+        subject: safe,
+        params: { dangers },
+      }
+    },
+    correct: (m, ctx) => movesFrom(m, ctx.subject),
+    check: (ctx, _p, correct) => {
+      if (ctx.legal.some((m) => isCapture(m, ctx))) return '取れる駒がある（別の問題になる）'
+      const taken = (m: (typeof correct)[number]) => {
+        const next = { ...applyMove(ctx.state, m.move), turn: G }
+        return legalMoves(next, G).some((r) => samePos(r.move.to, m.move.to))
+      }
+      if (correct.some(taken)) return '正解の歩も取られる'
+      if (!ctx.legal.filter((m) => !correct.includes(m)).every(taken)) {
+        return 'ほかの歩にも取られない手がある'
+      }
+      return null
+    },
+    meta: (): SafeMoveMeta => ({ kind: 'safe-move', piece: 'fu' }),
+    instruction: () =>
+      n === 2
+        ? '相手の駒に取られない方の歩を、1マス進めるにゃ！'
+        : '歩が3枚あるにゃ。相手の駒に取られない歩を、1マス進めるにゃ！',
+    explanation: () =>
+      'ほかの歩を進めると、すぐ前の相手の駒に取られてしまうにゃ。進む先を相手の駒がねらっていないか、確かめてから進むにゃ。',
+  })
+}
+
 // =============================================================================
 // 香
 // =============================================================================
@@ -161,7 +220,10 @@ export const kyoFree = rulePattern({
     return {
       placements: [
         { type: 'kyo', owner: S, pos },
-        { type: 'kin', owner: S, pos: sq(rng.int(3, 4), pos.col) },
+        // 前をふさぐ味方（金をまだ習っていなければ、5段目の歩）
+        isAllowedPiece('kin')
+          ? { type: 'kin', owner: S, pos: sq(rng.int(3, 4), pos.col) }
+          : { type: 'fu', owner: S, pos: sq(4, pos.col) },
       ],
       subject: pos,
     }
@@ -175,6 +237,7 @@ export const kyoFree = rulePattern({
 
 export const kyoCapture = rulePattern<{ e: PieceType; f: PieceType }>({
   id: 'kyo-capture',
+  material: true,
   description: '香のまっすぐ前の遠くに相手の駒、香の横にも相手の駒。前の駒を取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [7, 8], [1, 7])
@@ -199,6 +262,7 @@ export const kyoCapture = rulePattern<{ e: PieceType; f: PieceType }>({
 
 export const kyoWhich = rulePattern<{ blocked: Position }>({
   id: 'kyo-which',
+  material: true,
   description:
     '香2枚。片方は前に味方の歩がいて相手の駒に届かない。届く方の香で相手の駒を取れば正解',
   sample: (rng) => {
@@ -268,6 +332,7 @@ export const keiJump = rulePattern({
 
 export const keiCapture = rulePattern<{ e: PieceType; f: PieceType }>({
   id: 'kei-capture',
+  material: true,
   description: '桂のとべる先の片方に相手の駒、桂のすぐ前にも相手の駒。とべる先の駒を取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [5, 8], [1, 7])
@@ -328,6 +393,7 @@ export const ginBack = rulePattern<{ target: Position; dir: Dir }>({
 
 export const ginCapture = rulePattern<{ e: PieceType; f: PieceType; dir: Dir }>({
   id: 'gin-capture',
+  material: true,
   description:
     '銀の横に相手の駒、銀の動ける所にも相手の駒。動ける所の駒を取れば正解（横は取れない）',
   sample: (rng) => {
@@ -394,6 +460,7 @@ export const kinTarget = rulePattern<{ target: Position; dir: Dir }>({
 
 export const kinCapture = rulePattern<{ e: PieceType; f: PieceType }>({
   id: 'kin-capture',
+  material: true,
   description: '金の斜め後ろに相手の駒、金の動ける所にも相手の駒。動ける所の駒を取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [4, 6], [1, 7])
@@ -419,6 +486,7 @@ export const kinCapture = rulePattern<{ e: PieceType; f: PieceType }>({
 
 export const kinVsGin = rulePattern<{ gin: Position }>({
   id: 'kin-vs-gin',
+  material: true,
   description:
     '金と銀が1枚ずつ。銀のとなりで、銀は行けず金だけが行けるマスに相手の駒。金で取れば正解',
   sample: (rng) => {
@@ -488,6 +556,7 @@ function along(pos: Position, dir: Dir, k: number): Position {
 
 export const kakuCapture = rulePattern<{ e: PieceType; f: PieceType }>({
   id: 'kaku-capture',
+  material: true,
   description: '角の斜め前の遠くに相手の駒、角のまっすぐ前にも相手の駒。斜めの駒を取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [5, 8], [1, 7])
@@ -511,6 +580,7 @@ export const kakuCapture = rulePattern<{ e: PieceType; f: PieceType }>({
 
 export const kakuBlocked = rulePattern({
   id: 'kaku-blocked',
+  material: true,
   description:
     '角の斜め前の2つの筋に相手の駒。片方は間に味方の歩がいて届かない。届く方を取れば正解',
   sample: (rng) => {
@@ -535,6 +605,7 @@ export const kakuBlocked = rulePattern({
 
 export const kakuBack = rulePattern<{ e: PieceType }>({
   id: 'kaku-back',
+  material: true,
   description: '角の斜め後ろの遠くに相手の駒。後ろへ下がって取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [4, 5], [1, 7])
@@ -576,6 +647,7 @@ export const hiFree = rulePattern({
 
 export const hiSide = rulePattern<{ e: PieceType; f: PieceType }>({
   id: 'hi-side',
+  material: true,
   description: '飛車の横の遠くに相手の駒、飛車の斜め前にも相手の駒。横の駒を取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [5, 7], [1, 7])
@@ -600,6 +672,7 @@ export const hiSide = rulePattern<{ e: PieceType; f: PieceType }>({
 
 export const hiBlocked = rulePattern({
   id: 'hi-blocked',
+  material: true,
   description:
     '飛車の横に、間に味方の歩をはさんで相手の駒。飛車の前の遠くにも相手の駒。届く方を取れば正解',
   sample: (rng) => {
@@ -629,6 +702,7 @@ export const hiBlocked = rulePattern({
 
 export const hiBack = rulePattern<{ e: PieceType }>({
   id: 'hi-back',
+  material: true,
   description: '飛車の真後ろの遠くに相手の駒。後ろへ下がって取れば正解',
   sample: (rng) => {
     const pos = cell(rng, [4, 5], [1, 7])
@@ -702,6 +776,7 @@ export const ouSafe = rulePattern({
 
 export const ouCapture = rulePattern<{ safe: Position; guarded: Position; guard: Position }>({
   id: 'ou-capture',
+  material: true,
   description:
     '玉のとなりに相手の駒が2つ。片方は別の相手の駒に守られている。守られていない方を取れば正解',
   sample: (rng) => {
@@ -715,7 +790,7 @@ export const ouCapture = rulePattern<{ safe: Position; guarded: Position; guard:
     }
     const safe = rng.pick(around)
     const guarded = rng.pick(around.filter((p) => !samePos(p, safe)))
-    const guardType = rng.pick(ENEMY_TYPES)
+    const guardType = enemy(rng)
     const guards: Position[] = []
     for (let row = 0; row < 9; row++) {
       for (let col = 0; col < 9; col++) {
