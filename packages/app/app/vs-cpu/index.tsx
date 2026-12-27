@@ -84,7 +84,7 @@ function LevelRow({
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected }}
-      accessibilityLabel={`${level.label} 星${level.stars}`}
+      accessibilityLabel={`${level.label} ${level.summary} 星${level.stars}`}
     >
       {({ pressed }) => (
         <Raised
@@ -97,7 +97,10 @@ function LevelRow({
           <View style={[styles.radio, selected && styles.radioSelected]}>
             {selected && <View style={styles.radioDot} />}
           </View>
-          <Text style={styles.levelLabel}>{level.label}</Text>
+          <View style={styles.levelText}>
+            <Text style={styles.levelLabel}>{level.label}</Text>
+            <Text style={styles.levelSummary}>{level.summary}</Text>
+          </View>
           <Stars count={level.stars} max={CPU_LEVELS.length} />
         </Raised>
       )}
@@ -184,18 +187,26 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: palette.orange,
   },
+  levelText: {
+    flex: 1,
+    paddingVertical: 8,
+  },
   levelLabel: {
     ...typography.heading,
     fontSize: 17,
     color: palette.ink,
-    flex: 1,
+  },
+  levelSummary: {
+    ...typography.body,
+    fontSize: 12,
+    color: palette.inkSub,
   },
   stars: {
     flexDirection: 'row',
     gap: 2,
   },
   star: {
-    fontSize: 16,
+    fontSize: 13,
     fontWeight: '900',
   },
   note: {
