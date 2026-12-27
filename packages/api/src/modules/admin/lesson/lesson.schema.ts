@@ -2,6 +2,7 @@
  * レッスン管理API用Zodスキーマ
  */
 
+import { type MoveTreeData, validateMoveTree } from '@komaneko/shared'
 import { z } from 'zod'
 
 // =============================================================================
@@ -117,8 +118,21 @@ export const sfenMoveSchema = z.string().regex(SFEN_MOVE_PATTERN, '無効な手�
 /** 手順シーケンス（例: ["7g7f", "3c3d", "2g2f"]） */
 export const moveSequenceSchema = z.array(sfenMoveSchema)
 
-/** 手順ツリー（シリアライズ形式 = 全パスの配列） */
-export const moveTreeSchema = z.array(moveSequenceSchema)
+/**
+ * 手順ツリー（シリアライズ形式 = 全パスの配列）
+ *
+ * 各手は SFEN の文字列か { move, instruction? }。相手の手番には "pass" も書ける。
+ * 規則は @komaneko/shared の validateMoveTree（docs/designs/lesson-multimove.md）。
+ * 既存の string[][] もそのまま通る。
+ */
+export const moveTreeSchema = z
+  .custom<MoveTreeData>(() => true)
+  .superRefine((value, ctx) => {
+    const location = ctx.path.length > 0 ? `${ctx.path.join('.')}: ` : ''
+    for (const message of validateMoveTree(value)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${location}${message}` })
+    }
+  })
 
 /** SFEN局面のバリデーション */
 const sfenSchema = z.string().min(1, 'SFENは必須です').regex(SFEN_PATTERN, '無効なSFEN形式です')

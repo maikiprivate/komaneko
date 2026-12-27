@@ -27,65 +27,15 @@ import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
 import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
-import { type LessonData, type ProblemData, getLesson, recordLesson } from '@/lib/api/lesson'
+import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
 import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
-import { parseSfenMove } from '@/lib/lesson/moveJudge'
+import { convertApiProblemToSequenceProblem } from '@/lib/lesson/convertProblem'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Perspective } from '@/lib/shogi/types'
 import { getTodayDateString, saveStreakFromApi } from '@/lib/streak/streakStorage'
-import type { SequenceLesson, SequenceMove, SequenceProblem } from '@/mocks/lessonData'
-
-/**
- * API の ProblemData を useLessonGame が期待する SequenceProblem 形式に変換
- *
- * moveTree: string[][] を SequenceMove[][] に変換
- * 各バリエーションは [自分の手, 相手の手, 自分の手, ...] のシーケンス
- */
-function convertApiProblemToSequenceProblem(problem: ProblemData): SequenceProblem | null {
-  const moveTree = problem.moveTree as string[][] | undefined
-  if (!moveTree || moveTree.length === 0) {
-    if (__DEV__) {
-      console.warn(`[convertApiProblemToSequenceProblem] Problem ${problem.id} has no moveTree`)
-    }
-    return null
-  }
-
-  // 各バリエーションを SequenceMove[] に変換
-  const correctSequences: SequenceMove[][] = moveTree
-    .map((sequence, varIndex) => {
-      const moves = sequence.map((moveStr, moveIndex) => {
-        const parsed = parseSfenMove(moveStr)
-        if (!parsed && __DEV__) {
-          console.warn(
-            `[convertApiProblemToSequenceProblem] Failed to parse move "${moveStr}" ` +
-              `in problem ${problem.id}, variation ${varIndex}, move ${moveIndex}`,
-          )
-        }
-        return parsed
-      })
-      return moves.filter((move): move is SequenceMove => move !== null)
-    })
-    .filter((seq) => seq.length > 0)
-
-  if (correctSequences.length === 0) {
-    if (__DEV__) {
-      console.warn(
-        `[convertApiProblemToSequenceProblem] Problem ${problem.id} has no valid sequences after parsing`,
-      )
-    }
-    return null
-  }
-
-  return {
-    id: problem.id,
-    sfen: problem.sfen,
-    instruction: problem.instruction || '',
-    correctSequences,
-    explanation: problem.explanation || '',
-  }
-}
+import type { SequenceLesson, SequenceProblem } from '@/mocks/lessonData'
 
 /**
  * API の LessonData を useLessonGame が期待する SequenceLesson 形式に変換
@@ -409,9 +359,7 @@ export default function LessonPlayScreen() {
             variant="peek"
             label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
             message={
-              game.isOpponentThinking
-                ? getDialogueMessage('lesson_opponent')
-                : (game.problem.current?.instruction ?? '')
+              game.isOpponentThinking ? getDialogueMessage('lesson_opponent') : game.instruction
             }
           />
         </View>

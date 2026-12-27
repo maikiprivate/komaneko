@@ -4,7 +4,7 @@
 
 import type { Position } from '../shogi/types'
 
-/** SFEN形式の手（例: "7g7f", "2h3h+"） */
+/** SFEN形式の手（例: "7g7f", "2h3h+"）。相手の手番では "pass"（相手は指さない）も入る */
 export type SfenMove = string
 
 /**
@@ -19,6 +19,11 @@ export interface MoveNode {
   move: SfenMove
   /** true=プレイヤー, false=相手 */
   isPlayerMove: boolean
+  /**
+   * この手番になったときに出す指示文（自分の手番だけ。なければ直前の指示文のまま）
+   * 詳細: docs/designs/lesson-multimove.md
+   */
+  instruction?: string
   /** 続きの手（分岐可能） */
   children: MoveNode[]
 }

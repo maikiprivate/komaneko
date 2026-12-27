@@ -19,6 +19,7 @@ import {
 } from '../../api/lesson'
 import { ShogiBoardWithStands } from '../../components/shogi/ShogiBoardWithStands'
 import {
+  PASS_MOVE,
   addMoveAtPath,
   createDefaultPath,
   createEmptyMoveTree,
@@ -27,6 +28,7 @@ import {
   positionToSfenMove,
   replayMoveTreeWithPath,
   serializeMoveTree,
+  setInstructionAtPath,
   switchBranchAtPath,
   truncatePathToIndex,
 } from '../../lib/lesson/moveTreeUtils'
@@ -701,6 +703,21 @@ export function ProblemEdit() {
     [fullMoveTree, currentPath, initialBoardState],
   )
 
+  // 相手はパス（自分が続けて指す）。相手の手番のときだけ使える
+  const handleOpponentPass = useCallback(() => {
+    if (currentTurn !== 'gote') return
+    addMoveToTreeNew(PASS_MOVE, { ...moveModeBoardState, turn: 'sente' }, false)
+  }, [currentTurn, moveModeBoardState, addMoveToTreeNew])
+
+  // 手ごとの指示文（自分の手を選んでいるとき）
+  const handleStepInstructionChange = useCallback(
+    (nodeIndex: number, value: string) => {
+      if (!fullMoveTree) return
+      setFullMoveTree(setInstructionAtPath(fullMoveTree, currentPath, nodeIndex, value))
+    },
+    [fullMoveTree, currentPath],
+  )
+
   // 持ち駒クリック（手順設定モード：駒を打つために選択）
   const handleMovesHandPieceClick = useCallback(
     (pieceType: PieceType, owner: Player) => {
@@ -992,6 +1009,10 @@ export function ProblemEdit() {
             fullMoveTree={fullMoveTree}
             currentPath={currentPath}
             onBranchSwitch={handleBranchSwitch}
+            onOpponentPass={
+              mode === 'moves' && currentTurn === 'gote' ? handleOpponentPass : undefined
+            }
+            onStepInstructionChange={handleStepInstructionChange}
           />
         </div>
       </div>

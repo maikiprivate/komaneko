@@ -1,0 +1,329 @@
+/**
+ * ねこと対局: 対局画面
+ *
+ * 上から: 駒猫の吹き出し / 手番・手数・最後の手 / ねこの持ち駒・盤・あなたの持ち駒 /
+ * 「待った」「投了」（終局後は結果と「もう一度」「やめる」）
+ */
+
+import { Stack, router, useLocalSearchParams } from 'expo-router'
+import { useEffect, useRef, useState } from 'react'
+import { Alert, StyleSheet, View, useWindowDimensions } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+
+import { KomanekoComment } from '@/components/KomanekoComment'
+import { RetryIcon } from '@/components/icons/AppIcons'
+import { PieceStand } from '@/components/shogi/PieceStand'
+import { PromotionDialog } from '@/components/shogi/PromotionDialog'
+import { ShogiBoard } from '@/components/shogi/ShogiBoard'
+import { Card, PrimaryButton, SecondaryButton, Text, TextButton } from '@/components/ui'
+import Colors from '@/constants/Colors'
+import { radius, spacing, typography } from '@/constants/Theme'
+import { useCpuGame } from '@/hooks/useCpuGame'
+import { getCpuLevel } from '@/lib/cpu/levels'
+import { getDialogueMessage } from '@/lib/dialogue'
+import type { GameRecord, GameResult } from '@/lib/shogi/game'
+import { formatMove } from '@/lib/shogi/notation'
+import { getPieceStandOrder } from '@/lib/shogi/perspective'
+import type { Player } from '@/lib/shogi/types'
+
+const { palette } = Colors
+
+const REASON_LABELS: Record<GameResult['reason'], string> = {
+  checkmate: '詰み',
+  resign: '投了',
+  sennichite: '千日手',
+  perpetualCheck: '連続王手の千日手',
+}
+
+function resultTitle(result: GameResult, playerSide: Player): string {
+  if (result.winner === null) return '引き分け'
+  return result.winner === playerSide ? 'あなたの勝ち！' : 'ねこの勝ち'
+}
+
+/** 局面が変わったときの駒猫のひとこと */
+function messageFor(game: GameRecord, playerSide: Player): string | null {
+  const { result } = game
+  if (result) {
+    if (result.winner === null) return getDialogueMessage('game_draw')
+    return getDialogueMessage(result.winner === playerSide ? 'game_win' : 'game_lose')
+  }
+  const lastIndex = game.moves.length - 1
+  if (lastIndex < 0 || !game.checks[lastIndex]) return null
+  const mover = game.states[lastIndex].turn
+  return getDialogueMessage(mover === playerSide ? 'game_player_check' : 'game_cpu_check')
+}
+
+export default function VsCpuPlayScreen() {
+  const { width } = useWindowDimensions()
+  const insets = useSafeAreaInsets()
+  const params = useLocalSearchParams<{ level?: string; side?: string }>()
+  const level = getCpuLevel(params.level)
+  const playerSide: Player = params.side === 'gote' ? 'gote' : 'sente'
+
+  const g = useCpuGame(level.id, playerSide)
+  const { game, boardState } = g
+
+  // 駒猫のセリフ
+  const [message, setMessage] = useState(() => getDialogueMessage('game_start'))
+  const movesCountRef = useRef(0)
+  useEffect(() => {
+    const count = game.moves.length
+    const undone = count < movesCountRef.current
+    movesCountRef.current = count
+    if (count === 0 && !game.result) {
+      setMessage(getDialogueMessage(undone ? 'game_undo' : 'game_start'))
+      return
+    }
+    if (undone) {
+      setMessage(getDialogueMessage('game_undo'))
+      return
+    }
+    const next = messageFor(game, playerSide)
+    if (next) setMessage(next)
+    else if (g.isCpuThinking) setMessage(getDialogueMessage('game_thinking'))
+    else setMessage('あなたの番にゃ')
+  }, [game, playerSide, g.isCpuThinking])
+
+  const handleResign = () => {
+    Alert.alert('投了しますか？', 'この対局はねこの勝ちになるにゃ', [
+      { text: 'つづける', style: 'cancel' },
+      { text: '投了する', style: 'destructive', onPress: g.resign },
+    ])
+  }
+
+  // 盤の大きさ（画面幅から余白を引いて9マス）
+  const cellSize = Math.floor((width - 48) / 9)
+  const boardWidth = cellSize * 9 + 8 + 12
+
+  const { top: topStand, bottom: bottomStand } = getPieceStandOrder(
+    boardState.capturedPieces.sente,
+    boardState.capturedPieces.gote,
+    playerSide,
+  )
+
+  const lastMove = game.moves[game.moves.length - 1]
+  const lastMoveText = lastMove
+    ? formatMove(lastMove, game.states[game.moves.length - 1].turn)
+    : '対局開始'
+  const moveNumber = game.moves.length + 1
+
+  return (
+    <>
+      <Stack.Screen options={{ title: `ねこと対局 ・ ${level.label}` }} />
+      <View style={styles.screen}>
+        <View style={styles.commentArea}>
+          <KomanekoComment message={message} />
+        </View>
+
+        <View style={styles.statusRow}>
+          <TurnBadge
+            isPlayerTurn={g.isPlayerTurn}
+            isCpuThinking={g.isCpuThinking}
+            isOver={!!game.result}
+            isInCheck={g.isInCheck}
+          />
+          <Text style={styles.statusText} numberOfLines={1}>
+            {game.result ? `${game.moves.length}手で終局` : `${moveNumber}手目`} ・ {lastMoveText}
+          </Text>
+        </View>
+
+        <View style={styles.board}>
+          <PieceStand pieces={topStand.pieces} isOpponent label="ねこ" width={boardWidth} />
+          <ShogiBoard
+            board={boardState.board}
+            perspective={playerSide}
+            cellSize={cellSize}
+            onCellPress={g.handleCellPress}
+            selectedPosition={g.selectedPosition}
+            possibleMoves={g.possibleMoves}
+            lastMove={g.lastMove}
+          />
+          <PieceStand
+            pieces={bottomStand.pieces}
+            label="あなた"
+            width={boardWidth}
+            onPiecePress={g.handleCapturedPress}
+            selectedPiece={g.selectedCaptured}
+          />
+        </View>
+
+        <View style={styles.spacer} />
+
+        <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
+          {game.result ? (
+            <Card raised contentStyle={styles.resultCard}>
+              <View style={styles.resultHeader}>
+                <View style={styles.resultHeading}>
+                  <Text style={styles.resultTitle}>{resultTitle(game.result, playerSide)}</Text>
+                  <Text style={styles.resultReason}>
+                    {REASON_LABELS[game.result.reason]} ・ {game.moves.length}手
+                  </Text>
+                </View>
+                {g.canUndo && <TextButton label="1手もどす" onPress={g.undo} />}
+              </View>
+              <View style={styles.resultButtons}>
+                <SecondaryButton
+                  label="やめる"
+                  onPress={() => router.back()}
+                  style={styles.resultButton}
+                />
+                <PrimaryButton
+                  label="もう一度"
+                  size="small"
+                  onPress={g.restart}
+                  style={styles.resultButton}
+                />
+              </View>
+            </Card>
+          ) : (
+            <View style={styles.actions}>
+              <SecondaryButton
+                label="待った"
+                icon={<RetryIcon />}
+                onPress={g.undo}
+                disabled={!g.canUndo}
+                style={styles.actionButton}
+              />
+              <SecondaryButton label="投了" onPress={handleResign} style={styles.actionButton} />
+            </View>
+          )}
+        </View>
+
+        <PromotionDialog visible={!!g.pendingPromotion} onSelect={g.handlePromotionSelect} />
+      </View>
+    </>
+  )
+}
+
+function TurnBadge({
+  isPlayerTurn,
+  isCpuThinking,
+  isOver,
+  isInCheck,
+}: {
+  isPlayerTurn: boolean
+  isCpuThinking: boolean
+  isOver: boolean
+  isInCheck: boolean
+}) {
+  if (isOver) {
+    return (
+      <View style={[styles.badge, styles.badgeOver]}>
+        <Text style={[styles.badgeText, { color: palette.white }]}>終局</Text>
+      </View>
+    )
+  }
+  if (isInCheck) {
+    return (
+      <View style={[styles.badge, styles.badgeCheck]}>
+        <Text style={[styles.badgeText, { color: palette.white }]}>
+          {isPlayerTurn ? '王手されています' : '王手！'}
+        </Text>
+      </View>
+    )
+  }
+  return (
+    <View style={[styles.badge, isPlayerTurn ? styles.badgePlayer : styles.badgeCpu]}>
+      <Text style={[styles.badgeText, { color: isPlayerTurn ? palette.white : palette.inkSub }]}>
+        {isCpuThinking ? 'ねこが考え中…' : 'あなたの番'}
+      </Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: palette.cream,
+  },
+  commentArea: {
+    paddingTop: 8,
+    paddingBottom: 4,
+  },
+  statusRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: spacing.screen,
+    paddingBottom: 8,
+  },
+  statusText: {
+    ...typography.label,
+    fontSize: 13,
+    color: palette.inkSub,
+    flexShrink: 1,
+  },
+  badge: {
+    height: 30,
+    paddingHorizontal: 12,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgePlayer: {
+    backgroundColor: palette.orange,
+  },
+  badgeCpu: {
+    backgroundColor: palette.track,
+  },
+  badgeCheck: {
+    backgroundColor: palette.red,
+  },
+  badgeOver: {
+    backgroundColor: palette.ink,
+  },
+  badgeText: {
+    fontSize: 13,
+    fontWeight: '900',
+  },
+  board: {
+    alignItems: 'center',
+    gap: 4,
+  },
+  spacer: {
+    flex: 1,
+  },
+  footer: {
+    paddingHorizontal: spacing.screen,
+    paddingTop: spacing.sm,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  actionButton: {
+    flex: 1,
+  },
+  resultCard: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    gap: 10,
+  },
+  resultHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  resultHeading: {
+    flex: 1,
+  },
+  resultTitle: {
+    ...typography.title,
+    fontSize: 22,
+    color: palette.ink,
+  },
+  resultReason: {
+    ...typography.body,
+    fontSize: 13,
+    lineHeight: 18,
+    color: palette.inkSub,
+  },
+  resultButtons: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 12,
+  },
+  resultButton: {
+    flex: 1,
+  },
+})
