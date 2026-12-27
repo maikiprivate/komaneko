@@ -221,10 +221,13 @@ export function useLessonGame({
   const [feedback, setFeedback] = useState<FeedbackType>('none')
   // advance: 次の問題へ / retry: 間違えた手の直前の局面に戻す
   const [pendingAction, setPendingAction] = useState<'advance' | 'retry' | null>(null)
-  // 間違えた手の直前の局面（盤面と最後の手の印）。手番の位置と残っているパスは変えていない
-  const retryPointRef = useRef<{ boardState: BoardState; lastMove: MoveHighlight | null } | null>(
-    null,
-  )
+  // 間違えた手の直前の局面（盤面・最後の手の印・手順の位置・残っている正解の手順）
+  const retryPointRef = useRef<{
+    boardState: BoardState
+    lastMove: MoveHighlight | null
+    sequenceIndex: number
+    activeVariationIndices: number[]
+  } | null>(null)
 
   // ヒントのハイライト
   const [hintHighlight, setHintHighlight] = useState<MoveHighlight | null>(null)
@@ -287,6 +290,10 @@ export function useLessonGame({
 
   // 解答再生フック
   const solutionPlayback = useSolutionPlayback()
+
+  // 盤の操作を受け付けない間（解答の再生中・相手の手番・○×の表示中・解説の表示中）
+  const isInputLocked =
+    solutionPlayback.isPlaying || isOpponentThinking || feedback !== 'none' || showExplanation
 
   // プログレスバーの幅
   const progressPercent = ((currentProblemIndex + 1) / totalProblems) * 100
@@ -414,11 +421,13 @@ export function useLessonGame({
         return
       }
     } else if (pendingAction === 'retry') {
-      // 間違えた手の直前の局面に戻す（同じ手番からやり直す。手番の位置と残っているパスはそのまま）
+      // 間違えた手の直前の局面に戻す（盤面と手順の位置をそろえて戻す）
       const retryPoint = retryPointRef.current
       if (retryPoint) {
         setBoardState(retryPoint.boardState)
         setLastMove(retryPoint.lastMove)
+        setSequenceIndex(retryPoint.sequenceIndex)
+        setActiveVariationIndices(retryPoint.activeVariationIndices)
       }
       retryPointRef.current = null
     }
@@ -547,6 +556,11 @@ export function useLessonGame({
   const checkAnswer = useCallback(
     (userMove: SequenceMove) => {
       if (!currentProblem) return
+      // ○×の表示中などは手を受け付けない（間違えた手の直前の局面を上書きしないため）
+      if (isInputLocked) {
+        clearSelection()
+        return
+      }
 
       // ヒントをクリア
       setHintHighlight(null)
@@ -574,7 +588,12 @@ export function useLessonGame({
       }
 
       // 不正解のときに戻す局面（この手を指す直前）
-      const retryPoint = { boardState, lastMove }
+      const retryPoint = {
+        boardState,
+        lastMove,
+        sequenceIndex: expectedMoveIndex,
+        activeVariationIndices,
+      }
 
       setBoardState(newState)
       setLastMove({ from: userMove.from, to: userMove.to })
@@ -611,6 +630,7 @@ export function useLessonGame({
       lastMove,
       sequenceIndex,
       activeVariationIndices,
+      isInputLocked,
       clearSelection,
       runOpponentStep,
       finishProblem,
@@ -620,8 +640,7 @@ export function useLessonGame({
   // セルタップ処理
   const handleCellPress = useCallback(
     (row: number, col: number) => {
-      // 解答再生中・相手思考中は操作をブロック
-      if (solutionPlayback.isPlaying || isOpponentThinking) return
+      if (isInputLocked) return
 
       const targetPos = { row, col }
       const piece = boardState.board[row][col]
@@ -718,16 +737,14 @@ export function useLessonGame({
       possibleMoves,
       clearSelection,
       checkAnswer,
-      solutionPlayback.isPlaying,
-      isOpponentThinking,
+      isInputLocked,
     ],
   )
 
   // 持ち駒タップ処理
   const handleCapturedPress = useCallback(
     (pieceType: PieceType) => {
-      // 解答再生中・相手思考中は操作をブロック
-      if (solutionPlayback.isPlaying || isOpponentThinking) return
+      if (isInputLocked) return
 
       const hand = boardState.capturedPieces.sente
       if (!hand[pieceType]) return
@@ -745,7 +762,7 @@ export function useLessonGame({
       const drops = getDropPositions(boardState.board, pieceType, 'sente')
       setPossibleMoves(drops)
     },
-    [boardState, selectedCaptured, clearSelection, solutionPlayback.isPlaying, isOpponentThinking],
+    [boardState, selectedCaptured, clearSelection, isInputLocked],
   )
 
   // 成り選択処理
@@ -942,7 +959,7 @@ export function useLessonGame({
       onReset: handleReset,
       onHint: handleHint,
       onSolution: handleSolution,
-      disabled: solutionPlayback.isPlaying || isOpponentThinking,
+      disabled: isInputLocked,
     },
     solutionPlayback,
   }

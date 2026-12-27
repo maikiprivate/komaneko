@@ -5,6 +5,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['**/*.test.ts'],
+    alias: { '@/': new URL('./', import.meta.url).pathname },
     exclude: ['node_modules', '.expo'],
   },
 })
