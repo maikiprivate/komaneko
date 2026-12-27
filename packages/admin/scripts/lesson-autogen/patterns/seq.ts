@@ -1,14 +1,15 @@
 /**
  * 2手の問題の型（最小コースの各レッスンの終盤）
  *
- * moveTree の新しい形式（docs/designs/lesson-multimove.md）を使う:
- *   - pass:  [自分, "pass", { move: 自分, instruction }] … 相手は待っていて、自分が2手続けて指す
- *   - reply: [自分, 相手, { move: 自分, instruction }]   … 自分 → 相手の応手 → 自分
+ * moveTree の形式（docs/designs/lesson-multimove.md）: [自分, 相手, { move: 自分, instruction }]
+ * 自分 → 相手の応手（アプリが自動で指す）→ 自分。相手が「パス」する問題は作らない（実際の将棋にない動きなので）。
  *
  * 正解は手で書かず、読みで決める:
- *   - pass:  1手目の条件を満たし、2手目でゴールに届く手順すべて
- *   - reply: 1手目の条件を満たし、相手が「どう応じても」2手目でゴールに届く1手目すべて。
- *            相手の応手は1つに決め（いちばん守れる手）、その後にゴールに届く2手目すべて
+ *   - 1手目: 条件（first）を満たし、ねらいが生まれ（相手が何もしなければゴールに届く）、
+ *            相手が「どう応じても」2手目でゴールに届く手すべて
+ *   - 相手の応手: 浅い読みで相手にとっていちばん良い手（replyScore。駒を逃がす・取り返す・王手を防ぐ…）。
+ *            同じくらい良い手がいくつあっても、どの応手の後にもゴールに届くことは上で確かめてある
+ *   - 2手目: 応手の後、ゴールに届く手すべて
  * ゴール（goal）と1手目の条件（first）は meta に出し、テストが生成とは別にアプリ側のルールで確かめる。
  */
 
@@ -27,8 +28,6 @@ export type Goal =
   | { kind: 'capture-at'; pos: Position }
   /** 最後の手で、価値 min 以上の相手の駒を取る（safe なら、取った駒を取り返されない） */
   | { kind: 'capture-value'; min: number; safe?: boolean }
-  /** 自分の2手で取った駒の価値の合計が min 以上 */
-  | { kind: 'gain'; min: number }
 
 /** 1手目の条件 */
 export interface FirstRule {
@@ -42,9 +41,17 @@ export interface FirstRule {
 
 export interface SeqMeta {
   kind: 'seq'
-  mode: 'pass' | 'reply'
   goal: Goal
   first: FirstRule
+}
+
+/** 相手の応手と、その前後の局面（2手目の指示文を作るのに使う） */
+export interface ReplyInfo {
+  /** 自分の1手目の後（相手の手番） */
+  before: BoardState
+  reply: LegalMove
+  /** 相手の応手の後（自分の手番） */
+  after: BoardState
 }
 
 type Params = Record<string, unknown>
@@ -52,12 +59,11 @@ type Params = Record<string, unknown>
 export interface SeqSpec<P extends Params = Params> {
   id: string
   description: string
-  mode: 'pass' | 'reply'
   sample(rng: Rng): Sampled & { params?: P }
   goal(ctx: PatternContext, params: P): Goal
   first(ctx: PatternContext, params: P): FirstRule
-  /** 2手目の前に出す指示文 */
-  second(ctx: PatternContext, params: P): string
+  /** 2手目の前に出す指示文（相手の応手を受けて、いまの様子を伝える） */
+  second(ctx: PatternContext, params: P, info: ReplyInfo): string
   instruction(ctx: PatternContext, params: P): string
   explanation(ctx: PatternContext, params: P, solved: Solved): string
   /** 型ごとの追加の不採用条件（正解の手順が決まった後に呼ぶ） */
@@ -82,8 +88,8 @@ export function matchesFirst(state: BoardState, m: LegalMove, rule: FirstRule): 
   return true
 }
 
-/** 最後の手 m（局面 state で指す）がゴールに届くか。gained は1手目までに取った価値 */
-export function reachesGoal(goal: Goal, state: BoardState, m: LegalMove, gained: number): boolean {
+/** 最後の手 m（局面 state で指す）がゴールに届くか */
+export function reachesGoal(goal: Goal, state: BoardState, m: LegalMove): boolean {
   const target = state.board[m.move.to.row][m.move.to.col]
   switch (goal.kind) {
     case 'capture-at':
@@ -94,16 +100,12 @@ export function reachesGoal(goal: Goal, state: BoardState, m: LegalMove, gained:
       const next = { ...applyMove(state, m.move), turn: 'gote' as const }
       return !legalMoves(next, 'gote').some((r) => samePos(r.move.to, m.move.to))
     }
-    case 'gain':
-      return gained + value(state, m) >= goal.min
   }
 }
 
 /** ゴールに1手で届く手があるか（あれば2手の問題にならない） */
 function reachableInOne(goal: Goal, state: BoardState): boolean {
-  const moves = legalMoves(state, 'sente')
-  if (goal.kind === 'gain') return moves.some((m) => value(state, m) >= goal.min)
-  return moves.some((m) => reachesGoal(goal, state, m, 0))
+  return legalMoves(state, 'sente').some((m) => reachesGoal(goal, state, m))
 }
 
 const asSente = (s: BoardState): BoardState => ({ ...s, turn: 'sente' })
@@ -112,64 +114,110 @@ const asGote = (s: BoardState): BoardState => ({ ...s, turn: 'gote' })
 export interface Solved {
   paths: Step[][]
   firsts: LegalMove[]
-  /** reply のとき、正解の1手目それぞれに対する相手の応手（pass なら空） */
+  /** 正解の1手目それぞれに対する相手の応手 */
   replies: LegalMove[]
-  /** 正解の1手目の後の局面（2手目の局面。reply なら相手の応手の後） */
+  /** 正解の1手目の後、相手の応手の後の局面（2手目の局面） */
   seconds: BoardState[]
+  /** 相手の応手の点（replyScore。負ならこちらの得） */
+  scores: number[]
+}
+
+/** 詰ませられるときの点（どんな駒得よりも大きい） */
+const MATE_SCORE = 1000
+
+/** 動かす（打つ）駒の種類 */
+export function moverType(state: BoardState, m: LegalMove): PieceType | undefined {
+  if (m.move.type === 'drop') return m.move.piece
+  return state.board[m.move.from.row][m.move.from.col]?.type
+}
+
+/**
+ * 自分の手番の局面で、次の1手で得られるいちばん大きい得（浅い読み）
+ *   - 詰ませられる: MATE_SCORE
+ *   - 駒を取る: 取った駒の価値。取り返されるなら、取った自分の駒の価値を引く
+ */
+export function bestNextGain(state: BoardState): number {
+  let best = 0
+  for (const m of legalMoves(state, 'sente')) {
+    if (matesAfter(state, m)) return MATE_SCORE
+    const gain = value(state, m)
+    if (gain === 0) continue
+    const next = asGote(applyMove(state, m.move))
+    const lost = legalMoves(next, 'gote').some((r) => samePos(r.move.to, m.move.to))
+      ? PIECE_VALUES[moverType(state, m) ?? 'fu']
+      : 0
+    best = Math.max(best, gain - lost)
+  }
+  return best
+}
+
+/**
+ * 相手の応手の点（相手から見て。大きいほど相手に良い）:
+ * 応手で取った自分の駒の価値 − その後に自分が次の1手で得られるいちばん大きい得
+ */
+export function replyScore(before: BoardState, reply: LegalMove): number {
+  const target = before.board[reply.move.to.row][reply.move.to.col]
+  const taken = target?.owner === 'sente' ? PIECE_VALUES[target.type] : 0
+  return taken - bestNextGain(asSente(applyMove(asGote(before), reply.move)))
 }
 
 export function solve<P extends Params>(spec: SeqSpec<P>, ctx: PatternContext, p: P): Solved {
   const goal = spec.goal(ctx, p)
   const rule = spec.first(ctx, p)
-  const text = spec.second(ctx, p)
   const paths: Step[][] = []
   const firsts: LegalMove[] = []
   const seconds: BoardState[] = []
   const replies: LegalMove[] = []
+  const scores: number[] = []
   const candidates = ctx.legal
     .filter((m) => matchesFirst(ctx.state, m, rule))
     .sort((a, b) => a.sfen.localeCompare(b.sfen))
   for (const m1 of candidates) {
-    const gained = value(ctx.state, m1)
     const s1 = applyMove(ctx.state, m1.move)
-    if (spec.mode === 'pass') {
-      const s2 = asSente(s1)
-      const goals = legalMoves(s2, 'sente').filter((m2) => reachesGoal(goal, s2, m2, gained))
-      if (goals.length === 0) continue
-      firsts.push(m1)
-      seconds.push(s2)
-      for (const m2 of goals) paths.push([m1.sfen, 'pass', { move: m2.sfen, instruction: text }])
-      continue
-    }
-    // reply: 1手目でねらいが生まれ（相手が何もしなければゴールに届く）、
+    // 1手目でねらいが生まれ（相手が何もしなければゴールに届く）、
     // 相手のどの応手にも、ゴールに届く2手目がある
     const threat = asSente(s1)
-    if (!legalMoves(threat, 'sente').some((m2) => reachesGoal(goal, threat, m2, gained))) continue
+    if (!legalMoves(threat, 'sente').some((m2) => reachesGoal(goal, threat, m2))) continue
     const answers = legalMoves(asGote(s1), 'gote')
     if (answers.length === 0) continue
-    let best: { reply: LegalMove; state: BoardState; goals: LegalMove[]; score: number } | null =
-      null
+    let best: {
+      reply: LegalMove
+      state: BoardState
+      goals: LegalMove[]
+      score: number
+      exposed: number
+    } | null = null
     let ok = true
     for (const reply of answers.sort((a, b) => a.sfen.localeCompare(b.sfen))) {
       const s2 = asSente(applyMove(asGote(s1), reply.move))
-      const goals = legalMoves(s2, 'sente').filter((m2) => reachesGoal(goal, s2, m2, gained))
+      const goals = legalMoves(s2, 'sente').filter((m2) => reachesGoal(goal, s2, m2))
       if (goals.length === 0) {
         ok = false
         break
       }
-      // 相手は、こちらが取れる駒の価値がいちばん小さくなる応手を選ぶ（同じなら正解の手が少ない方）
-      const score = Math.max(...goals.map((g) => value(s2, g))) * 100 + goals.length
-      if (!best || score < best.score) best = { reply, state: s2, goals, score }
+      // 相手は浅い読みでいちばん良い応手を選ぶ。同じ点なら、こちらが取れる駒の数が少ない方
+      // （逃げた駒をわざわざ取られる所に置かない）、さらに同じなら正解の手が少ない方、手の文字の順
+      const score = replyScore(s1, reply)
+      const exposed = legalMoves(s2, 'sente').filter((m) => value(s2, m) > 0).length
+      const better =
+        !best ||
+        score > best.score ||
+        (score === best.score &&
+          (exposed < best.exposed ||
+            (exposed === best.exposed && goals.length < best.goals.length)))
+      if (better) best = { reply, state: s2, goals, score, exposed }
     }
     if (!ok || !best) continue
     firsts.push(m1)
     replies.push(best.reply)
     seconds.push(best.state)
+    scores.push(best.score)
+    const text = spec.second(ctx, p, { before: s1, reply: best.reply, after: best.state })
     for (const m2 of best.goals) {
       paths.push([m1.sfen, best.reply.sfen, { move: m2.sfen, instruction: text }])
     }
   }
-  return { paths, firsts, replies, seconds }
+  return { paths, firsts, replies, seconds, scores }
 }
 
 export function seqPattern<P extends Params>(spec: SeqSpec<P>): Pattern {
@@ -190,6 +238,9 @@ export function seqPattern<P extends Params>(spec: SeqSpec<P>): Pattern {
       if (firsts.length === ctx.legal.length) return '1手目に間違えようがない'
       if (firsts.length > (spec.maxFirst ?? 2)) return '正解の1手目が多すぎる'
       if (paths.length > (spec.maxPaths ?? 6)) return '正解の手順が多すぎる'
+      // 相手がいちばん良く応じても、こちらが得をする（取られた駒より取る駒の方が大きい）
+      if (solved.scores.some((x) => x >= 0))
+        return '相手がいちばん良く応じると、こちらが得にならない'
       if (forbid && seconds.some((s) => legalMoves(s, 'sente').some(isPromotion))) {
         return '2手目で成る/成らないの選択が出る'
       }
@@ -207,7 +258,6 @@ export function seqPattern<P extends Params>(spec: SeqSpec<P>): Pattern {
     explanation: (ctx, params) => spec.explanation(ctx, asP(params), solve(spec, ctx, asP(params))),
     meta: (ctx, params): SeqMeta => ({
       kind: 'seq',
-      mode: spec.mode,
       goal: spec.goal(ctx, asP(params)),
       first: spec.first(ctx, asP(params)),
     }),
@@ -232,15 +282,4 @@ export function matesAfter(state: BoardState, m: LegalMove): boolean {
 /** 取った駒の価値（後手の駒なら） */
 export function captureValue(state: BoardState, m: LegalMove): number {
   return value(state, m)
-}
-
-/** 自分が2手続けて指したとき（相手は待つ）に取れる駒の価値の合計の最大 */
-export function bestGain(state: BoardState): number {
-  let best = 0
-  for (const m1 of legalMoves(state, 'sente')) {
-    const v1 = value(state, m1)
-    const s2 = asSente(applyMove(state, m1.move))
-    for (const m2 of legalMoves(s2, 'sente')) best = Math.max(best, v1 + value(s2, m2))
-  }
-  return best
 }

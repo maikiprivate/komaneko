@@ -6,11 +6,12 @@
  *   - freeCapture … 取れる駒が2つ。強い方は守られている（取り返される）。タダの方を取る
  *   - whichPiece  … 同じ駒が2枚。相手の駒に届く方で取る
  * 2手の型（seq.ts）:
- *   - takeTwo  … 2回続けて指して（相手は待つ）、取った駒の合計がいちばん得になるように取る
+ *   - chase    … 逃げ場のない駒をねらう。相手がどう応じても（逃げても、取りに来ても）次に取れる
  *   - fork     … 両取り。動かして2つの駒をねらい、相手が1つ逃げたら残りを取る
  *   - dropFork … 持ち駒を打って両取り
  *   - outeFork … 王手をかけながら別の駒もねらい、玉が逃げたらその駒を取る
- *   - naruTwo  … 歩を成って、と金の動きで取る
+ *   - naruFork … 歩を成って、と金の動きで両取り
+ * 2手の型の相手の応手はアプリが自動で指す（相手が「パス」する問題は作らない）
  *
  * 型の意図（どの手が正解か）は meta に書き、テストが生成とは別にアプリ側のルールで確かめる。
  */
@@ -35,7 +36,7 @@ import {
   rulePattern,
   sq,
 } from './rule'
-import { type Solved, bestGain, captureValue, seqPattern } from './seq'
+import { type ReplyInfo, type Solved, moverType, seqPattern } from './seq'
 
 const S = 'sente' as const
 const G = 'gote' as const
@@ -466,96 +467,151 @@ export const ryuDiagonal = rulePattern<{ near: Position; far: Position }>({
 // 2手の型
 // =============================================================================
 
-/** 2回続けて指して（相手は待つ）、取った駒の合計がいちばん得になるように取る */
-export function takeTwo(t: Own): Pattern {
-  const two = t === 'fu' || t === 'kyo'
-  return seqPattern<{ t1: Position; t2: Position; t3: Position }>({
-    id: `take-two-${t}`,
-    description: `${label(t)}で2回続けて指せる（相手は待つ）。取る順番を考えて、取った駒の合計がいちばん大きくなるように2つ取れば正解`,
-    mode: 'pass',
+/** 追いかけて取る: ねらう相手の駒 */
+const CHASE_TARGETS: PieceType[] = ['gin', 'kin', 'kaku', 'hi']
+/** 逃げ道を押さえる自分の駒 */
+const HELPERS: PieceType[] = ['kin', 'gin']
+
+/** placements の上で、from の駒が pos に利いているか（pos に駒があっても、そこを取れる・守れるか） */
+function attacksOn(placements: Placement[], from: Position, pos: Position): boolean {
+  const piece = placements.find((p) => samePos(p.pos, from))
+  if (!piece) return false
+  const dummy: Placement = { type: 'fu', owner: piece.owner === S ? G : S, pos }
+  const board = [...placements.filter((p) => !samePos(p.pos, pos)), dummy]
+  return reachOn(board, from).some((q) => samePos(q, pos))
+}
+
+const coveredBySente = (placements: Placement[], pos: Position) =>
+  placements.some((p) => p.owner === S && !samePos(p.pos, pos) && attacksOn(placements, p.pos, pos))
+
+const hasGoteFu = (placements: Placement[], col: number) =>
+  placements.some((p) => p.owner === G && p.type === 'fu' && p.pos.col === col)
+
+/** 盤の外のマス（サンプルを捨てさせる） */
+const NOWHERE = sq(-1, -1)
+
+/**
+ * 追いかけて取る: 主役の駒で相手の駒をねらう。その駒は逃げ場がなく（逃げた先も取れる）、
+ * 主役の駒を取りに来ても取り返せるので、相手がどう応じても次に取れる
+ */
+export function chase(t: Own): Pattern {
+  return seqPattern<{ x: Position; tx: PieceType }>({
+    id: `chase-${t}`,
+    description: `${label(t)}を動かして相手の駒をねらう。その駒は逃げ場がなく、相手がどう応じても次の手で取れる`,
     sample: (rng) => {
-      const pos = cell(rng, two ? [5, 6] : ROWS[t], [0, 8])
+      const pos = cell(rng, ROWS[t], [0, 8])
       const placements: Placement[] = [{ type: t, owner: S, pos }]
-      let t1: Position
-      let t2: Position
-      let t3: Position
-      if (two) {
-        // 1枚目の前に2つ重なった駒、2枚目の前に1つ
-        t1 = t === 'fu' ? add(pos, -1, 0) : sq(rng.int(4, pos.row - 1), pos.col)
-        t2 = t === 'fu' ? add(pos, -2, 0) : sq(rng.int(3, t1.row - 1), pos.col)
-        const other = cell(rng, ROWS[t], [0, 8])
-        placements.push({ type: t, owner: S, pos: other })
-        t3 = t === 'fu' ? add(other, -1, 0) : sq(rng.int(3, Math.max(3, other.row - 1)), other.col)
-      } else {
-        const first = reachSafe(t, pos)
-        t1 = pickOr(rng, first, pos)
-        const onward = reachSafe(t, t1).filter(
-          (p) => !samePos(p, pos) && !first.some((q) => samePos(q, p)),
-        )
-        t2 = pickOr(rng, onward, pos)
-        t3 = pickOr(
-          rng,
-          first.filter((p) => !samePos(p, t1)),
-          pos,
-        )
+      const f = pickOr(rng, reachSafe(t, pos), NOWHERE)
+      // 香はまっすぐしか進めないので、1手目で相手の歩を取って、その先の駒をねらう
+      if (t === 'kyo' || rng.next() < 0.25) {
+        if (!inBoard(f) || f.row > 7 || hasGoteFu(placements, f.col)) {
+          return { placements: [], subject: pos, params: { x: NOWHERE, tx: 'kin' } }
+        }
+        placements.push({ type: 'fu', owner: G, pos: f })
       }
-      // t2 がいちばん強く、t3 は t1 より強い（先に t3 を取りたくなる）
-      const [a, b, c] = [...TARGETS]
-        .sort(() => rng.next() - 0.5)
-        .slice(0, 3)
-        .sort((x, y) => PIECE_VALUES[x] - PIECE_VALUES[y])
-      placements.push(
-        { type: a, owner: G, pos: t1 },
-        { type: c, owner: G, pos: t2 },
-        { type: b, owner: G, pos: t3 },
-      )
+      // 走り駒の前を先に止めておく（後から置くと、逃げ道の計算がずれる）
       plugSliders(rng, placements)
-      return { placements, subject: pos, params: { t1, t2, t3 } }
+      if (occupied(placements, f) && !placements.some((q) => q.owner === G && samePos(q.pos, f))) {
+        return { placements: [], subject: pos, params: { x: NOWHERE, tx: 'kin' } }
+      }
+      const now = inBoard(f) ? reachOn(placements, pos) : []
+      const moved = [
+        ...placements.filter((p) => !samePos(p.pos, pos) && !samePos(p.pos, f)),
+        { type: t, owner: S, pos: f },
+      ]
+      const aims = inBoard(f)
+        ? reachOn(moved, f).filter(
+            (p) => p.row >= 3 && !samePos(p, pos) && !now.some((q) => samePos(q, p)),
+          )
+        : []
+      const x = pickOr(rng, aims, NOWHERE)
+      const tx = rng.pick(CHASE_TARGETS)
+      if (!inBoard(x)) return { placements: [], subject: pos, params: { x, tx } }
+      placements.push({ type: tx, owner: G, pos: x })
+      moved.push({ type: tx, owner: G, pos: x })
+      // ねらった駒の逃げ場（主役の駒を取りに来るマスも）を、相手の歩でふさぐか、自分の駒の利きで押さえる
+      let added = 0
+      for (const e of [...reachOn(moved, x)].sort(() => rng.next() - 0.5)) {
+        if (coveredBySente(moved, e)) continue
+        const empty = !occupied(moved, e)
+        // 足す駒（相手の歩・自分の駒）は3枚まで。多いと何の問題かわかりにくい
+        if (++added > 3) return { placements: [], subject: pos, params: { x: NOWHERE, tx } }
+        if (empty && e.row <= 7 && !hasGoteFu(moved, e.col) && rng.next() < 0.35) {
+          placements.push({ type: 'fu', owner: G, pos: e })
+          moved.push({ type: 'fu', owner: G, pos: e })
+          continue
+        }
+        const ht = rng.pick(HELPERS)
+        const q = pickSquare(
+          rng,
+          (q) =>
+            q.row >= 3 &&
+            !occupied(placements, q) &&
+            !occupied(moved, q) &&
+            !samePos(q, pos) &&
+            attacksOn([...moved, { type: ht, owner: S, pos: q }], q, e) &&
+            !attacksOn([...moved, { type: ht, owner: S, pos: q }], q, x) &&
+            !reach(tx, x, G).some((r) => samePos(r, q)),
+        )
+        if (!inBoard(q)) {
+          return { placements: [], subject: pos, params: { x: NOWHERE, tx } }
+        }
+        placements.push({ type: ht, owner: S, pos: q })
+        moved.push({ type: ht, owner: S, pos: q })
+      }
+      return { placements, subject: pos, params: { x, tx } }
     },
-    goal: (ctx) => ({ kind: 'gain', min: bestGain(ctx.state) }),
-    first: () => ({}),
-    maxFirst: 1,
-    maxPaths: 2,
-    check: (ctx, _p, solved) => {
+    goal: (_ctx, p) => ({ kind: 'capture-value', min: PIECE_VALUES[p.tx], safe: true }),
+    first: (ctx) => ({ from: ctx.subject }),
+    maxFirst: 2,
+    maxPaths: 6,
+    check: (ctx, p, solved) => {
       if (t === 'ou' && isCheck(ctx.state.board, S)) return '最初から王手されている'
-      const [m1] = solved.firsts
-      if (!isCapture(m1, ctx)) return '1手目が駒を取る手でない'
-      // わな: 1手目にもっと強い駒を取れる（でも合計では損になる）
-      const trap = captures(ctx).some(
-        (c) => c.sfen !== m1.sfen && captureValue(ctx.state, c) > captureValue(ctx.state, m1),
-      )
-      if (!trap) return '先に取りたくなる強い駒がない'
-      if (t !== 'fu' && t !== 'kyo' && !movesFrom(m1, ctx.subject)) return '主役の駒で取っていない'
+      // 2手目の正解は、ねらった駒（逃げた先・取りに来た先にいる）を取る手だけ
+      for (const [i, r] of solved.replies.entries()) {
+        const fromX = r.move.type === 'move' && samePos(r.move.from, p.x)
+        const before = applyMove(ctx.state, solved.firsts[i].move)
+        if (!fromX && before.board[r.move.to.row][r.move.to.col]) {
+          return '相手の応手が、ねらった駒と関係のない駒を取る手'
+        }
+        const at = fromX ? r.move.to : p.x
+        const first = solved.firsts[i].sfen
+        const seconds = solved.paths.filter((path) => path[0] === first).map((path) => path[2])
+        const ok = legalMoves(solved.seconds[i], S)
+          .filter((m) => seconds.some((x) => typeof x !== 'string' && x.move === m.sfen))
+          .every((m) => samePos(m.move.to, at))
+        if (!ok) return '2手目に、ねらった駒以外を取る正解がある'
+      }
       return null
     },
-    instruction: () =>
-      two
-        ? `2回続けて指せるにゃ。${label(t)}で相手の駒を2つ取って、いちばん得になるようにするにゃ！取る順番がだいじにゃ。`
-        : `${label(t)}を2回続けて動かせるにゃ。相手の駒を2つ取って、いちばん得になるようにするにゃ！取る順番がだいじにゃ。`,
-    second: () => 'もう1回指して、相手の駒を取るにゃ！',
-    explanation: (ctx, _p, solved) => explainTakeTwo(ctx, solved),
+    instruction: (_ctx, p) =>
+      `${label(t)}を動かして、相手の${label(p.tx)}をねらうにゃ！逃げられないねらい方を探すにゃ。`,
+    second: (_ctx, p, info) => {
+      const r = info.reply
+      const mover = label(moverType(info.before, r) ?? 'fu')
+      const taken = info.before.board[r.move.to.row][r.move.to.col]
+      const fromX = r.move.type === 'move' && samePos(r.move.from, p.x)
+      if (taken) return `${mover}が${label(taken.type)}を取ったにゃ。取り返すにゃ！`
+      if (fromX) {
+        return `${mover}が逃げたにゃ。でも逃げた先にも手が届くにゃ。${mover}を取るにゃ！`
+      }
+      return `相手は${mover}を動かしたにゃ。${label(p.tx)}を取るにゃ！`
+    },
+    explanation: (_ctx, p) =>
+      `${label(t)}で${label(p.tx)}をねらうと、${label(p.tx)}は逃げても、こちらの駒を取りに来ても、次に取られてしまうにゃ。駒をねらうときは、相手の逃げ道まで考えるにゃ！`,
   })
 }
 
-function explainTakeTwo(ctx: PatternContext, solved: Solved): string {
-  const m1 = solved.firsts[0]
-  if (!m1) return ''
-  const first = ctx.state.board[m1.move.to.row][m1.move.to.col]?.type ?? 'fu'
-  const s2 = solved.seconds[0]
-  const second = s2
-    ? legalMoves(s2, S)
-        .filter((m) => solved.paths.some((p) => (p[2] as { move: string }).move === m.sfen))
-        .map((m) => s2.board[m.move.to.row][m.move.to.col]?.type)
-        .find((x) => x)
-    : undefined
-  const trap = captures(ctx)
-    .filter((c) => captureValue(ctx.state, c) > captureValue(ctx.state, m1))
-    .map((c) => typeAt(ctx, c.move.to))[0]
-  return `先に${label(first)}を取ると、次に${label(second ?? 'kin')}も取れるにゃ。${label(trap ?? 'kin')}から取りたくなるけど、そうすると合計では少なくなってしまうにゃ。2手先まで考えると、得が大きくなるにゃ！`
+/** 相手の応手で逃げた駒と、残った駒の名前 */
+function forkSecond(info: ReplyInfo, targets: Position[]): string {
+  const r = info.reply
+  const moved = label(moverType(info.before, r) ?? 'fu')
+  const rest = targets.find((p) => !(r.move.type === 'move' && samePos(p, r.move.from)))
+  const restType = rest ? info.after.board[rest.row][rest.col]?.type : undefined
+  return restType
+    ? `${moved}が逃げたにゃ。残った${label(restType)}を取るにゃ！`
+    : `${moved}が逃げたにゃ。残った駒を取るにゃ！`
 }
-
-/** 両取りの2手目: 相手が逃げた後、残った駒を取る */
-const FORK_SECOND = '相手が1つ逃げたにゃ。残った駒を取るにゃ！'
 
 /**
  * 両取りの形になっているか:
@@ -607,7 +663,6 @@ export function fork(t: Exclude<Own, 'fu' | 'kyo'>): Pattern {
   return seqPattern<{ a: Position; b: Position; ta: PieceType; tb: PieceType }>({
     id: `fork-${t}`,
     description: `${label(t)}を動かして、相手の駒2つを同時にねらう（両取り）。相手が1つ逃げたら、残った駒を取る`,
-    mode: 'reply',
     sample: (rng) => {
       const pos = cell(rng, ROWS[t], [0, 8])
       const f = pickOr(rng, reachSafe(t, pos), pos)
@@ -647,7 +702,7 @@ export function fork(t: Exclude<Own, 'fu' | 'kyo'>): Pattern {
     },
     instruction: () =>
       `${label(t)}を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。`,
-    second: () => FORK_SECOND,
+    second: (_ctx, p, info) => forkSecond(info, [p.a, p.b]),
     explanation: (_ctx, p) => forkExplanation(t, p.ta, p.tb, false),
   })
 }
@@ -658,7 +713,6 @@ export function dropFork(t: 'kin' | 'gin' | 'kei'): Pattern {
   return seqPattern<{ a: Position; b: Position; ta: PieceType; tb: PieceType }>({
     id: `drop-fork-${t}`,
     description: `持ち駒の${label(t)}を打って、相手の駒2つを同時にねらう。相手が1つ逃げたら、残った駒を取る`,
-    mode: 'reply',
     sample: (rng) => {
       const f = cell(rng, t === 'kei' ? [5, 7] : [3, 6], [0, 8])
       const aims = reachSafe(t, f)
@@ -691,7 +745,7 @@ export function dropFork(t: 'kin' | 'gin' | 'kei'): Pattern {
     check: (ctx, p, solved) => forkShape(ctx, solved, [p.a, p.b]),
     instruction: () =>
       `持ち駒の${label(t)}を打って、相手の駒2つを一度にねらうにゃ！どこに打てばいいかな？`,
-    second: () => FORK_SECOND,
+    second: (_ctx, p, info) => forkSecond(info, [p.a, p.b]),
     explanation: (_ctx, p) =>
       `${forkExplanation(t, p.ta, p.tb, true)}持ち駒は好きな所に打てるから、両取りをかけやすいにゃ！`,
   })
@@ -707,7 +761,6 @@ export function outeFork(t: 'kei' | 'kaku', drop: boolean): Pattern {
   return seqPattern<{ king: Position; x: Position; tx: PieceType }>({
     id: `oute-fork-${t}${drop ? '-drop' : ''}`,
     description: `${drop ? '持ち駒の' : ''}${label(t)}で王手をかけながら、相手の駒もねらう。相手が王手を防いだら、その駒を取る`,
-    mode: 'reply',
     promotion: 'allow',
     sample: (rng) => {
       const f = cell(rng, t === 'kei' ? [2, 5] : [2, 6], [0, 8])
@@ -755,43 +808,65 @@ export function outeFork(t: 'kei' | 'kaku', drop: boolean): Pattern {
       drop
         ? `持ち駒の${label(t)}を打って、相手の玉に王手をかけるにゃ！同時に${label(p.tx)}もねらえる所を探すにゃ。`
         : `${label(t)}で相手の玉に王手をかけるにゃ！同時に${label(p.tx)}もねらえる所を探すにゃ。`,
-    second: (_ctx, p) => `相手は王手を防いだにゃ。${label(p.tx)}を取るにゃ！`,
+    second: (_ctx, p, info) => {
+      const r = info.reply
+      const mover = moverType(info.before, r)
+      const taken = info.before.board[r.move.to.row][r.move.to.col]
+      const head =
+        mover === 'ou'
+          ? taken
+            ? `玉が${label(taken.type)}を取って逃げたにゃ。`
+            : '玉が逃げたにゃ。'
+          : `相手は${label(mover ?? 'fu')}で王手を防いだにゃ。`
+      return `${head}${label(p.tx)}を取るにゃ！`
+    },
     explanation: (_ctx, p) =>
       `王手をかけられたら、相手は玉を守るしかないにゃ。そのすきに${label(p.tx)}を取れるにゃ。${safe ? '' : `取った${label(t)}は取り返されるかもしれないけど、${label(p.tx)}の方がずっと強い駒だから得にゃ。`}王手をしながら別の駒をねらう手は、とても強い手にゃ！`,
   })
 }
 
-/** 歩を成って、と金の動きで取る */
-export const naruTwo = seqPattern<{ pawn: Position; target: Position; tt: PieceType }>({
-  id: 'naru-two',
+/** 歩を成って両取り: 歩のままだと前しかねらえないが、と金になると横・斜め前もねらえる */
+export const naruFork = seqPattern<{ a: Position; b: Position; ta: PieceType; tb: PieceType }>({
+  id: 'naru-fork',
   description:
-    '3段目の手前（4段目）の歩。成ってと金にしてから、と金の動き（横・斜め前）で相手の駒を取る。成らないと取れない',
-  mode: 'pass',
+    '4段目の歩。進んで成ると「と金」になり、横と斜め前の駒を同時にねらえる（歩のままだと前しかねらえない）。相手が1つ逃げたら、残った駒を取る',
   promotion: 'allow',
   sample: (rng) => {
-    const pawn = cell(rng, [3, 3], [0, 8])
-    const target = add(pawn, rng.pick([-1, -2]), rng.pick([-1, 1]))
-    const tt = rng.pick(FORK_TARGETS)
+    const pawn = cell(rng, [3, 3], [1, 7])
+    const f = add(pawn, -1, 0)
+    // 相手の駒が と金を取りに来られないように、斜め前には飛車、横には銀・角を置く
+    const squares = [add(f, -1, -1), add(f, -1, 1), add(f, 0, -1), add(f, 0, 1)]
+    const a = rng.pick(squares)
+    const b = rng.pick(squares.filter((q) => !samePos(q, a)))
+    const typeAt = (q: Position): PieceType =>
+      q.row === f.row - 1 ? 'hi' : rng.pick(['gin', 'kaku'] as PieceType[])
+    const ta = typeAt(a)
+    const tb = typeAt(b)
     return {
       placements: [
         { type: 'fu', owner: S, pos: pawn },
-        { type: tt, owner: G, pos: target },
+        { type: ta, owner: G, pos: a },
+        { type: tb, owner: G, pos: b },
       ],
       subject: pawn,
-      params: { pawn, target, tt },
+      params: { a, b, ta, tb },
     }
   },
-  goal: (_ctx, p) => ({ kind: 'capture-at', pos: p.target }),
-  first: (_ctx, p) => ({ from: p.pawn }),
+  goal: (_ctx, p) => ({
+    kind: 'capture-value',
+    min: Math.min(PIECE_VALUES[p.ta], PIECE_VALUES[p.tb]),
+    safe: true,
+  }),
+  first: (ctx) => ({ from: ctx.subject }),
   maxFirst: 1,
-  maxPaths: 1,
-  check: (_ctx, _p, solved) =>
+  maxPaths: 4,
+  check: (ctx, p, solved) =>
     solved.firsts[0]?.move.type === 'move' && solved.firsts[0].move.promote
-      ? null
+      ? forkShape(ctx, solved, [p.a, p.b])
       : '成る手だけが正解の形でない',
-  instruction: (_ctx, p) =>
-    `2回続けて指せるにゃ。歩を進めて、次に相手の${label(p.tt)}を取るにゃ！成るか成らないか、よく考えるにゃ。`,
-  second: (_ctx, p) => `相手の${label(p.tt)}を取るにゃ！`,
+  instruction: () =>
+    '歩を進めて、相手の駒2つを一度にねらうにゃ！成るか成らないか、よく考えるにゃ。',
+  second: (_ctx, p, info) => forkSecond(info, [p.a, p.b]),
   explanation: (_ctx, p) =>
-    `歩のままだと前にしか進めないから、${label(p.tt)}は取れないにゃ。成って「と金」になれば、金と同じ動きで取れるにゃ！`,
+    `歩のままだと前にしかねらえないにゃ。成って「と金」になれば、金と同じ動きで${label(p.ta)}と${label(p.tb)}を同時にねらえるにゃ。相手は1つしか逃げられないから、残った方を取れるにゃ！`,
 })

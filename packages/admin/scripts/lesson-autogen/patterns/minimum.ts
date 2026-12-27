@@ -72,15 +72,15 @@ import {
 } from './pieceMoves'
 import {
   bestCapture,
+  chase,
   dropAim,
   dropFork,
   fork,
   freeCapture,
-  naruTwo,
+  naruFork,
   outeFork,
   ryuDiagonal,
   takeBestSafe,
-  takeTwo,
   whichPiece,
 } from './practice'
 import { level } from './rule'
@@ -109,7 +109,7 @@ export const minimumCourse: CourseSpec = {
             mid(fuBlocked),
             mid(bestCapture('fu')),
             hard(freeCapture('fu')),
-            hard(takeTwo('fu')),
+            hard(chase('fu')),
           ],
         },
         {
@@ -120,7 +120,7 @@ export const minimumCourse: CourseSpec = {
             mid(kyoWhich),
             mid(bestCapture('kyo')),
             hard(freeCapture('kyo')),
-            hard(takeTwo('kyo')),
+            hard(chase('kyo')),
           ],
         },
         {
@@ -163,7 +163,7 @@ export const minimumCourse: CourseSpec = {
             mid(kakuCapture),
             mid(kakuBlocked),
             mid(kakuBack),
-            hard(takeTwo('kaku')),
+            hard(chase('kaku')),
             hard(fork('kaku')),
           ],
         },
@@ -185,7 +185,7 @@ export const minimumCourse: CourseSpec = {
             mid(ouSafe),
             mid(ouCapture),
             mid(bestCapture('ou')),
-            hard(takeTwo('ou')),
+            hard(chase('ou')),
             hard(fork('ou')),
           ],
         },
@@ -202,7 +202,7 @@ export const minimumCourse: CourseSpec = {
             mid(takeSafe),
             mid(bestCapture('hi')),
             hard(takeBestSafe),
-            hard(takeTwo('kin')),
+            hard(chase('hi')),
           ],
         },
         {
@@ -213,7 +213,7 @@ export const minimumCourse: CourseSpec = {
             mid(naruGinNarazu),
             mid(naruTo),
             mid(ryuDiagonal),
-            hard(naruTwo),
+            hard(naruFork),
           ],
         },
         {

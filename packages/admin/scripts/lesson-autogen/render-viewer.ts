@@ -172,10 +172,17 @@ function handHtml(state: BoardState, owner: 'sente' | 'gote'): string {
   return `<div class="hand"><span>${label}:</span> ${pieces}</div>`
 }
 
+/** 相手の応手の印（動いた元・動いた先） */
+interface ReplyMark {
+  from?: Position
+  to: Position
+}
+
 function boardHtml(
   state: BoardState,
   marks: BoardMarks,
   size: 'large' | 'small' = 'large',
+  reply?: ReplyMark,
 ): string {
   const cells: string[] = []
   cells.push('<div class="corner"></div>')
@@ -193,6 +200,9 @@ function boardHtml(
         cls.push('m-both') // 動かす駒がいて、別の駒の行き先にもなる（囲い）
       else if (isTo) cls.push('m-to')
       else if (isFrom) cls.push('m-from')
+      else if (reply?.to && reply.to.row === row && reply.to.col === col) cls.push('m-reply-to')
+      else if (reply?.from && reply.from.row === row && reply.from.col === col)
+        cls.push('m-reply-from')
       if (piece?.owner === 'gote') cls.push('gote-cell')
       const img = piece ? pieceTag(piece.type, piece.owner) : ''
       cells.push(`<div class="${cls.join(' ')}">${img}</div>`)
@@ -208,7 +218,43 @@ const LEGEND = `<div class="legend">
 <span><i class="sw m-target"></i>ねらう／取る相手の駒</span>
 <span><i class="sw m-both"></i>動かす駒がいて、別の駒の行き先でもある</span>
 <span><b class="gote-mark">▼</b>相手の駒（逆さ向き）</span>
+<span><i class="sw m-reply-from"></i><i class="sw m-reply-to"></i>相手の応手（元・先）</span>
 </div>`
+
+/**
+ * 2手の問題: 正解の1つ目の手順で、相手の応手（アプリが自動で指す）の後の局面。
+ * 相手の応手の印と、そこからの正解（3手目）の行き先・取る駒の印をつける
+ */
+function replyView(
+  p: GeneratedProblem,
+): { state: BoardState; marks: BoardMarks; reply: ReplyMark; text: string } | null {
+  const seq = p.moveTree[0]
+  if (seq.length < 3) return null
+  const state = finalState(p.sfen, seq.slice(0, 2))
+  const r = stepMove(seq[1])
+  const to = { row: r.charCodeAt(3) - 97, col: 9 - Number(r[2]) }
+  const reply: ReplyMark =
+    r[1] === '*' ? { to } : { from: { row: r.charCodeAt(1) - 97, col: 9 - Number(r[0]) }, to }
+  // 同じ1手目・同じ応手に続く3手目の正解
+  const thirds = p.moveTree
+    .filter((x) => stepMove(x[0]) === stepMove(seq[0]) && stepMove(x[1]) === r)
+    .map((x) => stepMove(x[2]))
+  const pos = (m: string, k: 0 | 2) => ({ row: m.charCodeAt(k + 1) - 97, col: 9 - Number(m[k]) })
+  const marks: BoardMarks = {
+    from: thirds.filter((m) => m[1] !== '*').map((m) => pos(m, 0)),
+    to: thirds.filter((m) => !state.board[pos(m, 2).row][pos(m, 2).col]).map((m) => pos(m, 2)),
+    targets: thirds.filter((m) => state.board[pos(m, 2).row][pos(m, 2).col]).map((m) => pos(m, 2)),
+  }
+  const third = seq[2]
+  const text = typeof third !== 'string' ? (third.instruction ?? '') : ''
+  return { state, marks, reply, text }
+}
+
+function replyBoard(p: GeneratedProblem, size: 'large' | 'small'): string {
+  const v = replyView(p)
+  if (!v) return ''
+  return `<div class="reply"><p class="label">△相手の応手の後（ここから自分が指す）</p>${handHtml(v.state, 'gote')}${boardHtml(v.state, v.marks, size, v.reply)}${handHtml(v.state, 'sente')}<p class="bubble">${esc(v.text)}</p></div>`
+}
 
 function finalState(sfen: string, sequence: Step[]): BoardState {
   let s = parseSfen(sfen)
@@ -250,7 +296,7 @@ function problemHtml(v: ViewProblem): string {
 <h3>${esc(v.lesson)} 問${v.order} ${stars(p.difficulty)}</h3>
 <p class="muted">${esc(v.section)} ／ 型 <code>${esc(p.patternId)}</code>: ${esc(v.description)}</p>
 <div class="layout">
-<div>${handHtml(state, 'gote')}${boardHtml(state, p.marks)}${handHtml(state, 'sente')}</div>
+<div>${handHtml(state, 'gote')}${boardHtml(state, p.marks)}${handHtml(state, 'sente')}${replyBoard(p, 'small')}</div>
 <div class="text">
 <p class="label">指示文</p><p class="bubble">${esc(p.instruction)}</p>
 <p class="label">正解（${p.moveTree.length}通り）${multi ? '<span class="muted">　▲自分 △相手（アプリが自動で指す）</span>' : ''}</p><ul class="answers">${seqs}</ul>
@@ -286,6 +332,10 @@ nav a{display:inline-block;margin:0 .5rem .25rem 0;color:#7a4b12}
 .m-to{background:#9fe0a0}
 .m-target{background:#ff9f9f}
 .m-both{background:linear-gradient(135deg,#9cc7ff 50%,#9fe0a0 50%)}
+.m-reply-from{background:#ffe2b8}
+.m-reply-to{background:#ffbe6b}
+.reply{margin-top:10px}
+.cards{display:flex;gap:16px;align-items:flex-start}.cards>div{width:400px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;margin:6px 0}
 .legend .gote-mark{color:#b3261e;margin-right:4px}
 .legend .sw{display:inline-block;width:14px;height:14px;border:1px solid #888;vertical-align:-2px;margin-right:4px}
@@ -332,11 +382,12 @@ ${body}
 /** PNG 用: 1問分の盤面だけのページ */
 function cardHtml(v: ViewProblem): string {
   const state = parseSfen(v.problem.sfen)
+  const multi = v.problem.moveTree[0].length > 2
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>${CSS}
 ${PIECE_CSS}
-body{background:#fff;width:440px}main{padding:14px 18px}.board{max-width:400px}</style></head>
+body{background:#fff;width:${multi ? 860 : 440}px}main{padding:14px 18px}.board{max-width:400px}</style></head>
 <body><main><h3>${esc(v.lesson)} 問${v.order} ${stars(v.problem.difficulty)}</h3>
-${handHtml(state, 'gote')}${boardHtml(state, v.problem.marks)}${handHtml(state, 'sente')}${LEGEND}
+<div class="cards"><div>${handHtml(state, 'gote')}${boardHtml(state, v.problem.marks)}${handHtml(state, 'sente')}</div>${multi ? `<div>${replyBoard(v.problem, 'large')}</div>` : ''}</div>${LEGEND}
 </main></body></html>`
 }
 
@@ -367,7 +418,7 @@ if (!values['no-png']) {
             '--disable-gpu',
             '--hide-scrollbars',
             `--user-data-dir=${join(work, 'profile')}`,
-            '--window-size=440,620',
+            `--window-size=${v.problem.moveTree[0].length > 2 ? 860 : 440},${v.problem.moveTree[0].length > 2 ? 760 : 620}`,
             '--force-device-scale-factor=2',
             `--screenshot=${join(pngDir, `${v.key}.png`)}`,
             `file://${html}`,

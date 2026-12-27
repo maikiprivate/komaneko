@@ -5,7 +5,7 @@
  * - 管理画面の手順ツリーに読み込めるか（deserializeMoveTree → serializeMoveTree）
  * - アプリの判定: レッスン画面と同じ関数（convertProblem / sequence）で問題を進め、
  *   アプリの盤面で指せる手をすべて試して、正解になる手が「指示文どおりの手」とちょうど一致するか。
- *   何手も続く問題（pass・相手の応手）は、相手の手を指した後の局面でも同じことを確かめる。
+ *   2手の問題（自分→相手の応手→自分）は、相手の応手が相手にいちばん良い手かと、応手の後の局面でも同じことを確かめる。
  *   「指示文どおりの手」は生成とは別に、アプリ側のルール（app/lib/shogi の合法手・王手・詰み）で決める
  * - 多数のシードで壊れた問題が出ないか
  */
@@ -300,7 +300,7 @@ function firstOk(s: BoardState, m: SequenceMove, rule: FirstRule): boolean {
   return true
 }
 
-function goalOk(goal: Goal, s: BoardState, m: SequenceMove, gained: number): boolean {
+function goalOk(goal: Goal, s: BoardState, m: SequenceMove): boolean {
   const target = capturedOf(s, m)
   switch (goal.kind) {
     case 'capture-at':
@@ -308,24 +308,43 @@ function goalOk(goal: Goal, s: BoardState, m: SequenceMove, gained: number): boo
     case 'capture-value':
       if (!target || appPieceValues[target.type] < goal.min) return false
       return !goal.safe || !recapturable(s, m)
-    case 'gain':
-      return gained + capturedValue(s, m) >= goal.min
   }
 }
 
 /** 2手の問題の1手目として正しいか */
 function seqFirstOk(meta: SeqMeta, s: BoardState, m: SequenceMove): boolean {
   if (!firstOk(s, m, meta.first)) return false
-  const gained = capturedValue(s, m)
   const s1 = appApply(s, m)
   const reach = (s2: BoardState) =>
-    appLegal(s2, 'sente').some((m2) => goalOk(meta.goal, asTurn(s2, 'sente'), m2, gained))
+    appLegal(s2, 'sente').some((m2) => goalOk(meta.goal, asTurn(s2, 'sente'), m2))
   // 相手が何もしなければゴールに届く（ねらいがある）
   if (!reach(asTurn(s1, 'sente'))) return false
-  if (meta.mode === 'pass') return true
   // 相手がどう応じても、ゴールに届く
   const replies = appLegal(s1, 'gote')
   return replies.length > 0 && replies.every((r) => reach(appApply(asTurn(s1, 'gote'), r, 'gote')))
+}
+
+/**
+ * 相手の応手の点（相手から見て。生成とは別にアプリのルールで数える）:
+ * 応手で取った駒の価値 − その後に先手が次の1手で得られるいちばん大きい得
+ * （詰ませられるなら 1000。取った駒を取り返されるなら、取った駒の価値を引く）
+ */
+function appReplyScore(s1: BoardState, r: SequenceMove): number {
+  const hit = r.type === 'move' ? s1.board[r.to.row][r.to.col] : null
+  const taken = hit?.owner === 'sente' ? appPieceValues[hit.type] : 0
+  const s2 = asTurn(appApply(asTurn(s1, 'gote'), r, 'gote'), 'sente')
+  let best = 0
+  for (const m of appLegal(s2, 'sente')) {
+    const next = appApply(s2, m)
+    if (appIsCheck(next.board, 'gote') && appIsCheckmate(asTurn(next, 'gote'), 'gote')) {
+      return taken - 1000
+    }
+    const gain = capturedValue(s2, m)
+    if (gain === 0) continue
+    const mover = pieceOf(s2, m) ?? 'fu'
+    best = Math.max(best, gain - (recapturable(s2, m) ? appPieceValues[mover] : 0))
+  }
+  return taken - best
 }
 
 /** 指せる手がすべて正解でもよい型（「好きな所へ」。どのレッスンでも1問目だけ） */
@@ -416,18 +435,21 @@ function checkProblem(label: string, p: GeneratedProblem, index: number): string
       continue
     }
     const step = picked.step
-    if (seqMeta.mode === 'pass' && step.type !== 'pass') errors.push(`${label}: pass でない`)
-    if (seqMeta.mode === 'reply' && step.type === 'pass') errors.push(`${label}: 相手が指さない`)
     if (step.type === 'pass') {
-      s = asTurn(s, 'sente')
-    } else {
-      // 相手の手はアプリのルールで指せる手
-      if (!appLegal(s, 'gote').some((r) => movesMatch(r, step))) {
-        errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が合法手でない`)
-      }
-      s = appApply(s, step, 'gote')
+      errors.push(`${label}: 相手がパスする（相手は必ず指す）`)
+      continue
     }
-    const gained = capturedValue(state, m1)
+    // 相手の手はアプリのルールで指せる手で、浅い読みで相手にいちばん良い手
+    const replies = appLegal(asTurn(s, 'gote'), 'gote')
+    if (!replies.some((r) => movesMatch(r, step))) {
+      errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が合法手でない`)
+    }
+    const bestScore = Math.max(...replies.map((r) => appReplyScore(s, r)))
+    if (appReplyScore(s, step) !== bestScore) {
+      errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が相手にいちばん良い手でない`)
+    }
+    if (bestScore >= 0) errors.push(`${label}: 相手がいちばん良く応じると、こちらが得にならない`)
+    s = appApply(asTurn(s, 'gote'), step, 'gote')
     const ui2 = allUiMoves(s)
     const legal2 = appLegal(s, 'sente')
     const active2 = picked.activePathIndices
@@ -437,7 +459,7 @@ function checkProblem(label: string, p: GeneratedProblem, index: number): string
       `${label} 3手目`,
       ui2,
       (m) => matched2(m).length > 0,
-      (m) => legal2.some((l) => movesMatch(m, l)) && goalOk(seqMeta.goal, s, m, gained),
+      (m) => legal2.some((l) => movesMatch(m, l)) && goalOk(seqMeta.goal, s, m),
     )
     if (ui2.every((m) => matched2(m).length > 0)) errors.push(`${label}: 3手目に間違える手がない`)
     if (!ui2.some((m) => matched2(m).length > 0)) errors.push(`${label}: 3手目の正解がない`)
@@ -461,10 +483,6 @@ function playerStates(p: GeneratedProblem): BoardState[] {
     let s = states[0]
     for (const [k, step] of path.slice(0, 2).entries()) {
       const mv = stepMove(step)
-      if (mv === 'pass') {
-        s = asTurn(s, 'sente')
-        continue
-      }
       const parsed = parseSfenMove(mv)
       if (!parsed) throw new Error(mv)
       s = appApply(s, parsed, k === 0 ? 'sente' : 'gote')
