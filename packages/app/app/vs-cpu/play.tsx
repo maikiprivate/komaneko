@@ -7,7 +7,7 @@
 
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { Alert, StyleSheet, View, useWindowDimensions } from 'react-native'
+import { Alert, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { KomanekoComment } from '@/components/KomanekoComment'
@@ -19,6 +19,7 @@ import { Card, PrimaryButton, SecondaryButton, Text, TextButton } from '@/compon
 import { GameResultOverlay } from '@/components/vs-cpu/GameResultOverlay'
 import Colors from '@/constants/Colors'
 import { radius, spacing, typography } from '@/constants/Theme'
+import { useBoardLayout } from '@/hooks/useBoardLayout'
 import { useCpuGame } from '@/hooks/useCpuGame'
 import { getCpuLevel } from '@/lib/cpu/levels'
 import { getDialogueMessage } from '@/lib/dialogue'
@@ -47,7 +48,6 @@ function messageFor(game: GameRecord, playerSide: Player): string | null {
 }
 
 export default function VsCpuPlayScreen() {
-  const { width } = useWindowDimensions()
   const insets = useSafeAreaInsets()
   const params = useLocalSearchParams<{ level?: string; side?: string }>()
   const level = getCpuLevel(params.level)
@@ -55,6 +55,8 @@ export default function VsCpuPlayScreen() {
 
   const g = useCpuGame(level.id, playerSide)
   const { game, boardState } = g
+  // 終局の結果カードでフッターが高くなっても、盤の大きさは変えない
+  const boardLayout = useBoardLayout({ freeze: !!game.result })
 
   // 駒猫のセリフ
   const [message, setMessage] = useState(() => getDialogueMessage('game_start'))
@@ -106,8 +108,7 @@ export default function VsCpuPlayScreen() {
   }
 
   // 盤の大きさ（画面幅から余白を引いて9マス）
-  const cellSize = Math.floor((width - 48) / 9)
-  const boardWidth = cellSize * 9 + 8 + 12
+  const { cellSize, boardWidth } = boardLayout
 
   const { top: topStand, bottom: bottomStand } = getPieceStandOrder(
     boardState.capturedPieces.sente,
@@ -141,27 +142,27 @@ export default function VsCpuPlayScreen() {
           </Text>
         </View>
 
-        <View style={styles.board}>
-          <PieceStand pieces={topStand.pieces} isOpponent label="ねこ" width={boardWidth} />
-          <ShogiBoard
-            board={boardState.board}
-            perspective={playerSide}
-            cellSize={cellSize}
-            onCellPress={g.handleCellPress}
-            selectedPosition={g.selectedPosition}
-            possibleMoves={g.possibleMoves}
-            lastMove={g.lastMove}
-          />
-          <PieceStand
-            pieces={bottomStand.pieces}
-            label="あなた"
-            width={boardWidth}
-            onPiecePress={g.handleCapturedPress}
-            selectedPiece={g.selectedCaptured}
-          />
+        <View style={styles.boardArea} onLayout={boardLayout.onAreaLayout}>
+          <View style={[styles.board, !boardLayout.isReady && styles.hidden]}>
+            <PieceStand pieces={topStand.pieces} isOpponent label="ねこ" width={boardWidth} />
+            <ShogiBoard
+              board={boardState.board}
+              perspective={playerSide}
+              cellSize={cellSize}
+              onCellPress={g.handleCellPress}
+              selectedPosition={g.selectedPosition}
+              possibleMoves={g.possibleMoves}
+              lastMove={g.lastMove}
+            />
+            <PieceStand
+              pieces={bottomStand.pieces}
+              label="あなた"
+              width={boardWidth}
+              onPiecePress={g.handleCapturedPress}
+              selectedPiece={g.selectedCaptured}
+            />
+          </View>
         </View>
-
-        <View style={styles.spacer} />
 
         <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
           {game.result ? (
@@ -307,8 +308,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
   },
-  spacer: {
+  boardArea: {
     flex: 1,
+  },
+  hidden: {
+    opacity: 0,
   },
   footer: {
     paddingHorizontal: spacing.screen,

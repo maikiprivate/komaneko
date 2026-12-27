@@ -8,13 +8,7 @@ import { CloseIcon, HeartIcon } from '@/components/icons/AppIcons'
 import { SegmentedProgress, Text } from '@/components/ui'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  useWindowDimensions,
-} from 'react-native'
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { ExplanationOverlay } from '@/components/ExplanationOverlay'
@@ -26,6 +20,7 @@ import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
+import { useBoardLayout } from '@/hooks/useBoardLayout'
 import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
 import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
@@ -61,7 +56,7 @@ const HEART_COST = 1
 export default function LessonPlayScreen() {
   const { colors, palette } = useTheme()
   const router = useRouter()
-  const { width } = useWindowDimensions()
+  const boardLayout = useBoardLayout()
   const insets = useSafeAreaInsets()
   const { courseId, lessonId, isReview, incorrectIds } = useLocalSearchParams<{
     courseId: string
@@ -312,9 +307,8 @@ export default function LessonPlayScreen() {
   // 視点（レッスンは常に先手視点）
   const perspective: Perspective = 'sente'
 
-  // 画面幅から余白を引いて9マスで割る
-  const cellSize = Math.floor((width - 48) / 9)
-  const boardWidth = cellSize * 9 + 8 + 12
+  // 盤の大きさ（画面の幅と、下のボタンまでの高さから）
+  const { cellSize, boardWidth } = boardLayout
 
   // 視点に応じた駒台の順序
   const { top: topStand, bottom: bottomStand } = getPieceStandOrder(
@@ -364,44 +358,47 @@ export default function LessonPlayScreen() {
           />
         </View>
 
-        {/* 盤面 */}
-        <View style={styles.boardSection}>
-          <View style={styles.content}>
-            <PieceStand
-              pieces={topStand.pieces}
-              isOpponent={topStand.isOpponent}
-              label={topStand.label}
-              width={boardWidth}
-            />
-            <ShogiBoard
-              board={game.board.state.board}
-              perspective={perspective}
-              cellSize={cellSize}
-              onCellPress={game.board.onCellPress}
-              selectedPosition={game.board.selectedPosition}
-              possibleMoves={game.board.possibleMoves}
-              hintHighlight={game.hint.highlight}
-              lastMove={game.board.lastMove ?? game.solutionPlayback.lastMove}
-            />
-            <PieceStand
-              pieces={bottomStand.pieces}
-              isOpponent={bottomStand.isOpponent}
-              label="あなた"
-              width={boardWidth}
-              onPiecePress={game.board.onCapturedPress}
-              selectedPiece={game.board.selectedCaptured}
-              hintPiece={game.hint.highlight?.piece}
+        {/* 盤面（下のボタンまでの領域に収まる大きさ） */}
+        <View style={styles.boardArea} onLayout={boardLayout.onAreaLayout}>
+          <View style={[styles.boardSection, !boardLayout.isReady && styles.hidden]}>
+            <View style={styles.content}>
+              <PieceStand
+                pieces={topStand.pieces}
+                isOpponent={topStand.isOpponent}
+                label={topStand.label}
+                width={boardWidth}
+              />
+              <ShogiBoard
+                board={game.board.state.board}
+                perspective={perspective}
+                cellSize={cellSize}
+                onCellPress={game.board.onCellPress}
+                selectedPosition={game.board.selectedPosition}
+                possibleMoves={game.board.possibleMoves}
+                hintHighlight={game.hint.highlight}
+                lastMove={game.board.lastMove ?? game.solutionPlayback.lastMove}
+              />
+              <PieceStand
+                pieces={bottomStand.pieces}
+                isOpponent={bottomStand.isOpponent}
+                label="あなた"
+                width={boardWidth}
+                onPiecePress={game.board.onCapturedPress}
+                selectedPiece={game.board.selectedCaptured}
+                hintPiece={game.hint.highlight?.piece}
+              />
+            </View>
+
+            {/* フィードバックオーバーレイ */}
+            <FeedbackOverlay type={game.feedback.type} onComplete={game.feedback.onComplete} />
+
+            {/* 成り選択ダイアログ */}
+            <PromotionDialog
+              visible={!!game.promotion.pending}
+              onSelect={game.promotion.onSelect}
             />
           </View>
-
-          {/* フィードバックオーバーレイ */}
-          <FeedbackOverlay type={game.feedback.type} onComplete={game.feedback.onComplete} />
-
-          {/* 成り選択ダイアログ */}
-          <PromotionDialog visible={!!game.promotion.pending} onSelect={game.promotion.onSelect} />
         </View>
-
-        <View style={styles.spacer} />
 
         {/* 解答再生カットイン（画面全体をカバー） */}
         <KomanekoCutIn
@@ -481,8 +478,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
   },
-  spacer: {
+  boardArea: {
     flex: 1,
+  },
+  hidden: {
+    opacity: 0,
   },
   errorContainer: {
     flex: 1,

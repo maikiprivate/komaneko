@@ -16,13 +16,22 @@ interface SpeechBubbleProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   textStyle?: StyleProp<TextStyle>
+  /** 文字の最大行数。超えるときは文字を小さくして収める */
+  maxLines?: number
 }
 
-export function SpeechBubble({ children, style, textStyle }: SpeechBubbleProps) {
+export function SpeechBubble({ children, style, textStyle, maxLines }: SpeechBubbleProps) {
   return (
     <View style={[styles.bubble, style]}>
       {typeof children === 'string' ? (
-        <Text style={[styles.text, textStyle]}>{children}</Text>
+        <Text
+          style={[styles.text, textStyle]}
+          numberOfLines={maxLines}
+          adjustsFontSizeToFit={maxLines !== undefined}
+          minimumFontScale={0.7}
+        >
+          {children}
+        </Text>
       ) : (
         children
       )}
