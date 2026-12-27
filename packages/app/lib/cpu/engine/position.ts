@@ -571,6 +571,38 @@ export class SearchPosition {
     return false
   }
 
+  /**
+   * 打つと相手玉に直接王手になるマスを out に書く（out[マス] のビット 種類 が立つ。並べ替え用）
+   */
+  computeDropChecks(out: Uint8Array) {
+    out.fill(0)
+    const side = this.side
+    const king = this.kingSq[side ^ 1]
+    if (king < 0) return
+    const board = this.board
+    for (let d = 0; d < 8; d++) {
+      const orient = side === SENTE ? 7 - d : d
+      const bit = 1 << orient
+      let s = NB[king * 8 + d]
+      let adjacent = true
+      while (s >= 0 && board[s] === 0) {
+        let mask = 0
+        for (let t = 1; t <= 7; t++) {
+          if (SLIDE_MASK[t] & bit || (adjacent && STEP_MASK[t] & bit)) mask |= 1 << t
+        }
+        out[s] = mask
+        adjacent = false
+        s = NB[s * 8 + d]
+      }
+    }
+    const r = rowOf(king) + (side === SENTE ? 2 : -2)
+    if (r >= 0 && r < 9) {
+      const c = colOf(king)
+      if (c > 0 && board[r * 9 + c - 1] === 0) out[r * 9 + c - 1] |= 1 << KE
+      if (c < 8 && board[r * 9 + c + 1] === 0) out[r * 9 + c + 1] |= 1 << KE
+    }
+  }
+
   /** 指す前に、その手が相手玉に直接王手をかけるか（並べ替え用。開き王手は見ない） */
   givesDirectCheck(m: number): boolean {
     const side = this.side

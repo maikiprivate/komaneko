@@ -1,16 +1,16 @@
 /**
  * CPU の強さの段階
  *
- * どの段も同じ探索（engine/search.ts）を使い、次の4つで強さを変える。
+ * どの段も同じ探索（engine/search.ts）を使い、次のもので強さを変える。
  * - 読む深さ・読む局面の数（端末の速さで強さが変わらないよう、局面の数で区切る）
  * - 静止探索の手数（駒の取り合いをどこまで読むか）
- * - 気まぐれ（温度）: 最善手からの点数の差に応じた重み付きの乱択。重みは exp(-(最善 - 点数) / 温度)
- * - 候補の幅（margin）: 最善からこの点数より悪い手は選ばない
+ * - 気まぐれ（温度・候補の幅 margin）: 最善手からの点数の差に応じた重み付きの乱択。
+ *   重みは exp(-(最善 - 点数) / 温度)。根で margin までの手の正確な点数を出すので、margin が広いほど読みは浅くなる。
+ *   下の2段で使う（Stockfish の Skill Level と同じ考え方）
+ * - 評価のゆらぎ（noise）: 読みは最善手だけに絞り（深く読める）、局面の評価に小さなゆらぎを足す。
+ *   駒損や詰みは見落とさないが、形の良し悪しの判断が少し甘くなる。上の3段で使う
  *
- * 弱い段は、点数の差が小さい手ほど選ばれやすいので「ときどき少し損な手を指す」自然な弱さになる。
- * 大きく損な手（駒をタダで取られる手）は重みがとても小さいので、めったに選ばない。
- * Stockfish の Skill Level（候補手から重み付きで選ぶ）や Lichess の段（深さを浅くする）と同じ考え方。
- *
+ * 局面の数の上限は、Expo Go（JIT なし）のシミュレータで1秒あたり約4万局面読めることから決めている。
  * 実際の手の選び方は chooseMove.ts。
  */
 
@@ -36,8 +36,10 @@ export interface CpuLevel {
    * 重み付きの乱択の温度（歩 = 90 の点数に対して）。大きいほど気まぐれ。0 なら最善手
    */
   temperature: number
-  /** 最善からこの点数より悪い手は選ばない */
+  /** 最善からこの点数より悪い手は選ばない（0 なら最善手だけを読む。広いほど読みが浅くなる） */
   margin: number
+  /** 評価に足すゆらぎの幅（毎局すこし違う手を指すため。強い段用） */
+  noise: number
 }
 
 export const CPU_LEVELS: readonly CpuLevel[] = [
@@ -53,55 +55,59 @@ export const CPU_LEVELS: readonly CpuLevel[] = [
     timeMs: 300,
     temperature: 300,
     margin: 1000,
+    noise: 0,
   },
   {
     id: 'yasashii',
     label: 'やさしい',
     description: 'ルールが分かってきた人向けにゃ。駒をタダで取られないように気をつけるにゃ',
     stars: 2,
-    maxDepth: 1,
-    maxNodes: 30_000,
+    maxDepth: 2,
+    maxNodes: 20_000,
     qsearchDepth: 6,
-    timeMs: 400,
-    temperature: 90,
-    margin: 400,
+    timeMs: 800,
+    temperature: 35,
+    margin: 150,
+    noise: 0,
   },
   {
     id: 'futsuu',
     label: 'ふつう',
-    description: '何局か指したことがある人向けにゃ。相手の手も読んで、王手や詰みにも気づくにゃ',
+    description: '将棋を覚えたての大人向けにゃ。数手先まで読んで、王手や詰みにも気づくにゃ',
     stars: 3,
-    maxDepth: 2,
+    maxDepth: 4,
     maxNodes: 20_000,
     qsearchDepth: 8,
-    timeMs: 600,
-    temperature: 45,
-    margin: 250,
+    timeMs: 1000,
+    temperature: 0,
+    margin: 0,
+    noise: 40,
   },
   {
     id: 'tsuyome',
     label: 'つよい',
-    description: '将棋になれてきた人向けにゃ。3〜4手先まで読むにゃ。本気でいくにゃ',
+    description: '将棋になれてきた人向けにゃ。先の先まで読むにゃ。本気でいくにゃ',
     stars: 4,
-    maxDepth: 4,
-    maxNodes: 40_000,
+    maxDepth: 12,
+    maxNodes: 35_000,
     qsearchDepth: 10,
-    timeMs: 900,
-    temperature: 10,
-    margin: 50,
+    timeMs: 1500,
+    temperature: 0,
+    margin: 0,
+    noise: 25,
   },
   {
     id: 'honki',
     label: 'ほんき',
-    description: '将棋を知っている大人向けにゃ。考える時間いっぱいまで深く読むにゃ。手加減なしにゃ',
+    description: '級位者向けにゃ。考える時間いっぱいまで深く読むにゃ。手加減なしにゃ',
     stars: 5,
-    maxDepth: 12,
-    maxNodes: 90_000,
+    maxDepth: 16,
+    maxNodes: 80_000,
     qsearchDepth: 10,
-    timeMs: 1000,
-    // 毎回同じ将棋にならないよう、ほぼ同じ点数の手からだけ選ぶ
-    temperature: 4,
-    margin: 12,
+    timeMs: 2000,
+    temperature: 0,
+    margin: 0,
+    noise: 6,
   },
 ]
 

@@ -31,6 +31,11 @@ export const MATE_BOUND = MATE - 1000
 const INF = 32000
 
 const MAX_PLY = 64
+/** 深さごとの、読む静かな手の数の上限（深さ1〜3） */
+const LMP_LIMIT = [0, 8, 14, 24]
+// 評価のキャッシュ
+const EVAL_BITS = 16
+const EVAL_MASK = (1 << EVAL_BITS) - 1
 const MAX_QPLY = 10
 
 // 置換表
@@ -62,6 +67,12 @@ export interface SearchLimits {
   qsearchDepth: number
   /** 読む局面の数の上限（端末の速さで強さが変わらないように、時間より先にこちらで区切る） */
   maxNodes: number
+  /**
+   * 評価に足す小さなゆらぎの幅（0 なら足さない）。局面と noiseSeed で決まるので、同じ読みの中では一定。
+   * 根の margin を広げずに、毎局すこし違う手を指すため
+   */
+  noise?: number
+  noiseSeed?: number
   /** 根で選ばない手（千日手の連続王手で負けになる手など） */
   excluded?: number[]
   /** 同じ局面に戻ったら引き分けとみなす局面（対局の今までの局面のハッシュ lo） */
@@ -96,7 +107,12 @@ export class Searcher {
   private nodes = 0
   private deadline = Number.POSITIVE_INFINITY
   private now: () => number = Date.now
+  private evalKey = new Int32Array(1 << EVAL_BITS)
+  private evalCheck = new Int32Array(1 << EVAL_BITS)
+  private evalValue = new Int32Array(1 << EVAL_BITS)
   private qsearchLimit = MAX_QPLY
+  private noise = 0
+  private noiseSeed = 0
   private nodeLimit = Number.POSITIVE_INFINITY
   private rootDepth = 1
 
@@ -132,6 +148,8 @@ export class Searcher {
     const start = this.now()
     this.deadline = start + limits.hardTimeMs
     this.qsearchLimit = Math.min(MAX_QPLY, limits.qsearchDepth)
+    this.noise = limits.noise ?? 0
+    this.noiseSeed = limits.noiseSeed ?? 0
     this.nodeLimit = limits.maxNodes
     this.nodes = 0
     this.killers.fill(0)
@@ -219,6 +237,22 @@ export class Searcher {
     return { depth: completedDepth, rootMoves: completed, nodes: this.nodes }
   }
 
+  /** 評価（同じ局面は覚えておいたものを使う） */
+  private evaluateCached(): number {
+    const pos = this.pos
+    const i = pos.hashLo & EVAL_MASK
+    if (this.evalKey[i] === pos.hashLo && this.evalCheck[i] === pos.hashHi) return this.evalValue[i]
+    let v = evaluatePosition(pos)
+    if (this.noise > 0) {
+      const h = Math.imul(pos.hashLo ^ this.noiseSeed, 0x9e3779b1) >>> 0
+      v += (h % (2 * this.noise + 1)) - this.noise
+    }
+    this.evalKey[i] = pos.hashLo
+    this.evalCheck[i] = pos.hashHi
+    this.evalValue[i] = v
+    return v
+  }
+
   private checkTime() {
     if (++this.nodes > this.nodeLimit) throw new Aborted()
     if ((this.nodes & 1023) === 0 && this.now() > this.deadline) throw new Aborted()
@@ -252,14 +286,26 @@ export class Searcher {
     if (s > 0) return s
     if (m === this.killers[ply * 2]) return 400_000
     if (m === this.killers[ply * 2 + 1]) return 390_000
-    if (pos.givesDirectCheck(m)) return 300_000
+    if (from >= DROP_BASE) {
+      if ((this.dropChecks[to] >> (from - DROP_BASE + 1)) & 1) return 300_000
+    } else if (pos.givesDirectCheck(m)) return 300_000
     const piece =
       from >= DROP_BASE ? from - DROP_BASE + 1 + (pos.side ? GOTE_BIT : 0) : pos.board[from]
     return this.historyTable[piece * 81 + to]
   }
 
-  private sortMoves(moves: Int32Array, n: number, ttMove: number, ply: number, scores: Int32Array) {
-    for (let i = 0; i < n; i++) scores[i] = this.orderScore(moves[i], ttMove, ply)
+  private dropChecks = new Uint8Array(81)
+
+  private sortMoves(
+    moves: Int32Array,
+    n: number,
+    ttMove: number,
+    ply: number,
+    scores: Int32Array,
+    start = 0,
+  ) {
+    this.pos.computeDropChecks(this.dropChecks)
+    for (let i = start; i < n; i++) scores[i] = this.orderScore(moves[i], ttMove, ply)
   }
 
   /** i 番目以降でいちばん点数の高い手を i 番目に持ってくる */
@@ -310,13 +356,18 @@ export class Searcher {
     }
 
     const pvNode = beta - alpha > 1
-    // 静的評価はヌルムーブと深さ1の枝刈りにだけ使う
+    // 静的評価は PV 以外の枝刈り（静的な見切り・ヌルムーブ・見込みのない手の省略）に使う
     let staticEval = 0
-    const needEval = !pvNode && !inCheck && (depth === 1 || (allowNull && depth >= 3))
-    if (needEval) staticEval = evaluatePosition(pos)
+    const canPrune = !pvNode && !inCheck
+    if (canPrune) staticEval = this.evaluateCached()
+
+    // 静的な見切り: 浅い深さで、いまの評価が beta を十分に上回るなら読まない
+    if (canPrune && depth <= 3 && beta < MATE_BOUND && staticEval - 110 * depth >= beta) {
+      return staticEval
+    }
 
     // ヌルムーブ: 手番をパスしても beta を超えるなら、ここは読まなくてよい
-    if (needEval && depth >= 3 && staticEval >= beta) {
+    if (canPrune && allowNull && depth >= 3 && staticEval >= beta) {
       const r = depth >= 6 ? 3 : 2
       pos.doNullMove()
       this.pathHash[ply] = pos.hashLo
@@ -328,29 +379,52 @@ export class Searcher {
     const moves = this.moveBuf[ply]
     const scores = this.scoreBuf[ply]
     const n = pos.generate(moves)
-    this.sortMoves(moves, n, ttMove, ply, scores)
+    // 置換表の手があれば、ほかの手に点数を付ける前にまず読む（それで打ち切れることが多い）
+    let first = 0
+    if (ttMove) {
+      for (let i = 0; i < n; i++) {
+        if (moves[i] === ttMove) {
+          moves[i] = moves[0]
+          moves[0] = ttMove
+          first = 1
+          break
+        }
+      }
+    }
+    let sorted = false
 
-    const futile = needEval && depth === 1 && staticEval + 250 <= alpha
+    // 深さ1〜2で、静かな手を指しても alpha に届きそうにない
+    const futile = canPrune && depth <= 2 && staticEval + 200 * depth <= alpha
+    // 深さ1〜3で、静かな手をこれより多く読んだら残りは読まない（後ろの手ほど良くないことが多い）
+    const quietLimit = canPrune && depth <= 3 ? LMP_LIMIT[depth] : 1 << 30
+    let quietCount = 0
     let best = -INF
     let bestMove = 0
     let legal = 0
     const alphaOrig = alpha
     for (let i = 0; i < n; i++) {
-      this.pickNext(moves, scores, i, n)
+      if (i >= first) {
+        if (!sorted) {
+          this.sortMoves(moves, n, ttMove, ply, scores, first)
+          sorted = true
+        }
+        this.pickNext(moves, scores, i, n)
+      }
       const m = moves[i]
       const isCapture = pos.board[moveTo(m)] !== 0 && moveFrom(m) < DROP_BASE
       const quiet = !isCapture && !movePromote(m)
+      if (quiet && legal > 0 && m !== ttMove) {
+        const killer = m === this.killers[ply * 2] || m === this.killers[ply * 2 + 1]
+        if ((futile || quietCount >= quietLimit) && !killer && !pos.givesDirectCheck(m)) continue
+      }
       pos.doMove(m)
       if (!pos.wasLegal(m, this.scratch)) {
         pos.undoMove(m)
         continue
       }
       legal++
+      if (quiet) quietCount++
       const givesCheck = pos.inCheck()
-      if (futile && quiet && !givesCheck && legal > 1) {
-        pos.undoMove(m)
-        continue
-      }
       this.pathHash[ply] = pos.hashLo
       let score: number
       if (legal === 1) {
@@ -359,8 +433,9 @@ export class Searcher {
         // 後ろのほうの静かな手は浅く読む
         let reduction = 0
         if (depth >= 3 && quiet && !givesCheck && !inCheck && legal > 3) {
-          reduction = legal > 12 ? 2 : 1
+          reduction = 1 + (legal > 10 ? 1 : 0) + (legal > 24 && depth >= 6 ? 1 : 0)
           if (pvNode) reduction--
+          if (reduction > depth - 2) reduction = depth - 2
         }
         score = -this.negamax(depth - 1 - reduction, -alpha - 1, -alpha, ply + 1, true)
         if (score > alpha && reduction > 0) {
@@ -451,7 +526,7 @@ export class Searcher {
       return best
     }
 
-    const standPat = evaluatePosition(pos)
+    const standPat = this.evaluateCached()
     if (qply >= this.qsearchLimit) return standPat
     if (standPat >= beta) return standPat
     if (standPat > alpha) alpha = standPat
@@ -470,6 +545,16 @@ export class Searcher {
         gain += CAPTURE_GAIN[PROMOTE[t]] - CAPTURE_GAIN[t]
       }
       if ((victim & 15) !== OU && standPat + gain + 150 <= alpha) continue
+      // 安い駒を高い駒で取って、取り返される手は読まない（駒の取り合いで損）
+      if (victim && !movePromote(m)) {
+        const attacker = pos.board[moveFrom(m)] & 15
+        if (
+          CAPTURE_GAIN[attacker] > CAPTURE_GAIN[victim & 15] + 50 &&
+          pos.isAttacked(moveTo(m), pos.side ^ 1)
+        ) {
+          continue
+        }
+      }
       pos.doMove(m)
       if (!pos.wasLegal(m, this.scratch)) {
         pos.undoMove(m)

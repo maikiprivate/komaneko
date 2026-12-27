@@ -5,7 +5,7 @@ import { getAllLegalMoves, isCheck } from '../../shogi/rules'
 import { parseSfen } from '../../shogi/sfen'
 import type { BoardState, Move } from '../../shogi/types'
 import { createSeededRng } from '../chooseMove'
-import { MAX_MOVES, SearchPosition, encodeMove } from './position'
+import { MAX_MOVES, SearchPosition, dropType, encodeMove, isDrop, moveTo } from './position'
 import { Searcher } from './search'
 
 const moveKey = (m: Move) =>
@@ -105,6 +105,25 @@ describe('探索用の局面', () => {
         pos.undoMove(m)
         // 直接の王手なら必ず王手（開き王手は direct では見ないので逆は成り立たない）
         if (direct) expect(check).toBe(true)
+      }
+    }
+  })
+
+  it('打つと王手になるマスの表が、打ったあとの王手と同じ', () => {
+    const buf = new Int32Array(MAX_MOVES)
+    const checks = new Uint8Array(81)
+    for (const state of positions.slice(0, 100)) {
+      const pos = SearchPosition.fromBoardState(state)
+      pos.computeDropChecks(checks)
+      const n = pos.generate(buf)
+      for (let i = 0; i < n; i++) {
+        const m = buf[i]
+        if (!isDrop(m)) continue
+        const predicted = ((checks[moveTo(m)] >> dropType(m)) & 1) === 1
+        pos.doMove(m)
+        const check = pos.inCheck()
+        pos.undoMove(m)
+        expect(predicted).toBe(check)
       }
     }
   })

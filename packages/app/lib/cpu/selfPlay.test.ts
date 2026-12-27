@@ -11,9 +11,9 @@ import { CPU_LEVELS } from './levels'
 import { matchUp, playCpuGame } from './selfPlay'
 
 describe('CPU 同士の対局', () => {
-  it('ひとつ上の段は、ひとつ下の段に勝ち越す（各2局）', () => {
+  it('ひとつ上の段は、ひとつ下の段に勝ち越す（各4局）', () => {
     for (let i = 1; i < CPU_LEVELS.length; i++) {
-      const r = matchUp(CPU_LEVELS[i].id, CPU_LEVELS[i - 1].id, 2, 1000 * i)
+      const r = matchUp(CPU_LEVELS[i].id, CPU_LEVELS[i - 1].id, 4, 1000 * i)
       expect(r.wins).toBeGreaterThan(r.losses)
     }
   }, 120_000)

@@ -51,7 +51,7 @@ export const BOARD_VALUE = new Int32Array([
 ])
 
 /** 持ち駒の価値（種類 1〜7） */
-export const HAND_VALUE = new Int32Array([0, 100, 340, 440, 540, 590, 920, 1080, 0])
+export const HAND_VALUE = new Int32Array([0, 100, 340, 440, 540, 590, 960, 1130, 0])
 
 /** 取ったときの損得（相手の盤上の駒がなくなり、こちらの持ち駒が増える） */
 export const CAPTURE_GAIN = new Int32Array(15)
@@ -139,19 +139,43 @@ function kingSafety(pos: SearchPosition, side: number): number {
   let handThreat = 0
   const hb = enemy * 8
   for (let t = 1; t <= 7; t++) handThreat += pos.hands[hb + t] * HAND_THREAT[t]
-  const shield = Math.min(guards, MAX_GUARDS)
-  handThreat = ((handThreat * (5 - shield)) / 5) | 0
+  const guardCount = Math.min(guards, MAX_GUARDS)
+  handThreat = ((handThreat * (5 - guardCount)) / 5) | 0
 
   const rel = side === SENTE ? 8 - kr : kr // 自陣の一番下から何段上か
   const rankPenalty = Math.max(0, rel - 2) * KING_RANK_PENALTY
+  // 囲い: 玉が自陣の下2段で、真ん中から2筋以上よっていると良い（居玉は少し悪い）
+  const fromCenter = kc > 4 ? kc - 4 : 4 - kc
+  let castle = 0
+  if (rel <= 1) {
+    if (fromCenter >= 2) castle = 30 + (fromCenter - 2) * 10
+    else if (fromCenter === 0 && rel === 0) castle = -15
+  }
+  // 玉の前（1〜2段上）の自分の歩
+  let shield = 0
+  const fwd = side === SENTE ? -1 : 1
+  for (let dc = -1; dc <= 1; dc++) {
+    const c = kc + dc
+    if (c < 0 || c > 8) continue
+    for (let k = 1; k <= 2; k++) {
+      const r = kr + fwd * k
+      if (r < 0 || r > 8) continue
+      if (board[r * 9 + c] === (FU | sideBit)) {
+        shield += 10
+        break
+      }
+    }
+  }
 
   return (
-    shield * GUARD_ADJACENT +
+    guardCount * GUARD_ADJACENT +
     Math.min(nearGuards, 2) * GUARD_NEAR -
     attacked * ATTACKED_NEIGHBOR * (1 + (attacked > 2 ? 1 : 0)) -
     pressure -
     handThreat -
-    rankPenalty
+    rankPenalty +
+    castle +
+    shield
   )
 }
 
@@ -167,16 +191,27 @@ function materialAndActivity(pos: SearchPosition): number {
     const gote = (p & GOTE_BIT) !== 0
     let v = BOARD_VALUE[t]
     const rel = gote ? rowOf(sq) : 8 - rowOf(sq) // 自陣の一番下から何段上か
+    const col = colOf(sq)
+    const edge = col === 0 || col === 8
     switch (t) {
       case FU:
         // 五段目より先の歩は少し良い（と金になりやすい）
         if (rel >= 4) v += (rel - 3) * 6
         break
+      case KY:
+        // 序盤に香を上がっても働かない（9八香・1八香など）
+        if (edge && rel >= 1 && rel <= 4) v -= 25
+        break
       case GI:
         if (rel >= 2 && rel <= 5) v += 8
         break
+      case KI:
+        // 金は守りの駒。前に出すぎると玉が薄くなる
+        if (rel >= 3) v -= (rel - 2) * 15
+        break
       case KE:
-        // 跳ねすぎた桂は取られやすい
+        // 3七桂・7七桂のように一つ跳ねた桂は良い。跳ねすぎた桂は取られやすい
+        if (rel === 2) v += 8
         if (rel >= 6) v -= 30
         break
       case KA:
@@ -184,6 +219,10 @@ function materialAndActivity(pos: SearchPosition): number {
         v += sliderMobility(pos, sq, DIAG_DIRS) * MOBILITY
         break
       case HI:
+        v += sliderMobility(pos, sq, ORTHO_DIRS) * MOBILITY
+        // 自陣の真ん中あたりに浮いた飛車は目標になりやすい
+        if (rel >= 2 && rel <= 4) v -= 15
+        break
       case RY:
         v += sliderMobility(pos, sq, ORTHO_DIRS) * MOBILITY
         break

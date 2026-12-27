@@ -114,7 +114,9 @@ function prepare(state: BoardState, level: CpuLevel, options: ChooseMoveOptions)
     maxNodes: level.maxNodes,
     qsearchDepth: level.qsearchDepth,
     margin: level.margin,
-    softTimeMs: timeMs * 0.4,
+    noise: level.noise,
+    noiseSeed: Math.floor((options.rng ?? Math.random)() * 0x7fffffff),
+    softTimeMs: timeMs * 0.5,
     hardTimeMs: timeMs,
     history,
     excluded,
@@ -184,6 +186,7 @@ export async function chooseMoveAsync(
 
   await yieldToUi()
   if (isCancelled()) return null
+  const started = now()
   const prepared = prepare(state, level, options)
   let sliceStart = now()
   let step = prepared.steps.next()
@@ -195,5 +198,16 @@ export async function chooseMoveAsync(
     }
     step = prepared.steps.next()
   }
-  return finish(prepared, step.value, level, options.rng ?? Math.random).move
+  const result = finish(prepared, step.value, level, options.rng ?? Math.random)
+  logThink(level, result, now() - started)
+  return result.move
+}
+
+/** 開発中だけ、読んだ深さ・局面の数・時間をログに出す（端末での読みの深さの確かめ用） */
+function logThink(level: CpuLevel, result: ThinkResult, ms: number) {
+  if (typeof __DEV__ !== 'undefined' && __DEV__) {
+    console.log(
+      `[cpu] ${level.id} depth ${result.depth} nodes ${result.nodes} ${ms}ms score ${result.score}`,
+    )
+  }
 }

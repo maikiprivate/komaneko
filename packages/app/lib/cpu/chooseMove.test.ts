@@ -38,10 +38,13 @@ describe('強さの段階', () => {
       if (i > 0) {
         const lower = CPU_LEVELS[i - 1]
         expect(level.maxDepth).toBeGreaterThanOrEqual(lower.maxDepth)
-        expect(level.temperature).toBeLessThan(lower.temperature)
+        expect(level.temperature).toBeLessThanOrEqual(lower.temperature)
+        expect(level.maxNodes + level.maxDepth * 1000).toBeGreaterThan(
+          lower.maxNodes + lower.maxDepth * 1000 - 1,
+        )
       }
-      // 遅い端末でも1手は1秒くらいまで
-      expect(level.timeMs).toBeLessThanOrEqual(1000)
+      // 遅い端末でも1手は2秒くらいまで
+      expect(level.timeMs).toBeLessThanOrEqual(2000)
     })
   })
 
