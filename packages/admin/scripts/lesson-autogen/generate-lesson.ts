@@ -10,7 +10,7 @@
  *   <out>/kin-lesson.md         … 盤面図・指示文・正解手のレポート
  *   <out>/advanced-lesson.json  … 「手筋と囲い」（手筋3レッスン・囲い2レッスン）
  *   <out>/advanced-lesson.md
- *   <out>/minimum-course.json   … 最小コース「駒の動かし方」（14レッスン・49問）
+ *   <out>/minimum-course.json   … 最小コース「駒の動かし方」（15レッスン・88問）
  *   <out>/minimum-course.md
  */
 

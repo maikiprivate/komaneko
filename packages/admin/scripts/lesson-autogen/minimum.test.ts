@@ -3,8 +3,9 @@
  *
  * - 取り込みスキーマ・管理画面の問題作成スキーマ・合法手の再生（validateExport）
  * - 管理画面の手順ツリーに読み込めるか（deserializeMoveTree → serializeMoveTree）
- * - アプリの判定: アプリの盤面で指せる手をすべて列挙し、アプリの判定（parseSfenMove / movesMatch）で
- *   正解になる手が「指示文どおりの手」とちょうど一致するか。
+ * - アプリの判定: レッスン画面と同じ関数（convertProblem / sequence）で問題を進め、
+ *   アプリの盤面で指せる手をすべて試して、正解になる手が「指示文どおりの手」とちょうど一致するか。
+ *   何手も続く問題（pass・相手の応手）は、相手の手を指した後の局面でも同じことを確かめる。
  *   「指示文どおりの手」は生成とは別に、アプリ側のルール（app/lib/shogi の合法手・王手・詰み）で決める
  * - 多数のシードで壊れた問題が出ないか
  */
@@ -12,7 +13,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import type { SequenceMove } from '../../../app/mocks/lessonData'
+import type { SequenceMove, SequenceProblem } from '../../../app/mocks/lessonData'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
 import { applyMove } from '../../src/lib/shogi/moveGenerator'
 import { parseSfen } from '../../src/lib/shogi/sfen'
@@ -32,14 +33,38 @@ import {
   movesMatch,
   parseSfenMove,
 } from './appLogic'
-import { type GeneratedProblem, type LessonFullExport, generateCourse } from './generator'
+import {
+  appConvertProblem,
+  appGetStepInstruction,
+  appIsSequenceComplete,
+  appMatchPlayerMove,
+  appPickOpponentStep,
+} from './appSequence'
+import {
+  type GeneratedLesson,
+  type GeneratedProblem,
+  type LessonFullExport,
+  generateCourse,
+  stepMove,
+} from './generator'
 import { MATE3_SOURCES, deriveMate1, matingMoves } from './patterns/mate'
 import { minimumCourse } from './patterns/minimum'
+import type { FirstRule, Goal, SeqMeta } from './patterns/seq'
 import { createRng } from './rng'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const generate = (seed: number) => generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
+
+/** 生成を1シード1回にする（同じシードを何度も使うテストがあるため） */
+const cache = new Map<number, ReturnType<typeof generate>>()
+const generated = (seed: number) => {
+  const hit = cache.get(seed)
+  if (hit) return hit
+  const g = generate(seed)
+  cache.set(seed, g)
+  return g
+}
 
 // =============================================================================
 // アプリの操作をまねる
@@ -69,20 +94,49 @@ function allUiMoves(state: BoardState): SequenceMove[] {
   return moves
 }
 
-function appApply(state: BoardState, move: SequenceMove): BoardState {
-  if (move.type === 'drop' && move.piece) return appMakeDrop(state, move.piece, move.to, 'sente')
+/** アプリの盤面で手を指す（レッスン画面と同じ makeMove / makeDrop） */
+function appApply(
+  state: BoardState,
+  move: SequenceMove,
+  player: 'sente' | 'gote' = 'sente',
+): BoardState {
+  if (move.type === 'drop' && move.piece) return appMakeDrop(state, move.piece, move.to, player)
   if (move.type === 'move' && move.from) {
     return appMakeMove(state, move.from, move.to, move.promote ?? false)
   }
   throw new Error('不正な手')
 }
 
-/** アプリの判定（useLessonGame）: moveTree のどれかの1手目と一致すれば正解 */
-function judgedCorrect(moveTree: string[][], move: SequenceMove): boolean {
-  return moveTree.some((seq) => {
-    const first = parseSfenMove(seq[0])
-    return first !== null && movesMatch(move, first)
+const asTurn = (s: BoardState, turn: 'sente' | 'gote'): BoardState => ({ ...s, turn })
+
+function toSequenceMove(m: {
+  type: string
+  from?: Position
+  to: Position
+  promote?: boolean
+  piece?: PieceType
+}): SequenceMove {
+  return m.type === 'drop'
+    ? { type: 'drop', to: m.to, piece: m.piece }
+    : { type: 'move', from: m.from, to: m.to, ...(m.promote && { promote: true }) }
+}
+
+/** アプリのルールでの合法手 */
+const appLegal = (state: BoardState, player: 'sente' | 'gote'): SequenceMove[] =>
+  appGetAllLegalMoves(asTurn(state, player), player).map(toSequenceMove)
+
+/** 生成した問題を、アプリが API から受け取る形にしてレッスン画面の問題に変換する */
+function toAppProblem(p: GeneratedProblem): SequenceProblem {
+  const problem = appConvertProblem({
+    id: 'test',
+    sfen: p.sfen,
+    playerTurn: 'black',
+    moveTree: JSON.parse(JSON.stringify(p.moveTree)),
+    instruction: p.instruction,
+    explanation: p.explanation,
   })
+  if (!problem) throw new Error('アプリで問題に変換できない')
+  return problem
 }
 
 // =============================================================================
@@ -101,8 +155,18 @@ const capturedOf = (s: BoardState, m: SequenceMove) => {
   const p = m.type === 'move' ? s.board[m.to.row][m.to.col] : null
   return p?.owner === 'gote' ? p : null
 }
+const capturedValue = (s: BoardState, m: SequenceMove) => {
+  const p = capturedOf(s, m)
+  return p ? appPieceValues[p.type] : 0
+}
 const delta = (m: SequenceMove) =>
   m.from ? { dr: m.to.row - m.from.row, dc: m.to.col - m.from.col } : null
+const samePos = (a: Position, b: Position) => a.row === b.row && a.col === b.col
+
+/** 指した後、相手がそのマスの駒を取り返せるか */
+function recapturable(s: BoardState, m: SequenceMove): boolean {
+  return appLegal(appApply(s, m), 'gote').some((r) => samePos(r.to, m.to))
+}
 
 /** 指した後、その駒が相手の駒をねらっているか（次に取れるか） */
 function attacksEnemyAfter(s: BoardState, m: SequenceMove): boolean {
@@ -133,6 +197,10 @@ const towardInstruction = (m: SequenceMove, c: Ctx) => {
   return d !== null && d.dr === want.dr && d.dc === want.dc
 }
 const givesCheck = (m: SequenceMove, c: Ctx) => appIsCheck(appApply(c.state, m).board, 'gote')
+const mates = (m: SequenceMove, c: Ctx) => {
+  const next = appApply(c.state, m)
+  return appIsCheck(next.board, 'gote') && appIsCheckmate(next, 'gote')
+}
 
 /** 型ごとの「指示文どおりの手」（合法手であることは別に確かめる） */
 const INTENDED: Record<string, (m: SequenceMove, c: Ctx) => boolean> = {
@@ -194,58 +262,242 @@ const INTENDED: Record<string, (m: SequenceMove, c: Ctx) => boolean> = {
   'nifu-target': (m, c) => m.type === 'drop' && m.piece === 'fu' && attacksEnemyAfter(c.state, m),
   uchifuzume: (m, c) => m.type === 'drop' && givesCheck(m, c),
   ikidokoro: movesPiece('kei'),
-  'mate1-from-mate3': (m, c) => appIsCheckmate(appApply(c.state, m), 'gote'),
+  'ikidokoro-kyo': (m, c) => movesPiece('kyo')(m, c) && captures(m, c) && m.to.row === 0,
 }
 
-/** 指せる手がすべて正解でもよい型（「好きな所へ」） */
-const FREE = new Set(['fu-free', 'kei-free', 'gin-free', 'kin-free-basic', 'ou-free', 'utsu-free'])
+/** meta に書かれた問題の意図（1手の型）を、アプリのルールで判定する */
+const BY_META: Record<string, (m: SequenceMove, c: Ctx, meta: Record<string, unknown>) => boolean> =
+  {
+    capture: captures,
+    'best-capture': (m, c) =>
+      captures(m, c) &&
+      capturedValue(c.state, m) === Math.max(...c.legal.map((x) => capturedValue(c.state, x))),
+    'safe-capture': (m, c) => captures(m, c) && !recapturable(c.state, m),
+    'best-safe-capture': (m, c) => {
+      if (!captures(m, c) || recapturable(c.state, m)) return false
+      const safe = c.legal.filter((x) => captures(x, c) && !recapturable(c.state, x))
+      return capturedValue(c.state, m) === Math.max(...safe.map((x) => capturedValue(c.state, x)))
+    },
+    'drop-aim': (m, c, meta) => {
+      const piece = meta.piece as PieceType
+      if (m.type !== 'drop' || m.piece !== piece) return false
+      const next = appApply(c.state, m)
+      const target = meta.target as Position
+      const aims = appGetPossibleMoves(next.board, m.to, { type: piece, owner: 'sente' }).some(
+        (p: Position) => samePos(p, target),
+      )
+      return aims && !recapturable(c.state, m)
+    },
+    mate: mates,
+  }
 
-function toSequenceMove(m: {
-  type: string
-  from?: Position
-  to: Position
-  promote?: boolean
-  piece?: PieceType
-}): SequenceMove {
-  return m.type === 'drop'
-    ? { type: 'drop', to: m.to, piece: m.piece }
-    : { type: 'move', from: m.from, to: m.to, ...(m.promote && { promote: true }) }
+// --- 2手の型（seq.ts）。ゴールと1手目の条件を、アプリのルールで読み直す ---
+
+function firstOk(s: BoardState, m: SequenceMove, rule: FirstRule): boolean {
+  if (rule.from && !(m.type === 'move' && m.from && samePos(m.from, rule.from))) return false
+  if (rule.drop && !(m.type === 'drop' && m.piece === rule.drop)) return false
+  if (rule.check && !appIsCheck(appApply(s, m).board, 'gote')) return false
+  return true
 }
 
-/** 1問を確かめる。問題があればその説明を返す */
-function checkProblem(label: string, p: GeneratedProblem): string[] {
+function goalOk(goal: Goal, s: BoardState, m: SequenceMove, gained: number): boolean {
+  const target = capturedOf(s, m)
+  switch (goal.kind) {
+    case 'capture-at':
+      return target !== null && samePos(m.to, goal.pos)
+    case 'capture-value':
+      if (!target || appPieceValues[target.type] < goal.min) return false
+      return !goal.safe || !recapturable(s, m)
+    case 'gain':
+      return gained + capturedValue(s, m) >= goal.min
+  }
+}
+
+/** 2手の問題の1手目として正しいか */
+function seqFirstOk(meta: SeqMeta, s: BoardState, m: SequenceMove): boolean {
+  if (!firstOk(s, m, meta.first)) return false
+  const gained = capturedValue(s, m)
+  const s1 = appApply(s, m)
+  const reach = (s2: BoardState) =>
+    appLegal(s2, 'sente').some((m2) => goalOk(meta.goal, asTurn(s2, 'sente'), m2, gained))
+  // 相手が何もしなければゴールに届く（ねらいがある）
+  if (!reach(asTurn(s1, 'sente'))) return false
+  if (meta.mode === 'pass') return true
+  // 相手がどう応じても、ゴールに届く
+  const replies = appLegal(s1, 'gote')
+  return replies.length > 0 && replies.every((r) => reach(appApply(asTurn(s1, 'gote'), r, 'gote')))
+}
+
+/** 指せる手がすべて正解でもよい型（「好きな所へ」。どのレッスンでも1問目だけ） */
+const FREE = new Set([
+  'fu-free',
+  'kei-free',
+  'gin-free',
+  'kin-free-basic',
+  'ou-free',
+  'utsu-free',
+  'nifu-all',
+])
+
+/** 判定の食いちがいを集める */
+function judge(
+  errors: string[],
+  label: string,
+  ui: SequenceMove[],
+  judged: (m: SequenceMove) => boolean,
+  expected: (m: SequenceMove) => boolean,
+): void {
+  for (const m of ui) {
+    const j = judged(m)
+    const e = expected(m)
+    if (j !== e) errors.push(`${label}: ${JSON.stringify(m)} の判定が ${j}（期待 ${e}）`)
+  }
+}
+
+/**
+ * 1問を、レッスン画面と同じ進め方で確かめる。問題があればその説明を返す
+ * index はレッスンの中の何問目か（0 始まり）
+ */
+function checkProblem(label: string, p: GeneratedProblem, index: number): string[] {
   const errors: string[] = []
-  const intended = INTENDED[p.patternId]
-  if (!intended) return [`${label}: 型 ${p.patternId} の確認方法がない`]
-  if (p.moveTree.some((seq) => seq.length !== 1)) errors.push(`${label}: 1手で終わらない手順がある`)
-
+  const meta = (p.meta ?? {}) as Record<string, unknown>
+  const problem = toAppProblem(p)
+  const all = problem.correctSequences.map((_, i) => i)
   const state = appParseSfen(p.sfen)
-  const legal = appGetAllLegalMoves(state, 'sente').map(toSequenceMove)
+  const legal = appLegal(state, 'sente')
+  const isLegal = (m: SequenceMove) => legal.some((l) => movesMatch(m, l))
   const c: Ctx = { state, instruction: p.instruction, legal }
   const ui = allUiMoves(state)
-  const isLegal = (m: SequenceMove) => legal.some((l) => movesMatch(m, l))
+  const matched = (m: SequenceMove) => appMatchPlayerMove(problem, all, 0, m)
 
-  for (const m of ui) {
-    const judged = judgedCorrect(p.moveTree, m)
-    const expected = isLegal(m) && intended(m, c)
-    if (judged !== expected) {
-      errors.push(`${label}: ${JSON.stringify(m)} の判定が ${judged}（期待 ${expected}）`)
-    }
+  // 1手目
+  let expected: (m: SequenceMove) => boolean
+  if (meta.kind === 'seq') {
+    expected = (m) => isLegal(m) && seqFirstOk(meta as unknown as SeqMeta, state, m)
+  } else if (typeof meta.kind === 'string') {
+    const f = BY_META[meta.kind]
+    if (!f) return [`${label}: meta ${meta.kind} の確かめ方がない`]
+    expected = (m) => isLegal(m) && f(m, c, meta)
+  } else {
+    const f = INTENDED[p.patternId]
+    if (!f) return [`${label}: 型 ${p.patternId} の確かめ方がない`]
+    expected = (m) => isLegal(m) && f(m, c)
   }
+  judge(errors, label, ui, (m) => matched(m).length > 0, expected)
+
   // 正解の手はすべてアプリで指せる（指せない正解があると、解けない問題になる）
   for (const seq of p.moveTree) {
-    const parsed = parseSfenMove(seq[0])
+    const parsed = parseSfenMove(stepMove(seq[0]))
     if (!parsed || !ui.some((m) => movesMatch(m, parsed))) {
-      errors.push(`${label}: 正解の手 ${seq[0]} をアプリで指せない`)
+      errors.push(`${label}: 正解の手 ${stepMove(seq[0])} をアプリで指せない`)
     }
   }
-  if (!FREE.has(p.patternId) && ui.every((m) => judgedCorrect(p.moveTree, m))) {
-    errors.push(`${label}: 間違える手がない`)
+  if ((index > 0 || !FREE.has(p.patternId)) && ui.every((m) => matched(m).length > 0)) {
+    errors.push(`${label}: 1手目に間違える手がない`)
+  }
+  if (index > 0 && FREE.has(p.patternId)) errors.push(`${label}: どこでも正解の問題が1問目でない`)
+
+  // 2手目以降（正解の1手目それぞれについて、相手の手番を進めてから確かめる）
+  for (const m1 of ui.filter((m) => matched(m).length > 0)) {
+    const active = matched(m1)
+    let s = appApply(state, m1)
+    if (appIsSequenceComplete(problem, active, 1)) {
+      if (meta.kind === 'seq') errors.push(`${label}: 2手の問題が1手で終わる`)
+      continue
+    }
+    if (meta.kind !== 'seq') {
+      errors.push(`${label}: 1手の問題に続きがある`)
+      continue
+    }
+    const seqMeta = meta as unknown as SeqMeta
+    const picked = appPickOpponentStep(problem, active, 1)
+    if (!picked) {
+      errors.push(`${label}: 相手の手がない`)
+      continue
+    }
+    const step = picked.step
+    if (seqMeta.mode === 'pass' && step.type !== 'pass') errors.push(`${label}: pass でない`)
+    if (seqMeta.mode === 'reply' && step.type === 'pass') errors.push(`${label}: 相手が指さない`)
+    if (step.type === 'pass') {
+      s = asTurn(s, 'sente')
+    } else {
+      // 相手の手はアプリのルールで指せる手
+      if (!appLegal(s, 'gote').some((r) => movesMatch(r, step))) {
+        errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が合法手でない`)
+      }
+      s = appApply(s, step, 'gote')
+    }
+    const gained = capturedValue(state, m1)
+    const ui2 = allUiMoves(s)
+    const legal2 = appLegal(s, 'sente')
+    const active2 = picked.activePathIndices
+    const matched2 = (m: SequenceMove) => appMatchPlayerMove(problem, active2, 2, m)
+    judge(
+      errors,
+      `${label} 3手目`,
+      ui2,
+      (m) => matched2(m).length > 0,
+      (m) => legal2.some((l) => movesMatch(m, l)) && goalOk(seqMeta.goal, s, m, gained),
+    )
+    if (ui2.every((m) => matched2(m).length > 0)) errors.push(`${label}: 3手目に間違える手がない`)
+    if (!ui2.some((m) => matched2(m).length > 0)) errors.push(`${label}: 3手目の正解がない`)
+    for (const m2 of ui2.filter((m) => matched2(m).length > 0)) {
+      if (!appIsSequenceComplete(problem, matched2(m2), 3)) errors.push(`${label}: 3手で終わらない`)
+    }
+    // 3手目の前に、手ごとの指示文が出る
+    const text = appGetStepInstruction(problem, active2, 2)
+    if (text === p.instruction || !/にゃ/.test(text)) {
+      errors.push(`${label}: 3手目の前の指示文が出ない（${text}）`)
+    }
   }
   return errors
 }
 
+/** 問題の中で先手が指す局面（1手目の局面と、2手の問題なら3手目の局面） */
+function playerStates(p: GeneratedProblem): BoardState[] {
+  const states = [appParseSfen(p.sfen)]
+  for (const path of p.moveTree) {
+    if (path.length < 3) continue
+    let s = states[0]
+    for (const [k, step] of path.slice(0, 2).entries()) {
+      const mv = stepMove(step)
+      if (mv === 'pass') {
+        s = asTurn(s, 'sente')
+        continue
+      }
+      const parsed = parseSfenMove(mv)
+      if (!parsed) throw new Error(mv)
+      s = appApply(s, parsed, k === 0 ? 'sente' : 'gote')
+    }
+    states.push(s)
+  }
+  return states
+}
+
 const COORD = /[１２３４５６７８９][一二三四五六七八九]|[1-9][a-i]/
+
+const LESSON_TITLES = [
+  '歩の動き',
+  '香の動き',
+  '桂の動き',
+  '銀の動き',
+  '金の動き',
+  '角の動き',
+  '飛車の動き',
+  '玉の動き',
+  '駒を取る',
+  '成る',
+  '持ち駒を打つ',
+  '王手',
+  '反則（禁じ手）',
+  '1手詰め（やさしい）',
+  '1手詰め（むずかしい）',
+]
+
+const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
+  lessons.flatMap((l) =>
+    l.problems.flatMap((p, i) => checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i)),
+  )
 
 // =============================================================================
 // テスト
@@ -253,121 +505,166 @@ const COORD = /[１２３４５６７８９][一二三四五六七八九]|[1-9][
 
 describe('最小コース「駒の動かし方」の自動生成', () => {
   it('同じシードなら同じ結果、違うシードなら違う結果になる', () => {
-    expect(JSON.stringify(generate(42).data)).toBe(JSON.stringify(generate(42).data))
-    expect(JSON.stringify(generate(42).data)).not.toBe(JSON.stringify(generate(7).data))
+    expect(JSON.stringify(generate(42).data)).toBe(JSON.stringify(generated(42).data))
+    expect(JSON.stringify(generated(42).data)).not.toBe(JSON.stringify(generated(7).data))
   })
 
   it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'minimum-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generate(42).data).toEqual(committed)
+    expect(generated(42).data).toEqual(committed)
   })
 
-  it('コースの構成: 14レッスン・約50問、1レッスン3〜4問', () => {
-    const { data } = generate(42)
+  it('コースの構成: 15レッスン・88問、駒とルールのレッスンは6問、1手詰めは5問ずつ', () => {
+    const { data } = generated(42)
     const course = data.items[0]
     expect(course.title).toBe('駒の動かし方')
     expect(course.order).toBe(1)
     expect(course.status).toBe('draft')
     const lessons = course.sections.flatMap((s) => s.lessons)
-    expect(lessons).toHaveLength(14)
-    expect(lessons.map((l) => l.title)).toEqual([
-      '歩の動き',
-      '香の動き',
-      '桂の動き',
-      '銀の動き',
-      '金の動き',
-      '角の動き',
-      '飛車の動き',
-      '玉の動き',
-      '駒を取る',
-      '成る',
-      '持ち駒を打つ',
-      '王手',
-      '反則（禁じ手）',
-      '1手詰め',
-    ])
+    expect(lessons.map((l) => l.title)).toEqual(LESSON_TITLES)
     for (const l of lessons) {
-      expect(l.problems.length).toBeGreaterThanOrEqual(3)
-      expect(l.problems.length).toBeLessThanOrEqual(4)
+      expect(l.problems.length, l.title).toBe(l.title.startsWith('1手詰め') ? 5 : 6)
     }
-    const total = lessons.reduce((n, l) => n + l.problems.length, 0)
-    expect(total).toBeGreaterThanOrEqual(45)
-    expect(total).toBeLessThanOrEqual(55)
+    expect(lessons.reduce((n, l) => n + l.problems.length, 0)).toBe(88)
   })
 
-  it('指示文・解説は駒猫の口調で、指示文に座標を使わない', () => {
+  it('難しさ: 各レッスンの中は 易→難 の順で、駒とルールのレッスンは最後の2問が ★★★ で2手の問題か実戦の形', () => {
+    const multi = new Set<string>()
+    for (const l of generated(42).lessons) {
+      const ds = l.problems.map((p) => p.difficulty ?? 0)
+      expect(
+        ds.every((d) => d >= 1 && d <= 3),
+        l.lessonTitle,
+      ).toBe(true)
+      expect([...ds].sort(), l.lessonTitle).toEqual(ds)
+      if (l.lessonTitle.startsWith('1手詰め')) continue
+      expect(ds[0], l.lessonTitle).toBe(1)
+      expect(ds.slice(-1)[0], l.lessonTitle).toBe(3)
+      for (const p of l.problems)
+        if (p.moveTree.some((path) => path.length > 1)) multi.add(l.lessonTitle)
+    }
+    // 2手の問題が入っていないのは、実戦の形（打ち歩詰め・反則）で終わるレッスンだけ
+    expect(LESSON_TITLES.filter((t) => !t.startsWith('1手詰め') && !multi.has(t))).toEqual([
+      '反則（禁じ手）',
+    ])
+  })
+
+  it('指示文・解説は駒猫の口調で、指示文に座標を使わない（手ごとの指示文も）', () => {
     for (const seed of [42, 1, 2, 3]) {
-      for (const l of generate(seed).lessons) {
+      for (const l of generated(seed).lessons) {
         for (const p of l.problems) {
           expect(p.instruction).toMatch(/にゃ/)
           expect(p.explanation).toMatch(/にゃ/)
           expect(p.instruction).not.toMatch(COORD)
           expect(p.playerTurn).toBe('black')
+          for (const path of p.moveTree) {
+            for (const step of path) {
+              if (typeof step === 'string' || !step.instruction) continue
+              expect(step.instruction).toMatch(/にゃ/)
+              expect(step.instruction).not.toMatch(COORD)
+            }
+          }
         }
       }
     }
   })
 
-  it('「成る」を習う前のレッスン（駒の動き・駒を取る）では、成りの選択が出る手がない', () => {
+  it('「成る」を習う前のレッスン（駒の動き・駒を取る）では、どの局面でも成りの選択が出ない', () => {
     for (const seed of [42, 1, 2, 3, 4, 5]) {
-      for (const l of generate(seed).lessons) {
+      for (const l of generated(seed).lessons) {
         if (l.sectionTitle !== '駒の動き' && l.lessonTitle !== '駒を取る') continue
         for (const p of l.problems) {
-          const promotions = allUiMoves(appParseSfen(p.sfen)).filter((m) => m.promote)
-          expect(promotions, `${l.lessonTitle} ${p.sfen}`).toHaveLength(0)
+          for (const s of playerStates(p)) {
+            const promotions = allUiMoves(s).filter((m) => m.promote)
+            expect(promotions, `${l.lessonTitle} ${p.sfen}`).toHaveLength(0)
+          }
         }
       }
     }
   })
 
-  it('seed=42: アプリの判定で、指示文どおりの手だけが正解になる', () => {
-    const errors = generate(42).lessons.flatMap((l) =>
-      l.problems.flatMap((p, i) => checkProblem(`${l.lessonTitle} 問${i + 1}`, p)),
-    )
-    expect(errors).toEqual([])
+  it('seed=42: アプリの判定で、指示文どおりの手だけが正解になる（2手の問題は3手目も）', () => {
+    expect(checkLessons(42, generated(42).lessons)).toEqual([])
   })
 
   it('seed 1〜100: 検証・管理画面の読み込み・アプリの判定で壊れた問題が0件', () => {
     const errors: string[] = []
     let problems = 0
     for (let seed = 1; seed <= 100; seed++) {
-      const { data, lessons } = generate(seed)
+      const { data, lessons } = generated(seed)
       errors.push(...validateExport(data).map((e) => `seed=${seed}: ${e}`))
+      errors.push(...checkLessons(seed, lessons))
       for (const l of lessons) {
         for (const [i, p] of l.problems.entries()) {
           problems++
-          const label = `seed=${seed} ${l.lessonTitle} 問${i + 1}`
-          errors.push(...checkProblem(label, p))
           // 管理画面の手順ツリーに読み込んで、同じ moveTree に戻る
           const back = serializeMoveTree(deserializeMoveTree(p.moveTree, p.sfen))
-          if (JSON.stringify([...back].sort()) !== JSON.stringify([...p.moveTree].sort())) {
-            errors.push(`${label}: 管理画面の手順ツリーに読み込むと moveTree が変わる`)
+          const key = (t: unknown[]) => JSON.stringify(t.map((x) => JSON.stringify(x)).sort())
+          if (key(back) !== key(p.moveTree)) {
+            errors.push(
+              `seed=${seed} ${l.lessonTitle} 問${i + 1}: 管理画面の手順ツリーに読み込むと moveTree が変わる`,
+            )
           }
         }
       }
     }
-    expect(problems).toBe(100 * 49)
+    expect(problems).toBe(100 * 88)
     expect(errors).toEqual([])
-  })
+  }, 600_000)
 
   it('打ち歩詰め: 玉の前に歩を打つ手はアプリで押せるが、不正解になる', () => {
     for (const seed of [42, 1, 2, 3, 4, 5]) {
-      const lesson = generate(seed).lessons.find((l) => l.lessonTitle === '反則（禁じ手）')
-      const p = lesson?.problems.find((x) => x.patternId === 'uchifuzume')
-      if (!p) throw new Error('打ち歩詰めの問題がない')
-      const state = appParseSfen(p.sfen)
-      const king = state.board
-        .flatMap((row, r) => row.map((pc, col) => ({ pc, r, col })))
-        .find((x) => x.pc?.type === 'ou' && x.pc.owner === 'gote')
-      if (!king) throw new Error('相手の玉がない')
-      const front = { row: king.r + 1, col: king.col }
-      expect(appIsDropPawnMate(state, front, 'sente')).toBe(true)
-      const drop: SequenceMove = { type: 'drop', piece: 'fu', to: front }
-      expect(allUiMoves(state).some((m) => movesMatch(m, drop))).toBe(true)
-      expect(judgedCorrect(p.moveTree, drop)).toBe(false)
+      const lesson = generated(seed).lessons.find((l) => l.lessonTitle === '反則（禁じ手）')
+      for (const id of ['uchifuzume', 'uchifuzume-mate']) {
+        const p = lesson?.problems.find((x) => x.patternId === id)
+        if (!p) throw new Error(`${id} の問題がない`)
+        const state = appParseSfen(p.sfen)
+        const king = state.board
+          .flatMap((row, r) => row.map((pc, col) => ({ pc, r, col })))
+          .find((x) => x.pc?.type === 'ou' && x.pc.owner === 'gote')
+        if (!king) throw new Error('相手の玉がない')
+        const front = { row: king.r + 1, col: king.col }
+        expect(appIsDropPawnMate(state, front, 'sente')).toBe(true)
+        const drop: SequenceMove = { type: 'drop', piece: 'fu', to: front }
+        expect(allUiMoves(state).some((m) => movesMatch(m, drop))).toBe(true)
+        expect(appMatchPlayerMove(toAppProblem(p), [0], 0, drop)).toEqual([])
+      }
     }
+  })
+
+  it('1手詰め: 頭金・腹金・香・飛車・銀・桂・角・実戦の形がそろい、打つ手と動かす手の両方がある', () => {
+    const ids = new Set<string>()
+    let drops = 0
+    let moves = 0
+    for (const seed of [42, 1, 2, 3]) {
+      for (const l of generated(seed).lessons.filter((x) => x.lessonTitle.startsWith('1手詰め'))) {
+        for (const p of l.problems) {
+          ids.add(p.patternId)
+          for (const path of p.moveTree) {
+            expect(path).toHaveLength(1)
+            if (stepMove(path[0]).includes('*')) drops++
+            else moves++
+          }
+        }
+      }
+    }
+    expect([...ids].sort()).toEqual(
+      [
+        'mate-atama-kin-drop',
+        'mate-atama-kin-move',
+        'mate-hara-kin',
+        'mate-kyo-drop',
+        'mate-hi',
+        'mate-gin',
+        'mate-kei',
+        'mate-kaku',
+        'mate1-from-mate3',
+      ].sort(),
+    )
+    expect(drops).toBeGreaterThan(0)
+    expect(moves).toBeGreaterThan(0)
   })
 })
 

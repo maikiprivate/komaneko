@@ -15,7 +15,14 @@
 
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
 import { inBoard, samePos } from '../board'
-import type { BoardMarks, LegalMove, Pattern, PatternContext, Sampled } from '../generator'
+import type {
+  BoardMarks,
+  Difficulty,
+  LegalMove,
+  Pattern,
+  PatternContext,
+  Sampled,
+} from '../generator'
 import type { Rng } from '../rng'
 
 type Params = Record<string, unknown>
@@ -41,6 +48,8 @@ export interface RuleSpec<P extends Params = Params> {
   explanation(ctx: PatternContext, params: P, correct: LegalMove[]): string
   signature?(ctx: PatternContext, params: P): string
   marks?(ctx: PatternContext, params: P, correct: LegalMove[]): BoardMarks
+  /** 問題の意図（テスト用。生成とは別にアプリ側のルールで確かめるための情報） */
+  meta?(ctx: PatternContext, params: P): unknown
 }
 
 function correctMoves<P extends Params>(
@@ -78,6 +87,7 @@ export function rulePattern<P extends Params>(spec: RuleSpec<P>): Pattern {
       spec.instruction(ctx, asP(params), correctMoves(spec, ctx, asP(params))),
     explanation: (ctx, params) =>
       spec.explanation(ctx, asP(params), correctMoves(spec, ctx, asP(params))),
+    ...(spec.meta && { meta: (ctx, params) => spec.meta?.(ctx, asP(params)) }),
     ...(spec.signature && { signature: (ctx, params) => spec.signature?.(ctx, asP(params)) ?? '' }),
     ...(spec.marks && {
       marks: (ctx, params) =>
@@ -88,6 +98,11 @@ export function rulePattern<P extends Params>(spec: RuleSpec<P>): Pattern {
         },
     }),
   }
+}
+
+/** 型に難しさを付ける（同じ型をレッスンのどこに置くかで決める） */
+export function level(pattern: Pattern, difficulty: Difficulty): Pattern {
+  return { ...pattern, difficulty }
 }
 
 // =============================================================================

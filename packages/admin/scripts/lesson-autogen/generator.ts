@@ -11,6 +11,7 @@
  * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
  */
 
+import type { MoveTreeStep } from '@komaneko/shared'
 import { isCheck } from '../../src/lib/shogi/rules'
 import type { BoardState, CapturedPieces, Move, Position } from '../../src/lib/shogi/types'
 import {
@@ -24,6 +25,17 @@ import {
   toSfen,
 } from './board'
 import type { Rng } from './rng'
+
+/** moveTree の1手（SFEN の文字列か { move, instruction }。相手の手番には "pass" も書ける） */
+export type Step = MoveTreeStep
+
+/** 1手の SFEN（指示文つきの手からも取り出す） */
+export function stepMove(step: Step): string {
+  return typeof step === 'string' ? step : step.move
+}
+
+/** 難しさ（1 = ★ やさしい、2 = ★★ ふつう、3 = ★★★ むずかしい） */
+export type Difficulty = 1 | 2 | 3
 
 /** 合法手1つ（Move と SFEN文字列） */
 export interface LegalMove {
@@ -69,11 +81,18 @@ export interface Pattern {
   /** 教える目的に合わなければ、不採用の理由を返す。合えば null */
   reject(ctx: PatternContext, params: Record<string, unknown>): string | null
   /** 正解の手順（moveTree）を合法手から選ぶ */
-  solve(ctx: PatternContext, params: Record<string, unknown>): string[][]
+  solve(ctx: PatternContext, params: Record<string, unknown>): Step[][]
   instruction(ctx: PatternContext, params: Record<string, unknown>): string
-  explanation(ctx: PatternContext, params: Record<string, unknown>, moveTree: string[][]): string
+  explanation(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): string
   /** 盤面図で色を付けるマス（省略時は正解手の移動元・移動先から作る） */
-  marks?(ctx: PatternContext, params: Record<string, unknown>, moveTree: string[][]): BoardMarks
+  marks?(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): BoardMarks
+  /** 難しさ（レポート・viewer 用。lessonFullExport には出さない） */
+  difficulty?: Difficulty
+  /**
+   * 問題の意図（テスト用。lessonFullExport には出さない）
+   * 2手の問題では、ゴールの条件と1手目の条件をここに書き、テストがアプリ側のルールで確かめる
+   */
+  meta?(ctx: PatternContext, params: Record<string, unknown>): unknown
   /**
    * 問題の「形」（同じレッスンで同じ形の問題を続けないため。省略時は SFEN）
    * reject() が null を返した後に呼ばれる
@@ -104,9 +123,13 @@ export interface GeneratedProblem {
   patternId: string
   sfen: string
   playerTurn: 'black'
-  moveTree: string[][]
+  moveTree: Step[][]
   instruction: string
   explanation: string
+  /** 難しさ（レポート・viewer 用） */
+  difficulty?: Difficulty
+  /** 問題の意図（テスト用） */
+  meta?: unknown
   /** 何回目の試行で採用されたか（レポート用） */
   attempts: number
   /** 不採用にした理由の集計（レポート用） */
@@ -121,7 +144,7 @@ export interface GeneratedProblem {
   signature: string
 }
 
-const MAX_ATTEMPTS = 1000
+const MAX_ATTEMPTS = 3000
 
 /** 駒の配置から、型の判定に渡す局面情報を作る */
 export function buildContext(
@@ -218,8 +241,8 @@ export function generateProblem(
     }
 
     const firstMoves = moveTree.map((seq) => {
-      const first = legal.find((m) => m.sfen === seq[0])
-      if (!first) throw new Error(`solve() が合法手以外を返した: ${seq[0]}`)
+      const first = legal.find((m) => m.sfen === stepMove(seq[0]))
+      if (!first) throw new Error(`solve() が合法手以外を返した: ${stepMove(seq[0])}`)
       return first.move
     })
     const targets = firstMoves.map((m) => m.to)
@@ -236,6 +259,8 @@ export function generateProblem(
       moveTree,
       instruction: pattern.instruction(ctx, params),
       explanation: pattern.explanation(ctx, params, moveTree),
+      difficulty: pattern.difficulty,
+      meta: pattern.meta?.(ctx, params),
       attempts: attempt,
       rejections,
       diagram: renderBoard(state, targets),
@@ -245,7 +270,14 @@ export function generateProblem(
     }
   }
 
-  throw new Error(`型 ${pattern.id}: ${MAX_ATTEMPTS}回試しても条件に合う局面が見つからなかった`)
+  const top = Object.entries(rejections)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([reason, n]) => `${reason}(${n})`)
+    .join(', ')
+  throw new Error(
+    `型 ${pattern.id}: ${MAX_ATTEMPTS}回試しても条件に合う局面が見つからなかった: ${top}`,
+  )
 }
 
 /** 生成スクリプトの出力（lessonFullExport 形式） */
@@ -266,7 +298,7 @@ export interface LessonFullExport {
           order: number
           sfen: string
           playerTurn: 'black'
-          moveTree: string[][]
+          moveTree: Step[][]
           instruction: string
           explanation: string
         }[]

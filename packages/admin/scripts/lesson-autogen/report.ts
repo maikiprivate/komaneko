@@ -2,11 +2,19 @@
  * 生成結果を Markdown のレポートにする
  */
 
+import { isPassMove } from '@komaneko/shared'
 import { applyMoveFromSfen, sfenMoveToJapanese } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { PieceType } from '../../src/lib/shogi/types'
 import { PIECE_NAMES, SFEN_TO_PIECE } from '../../src/lib/shogi/types'
-import type { CourseSpec, GeneratedLesson, GeneratedProblem, LessonSpec } from './generator'
+import {
+  type CourseSpec,
+  type GeneratedLesson,
+  type GeneratedProblem,
+  type LessonSpec,
+  type Step,
+  stepMove,
+} from './generator'
 
 /** "5e5d" → "５五→５四"（移動元も書く） */
 export function describeMove(sfenMove: string): string {
@@ -38,7 +46,7 @@ export function renderReport(spec: LessonSpec, problems: GeneratedProblem[], see
     lines.push(`- SFEN: \`${p.sfen}\``)
     lines.push(`- 指示文: ${p.instruction}`)
     lines.push(
-      `- 正解（${p.moveTree.length}通り）: ${p.moveTree.map((seq) => `${describeMove(seq[0])} \`${seq.join(' ')}\``).join('、')}`,
+      `- 正解（${p.moveTree.length}通り）: ${p.moveTree.map((seq) => `${describeMove(stepMove(seq[0]))} \`${seq.map(stepMove).join(' ')}\``).join('、')}`,
     )
     lines.push(`- 解説: ${p.explanation}`)
     const rej = Object.entries(p.rejections)
@@ -58,11 +66,17 @@ const FILE_ZEN = ['', '１', '２', '３', '４', '５', '６', '７', '８', '�
 const RANK_KANJI = ['一', '二', '三', '四', '五', '六', '七', '八', '九']
 
 /** 手順を「▲３五桂打 △３二玉 ▲２三桂成」のように書く（駒の名前は盤面から読む） */
-export function describeSequence(sfen: string, sequence: string[]): string {
+export function describeSequence(sfen: string, sequence: Step[]): string {
   let state = parseSfen(sfen)
   const parts: string[] = []
-  for (const [i, move] of sequence.entries()) {
+  for (const [i, step] of sequence.entries()) {
+    const move = stepMove(step)
     const mark = i % 2 === 0 ? '▲' : '△'
+    if (isPassMove(move)) {
+      parts.push('△パス')
+      state = applyMoveFromSfen(state, move) ?? state
+      continue
+    }
     const to = FILE_ZEN[Number(move[2])]
     const toRank = RANK_KANJI[move.charCodeAt(3) - 97]
     let text: string
@@ -115,7 +129,8 @@ export function renderCourseReport(
     lines.push(`## ${lesson.sectionTitle} / ${lesson.lessonTitle}`)
     lines.push('')
     for (const [i, p] of lesson.problems.entries()) {
-      lines.push(`### 問${i + 1}: ${p.patternId}`)
+      const stars = p.difficulty ? ` ${'★'.repeat(p.difficulty)}` : ''
+      lines.push(`### 問${i + 1}: ${p.patternId}${stars}`)
       lines.push('')
       lines.push(`型: ${lesson.patterns[i].description}`)
       lines.push('')
@@ -128,7 +143,12 @@ export function renderCourseReport(
       lines.push(`- 指示文: ${p.instruction}`)
       lines.push(`- 正解（${p.moveTree.length}通り）:`)
       for (const seq of p.moveTree) {
-        lines.push(`  - ${describeSequence(p.sfen, seq)} \`${seq.join(' ')}\``)
+        lines.push(`  - ${describeSequence(p.sfen, seq)} \`${seq.map(stepMove).join(' ')}\``)
+        for (const [k, step] of seq.entries()) {
+          if (typeof step !== 'string' && step.instruction) {
+            lines.push(`    - ${k + 1}手目の前の指示文: ${step.instruction}`)
+          }
+        }
       }
       lines.push(`- 解説: ${p.explanation}`)
       const rej = Object.entries(p.rejections)

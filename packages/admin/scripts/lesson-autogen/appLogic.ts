@@ -12,7 +12,7 @@ import * as pieceValueNs from '../../../app/lib/shogi/pieceValue'
 import * as rulesNs from '../../../app/lib/shogi/rules'
 import * as sfenNs from '../../../app/lib/shogi/sfen'
 
-function unwrap<T extends object>(ns: T, key: string): T {
+export function unwrap<T extends object>(ns: T, key: string): T {
   return key in ns ? ns : (ns as unknown as { default: T }).default
 }
 

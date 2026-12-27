@@ -7,6 +7,7 @@
  * 4. アプリの手のパーサーで読めるか
  */
 
+import { isPassMove, normalizeMoveTree, validateMoveTree } from '@komaneko/shared'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { createProblemSchema } from '../../../api/src/modules/admin/lesson/lesson.schema'
 import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
@@ -59,10 +60,16 @@ export function validateProblem(
   if (input.data.moveTree.length === 0) errors.push(`${label}: moveTree が空`)
   if (!input.data.instruction) errors.push(`${label}: instruction が空`)
 
-  for (const [v, sequence] of input.data.moveTree.entries()) {
+  for (const err of validateMoveTree(input.data.moveTree)) errors.push(`${label}: ${err}`)
+  for (const [v, sequence] of normalizeMoveTree(input.data.moveTree).entries()) {
     let state = parseSfen(input.data.sfen)
-    for (const [i, move] of sequence.entries()) {
+    for (const [i, { move }] of sequence.entries()) {
       const player: Player = i % 2 === 0 ? 'sente' : 'gote'
+      if (isPassMove(move)) {
+        // 相手は指さない: 盤はそのまま、手番だけ戻す
+        state = applyMoveFromSfen(state, move) ?? state
+        continue
+      }
       const legal = legalMoves(state, player).map((m) => m.sfen)
       if (!legal.includes(move)) {
         errors.push(`${label}: 手順${v + 1}の${i + 1}手目 ${move} が合法手ではない`)

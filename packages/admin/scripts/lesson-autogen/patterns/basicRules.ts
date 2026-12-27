@@ -5,7 +5,7 @@
  */
 
 import { applyMove } from '../../../src/lib/shogi/moveGenerator'
-import { isCheck, isDropPawnMate } from '../../../src/lib/shogi/rules'
+import { isCheck, isCheckmate, isDropPawnMate } from '../../../src/lib/shogi/rules'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
 import { type Placement, legalMoves, samePos } from '../board'
 import type { LegalMove, PatternContext } from '../generator'
@@ -529,4 +529,78 @@ export const ikidokoro = rulePattern({
   instruction: () => '桂を前にとばすにゃ！どうなるかな？',
   explanation: () =>
     '桂は上の2段に入ると、もう前に動けなくなるにゃ。だからそこでは必ず成るにゃ。動けなくなる所へ成らずに進んだり、打ったりするのは反則にゃ。',
+})
+
+export const ikidokoroKyo = rulePattern<{ target: Position }>({
+  id: 'ikidokoro-kyo',
+  description:
+    '香のまっすぐ前の1段目に相手の駒。取ると1段目に入り、行き所がなくなるので必ず成る。取れば正解',
+  promotion: 'allow',
+  sample: (rng) => {
+    const pos = cell(rng, [3, 6], [1, 7])
+    const target = sq(0, pos.col)
+    return {
+      placements: [
+        { type: 'kyo', owner: S, pos },
+        { type: rng.pick(ENEMY_TYPES), owner: G, pos: target },
+        {
+          type: rng.pick(ENEMY_TYPES),
+          owner: G,
+          pos: add(pos, rng.int(-3, -1), rng.pick([-1, 1])),
+        },
+      ],
+      subject: pos,
+      params: { target },
+    }
+  },
+  correct: (m, ctx, p) => movesFrom(m, ctx.subject) && movesTo(m, p.target),
+  check: (_ctx, _p, correct) =>
+    correct.length === 1 && isPromotion(correct[0]) ? null : '成らずに取れる手がある',
+  instruction: (ctx, p) =>
+    `香で、いちばん奥の${label(typeAt(ctx, p.target))}を取るにゃ！取ったあと、香はどうなるかな？`,
+  explanation: () =>
+    '香はいちばん奥の段に行くと、もう前に動けないにゃ。だからそこでは必ず成るにゃ。成らずに進むのは反則にゃ。',
+})
+
+export const uchifuzumeMate = rulePattern<{ front: Position }>({
+  id: 'uchifuzume-mate',
+  description:
+    '玉の前に歩を打つと詰むが、打ち歩詰めで反則。持ち駒の金を同じ所に打てば詰み（正解は詰む手）',
+  promotion: 'allow',
+  sample: (rng) => {
+    const c = rng.int(1, 7)
+    const m = rng.pick([-1, 1])
+    const king = sq(0, c)
+    return {
+      placements: [
+        { type: 'ou', owner: G, pos: king },
+        { type: 'fu', owner: G, pos: sq(1, c - 1) },
+        { type: 'fu', owner: G, pos: sq(1, c + 1) },
+        { type: rng.pick(['kyo', 'kei'] as const), owner: G, pos: sq(0, c + m) },
+        { type: rng.pick(['kyo', 'kei'] as const), owner: G, pos: sq(0, c - m) },
+        {
+          type: rng.pick(['gin', 'kin'] as const),
+          owner: S,
+          pos: rng.pick([sq(2, c + m), sq(2, c)]),
+        },
+      ],
+      subject: king,
+      hand: { fu: 1, kin: 1 },
+      params: { front: sq(1, c) },
+    }
+  },
+  correct: (m, ctx) => {
+    const next = after(ctx, m)
+    return isCheck(next.board, G) && isCheckmate(next, G)
+  },
+  maxCorrect: 1,
+  check: (ctx, p) => {
+    if (ctx.state.board[p.front.row][p.front.col]) return '玉の前がふさがっている'
+    if (!isDropPawnMate(ctx.state, p.front, S)) return '玉の前に歩を打っても詰みにならない'
+    return null
+  },
+  meta: () => ({ kind: 'mate' }),
+  instruction: () => '1手で相手の玉を詰ませるにゃ！でも、反則には気をつけるにゃ。',
+  explanation: () =>
+    '歩を打って詰ませるのは「打ち歩詰め」の反則にゃ。金を打てば、反則にならずに詰みにゃ！',
 })

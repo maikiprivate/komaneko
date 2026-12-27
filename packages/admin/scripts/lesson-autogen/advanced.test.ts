@@ -25,7 +25,7 @@ import {
   parseSfenMove,
 } from './appLogic'
 import { legalMoves } from './board'
-import { type LessonFullExport, buildContext, generateCourse } from './generator'
+import { type LessonFullExport, buildContext, generateCourse, stepMove } from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { findCompletions, missingCount, sq } from './patterns/castle'
 import { ginForkPattern, kakuOuteHishaPattern, keiForkPattern } from './patterns/tesuji'
@@ -36,9 +36,21 @@ import { validateExport } from './validate'
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const generate = (seed: number) => generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
 
-type ExportProblem = LessonFullExport['items'][0]['sections'][0]['lessons'][0]['problems'][0]
+// 手筋と囲いの問題は手がすべて文字列なので、文字列の手順として扱う
+type ExportProblem = Omit<
+  LessonFullExport['items'][0]['sections'][0]['lessons'][0]['problems'][0],
+  'moveTree'
+> & { moveTree: string[][] }
 const lessonsOf = (data: LessonFullExport) =>
-  data.items[0].sections.flatMap((s) => s.lessons.map((l) => ({ section: s.title, ...l })))
+  data.items[0].sections.flatMap((s) =>
+    s.lessons.map((l) => ({
+      section: s.title,
+      ...l,
+      problems: l.problems.map(
+        (p): ExportProblem => ({ ...p, moveTree: p.moveTree.map((seq) => seq.map(stepMove)) }),
+      ),
+    })),
+  )
 
 // =============================================================================
 // アプリの操作をまねる

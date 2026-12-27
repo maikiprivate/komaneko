@@ -24,7 +24,14 @@ import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
 import { PIECE_NAMES } from '../../src/lib/shogi/types'
-import { type BoardMarks, type GeneratedProblem, generateCourse, generateLesson } from './generator'
+import {
+  type BoardMarks,
+  type GeneratedProblem,
+  type Step,
+  generateCourse,
+  generateLesson,
+  stepMove,
+} from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
 import { minimumCourse } from './patterns/minimum'
@@ -203,10 +210,17 @@ const LEGEND = `<div class="legend">
 <span><b class="gote-mark">▼</b>相手の駒（逆さ向き）</span>
 </div>`
 
-function finalState(sfen: string, sequence: string[]): BoardState {
+function finalState(sfen: string, sequence: Step[]): BoardState {
   let s = parseSfen(sfen)
-  for (const m of sequence) s = applyMoveFromSfen(s, m) ?? s
+  for (const m of sequence) s = applyMoveFromSfen(s, stepMove(m)) ?? s
   return s
+}
+
+/** 難しさの星（★ やさしい / ★★ ふつう / ★★★ むずかしい） */
+function stars(d: number | undefined): string {
+  if (!d) return ''
+  const label = ['', 'やさしい', 'ふつう', 'むずかしい'][d]
+  return `<span class="stars s${d}" title="${label}">${'★'.repeat(d)}${'☆'.repeat(3 - d)} ${label}</span>`
 }
 
 function problemHtml(v: ViewProblem): string {
@@ -214,7 +228,14 @@ function problemHtml(v: ViewProblem): string {
   const state = parseSfen(p.sfen)
   const seqs = p.moveTree
     .map(
-      (seq) => `<li>${esc(describeSequence(p.sfen, seq))} <code>${esc(seq.join(' '))}</code></li>`,
+      (seq) =>
+        `<li>${esc(describeSequence(p.sfen, seq))} <code>${esc(seq.map(stepMove).join(' '))}</code>${seq
+          .map((step, k) =>
+            typeof step !== 'string' && step.instruction
+              ? `<br><span class="muted">${k + 1}手目の前の指示文: ${esc(step.instruction)}</span>`
+              : '',
+          )
+          .join('')}</li>`,
     )
     .join('')
   const multi = p.moveTree[0].length > 1
@@ -226,7 +247,7 @@ function problemHtml(v: ViewProblem): string {
     ? `<details><summary>捨てた候補の例: ${esc(rej.reason)}</summary>${boardHtml(parseSfen(rej.sfen), rej.marks, 'small')}${handHtml(parseSfen(rej.sfen), 'sente')}<p class="muted">SFEN: <code>${esc(rej.sfen)}</code></p></details>`
     : '<p class="muted">捨てた候補: なし（1回目で採用）</p>'
   return `<section class="problem" id="${v.key}">
-<h3>${esc(v.lesson)} 問${v.order}</h3>
+<h3>${esc(v.lesson)} 問${v.order} ${stars(p.difficulty)}</h3>
 <p class="muted">${esc(v.section)} ／ 型 <code>${esc(p.patternId)}</code>: ${esc(v.description)}</p>
 <div class="layout">
 <div>${handHtml(state, 'gote')}${boardHtml(state, p.marks)}${handHtml(state, 'sente')}</div>
@@ -275,6 +296,9 @@ nav a{display:inline-block;margin:0 .5rem .25rem 0;color:#7a4b12}
 .answers{margin:0;padding-left:1.2rem;font-size:.9rem}
 code{font-size:.8rem;background:#f1ece0;padding:0 3px;border-radius:3px;word-break:break-all}
 .muted{color:#7d7464;font-size:.8rem;margin:.3rem 0}
+.stars{font-size:.85rem;font-weight:700;margin-left:.4rem;color:#c9851a;white-space:nowrap}
+.stars.s3{color:#b3261e}
+.stars.s1{color:#4b8a3a}
 details{margin:.6rem 0;font-size:.9rem}
 summary{cursor:pointer;color:#7a4b12}
 `
@@ -311,7 +335,7 @@ function cardHtml(v: ViewProblem): string {
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>${CSS}
 ${PIECE_CSS}
 body{background:#fff;width:440px}main{padding:14px 18px}.board{max-width:400px}</style></head>
-<body><main><h3>${esc(v.lesson)} 問${v.order}</h3>
+<body><main><h3>${esc(v.lesson)} 問${v.order} ${stars(v.problem.difficulty)}</h3>
 ${handHtml(state, 'gote')}${boardHtml(state, v.problem.marks)}${handHtml(state, 'sente')}${LEGEND}
 </main></body></html>`
 }

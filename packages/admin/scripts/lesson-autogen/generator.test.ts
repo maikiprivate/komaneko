@@ -8,14 +8,19 @@ import { describe, expect, it } from 'vitest'
 import type { SequenceMove } from '../../../app/mocks/lessonData'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import { appGetPossibleMoves, appGetPromotionOptions, movesMatch, parseSfenMove } from './appLogic'
-import { type LessonFullExport, buildContext, generateLesson } from './generator'
+import { type LessonFullExport, buildContext, generateLesson, stepMove } from './generator'
 import { kinLesson } from './patterns/kin'
 import { createRng } from './rng'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const generate = (seed: number) => generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
-const problemsOf = (data: LessonFullExport) => data.items[0].sections[0].lessons[0].problems
+// この型の問題は手がすべて文字列なので、文字列の手順として扱う
+const problemsOf = (data: LessonFullExport) =>
+  data.items[0].sections[0].lessons[0].problems.map((p) => ({
+    ...p,
+    moveTree: p.moveTree.map((seq) => seq.map(stepMove)),
+  }))
 
 /**
  * アプリの盤面で先手が指せる手をすべて列挙する
@@ -164,15 +169,15 @@ describe('検証が壊れたデータを見逃さない', () => {
   it('合法手でない手（金が斜め後ろへ動く）を入れると検証エラーになる', () => {
     const { data } = generate(42)
     const broken = structuredClone(data)
-    const p = problemsOf(broken)[0] // 金5六
-    p.moveTree = [['5f6g']]
+    // problemsOf は写しを返すので、壊すときは元のデータを直接書きかえる
+    broken.items[0].sections[0].lessons[0].problems[0].moveTree = [['5f6g']] // 金5六
     expect(validateExport(broken).join('\n')).toMatch(/合法手ではない/)
   })
 
   it('SFENの形式が壊れていると問題作成スキーマでエラーになる', () => {
     const { data } = generate(42)
     const broken = structuredClone(data)
-    problemsOf(broken)[0].sfen = '9/9/9/9/9/4X4/9/9/9 b - 1'
+    broken.items[0].sections[0].lessons[0].problems[0].sfen = '9/9/9/9/9/4X4/9/9/9 b - 1'
     expect(validateExport(broken).join('\n')).toMatch(/問題作成スキーマ/)
   })
 })
