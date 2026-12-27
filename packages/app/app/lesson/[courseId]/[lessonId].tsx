@@ -359,7 +359,8 @@ export default function LessonPlayScreen() {
             variant="peek"
             label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
             message={
-              game.isOpponentThinking ? getDialogueMessage('lesson_opponent') : game.instruction
+              game.refutationMessage ??
+              (game.isOpponentThinking ? getDialogueMessage('lesson_opponent') : game.instruction)
             }
           />
         </View>

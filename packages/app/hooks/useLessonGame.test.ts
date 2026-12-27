@@ -15,7 +15,7 @@ vi.mock('expo-router', () => ({ router: { replace: vi.fn(), push: vi.fn() } }))
 import { convertApiProblemToSequenceProblem, parseSfenMove } from '@/lib/lesson/convertProblem'
 import type { BoardState } from '@/lib/shogi/types'
 import type { SequenceLesson, SequenceProblem } from '@/mocks/lessonData'
-import { useLessonGame } from './useLessonGame'
+import { REFUTATION_SHOW_MS, useLessonGame } from './useLessonGame'
 
 type Game = ReturnType<typeof useLessonGame>
 
@@ -63,7 +63,13 @@ function mount(problems: SequenceProblem[]) {
       await game().feedback.onComplete()
     })
   }
-  return { game, play, dismissFeedback }
+  /** 間違えた手のあと、相手のとがめる手を見せ終えて×が出るまで待つ */
+  const waitIncorrect = () => {
+    act(() => {
+      vi.runAllTimers()
+    })
+  }
+  return { game, play, dismissFeedback, waitIncorrect }
 }
 
 function pieceCount(state: BoardState): number {
@@ -102,10 +108,11 @@ describe('useLessonGame 相手はパスの手順', () => {
   })
 
   it('2手目を間違えると、その手の直前の局面に戻る', async () => {
-    const { game, play, dismissFeedback } = mount([problem(PASS_SFEN, PASS_TREE)])
+    const { game, play, dismissFeedback, waitIncorrect } = mount([problem(PASS_SFEN, PASS_TREE)])
     play('9f9e')
     const before = game().board.state
     play('4f4e')
+    waitIncorrect()
     expect(game().feedback.type).toBe('incorrect')
     await dismissFeedback()
     expect(game().feedback.type).toBe('none')
@@ -117,9 +124,10 @@ describe('useLessonGame 相手はパスの手順', () => {
   })
 
   it('×の表示中に続けて正解の手を指しても、×が消えたら最初の局面と最初の指示に戻る', async () => {
-    const { game, play, dismissFeedback } = mount([problem(PASS_SFEN, PASS_TREE)])
+    const { game, play, dismissFeedback, waitIncorrect } = mount([problem(PASS_SFEN, PASS_TREE)])
     const start = game().board.state
     play('4f4e')
+    waitIncorrect()
     expect(game().feedback.type).toBe('incorrect')
     // 「2回続けて指す」問題なので、×が出ているあいだにもう1手指してしまう
     play('9f9e')
@@ -133,10 +141,11 @@ describe('useLessonGame 相手はパスの手順', () => {
   })
 
   it('×の表示中に続けて間違えても、駒は消えずに2手目の直前の局面に戻る', async () => {
-    const { game, play, dismissFeedback } = mount([problem(PASS_SFEN, PASS_TREE)])
+    const { game, play, dismissFeedback, waitIncorrect } = mount([problem(PASS_SFEN, PASS_TREE)])
     const start = game().board.state
     play('9f9e')
     play('4f4e')
+    waitIncorrect()
     expect(game().feedback.type).toBe('incorrect')
     play('4e4d')
     await dismissFeedback()
@@ -193,11 +202,12 @@ describe('useLessonGame 相手が自動で指す手順', () => {
   })
 
   it('応手のあとの手を間違えると、応手のあとの局面に戻る（×の表示中のタップは無視）', async () => {
-    const { game, play, dismissFeedback } = mount([problem(REPLY_SFEN, REPLY_TREE)])
+    const { game, play, dismissFeedback, waitIncorrect } = mount([problem(REPLY_SFEN, REPLY_TREE)])
     play('5i5d')
     waitOpponent()
     const afterReply = game().board.state
     play('5d6d')
+    waitIncorrect()
     expect(game().feedback.type).toBe('incorrect')
     play('6d6b')
     await dismissFeedback()
@@ -220,5 +230,69 @@ describe('useLessonGame 相手が自動で指す手順', () => {
     waitOpponent()
     play('5d5c')
     expect(game().feedback.type).toBe('correct')
+  })
+})
+
+// 飛車で守られた金を取ると、銀に取り返される。正解は守られていない 1三の歩を取る手
+const REFUTE_SFEN = '9/5s3/4g3p/9/9/9/9/9/4R3R b - 1'
+const REFUTE_TREE = [['1i1c+']]
+
+describe('useLessonGame 間違えた手をとがめる相手の手', () => {
+  beforeEach(FAKE_TIMERS.beforeEach)
+  afterEach(FAKE_TIMERS.afterEach)
+
+  it('間違えた手 → 相手の手（最終手の強調・一言） → × → 間違えた手の直前に戻る', async () => {
+    const { game, play, dismissFeedback } = mount([problem(REFUTE_SFEN, REFUTE_TREE)])
+    const start = game().board.state
+    play('5i5c+')
+    // まだ×は出さない。相手が考えている間は操作できない
+    expect(game().feedback.type).toBe('none')
+    expect(game().isOpponentThinking).toBe(true)
+    expect(game().footer.disabled).toBe(true)
+    expect(at(game().board.state, '5c')).toEqual({ type: 'ryu', owner: 'sente' })
+    // 演出中のタップは無視する
+    play('1i1c+')
+    expect(at(game().board.state, '1c')).toEqual({ type: 'fu', owner: 'gote' })
+
+    // 相手の手を指して見せる（銀で取り返す）
+    act(() => {
+      vi.advanceTimersByTime(800)
+    })
+    expect(at(game().board.state, '5c')).toEqual({ type: 'gin', owner: 'gote' })
+    expect(game().board.lastMove).toEqual({ from: { row: 1, col: 5 }, to: { row: 2, col: 4 } })
+    expect(game().refutationMessage).toBe('龍を銀で取り返されちゃったにゃ。')
+    expect(game().isOpponentThinking).toBe(false)
+    expect(game().feedback.type).toBe('none')
+    expect(game().footer.disabled).toBe(true)
+    play('1i1c+')
+    expect(at(game().board.state, '1c')).toEqual({ type: 'fu', owner: 'gote' })
+
+    // 少しおいて×
+    act(() => {
+      vi.advanceTimersByTime(REFUTATION_SHOW_MS)
+    })
+    expect(game().feedback.type).toBe('incorrect')
+    expect(game().refutationMessage).toBe('龍を銀で取り返されちゃったにゃ。')
+
+    // ×が消えたら、間違えた手の直前に戻る
+    await dismissFeedback()
+    expect(game().feedback.type).toBe('none')
+    expect(game().board.state).toEqual(start)
+    expect(game().board.lastMove).toBeNull()
+    expect(game().refutationMessage).toBeNull()
+    expect(game().instruction).toBe('最初の指示')
+    play('1i1c+')
+    expect(game().feedback.type).toBe('correct')
+  })
+
+  it('とがめる手がなければ、すぐ×', async () => {
+    const { game, play, dismissFeedback } = mount([
+      problem('8p/9/9/9/9/9/4P4/9/8L b - 1', [['1i1a+']]),
+    ])
+    play('5g5f')
+    expect(game().feedback.type).toBe('incorrect')
+    expect(game().refutationMessage).toBeNull()
+    await dismissFeedback()
+    expect(at(game().board.state, '5g')).toEqual({ type: 'fu', owner: 'sente' })
   })
 })
