@@ -12,6 +12,8 @@ import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { type MoveHighlight, useSolutionPlayback } from '@/hooks/useSolutionPlayback'
+import { movesMatch } from '@/lib/lesson/moveJudge'
+import { chooseRefutation } from '@/lib/lesson/refutation'
 import {
   allPathIndices,
   getStepInstruction,
@@ -19,6 +21,7 @@ import {
   matchPlayerMove,
   pickOpponentStep,
 } from '@/lib/lesson/sequence'
+import { applyFor } from '@/lib/shogi/material'
 import {
   getDropPositions,
   getPossibleMoves,
@@ -37,6 +40,8 @@ import type {
 
 /** 相手の応手までの遅延時間（ミリ秒） */
 const OPPONENT_DELAY_MS = 800
+/** 間違えた手をとがめる相手の手を見せてから、×を出すまでの時間（ミリ秒） */
+export const REFUTATION_SHOW_MS = 900
 
 /** フィードバック状態 */
 export type FeedbackType = 'none' | 'correct' | 'incorrect'
@@ -88,6 +93,12 @@ interface UseLessonGameReturn {
 
   /** 相手の思考中フラグ */
   isOpponentThinking: boolean
+
+  /**
+   * 間違えた手をとがめる相手の手を見せたときの一言（「歩で取り返されちゃったにゃ」など）。
+   * ×が消えて間違えた手の直前に戻るまで出す。見せていないときは null
+   */
+  refutationMessage: string | null
 
   /** いまの手番で駒猫が出す指示文（手ごとの指示文があれば切り替わる） */
   instruction: string
@@ -220,10 +231,13 @@ export function useLessonGame({
   const [feedback, setFeedback] = useState<FeedbackType>('none')
   // advance: 次の問題へ / retry: 間違えた手の直前の局面に戻す
   const [pendingAction, setPendingAction] = useState<'advance' | 'retry' | null>(null)
-  // 間違えた手の直前の局面（盤面と最後の手の印）。手番の位置と残っているパスは変えていない
-  const retryPointRef = useRef<{ boardState: BoardState; lastMove: MoveHighlight | null } | null>(
-    null,
-  )
+  // 間違えた手の直前の局面（盤面・最後の手の印・手順の位置・残っている正解の手順）
+  const retryPointRef = useRef<{
+    boardState: BoardState
+    lastMove: MoveHighlight | null
+    sequenceIndex: number
+    activeVariationIndices: number[]
+  } | null>(null)
 
   // ヒントのハイライト
   const [hintHighlight, setHintHighlight] = useState<MoveHighlight | null>(null)
@@ -248,6 +262,9 @@ export function useLessonGame({
   const [activeVariationIndices, setActiveVariationIndices] = useState<number[]>([])
   // 相手の思考中フラグ
   const [isOpponentThinking, setIsOpponentThinking] = useState(false)
+  // 間違えた手をとがめる相手の手を見せている間（×が出るまで）
+  const [isRefuting, setIsRefuting] = useState(false)
+  const [refutationMessage, setRefutationMessage] = useState<string | null>(null)
   // 相手の応手タイマー
   const opponentTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -286,6 +303,14 @@ export function useLessonGame({
 
   // 解答再生フック
   const solutionPlayback = useSolutionPlayback()
+
+  // 盤の操作を受け付けない間（解答の再生中・相手の手番・間違えをとがめる手を見せている間・○×の表示中・解説の表示中）
+  const isInputLocked =
+    solutionPlayback.isPlaying ||
+    isOpponentThinking ||
+    isRefuting ||
+    feedback !== 'none' ||
+    showExplanation
 
   // プログレスバーの幅
   const progressPercent = ((currentProblemIndex + 1) / totalProblems) * 100
@@ -413,13 +438,16 @@ export function useLessonGame({
         return
       }
     } else if (pendingAction === 'retry') {
-      // 間違えた手の直前の局面に戻す（同じ手番からやり直す。手番の位置と残っているパスはそのまま）
+      // 間違えた手の直前の局面に戻す（盤面と手順の位置をそろえて戻す）
       const retryPoint = retryPointRef.current
       if (retryPoint) {
         setBoardState(retryPoint.boardState)
         setLastMove(retryPoint.lastMove)
+        setSequenceIndex(retryPoint.sequenceIndex)
+        setActiveVariationIndices(retryPoint.activeVariationIndices)
       }
       retryPointRef.current = null
+      setRefutationMessage(null)
     }
 
     setPendingAction(null)
@@ -546,6 +574,11 @@ export function useLessonGame({
   const checkAnswer = useCallback(
     (userMove: SequenceMove) => {
       if (!currentProblem) return
+      // ○×の表示中などは手を受け付けない（間違えた手の直前の局面を上書きしないため）
+      if (isInputLocked) {
+        clearSelection()
+        return
+      }
 
       // ヒントをクリア
       setHintHighlight(null)
@@ -573,7 +606,12 @@ export function useLessonGame({
       }
 
       // 不正解のときに戻す局面（この手を指す直前）
-      const retryPoint = { boardState, lastMove }
+      const retryPoint = {
+        boardState,
+        lastMove,
+        sequenceIndex: expectedMoveIndex,
+        activeVariationIndices,
+      }
 
       setBoardState(newState)
       setLastMove({ from: userMove.from, to: userMove.to })
@@ -583,8 +621,33 @@ export function useLessonGame({
         // 不正解 - 盤面は既に更新済み。フィードバック後にこの手の直前の局面に戻す
         retryPointRef.current = retryPoint
         setHasAttemptedWrong(true)
-        setFeedback('incorrect')
-        setPendingAction('retry')
+        const showIncorrect = () => {
+          setFeedback('incorrect')
+          setPendingAction('retry')
+        }
+        // 相手にとがめる手（取る・逃げる・王手を防ぐ…）があれば、指して見せてから×
+        const correct = activeVariationIndices
+          .map((i) => currentProblem.correctSequences[i]?.[expectedMoveIndex])
+          .filter((step): step is SequenceMove => !!step && step.type !== 'pass')
+        const refutation = chooseRefutation(boardState, userMove, { correct })
+        if (!refutation) {
+          showIncorrect()
+          return
+        }
+        setIsRefuting(true)
+        setIsOpponentThinking(true)
+        opponentTimerRef.current = setTimeout(() => {
+          const { move } = refutation
+          setBoardState(applyFor(newState, move, 'gote'))
+          setLastMove({ from: move.type === 'move' ? move.from : undefined, to: move.to })
+          setRefutationMessage(refutation.message)
+          setIsOpponentThinking(false)
+          opponentTimerRef.current = setTimeout(() => {
+            opponentTimerRef.current = null
+            setIsRefuting(false)
+            showIncorrect()
+          }, REFUTATION_SHOW_MS)
+        }, OPPONENT_DELAY_MS)
         return
       }
 
@@ -610,6 +673,7 @@ export function useLessonGame({
       lastMove,
       sequenceIndex,
       activeVariationIndices,
+      isInputLocked,
       clearSelection,
       runOpponentStep,
       finishProblem,
@@ -619,8 +683,7 @@ export function useLessonGame({
   // セルタップ処理
   const handleCellPress = useCallback(
     (row: number, col: number) => {
-      // 解答再生中・相手思考中は操作をブロック
-      if (solutionPlayback.isPlaying || isOpponentThinking) return
+      if (isInputLocked) return
 
       const targetPos = { row, col }
       const piece = boardState.board[row][col]
@@ -717,16 +780,14 @@ export function useLessonGame({
       possibleMoves,
       clearSelection,
       checkAnswer,
-      solutionPlayback.isPlaying,
-      isOpponentThinking,
+      isInputLocked,
     ],
   )
 
   // 持ち駒タップ処理
   const handleCapturedPress = useCallback(
     (pieceType: PieceType) => {
-      // 解答再生中・相手思考中は操作をブロック
-      if (solutionPlayback.isPlaying || isOpponentThinking) return
+      if (isInputLocked) return
 
       const hand = boardState.capturedPieces.sente
       if (!hand[pieceType]) return
@@ -744,7 +805,7 @@ export function useLessonGame({
       const drops = getDropPositions(boardState.board, pieceType, 'sente')
       setPossibleMoves(drops)
     },
-    [boardState, selectedCaptured, clearSelection, solutionPlayback.isPlaying, isOpponentThinking],
+    [boardState, selectedCaptured, clearSelection, isInputLocked],
   )
 
   // 成り選択処理
@@ -792,6 +853,8 @@ export function useLessonGame({
     solutionPlayback.reset()
 
     retryPointRef.current = null
+    setIsRefuting(false)
+    setRefutationMessage(null)
     setBoardState(parseSfen(currentProblem.sfen))
     setLastMove(null)
     clearSelection()
@@ -900,6 +963,7 @@ export function useLessonGame({
   return {
     isReady,
     isOpponentThinking,
+    refutationMessage,
     instruction,
     problem: {
       current: currentProblem ?? null,
@@ -941,7 +1005,7 @@ export function useLessonGame({
       onReset: handleReset,
       onHint: handleHint,
       onSolution: handleSolution,
-      disabled: solutionPlayback.isPlaying || isOpponentThinking,
+      disabled: isInputLocked,
     },
     solutionPlayback,
   }

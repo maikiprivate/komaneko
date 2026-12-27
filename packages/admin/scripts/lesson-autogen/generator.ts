@@ -1,0 +1,492 @@
+/**
+ * 型（パターン）からレッスン問題を組み立てるエンジン
+ *
+ * 流れ（1問ごと）:
+ *   1. 型の sample() でランダムに駒を置く（シード付き乱数）
+ *   2. 共通チェック（行き場のない駒・二重配置など）
+ *   3. 合法手を生成し、型の reject() で「教える目的に合わない局面」を捨てる
+ *   4. 型の solve() で、合法手の中から正解手を選ぶ（手で書かない）
+ *   5. テンプレート文で instruction / explanation を作る
+ *
+ * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
+ */
+
+import type { MoveTreeStep } from '@komaneko/shared'
+import { applyMove } from '../../src/lib/shogi/moveGenerator'
+import { isCheck } from '../../src/lib/shogi/rules'
+import type {
+  BoardState,
+  CapturedPieces,
+  Move,
+  PieceType,
+  Position,
+} from '../../src/lib/shogi/types'
+import {
+  type Placement,
+  buildState,
+  hasDeadPiece,
+  hasDoublePawn,
+  inBoard,
+  legalMoves,
+  renderBoard,
+  toSfen,
+} from './board'
+import { checkSingle } from './material'
+import { isAllowedPiece, piecesIn, withPieces } from './pieces'
+import type { Rng } from './rng'
+
+/** moveTree の1手（SFEN の文字列か { move, instruction }。相手の手番には "pass" も書ける） */
+export type Step = MoveTreeStep
+
+/** 1手の SFEN（指示文つきの手からも取り出す） */
+export function stepMove(step: Step): string {
+  return typeof step === 'string' ? step : step.move
+}
+
+/** 難しさ（1 = ★ やさしい、2 = ★★ ふつう、3 = ★★★ むずかしい） */
+export type Difficulty = 1 | 2 | 3
+
+/** 合法手1つ（Move と SFEN文字列） */
+export interface LegalMove {
+  move: Move
+  sfen: string
+}
+
+/** 型の判定に渡す局面情報 */
+export interface PatternContext {
+  placements: Placement[]
+  /** 先手の持ち駒 */
+  hand: CapturedPieces
+  /** 主役の駒（この型で教える駒）の位置 */
+  subject: Position
+  state: BoardState
+  sfen: string
+  /** 先手の全合法手 */
+  legal: LegalMove[]
+  /** 主役の駒の合法手 */
+  subjectMoves: LegalMove[]
+}
+
+/** sample() の戻り値 */
+export interface Sampled {
+  placements: Placement[]
+  subject: Position
+  /** 先手の持ち駒（打つ型で使う） */
+  hand?: CapturedPieces
+  /** 後手の持ち駒（1手詰めで使う。合い駒に関わる） */
+  goteHand?: CapturedPieces
+  /** 型固有の情報（目標マスなど） */
+  params?: Record<string, unknown>
+}
+
+/** 型の定義 */
+export interface Pattern {
+  /** 型のID（レポート用） */
+  id: string
+  /** 型の説明（レポート用） */
+  description: string
+  /** ランダムに駒を置く */
+  sample(rng: Rng): Sampled
+  /** 教える目的に合わなければ、不採用の理由を返す。合えば null */
+  reject(ctx: PatternContext, params: Record<string, unknown>): string | null
+  /** 正解の手順（moveTree）を合法手から選ぶ */
+  solve(ctx: PatternContext, params: Record<string, unknown>): Step[][]
+  instruction(ctx: PatternContext, params: Record<string, unknown>): string
+  explanation(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): string
+  /** 盤面図で色を付けるマス（省略時は正解手の移動元・移動先から作る） */
+  marks?(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): BoardMarks
+  /** 難しさ（レポート・viewer 用。lessonFullExport には出さない） */
+  difficulty?: Difficulty
+  /**
+   * 問題の意図（テスト用。lessonFullExport には出さない）
+   * 2手の問題では、ゴールの条件と1手目の条件をここに書き、テストがアプリ側のルールで確かめる
+   */
+  meta?(ctx: PatternContext, params: Record<string, unknown>): unknown
+  /**
+   * 駒の損得が関わる型（material.ts）。
+   *   - single: 正解の手がどれも、ほかのどの手より駒の損得で歩1枚分以上得（生成器が確かめる）
+   *   - seq: 2手の問題。1手目・2手目とも同じ（seqPattern の中で確かめる）
+   */
+  material?: 'single' | 'seq'
+  /**
+   * 問題の「形」（同じレッスンで同じ形の問題を続けないため。省略時は SFEN）
+   * reject() が null を返した後に呼ばれる
+   */
+  signature?(ctx: PatternContext, params: Record<string, unknown>): string
+}
+
+/** 盤面図で色を付けるマス */
+export interface BoardMarks {
+  /** 動かす駒（打つ手なら持ち駒なので空） */
+  from: Position[]
+  /** 正解の行き先 */
+  to: Position[]
+  /** ねらう／取られる相手の駒 */
+  targets: Position[]
+}
+
+/** 捨てた候補の例（レポート用） */
+export interface RejectedExample {
+  sfen: string
+  reason: string
+  diagram: string
+  marks: BoardMarks
+}
+
+/** 生成された1問 */
+export interface GeneratedProblem {
+  patternId: string
+  sfen: string
+  playerTurn: 'black'
+  moveTree: Step[][]
+  instruction: string
+  explanation: string
+  /** 難しさ（レポート・viewer 用） */
+  difficulty?: Difficulty
+  /** 問題の意図（テスト用） */
+  meta?: unknown
+  /** 何回目の試行で採用されたか（レポート用） */
+  attempts: number
+  /** 不採用にした理由の集計（レポート用） */
+  rejections: Record<string, number>
+  /** 盤面図（正解の移動先に印付き） */
+  diagram: string
+  /** 盤面図で色を付けるマス */
+  marks: BoardMarks
+  /** 捨てた候補の最初の1つ（型の条件で捨てたもの。なければ undefined） */
+  rejectedExample?: RejectedExample
+  /** 問題の形（同じレッスンでの重なりの判定用） */
+  signature: string
+  /** 駒の損得が関わる型か（テスト用） */
+  material?: 'single' | 'seq'
+}
+
+const MAX_ATTEMPTS = 3000
+
+/** 駒の配置から、型の判定に渡す局面情報を作る */
+export function buildContext(
+  placements: Placement[],
+  subject: Position,
+  hand: CapturedPieces = {},
+  goteHand: CapturedPieces = {},
+): PatternContext {
+  const state = buildState(placements, hand, goteHand)
+  const legal = legalMoves(state, 'sente')
+  const subjectMoves = legal.filter(
+    (m) =>
+      m.move.type === 'move' && m.move.from.row === subject.row && m.move.from.col === subject.col,
+  )
+  return { placements, hand, subject, state, sfen: toSfen(state), legal, subjectMoves }
+}
+
+/** 型から1問を作る。条件に合う局面が見つからなければ例外 */
+export function generateProblem(
+  pattern: Pattern,
+  rng: Rng,
+  /** 同じレッスンですでに使った局面・形（重ならないようにする） */
+  used: Set<string> = new Set(),
+): GeneratedProblem {
+  const rejections: Record<string, number> = {}
+  let rejectedExample: RejectedExample | undefined
+  const reject = (reason: string) => {
+    rejections[reason] = (rejections[reason] ?? 0) + 1
+  }
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const { placements, subject, hand = {}, goteHand = {}, params = {} } = pattern.sample(rng)
+
+    // 共通チェック
+    if (placements.some((p) => !inBoard(p.pos))) {
+      reject('盤の外に駒を置こうとした')
+      continue
+    }
+    const keys = placements.map((p) => `${p.pos.row},${p.pos.col}`)
+    if (new Set(keys).size !== keys.length) {
+      reject('同じマスに駒が重なった')
+      continue
+    }
+    if (hasDeadPiece(placements)) {
+      reject('行き場のない駒がある')
+      continue
+    }
+    if (hasDoublePawn(placements)) {
+      reject('同じ筋に歩が2枚ある（二歩）')
+      continue
+    }
+    const pieceTypes = [
+      ...placements.map((p) => p.type),
+      ...Object.keys(hand),
+      ...Object.keys(goteHand),
+    ] as PieceType[]
+    if (!pieceTypes.every(isAllowedPiece)) {
+      reject('まだ習っていない駒がある')
+      continue
+    }
+    const kings = (owner: string) =>
+      placements.filter((p) => p.type === 'ou' && p.owner === owner).length
+    if (kings('sente') > 1 || kings('gote') > 1) {
+      reject('玉が2枚ある')
+      continue
+    }
+
+    const ctx = buildContext(placements, subject, hand, goteHand)
+    if (ctx.legal.length === 0) {
+      reject('先手に合法手がない')
+      continue
+    }
+    const { state, legal } = ctx
+    if (isCheck(state.board, 'gote')) {
+      // 先手の番なのに相手の玉が王手されている（ありえない局面）
+      reject('相手の玉が王手されたまま先手の番になっている')
+      continue
+    }
+    if (used.has(ctx.sfen)) {
+      reject('同じレッスンで同じ局面がすでに出ている')
+      continue
+    }
+
+    const reason = pattern.reject(ctx, params)
+    if (reason) {
+      reject(reason)
+      if (!rejectedExample) {
+        const marks = pattern.marks?.(ctx, params, []) ?? { from: [], to: [], targets: [] }
+        rejectedExample = { sfen: ctx.sfen, reason, diagram: renderBoard(state, marks.to), marks }
+      }
+      continue
+    }
+    const signature = pattern.signature?.(ctx, params) ?? ctx.sfen
+    if (used.has(signature)) {
+      reject('同じレッスンに同じ形の問題がすでにある')
+      continue
+    }
+
+    const moveTree = pattern.solve(ctx, params)
+    if (moveTree.length === 0 || moveTree.some((seq) => seq.length === 0)) {
+      reject('正解手が作れなかった')
+      continue
+    }
+
+    if (moveTree.some((seq) => reachesUnlearned(state, seq))) {
+      reject('手順を進めると、まだ習っていない駒が出る')
+      continue
+    }
+
+    if (pattern.material === 'single') {
+      const check = checkSingle(state, legal, new Set(moveTree.map((seq) => stepMove(seq[0]))))
+      if (!check.ok) {
+        reject(check.reason ?? '駒の損得が合わない')
+        continue
+      }
+    }
+
+    const firstMoves = moveTree.map((seq) => {
+      const first = legal.find((m) => m.sfen === stepMove(seq[0]))
+      if (!first) throw new Error(`solve() が合法手以外を返した: ${stepMove(seq[0])}`)
+      return first.move
+    })
+    const targets = firstMoves.map((m) => m.to)
+    const marks: BoardMarks = pattern.marks?.(ctx, params, moveTree) ?? {
+      from: firstMoves.flatMap((m) => (m.type === 'move' ? [m.from] : [])),
+      to: targets,
+      targets: targets.filter((p) => state.board[p.row][p.col]?.owner === 'gote'),
+    }
+
+    return {
+      patternId: pattern.id,
+      sfen: ctx.sfen,
+      playerTurn: 'black',
+      moveTree,
+      instruction: pattern.instruction(ctx, params),
+      explanation: pattern.explanation(ctx, params, moveTree),
+      difficulty: pattern.difficulty,
+      meta: pattern.meta?.(ctx, params),
+      attempts: attempt,
+      rejections,
+      diagram: renderBoard(state, targets),
+      marks,
+      rejectedExample,
+      signature,
+      ...(pattern.material && { material: pattern.material }),
+    }
+  }
+
+  const top = Object.entries(rejections)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([reason, n]) => `${reason}(${n})`)
+    .join(', ')
+  throw new Error(
+    `型 ${pattern.id}: ${MAX_ATTEMPTS}回試しても条件に合う局面が見つからなかった: ${top}`,
+  )
+}
+
+/** 生成スクリプトの出力（lessonFullExport 形式） */
+export interface LessonFullExport {
+  meta: { version: string; exportedAt: string; type: 'lesson'; count: number }
+  items: {
+    order: number
+    title: string
+    description: string
+    status: 'draft'
+    sections: {
+      order: number
+      title: string
+      lessons: {
+        order: number
+        title: string
+        problems: {
+          order: number
+          sfen: string
+          playerTurn: 'black'
+          moveTree: Step[][]
+          instruction: string
+          explanation: string
+        }[]
+      }[]
+    }[]
+  }[]
+}
+
+export interface LessonSpec {
+  courseOrder: number
+  courseTitle: string
+  courseDescription: string
+  sectionTitle: string
+  lessonTitle: string
+  patterns: Pattern[]
+}
+
+/** 型の並びから1レッスンを作り、lessonFullExport 形式にまとめる */
+export function generateLesson(
+  spec: LessonSpec,
+  rng: Rng,
+  exportedAt: string,
+): { data: LessonFullExport; problems: GeneratedProblem[] } {
+  const problems = spec.patterns.map((pattern) => generateProblem(pattern, rng))
+
+  const data: LessonFullExport = {
+    meta: { version: '1.0', exportedAt, type: 'lesson', count: 1 },
+    items: [
+      {
+        order: spec.courseOrder,
+        title: spec.courseTitle,
+        description: spec.courseDescription,
+        status: 'draft',
+        sections: [
+          {
+            order: 1,
+            title: spec.sectionTitle,
+            lessons: [
+              {
+                order: 1,
+                title: spec.lessonTitle,
+                problems: problems.map((p, i) => ({
+                  order: i + 1,
+                  sfen: p.sfen,
+                  playerTurn: p.playerTurn,
+                  moveTree: p.moveTree,
+                  instruction: p.instruction,
+                  explanation: p.explanation,
+                })),
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  }
+  return { data, problems }
+}
+
+/** 1コースに複数のセクション・レッスンを持たせる定義 */
+export interface CourseSpec {
+  courseOrder: number
+  courseTitle: string
+  courseDescription: string
+  sections: {
+    title: string
+    lessons: {
+      title: string
+      patterns: Pattern[]
+      /** 盤に置いてよい駒（自分・相手・持ち駒。省略時は制限なし。pieces.ts） */
+      pieces?: PieceType[]
+    }[]
+  }[]
+}
+
+/** 手順を進めたあとの局面に、いま置いてよくない駒（相手が成った駒など）が出るか */
+function reachesUnlearned(state: BoardState, seq: Step[]): boolean {
+  let s = state
+  for (const [i, step] of seq.entries()) {
+    const player = i % 2 === 0 ? 'sente' : 'gote'
+    const turn = { ...s, turn: player } as BoardState
+    const m = legalMoves(turn, player).find((x) => x.sfen === stepMove(step))
+    if (!m) return false
+    s = applyMove(turn, m.move)
+    if (![...piecesIn(s)].every(isAllowedPiece)) return true
+  }
+  return false
+}
+
+/** 生成した1レッスン分（レポート用） */
+export interface GeneratedLesson {
+  sectionTitle: string
+  lessonTitle: string
+  patterns: Pattern[]
+  problems: GeneratedProblem[]
+}
+
+/** コース定義から、複数レッスンをまとめた lessonFullExport を作る */
+export function generateCourse(
+  spec: CourseSpec,
+  rng: Rng,
+  exportedAt: string,
+): { data: LessonFullExport; lessons: GeneratedLesson[] } {
+  const lessons: GeneratedLesson[] = []
+  const sections = spec.sections.map((section, si) => ({
+    order: si + 1,
+    title: section.title,
+    lessons: section.lessons.map((lesson, li) => {
+      const used = new Set<string>()
+      const problems = withPieces(lesson.pieces, () =>
+        lesson.patterns.map((pattern) => {
+          const p = generateProblem(pattern, rng, used)
+          used.add(p.sfen)
+          used.add(p.signature)
+          return p
+        }),
+      )
+      lessons.push({
+        sectionTitle: section.title,
+        lessonTitle: lesson.title,
+        patterns: lesson.patterns,
+        problems,
+      })
+      return {
+        order: li + 1,
+        title: lesson.title,
+        problems: problems.map((p, i) => ({
+          order: i + 1,
+          sfen: p.sfen,
+          playerTurn: p.playerTurn,
+          moveTree: p.moveTree,
+          instruction: p.instruction,
+          explanation: p.explanation,
+        })),
+      }
+    }),
+  }))
+  const data: LessonFullExport = {
+    meta: { version: '1.0', exportedAt, type: 'lesson', count: 1 },
+    items: [
+      {
+        order: spec.courseOrder,
+        title: spec.courseTitle,
+        description: spec.courseDescription,
+        status: 'draft',
+        sections,
+      },
+    ],
+  }
+  return { data, lessons }
+}
