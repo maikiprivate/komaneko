@@ -1,9 +1,12 @@
 /**
  * 駒台コンポーネント（持ち駒表示）
+ *
+ * 盤の上下に置く1行の持ち駒表示。持ち駒の有無や種類の数に関わらず高さは一定にする
+ * （高さが変わると盤が上下にずれるため）。種類が多くて入りきらないときは横にスクロールする。
  */
 
-import { StyleSheet, View, TouchableOpacity } from 'react-native'
 import { Text } from '@/components/ui/Text'
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
 
 import Colors from '@/constants/Colors'
 import type { CapturedPieces, PieceType } from '../../lib/shogi/types'
@@ -24,11 +27,13 @@ interface PieceStandProps {
   hintPiece?: PieceType | null
 }
 
-// 駒台の高さを計算（駒の有無に関わらず一定）
-// pieceSize + pieceWrapper padding(4) + container paddingVertical(8) + border(2)
+/** 駒の上下の余白の合計（pieceWrapper の padding 4 ＋ 上下のすき間 4） */
 const PIECE_STAND_PADDING = 8
-/** 持ち駒がないときの行の高さ */
-const EMPTY_ROW_HEIGHT = 28
+
+/** 駒台の高さ。持ち駒がないときも駒1枚分を確保して、盤の位置を変えない */
+export function getPieceStandHeight(pieceSize: number): number {
+  return pieceSize + PIECE_STAND_PADDING
+}
 
 export function PieceStand({
   pieces,
@@ -48,19 +53,30 @@ export function PieceStand({
   // タップ可能かどうか（相手の駒台はタップ不可）
   const isTappable = !isOpponent && !!onPiecePress
 
-  // 駒台の高さ（駒の有無に関わらず一定）
   const hasPieces = HAND_PIECE_TYPES.some((pieceType) => (pieces[pieceType] ?? 0) > 0)
-  // 持ち駒がなければ「◯◯の持ち駒 なし」の1行だけ（茶色の帯は出さない）
-  const standHeight = hasPieces ? pieceSize + PIECE_STAND_PADDING : EMPTY_ROW_HEIGHT
+  // 持ち駒がなくても高さは同じ（ラベルに「なし」と出すだけ）
+  const standHeight = getPieceStandHeight(pieceSize)
 
   return (
-    <View style={[styles.container, { flexDirection: containerDirection, height: standHeight }, width ? { width } : undefined]}>
+    <View
+      style={[
+        styles.container,
+        { flexDirection: containerDirection, height: standHeight },
+        width ? { width } : undefined,
+      ]}
+    >
       {label && (
         <Text style={styles.label}>
           {label}の持ち駒{hasPieces ? '' : '  なし'}
         </Text>
       )}
-      <View style={[styles.piecesArea, { flexDirection: piecesDirection }]}>
+      <ScrollView
+        horizontal
+        style={styles.piecesArea}
+        contentContainerStyle={[styles.piecesContent, { flexDirection: piecesDirection }]}
+        showsHorizontalScrollIndicator={false}
+        scrollEnabled={hasPieces}
+      >
         {HAND_PIECE_TYPES.map((pieceType) => {
           const count = pieces[pieceType] ?? 0
           if (count === 0) return null
@@ -71,19 +87,21 @@ export function PieceStand({
           return (
             <TouchableOpacity
               key={pieceType}
-              style={[styles.pieceWrapper, isHint && styles.hintPiece, isSelected && styles.selectedPiece]}
+              style={[
+                styles.pieceWrapper,
+                isHint && styles.hintPiece,
+                isSelected && styles.selectedPiece,
+              ]}
               onPress={() => isTappable && onPiecePress(pieceType)}
               disabled={!isTappable}
               activeOpacity={isTappable ? 0.7 : 1}
             >
               <Piece type={pieceType} isOpponent={isOpponent} size={pieceSize} />
-              {count > 1 && (
-                <Text style={styles.count}>{count}</Text>
-              )}
+              {count > 1 && <Text style={styles.count}>{count}</Text>}
             </TouchableOpacity>
           )
         })}
-      </View>
+      </ScrollView>
     </View>
   )
 }
@@ -103,12 +121,18 @@ const styles = StyleSheet.create({
   },
   piecesArea: {
     flex: 1,
-    flexDirection: 'row',
+    alignSelf: 'stretch',
+  },
+  piecesContent: {
+    // 駒が少ないときも端（自分は左、相手は右）に寄せる
+    flexGrow: 1,
     alignItems: 'center',
+    // 枚数バッジ（右下にはみ出す）が切れないように
+    paddingRight: 4,
   },
   pieceWrapper: {
     position: 'relative',
-    marginHorizontal: 2,
+    marginHorizontal: 1,
     borderRadius: 4,
     padding: 2,
   },
@@ -120,8 +144,8 @@ const styles = StyleSheet.create({
   },
   count: {
     position: 'absolute',
-    bottom: -4,
-    right: -6,
+    bottom: -2,
+    right: -5,
     fontSize: 11,
     fontWeight: '900',
     color: Colors.light.shogi.countBadgeText,
