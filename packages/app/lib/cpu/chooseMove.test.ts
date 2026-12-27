@@ -8,9 +8,8 @@ import type { BoardState, Move, Position } from '../shogi/types'
 import { chooseMove, chooseMoveAsync, createSeededRng, think } from './chooseMove'
 import { evaluatePosition } from './engine/evaluate'
 import { SearchPosition } from './engine/position'
-import { bestReplyGain } from './legacy/chooseMove'
-import { boardValue, captureSwing } from './legacy/evaluate'
 import { CPU_LEVELS, getCpuLevel } from './levels'
+import { bestReplyGain, boardValue, captureSwing } from './testOracle'
 
 const sq = (file: number, rank: number): Position => ({ row: rank - 1, col: 9 - file })
 const seeds = Array.from({ length: 20 }, (_, i) => i + 1)
