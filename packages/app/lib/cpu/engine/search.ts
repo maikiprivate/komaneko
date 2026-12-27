@@ -17,10 +17,15 @@ import { CAPTURE_GAIN, evaluatePosition } from './evaluate'
 import {
   DROP_BASE,
   GOTE_BIT,
+  HI,
+  KA,
+  KY,
   MAX_MOVES,
   OU,
   PROMOTE,
+  RY,
   type SearchPosition,
+  UM,
   moveFrom,
   movePromote,
   moveTo,
@@ -73,6 +78,12 @@ export interface SearchLimits {
    */
   noise?: number
   noiseSeed?: number
+  /**
+   * 見落とし（弱い段の人間らしい間違い用。省略時はなし）。相手の手番の局面で、相手の駒打ちと、
+   * 遠く（overlookRange マス以上）へ動く飛び駒（香・角・飛・馬・竜）の手を読まない。
+   * 王手されている局面ではすべての手を読む。見落とした手しかなければ、詰みではなく局面の評価にする
+   */
+  overlook?: { drops: boolean; range: number }
   /** 根で選ばない手（千日手の連続王手で負けになる手など） */
   excluded?: number[]
   /** 同じ局面に戻ったら引き分けとみなす局面（対局の今までの局面のハッシュ lo） */
@@ -112,6 +123,8 @@ export class Searcher {
   private evalValue = new Int32Array(1 << EVAL_BITS)
   private qsearchLimit = MAX_QPLY
   private noise = 0
+  private overlookDrops = false
+  private overlookRange = 0
   private noiseSeed = 0
   private nodeLimit = Number.POSITIVE_INFINITY
   private rootDepth = 1
@@ -150,6 +163,8 @@ export class Searcher {
     this.qsearchLimit = Math.min(MAX_QPLY, limits.qsearchDepth)
     this.noise = limits.noise ?? 0
     this.noiseSeed = limits.noiseSeed ?? 0
+    this.overlookDrops = limits.overlook?.drops ?? false
+    this.overlookRange = limits.overlook?.range ?? 0
     this.nodeLimit = limits.maxNodes
     this.nodes = 0
     this.killers.fill(0)
@@ -401,6 +416,7 @@ export class Searcher {
     let best = -INF
     let bestMove = 0
     let legal = 0
+    let overlooked = false
     const alphaOrig = alpha
     for (let i = 0; i < n; i++) {
       if (i >= first) {
@@ -411,6 +427,10 @@ export class Searcher {
         this.pickNext(moves, scores, i, n)
       }
       const m = moves[i]
+      if (!inCheck && this.overlooks(m, ply)) {
+        overlooked = true
+        continue
+      }
       const isCapture = pos.board[moveTo(m)] !== 0 && moveFrom(m) < DROP_BASE
       const quiet = !isCapture && !movePromote(m)
       if (quiet && legal > 0 && m !== ttMove) {
@@ -470,7 +490,10 @@ export class Searcher {
       }
     }
 
-    if (legal === 0) return -MATE + ply
+    if (legal === 0) {
+      // 見落とした手しかなかった: 詰みとは思わず、いまの局面の評価にする
+      return overlooked ? this.evaluateCached() : -MATE + ply
+    }
     if (best === -INF) {
       // すべて省略した（深さ1の見込みのない手だけだった）
       return alpha
@@ -537,6 +560,7 @@ export class Searcher {
     for (let i = 0; i < n; i++) {
       this.pickNext(moves, scores, i, n)
       const m = moves[i]
+      if (this.overlooks(m, ply)) continue
       const victim = pos.board[moveTo(m)]
       // 取っても alpha に届かない手は読まない
       let gain = victim ? CAPTURE_GAIN[victim & 15] : 0
@@ -571,6 +595,20 @@ export class Searcher {
       }
     }
     return best
+  }
+
+  /** 見落とす手か（相手の手番 = 根から奇数手目の局面だけ） */
+  private overlooks(m: number, ply: number): boolean {
+    if ((ply & 1) === 0) return false
+    const from = moveFrom(m)
+    if (from >= DROP_BASE) return this.overlookDrops
+    if (this.overlookRange <= 0) return false
+    const t = this.pos.board[from] & 15
+    if (t !== KY && t !== KA && t !== HI && t !== UM && t !== RY) return false
+    const to = moveTo(m)
+    const dr = Math.abs(((from / 9) | 0) - ((to / 9) | 0))
+    const dc = Math.abs((from % 9) - (to % 9))
+    return Math.max(dr, dc) >= this.overlookRange
   }
 
   private toTT(score: number, ply: number): number {

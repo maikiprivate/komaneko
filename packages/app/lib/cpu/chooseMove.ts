@@ -108,6 +108,12 @@ function prepare(state: BoardState, level: CpuLevel, options: ChooseMoveOptions)
       if (after.result && after.result.winner === opponentOf(state.turn)) excluded.push(m)
     }
   }
+  const rng = options.rng ?? Math.random
+  // ときどき相手の手を見落とす（弱い段）
+  const overlook =
+    level.overlook > 0 && rng() < level.overlook
+      ? { drops: true, range: level.overlookRange }
+      : undefined
   const timeMs = options.timeBudgetMs ?? level.timeMs
   const steps = searcher.search({
     maxDepth: level.maxDepth,
@@ -115,7 +121,8 @@ function prepare(state: BoardState, level: CpuLevel, options: ChooseMoveOptions)
     qsearchDepth: level.qsearchDepth,
     margin: level.margin,
     noise: level.noise,
-    noiseSeed: Math.floor((options.rng ?? Math.random)() * 0x7fffffff),
+    noiseSeed: Math.floor(rng() * 0x7fffffff),
+    overlook,
     softTimeMs: timeMs * 0.5,
     hardTimeMs: timeMs,
     history,

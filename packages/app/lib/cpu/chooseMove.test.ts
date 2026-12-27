@@ -18,7 +18,7 @@ const isAt = (move: Move | null, pos: Position) =>
   move !== null && move.to.row === pos.row && move.to.col === pos.col
 
 /** 上の段（駒をタダで取られる手・1手で詰まされる手を指さない段） */
-const UPPER = ['futsuu', 'tsuyome', 'honki'] as const
+const UPPER = ['tsuyoi', 'totemotsuyoi', 'honki'] as const
 
 /** 指したあと、相手に1手で詰まされるか */
 function allowsMateInOne(state: BoardState, move: Move): boolean {
@@ -30,9 +30,9 @@ function allowsMateInOne(state: BoardState, move: Move): boolean {
 }
 
 describe('強さの段階', () => {
-  it('3〜5段階あり、星が順に増え、上の段ほど深く読む', () => {
-    expect(CPU_LEVELS.length).toBeGreaterThanOrEqual(3)
-    expect(CPU_LEVELS.length).toBeLessThanOrEqual(5)
+  it('6〜7段階あり、星が順に増え、上の段ほど深く読む', () => {
+    expect(CPU_LEVELS.length).toBeGreaterThanOrEqual(6)
+    expect(CPU_LEVELS.length).toBeLessThanOrEqual(7)
     CPU_LEVELS.forEach((level, i) => {
       expect(level.stars).toBe(i + 1)
       if (i > 0) {
@@ -274,7 +274,7 @@ describe('考える時間', () => {
 
   it('非同期版も合法手を返す', async () => {
     const state = createGame().states[0]
-    const move = await chooseMoveAsync(state, 'tsuyome', { rng: createSeededRng(3), sliceMs: 0 })
+    const move = await chooseMoveAsync(state, 'tsuyoi', { rng: createSeededRng(3), sliceMs: 0 })
     expect(move && isLegalMove(state, move)).toBe(true)
   })
 
