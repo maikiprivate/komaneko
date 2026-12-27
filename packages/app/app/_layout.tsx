@@ -124,14 +124,14 @@ function RootLayoutNav() {
         />
         <Stack.Screen
           name="vs-cpu/index"
-          options={{ ...stackHeaderOptions, headerShown: true, title: 'ねこと対局' }}
+          options={{ ...stackHeaderOptions, headerShown: true, title: '駒猫と対局' }}
         />
         <Stack.Screen
           name="vs-cpu/play"
           options={{
             ...stackHeaderOptions,
             headerShown: true,
-            title: 'ねこと対局',
+            title: '駒猫と対局',
             // 対局中にスワイプで戻って対局が消えないように
             gestureEnabled: false,
           }}

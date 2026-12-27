@@ -29,7 +29,7 @@ describe('resultPresentation', () => {
   it('負けは励ますひとこと', () => {
     const p = resultPresentation({ winner: 'gote', reason: 'checkmate' }, 'sente')
     expect(p.kind).toBe('lose')
-    expect(p.title).toBe('ねこの勝ち')
+    expect(p.title).toBe('駒猫の勝ち')
     expect(p.subtitle).toContain('おしかった')
   })
 

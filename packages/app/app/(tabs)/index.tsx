@@ -2,7 +2,7 @@
  * ホーム画面
  *
  * 上から: ヘッダー（ロゴ・連続日数・体力・設定）/ 駒猫と吹き出し /
- * 「つづきから」カード（主ボタンはこの画面でこれだけ）/ 週間カード / 詰将棋への行 / ねこと対局への行
+ * 「つづきから」カード（主ボタンはこの画面でこれだけ）/ 週間カード / 詰将棋への行 / 駒猫と対局への行
  */
 
 import { useRouter } from 'expo-router'
@@ -118,7 +118,7 @@ export default function HomeScreen() {
         {/* 詰将棋への行（仮: 「今日の1問」の仕組みはまだなく、3手詰めのつぎの問題へ進む） */}
         <TsumeshogiRow summary={tsumeshogi} />
 
-        {/* ねこと対局（CPU 対局） */}
+        {/* 駒猫と対局（CPU 対局） */}
         <VsCpuRow />
       </ScrollView>
 
@@ -241,7 +241,7 @@ function TsumeshogiRow({ summary }: { summary: ReturnType<typeof useTsumeshogiSu
   )
 }
 
-/** ねこと対局への行カード */
+/** 駒猫と対局への行カード */
 function VsCpuRow() {
   const router = useRouter()
   return (
@@ -249,13 +249,13 @@ function VsCpuRow() {
       style={styles.tsumeCard}
       contentStyle={styles.tsumeContent}
       onPress={() => router.push('/vs-cpu')}
-      accessibilityLabel="ねこと対局"
+      accessibilityLabel="駒猫と対局"
     >
       <View style={styles.tsumeIconBox}>
         <Image source={characterSitting} style={styles.vsCpuIcon} resizeMode="contain" />
       </View>
       <View style={styles.tsumeText}>
-        <Text style={styles.tsumeTitle}>ねこと対局</Text>
+        <Text style={styles.tsumeTitle}>駒猫と対局</Text>
         <Text style={styles.tsumeSub}>強さを選んで1局 ・ ハートは使わない</Text>
       </View>
       <ChevronIcon />

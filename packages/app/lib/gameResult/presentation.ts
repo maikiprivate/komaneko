@@ -1,5 +1,5 @@
 /**
- * ねこと対局の終局演出: 結果ごとの見せ方と紙吹雪のパラメータ
+ * 駒猫と対局の終局演出: 結果ごとの見せ方と紙吹雪のパラメータ
  *
  * 画面に依存しない部分だけをここに置く（テストできるように）。
  * 動かすのは components/vs-cpu/GameResultOverlay.tsx
@@ -41,12 +41,12 @@ export function resultPresentation(result: GameResult, playerSide: Player): Resu
       return {
         kind,
         title: 'あなたの勝ち！',
-        subtitle: result.reason === 'checkmate' ? 'みごとな詰みにゃ！' : 'ねこが投了したにゃ',
+        subtitle: result.reason === 'checkmate' ? 'みごとな詰みにゃ！' : '駒猫が投了したにゃ',
       }
     case 'lose':
       return {
         kind,
-        title: 'ねこの勝ち',
+        title: '駒猫の勝ち',
         subtitle:
           result.reason === 'resign' ? 'つぎは さいごまで指してみるにゃ' : 'おしかったにゃ！',
       }

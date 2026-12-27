@@ -1,5 +1,5 @@
 /**
- * ねこと対局: 強さと先後を選ぶ画面
+ * 駒猫と対局: 強さと先後を選ぶ画面
  */
 
 import { router, useLocalSearchParams } from 'expo-router'

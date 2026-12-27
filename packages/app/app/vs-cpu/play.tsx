@@ -1,12 +1,12 @@
 /**
- * ねこと対局: 対局画面
+ * 駒猫と対局: 対局画面
  *
- * 上から: 駒猫の吹き出し / 手番・手数・最後の手 / ねこの持ち駒・盤・あなたの持ち駒 /
+ * 上から: 駒猫の吹き出し / 手番・手数・最後の手 / 駒猫の持ち駒・盤・あなたの持ち駒 /
  * 「待った」「投了」（終局後は演出のあと、結果と「もう一回」「強さを変える」）
  */
 
 import { Stack, router, useLocalSearchParams } from 'expo-router'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -22,9 +22,14 @@ import { radius, spacing, typography } from '@/constants/Theme'
 import { useBoardLayout } from '@/hooks/useBoardLayout'
 import { useCpuGame } from '@/hooks/useCpuGame'
 import { getCpuLevel } from '@/lib/cpu/levels'
-import { getDialogueMessage } from '@/lib/dialogue'
+import {
+  type AdvantageBand,
+  type GameScene,
+  gameMoment,
+  pickGameLine,
+  toneForLevel,
+} from '@/lib/dialogue/gameLines'
 import { reasonLabel, resultPresentation } from '@/lib/gameResult/presentation'
-import type { GameRecord } from '@/lib/shogi/game'
 import { formatMove } from '@/lib/shogi/notation'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Player } from '@/lib/shogi/types'
@@ -34,18 +39,8 @@ const { palette } = Colors
 /** 終局から演出が出るまでの間（詰みは最後の一手を盤で見せてから） */
 const RESULT_OVERLAY_DELAY = { checkmate: 700, other: 250 }
 
-/** 局面が変わったときの駒猫のひとこと */
-function messageFor(game: GameRecord, playerSide: Player): string | null {
-  const { result } = game
-  if (result) {
-    if (result.winner === null) return getDialogueMessage('game_draw')
-    return getDialogueMessage(result.winner === playerSide ? 'game_win' : 'game_lose')
-  }
-  const lastIndex = game.moves.length - 1
-  if (lastIndex < 0 || !game.checks[lastIndex]) return null
-  const mover = game.states[lastIndex].turn
-  return getDialogueMessage(mover === playerSide ? 'game_player_check' : 'game_cpu_check')
-}
+/** CPU がこれより長く考えているときは「長考中」のセリフにする（強い段だけで起きる） */
+const LONG_THINK_MS = 1200
 
 export default function VsCpuPlayScreen() {
   const insets = useSafeAreaInsets()
@@ -58,26 +53,56 @@ export default function VsCpuPlayScreen() {
   // 終局の結果カードでフッターが高くなっても、盤の大きさは変えない
   const boardLayout = useBoardLayout({ freeze: !!game.result })
 
-  // 駒猫のセリフ
-  const [message, setMessage] = useState(() => getDialogueMessage('game_start'))
+  // 駒猫のセリフ（場面の決め方と選び方は lib/dialogue/gameLines.ts）
+  const tone = toneForLevel(level.id)
+  // 場面ごとに前に出したセリフ（同じものを続けて出さない）
+  const lastLineRef = useRef<Partial<Record<GameScene, string>>>({})
+  const say = useCallback(
+    (scene: GameScene, piece?: string) => {
+      const line = pickGameLine(scene, { tone, piece, avoid: [lastLineRef.current[scene]] })
+      lastLineRef.current[scene] = line.id
+      return line.message
+    },
+    [tone],
+  )
+  const [message, setMessage] = useState(() => say('start'))
   const movesCountRef = useRef(0)
+  // 言い終えた優勢・劣勢の段階
+  const bandRef = useRef<AdvantageBand>(0)
+  // 「もう一回」で始め直したか（待ったで0手にもどったときと分ける）
+  const restartingRef = useRef(false)
+  const isFirstRenderRef = useRef(true)
   useEffect(() => {
     const count = game.moves.length
     const undone = count < movesCountRef.current
     movesCountRef.current = count
-    if (count === 0 && !game.result) {
-      setMessage(getDialogueMessage(undone ? 'game_undo' : 'game_start'))
+    if (isFirstRenderRef.current) {
+      // 最初のセリフは useState で決めてある（すぐ別のセリフに変わらないように）
+      isFirstRenderRef.current = false
+      if (count === 0 && !game.result) return
+    }
+    if (restartingRef.current) {
+      restartingRef.current = false
+      bandRef.current = 0
+      setMessage(say('start'))
       return
     }
-    if (undone) {
-      setMessage(getDialogueMessage('game_undo'))
+    if (undone || (count === 0 && !game.result)) {
+      bandRef.current = 0
+      setMessage(say(undone ? 'undo' : 'start'))
       return
     }
-    const next = messageFor(game, playerSide)
-    if (next) setMessage(next)
-    else if (g.isCpuThinking) setMessage(getDialogueMessage('game_thinking'))
-    else setMessage('あなたの番にゃ')
-  }, [game, playerSide, g.isCpuThinking])
+    const moment = gameMoment(game, playerSide, bandRef.current)
+    bandRef.current = moment.announcedBand
+    setMessage(say(moment.scene, moment.piece))
+  }, [game, playerSide, say])
+
+  // 長考: CPU がしばらく考えているときのひとこと
+  useEffect(() => {
+    if (!g.isCpuThinking) return
+    const timer = setTimeout(() => setMessage(say('long_thinking')), LONG_THINK_MS)
+    return () => clearTimeout(timer)
+  }, [g.isCpuThinking, say])
 
   // 終局の演出。終局したら少し待って出す。「盤面を見る」で閉じ、待ったや「もう一回」で消える
   const [showResult, setShowResult] = useState(false)
@@ -94,6 +119,11 @@ export default function VsCpuPlayScreen() {
     return () => clearTimeout(timer)
   }, [game.result])
 
+  const handleRestart = () => {
+    restartingRef.current = true
+    g.restart()
+  }
+
   // 強さを選ぶ画面へもどる（選んでいた強さ・手番はその画面に残っている）
   const handleChangeLevel = () => {
     if (router.canGoBack()) router.back()
@@ -101,7 +131,7 @@ export default function VsCpuPlayScreen() {
   }
 
   const handleResign = () => {
-    Alert.alert('投了しますか？', 'この対局はねこの勝ちになるにゃ', [
+    Alert.alert('投了しますか？', 'この対局は駒猫の勝ちになるにゃ', [
       { text: 'つづける', style: 'cancel' },
       { text: '投了する', style: 'destructive', onPress: g.resign },
     ])
@@ -124,7 +154,7 @@ export default function VsCpuPlayScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: `ねこと対局 ・ ${level.label}` }} />
+      <Stack.Screen options={{ title: `駒猫と対局 ・ ${level.label}` }} />
       <View style={styles.screen}>
         <View style={styles.commentArea}>
           <KomanekoComment message={message} />
@@ -144,7 +174,7 @@ export default function VsCpuPlayScreen() {
 
         <View style={styles.boardArea} onLayout={boardLayout.onAreaLayout}>
           <View style={[styles.board, !boardLayout.isReady && styles.hidden]}>
-            <PieceStand pieces={topStand.pieces} isOpponent label="ねこ" width={boardWidth} />
+            <PieceStand pieces={topStand.pieces} isOpponent label="駒猫" width={boardWidth} />
             <ShogiBoard
               board={boardState.board}
               perspective={playerSide}
@@ -187,7 +217,7 @@ export default function VsCpuPlayScreen() {
                 <PrimaryButton
                   label="もう一回"
                   size="small"
-                  onPress={g.restart}
+                  onPress={handleRestart}
                   style={styles.resultButton}
                 />
               </View>
@@ -213,7 +243,7 @@ export default function VsCpuPlayScreen() {
             {...resultPresentation(game.result, playerSide)}
             message={message}
             detail={`${reasonLabel(game.result.reason)} ・ ${game.moves.length}手 ・ ${level.label}`}
-            onRetry={g.restart}
+            onRetry={handleRestart}
             onChangeLevel={handleChangeLevel}
             onDismiss={() => setShowResult(false)}
           />
@@ -253,7 +283,7 @@ function TurnBadge({
   return (
     <View style={[styles.badge, isPlayerTurn ? styles.badgePlayer : styles.badgeCpu]}>
       <Text style={[styles.badgeText, { color: isPlayerTurn ? palette.white : palette.inkSub }]}>
-        {isCpuThinking ? 'ねこが考え中…' : 'あなたの番'}
+        {isCpuThinking ? '駒猫が考え中…' : 'あなたの番'}
       </Text>
     </View>
   )
