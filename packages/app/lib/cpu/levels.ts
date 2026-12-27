@@ -7,7 +7,7 @@
  * - 静止探索の手数（駒の取り合いをどこまで読むか）
  * - 気まぐれ（温度・候補の幅 margin）: 最善手からの点数の差に応じた重み付きの乱択。
  *   重みは exp(-(最善 - 点数) / 温度)。根で margin までの手の正確な点数を出すので、margin が広いほど読みは浅くなる。
- *   下の3段で使う
+ *   下の3段で使う。最善手以外の候補は「人間が考えそうな手」（駒を取る・逃げる・前に出る・王手など。engine/natural.ts）に絞る
  * - 評価のゆらぎ（noise）: 読みは最善手だけに絞り、局面の評価に小さなゆらぎを足す。
  *   大きいほど形の良し悪しの判断が甘くなる
  * - 見落とし（overlook）: 1手ごとにこの確率で、相手の駒打ちと、遠くから動く飛び駒（香・角・飛・馬・竜）の手を読まない。
@@ -73,10 +73,10 @@ export const CPU_LEVELS: readonly CpuLevel[] = [
     maxNodes: 1_500,
     qsearchDepth: 3,
     timeMs: 500,
-    temperature: 80,
-    margin: 250,
+    temperature: 110,
+    margin: 300,
     noise: 0,
-    overlook: 0.7,
+    overlook: 0.75,
     overlookRange: 2,
   },
   {
@@ -99,7 +99,8 @@ export const CPU_LEVELS: readonly CpuLevel[] = [
     id: 'futsuu',
     label: 'ふつう',
     summary: 'ルールを覚えた人に',
-    description: 'ルールを覚えた人向けにゃ。駒をタダで取られないように気をつけるけど、ときどき見落とすにゃ',
+    description:
+      'ルールを覚えた人向けにゃ。駒をタダで取られないように気をつけるけど、ときどき見落とすにゃ',
     stars: 3,
     maxDepth: 2,
     maxNodes: 3_500,

@@ -12,6 +12,7 @@
 
 import { type GameRecord, opponentOf, playMoveUnchecked } from '../shogi/game'
 import type { BoardState, Move } from '../shogi/types'
+import { isNaturalMove } from './engine/natural'
 import { SearchPosition } from './engine/position'
 import { MATE_BOUND, type RootMove, type SearchResult, Searcher } from './engine/search'
 import { type CpuLevel, type CpuLevelId, getCpuLevel } from './levels'
@@ -58,13 +59,21 @@ function resolveLevel(level: CpuLevel | CpuLevelId): CpuLevel {
   return typeof level === 'string' ? getCpuLevel(level) : level
 }
 
-/** 点数から重み付きの乱択で1手選ぶ */
-export function pickRootMove(rootMoves: RootMove[], level: CpuLevel, rng: Rng): RootMove {
+/**
+ * 点数から重み付きの乱択で1手選ぶ
+ * natural を渡すと、最善手以外の候補は人間が考えそうな手（engine/natural.ts）だけにする
+ */
+export function pickRootMove(
+  rootMoves: RootMove[],
+  level: CpuLevel,
+  rng: Rng,
+  natural: (move: number) => boolean = () => true,
+): RootMove {
   const best = rootMoves.reduce((a, b) => (b.score > a.score ? b : a))
   // 詰ませられるときは必ず詰ませる（いちばん早い詰み）
   if (best.score >= MATE_BOUND) return best
   const pool = rootMoves.filter(
-    (r) => r === best || (r.exact && r.score >= best.score - level.margin),
+    (r) => r === best || (r.exact && r.score >= best.score - level.margin && natural(r.move)),
   )
   if (level.temperature <= 0 || pool.length === 1) {
     const tops = pool.filter((r) => r.score === best.score)
@@ -134,7 +143,8 @@ function prepare(state: BoardState, level: CpuLevel, options: ChooseMoveOptions)
 
 function finish(prepared: Prepared, result: SearchResult, level: CpuLevel, rng: Rng): ThinkResult {
   if (result.rootMoves.length === 0) return { move: null, depth: 0, nodes: 0, score: 0 }
-  const chosen = pickRootMove(result.rootMoves, level, rng)
+  const pos = prepared.pos
+  const chosen = pickRootMove(result.rootMoves, level, rng, (m) => isNaturalMove(pos, m))
   return {
     move: prepared.pos.toMove(chosen.move),
     depth: result.depth,
