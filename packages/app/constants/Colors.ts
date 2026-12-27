@@ -68,6 +68,8 @@ const palette = {
   greenStep: '#3B8547',
   /** 暗幕（モーダル・カットインの後ろ） */
   scrim: 'rgba(74, 46, 31, 0.55)',
+  /** 終局の演出の後ろ（盤をうっすら残す cream） */
+  creamVeil: 'rgba(255, 247, 236, 0.95)',
   /** 正解シートの上向きの影の色 */
   shadow: '#4A2E1F',
   transparent: 'transparent',

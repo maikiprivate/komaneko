@@ -2,7 +2,7 @@
  * ねこと対局: 対局画面
  *
  * 上から: 駒猫の吹き出し / 手番・手数・最後の手 / ねこの持ち駒・盤・あなたの持ち駒 /
- * 「待った」「投了」（終局後は結果と「もう一度」「やめる」）
+ * 「待った」「投了」（終局後は演出のあと、結果と「もう一回」「強さを変える」）
  */
 
 import { Stack, router, useLocalSearchParams } from 'expo-router'
@@ -16,29 +16,22 @@ import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { Card, PrimaryButton, SecondaryButton, Text, TextButton } from '@/components/ui'
+import { GameResultOverlay } from '@/components/vs-cpu/GameResultOverlay'
 import Colors from '@/constants/Colors'
 import { radius, spacing, typography } from '@/constants/Theme'
 import { useCpuGame } from '@/hooks/useCpuGame'
 import { getCpuLevel } from '@/lib/cpu/levels'
 import { getDialogueMessage } from '@/lib/dialogue'
-import type { GameRecord, GameResult } from '@/lib/shogi/game'
+import { reasonLabel, resultPresentation } from '@/lib/gameResult/presentation'
+import type { GameRecord } from '@/lib/shogi/game'
 import { formatMove } from '@/lib/shogi/notation'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Player } from '@/lib/shogi/types'
 
 const { palette } = Colors
 
-const REASON_LABELS: Record<GameResult['reason'], string> = {
-  checkmate: '詰み',
-  resign: '投了',
-  sennichite: '千日手',
-  perpetualCheck: '連続王手の千日手',
-}
-
-function resultTitle(result: GameResult, playerSide: Player): string {
-  if (result.winner === null) return '引き分け'
-  return result.winner === playerSide ? 'あなたの勝ち！' : 'ねこの勝ち'
-}
+/** 終局から演出が出るまでの間（詰みは最後の一手を盤で見せてから） */
+const RESULT_OVERLAY_DELAY = { checkmate: 700, other: 250 }
 
 /** 局面が変わったときの駒猫のひとこと */
 function messageFor(game: GameRecord, playerSide: Player): string | null {
@@ -83,6 +76,27 @@ export default function VsCpuPlayScreen() {
     else if (g.isCpuThinking) setMessage(getDialogueMessage('game_thinking'))
     else setMessage('あなたの番にゃ')
   }, [game, playerSide, g.isCpuThinking])
+
+  // 終局の演出。終局したら少し待って出す。「盤面を見る」で閉じ、待ったや「もう一回」で消える
+  const [showResult, setShowResult] = useState(false)
+  useEffect(() => {
+    if (!game.result) {
+      setShowResult(false)
+      return
+    }
+    const delay =
+      game.result.reason === 'checkmate'
+        ? RESULT_OVERLAY_DELAY.checkmate
+        : RESULT_OVERLAY_DELAY.other
+    const timer = setTimeout(() => setShowResult(true), delay)
+    return () => clearTimeout(timer)
+  }, [game.result])
+
+  // 強さを選ぶ画面へもどる（選んでいた強さ・手番はその画面に残っている）
+  const handleChangeLevel = () => {
+    if (router.canGoBack()) router.back()
+    else router.replace({ pathname: '/vs-cpu', params: { level: level.id, side: playerSide } })
+  }
 
   const handleResign = () => {
     Alert.alert('投了しますか？', 'この対局はねこの勝ちになるにゃ', [
@@ -154,21 +168,23 @@ export default function VsCpuPlayScreen() {
             <Card raised contentStyle={styles.resultCard}>
               <View style={styles.resultHeader}>
                 <View style={styles.resultHeading}>
-                  <Text style={styles.resultTitle}>{resultTitle(game.result, playerSide)}</Text>
+                  <Text style={styles.resultTitle}>
+                    {resultPresentation(game.result, playerSide).title}
+                  </Text>
                   <Text style={styles.resultReason}>
-                    {REASON_LABELS[game.result.reason]} ・ {game.moves.length}手
+                    {reasonLabel(game.result.reason)} ・ {game.moves.length}手
                   </Text>
                 </View>
                 {g.canUndo && <TextButton label="1手もどす" onPress={g.undo} />}
               </View>
               <View style={styles.resultButtons}>
                 <SecondaryButton
-                  label="やめる"
-                  onPress={() => router.back()}
+                  label="強さを変える"
+                  onPress={handleChangeLevel}
                   style={styles.resultButton}
                 />
                 <PrimaryButton
-                  label="もう一度"
+                  label="もう一回"
                   size="small"
                   onPress={g.restart}
                   style={styles.resultButton}
@@ -190,6 +206,17 @@ export default function VsCpuPlayScreen() {
         </View>
 
         <PromotionDialog visible={!!g.pendingPromotion} onSelect={g.handlePromotionSelect} />
+
+        {game.result && showResult && (
+          <GameResultOverlay
+            {...resultPresentation(game.result, playerSide)}
+            message={message}
+            detail={`${reasonLabel(game.result.reason)} ・ ${game.moves.length}手 ・ ${level.label}`}
+            onRetry={g.restart}
+            onChangeLevel={handleChangeLevel}
+            onDismiss={() => setShowResult(false)}
+          />
+        )}
       </View>
     </>
   )
