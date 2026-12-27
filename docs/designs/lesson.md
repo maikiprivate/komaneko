@@ -368,3 +368,18 @@ interface PromotionDialogProps {
 | `app/tsumeshogi/[id].tsx` | 盤面操作UI |
 | `components/shogi/ShogiBoard.tsx` | 盤面コンポーネント |
 | `lib/shogi/moveGenerator.ts` | 移動可能位置の計算 |
+
+## 持ち駒表示の高さ（盤の位置を動かさない）
+
+`components/shogi/PieceStand.tsx` は盤の上下に置く1行の持ち駒表示。持ち駒の有無や種類の数に関わらず、高さを「駒1枚分（pieceSize + 8）」で一定にする。以前は持ち駒がないとき 28pt、あるとき 40pt で、相手の持ち駒が 0 枚から増えたときや問題が切り替わったときに盤が 12pt 上下にずれていた。種類が多くて入りきらないときは横にスクロールする（折り返さない）。レッスン・詰将棋・ねこと対局のすべてがこの部品を使う。
+
+iPhone 18 Pro シミュレータで確認（盤の上端の y、吹き出しが1行の状態で比較）:
+
+| 状態 | 変更前 | 変更後 |
+|------|--------|--------|
+| 詰将棋: 後手の持ち駒なし | 261.3pt ![](images/piece-stand-height/before-tsume-empty.png) | 273.3pt ![](images/piece-stand-height/after-tsume-empty.png) |
+| 詰将棋: 後手の持ち駒4種・先手7種 | 273.3pt ![](images/piece-stand-height/before-tsume-many.png) | 273.3pt ![](images/piece-stand-height/after-tsume-many.png) |
+| レッスン: 持ち駒なし / 歩1枚 | ![](images/piece-stand-height/before-lesson-empty.png) | 326.3pt ![](images/piece-stand-height/after-lesson-empty.png) / 326.3pt ![](images/piece-stand-height/after-lesson-hand.png) |
+| ねこと対局: 開始時（両方なし） | | ![](images/piece-stand-height/after-vscpu-start.png) |
+
+駒猫の吹き出しの行数が変わると、盤は1行あたり約11pt動く（持ち駒とは別の原因。未対応）。
