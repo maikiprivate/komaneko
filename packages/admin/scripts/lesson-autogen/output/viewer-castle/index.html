@@ -54,6 +54,18 @@ details{margin:.6rem 0;font-size:.9rem}
 .h-strong{background:#f0a050}
 .h-soft{background:#f7d3a4}
 .choices{margin:0;padding-left:1.4rem}
+.layout-name{font-size:.75rem;font-weight:700;color:#8a3d0a;background:#ffe7d1;border-radius:999px;padding:1px 8px;margin-left:4px}
+.lcard{background:#fff;border:2px solid #f0e0c8;border-radius:18px;padding:14px;max-width:330px;box-shadow:0 3px 0 #ebd5b5}
+.lcard hr{border:none;height:2px;background:#f5e8d6;margin:10px 0}
+.pt-label{font-size:.75rem;font-weight:700;color:#8a3d0a;background:#ffe7d1;border-radius:999px;padding:2px 10px}
+.pt-head{font-size:1.1rem;font-weight:800;margin:.5rem 0 0}
+.pt-row{display:flex;gap:8px;margin:6px 0;font-size:.9rem}
+.pt-icon{font-size:.7rem;color:#b4520f;background:#fff0dc;border-radius:999px;padding:2px 6px;height:fit-content}
+.ch-head{display:flex;justify-content:space-between;margin-bottom:8px}
+.bar-row{display:grid;grid-template-columns:72px 1fr 28px;gap:8px;align-items:center;margin:6px 0;font-size:.85rem}
+.bar-track{height:16px;background:#f5e8d6;border-radius:999px;overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;background:#e8691e;border-radius:999px}
+.ch-scale{display:flex;justify-content:space-between;padding:0 36px 0 80px;font-size:.75rem;color:#7d7464}
 .choices li.correct{font-weight:700;color:#2f6b2a}
 summary{cursor:pointer;color:#7a4b12}
 
@@ -84,8 +96,8 @@ summary{cursor:pointer;color:#7a4b12}
 </div>
 <nav><a href="#castle01-s1">囲いって何？</a><a href="#castle02-s1">いろいろな囲い</a><a href="#castle03-s1">美濃囲いの形と特徴</a><a href="#castle04-1">美濃囲いを組む</a><a href="#castle05-s1">舟囲いの形と特徴</a><a href="#castle06-1">舟囲いを組む</a><a href="#castle07-s1">矢倉の形と特徴</a><a href="#castle08-1">金矢倉を組む</a><a href="#castle09-s1">穴熊の形と特徴</a><a href="#castle10-1">居飛車穴熊を組む</a><a href="#castle11-s1">囲いをくらべよう</a><a href="#castle12-1">囲いの崩し方</a><a href="#castle13-s1">まとめ</a></nav>
 <h2>囲いを覚えよう ／ 囲いを知る ／ 囲いって何？</h2><p class="muted">説明5・クイズ2・指す問題0（座学だけ。ハートを使わない）</p><section class="problem lecture" id="castle01-s1">
-<h3><span class="kind slide">説明</span> 玉が詰んだら負け</h3>
-<div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">将棋は、玉が逃げられなくなったら（詰んだら）負けにゃ。だから攻めるのと同じくらい、自分の玉を守るのが大事にゃ。</p><p class="muted">55字</p></div></div>
+<h3><span class="kind slide">説明</span> 玉が詰んだら負け <span class="layout-name">案A 駒猫が主役</span></h3>
+<div class="layout"><div><p class="muted">盤の図なし（大きな駒猫と吹き出し）</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">将棋は、玉が逃げられなくなったら（詰んだら）負けにゃ。だから攻めるのと同じくらい、自分の玉を守るのが大事にゃ。</p><p class="muted">55字</p></div></div>
 </section><section class="problem lecture" id="castle01-s2">
 <h3><span class="kind slide">説明</span> 囲う前の玉</h3>
 <div class="layout"><div><div class="diagram" style="--w:5;--h:4">
@@ -108,8 +120,8 @@ summary{cursor:pointer;color:#7a4b12}
 <p class="muted">範囲: 筋6〜2・段6〜9 ／ SFEN: <code>lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1</code></p>
 </div></div><div class="text"><p class="label">駒猫</p><p class="bubble">玉のまわりを金と銀が守っているにゃ。これなら少し攻められても、すぐには詰まないにゃ。</p><p class="muted">42字</p></div></div>
 </section><section class="problem lecture" id="castle01-s5">
-<h3><span class="kind slide">説明</span> このコースで学ぶ囲い</h3>
-<div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">美濃囲い・舟囲い・矢倉囲い・穴熊囲いの4つを学ぶにゃ。形と、強いところ・弱いところを覚えていくにゃ。</p><p class="muted">50字</p></div></div>
+<h3><span class="kind slide">説明</span> このコースで学ぶ囲い <span class="layout-name">案B ポイントカード</span></h3>
+<div class="layout"><div><div class="lcard"><span class="pt-label">ポイント</span><p class="pt-head">美濃・舟・矢倉・穴熊の4つを学ぶにゃ</p><hr><div class="pt-row"><span class="pt-icon">check</span><div><b>形</b><br>どの駒で、玉をどう守るか</div></div><div class="pt-row"><span class="pt-icon">shield</span><div><b>強いところ・弱いところ</b><br>どこからの攻めに強いか</div></div><div class="pt-row"><span class="pt-icon">bolt</span><div><b>組み方</b><br>自分で指して、囲いを組んでみる</div></div></div></div><div class="text"><p class="label">駒猫</p><p class="bubble">1つずつ見ていくにゃ。楽しみにゃ！</p><p class="muted">17字</p></div></div>
 </section><section class="problem lecture" id="castle01-s6">
 <h3><span class="kind quiz">クイズ</span> 囲いは、何のための形かにゃ？</h3>
 <div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">選択肢（◯ が正解）</p><ol class="choices"><li class="correct">◯ 自分の玉を守るため</li><li class="">相手の玉を早く詰ますため</li><li class="">駒をたくさん取るため</li></ol><p class="label">答えたあとの解説</p><p class="bubble">囲いは、自分の玉を守るための形にゃ。玉が詰んだら負けだから、守りも大事にゃ。</p></div></div>
@@ -565,21 +577,17 @@ summary{cursor:pointer;color:#7a4b12}
 </div>
 </div>
 </section><h2>囲いを覚えよう ／ くらべて選ぶ ／ 囲いをくらべよう</h2><p class="muted">説明4・クイズ2・指す問題0（座学だけ。ハートを使わない）</p><section class="problem lecture" id="castle11-s1">
-<h3><span class="kind slide">説明</span> 固さをくらべる</h3>
-<div class="layout"><div><div class="diagram" style="--w:5;--h:4">
-<div class="dg-files" style="grid-template-columns:repeat(5,1fr)"><div class="file">９</div><div class="file">８</div><div class="file">７</div><div class="file">６</div><div class="file">５</div></div>
-<div class="dg-body"><div class="dg-board"><div class="dg-cells" style="grid-template-columns:repeat(5,1fr)"><div class="cell"></div><div class="cell"></div><div class="cell"><i class="pc p-fu" role="img" aria-label="歩" title="歩"></i></div><div class="cell"></div><div class="cell"><i class="pc p-fu" role="img" aria-label="歩" title="歩"></i></div><div class="cell"><i class="pc p-fu" role="img" aria-label="歩" title="歩"></i></div><div class="cell"><i class="pc p-fu" role="img" aria-label="歩" title="歩"></i></div><div class="cell"><i class="pc p-kaku" role="img" aria-label="角" title="角"></i></div><div class="cell"><i class="pc p-fu" role="img" aria-label="歩" title="歩"></i></div><div class="cell"></div><div class="cell"><i class="pc p-kyo" role="img" aria-label="香" title="香"></i></div><div class="cell h-soft"><i class="pc p-gin" role="img" aria-label="銀" title="銀"></i></div><div class="cell"></div><div class="cell"></div><div class="cell"><i class="pc p-kin" role="img" aria-label="金" title="金"></i></div><div class="cell h-strong"><i class="pc p-ou" role="img" aria-label="王" title="王"></i></div><div class="cell"><i class="pc p-kei" role="img" aria-label="桂" title="桂"></i></div><div class="cell h-soft"><i class="pc p-kin" role="img" aria-label="金" title="金"></i></div><div class="cell"></div><div class="cell"></div></div></div><div class="dg-ranks" style="grid-template-rows:repeat(4,1fr)"><div class="rank">六</div><div class="rank">七</div><div class="rank">八</div><div class="rank">九</div></div></div>
-<p class="muted">範囲: 筋9〜5・段6〜9 ／ SFEN: <code>lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1</code></p>
-</div></div><div class="text"><p class="label">駒猫</p><p class="bubble">4つの中でいちばん固いのは穴熊囲いにゃ。舟囲いは手軽なぶん、守りはうすめにゃ。</p><p class="muted">39字</p></div></div>
+<h3><span class="kind slide">説明</span> 固さをくらべる <span class="layout-name">案C 図解つき</span></h3>
+<div class="layout"><div><div class="lcard"><div class="ch-head"><b>囲いの固さ</b><span class="muted">だいたいの目安</span></div><div class="bar-row"><span class="bar-label">舟囲い</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span class="muted">30</span></div><div class="bar-row"><span class="bar-label">美濃囲い</span><span class="bar-track"><span class="bar-fill" style="width:60%"></span></span><span class="muted">60</span></div><div class="bar-row"><span class="bar-label">矢倉囲い</span><span class="bar-track"><span class="bar-fill" style="width:65%"></span></span><span class="muted">65</span></div><div class="bar-row"><span class="bar-label">穴熊囲い</span><span class="bar-track"><span class="bar-fill" style="width:95%"></span></span><span class="muted">95</span></div><div class="ch-scale"><span>うすい</span><span>固い</span></div></div></div><div class="text"><p class="label">駒猫</p><p class="bubble">4つの中でいちばん固いのは穴熊囲いにゃ。舟囲いは手軽なぶん、守りはうすめにゃ。</p><p class="muted">39字</p></div></div>
 </section><section class="problem lecture" id="castle11-s2">
-<h3><span class="kind slide">説明</span> 組みやすさをくらべる</h3>
-<div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">舟囲いと美濃囲いは、少ない手数で組めるにゃ。矢倉囲いと穴熊囲いは固いけれど、組むのに手数がかかるにゃ。</p><p class="muted">51字</p></div></div>
+<h3><span class="kind slide">説明</span> 組みやすさをくらべる <span class="layout-name">案C 図解つき</span></h3>
+<div class="layout"><div><div class="lcard"><div class="ch-head"><b>組むのにかかる手数</b><span class="muted">だいたいの目安</span></div><div class="bar-row"><span class="bar-label">舟囲い</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span class="muted">30</span></div><div class="bar-row"><span class="bar-label">美濃囲い</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="muted">40</span></div><div class="bar-row"><span class="bar-label">矢倉囲い</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="muted">80</span></div><div class="bar-row"><span class="bar-label">穴熊囲い</span><span class="bar-track"><span class="bar-fill" style="width:90%"></span></span><span class="muted">90</span></div><div class="ch-scale"><span>少ない</span><span>多い</span></div></div></div><div class="text"><p class="label">駒猫</p><p class="bubble">舟囲いと美濃囲いは、少ない手数で組めるにゃ。矢倉囲いと穴熊囲いは固いけれど、組むのに手数がかかるにゃ。</p><p class="muted">51字</p></div></div>
 </section><section class="problem lecture" id="castle11-s3">
-<h3><span class="kind slide">説明</span> 強い向きをくらべる</h3>
-<div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">美濃囲いは横からの攻めに強く、矢倉囲いは正面（上）からの攻めに強いにゃ。囲いによって強い向きがちがうにゃ。</p><p class="muted">53字</p></div></div>
+<h3><span class="kind slide">説明</span> 強い向きをくらべる <span class="layout-name">案B ポイントカード</span></h3>
+<div class="layout"><div><div class="lcard"><span class="pt-label">ポイント</span><p class="pt-head">囲いごとに、強い向きがある</p><hr><div class="pt-row"><span class="pt-icon">shield</span><div><b>美濃囲い</b><br>横からの攻めに強い</div></div><div class="pt-row"><span class="pt-icon">shield</span><div><b>矢倉囲い</b><br>正面（上）からの攻めに強い</div></div></div></div><div class="text"><p class="label">駒猫</p><p class="bubble">囲いによって、強い向きがちがうにゃ。弱い向きから攻められないよう、気をつけるにゃ。</p><p class="muted">41字</p></div></div>
 </section><section class="problem lecture" id="castle11-s4">
-<h3><span class="kind slide">説明</span> 囲いの選び方</h3>
-<div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">早く攻めたいなら手数の少ない囲い、じっくり戦うなら固い囲いを選ぶにゃ。</p><p class="muted">35字</p></div></div>
+<h3><span class="kind slide">説明</span> 囲いの選び方 <span class="layout-name">案A 駒猫が主役</span></h3>
+<div class="layout"><div><p class="muted">盤の図なし（大きな駒猫と吹き出し）</p></div><div class="text"><p class="label">駒猫</p><p class="bubble">早く攻めたいなら手数の少ない囲い、じっくり戦うなら固い囲いを選ぶにゃ。</p><p class="muted">35字</p></div></div>
 </section><section class="problem lecture" id="castle11-s5">
 <h3><span class="kind quiz">クイズ</span> いちばん固いけれど、組むのに手数がかかる囲いはどれかにゃ？</h3>
 <div class="layout"><div><p class="muted">盤の図なし</p></div><div class="text"><p class="label">選択肢（◯ が正解）</p><ol class="choices"><li class="">舟囲い</li><li class="">美濃囲い</li><li class="correct">◯ 穴熊囲い</li></ol><p class="label">答えたあとの解説</p><p class="bubble">穴熊囲いはいちばん固いけれど、組むのに手数がかかるにゃ。</p></div></div>

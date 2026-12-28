@@ -404,6 +404,30 @@ describe('コース「囲いを覚えよう」の自動生成', () => {
     }
   })
 
+  it('図のない説明は、見せ方（駒猫が主役・ポイントカード・図解つき）を選び、3つとも使う', () => {
+    const used = new Set<string>()
+    for (const l of generated(42).lessons) {
+      for (const step of l.lecture) {
+        if (step.type !== 'slide' || step.content.diagram) continue
+        const { layout, points, chart, title } = step.content
+        expect(layout, title).toBeDefined()
+        used.add(layout as string)
+        if (layout === 'points') {
+          expect(points?.items.length, title).toBeGreaterThanOrEqual(2)
+          for (const t of [points?.headline ?? '', ...(points?.items ?? []).map((i) => i.text)]) {
+            expect(t, title).not.toMatch(/ねこ|ネコ|猫/)
+          }
+        }
+        if (layout === 'chart') {
+          // 棒はすべて同じ単位の目安。名前は重ならない
+          const labels = chart?.bars.map((b) => b.label) ?? []
+          expect(new Set(labels).size, title).toBe(labels.length)
+        }
+      }
+    }
+    expect([...used].sort()).toEqual(['character', 'chart', 'points'])
+  })
+
   it('座学の盤の図: sfen が正しい局面で、強調・矢印は範囲の中、玉（strong）と守りの金銀（soft）のマスに駒がある', () => {
     for (const l of generated(42).lessons) {
       for (const step of l.lecture) {

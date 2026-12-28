@@ -24,7 +24,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { type BoardDiagram, parseDiagramSquare, resolveDiagramRange } from '@komaneko/shared'
+import {
+  type BoardDiagram,
+  DEFAULT_CHART_NOTE,
+  type SlideStepContent,
+  parseDiagramSquare,
+  resolveDiagramRange,
+  resolveSlideLayout,
+} from '@komaneko/shared'
 import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
@@ -436,6 +443,18 @@ details{margin:.6rem 0;font-size:.9rem}
 .h-strong{background:#f0a050}
 .h-soft{background:#f7d3a4}
 .choices{margin:0;padding-left:1.4rem}
+.layout-name{font-size:.75rem;font-weight:700;color:#8a3d0a;background:#ffe7d1;border-radius:999px;padding:1px 8px;margin-left:4px}
+.lcard{background:#fff;border:2px solid #f0e0c8;border-radius:18px;padding:14px;max-width:330px;box-shadow:0 3px 0 #ebd5b5}
+.lcard hr{border:none;height:2px;background:#f5e8d6;margin:10px 0}
+.pt-label{font-size:.75rem;font-weight:700;color:#8a3d0a;background:#ffe7d1;border-radius:999px;padding:2px 10px}
+.pt-head{font-size:1.1rem;font-weight:800;margin:.5rem 0 0}
+.pt-row{display:flex;gap:8px;margin:6px 0;font-size:.9rem}
+.pt-icon{font-size:.7rem;color:#b4520f;background:#fff0dc;border-radius:999px;padding:2px 6px;height:fit-content}
+.ch-head{display:flex;justify-content:space-between;margin-bottom:8px}
+.bar-row{display:grid;grid-template-columns:72px 1fr 28px;gap:8px;align-items:center;margin:6px 0;font-size:.85rem}
+.bar-track{height:16px;background:#f5e8d6;border-radius:999px;overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;background:#e8691e;border-radius:999px}
+.ch-scale{display:flex;justify-content:space-between;padding:0 36px 0 80px;font-size:.75rem;color:#7d7464}
 .choices li.correct{font-weight:700;color:#2f6b2a}
 summary{cursor:pointer;color:#7a4b12}
 `
@@ -494,11 +513,47 @@ function diagramHtml(d: BoardDiagram): string {
 </div>`
 }
 
+const LAYOUT_NAMES = {
+  character: '案A 駒猫が主役',
+  points: '案B ポイントカード',
+  chart: '案C 図解つき',
+} as const
+
+/** 図のない説明（見せ方ごとに、アプリと同じ並びで出す） */
+function noDiagramSlideHtml(key: string, c: SlideStepContent): string {
+  const layout = resolveSlideLayout(c) ?? 'character'
+  let card = ''
+  if (layout === 'points' && c.points) {
+    const items = c.points.items
+      .map(
+        (i) =>
+          `<div class="pt-row"><span class="pt-icon">${esc(i.icon ?? 'check')}</span><div><b>${esc(i.title)}</b><br>${esc(i.text)}</div></div>`,
+      )
+      .join('')
+    card = `<div class="lcard"><span class="pt-label">ポイント</span><p class="pt-head">${esc(c.points.headline)}</p><hr>${items}</div>`
+  } else if (layout === 'chart' && c.chart) {
+    const bars = c.chart.bars
+      .map(
+        (b) =>
+          `<div class="bar-row"><span class="bar-label">${esc(b.label)}</span><span class="bar-track"><span class="bar-fill" style="width:${b.value}%"></span></span><span class="muted">${b.value}</span></div>`,
+      )
+      .join('')
+    card = `<div class="lcard"><div class="ch-head"><b>${esc(c.chart.title)}</b><span class="muted">${esc(c.chart.note ?? DEFAULT_CHART_NOTE)}</span></div>${bars}<div class="ch-scale"><span>${esc(c.chart.minLabel)}</span><span>${esc(c.chart.maxLabel)}</span></div></div>`
+  }
+  return `<section class="problem lecture" id="${key}">
+<h3><span class="kind slide">説明</span> ${esc(c.title)} <span class="layout-name">${LAYOUT_NAMES[layout]}</span></h3>
+<div class="layout"><div>${card || '<p class="muted">盤の図なし（大きな駒猫と吹き出し）</p>'}</div><div class="text"><p class="label">駒猫</p><p class="bubble">${esc(c.body)}</p><p class="muted">${c.body.length}字</p></div></div>
+</section>`
+}
+
 function lectureHtml(v: ViewLecture): string {
   const { step } = v
   const diagram = step.content.diagram
     ? diagramHtml(step.content.diagram)
     : '<p class="muted">盤の図なし</p>'
+  if (step.type === 'slide' && !step.content.diagram) {
+    return noDiagramSlideHtml(v.key, step.content)
+  }
   if (step.type === 'slide') {
     return `<section class="problem lecture" id="${v.key}">
 <h3><span class="kind slide">説明</span> ${esc(step.content.title)}</h3>

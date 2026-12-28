@@ -2,11 +2,15 @@ import { validateLessonStepContent } from '@komaneko/shared'
 import { describe, expect, it } from 'vitest'
 
 import {
+  addChartBar,
   addChoice,
+  addPointItem,
   buildLectureContent,
   createEmptyDraft,
   positionToSquare,
+  removeChartBar,
   removeChoice,
+  removePointItem,
   squareToPosition,
   toLectureDraft,
   toggleArrow,
@@ -62,7 +66,7 @@ describe('buildLectureContent / toLectureDraft', () => {
   it('説明: 図がなければ diagram を書かない', () => {
     const d = { ...createEmptyDraft('slide'), title: '囲い', body: '王を守るにゃ' }
     const content = buildLectureContent('slide', d, SFEN)
-    expect(content).toEqual({ title: '囲い', body: '王を守るにゃ' })
+    expect(content).toEqual({ title: '囲い', body: '王を守るにゃ', layout: 'character' })
     expect(validateLessonStepContent('slide', content)).toEqual([])
   })
 
@@ -122,5 +126,73 @@ describe('buildLectureContent / toLectureDraft', () => {
 
   it('形の違う content は空の下書きにする', () => {
     expect(toLectureDraft('quiz', null)).toEqual(createEmptyDraft('quiz'))
+  })
+
+  it('説明: ポイントカードは要点だけ、図解は棒だけを書き、読み戻すと同じ下書きになる', () => {
+    const base = { ...createEmptyDraft('slide'), title: '向き', body: '気をつけるにゃ' }
+    const points = {
+      ...base,
+      layout: 'points' as const,
+      points: {
+        headline: '囲いごとに、強い向きがある',
+        items: [
+          { icon: 'shield' as const, title: '美濃囲い', text: '横からの攻めに強い' },
+          { title: '矢倉囲い', text: '上からの攻めに強い' },
+        ],
+      },
+    }
+    const pc = buildLectureContent('slide', points, SFEN)
+    expect(pc).toEqual({
+      title: '向き',
+      body: '気をつけるにゃ',
+      layout: 'points',
+      points: points.points,
+    })
+    expect(validateLessonStepContent('slide', pc)).toEqual([])
+    expect(toLectureDraft('slide', pc)).toEqual(points)
+
+    const chart = {
+      ...base,
+      layout: 'chart' as const,
+      chart: {
+        title: '手数',
+        note: '  ',
+        minLabel: '少ない',
+        maxLabel: '多い',
+        bars: [
+          { label: '舟', value: 30 },
+          { label: '穴熊', value: 90 },
+        ],
+      },
+    }
+    const cc = buildLectureContent('slide', chart, SFEN)
+    expect(cc).toEqual({
+      title: '向き',
+      body: '気をつけるにゃ',
+      layout: 'chart',
+      chart: { title: '手数', minLabel: '少ない', maxLabel: '多い', bars: chart.chart.bars },
+    })
+    expect(validateLessonStepContent('slide', cc)).toEqual([])
+  })
+
+  it('説明: 盤の図があれば見せ方を書かない', () => {
+    const d = { ...createEmptyDraft('slide'), title: 'a', body: 'b', layout: 'chart' as const }
+    const content = buildLectureContent('slide', { ...d, hasDiagram: true }, SFEN)
+    expect(content).toEqual({ title: 'a', body: 'b', diagram: { sfen: SFEN } })
+    expect(validateLessonStepContent('slide', content)).toEqual([])
+  })
+})
+
+describe('要点・棒の数', () => {
+  it('要点は 2〜3、棒は 2〜5', () => {
+    let d = createEmptyDraft('slide')
+    d = addPointItem(addPointItem(d))
+    expect(d.points.items).toHaveLength(3)
+    d = removePointItem(removePointItem(d, 0), 0)
+    expect(d.points.items).toHaveLength(2)
+    for (let i = 0; i < 5; i++) d = addChartBar(d)
+    expect(d.chart.bars).toHaveLength(5)
+    for (let i = 0; i < 5; i++) d = removeChartBar(d, 0)
+    expect(d.chart.bars).toHaveLength(2)
   })
 })

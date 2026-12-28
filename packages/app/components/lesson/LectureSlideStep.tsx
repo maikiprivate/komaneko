@@ -5,13 +5,14 @@
  * 詳細: docs/designs/lesson-lecture-steps.md
  */
 
-import type { SlideStepContent } from '@komaneko/shared'
+import { type SlideStepContent, resolveSlideLayout } from '@komaneko/shared'
 import { Image, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
 import { BoardDiagram } from '@/components/shogi/BoardDiagram'
 import { PrimaryButton, SpeechBubble, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { spacing, typography } from '@/constants/Theme'
+import { CharacterLayout, ChartLayout, PointsLayout } from './SlideLayouts'
 
 const { palette } = Colors
 const characterImage = require('@/assets/images/character/sitting.png')
@@ -28,8 +29,6 @@ interface LectureSlideStepProps {
 const DIAGRAM_HEIGHT_RATIO = 0.46
 /** 座学の盤の図の1マスの最大（3段などの狭い図でも大きく見せる） */
 const DIAGRAM_MAX_CELL = 84
-/** 図がないときの駒猫の大きさ */
-const BIG_CHARACTER = 132
 
 export function LectureSlideStep({ content, label, isLast, onNext }: LectureSlideStepProps) {
   const { width, height } = useWindowDimensions()
@@ -63,13 +62,8 @@ export function LectureSlideStep({ content, label, isLast, onNext }: LectureSlid
             </View>
           </>
         ) : (
-          // 図がないとき: 吹き出しを画面の中ほどに置き、その下に駒猫を大きめに出す
-          <View style={styles.centered}>
-            <SpeechBubble style={styles.bigBubble} textStyle={styles.bigBody}>
-              {content.body}
-            </SpeechBubble>
-            <Image source={characterImage} style={styles.bigCharacter} resizeMode="contain" />
-          </View>
+          // 図がないとき: 見せ方（駒猫が主役・ポイントカード・図解つき）で出し分ける
+          <NoDiagram content={content} />
         )}
       </ScrollView>
 
@@ -78,6 +72,18 @@ export function LectureSlideStep({ content, label, isLast, onNext }: LectureSlid
       </View>
     </View>
   )
+}
+
+/** 図がない説明。見せ方に合う中身がなければ「駒猫が主役」にする */
+function NoDiagram({ content }: { content: SlideStepContent }) {
+  const layout = resolveSlideLayout(content)
+  if (layout === 'points' && content.points) {
+    return <PointsLayout points={content.points} body={content.body} />
+  }
+  if (layout === 'chart' && content.chart) {
+    return <ChartLayout chart={content.chart} body={content.body} />
+  }
+  return <CharacterLayout body={content.body} />
 }
 
 const styles = StyleSheet.create({
@@ -124,29 +130,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 25,
     color: palette.ink,
-  },
-  centered: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.xl,
-  },
-  bigBubble: {
-    alignSelf: 'stretch',
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.xl,
-  },
-  bigBody: {
-    fontSize: 17,
-    fontWeight: '500',
-    lineHeight: 29,
-    color: palette.ink,
-  },
-  bigCharacter: {
-    width: BIG_CHARACTER,
-    height: BIG_CHARACTER,
-    marginTop: spacing.sm,
-    marginLeft: spacing.xs,
   },
   footer: {
     paddingHorizontal: spacing.xl,

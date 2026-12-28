@@ -59,12 +59,53 @@ export interface BoardDiagram {
   arrows?: DiagramArrow[]
 }
 
+/**
+ * 図がない説明の見せ方
+ * - character: 駒猫が主役（大きな駒猫と吹き出し。本文だけで作れる）。省略時はこれ
+ * - points: ポイントカード（大事な一文と要点 2〜3。本文はカードの下の駒猫の一言）
+ * - chart: 図解つき（横棒のくらべ図。本文はカードの下の駒猫の説明）
+ * 盤の図があるときは使わない（図と吹き出しの今の見せ方）
+ */
+export const SLIDE_LAYOUTS = ['character', 'points', 'chart'] as const
+export type SlideLayout = (typeof SLIDE_LAYOUTS)[number]
+
+/** ポイントカードの要点の丸アイコン */
+export const SLIDE_POINT_ICONS = ['bolt', 'shield', 'check', 'clock', 'star'] as const
+export type SlidePointIcon = (typeof SLIDE_POINT_ICONS)[number]
+
+/** ポイントカード（案B） */
+export interface SlidePoints {
+  /** 大事な一文（2行まで） */
+  headline: string
+  /** 要点 2〜3 */
+  items: { icon?: SlidePointIcon; title: string; text: string }[]
+}
+
+/** 図解つき（案C）: 横棒のくらべ図 */
+export interface SlideChart {
+  /** 図の見出し（「組むのにかかる手数」） */
+  title: string
+  /** 注記（省略時は「だいたいの目安」） */
+  note?: string
+  /** 目盛りの両端の言葉（「少ない」「多い」） */
+  minLabel: string
+  maxLabel: string
+  /** 棒 2〜5。value は 0〜100 の目安 */
+  bars: { label: string; value: number }[]
+}
+
 /** 説明のステップの中身 */
 export interface SlideStepContent {
   title: string
   /** 本文（駒猫のせりふ） */
   body: string
   diagram?: BoardDiagram
+  /** 図がないときの見せ方（省略時は character） */
+  layout?: SlideLayout
+  /** layout が points のとき */
+  points?: SlidePoints
+  /** layout が chart のとき */
+  chart?: SlideChart
 }
 
 /** クイズのステップの中身 */
@@ -94,7 +135,32 @@ export const LESSON_STEP_LIMITS = {
   minChoices: 2,
   maxChoices: 4,
   maxArrows: 12,
+  pointHeadline: 32,
+  pointTitle: 20,
+  pointText: 30,
+  minPoints: 2,
+  maxPoints: 3,
+  chartTitle: 30,
+  chartNote: 20,
+  chartScaleLabel: 8,
+  chartBarLabel: 8,
+  minBars: 2,
+  maxBars: 5,
 } as const
+
+/** 図解の注記の既定 */
+export const DEFAULT_CHART_NOTE = 'だいたいの目安'
+
+/** 説明の見せ方（図があるときは null = 図と吹き出し） */
+export function resolveSlideLayout(content: {
+  diagram?: unknown
+  layout?: unknown
+}): SlideLayout | null {
+  if (content.diagram) return null
+  return (SLIDE_LAYOUTS as readonly unknown[]).includes(content.layout)
+    ? (content.layout as SlideLayout)
+    : 'character'
+}
 
 // =============================================================================
 // 小さな関数
@@ -305,14 +371,96 @@ export function validateBoardDiagram(value: unknown): string[] {
   return errors
 }
 
+function validatePoints(value: unknown, errors: string[]): void {
+  const L = LESSON_STEP_LIMITS
+  if (!isPlainObject(value)) {
+    errors.push('ポイント: { headline, items } で指定してください')
+    return
+  }
+  checkKeys(value, ['headline', 'items'], 'ポイント: ', errors)
+  checkText(value.headline, 'ポイントの一文', L.pointHeadline, errors, { required: true })
+  if (!Array.isArray(value.items)) {
+    errors.push('ポイント: 要点は配列で指定してください')
+    return
+  }
+  if (value.items.length < L.minPoints || value.items.length > L.maxPoints) {
+    errors.push(`ポイント: 要点は${L.minPoints}〜${L.maxPoints}個にしてください`)
+  }
+  value.items.forEach((item, i) => {
+    const label = `ポイントの要点${i + 1}`
+    if (!isPlainObject(item)) {
+      errors.push(`${label}: { title, text } で指定してください`)
+      return
+    }
+    checkKeys(item, ['icon', 'title', 'text'], `${label}: `, errors)
+    if (item.icon !== undefined && !(SLIDE_POINT_ICONS as readonly unknown[]).includes(item.icon)) {
+      errors.push(`${label}: アイコンは ${SLIDE_POINT_ICONS.join(' / ')} のどれかです`)
+    }
+    checkText(item.title, `${label}の見出し`, L.pointTitle, errors, { required: true })
+    checkText(item.text, `${label}の説明`, L.pointText, errors, { required: true })
+  })
+}
+
+function validateChart(value: unknown, errors: string[]): void {
+  const L = LESSON_STEP_LIMITS
+  if (!isPlainObject(value)) {
+    errors.push('図解: { title, minLabel, maxLabel, bars } で指定してください')
+    return
+  }
+  checkKeys(value, ['title', 'note', 'minLabel', 'maxLabel', 'bars'], '図解: ', errors)
+  checkText(value.title, '図解の見出し', L.chartTitle, errors, { required: true })
+  if (value.note !== undefined) {
+    checkText(value.note, '図解の注記', L.chartNote, errors, { required: false })
+  }
+  checkText(value.minLabel, '図解の目盛り（少ないほう）', L.chartScaleLabel, errors, {
+    required: true,
+  })
+  checkText(value.maxLabel, '図解の目盛り（多いほう）', L.chartScaleLabel, errors, {
+    required: true,
+  })
+  if (!Array.isArray(value.bars)) {
+    errors.push('図解: 棒は配列で指定してください')
+    return
+  }
+  if (value.bars.length < L.minBars || value.bars.length > L.maxBars) {
+    errors.push(`図解: 棒は${L.minBars}〜${L.maxBars}本にしてください`)
+  }
+  value.bars.forEach((bar, i) => {
+    const label = `図解の棒${i + 1}`
+    if (!isPlainObject(bar)) {
+      errors.push(`${label}: { label, value } で指定してください`)
+      return
+    }
+    checkKeys(bar, ['label', 'value'], `${label}: `, errors)
+    checkText(bar.label, `${label}の名前`, L.chartBarLabel, errors, { required: true })
+    if (!isIntIn(bar.value, 0, 100)) {
+      errors.push(`${label}: 長さは 0〜100 の整数で指定してください`)
+    }
+  })
+}
+
 function validateSlide(value: Record<string, unknown>): string[] {
   const errors: string[] = []
-  checkKeys(value, ['title', 'body', 'diagram'], '', errors)
+  checkKeys(value, ['title', 'body', 'diagram', 'layout', 'points', 'chart'], '', errors)
   checkText(value.title, 'タイトル', LESSON_STEP_LIMITS.slideTitle, errors, { required: true })
   checkText(value.body, '本文', LESSON_STEP_LIMITS.slideBody, errors, { required: true })
-  if (value.diagram !== undefined && value.diagram !== null) {
+  const hasDiagram = value.diagram !== undefined && value.diagram !== null
+  if (hasDiagram) {
     errors.push(...validateBoardDiagram(value.diagram))
   }
+
+  if (value.layout !== undefined) {
+    if (!(SLIDE_LAYOUTS as readonly unknown[]).includes(value.layout)) {
+      errors.push(`見せ方は ${SLIDE_LAYOUTS.join(' / ')} のどれかです`)
+    } else if (hasDiagram) {
+      errors.push('盤の図があるときは、見せ方を選べません')
+    }
+  }
+  const layout = value.layout
+  if (layout === 'points') validatePoints(value.points, errors)
+  else if (value.points !== undefined) errors.push('ポイントは、見せ方が points のときだけ書けます')
+  if (layout === 'chart') validateChart(value.chart, errors)
+  else if (value.chart !== undefined) errors.push('図解は、見せ方が chart のときだけ書けます')
   return errors
 }
 

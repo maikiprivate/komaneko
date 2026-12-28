@@ -188,6 +188,18 @@ function renderLecture(steps: LectureStep[]): string[] {
       lines.push(`### 説明${slides}: ${step.content.title}`)
       lines.push('')
       lines.push(`- 本文: ${step.content.body}`)
+      const { layout, points, chart } = step.content
+      if (layout) lines.push(`- 見せ方: ${layout}`)
+      if (points) {
+        lines.push(`- ポイント: ${points.headline}`)
+        for (const i of points.items) lines.push(`  - [${i.icon ?? 'check'}] ${i.title}: ${i.text}`)
+      }
+      if (chart) {
+        lines.push(
+          `- 図解: ${chart.title}（${chart.minLabel}〜${chart.maxLabel}、${chart.note ?? 'だいたいの目安'}）`,
+        )
+        for (const b of chart.bars) lines.push(`  - ${b.label}: ${b.value}`)
+      }
     } else {
       quizzes++
       lines.push(`### クイズ${quizzes}: ${step.content.question}`)

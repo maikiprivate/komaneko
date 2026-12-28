@@ -89,6 +89,7 @@ export const whatIsCastle: LectureStep[] = [
     content: {
       title: '玉が詰んだら負け',
       body: '将棋は、玉が逃げられなくなったら（詰んだら）負けにゃ。だから攻めるのと同じくらい、自分の玉を守るのが大事にゃ。',
+      layout: 'character',
     },
   },
   {
@@ -124,7 +125,16 @@ export const whatIsCastle: LectureStep[] = [
     type: 'slide',
     content: {
       title: 'このコースで学ぶ囲い',
-      body: '美濃囲い・舟囲い・矢倉囲い・穴熊囲いの4つを学ぶにゃ。形と、強いところ・弱いところを覚えていくにゃ。',
+      body: '1つずつ見ていくにゃ。楽しみにゃ！',
+      layout: 'points',
+      points: {
+        headline: '美濃・舟・矢倉・穴熊の4つを学ぶにゃ',
+        items: [
+          { icon: 'check', title: '形', text: 'どの駒で、玉をどう守るか' },
+          { icon: 'shield', title: '強いところ・弱いところ', text: 'どこからの攻めに強いか' },
+          { icon: 'bolt', title: '組み方', text: '自分で指して、囲いを組んでみる' },
+        ],
+      },
     },
   },
   {
@@ -418,7 +428,19 @@ export const compareCastles: LectureStep[] = [
     content: {
       title: '固さをくらべる',
       body: '4つの中でいちばん固いのは穴熊囲いにゃ。舟囲いは手軽なぶん、守りはうすめにゃ。',
-      diagram: castleDiagram(ANAGUMA, LEFT),
+      layout: 'chart',
+      // 長さは「だいたいの目安」。穴熊がいちばん固く、舟がうすい（美濃と矢倉はその間）
+      chart: {
+        title: '囲いの固さ',
+        minLabel: 'うすい',
+        maxLabel: '固い',
+        bars: [
+          { label: '舟囲い', value: 30 },
+          { label: '美濃囲い', value: 60 },
+          { label: '矢倉囲い', value: 65 },
+          { label: '穴熊囲い', value: 95 },
+        ],
+      },
     },
   },
   {
@@ -426,13 +448,34 @@ export const compareCastles: LectureStep[] = [
     content: {
       title: '組みやすさをくらべる',
       body: '舟囲いと美濃囲いは、少ない手数で組めるにゃ。矢倉囲いと穴熊囲いは固いけれど、組むのに手数がかかるにゃ。',
+      layout: 'chart',
+      // 長さは「だいたいの目安」。舟・美濃は少なく、矢倉・穴熊は多い
+      chart: {
+        title: '組むのにかかる手数',
+        minLabel: '少ない',
+        maxLabel: '多い',
+        bars: [
+          { label: '舟囲い', value: 30 },
+          { label: '美濃囲い', value: 40 },
+          { label: '矢倉囲い', value: 80 },
+          { label: '穴熊囲い', value: 90 },
+        ],
+      },
     },
   },
   {
     type: 'slide',
     content: {
       title: '強い向きをくらべる',
-      body: '美濃囲いは横からの攻めに強く、矢倉囲いは正面（上）からの攻めに強いにゃ。囲いによって強い向きがちがうにゃ。',
+      body: '囲いによって、強い向きがちがうにゃ。弱い向きから攻められないよう、気をつけるにゃ。',
+      layout: 'points',
+      points: {
+        headline: '囲いごとに、強い向きがある',
+        items: [
+          { icon: 'shield', title: '美濃囲い', text: '横からの攻めに強い' },
+          { icon: 'shield', title: '矢倉囲い', text: '正面（上）からの攻めに強い' },
+        ],
+      },
     },
   },
   {
@@ -440,6 +483,7 @@ export const compareCastles: LectureStep[] = [
     content: {
       title: '囲いの選び方',
       body: '早く攻めたいなら手数の少ない囲い、じっくり戦うなら固い囲いを選ぶにゃ。',
+      layout: 'character',
     },
   },
   {

@@ -6,6 +6,7 @@ import {
   lessonUsesHearts,
   normalizeLessonStepType,
   parseDiagramSquare,
+  resolveSlideLayout,
   toDiagramSquare,
   validateBoardDiagram,
   validateLessonStepContent,
@@ -140,5 +141,75 @@ describe('validateLessonStepContent', () => {
     expect(validateLessonStepContent('quiz', { ...ok, answerIndex: 2 })).toHaveLength(1)
     expect(validateLessonStepContent('quiz', { ...ok, choices: ['a', 'a'] })).toHaveLength(1)
     expect(validateLessonStepContent('quiz', { ...ok, choices: ['a', ''] })).toHaveLength(1)
+  })
+})
+
+describe('説明の見せ方（図がないとき）', () => {
+  const base = { title: 'くらべる', body: '少ない手数で組めるにゃ。' }
+  const points = {
+    headline: '固い囲いほど、手数がかかる',
+    items: [
+      { icon: 'bolt', title: '舟囲い・美濃囲い', text: '少ない手数で組める' },
+      { icon: 'shield', title: '矢倉・穴熊', text: '固いけれど手数がかかる' },
+    ],
+  }
+  const chart = {
+    title: '組むのにかかる手数',
+    minLabel: '少ない',
+    maxLabel: '多い',
+    bars: [
+      { label: '舟囲い', value: 30 },
+      { label: '穴熊', value: 90 },
+    ],
+  }
+
+  it('見せ方なし・character・points・chart はどれも通る', () => {
+    expect(validateLessonStepContent('slide', base)).toEqual([])
+    expect(validateLessonStepContent('slide', { ...base, layout: 'character' })).toEqual([])
+    expect(validateLessonStepContent('slide', { ...base, layout: 'points', points })).toEqual([])
+    expect(validateLessonStepContent('slide', { ...base, layout: 'chart', chart })).toEqual([])
+  })
+
+  it('知らない見せ方、図があるのに見せ方、見せ方に合わない中身はエラー', () => {
+    expect(validateLessonStepContent('slide', { ...base, layout: 'big' })).not.toEqual([])
+    expect(
+      validateLessonStepContent('slide', { ...base, layout: 'character', diagram: { sfen: SFEN } }),
+    ).toEqual(['盤の図があるときは、見せ方を選べません'])
+    expect(validateLessonStepContent('slide', { ...base, layout: 'points' })).not.toEqual([])
+    expect(validateLessonStepContent('slide', { ...base, layout: 'chart', points })).not.toEqual([])
+    expect(validateLessonStepContent('slide', { ...base, points })).not.toEqual([])
+  })
+
+  it('ポイント: 要点は2〜3個、アイコンは決まったもの、文字数の上限', () => {
+    const one = { ...points, items: [points.items[0]] }
+    expect(
+      validateLessonStepContent('slide', { ...base, layout: 'points', points: one }),
+    ).toContain('ポイント: 要点は2〜3個にしてください')
+    const badIcon = { ...points, items: [{ ...points.items[0], icon: 'cat' }, points.items[1]] }
+    expect(
+      validateLessonStepContent('slide', { ...base, layout: 'points', points: badIcon }),
+    ).not.toEqual([])
+    const long = { ...points, headline: 'あ'.repeat(33) }
+    expect(
+      validateLessonStepContent('slide', { ...base, layout: 'points', points: long }),
+    ).not.toEqual([])
+  })
+
+  it('図解: 棒は2〜5本、長さは0〜100の整数', () => {
+    const oneBar = { ...chart, bars: [chart.bars[0]] }
+    expect(
+      validateLessonStepContent('slide', { ...base, layout: 'chart', chart: oneBar }),
+    ).toContain('図解: 棒は2〜5本にしてください')
+    const bad = { ...chart, bars: [{ label: '舟囲い', value: 120 }, chart.bars[1]] }
+    expect(validateLessonStepContent('slide', { ...base, layout: 'chart', chart: bad })).toContain(
+      '図解の棒1: 長さは 0〜100 の整数で指定してください',
+    )
+  })
+
+  it('resolveSlideLayout: 図があれば null、なければ指定か character', () => {
+    expect(resolveSlideLayout({ diagram: { sfen: SFEN }, layout: 'chart' })).toBeNull()
+    expect(resolveSlideLayout({})).toBe('character')
+    expect(resolveSlideLayout({ layout: 'points' })).toBe('points')
+    expect(resolveSlideLayout({ layout: 'unknown' })).toBe('character')
   })
 })
