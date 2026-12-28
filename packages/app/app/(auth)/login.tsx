@@ -3,6 +3,7 @@
  * - メールアドレスとパスワードでログイン
  */
 
+import { LegalLinks } from '@/components/auth/LegalLinks'
 import { ChevronIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, Text, TextInput } from '@/components/ui'
 import { router } from 'expo-router'
@@ -182,6 +183,8 @@ export default function LoginScreen() {
               <Text style={styles.link}>新規登録</Text>
             </TouchableOpacity>
           </View>
+
+          <LegalLinks variant="plain" />
         </View>
       </ScrollView>
       <TouchableOpacity

@@ -20,6 +20,7 @@ import {
   logoutApi,
   registerApi,
 } from '../api/auth'
+import { clearLocalData } from '../storage/localData'
 import { clearToken, getToken, saveToken } from './tokenStorage'
 import {
   setAuthState,
@@ -147,9 +148,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const deleteAccount = async (): Promise<void> => {
     await deleteAccountApi()
 
-    // トークンと認証状態をクリア
+    // トークンと、端末に残る駒猫のデータ（認証状態・連続記録・送信待ちの記録・選んだコースなど）を消す
     await clearToken()
     await clearAuthState()
+    await clearLocalData()
     setAuthStateLocal({ isAuthenticated: false })
   }
 
