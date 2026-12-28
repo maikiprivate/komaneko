@@ -147,6 +147,33 @@ describe('layoutPathSection', () => {
     expect(layout.height).toBeGreaterThanOrEqual(Math.max(...bottoms))
   })
 
+  it('puts a note (「ハートなし」) under the name or the button, clear of the dots and the next node', () => {
+    const nodes: PathNodeInput[] = [
+      { ...node('囲い', 'done', '囲いって何？'), note: 'ハートなし' },
+      { ...node('美濃', 'current', '美濃囲いの形'), note: 'ハートなし' },
+      node('組む', 'locked', '美濃囲いを組む'),
+    ]
+    const layout = layoutPathSection(nodes, { width: 390 })
+    const [done, current, locked] = layout.nodes
+    expect(done?.noteRect?.y).toBeGreaterThan((done?.label?.y ?? 0) + (done?.label?.height ?? 0))
+    expect(current?.noteRect?.y).toBeGreaterThan(
+      (current?.pill?.y ?? 0) + (current?.pill?.height ?? 0),
+    )
+    expect(locked?.noteRect).toBeNull()
+
+    const notes = layout.nodes.flatMap((n) => (n.noteRect ? [n.noteRect] : []))
+    for (const note of notes) {
+      for (const dot of layout.dots) {
+        expect(intersects(note, dotRect(dot, layout.dotSize / 2))).toBe(false)
+      }
+      for (const other of layout.nodes) {
+        expect(intersects(note, other.node)).toBe(false)
+      }
+      if (layout.peek) expect(intersects(note, layout.peek)).toBe(false)
+    }
+    expect(layout.height).toBeGreaterThanOrEqual(Math.max(...notes.map((n) => n.y + n.height)))
+  })
+
   it('returns an empty layout for a section with no lessons', () => {
     const layout = layoutPathSection([], { width: 390 })
     expect(layout.nodes).toEqual([])

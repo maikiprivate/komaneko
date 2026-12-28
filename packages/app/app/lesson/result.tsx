@@ -52,9 +52,12 @@ export default function LessonResultScreen() {
   const percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0
   const isPerfect = correctCount === totalCount
   const timeString = params.time || '0:00'
+  // 指す問題のない「座学」のレッスン（正答率は出さない）
+  const isLecture = totalCount === 0
 
   // 正答率に応じたメッセージ
   const getMessage = () => {
+    if (isLecture) return '最後まで読めたにゃ！えらいにゃ〜'
     if (percentage === 100) return 'パーフェクトにゃ！すごいにゃ〜！'
     if (percentage >= 80) return 'よくできたにゃ！その調子にゃ〜'
     if (percentage >= 60) return 'まあまあにゃ！もう少し頑張るにゃ'
@@ -131,37 +134,41 @@ export default function LessonResultScreen() {
             <Text style={[styles.comment, { color: colors.text.secondary }]}>{getMessage()}</Text>
           </View>
 
-          {/* 正答率プログレスバー */}
-          <View style={styles.progressSection}>
-            <View style={styles.progressBarContainer}>
-              <ProgressBar progress={percentage / 100} height={16} style={styles.progressBarBg} />
-              <Text style={[styles.progressPercent, { color: palette.orangeInk }]}>
-                {percentage}%
-              </Text>
+          {/* 正答率プログレスバー（座学は出さない） */}
+          {!isLecture && (
+            <View style={styles.progressSection}>
+              <View style={styles.progressBarContainer}>
+                <ProgressBar progress={percentage / 100} height={16} style={styles.progressBarBg} />
+                <Text style={[styles.progressPercent, { color: palette.orangeInk }]}>
+                  {percentage}%
+                </Text>
+              </View>
             </View>
-          </View>
+          )}
 
           {/* 統計情報カード */}
           <View style={styles.statsSection}>
-            <View
-              style={[
-                styles.statCard,
-                { backgroundColor: colors.card.background, borderColor: colors.card.border },
-              ]}
-            >
-              <View style={[styles.statCheck, { backgroundColor: palette.green }]}>
-                <CheckIcon size={12} strokeWidth={3.5} />
+            {!isLecture && (
+              <View
+                style={[
+                  styles.statCard,
+                  { backgroundColor: colors.card.background, borderColor: colors.card.border },
+                ]}
+              >
+                <View style={[styles.statCheck, { backgroundColor: palette.green }]}>
+                  <CheckIcon size={12} strokeWidth={3.5} />
+                </View>
+                <View style={styles.statValueRow}>
+                  <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
+                    {correctCount}
+                  </Text>
+                  <Text style={[styles.statValueSub, { color: colors.text.secondary }]}>
+                    /{totalCount}
+                  </Text>
+                </View>
+                <Text style={[styles.statLabel, { color: colors.text.secondary }]}>正答数</Text>
               </View>
-              <View style={styles.statValueRow}>
-                <Text style={[styles.statValueMain, { color: colors.text.primary }]}>
-                  {correctCount}
-                </Text>
-                <Text style={[styles.statValueSub, { color: colors.text.secondary }]}>
-                  /{totalCount}
-                </Text>
-              </View>
-              <Text style={[styles.statLabel, { color: colors.text.secondary }]}>正答数</Text>
-            </View>
+            )}
             <View
               style={[
                 styles.statCard,

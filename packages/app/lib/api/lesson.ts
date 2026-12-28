@@ -2,6 +2,8 @@
  * レッスンAPI関数
  */
 
+import type { LessonStepType } from '@komaneko/shared'
+
 import { apiRequest } from './client'
 
 // =============================================================================
@@ -12,7 +14,12 @@ import { apiRequest } from './client'
 export interface LessonSummary {
   id: string
   title: string
+  /** ステップ（指す問題・説明・クイズ）の数 */
   problemCount: number
+  /** 種類ごとの数（古いサーバーは返さない） */
+  stepCounts?: Record<LessonStepType, number>
+  /** 指す問題を含むか。false なら「座学」でハートを使わない（古いサーバーは返さない＝使う） */
+  usesHearts?: boolean
 }
 
 /** セクション（コース一覧内のネスト） */
@@ -55,6 +62,10 @@ export interface ProblemData {
   moveTree: unknown // SfenMove[][]
   instruction: string
   explanation: string // 解説文（正解後に表示、空なら非表示）
+  /** ステップの種類（古いサーバーは返さない＝move） */
+  type?: LessonStepType
+  /** slide・quiz の中身（SlideStepContent / QuizStepContent）。move は null */
+  content?: unknown
 }
 
 /** レッスン詳細 */
@@ -110,6 +121,7 @@ export interface ProblemAttemptInput {
 /** 学習記録リクエスト */
 export interface RecordLessonRequest {
   lessonId: string
+  /** 指す問題ごとの記録（説明とクイズだけのレッスンは空） */
   problems: ProblemAttemptInput[]
   completionSeconds?: number
 }

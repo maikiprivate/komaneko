@@ -3,9 +3,19 @@
  *
  * moveTree の各手は SFEN の文字列か { move, instruction? }。相手の手番には "pass" も書ける。
  * 詳細: docs/designs/lesson-multimove.md
+ *
+ * 説明（slide）・クイズ（quiz）のステップは、中身（content）をそのまま渡す（盤は指さない）。
+ * 詳細: docs/designs/lesson-lecture-steps.md
  */
 
-import { isPassMove, normalizeMoveTree } from '@komaneko/shared'
+import {
+  type QuizStepContent,
+  type SlideStepContent,
+  isPassMove,
+  normalizeLessonStepType,
+  normalizeMoveTree,
+  validateLessonStepContent,
+} from '@komaneko/shared'
 
 import type { SequenceMove, SequenceProblem, SequenceStep } from '../../mocks/lessonData'
 import type { ProblemData } from '../api/lesson'
@@ -130,6 +140,11 @@ function convertPath(
  * 正解の手順が1つもなければ null。
  */
 export function convertApiProblemToSequenceProblem(problem: ProblemData): SequenceProblem | null {
+  const kind = normalizeLessonStepType(problem.type)
+  if (kind !== 'move') {
+    return convertLectureStep(problem, kind)
+  }
+
   const paths = normalizeMoveTree(problem.moveTree)
 
   const correctSequences = paths
@@ -148,4 +163,32 @@ export function convertApiProblemToSequenceProblem(problem: ProblemData): Sequen
     correctSequences,
     explanation: problem.explanation || '',
   }
+}
+
+/** 盤の図のない説明・クイズの盤（使わないが、盤の状態を空にしておく） */
+const EMPTY_SFEN = '9/9/9/9/9/9/9/9/9 b - 1'
+
+/**
+ * 説明・クイズのステップを変換する。中身が正しくなければ null（そのステップは出さない）
+ */
+function convertLectureStep(problem: ProblemData, kind: 'slide' | 'quiz'): SequenceProblem | null {
+  const errors = validateLessonStepContent(kind, problem.content)
+  if (errors.length > 0) {
+    warn(`[convertProblem] ${kind} の中身が正しくありません: problem ${problem.id}: ${errors[0]}`)
+    return null
+  }
+
+  const base = {
+    id: problem.id,
+    kind,
+    instruction: '',
+    correctSequences: [],
+    explanation: '',
+  }
+  if (kind === 'slide') {
+    const slide = problem.content as SlideStepContent
+    return { ...base, slide, sfen: slide.diagram?.sfen ?? EMPTY_SFEN }
+  }
+  const quiz = problem.content as QuizStepContent
+  return { ...base, quiz, sfen: quiz.diagram?.sfen ?? EMPTY_SFEN }
 }

@@ -72,3 +72,50 @@ describe('convertApiProblemToSequenceProblem', () => {
     expect(convertApiProblemToSequenceProblem(problem(undefined))).toBeNull()
   })
 })
+
+describe('convertApiProblemToSequenceProblem（説明・クイズ）', () => {
+  const diagram = {
+    sfen: '9/9/9/9/9/9/9/7K1/9 b - 1',
+    range: { fileMin: 1, fileMax: 5, rankMin: 6, rankMax: 9 },
+  }
+
+  it('種類のない問題は今までどおり指す問題', () => {
+    expect(convertApiProblemToSequenceProblem(problem([['5e5d']]))?.kind).toBeUndefined()
+  })
+
+  it('説明は中身と図の局面を渡す', () => {
+    const result = convertApiProblemToSequenceProblem({
+      ...problem([]),
+      type: 'slide',
+      content: { title: '美濃囲い', body: 'この形にゃ', diagram },
+    })
+    expect(result).toMatchObject({
+      kind: 'slide',
+      slide: { title: '美濃囲い' },
+      sfen: diagram.sfen,
+      correctSequences: [],
+    })
+  })
+
+  it('図のないクイズは空の盤', () => {
+    const result = convertApiProblemToSequenceProblem({
+      ...problem([]),
+      sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1',
+      type: 'quiz',
+      content: { question: 'q', choices: ['a', 'b'], answerIndex: 1, explanation: '' },
+    })
+    expect(result?.kind).toBe('quiz')
+    expect(result?.quiz?.answerIndex).toBe(1)
+    expect(result?.sfen).toBe('9/9/9/9/9/9/9/9/9 b - 1')
+  })
+
+  it('中身が正しくないステップは出さない', () => {
+    expect(
+      convertApiProblemToSequenceProblem({
+        ...problem([]),
+        type: 'quiz',
+        content: { question: 'q', choices: ['a'], answerIndex: 0, explanation: '' },
+      }),
+    ).toBeNull()
+  })
+})
