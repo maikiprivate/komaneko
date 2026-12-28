@@ -184,7 +184,7 @@ chore: ビルド・設定変更
 | フレームワーク | **Fastify** | Express並の情報量、高速、TypeScript対応良好 |
 | ORM | **Prisma** | 情報量最多、型安全、AI対応良好、エコシステム充実 |
 | DB | **PostgreSQL**（統一） | 開発・本番同一環境で差異リスク排除 |
-| デプロイ | **Railway** | PostgreSQL対応、自動デプロイ |
+| デプロイ | **Fly.io（東京）** | API と DB を東京に置ける。2026-12-28 に Railway から移行（Phase 18） |
 | 認証 | **セッション + JWT** | Web=セッション、アプリ=JWT |
 | バリデーション | **Zod** | 型推論、Prismaと相性良好 |
 | テスト | **Vitest** | 高速、ESM対応 |
@@ -902,6 +902,8 @@ packages/shared/src/validation/
 
 ### Phase 10: 本番デプロイ（Railway）（完了）
 
+> 2026-12-28: Railway が止まったため、本番は Fly.io（東京）に移す。Phase 18 と `docs/designs/deployment-fly.md` を参照。
+
 **目標**: 本番環境をRailwayで構築し、アプリからAPIを利用可能にする
 
 詳細設計: `docs/designs/deployment.md`
@@ -1238,10 +1240,17 @@ packages/admin/src/
 - [ ] Bundle ID（`com.komaneko.app` など）の確認
 - [ ] 強制アップデートのストア URL の差し替え（`ForceUpdateModal.tsx` の App Store URL が仮の値）
 
-**本番環境の確認**
-- [ ] 本番DBの中身の確認
-- [ ] Railway でのバックアップファイルの保存先の確認
-- [ ] `backups/` を `.gitignore` に追加
+**本番環境の Fly.io（東京）への移行**（決定 2026-12-28。Railway が止まっているため）
+- 手順書: `docs/designs/deployment-fly.md`
+- API は Fly Machines（`nrt`、shared-cpu-1x・512MB、常時1台）、DB は Fly Managed Postgres の Developer プラン（`nrt`）。今の本番データは捨てて作り直す
+- [x] 設定とドキュメントの準備（`feature/fly-deploy`: `fly.toml`、ルートの `.dockerignore`、Dockerfile の修正、`.github/workflows/fly-deploy.yml`、アプリの本番 URL を `https://komaneko-api.fly.dev` に）
+- [x] オーナー: Fly.io のアカウント作成、flyctl の導入、ログイン
+- [x] アプリと DB の作成、secret の設定、初回デプロイ（2026-12-28。`komaneko-api`、`https://komaneko-api.fly.dev`、MPG `komaneko-db`。`/api/health` が 200、約 45ms）
+- [ ] GitHub の `FLY_API_TOKEN` を設定して自動デプロイを有効にする
+- [ ] 本番 DB の中身を作り直す（管理者、レッスン、詰将棋）
+- [ ] 管理画面のバックアップファイルの保存先（マシンの中なのでデプロイで消える。必要なら Fly Volume）
+- [x] `backups/` を `.gitignore` に追加
+- [ ] レート制限がプロキシの IP で数えられていないかの確認（`trustProxy`）
 
 **詰将棋**
 - [ ] 問題数を増やす（既存のインポートスクリプトで）

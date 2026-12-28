@@ -35,3 +35,6 @@ packages/api/prisma/*.db-journal
 tmp/
 temp/
 *.tmp
+
+# 管理画面のバックアップファイル（packages/api/backups）
+backups/

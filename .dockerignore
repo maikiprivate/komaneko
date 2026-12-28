@@ -1,0 +1,44 @@
+# Docker の build context はリポジトリのルート（fly.toml の [build]）。
+# パターンはルートからの相対なので、packages/*/ の下は ** で外す
+# 依存関係（ビルド時に再インストール）
+node_modules
+**/node_modules
+
+# 環境変数（本番は別管理）
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# ビルド成果物（ビルド時に再生成）
+dist
+**/dist
+
+# API のイメージに要らないパッケージ（アップロードを軽くする）
+packages/app
+packages/admin
+
+# 管理画面のバックアップファイル（本番データを含みうる）
+**/backups
+
+# テスト
+**/*.test.ts
+**/*.spec.ts
+**/__tests__
+**/coverage
+
+# 開発ツール
+.git
+.gitignore
+.vscode
+.idea
+**/*.md
+
+# OS
+**/.DS_Store
+Thumbs.db
+
+# ログ
+**/*.log
+logs
