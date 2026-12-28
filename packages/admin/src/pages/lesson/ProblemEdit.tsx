@@ -1,10 +1,18 @@
 /**
  * 問題編集ページ（3パネルレイアウト）
  *
- * - 左パネル: 盤面エディタ（駒パレット + 将棋盤 + 指示文 + モード切替）
- * - 中央パネル: 手順ツリー
- * - 右パネル: 問題リスト
+ * - 左パネル: ステップ（問題）リスト。指す問題・説明・クイズを足す・並べ替える
+ * - 中央パネル: 盤面エディタ（駒パレット + 将棋盤）と文（指示文・解説 / タイトル・本文 / 問い・選択肢）
+ * - 右パネル: 指す問題は手順ツリー、説明・クイズは盤の図の設定（範囲・強調・矢印）
+ *
+ * 説明・クイズ: docs/designs/lesson-lecture-steps.md
  */
+
+import {
+  type LessonStepType,
+  normalizeLessonStepType,
+  validateLessonStepContent,
+} from '@komaneko/shared'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -17,7 +25,19 @@ import {
   updateProblem as apiUpdateProblem,
   getCourses,
 } from '../../api/lesson'
+import type { DiagramOverlay } from '../../components/shogi/ShogiBoard'
 import { ShogiBoardWithStands } from '../../components/shogi/ShogiBoardWithStands'
+import {
+  type LectureDraft,
+  type LectureStepType,
+  buildLectureContent,
+  createEmptyDraft,
+  positionToSquare,
+  squareToPosition,
+  toLectureDraft,
+  toggleArrow,
+  toggleHighlight,
+} from '../../lib/lesson/lectureStep'
 import {
   PASS_MOVE,
   addMoveAtPath,
@@ -59,8 +79,23 @@ interface UiProblem {
   instruction: string
   explanation: string
   moveTree?: MoveTree
+  /** ステップの種類 */
+  type: LessonStepType
+  /** 説明・クイズの下書き（指す問題はなし） */
+  lecture?: LectureDraft
   /** 新規作成の問題かどうか（APIに未保存） */
   isNew?: boolean
+}
+
+function isLectureType(type: LessonStepType): type is LectureStepType {
+  return type !== 'move'
+}
+
+/** 一覧に出す文 */
+function summaryOf(problem: UiProblem): string {
+  if (problem.type === 'slide') return problem.lecture?.title ?? ''
+  if (problem.type === 'quiz') return problem.lecture?.question ?? ''
+  return problem.instruction
 }
 
 /** レッスンデータ（API取得結果を変換） */
@@ -77,6 +112,21 @@ function toUiProblem(apiProblem: ApiProblem): UiProblem {
     apiProblem.moveTree && apiProblem.moveTree.length > 0
       ? deserializeMoveTree(apiProblem.moveTree, apiProblem.sfen)
       : undefined
+  const type = normalizeLessonStepType(apiProblem.type)
+  if (isLectureType(type)) {
+    const content = apiProblem.content as { diagram?: { sfen?: string } } | null
+    return {
+      id: apiProblem.id,
+      order: apiProblem.order,
+      // 盤の図の局面を盤の編集に出す（図がなければ問題の sfen）
+      sfen: content?.diagram?.sfen ?? apiProblem.sfen,
+      playerTurn: apiProblem.playerTurn,
+      instruction: '',
+      explanation: '',
+      type,
+      lecture: toLectureDraft(type, apiProblem.content),
+    }
+  }
   return {
     id: apiProblem.id,
     order: apiProblem.order,
@@ -85,6 +135,7 @@ function toUiProblem(apiProblem: ApiProblem): UiProblem {
     instruction: apiProblem.instruction ?? '',
     explanation: apiProblem.explanation ?? '',
     moveTree,
+    type,
   }
 }
 
@@ -112,8 +163,11 @@ function findLessonFromCourses(
   return undefined
 }
 import {
+  type DiagramTool,
   EditorHeader,
   EditorPanel,
+  LectureDiagramPanel,
+  LectureFieldsPanel,
   MoveTreePanel,
   ProblemListPanel,
   PromotionDialog,
@@ -192,6 +246,12 @@ export function ProblemEdit() {
 
   // 現在選択中の問題
   const selectedProblem = problems[selectedIndex]
+  const selectedLecture =
+    selectedProblem && isLectureType(selectedProblem.type) ? selectedProblem.lecture : undefined
+
+  // 説明・クイズの盤の図: 盤のクリックで何をするか、矢印の始まりに選んだマス
+  const [diagramTool, setDiagramTool] = useState<DiagramTool>('pieces')
+  const [pendingArrowFrom, setPendingArrowFrom] = useState<Position | null>(null)
 
   // 初期盤面状態（問題のSFENから）
   // 依存配列を明確にするため、sfenを先に取得
@@ -222,6 +282,73 @@ export function ProblemEdit() {
     setPossibleMoves([])
     setSelectedSetupPosition(null)
   }, [mode])
+
+  // 説明・クイズは手を指さないので、いつも初期配置モード。切り替えたら盤の図の操作も戻す
+  const selectedType = selectedProblem?.type
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 問題を切り替えたときだけ戻す
+  useEffect(() => {
+    if (selectedType && isLectureType(selectedType)) setMode('setup')
+    setDiagramTool('pieces')
+    setPendingArrowFrom(null)
+  }, [selectedIndex, selectedType])
+
+  // 説明・クイズの下書きを変える
+  const handleLectureChange = useCallback(
+    (draft: LectureDraft) => {
+      if (!selectedProblem || !isLectureType(selectedProblem.type)) return
+      const newProblems = [...problems]
+      newProblems[selectedIndex] = { ...selectedProblem, lecture: draft }
+      setProblems(newProblems)
+    },
+    [problems, selectedIndex, selectedProblem],
+  )
+
+  // 盤の図のクリック（強調・矢印）
+  const handleDiagramCellClick = useCallback(
+    (row: number, col: number) => {
+      if (!selectedLecture) return
+      const square = positionToSquare({ row, col })
+      if (diagramTool === 'strong' || diagramTool === 'soft') {
+        handleLectureChange({
+          ...selectedLecture,
+          highlights: toggleHighlight(selectedLecture.highlights, square, diagramTool),
+        })
+        return
+      }
+      if (diagramTool === 'arrow') {
+        if (!pendingArrowFrom) {
+          setPendingArrowFrom({ row, col })
+          return
+        }
+        const from = positionToSquare(pendingArrowFrom)
+        setPendingArrowFrom(null)
+        handleLectureChange({
+          ...selectedLecture,
+          arrows: toggleArrow(selectedLecture.arrows, from, square),
+        })
+      }
+    },
+    [selectedLecture, diagramTool, pendingArrowFrom, handleLectureChange],
+  )
+
+  // 盤に重ねる図（強調・矢印・範囲）
+  const diagramOverlay = useMemo((): DiagramOverlay | null => {
+    if (!selectedLecture?.hasDiagram) return null
+    const toPos = (square: string) => squareToPosition(square)
+    return {
+      range: selectedLecture.range,
+      highlights: selectedLecture.highlights.flatMap((h) => {
+        const pos = toPos(h.square)
+        return pos ? [{ pos, tone: h.tone }] : []
+      }),
+      arrows: selectedLecture.arrows.flatMap((a) => {
+        const from = toPos(a.from)
+        const to = toPos(a.to)
+        return from && to ? [{ from, to }] : []
+      }),
+      pendingArrowFrom,
+    }
+  }, [selectedLecture, pendingArrowFrom])
 
   // 問題切り替え時に盤面と手順を復元
   useEffect(() => {
@@ -283,8 +410,12 @@ export function ProblemEdit() {
     (newIndex: number) => {
       if (newIndex === selectedIndex) return
 
-      // 現在の問題にMoveTreeを保存
-      if (fullMoveTree && fullMoveTree.branches.length > 0) {
+      // 現在の問題にMoveTreeを保存（指す問題だけ）
+      if (
+        problems[selectedIndex]?.type === 'move' &&
+        fullMoveTree &&
+        fullMoveTree.branches.length > 0
+      ) {
         const newProblems = [...problems]
         newProblems[selectedIndex] = { ...problems[selectedIndex], moveTree: fullMoveTree }
         setProblems(newProblems)
@@ -295,20 +426,31 @@ export function ProblemEdit() {
     [selectedIndex, fullMoveTree, problems],
   )
 
-  // 問題追加
-  const handleAddProblem = useCallback(() => {
-    const newProblem: UiProblem = {
-      id: `new-${Date.now()}`,
-      order: problems.length + 1,
-      sfen: EMPTY_BOARD_SFEN,
-      playerTurn: 'black',
-      instruction: '',
-      explanation: '',
-      isNew: true,
-    }
-    setProblems([...problems, newProblem])
-    setSelectedIndex(problems.length)
-  }, [problems])
+  // 問題（ステップ）追加
+  const handleAddProblem = useCallback(
+    (type: LessonStepType = 'move') => {
+      // 選択中の問題の手順を保存してから足す
+      const current = problems.map((p, i) =>
+        i === selectedIndex && p.type === 'move' && fullMoveTree && fullMoveTree.branches.length > 0
+          ? { ...p, moveTree: fullMoveTree }
+          : p,
+      )
+      const newProblem: UiProblem = {
+        id: `new-${Date.now()}`,
+        order: problems.length + 1,
+        sfen: EMPTY_BOARD_SFEN,
+        playerTurn: 'black',
+        instruction: '',
+        explanation: '',
+        type,
+        ...(isLectureType(type) && { lecture: createEmptyDraft(type) }),
+        isNew: true,
+      }
+      setProblems([...current, newProblem])
+      setSelectedIndex(problems.length)
+    },
+    [problems, selectedIndex, fullMoveTree],
+  )
 
   // 問題削除
   const handleDeleteProblem = useCallback(
@@ -357,44 +499,75 @@ export function ProblemEdit() {
 
     setSaveStatus('saving')
     try {
-      // 削除対象の問題をAPI経由で削除
-      for (const id of deletedProblemIds) {
-        await apiDeleteProblem(id)
-      }
-
-      // 現在の問題にMoveTreeを反映
+      // 現在の問題にMoveTreeを反映（指す問題だけ）
       const updatedProblems = problems.map((p, i) => {
-        if (i === selectedIndex && fullMoveTree) {
+        if (i === selectedIndex && p.type === 'move' && fullMoveTree) {
           return { ...p, moveTree: fullMoveTree }
         }
         return p
       })
 
-      // 各問題をAPIで保存
-      const savedProblems: UiProblem[] = []
-      for (const problem of updatedProblems) {
-        const moveTreeData = problem.moveTree ? serializeMoveTree(problem.moveTree) : []
-
-        if (problem.isNew) {
-          // 新規作成
-          const created = await apiCreateProblem({
+      // 送る中身を作り、説明・クイズは先に検査する（1つでも正しくなければ何も保存しない）
+      const payloads = updatedProblems.map((problem) => {
+        if (isLectureType(problem.type)) {
+          const content = buildLectureContent(
+            problem.type,
+            problem.lecture ?? createEmptyDraft(problem.type),
+            problem.sfen,
+          )
+          return {
+            problem,
+            data: {
+              sfen: problem.sfen,
+              playerTurn: problem.playerTurn,
+              moveTree: [],
+              instruction: '',
+              explanation: '',
+              type: problem.type,
+              content,
+            },
+            errors: validateLessonStepContent(problem.type, content),
+          }
+        }
+        return {
+          problem,
+          data: {
             sfen: problem.sfen,
             playerTurn: problem.playerTurn,
-            moveTree: moveTreeData,
+            moveTree: problem.moveTree ? serializeMoveTree(problem.moveTree) : [],
             instruction: problem.instruction,
             explanation: problem.explanation,
-            lessonId,
-          })
+            type: 'move' as const,
+            content: null,
+          },
+          errors: [] as string[],
+        }
+      })
+      const invalid = payloads.flatMap(({ errors }, i) =>
+        errors.map((e) => `ステップ${i + 1}: ${e}`),
+      )
+      if (invalid.length > 0) {
+        setSaveStatus('error')
+        alert(`保存できません:\n${invalid.join('\n')}`)
+        setTimeout(() => setSaveStatus('idle'), 3000)
+        return
+      }
+
+      // 削除対象の問題をAPI経由で削除
+      for (const id of deletedProblemIds) {
+        await apiDeleteProblem(id)
+      }
+
+      // 各問題をAPIで保存
+      const savedProblems: UiProblem[] = []
+      for (const { problem, data } of payloads) {
+        if (problem.isNew) {
+          // 新規作成
+          const created = await apiCreateProblem({ ...data, lessonId })
           savedProblems.push(toUiProblem(created))
         } else {
           // 更新
-          const updated = await apiUpdateProblem(problem.id, {
-            sfen: problem.sfen,
-            playerTurn: problem.playerTurn,
-            moveTree: moveTreeData,
-            instruction: problem.instruction,
-            explanation: problem.explanation,
-          })
+          const updated = await apiUpdateProblem(problem.id, data)
           savedProblems.push(toUiProblem(updated))
         }
       }
@@ -765,13 +938,24 @@ export function ProblemEdit() {
   // 統合クリックハンドラ
   const handleCellClick = useCallback(
     (row: number, col: number) => {
+      if (selectedLecture?.hasDiagram && diagramTool !== 'pieces') {
+        handleDiagramCellClick(row, col)
+        return
+      }
       if (mode === 'setup') {
         handleSetupCellClick(row, col)
       } else {
         handleMovesCellClick(row, col)
       }
     },
-    [mode, handleSetupCellClick, handleMovesCellClick],
+    [
+      mode,
+      handleSetupCellClick,
+      handleMovesCellClick,
+      selectedLecture,
+      diagramTool,
+      handleDiagramCellClick,
+    ],
   )
 
   // 問題のSFENを更新して選択状態をクリアするヘルパー
@@ -906,7 +1090,7 @@ export function ProblemEdit() {
         {/* 左パネル: 問題リスト（狭め） */}
         <div className="w-[200px] flex-shrink-0 bg-white border-r border-slate-200">
           <ProblemListPanel
-            problems={problems}
+            problems={problems.map((p) => ({ id: p.id, type: p.type, summary: summaryOf(p) }))}
             selectedIndex={selectedIndex}
             onSelect={handleProblemSelect}
             onAdd={handleAddProblem}
@@ -928,6 +1112,7 @@ export function ProblemEdit() {
               onPieceSelect={handlePaletteSelect}
               onReset={handleBoardReset}
               onSetInitialPosition={handleSetInitialPosition}
+              hideMovesMode={!!selectedLecture}
             />
 
             {/* 将棋盤 */}
@@ -955,36 +1140,47 @@ export function ProblemEdit() {
                       : undefined
                   }
                   possibleMoves={mode === 'moves' ? possibleMoves : undefined}
+                  diagramOverlay={diagramOverlay}
                 />
               </div>
             </div>
 
-            {/* 指示文 */}
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
-              <label className="block text-sm font-medium text-slate-700 mb-2">指示文</label>
-              <input
-                type="text"
-                value={selectedProblem?.instruction ?? ''}
-                onChange={(e) => handleInstructionChange(e.target.value)}
-                className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                placeholder="歩を前に進めてにゃ！"
+            {selectedProblem && selectedLecture && isLectureType(selectedProblem.type) ? (
+              <LectureFieldsPanel
+                type={selectedProblem.type}
+                draft={selectedLecture}
+                onChange={handleLectureChange}
               />
-            </div>
+            ) : (
+              <>
+                {/* 指示文 */}
+                <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+                  <label className="block text-sm font-medium text-slate-700 mb-2">指示文</label>
+                  <input
+                    type="text"
+                    value={selectedProblem?.instruction ?? ''}
+                    onChange={(e) => handleInstructionChange(e.target.value)}
+                    className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+                    placeholder="歩を前に進めてにゃ！"
+                  />
+                </div>
 
-            {/* 解説文（正解後に表示） */}
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                解説（正解後に表示）
-              </label>
-              <textarea
-                value={selectedProblem?.explanation ?? ''}
-                onChange={(e) => handleExplanationChange(e.target.value)}
-                rows={3}
-                maxLength={2000}
-                className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-y"
-                placeholder="この問題のポイントを解説するにゃ！（空欄の場合は表示されません）"
-              />
-            </div>
+                {/* 解説文（正解後に表示） */}
+                <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+                  <label className="block text-sm font-medium text-slate-700 mb-2">
+                    解説（正解後に表示）
+                  </label>
+                  <textarea
+                    value={selectedProblem?.explanation ?? ''}
+                    onChange={(e) => handleExplanationChange(e.target.value)}
+                    rows={3}
+                    maxLength={2000}
+                    className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-y"
+                    placeholder="この問題のポイントを解説するにゃ！（空欄の場合は表示されません）"
+                  />
+                </div>
+              </>
+            )}
 
             {/* SFEN表示（折りたたみ可） */}
             <details className="text-xs bg-white rounded-lg p-3 border border-slate-200">
@@ -998,22 +1194,34 @@ export function ProblemEdit() {
           </div>
         </div>
 
-        {/* 右パネル: 手順ツリー */}
+        {/* 右パネル: 手順ツリー（説明・クイズは盤の図の設定） */}
         <div className="w-[260px] flex-shrink-0 bg-white border-l border-slate-200">
-          <MoveTreePanel
-            nodes={currentPathNodes}
-            currentTurn={currentTurn}
-            selectedNodeIndex={selectedNodeIndex}
-            onNodeClick={handleNodeClick}
-            onClear={handleMoveTreeClear}
-            fullMoveTree={fullMoveTree}
-            currentPath={currentPath}
-            onBranchSwitch={handleBranchSwitch}
-            onOpponentPass={
-              mode === 'moves' && currentTurn === 'gote' ? handleOpponentPass : undefined
-            }
-            onStepInstructionChange={handleStepInstructionChange}
-          />
+          {selectedLecture ? (
+            <LectureDiagramPanel
+              draft={selectedLecture}
+              onChange={handleLectureChange}
+              tool={diagramTool}
+              onToolChange={(tool) => {
+                setDiagramTool(tool)
+                setPendingArrowFrom(null)
+              }}
+            />
+          ) : (
+            <MoveTreePanel
+              nodes={currentPathNodes}
+              currentTurn={currentTurn}
+              selectedNodeIndex={selectedNodeIndex}
+              onNodeClick={handleNodeClick}
+              onClear={handleMoveTreeClear}
+              fullMoveTree={fullMoveTree}
+              currentPath={currentPath}
+              onBranchSwitch={handleBranchSwitch}
+              onOpponentPass={
+                mode === 'moves' && currentTurn === 'gote' ? handleOpponentPass : undefined
+              }
+              onStepInstructionChange={handleStepInstructionChange}
+            />
+          )}
         </div>
       </div>
 

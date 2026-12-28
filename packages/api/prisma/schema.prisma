@@ -191,6 +191,8 @@ model LessonProblem {
   moveTree    Json     // SfenMove[][] 形式（正解手順ツリー）
   instruction String   @default("") // 指示文（例：「歩を前に進めてにゃ！」）
   explanation String   @default("") // 解説文（正解後に表示、空の場合は表示しない）
+  type        String   @default("move") // move（指す問題）| slide（説明）| quiz（選択クイズ）
+  content     Json? // slide・quiz の中身（@komaneko/shared の SlideStepContent / QuizStepContent）。move は null
   lessonId    String   @map("lesson_id")
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")

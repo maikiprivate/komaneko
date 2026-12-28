@@ -8,12 +8,15 @@ import type { Course, Lesson, LessonProblem, PrismaClient, Section } from '@pris
 // 型定義
 // =============================================================================
 
+/** Lesson with its steps (problems) */
+export type LessonWithSteps = Lesson & {
+  problems: LessonProblem[]
+}
+
 /** Course with nested sections, lessons, problems */
 export type CourseWithNested = Course & {
   sections: (Section & {
-    lessons: (Lesson & {
-      problems: LessonProblem[]
-    })[]
+    lessons: LessonWithSteps[]
   })[]
 }
 

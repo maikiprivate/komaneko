@@ -1,10 +1,16 @@
 /**
  * レッスン画面
  *
- * 問題を順番に解いていくレッスン形式の学習画面
+ * ステップを順番に進めるレッスン形式の学習画面。ステップは3種類:
+ * - 指す問題（盤で正しい手を指す）
+ * - 説明（駒猫のせりふと盤の図。「次へ」で進む）
+ * - 選択クイズ（選ぶと正誤と解説）
+ * 指す問題を含まないレッスン（座学）はハートを使わない。詳細: docs/designs/lesson-lecture-steps.md
  */
 
-import { CloseIcon, HeartIcon } from '@/components/icons/AppIcons'
+import { lessonUsesHearts } from '@komaneko/shared'
+
+import { BookIcon, CloseIcon, HeartIcon } from '@/components/icons/AppIcons'
 import { SegmentedProgress, Text } from '@/components/ui'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -14,12 +20,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ExplanationOverlay } from '@/components/ExplanationOverlay'
 import { KomanekoComment } from '@/components/KomanekoComment'
 import { KomanekoCutIn } from '@/components/KomanekoCutIn'
+import { LectureQuizStep } from '@/components/lesson/LectureQuizStep'
+import { LectureSlideStep } from '@/components/lesson/LectureSlideStep'
 import { FeedbackOverlay } from '@/components/shogi/FeedbackOverlay'
 import { GameFooter } from '@/components/shogi/GameFooter'
 import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
 import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
+import Colors from '@/constants/Colors'
 import { useBoardLayout } from '@/hooks/useBoardLayout'
 import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
 import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
@@ -144,20 +153,23 @@ export default function LessonPlayScreen() {
   const isLoading = heartsLoading || isLoadingLesson
   const error = heartsError || lessonError
 
-  // 初回ロード完了時にハートチェック（復習モードではスキップ）
+  // 指す問題を含むか（含まない「座学」はハートを使わない。完了時もサーバーが同じ判断をする）
+  const usesHearts = lessonData ? lessonUsesHearts(lessonData.problems) : true
+
+  // 初回ロード完了時にハートチェック（復習モード・座学ではスキップ）
   useEffect(() => {
     if (isLoading || hasCheckedRef.current || isReviewMode) return
     hasCheckedRef.current = true
 
-    // エラー時はチェックしない
-    if (error) return
+    // エラー時・座学はチェックしない
+    if (error || !usesHearts) return
 
     // ハートが足りない場合はアラート表示して戻る
     if (!hasEnoughHearts(hearts, HEART_COST)) {
       checkHeartsAvailable(hearts, HEART_COST)
       router.back()
     }
-  }, [isLoading, error, hearts, isReviewMode])
+  }, [isLoading, error, hearts, isReviewMode, usesHearts])
 
   /**
    * レッスン完了時のコールバック
@@ -307,6 +319,9 @@ export default function LessonPlayScreen() {
   // 視点（レッスンは常に先手視点）
   const perspective: Perspective = 'sente'
 
+  // 説明・クイズの見出しの上の文字（「美濃囲いの形と特徴 · 2 / 6」）
+  const stepLabel = `${lessonData?.title ?? ''} · ${game.problem.index + 1} / ${game.problem.total}`
+
   // 盤の大きさ（画面の幅と、下のボタンまでの高さから）
   const { cellSize, boardWidth } = boardLayout
 
@@ -336,94 +351,127 @@ export default function LessonPlayScreen() {
               completed={game.problem.index}
               style={styles.progressBar}
             />
-            <View
-              style={styles.hearts}
-              accessible
-              accessibilityLabel={`ハート ${hearts?.current ?? '-'}`}
-            >
-              <HeartIcon size={20} />
-              <Text style={styles.heartsText}>{hearts?.current ?? '-'}</Text>
-            </View>
+            {usesHearts ? (
+              <View
+                style={styles.hearts}
+                accessible
+                accessibilityLabel={`ハート ${hearts?.current ?? '-'}`}
+              >
+                <HeartIcon size={20} />
+                <Text style={styles.heartsText}>{hearts?.current ?? '-'}</Text>
+              </View>
+            ) : (
+              <View
+                style={styles.lectureChip}
+                accessible
+                accessibilityLabel="座学のレッスン（ハートを使いません）"
+              >
+                <BookIcon size={14} color={palette.orangeText} strokeWidth={2.4} />
+                <Text style={styles.lectureChipText}>座学</Text>
+              </View>
+            )}
           </View>
         </View>
 
-        {/* 駒猫の指示 */}
-        <View style={styles.commentArea}>
-          <KomanekoComment
-            variant="peek"
-            label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
-            message={
-              game.refutationMessage ??
-              (game.isOpponentThinking ? getDialogueMessage('lesson_opponent') : game.instruction)
-            }
+        {game.step.kind === 'slide' && game.step.slide ? (
+          <LectureSlideStep
+            key={game.problem.current?.id}
+            content={game.step.slide}
+            label={stepLabel}
+            isLast={game.step.isLast}
+            onNext={game.step.onNext}
           />
-        </View>
-
-        {/* 盤面（下のボタンまでの領域に収まる大きさ） */}
-        <View style={styles.boardArea} onLayout={boardLayout.onAreaLayout}>
-          <View style={[styles.boardSection, !boardLayout.isReady && styles.hidden]}>
-            <View style={styles.content}>
-              <PieceStand
-                pieces={topStand.pieces}
-                isOpponent={topStand.isOpponent}
-                label={topStand.label}
-                width={boardWidth}
-              />
-              <ShogiBoard
-                board={game.board.state.board}
-                perspective={perspective}
-                cellSize={cellSize}
-                onCellPress={game.board.onCellPress}
-                selectedPosition={game.board.selectedPosition}
-                possibleMoves={game.board.possibleMoves}
-                hintHighlight={game.hint.highlight}
-                lastMove={game.board.lastMove ?? game.solutionPlayback.lastMove}
-              />
-              <PieceStand
-                pieces={bottomStand.pieces}
-                isOpponent={bottomStand.isOpponent}
-                label="あなた"
-                width={boardWidth}
-                onPiecePress={game.board.onCapturedPress}
-                selectedPiece={game.board.selectedCaptured}
-                hintPiece={game.hint.highlight?.piece}
+        ) : game.step.kind === 'quiz' && game.step.quiz ? (
+          <LectureQuizStep
+            key={game.problem.current?.id}
+            content={game.step.quiz}
+            label={stepLabel}
+            isLast={game.step.isLast}
+            onNext={game.step.onNext}
+          />
+        ) : (
+          <>
+            {/* 駒猫の指示 */}
+            <View style={styles.commentArea}>
+              <KomanekoComment
+                variant="peek"
+                label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
+                message={
+                  game.refutationMessage ??
+                  (game.isOpponentThinking
+                    ? getDialogueMessage('lesson_opponent')
+                    : game.instruction)
+                }
               />
             </View>
 
-            {/* フィードバックオーバーレイ */}
-            <FeedbackOverlay type={game.feedback.type} onComplete={game.feedback.onComplete} />
+            {/* 盤面（下のボタンまでの領域に収まる大きさ） */}
+            <View style={styles.boardArea} onLayout={boardLayout.onAreaLayout}>
+              <View style={[styles.boardSection, !boardLayout.isReady && styles.hidden]}>
+                <View style={styles.content}>
+                  <PieceStand
+                    pieces={topStand.pieces}
+                    isOpponent={topStand.isOpponent}
+                    label={topStand.label}
+                    width={boardWidth}
+                  />
+                  <ShogiBoard
+                    board={game.board.state.board}
+                    perspective={perspective}
+                    cellSize={cellSize}
+                    onCellPress={game.board.onCellPress}
+                    selectedPosition={game.board.selectedPosition}
+                    possibleMoves={game.board.possibleMoves}
+                    hintHighlight={game.hint.highlight}
+                    lastMove={game.board.lastMove ?? game.solutionPlayback.lastMove}
+                  />
+                  <PieceStand
+                    pieces={bottomStand.pieces}
+                    isOpponent={bottomStand.isOpponent}
+                    label="あなた"
+                    width={boardWidth}
+                    onPiecePress={game.board.onCapturedPress}
+                    selectedPiece={game.board.selectedCaptured}
+                    hintPiece={game.hint.highlight?.piece}
+                  />
+                </View>
 
-            {/* 成り選択ダイアログ */}
-            <PromotionDialog
-              visible={!!game.promotion.pending}
-              onSelect={game.promotion.onSelect}
+                {/* フィードバックオーバーレイ */}
+                <FeedbackOverlay type={game.feedback.type} onComplete={game.feedback.onComplete} />
+
+                {/* 成り選択ダイアログ */}
+                <PromotionDialog
+                  visible={!!game.promotion.pending}
+                  onSelect={game.promotion.onSelect}
+                />
+              </View>
+            </View>
+
+            {/* 解答再生カットイン（画面全体をカバー） */}
+            <KomanekoCutIn
+              message={game.solutionPlayback.cutInMessage}
+              visible={game.solutionPlayback.isCutInVisible}
             />
-          </View>
-        </View>
 
-        {/* 解答再生カットイン（画面全体をカバー） */}
-        <KomanekoCutIn
-          message={game.solutionPlayback.cutInMessage}
-          visible={game.solutionPlayback.isCutInVisible}
-        />
+            {/* 解説オーバーレイ */}
+            <ExplanationOverlay
+              visible={game.explanation.visible}
+              explanation={game.explanation.text}
+              onNext={game.explanation.onDismiss}
+              isLastProblem={game.explanation.isLastProblem}
+              progress={{ current: game.problem.index + 1, total: game.problem.total }}
+              pieceType={game.explanation.pieceType}
+            />
 
-        {/* 解説オーバーレイ */}
-        <ExplanationOverlay
-          visible={game.explanation.visible}
-          explanation={game.explanation.text}
-          onNext={game.explanation.onDismiss}
-          isLastProblem={game.explanation.isLastProblem}
-          progress={{ current: game.problem.index + 1, total: game.problem.total }}
-          pieceType={game.explanation.pieceType}
-        />
-
-        {/* フッター */}
-        <GameFooter
-          onReset={game.footer.onReset}
-          onHint={game.footer.onHint}
-          onSolution={game.footer.onSolution}
-          disabled={game.footer.disabled}
-        />
+            {/* フッター */}
+            <GameFooter
+              onReset={game.footer.onReset}
+              onHint={game.footer.onHint}
+              onSolution={game.footer.onSolution}
+              disabled={game.footer.disabled}
+            />
+          </>
+        )}
         <View style={{ height: insets.bottom }} />
       </View>
     </>
@@ -467,6 +515,20 @@ const styles = StyleSheet.create({
   heartsText: {
     fontSize: 16,
     fontWeight: '900',
+  },
+  lectureChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+    backgroundColor: Colors.palette.orangeSoft,
+  },
+  lectureChipText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: Colors.palette.orangeText,
   },
   commentArea: {
     paddingTop: 18,

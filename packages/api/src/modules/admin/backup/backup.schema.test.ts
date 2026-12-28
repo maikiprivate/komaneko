@@ -69,3 +69,50 @@ describe('lessonFullExportSchema の moveTree', () => {
     expect(lessonFullExportSchema.safeParse(exportData('7g7f')).success).toBe(false)
   })
 })
+
+describe('lessonFullExportSchema のステップの種類', () => {
+  const problemOf = (data: unknown) =>
+    lessonFullExportSchema.parse(data).items[0]?.sections[0]?.lessons[0]?.problems[0]
+
+  it('種類のない今までのファイルは move にする', () => {
+    expect(problemOf(exportData([['7g7f']]))?.type).toBe('move')
+  })
+
+  it('説明・クイズを受け入れる', () => {
+    const slide = problemOf(
+      exportData([], {
+        type: 'slide',
+        content: {
+          title: '美濃囲い',
+          body: 'この形にゃ',
+          diagram: { sfen: '9/9/9/9/9/9/9/9/9 b - 1' },
+        },
+      }),
+    )
+    expect(slide?.type).toBe('slide')
+    expect(slide?.content).toMatchObject({ title: '美濃囲い' })
+
+    const quiz = problemOf(
+      exportData([], {
+        type: 'quiz',
+        content: {
+          question: 'この囲いは？',
+          choices: ['美濃', '舟'],
+          answerIndex: 1,
+          explanation: '',
+        },
+      }),
+    )
+    expect(quiz?.type).toBe('quiz')
+  })
+
+  it('中身の正しくないステップは、どの問題かが分かるエラーにする', () => {
+    const result = lessonFullExportSchema.safeParse(
+      exportData([], { type: 'quiz', content: { question: 'q', choices: ['a'], answerIndex: 0 } }),
+    )
+    expect(result.success).toBe(false)
+    expect(result.error?.issues[0]?.message).toMatch(
+      /^items\.0\.sections\.0\.lessons\.0\.problems\.0: /,
+    )
+  })
+})

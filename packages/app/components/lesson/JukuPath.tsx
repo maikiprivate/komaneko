@@ -3,12 +3,14 @@
  *
  * セクションごとに帯を出し、その下にレッスンの丸を左右にずらして並べる。
  * 配置の計算は lib/lesson/pathLayout.ts（テスト済み）。ここは描くだけ。
+ *
+ * 指す問題を含まないレッスン（座学）は、丸に本のマークを描き、名前の下に「ハートなし」を出す。
  */
 
 import { useMemo } from 'react'
 import { Image, Pressable, StyleSheet, View } from 'react-native'
 
-import { CheckIcon, LockIcon } from '@/components/icons/AppIcons'
+import { BookIcon, CheckIcon, LockIcon } from '@/components/icons/AppIcons'
 import { Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { spacing } from '@/constants/Theme'
@@ -43,6 +45,7 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
           id: lesson.id,
           title: lesson.title,
           status: statuses.get(lesson.id) ?? 'locked',
+          ...(isLectureLesson(lesson) && { note: LECTURE_NOTE }),
         })),
         { width, startIndex },
       )
@@ -100,7 +103,14 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
               {layout.nodes.map((node) => {
                 const lesson = lessonsById.get(node.id)
                 if (!lesson) return null
-                return <PathNode key={node.id} node={node} onPress={() => onLessonPress(lesson)} />
+                return (
+                  <PathNode
+                    key={node.id}
+                    node={node}
+                    isLecture={isLectureLesson(lesson)}
+                    onPress={() => onLessonPress(lesson)}
+                  />
+                )
               })}
             </View>
           )}
@@ -110,8 +120,41 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
   )
 }
 
-function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void }) {
+/** 座学（指す問題なし。ハートを使わない）か。古いサーバーは usesHearts を返さない＝指す問題 */
+function isLectureLesson(lesson: LessonSummary): boolean {
+  return lesson.usesHearts === false
+}
+
+const LECTURE_NOTE = 'ハートなし'
+
+function PathNode({
+  node,
+  isLecture,
+  onPress,
+}: { node: PathNodeLayout; isLecture: boolean; onPress: () => void }) {
   const piece = getPieceImage(pieceTypeForLessonTitle(node.title) ?? 'fu')
+  const a11yKind = isLecture ? '（座学・ハートなし）' : ''
+  const note = node.noteRect ? (
+    <View
+      style={[
+        styles.abs,
+        styles.note,
+        {
+          left: node.noteRect.x,
+          top: node.noteRect.y,
+          width: node.noteRect.width,
+          height: node.noteRect.height,
+        },
+      ]}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
+      <BookIcon size={12} color={palette.orangeInk} strokeWidth={2.6} />
+      <Text style={styles.noteText} numberOfLines={1}>
+        {node.note}
+      </Text>
+    </View>
+  ) : null
 
   if (node.status === 'current') {
     const outer = node.node.width
@@ -120,7 +163,7 @@ function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void
         <Pressable
           onPress={onPress}
           accessibilityRole="button"
-          accessibilityLabel={`${node.title} をはじめる`}
+          accessibilityLabel={`${node.title}${a11yKind} をはじめる`}
           style={({ pressed }) => [
             styles.abs,
             { left: node.node.x, top: node.node.y, width: outer, height: node.node.height },
@@ -132,7 +175,11 @@ function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void
           />
           <View style={styles.currentRing} />
           <View style={styles.currentFace}>
-            <Image source={piece} style={styles.currentPiece} resizeMode="contain" />
+            {isLecture ? (
+              <BookIcon size={40} color={palette.white} strokeWidth={2.4} />
+            ) : (
+              <Image source={piece} style={styles.currentPiece} resizeMode="contain" />
+            )}
           </View>
         </Pressable>
         {node.pill && (
@@ -155,6 +202,7 @@ function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void
             <Text style={styles.pillText}>はじめる</Text>
           </Pressable>
         )}
+        {note}
       </>
     )
   }
@@ -166,7 +214,7 @@ function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void
         onPress={done ? onPress : undefined}
         disabled={!done}
         accessibilityRole="button"
-        accessibilityLabel={`${node.title}（${done ? 'クリア済み' : 'ロック中'}）`}
+        accessibilityLabel={`${node.title}${a11yKind}（${done ? 'クリア済み' : 'ロック中'}）`}
         accessibilityState={{ disabled: !done }}
         style={({ pressed }) => [
           styles.abs,
@@ -176,11 +224,19 @@ function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void
       >
         {done && <View style={styles.doneStep} />}
         <View style={[styles.smallFace, done ? styles.doneFace : styles.lockedFace]}>
-          <Image
-            source={piece}
-            style={[styles.smallPiece, !done && styles.lockedPiece]}
-            resizeMode="contain"
-          />
+          {isLecture ? (
+            <BookIcon
+              size={30}
+              color={done ? palette.orangeInk : palette.inkFaint}
+              strokeWidth={2.4}
+            />
+          ) : (
+            <Image
+              source={piece}
+              style={[styles.smallPiece, !done && styles.lockedPiece]}
+              resizeMode="contain"
+            />
+          )}
         </View>
         <View style={[styles.badge, done ? styles.doneBadge : styles.lockBadge]}>
           {done ? (
@@ -203,6 +259,7 @@ function PathNode({ node, onPress }: { node: PathNodeLayout; onPress: () => void
           {node.title}
         </Text>
       )}
+      {note}
     </>
   )
 }
@@ -359,5 +416,18 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     textAlign: 'center',
+  },
+  note: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 3,
+    borderRadius: 999,
+    backgroundColor: palette.orangeTint,
+  },
+  noteText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: palette.orangeInk,
   },
 })

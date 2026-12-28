@@ -16,6 +16,13 @@
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import {
+  isSquareInRange,
+  lessonUsesHearts,
+  parseDiagramSquare,
+  toDiagramSquare,
+  validateLessonStepContent,
+} from '@komaneko/shared'
 import { describe, expect, it } from 'vitest'
 import type { SequenceMove, SequenceProblem } from '../../../app/mocks/lessonData'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
@@ -62,16 +69,24 @@ const generated = (seed: number) => {
   return g
 }
 
-const LESSONS: [string, number][] = [
-  ['囲いって何？', 5],
-  ['美濃囲いを組む', 5],
-  ['舟囲いを組む', 4],
-  ['矢倉囲い（金矢倉）を組む', 5],
-  ['穴熊囲い（居飛車穴熊）を組む', 5],
-  ['囲いの崩し方', 5],
-  ['囲いのまとめ', 5],
+/** [レッスン名, 説明, クイズ, 指す問題] */
+const LESSONS: [string, number, number, number][] = [
+  ['囲いって何？', 5, 2, 0],
+  ['いろいろな囲い', 4, 2, 0],
+  ['美濃囲いの形と特徴', 3, 2, 0],
+  ['美濃囲いを組む', 0, 0, 5],
+  ['舟囲いの形と特徴', 3, 2, 0],
+  ['舟囲いを組む', 0, 0, 4],
+  ['矢倉の形と特徴', 3, 2, 0],
+  ['金矢倉を組む', 0, 0, 5],
+  ['穴熊の形と特徴', 3, 2, 0],
+  ['居飛車穴熊を組む', 0, 0, 5],
+  ['囲いをくらべよう', 4, 2, 0],
+  ['囲いの崩し方', 0, 0, 5],
+  ['まとめ', 0, 3, 5],
 ]
-const TOTAL = LESSONS.reduce((n, [, k]) => n + k, 0)
+/** 指す問題の数 */
+const TOTAL = LESSONS.reduce((n, [, , , k]) => n + k, 0)
 
 const COORD = /[１２３４５６７８９][一二三四五六七八九]|[1-9][a-i]/
 const SEEDS = [42, 1, 2, 3, 4, 5]
@@ -329,17 +344,185 @@ describe('コース「囲いを覚えよう」の自動生成', () => {
     expect(generated(42).data).toEqual(committed)
   })
 
-  it(`コースの構成: order 3、7レッスン・${TOTAL}問、status draft`, () => {
+  it(`コースの構成: order 3、6セクション・13レッスン・指す問題${TOTAL}問、status draft`, () => {
     const course = generated(42).data.items[0]
     expect(course.title).toBe('囲いを覚えよう')
     expect(course.order).toBe(3)
     expect(course.status).toBe('draft')
+    expect(course.sections.map((s) => s.title)).toEqual([
+      '囲いを知る',
+      '美濃囲い',
+      '舟囲い',
+      '矢倉',
+      '穴熊',
+      'くらべて選ぶ',
+    ])
     const lessons = course.sections.flatMap((s) => s.lessons)
-    expect(lessons.map((l) => [l.title, l.problems.length])).toEqual(LESSONS)
+    const count = (l: (typeof lessons)[number], t: string) =>
+      l.problems.filter((p) => (p.type ?? 'move') === t).length
+    expect(
+      lessons.map((l) => [l.title, count(l, 'slide'), count(l, 'quiz'), count(l, 'move')]),
+    ).toEqual(LESSONS)
+    for (const l of lessons) {
+      // order は 1 から連番。座学は指す問題より前
+      expect(l.problems.map((p) => p.order)).toEqual(l.problems.map((_, i) => i + 1))
+      const types = l.problems.map((p) => p.type ?? 'move')
+      expect(
+        types.indexOf('move') === -1 ||
+          !types.slice(types.indexOf('move')).some((t) => t !== 'move'),
+      ).toBe(true)
+      // 指す問題がないレッスンはハートを使わない
+      expect(lessonUsesHearts(l.problems), l.title).toBe(count(l, 'move') > 0)
+    }
+  })
+
+  it('座学のステップ: 中身の検査に通り、選択肢は2〜4個で重ならず、answerIndex は範囲内、文は駒猫の口調で短い', () => {
+    for (const l of generated(42).lessons) {
+      for (const step of l.lecture) {
+        const label = `${l.lessonTitle} ${step.type === 'slide' ? step.content.title : step.content.question}`
+        expect(validateLessonStepContent(step.type, step.content), label).toEqual([])
+        const texts =
+          step.type === 'slide'
+            ? [step.content.body]
+            : [step.content.question, step.content.explanation]
+        for (const t of texts) {
+          expect(t, label).toMatch(/にゃ/)
+          expect(t, label).not.toMatch(/ねこ|ネコ|猫/)
+        }
+        if (step.type === 'slide') {
+          expect(step.content.body.length, label).toBeLessThanOrEqual(90)
+          continue
+        }
+        const { choices, answerIndex } = step.content
+        expect(choices.length, label).toBeGreaterThanOrEqual(2)
+        expect(choices.length, label).toBeLessThanOrEqual(4)
+        expect(new Set(choices).size, label).toBe(choices.length)
+        expect(Number.isInteger(answerIndex) && answerIndex >= 0, label).toBe(true)
+        expect(answerIndex, label).toBeLessThan(choices.length)
+        expect(step.content.explanation.length, label).toBeLessThanOrEqual(90)
+      }
+    }
+  })
+
+  it('図のない説明は、見せ方（駒猫が主役・ポイントカード・図解つき）を選び、3つとも使う', () => {
+    const used = new Set<string>()
+    for (const l of generated(42).lessons) {
+      for (const step of l.lecture) {
+        if (step.type !== 'slide' || step.content.diagram) continue
+        const { layout, points, chart, title } = step.content
+        expect(layout, title).toBeDefined()
+        used.add(layout as string)
+        if (layout === 'points') {
+          expect(points?.items.length, title).toBeGreaterThanOrEqual(2)
+          for (const t of [points?.headline ?? '', ...(points?.items ?? []).map((i) => i.text)]) {
+            expect(t, title).not.toMatch(/ねこ|ネコ|猫/)
+          }
+        }
+        if (layout === 'chart') {
+          // 棒はすべて同じ単位の目安。名前は重ならない
+          const labels = chart?.bars.map((b) => b.label) ?? []
+          expect(new Set(labels).size, title).toBe(labels.length)
+        }
+      }
+    }
+    expect([...used].sort()).toEqual(['character', 'chart', 'points'])
+  })
+
+  it('座学の盤の図: sfen が正しい局面で、強調・矢印は範囲の中、玉（strong）と守りの金銀（soft）のマスに駒がある', () => {
+    for (const l of generated(42).lessons) {
+      for (const step of l.lecture) {
+        const d = step.content.diagram
+        if (!d) continue
+        const label = `${l.lessonTitle} ${step.type === 'slide' ? step.content.title : step.content.question}`
+        const s = appParseSfen(d.sfen)
+        // 駒は40枚（盤と持ち駒）、両方の玉が1枚ずつ、王手がかかっていない
+        let pieces = 0
+        const kings = { sente: 0, gote: 0 }
+        for (const row of s.board) {
+          for (const p of row) {
+            if (!p) continue
+            pieces++
+            if (p.type === 'ou') kings[p.owner]++
+          }
+        }
+        for (const owner of ['sente', 'gote'] as const) {
+          for (const n of Object.values(s.capturedPieces[owner])) pieces += n ?? 0
+        }
+        expect(pieces, label).toBe(40)
+        expect(kings, label).toEqual({ sente: 1, gote: 1 })
+        expect(appIsCheck(s.board, 'sente') || appIsCheck(s.board, 'gote'), label).toBe(false)
+        // 囲いが見える範囲（5筋×4段 程度）
+        if (d.range) {
+          expect(d.range.fileMax - d.range.fileMin + 1, label).toBeLessThanOrEqual(9)
+          expect(d.range.rankMax - d.range.rankMin + 1, label).toBeGreaterThanOrEqual(3)
+        }
+        for (const h of d.highlights ?? []) {
+          expect(isSquareInRange(h.square, d.range), `${label} ${h.square}`).toBe(true)
+          const pos = parseDiagramSquare(h.square)
+          const piece = pos ? s.board[pos.rank - 1][9 - pos.file] : null
+          expect(piece?.owner, `${label} ${h.square}`).toBe('sente')
+          if (h.tone === 'strong') expect(piece?.type, `${label} ${h.square}`).toBe('ou')
+          else expect(['kin', 'gin'], `${label} ${h.square}`).toContain(piece?.type)
+        }
+        // 矢印: 動く駒のいるマス（または前の矢印の行き先）から、空いているマスへ、まっすぐ引く。途中に駒がない
+        const pieceAt = (sq: string) => {
+          const p = parseDiagramSquare(sq)
+          return p ? s.board[p.rank - 1][9 - p.file] : null
+        }
+        const arrows = d.arrows ?? []
+        for (const a of arrows) {
+          const where = `${label} ${a.from}→${a.to}`
+          expect(isSquareInRange(a.from, d.range), where).toBe(true)
+          expect(isSquareInRange(a.to, d.range), where).toBe(true)
+          const chained = arrows.some((b) => b.to === a.from)
+          expect(
+            chained || pieceAt(a.from)?.owner === 'sente',
+            `${where}: 始まりに動く駒がない`,
+          ).toBe(true)
+          expect(pieceAt(a.to), `${where}: 行き先に駒がある`).toBeNull()
+          const f = parseDiagramSquare(a.from)
+          const t = parseDiagramSquare(a.to)
+          if (!f || !t) throw new Error(where)
+          const df = Math.sign(t.file - f.file)
+          const dr = Math.sign(t.rank - f.rank)
+          const straight =
+            f.file === t.file ||
+            f.rank === t.rank ||
+            Math.abs(t.file - f.file) === Math.abs(t.rank - f.rank)
+          expect(straight, `${where}: まっすぐでない`).toBe(true)
+          for (let file = f.file + df, rank = f.rank + dr; file !== t.file || rank !== t.rank; ) {
+            expect(pieceAt(toDiagramSquare(file, rank)), `${where}: 途中に駒がある`).toBeNull()
+            file += df
+            rank += dr
+          }
+        }
+      }
+    }
+  })
+
+  it('クイズの答えが1つに決まる: 囲いの名前を当てるクイズは、図の囲いの名前が正解', () => {
+    const shapes: [RegExp, string][] = [
+      [/2h/, '美濃囲い'],
+      [/7h/, '舟囲い'],
+      [/8h/, '矢倉囲い'],
+      [/9i/, '穴熊囲い'],
+    ]
+    let checked = 0
+    for (const l of generated(42).lessons) {
+      for (const step of l.lecture) {
+        if (step.type !== 'quiz') continue
+        const king = step.content.diagram?.highlights?.find((h) => h.tone === 'strong')?.square
+        if (!king || !step.content.choices.every((c) => c.endsWith('囲い'))) continue
+        const name = shapes.find(([re]) => re.test(king))?.[1]
+        expect(step.content.choices[step.content.answerIndex], step.content.question).toBe(name)
+        checked++
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(5)
   })
 
   it('難しさ: 各レッスンの中は 易→難 の順で、最後の問題は ★★★', () => {
-    for (const l of generated(42).lessons) {
+    for (const l of generated(42).lessons.filter((x) => x.problems.length > 0)) {
       const ds = l.problems.map((p) => p.difficulty ?? 0)
       expect(
         ds.every((d) => d >= 1 && d <= 3),
@@ -394,7 +577,7 @@ describe('コース「囲いを覚えよう」の自動生成', () => {
   it('まとめの組む問題は、指示文に囲いの名前を出さず、解説で名前を明かす', () => {
     const names = ['美濃', '舟', '矢倉', '穴熊']
     for (const seed of SEEDS) {
-      const l = generated(seed).lessons.find((x) => x.lessonTitle === '囲いのまとめ')
+      const l = generated(seed).lessons.find((x) => x.lessonTitle === 'まとめ')
       for (const p of (l?.problems ?? []).filter(isBuild)) {
         expect(
           names.some((n) => p.instruction.includes(n)),

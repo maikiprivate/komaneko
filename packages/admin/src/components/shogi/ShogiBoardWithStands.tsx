@@ -5,7 +5,7 @@
 import { getPieceStandOrder } from '../../lib/shogi/perspective'
 import type { BoardState, Perspective, PieceType, Position } from '../../lib/shogi/types'
 import { PieceStand } from './PieceStand'
-import { ShogiBoard } from './ShogiBoard'
+import { type DiagramOverlay, ShogiBoard } from './ShogiBoard'
 
 interface ShogiBoardWithStandsProps {
   boardState: BoardState
@@ -37,6 +37,8 @@ interface ShogiBoardWithStandsProps {
   hintHighlight?: { from?: Position; to: Position } | null
   /** ヒント持ち駒 */
   hintHandPiece?: PieceType | null
+  /** 座学の盤の図の重ね描き */
+  diagramOverlay?: DiagramOverlay | null
 }
 
 export function ShogiBoardWithStands({
@@ -56,6 +58,7 @@ export function ShogiBoardWithStands({
   lastMove,
   hintHighlight,
   hintHandPiece,
+  diagramOverlay,
 }: ShogiBoardWithStandsProps) {
   const { top, bottom } = getPieceStandOrder(
     boardState.capturedPieces.sente,
@@ -105,6 +108,7 @@ export function ShogiBoardWithStands({
         possibleMoves={possibleMoves}
         lastMove={lastMove}
         hintHighlight={hintHighlight}
+        diagramOverlay={diagramOverlay}
       />
 
       {/* 下側の駒台（自分） */}

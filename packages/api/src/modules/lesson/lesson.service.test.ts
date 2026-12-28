@@ -51,6 +51,8 @@ describe('LessonService', () => {
                 moveTree: [],
                 instruction: '歩を前に進めましょう',
                 explanation: '',
+                type: 'move',
+                content: null,
                 lessonId: 'lesson-1',
                 createdAt: mockDate,
                 updatedAt: mockDate,
@@ -79,6 +81,8 @@ describe('LessonService', () => {
         moveTree: [],
         instruction: '歩を前に進めましょう',
         explanation: '',
+        type: 'move',
+        content: null,
         lessonId: 'lesson-1',
         createdAt: mockDate,
         updatedAt: mockDate,
@@ -189,6 +193,43 @@ describe('LessonService', () => {
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(mockLesson)
 
       await expect(service.getLessonById('lesson-1')).rejects.toMatchObject({
+        code: 'LESSON_NOT_FOUND',
+      })
+    })
+  })
+  describe('lessonUsesHearts', () => {
+    type Step = LessonWithProblems['problems'][number]
+    const slide: Step = {
+      ...(createMockLesson().problems[0] as Step),
+      id: 'slide-1',
+      type: 'slide',
+      content: { title: '囲いとは', body: '王を守る形にゃ' },
+    }
+
+    it('指す問題を含むレッスンはハートを使う', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(
+        createMockLesson({ problems: [slide, ...createMockLesson().problems] }),
+      )
+      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(true)
+    })
+
+    it('説明とクイズだけのレッスンはハートを使わない', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(
+        createMockLesson({ problems: [slide, { ...slide, id: 'quiz-1', type: 'quiz' }] }),
+      )
+      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
+    })
+
+    it('非公開のコースのレッスンでも判断する', async () => {
+      const lesson = createMockLesson({ problems: [slide] })
+      lesson.section.course.status = 'draft'
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(lesson)
+      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
+    })
+
+    it('存在しないレッスンはLESSON_NOT_FOUND', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(null)
+      await expect(service.lessonUsesHearts('x')).rejects.toMatchObject({
         code: 'LESSON_NOT_FOUND',
       })
     })

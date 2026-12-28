@@ -4,8 +4,12 @@
  * エクスポート・インポートのビジネスロジック。
  */
 
-import type { MoveTreeData } from '@komaneko/shared'
-import type { Prisma } from '@prisma/client'
+import {
+  type LessonStepContent,
+  type MoveTreeData,
+  normalizeLessonStepType,
+} from '@komaneko/shared'
+import { Prisma } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
 import type { BackupRepository, CourseCreateInput } from './backup.repository.js'
@@ -16,10 +20,7 @@ import type {
   TsumeshogiExportData,
   TsumeshogiExportItem,
 } from './backup.schema.js'
-import {
-  lessonFullExportSchema,
-  tsumeshogiExportSchema,
-} from './backup.schema.js'
+import { lessonFullExportSchema, tsumeshogiExportSchema } from './backup.schema.js'
 import {
   type BackupFileInfo,
   backupFileExists,
@@ -98,7 +99,7 @@ export class BackupService {
    */
   async importTsumeshogi(
     filename: string,
-    options: ImportOptions = { duplicateAction: 'skip' }
+    options: ImportOptions = { duplicateAction: 'skip' },
   ): Promise<ImportResult> {
     // ファイル存在確認
     const exists = await backupFileExists(filename)
@@ -126,7 +127,7 @@ export class BackupService {
    */
   async importTsumeshogiFromData(
     items: TsumeshogiExportItem[],
-    options: ImportOptions = { duplicateAction: 'skip' }
+    options: ImportOptions = { duplicateAction: 'skip' },
   ): Promise<ImportResult> {
     const result: ImportResult = {
       total: items.length,
@@ -210,6 +211,12 @@ export class BackupService {
               moveTree: problem.moveTree as MoveTreeData,
               instruction: problem.instruction,
               explanation: problem.explanation,
+              type: normalizeLessonStepType(problem.type),
+              // 中身は slide・quiz だけ（move は書かない）
+              ...(problem.content !== null &&
+                problem.content !== undefined && {
+                  content: problem.content as LessonStepContent,
+                }),
             })),
           })),
         })),
@@ -230,7 +237,7 @@ export class BackupService {
    */
   async importLesson(
     filename: string,
-    options: ImportOptions = { duplicateAction: 'skip' }
+    options: ImportOptions = { duplicateAction: 'skip' },
   ): Promise<ImportResult> {
     // ファイル存在確認
     const exists = await backupFileExists(filename)
@@ -257,7 +264,7 @@ export class BackupService {
    */
   async importLessonFromData(
     courses: CourseExport[],
-    options: ImportOptions = { duplicateAction: 'skip' }
+    options: ImportOptions = { duplicateAction: 'skip' },
   ): Promise<ImportResult> {
     return this.repository.runInTransaction(async (txRepo) => {
       const result: ImportResult = {
@@ -281,16 +288,12 @@ export class BackupService {
           } else {
             // overwrite: 削除して再作成
             await txRepo.deleteCourseById(existingId)
-            await txRepo.createCourseWithNested(
-              this.convertCourseExportToInput(course)
-            )
+            await txRepo.createCourseWithNested(this.convertCourseExportToInput(course))
             result.updated++
           }
         } else {
           // 新規
-          await txRepo.createCourseWithNested(
-            this.convertCourseExportToInput(course)
-          )
+          await txRepo.createCourseWithNested(this.convertCourseExportToInput(course))
           result.created++
         }
       }
@@ -321,6 +324,11 @@ export class BackupService {
             moveTree: problem.moveTree as Prisma.InputJsonValue,
             instruction: problem.instruction,
             explanation: problem.explanation,
+            type: problem.type,
+            content:
+              problem.content === null || problem.content === undefined
+                ? Prisma.DbNull
+                : (problem.content as unknown as Prisma.InputJsonValue),
           })),
         })),
       })),

@@ -2,6 +2,7 @@
  * レッスン管理サービス（ビジネスロジック）
  */
 
+import { normalizeLessonStepType, validateLessonStepContent } from '@komaneko/shared'
 import type { Course, Lesson, LessonProblem, Section } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
@@ -193,7 +194,25 @@ export class LessonService {
     if (!problem) {
       throw new AppError('PROBLEM_NOT_FOUND')
     }
-    return this.repository.updateProblem(id, input)
+
+    // 種類と中身は、変えないほうを今の値で補って検査する。
+    // 種類だけを変えたときは中身を消す（move にした・別の種類にしたときに古い中身を残さない）
+    const type = input.type ?? normalizeLessonStepType(problem.type)
+    const typeChanged = input.type !== undefined && input.type !== problem.type
+    const content =
+      input.content !== undefined ? input.content : typeChanged ? null : problem.content
+    const errors = validateLessonStepContent(type, content ?? null)
+    if (errors.length > 0) {
+      throw new AppError('INVALID_INPUT', { errors: { content: errors } })
+    }
+
+    return this.repository.updateProblem(id, {
+      ...input,
+      ...((input.type !== undefined || input.content !== undefined) && {
+        type,
+        content: (content ?? null) as UpdateProblemInput['content'],
+      }),
+    })
   }
 
   async deleteProblem(id: string): Promise<void> {

@@ -13,3 +13,6 @@ export * from './utils/version.js'
 
 // レッスンの手順（moveTree）
 export * from './lesson/moveTree.js'
+
+// レッスンのステップ（指す問題・説明・クイズ）
+export * from './lesson/lessonStep.js'

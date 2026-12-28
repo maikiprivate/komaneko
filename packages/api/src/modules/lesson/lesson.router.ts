@@ -2,6 +2,7 @@
  * レッスンAPIルーター
  */
 
+import { countLessonSteps, lessonUsesHearts, normalizeLessonStepType } from '@komaneko/shared'
 import type { FastifyInstance } from 'fastify'
 
 import { prisma } from '../../db/client.js'
@@ -13,9 +14,26 @@ import { createHeartsRepository } from '../hearts/hearts.repository.js'
 import { HeartsService } from '../hearts/hearts.service.js'
 import { createLearningRecordRepository } from '../learning/learning-record.repository.js'
 import { LearningService } from '../learning/learning.service.js'
-import { createLessonReadRepository } from './lesson.repository.js'
+import { type LessonWithSteps, createLessonReadRepository } from './lesson.repository.js'
 import { recordLessonSchema } from './lesson.schema.js'
 import { LessonService } from './lesson.service.js'
+
+/**
+ * 一覧用のレッスン
+ *
+ * - problemCount: ステップ（指す問題・説明・クイズ）の数。今までのアプリ向けにそのまま残す
+ * - stepCounts: 種類ごとの数
+ * - usesHearts: 指す問題を含むか（含まなければハートを使わない「座学」）
+ */
+function toLessonSummary(lesson: LessonWithSteps) {
+  return {
+    id: lesson.id,
+    title: lesson.title,
+    problemCount: lesson.problems.length,
+    stepCounts: countLessonSteps(lesson.problems),
+    usesHearts: lessonUsesHearts(lesson.problems),
+  }
+}
 
 export async function lessonRouter(app: FastifyInstance) {
   // 依存関係の初期化
@@ -64,11 +82,7 @@ export async function lessonRouter(app: FastifyInstance) {
           sections: course.sections.map((section) => ({
             id: section.id,
             title: section.title,
-            lessons: section.lessons.map((lesson) => ({
-              id: lesson.id,
-              title: lesson.title,
-              problemCount: lesson.problems.length,
-            })),
+            lessons: section.lessons.map(toLessonSummary),
           })),
         }
       }),
@@ -96,11 +110,7 @@ export async function lessonRouter(app: FastifyInstance) {
         sections: course.sections.map((section) => ({
           id: section.id,
           title: section.title,
-          lessons: section.lessons.map((lesson) => ({
-            id: lesson.id,
-            title: lesson.title,
-            problemCount: lesson.problems.length,
-          })),
+          lessons: section.lessons.map(toLessonSummary),
         })),
       },
       meta: { timestamp: new Date().toISOString() },
@@ -127,6 +137,8 @@ export async function lessonRouter(app: FastifyInstance) {
           moveTree: problem.moveTree,
           instruction: problem.instruction,
           explanation: problem.explanation,
+          type: normalizeLessonStepType(problem.type),
+          content: problem.content ?? null,
         })),
       },
       meta: { timestamp: new Date().toISOString() },
@@ -138,8 +150,9 @@ export async function lessonRouter(app: FastifyInstance) {
    *
    * レッスンの学習結果を記録し、ハート消費とストリーク更新を行う。
    * - 完了時のみ呼び出し（中断時はAPI呼び出しなし）
-   * - 問題ごとの詳細（isCorrect, usedHint, usedSolution）を記録
-   * - 常に1ハート消費、常にストリーク更新
+   * - 問題ごとの詳細（isCorrect, usedHint, usedSolution）を記録。説明・クイズは送らない
+   * - 指す問題を含むレッスンは1ハート消費。説明とクイズだけのレッスンは消費しない（サーバーで判断）
+   * - 常にストリーク更新
    */
   app.post('/record', async (request, reply) => {
     const userId = getAuthenticatedUserId(request)
@@ -157,9 +170,11 @@ export async function lessonRouter(app: FastifyInstance) {
     // 初回正解数をカウント（isCorrect=trueの問題数）
     const correctCount = problems.filter((p) => p.isCorrect).length
 
-    // レッスン完了は常にハート消費・ストリーク更新
+    // ハートを使うかはレッスンの中身で決める（アプリの申告は使わない）
+    const consumeHeart = await lessonService.lessonUsesHearts(lessonId)
+
     const result = await learningService.recordCompletion(userId, {
-      consumeHeart: true,
+      consumeHeart,
       contentType: 'lesson',
       contentId: lessonId,
       isCorrect: true, // 完了時のみ呼ばれるため常にtrue

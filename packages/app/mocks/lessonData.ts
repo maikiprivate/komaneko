@@ -4,6 +4,8 @@
  * Note: モックデータは削除済み。APIから取得したデータを使用する。
  */
 
+import type { LessonStepType, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+
 import type { PieceType, Position } from '@/lib/shogi/types'
 
 // =============================================================================
@@ -60,6 +62,15 @@ export type SequenceStep = (SequenceMove & { instruction?: string }) | SequenceP
  */
 export interface SequenceProblem {
   id: string
+  /**
+   * ステップの種類（省略は move）。slide・quiz は盤を指さない（correctSequences は空）
+   * 詳細: docs/designs/lesson-lecture-steps.md
+   */
+  kind?: LessonStepType
+  /** 説明の中身（kind = slide） */
+  slide?: SlideStepContent
+  /** クイズの中身（kind = quiz） */
+  quiz?: QuizStepContent
   sfen: string
   /** 最初の指示文（手ごとの指示文がない手番ではこれ、または直前の指示文を出す） */
   instruction: string

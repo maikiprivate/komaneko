@@ -31,6 +31,8 @@ import {
 } from '@/lib/shogi/moveGenerator'
 import { parseSfen } from '@/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '@/lib/shogi/types'
+import type { LessonStepType, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+
 import type {
   SequenceLesson,
   SequenceMove,
@@ -58,7 +60,7 @@ export interface ProblemAttemptState {
 /** 完了データ（API送信用） */
 export interface LessonCompletionData {
   correctCount: number // 初回正解数（結果画面表示用）
-  totalCount: number // 総問題数
+  totalCount: number // 指す問題の数（説明・クイズは数えない）
   problems: ProblemAttemptState[] // 問題ごとの詳細
   completionSeconds: number // 完了時間（秒）
 }
@@ -161,6 +163,21 @@ interface UseLessonGameReturn {
 
   /** 解答再生 */
   solutionPlayback: ReturnType<typeof useSolutionPlayback>
+
+  /**
+   * いまのステップの種類と、説明・クイズの「次へ」
+   *
+   * 説明・クイズは盤を指さない。記録（problems）にも入れず、ハートにも関わらない。
+   */
+  step: {
+    kind: LessonStepType
+    slide: SlideStepContent | null
+    quiz: QuizStepContent | null
+    /** 最後のステップか（ボタンを「完了」にする） */
+    isLast: boolean
+    /** 説明・クイズを終えて次へ（最後ならレッスン完了） */
+    onNext: () => void
+  }
 }
 
 /** 空の盤面状態 */
@@ -192,6 +209,14 @@ export function useLessonGame({
   const [correctCount, setCorrectCount] = useState(0)
   const totalProblems = problems.length
   const currentProblem = problems[currentProblemIndex]
+  const currentKind: LessonStepType = currentProblem?.kind ?? 'move'
+  // 結果画面の「正答数 / 問題数」は指す問題だけで数える
+  const totalMoveProblems = useMemo(
+    () => problems.filter((p) => (p.kind ?? 'move') === 'move').length,
+    [problems],
+  )
+  // 説明・クイズの「次へ」の二度押しで二重に進まないように
+  const lectureAdvancingRef = useRef(false)
 
   // 開始時刻（完了時間計算用）
   const startTimeRef = useRef(Date.now())
@@ -354,7 +379,7 @@ export function useLessonGame({
       if (onComplete) {
         const result = await onComplete({
           correctCount: finalCorrectCount,
-          totalCount: totalProblems,
+          totalCount: totalMoveProblems,
           problems: allAttempts,
           completionSeconds: totalSeconds,
         })
@@ -379,7 +404,7 @@ export function useLessonGame({
         pathname: '/lesson/result',
         params: {
           correct: String(finalCorrectCount),
-          total: String(totalProblems),
+          total: String(totalMoveProblems),
           courseId,
           lessonId,
           time: timeString,
@@ -388,7 +413,7 @@ export function useLessonGame({
       })
       return true
     },
-    [onComplete, totalProblems, courseId, lessonId],
+    [onComplete, totalMoveProblems, courseId, lessonId],
   )
 
   // フィードバック完了時の処理
@@ -844,6 +869,29 @@ export function useLessonGame({
     handleLessonComplete,
   ])
 
+  // 説明・クイズを終えて次へ（最後ならレッスン完了）
+  const handleLectureNext = useCallback(async () => {
+    if (currentKind === 'move' || lectureAdvancingRef.current) return
+    lectureAdvancingRef.current = true
+    try {
+      if (currentProblemIndex < totalProblems - 1) {
+        advanceToNextProblem()
+      } else {
+        await handleLessonComplete(correctCount, problemAttempts)
+      }
+    } finally {
+      lectureAdvancingRef.current = false
+    }
+  }, [
+    currentKind,
+    currentProblemIndex,
+    totalProblems,
+    correctCount,
+    problemAttempts,
+    advanceToNextProblem,
+    handleLessonComplete,
+  ])
+
   // やり直し
   const handleReset = useCallback(() => {
     if (!currentProblem) return
@@ -1008,5 +1056,12 @@ export function useLessonGame({
       disabled: isInputLocked,
     },
     solutionPlayback,
+    step: {
+      kind: currentKind,
+      slide: currentKind === 'slide' ? (currentProblem?.slide ?? null) : null,
+      quiz: currentKind === 'quiz' ? (currentProblem?.quiz ?? null) : null,
+      isLast: currentProblemIndex >= totalProblems - 1,
+      onNext: handleLectureNext,
+    },
   }
 }

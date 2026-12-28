@@ -48,3 +48,68 @@ describe('createProblemSchema / updateProblemSchema', () => {
     expect(updateProblemSchema.parse({ instruction: 'a' }).moveTree).toBeUndefined()
   })
 })
+
+describe('createProblemSchema のステップの種類', () => {
+  it('種類を省略すると move（今までの問題と同じ）', () => {
+    const result = createProblemSchema.parse({ sfen: SFEN, lessonId: LESSON_ID })
+    expect(result.type).toBe('move')
+    expect(result.content).toBeUndefined()
+  })
+
+  it('説明・クイズの中身を受け入れる', () => {
+    const slide = createProblemSchema.parse({
+      sfen: SFEN,
+      lessonId: LESSON_ID,
+      type: 'slide',
+      content: {
+        title: '美濃囲い',
+        body: 'この形にゃ',
+        diagram: {
+          sfen: SFEN,
+          range: { fileMin: 1, fileMax: 5, rankMin: 6, rankMax: 9 },
+          highlights: [{ square: '2h', tone: 'strong' }],
+          arrows: [{ from: '3i', to: '3h' }],
+        },
+      },
+    })
+    expect(slide.type).toBe('slide')
+
+    const quiz = createProblemSchema.safeParse({
+      sfen: SFEN,
+      lessonId: LESSON_ID,
+      type: 'quiz',
+      content: {
+        question: 'この囲いは？',
+        choices: ['美濃', '舟'],
+        answerIndex: 0,
+        explanation: '',
+      },
+    })
+    expect(quiz.success).toBe(true)
+  })
+
+  it('種類に合わない中身を拒否する', () => {
+    expect(
+      createProblemSchema.safeParse({ sfen: SFEN, lessonId: LESSON_ID, type: 'slide' }).success,
+    ).toBe(false)
+    expect(
+      createProblemSchema.safeParse({
+        sfen: SFEN,
+        lessonId: LESSON_ID,
+        type: 'move',
+        content: { title: 'x', body: 'y' },
+      }).success,
+    ).toBe(false)
+    expect(
+      createProblemSchema.safeParse({
+        sfen: SFEN,
+        lessonId: LESSON_ID,
+        type: 'quiz',
+        content: { question: 'q', choices: ['a'], answerIndex: 0, explanation: '' },
+      }).success,
+    ).toBe(false)
+    expect(
+      createProblemSchema.safeParse({ sfen: SFEN, lessonId: LESSON_ID, type: 'video' }).success,
+    ).toBe(false)
+  })
+})

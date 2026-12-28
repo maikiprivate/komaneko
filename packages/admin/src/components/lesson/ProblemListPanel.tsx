@@ -1,14 +1,36 @@
 /**
- * 問題リストパネルコンポーネント
+ * ステップ（問題）リストパネルコンポーネント
+ *
+ * レッスンのステップは「指す問題・説明・クイズ」を自由な順で混ぜられる。
  */
 
-import type { Problem } from '../../mocks/lessonData'
+import type { LessonStepType } from '@komaneko/shared'
+
+/** 一覧に出す1件 */
+export interface ProblemListItem {
+  id: string
+  type: LessonStepType
+  /** 一覧に出す文（指示文・タイトル・問い） */
+  summary: string
+}
+
+const TYPE_LABELS: Record<LessonStepType, { label: string; className: string }> = {
+  move: { label: '指す', className: 'bg-slate-100 text-slate-600' },
+  slide: { label: '説明', className: 'bg-amber-100 text-amber-800' },
+  quiz: { label: 'クイズ', className: 'bg-sky-100 text-sky-800' },
+}
+
+const ADD_BUTTONS: { type: LessonStepType; label: string }[] = [
+  { type: 'move', label: '＋ 指す問題' },
+  { type: 'slide', label: '＋ 説明' },
+  { type: 'quiz', label: '＋ クイズ' },
+]
 
 interface ProblemListPanelProps {
-  problems: Problem[]
+  problems: ProblemListItem[]
   selectedIndex: number
   onSelect: (index: number) => void
-  onAdd: () => void
+  onAdd: (type: LessonStepType) => void
   onDelete: (index: number) => void
   onMoveUp: (index: number) => void
   onMoveDown: (index: number) => void
@@ -27,18 +49,21 @@ export function ProblemListPanel({
     <div className="h-full flex flex-col">
       <div className="flex items-center justify-between px-3 py-2 border-b border-slate-100">
         <h2 className="text-sm font-medium text-slate-700">
-          問題
+          ステップ
           <span className="ml-1 text-xs text-slate-400">({problems.length})</span>
         </h2>
-        <button
-          onClick={onAdd}
-          className="p-1.5 text-primary hover:bg-primary/10 rounded-lg transition-colors"
-          title="問題を追加"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
+      </div>
+      <div className="flex gap-1 px-2 py-2 border-b border-slate-100">
+        {ADD_BUTTONS.map((b) => (
+          <button
+            key={b.type}
+            type="button"
+            onClick={() => onAdd(b.type)}
+            className="flex-1 px-1 py-1 text-[11px] text-primary border border-primary/30 hover:bg-primary/10 rounded transition-colors whitespace-nowrap"
+          >
+            {b.label}
+          </button>
+        ))}
       </div>
       <div className="flex-1 overflow-auto">
         {problems.map((problem, index) => (
@@ -59,8 +84,13 @@ export function ProblemListPanel({
               {index + 1}
             </span>
             <div className="flex-1 min-w-0">
+              <span
+                className={`inline-block px-1.5 rounded text-[10px] font-medium ${TYPE_LABELS[problem.type].className}`}
+              >
+                {TYPE_LABELS[problem.type].label}
+              </span>
               <p className="text-xs text-slate-600 truncate">
-                {problem.instruction || '指示文なし'}
+                {problem.summary || (problem.type === 'move' ? '指示文なし' : '（未入力）')}
               </p>
             </div>
             {/* ホバー時にアクションボタン表示 */}

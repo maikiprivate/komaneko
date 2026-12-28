@@ -2,7 +2,14 @@
  * レッスン管理リポジトリ（DB操作）
  */
 
-import type { Course, Lesson, LessonProblem, PrismaClient, Section } from '@prisma/client'
+import {
+  type Course,
+  type Lesson,
+  type LessonProblem,
+  Prisma,
+  type PrismaClient,
+  type Section,
+} from '@prisma/client'
 import type {
   CreateCourseInput,
   CreateLessonInput,
@@ -17,6 +24,13 @@ import type {
 // =============================================================================
 // 型定義
 // =============================================================================
+
+/** ステップの中身を Prisma の Json に（null は DB の NULL） */
+function toJsonContent(content: unknown): Prisma.InputJsonValue | typeof Prisma.DbNull {
+  return content === null || content === undefined
+    ? Prisma.DbNull
+    : (content as Prisma.InputJsonValue)
+}
 
 /** Course with nested sections, lessons, problems */
 export type CourseWithNested = Course & {
@@ -329,6 +343,8 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
           moveTree: data.moveTree ?? [],
           instruction: data.instruction ?? '',
           explanation: data.explanation ?? '',
+          type: data.type ?? 'move',
+          content: toJsonContent(data.content ?? null),
           lessonId: data.lessonId,
         },
       })
@@ -343,6 +359,8 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
           ...(data.moveTree !== undefined && { moveTree: data.moveTree }),
           ...(data.instruction !== undefined && { instruction: data.instruction }),
           ...(data.explanation !== undefined && { explanation: data.explanation }),
+          ...(data.type !== undefined && { type: data.type }),
+          ...(data.content !== undefined && { content: toJsonContent(data.content) }),
         },
       })
     },

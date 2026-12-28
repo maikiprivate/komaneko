@@ -11,7 +11,7 @@
  * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
  */
 
-import type { MoveTreeStep } from '@komaneko/shared'
+import type { MoveTreeStep, QuizStepContent, SlideStepContent } from '@komaneko/shared'
 import { applyMove } from '../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../src/lib/shogi/rules'
 import type {
@@ -341,6 +341,9 @@ export interface LessonFullExport {
           moveTree: Step[][]
           instruction: string
           explanation: string
+          /** 説明・クイズのときだけ書く（指す問題は省略 = move） */
+          type?: 'slide' | 'quiz'
+          content?: SlideStepContent | QuizStepContent
         }[]
       }[]
     }[]
@@ -410,8 +413,35 @@ export interface CourseSpec {
       patterns: Pattern[]
       /** 盤に置いてよい駒（自分・相手・持ち駒。省略時は制限なし。pieces.ts） */
       pieces?: PieceType[]
+      /**
+       * 座学のステップ（説明・クイズ）。指す問題（patterns）より前に、この順で並べる。
+       * patterns が空なら座学だけのレッスン（ハートを使わない）。docs/designs/lesson-lecture-steps.md
+       */
+      lecture?: LectureStep[]
     }[]
   }[]
+}
+
+/** 座学のステップ1つ（盤面も文も手で書く。乱数は使わない） */
+export type LectureStep =
+  | { type: 'slide'; content: SlideStepContent }
+  | { type: 'quiz'; content: QuizStepContent }
+
+/** 盤の図がないステップの sfen（取り込みの形式では sfen が必須のため。空の盤） */
+export const LECTURE_EMPTY_SFEN = '9/9/9/9/9/9/9/9/9 b - 1'
+
+/** 座学のステップを lessonFullExport の1問にする */
+export function lectureToExport(step: LectureStep, order: number) {
+  return {
+    order,
+    sfen: step.content.diagram?.sfen ?? LECTURE_EMPTY_SFEN,
+    playerTurn: 'black' as const,
+    moveTree: [] as Step[][],
+    instruction: '',
+    explanation: '',
+    type: step.type,
+    content: step.content,
+  }
 }
 
 /** 手順を進めたあとの局面に、いま置いてよくない駒（相手が成った駒など）が出るか */
@@ -433,6 +463,8 @@ export interface GeneratedLesson {
   sectionTitle: string
   lessonTitle: string
   patterns: Pattern[]
+  /** 座学のステップ（指す問題より前に並ぶ） */
+  lecture: LectureStep[]
   problems: GeneratedProblem[]
 }
 
@@ -460,19 +492,24 @@ export function generateCourse(
         sectionTitle: section.title,
         lessonTitle: lesson.title,
         patterns: lesson.patterns,
+        lecture: lesson.lecture ?? [],
         problems,
       })
+      const lecture = (lesson.lecture ?? []).map((step, i) => lectureToExport(step, i + 1))
       return {
         order: li + 1,
         title: lesson.title,
-        problems: problems.map((p, i) => ({
-          order: i + 1,
-          sfen: p.sfen,
-          playerTurn: p.playerTurn,
-          moveTree: p.moveTree,
-          instruction: p.instruction,
-          explanation: p.explanation,
-        })),
+        problems: [
+          ...lecture,
+          ...problems.map((p, i) => ({
+            order: lecture.length + i + 1,
+            sfen: p.sfen,
+            playerTurn: p.playerTurn,
+            moveTree: p.moveTree,
+            instruction: p.instruction,
+            explanation: p.explanation,
+          })),
+        ],
       }
     }),
   }))

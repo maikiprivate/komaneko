@@ -16,6 +16,8 @@ export interface PathNodeInput {
   id: string
   title: string
   status: PathNodeStatus
+  /** 名前（ボタン）の下に出す小さな文字（座学の「ハートなし」など） */
+  note?: string
 }
 
 export interface Rect {
@@ -37,6 +39,8 @@ export interface PathNodeLayout extends PathNodeInput {
   label: Rect | null
   /** 「はじめる」ボタンの範囲（いまのレッスンだけ） */
   pill: Rect | null
+  /** note の範囲（note がなければ null） */
+  noteRect: Rect | null
 }
 
 export interface PathLayout {
@@ -73,6 +77,11 @@ export const PATH_SIZES = {
   labelGap: 8,
   labelHeight: 18,
   labelCharWidth: 12.5,
+  noteGap: 4,
+  noteHeight: 20,
+  noteCharWidth: 11,
+  /** note の左のアイコンと余白のぶん */
+  noteExtraWidth: 34,
   pillGap: 18,
   pillWidth: 96,
   pillHeight: 34,
@@ -111,10 +120,32 @@ const blockBottom = (node: PathNodeLayout) =>
     bottomOf(node.node),
     node.label ? bottomOf(node.label) : 0,
     node.pill ? bottomOf(node.pill) : 0,
+    node.noteRect ? bottomOf(node.noteRect) : 0,
   )
 
 function labelWidth(title: string, width: number) {
   return Math.min(width - EDGE_MARGIN * 2, Math.ceil(title.length * PATH_SIZES.labelCharWidth) + 4)
+}
+
+/** 名前（ボタン）の下端 below に note を置く */
+function placeNote(
+  note: string | undefined,
+  cx: number,
+  below: number,
+  width: number,
+): Rect | null {
+  if (!note) return null
+  const s = PATH_SIZES
+  const w = Math.min(
+    width - EDGE_MARGIN * 2,
+    Math.ceil(note.length * s.noteCharWidth) + s.noteExtraWidth,
+  )
+  return {
+    x: clamp(cx - w / 2, EDGE_MARGIN, width - EDGE_MARGIN - w),
+    y: below + s.noteGap,
+    width: w,
+    height: s.noteHeight,
+  }
 }
 
 /** 1つの丸を、上端 top に置いたときの配置 */
@@ -123,6 +154,7 @@ function placeNode(input: PathNodeInput, cx: number, top: number, width: number)
   if (input.status === 'current') {
     const outer = s.currentNode / 2 + s.currentRing
     const cy = top + outer
+    const pillY = cy + s.currentNode / 2 + s.pillGap
     return {
       ...input,
       cx,
@@ -137,16 +169,18 @@ function placeNode(input: PathNodeInput, cx: number, top: number, width: number)
       label: null,
       pill: {
         x: cx - s.pillWidth / 2,
-        y: cy + s.currentNode / 2 + s.pillGap,
+        y: pillY,
         width: s.pillWidth,
         height: s.pillHeight,
       },
+      noteRect: placeNote(input.note, cx, pillY + s.pillHeight, width),
     }
   }
 
   const radius = s.node / 2
   const cy = top + radius
   const w = labelWidth(input.title, width)
+  const labelY = cy + radius + s.labelGap
   return {
     ...input,
     cx,
@@ -160,11 +194,12 @@ function placeNode(input: PathNodeInput, cx: number, top: number, width: number)
     },
     label: {
       x: clamp(cx - w / 2, EDGE_MARGIN, width - EDGE_MARGIN - w),
-      y: cy + radius + s.labelGap,
+      y: labelY,
       width: w,
       height: s.labelHeight,
     },
     pill: null,
+    noteRect: placeNote(input.note, cx, labelY + s.labelHeight, width),
   }
 }
 
@@ -204,7 +239,9 @@ function placePeek(
   const candidates = current.cx <= width / 2 ? [right, left] : [left, right]
 
   const obstacles: Rect[] = [
-    ...nodes.flatMap((n) => [n.node, n.label, n.pill].filter((r): r is Rect => r !== null)),
+    ...nodes.flatMap((n) =>
+      [n.node, n.label, n.pill, n.noteRect].filter((r): r is Rect => r !== null),
+    ),
     ...dots.map((d) => ({ x: d.x - dot / 2, y: d.y - dot / 2, width: dot, height: dot })),
   ]
 

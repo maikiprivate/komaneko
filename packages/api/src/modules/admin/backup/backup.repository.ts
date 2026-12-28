@@ -21,10 +21,7 @@ export interface BackupRepository {
   findTsumeshogiBySfen(sfen: string): Promise<{ id: string } | null>
   findTsumeshogiBySfens(sfens: string[]): Promise<Map<string, string>>
   findTsumeshogiByKeys(keys: TsumeshogiKey[]): Promise<Map<string, string>>
-  upsertTsumeshogi(
-    data: TsumeshogiExportItem,
-    existingId: string | null
-  ): Promise<{ id: string }>
+  upsertTsumeshogi(data: TsumeshogiExportItem, existingId: string | null): Promise<{ id: string }>
 
   // レッスン
   findAllCoursesWithNested(): Promise<CourseWithNested[]>
@@ -56,6 +53,8 @@ export interface CourseWithNested {
         moveTree: unknown
         instruction: string
         explanation: string
+        type: string
+        content: unknown
       }[]
     }[]
   }[]
@@ -80,6 +79,9 @@ export interface CourseCreateInput {
         moveTree: Prisma.InputJsonValue
         instruction: string
         explanation: string
+        type: string
+        /** slide・quiz の中身。move は DbNull */
+        content: Prisma.InputJsonValue | typeof Prisma.DbNull
       }[]
     }[]
   }[]
@@ -139,14 +141,12 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
       })
 
       // "moveCount:problemNumber" をキーとしたMapを返す
-      return new Map(
-        items.map((item) => [`${item.moveCount}:${item.problemNumber}`, item.id])
-      )
+      return new Map(items.map((item) => [`${item.moveCount}:${item.problemNumber}`, item.id]))
     },
 
     async upsertTsumeshogi(
       data: TsumeshogiExportItem,
-      existingId: string | null
+      existingId: string | null,
     ): Promise<{ id: string }> {
       if (existingId) {
         // 既存レコードを更新（sfenも含めて全フィールド更新）
@@ -216,6 +216,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
               moveTree: problem.moveTree,
               instruction: problem.instruction,
               explanation: problem.explanation,
+              type: problem.type,
+              content: problem.content,
             })),
           })),
         })),
@@ -266,6 +268,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
                       moveTree: problem.moveTree,
                       instruction: problem.instruction,
                       explanation: problem.explanation,
+                      type: problem.type,
+                      content: problem.content,
                     })),
                   },
                 })),

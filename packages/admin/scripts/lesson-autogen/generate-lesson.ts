@@ -14,7 +14,7 @@
  *   <out>/minimum-course.md
  *   <out>/winning-course.json   … 応用コース「勝ち方の基本」（6レッスン・30問。最小コースの次）
  *   <out>/winning-course.md
- *   <out>/castle-course.json    … コース「囲いを覚えよう」（7レッスン・34問。勝ち方の基本の次）
+ *   <out>/castle-course.json    … コース「囲いを覚えよう」（13レッスン。座学42ステップ・指す問題29問。勝ち方の基本の次）
  *   <out>/castle-course.md
  */
 

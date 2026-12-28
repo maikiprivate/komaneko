@@ -32,11 +32,14 @@ function problem(sfen: string, moveTree: unknown): SequenceProblem {
   return p
 }
 
-function mount(problems: SequenceProblem[]) {
+function mount(
+  problems: SequenceProblem[],
+  onComplete?: Parameters<typeof useLessonGame>[0]['onComplete'],
+) {
   const lesson: SequenceLesson = { id: 'l1', title: 't', status: 'available' as never, problems }
   const ref: { current: Game | null } = { current: null }
   function Probe() {
-    ref.current = useLessonGame({ courseId: 'c1', lessonId: 'l1', lesson })
+    ref.current = useLessonGame({ courseId: 'c1', lessonId: 'l1', lesson, onComplete })
     return null
   }
   act(() => {
@@ -294,5 +297,98 @@ describe('useLessonGame 間違えた手をとがめる相手の手', () => {
     expect(game().refutationMessage).toBeNull()
     await dismissFeedback()
     expect(at(game().board.state, '5g')).toEqual({ type: 'fu', owner: 'sente' })
+  })
+})
+
+describe('useLessonGame 説明・クイズのステップ', () => {
+  const slide = (id: string): SequenceProblem => {
+    const p = convertApiProblemToSequenceProblem({
+      id,
+      sfen: '9/9/9/9/9/9/9/9/9 b - 1',
+      playerTurn: 'black',
+      moveTree: [],
+      instruction: '',
+      explanation: '',
+      type: 'slide',
+      content: { title: '囲いとは', body: '王を守る形にゃ' },
+    })
+    if (!p) throw new Error('bad slide')
+    return p
+  }
+  const quiz = (id: string): SequenceProblem => {
+    const p = convertApiProblemToSequenceProblem({
+      id,
+      sfen: '9/9/9/9/9/9/9/9/9 b - 1',
+      playerTurn: 'black',
+      moveTree: [],
+      instruction: '',
+      explanation: '',
+      type: 'quiz',
+      content: { question: '名前は？', choices: ['美濃', '舟'], answerIndex: 0, explanation: '' },
+    })
+    if (!p) throw new Error('bad quiz')
+    return p
+  }
+
+  it('説明 → クイズ → 指す問題の順に進み、記録は指す問題だけ', async () => {
+    const onComplete = vi.fn().mockResolvedValue('streak' as const)
+    const { game, play, dismissFeedback } = mount(
+      [slide('s1'), quiz('q1'), { ...problem('9/9/9/9/9/9/4P4/9/9 b - 1', [['5g5f']]), id: 'm1' }],
+      onComplete,
+    )
+    expect(game().step.kind).toBe('slide')
+    expect(game().step.slide?.title).toBe('囲いとは')
+    expect(game().problem.total).toBe(3)
+
+    await act(async () => {
+      await game().step.onNext()
+    })
+    expect(game().step.kind).toBe('quiz')
+    expect(game().step.quiz?.choices).toEqual(['美濃', '舟'])
+    expect(game().problem.index).toBe(1)
+
+    await act(async () => {
+      await game().step.onNext()
+    })
+    expect(game().step.kind).toBe('move')
+    expect(game().step.isLast).toBe(true)
+    play('5g5f')
+    expect(game().feedback.type).toBe('correct')
+    await dismissFeedback()
+
+    expect(onComplete).toHaveBeenCalledTimes(1)
+    expect(onComplete.mock.calls[0]?.[0]).toMatchObject({
+      correctCount: 1,
+      totalCount: 1,
+      problems: [{ problemId: 'm1', problemIndex: 2, isCorrect: true }],
+    })
+  })
+
+  it('説明とクイズだけのレッスンは、最後の「次へ」で完了する（記録する問題はなし）', async () => {
+    const onComplete = vi.fn().mockResolvedValue('streak' as const)
+    const { game } = mount([slide('s1'), quiz('q1')], onComplete)
+    await act(async () => {
+      await game().step.onNext()
+    })
+    expect(game().step.isLast).toBe(true)
+    await act(async () => {
+      await game().step.onNext()
+    })
+    expect(onComplete).toHaveBeenCalledTimes(1)
+    expect(onComplete.mock.calls[0]?.[0]).toMatchObject({
+      correctCount: 0,
+      totalCount: 0,
+      problems: [],
+    })
+  })
+
+  it('指す問題では「次へ」は何もしない', async () => {
+    const onComplete = vi.fn()
+    const { game } = mount([problem('9/9/9/9/9/9/4P4/9/9 b - 1', [['5g5f']])], onComplete)
+    await act(async () => {
+      await game().step.onNext()
+    })
+    expect(game().problem.index).toBe(0)
+    expect(onComplete).not.toHaveBeenCalled()
   })
 })
