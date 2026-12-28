@@ -215,7 +215,7 @@ rm ~/.komaneko-fly-token                              # 入れたら消す
    pnpm db:seed
    ```
 2. レッスン: 手元のバックアップ JSON を、本番に向けた管理画面の「バックアップ」からアップロードで取り込む。
-3. 詰将棋: 同じくアップロードで取り込むか、`DATABASE_URL` を本番に向けて `pnpm import:tsumeshogi --count N`（`fly mpg proxy "$DB_CLUSTER"` で手元にポートを出してから）。
+3. 詰将棋: 同じくアップロードで取り込むか、`DATABASE_URL` を本番に向けて `pnpm import:tsumeshogi`（`fly mpg proxy "$DB_CLUSTER"` で手元にポートを出してから。選んだ問題を足す。`docs/designs/tsumeshogi-import.md`）。
 
 ## 確認の方法
 

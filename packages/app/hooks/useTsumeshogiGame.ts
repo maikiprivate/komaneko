@@ -40,6 +40,8 @@ interface TsumeshogiCallbacks {
   onIncorrect?: () => void
   /** 王手でない手を指した時 */
   onNotCheck?: () => void
+  /** 歩を打って詰ませた時（打ち歩詰めの反則） */
+  onDropPawnMate?: () => void
 }
 
 /** 最後に指された手（ハイライト用） */
@@ -239,8 +241,9 @@ export function useTsumeshogiGame(
 
           if (canDrop) {
             const newState = makeDrop(boardState, selectedCaptured, targetPos, playerSide)
+            const dropped = selectedCaptured
             clearSelection()
-            executeMove(newState, { to: targetPos })
+            executeMove(newState, { to: targetPos }, dropped)
           } else {
             clearSelection()
           }
