@@ -128,7 +128,7 @@ export const whatIsCastle: LectureStep[] = [
       body: '1つずつ見ていくにゃ。楽しみにゃ！',
       layout: 'points',
       points: {
-        headline: '美濃・舟・矢倉・穴熊の4つを学ぶにゃ',
+        headline: '美濃・舟・矢倉・穴熊の4つ',
         items: [
           { icon: 'check', title: '形', text: 'どの駒で、玉をどう守るか' },
           { icon: 'shield', title: '強いところ・弱いところ', text: 'どこからの攻めに強いか' },
