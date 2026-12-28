@@ -243,7 +243,7 @@ users ─────┬──── sessions（匿名対応）
 - [ ] 本番環境を Fly.io（東京）に移す（決定 2026-12-28。Railway は停止中、データは作り直し）。手順書 `docs/designs/deployment-fly.md`
   - `feature/fly-deploy`（`fly.toml`、ルートの `.dockerignore`、`.github/workflows/fly-deploy.yml`、アプリの本番 URL）。2026-12-28 にアプリ `komaneko-api`（`https://komaneko-api.fly.dev`）と MPG `komaneko-db` を作り、初回デプロイ済み。残り: GitHub の `FLY_API_TOKEN`、管理者アカウント、データの取り込み
   - 残り: バックアップファイルの保存先（マシンの中なのでデプロイで消える）
-- [ ] 詰将棋の問題数を増やす（既存のインポートスクリプトで）
+- [ ] 詰将棋の問題数を増やす（`feature/tsumeshogi-import`。ソルバーで確かめて簡単な順に選ぶ。ローカルに3・5・7手を100問ずつ追加済み 2026-12-28。本番はオーナーが中身を見てから）
 - [ ] レッスンのハート消費: ハートを消費するレッスンと消費しないレッスンを、管理画面でレッスンごとに設定できるようにする（Lesson に設定項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）
 
 **リリース後:**
@@ -268,7 +268,7 @@ users ─────┬──── sessions（匿名対応）
 - **強制アップデート**（`e3f1c2b`、`8c28a3f`）: サーバーが全レスポンスに `X-Min-App-Version` ヘッダを付与（`MIN_APP_VERSION`、既定 `0.0.0` で無効）。アプリは `ForceUpdateModal` を表示。比較ロジックは `@komaneko/shared`。ストアURLは仮の値
 - **駒猫の動的セリフシステム**（`ae6a5e1`、`c9988c7`、`fa71865`）: `packages/app/lib/dialogue/`。時間帯・ストリーク・状況でセリフを選択（ホーム・詰将棋・レッスン）
 - **詰将棋のカーソル型ページネーション**（`problemNumber` + `afterNumber`）、**ステータスフィルタ**（`statusFilter`: solved / in_progress / unsolved）、**後手番対応**（SFEN の手番から視点を決定）
-- **詰将棋インポートスクリプト**: `packages/api/scripts/import-tsumeshogi.ts`（`pnpm import:tsumeshogi --count N [--replace]`、3・5・7手）
+- **詰将棋の問題選び・インポート**（`feature/tsumeshogi-import`）: 元データ（実戦の終盤の局面）をソルバーで確かめ、簡単な順に選んで `packages/api/scripts/tsumeshogi/output/selected/` に出し、`pnpm import:tsumeshogi` で DB に追加する。詳細 `docs/designs/tsumeshogi-import.md`
 - **レッスンの復習モード**: 間違えた問題だけを解き直す（API記録はスキップ）
 
 ### Phase 17（完了）- 管理画面バックアップ機能
