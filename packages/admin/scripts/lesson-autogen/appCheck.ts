@@ -327,7 +327,7 @@ function appExchange(s: BoardState, player: Side, depth = EXCHANGE_PLIES): numbe
 }
 
 /** player の1手 m の点（詰ませる手は MATE_GAIN） */
-function appMoveGain(s: BoardState, m: SequenceMove, player: Side = 'sente'): number {
+export function appMoveGain(s: BoardState, m: SequenceMove, player: Side = 'sente'): number {
   const next = appApply(asTurn(s, player), m, player)
   const enemy = otherSide(player)
   if (appIsCheck(next.board, enemy) && appIsCheckmate(asTurn(next, enemy), enemy)) return MATE_GAIN
@@ -340,7 +340,7 @@ function appBestMoveGain(s: BoardState): number {
 }
 
 /** 相手の応手 r の点（相手から見て）: 応手で取った駒の価値 − その後の先手のいちばん良い1手の点 */
-function appReplyGain(s1: BoardState, r: SequenceMove): number {
+export function appReplyGain(s1: BoardState, r: SequenceMove): number {
   const s2 = asTurn(appApply(asTurn(s1, 'gote'), r, 'gote'), 'sente')
   return takenBy(s1, r, 'gote') - appBestMoveGain(s2)
 }
