@@ -1206,6 +1206,7 @@ packages/admin/src/
 #### リリース前に必要
 
 **駒塾の最小コース**
+- 駒塾のコンテンツ全体の計画書: [docs/content-plan/](content-plan/content-plan.md)（他の学習コンテンツとの量の比較: [content-volume-research.md](content-plan/content-volume-research.md)）
 - [ ] 駒8種の動き＋基本ルールのコース（約14レッスン・約50問）
 - [ ] レッスン自動生成スクリプト
   - 型（テンプレート）から盤面を組み立てる
