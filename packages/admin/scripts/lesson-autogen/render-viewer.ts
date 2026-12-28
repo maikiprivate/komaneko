@@ -24,6 +24,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+import { type BoardDiagram, parseDiagramSquare, resolveDiagramRange } from '@komaneko/shared'
 import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
@@ -31,6 +32,7 @@ import { PIECE_NAMES } from '../../src/lib/shogi/types'
 import {
   type BoardMarks,
   type GeneratedProblem,
+  type LectureStep,
   type Step,
   generateCourse,
   generateLesson,
@@ -89,12 +91,38 @@ if (values.course === 'all' || values.course === 'minimum') {
     ),
   )
 }
+/** 座学のステップ（説明・クイズ）。castle のときだけ。指す問題と同じレッスンの見出しの下に、前に並べる */
+interface ViewLecture {
+  key: string
+  course: string
+  section: string
+  lesson: string
+  /** レッスンの中での順番（1から。指す問題も含めた通し番号） */
+  order: number
+  step: LectureStep
+}
+const lectures: ViewLecture[] = []
+/** レッスンの見出しの並び（座学だけのレッスンも出すため） */
+const lessonOrder: string[] = []
+
 if (values.course === 'castle') {
   const { lessons } = generateCourse(castleCourse, createRng(seed), EXPORTED_AT)
-  lessons.forEach((l, li) =>
+  lessons.forEach((l, li) => {
+    const n = String(li + 1).padStart(2, '0')
+    lessonOrder.push(`${castleCourse.courseTitle} ／ ${l.sectionTitle} ／ ${l.lessonTitle}`)
+    l.lecture.forEach((step, i) =>
+      lectures.push({
+        key: `castle${n}-s${i + 1}`,
+        course: castleCourse.courseTitle,
+        section: l.sectionTitle,
+        lesson: l.lessonTitle,
+        order: i + 1,
+        step,
+      }),
+    )
     l.problems.forEach((p, i) =>
       problems.push({
-        key: `castle${String(li + 1).padStart(2, '0')}-${i + 1}`,
+        key: `castle${n}-${i + 1}`,
         course: castleCourse.courseTitle,
         section: l.sectionTitle,
         lesson: l.lessonTitle,
@@ -102,8 +130,8 @@ if (values.course === 'castle') {
         description: l.patterns[i].description,
         problem: p,
       }),
-    ),
-  )
+    )
+  })
 }
 if (values.course === 'winning') {
   const { lessons } = generateCourse(winningCourse, createRng(seed), EXPORTED_AT)
@@ -395,28 +423,134 @@ code{font-size:.8rem;background:#f1ece0;padding:0 3px;border-radius:3px;word-bre
 .stars.s3{color:#b3261e}
 .stars.s1{color:#4b8a3a}
 details{margin:.6rem 0;font-size:.9rem}
+.kind{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;vertical-align:2px;color:#fff}
+.kind.slide{background:#7a4b12}.kind.quiz{background:#c9851a}
+.diagram{max-width:330px}
+.dg-files{display:grid;margin-right:18px;font-size:11px;text-align:center;color:#5a3c12}
+.dg-body{display:flex}
+.dg-board{position:relative;flex:1;background:#e8c27a;border:2px solid #6b4a1e;padding:2px}
+.dg-cells{display:grid}
+.dg-cells .cell{aspect-ratio:1/1.08;border:.5px solid #8a6a32;display:flex;align-items:center;justify-content:center;position:relative}
+.dg-ranks{display:grid;width:18px;font-size:11px;color:#5a3c12;align-items:center;text-align:center}
+.arrows{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);pointer-events:none}
+.h-strong{background:#f0a050}
+.h-soft{background:#f7d3a4}
+.choices{margin:0;padding-left:1.4rem}
+.choices li.correct{font-weight:700;color:#2f6b2a}
 summary{cursor:pointer;color:#7a4b12}
 `
 
-function pageHtml(): string {
-  const groups = new Map<string, ViewProblem[]>()
-  for (const v of problems) {
-    const k = `${v.course} ／ ${v.section} ／ ${v.lesson}`
-    groups.set(k, [...(groups.get(k) ?? []), v])
+// =============================================================================
+// 座学（説明・クイズ）の HTML
+// =============================================================================
+
+/** 盤の図（範囲だけを切り出し、強調と矢印をつける。アプリの BoardDiagram と同じ見せ方） */
+function diagramHtml(d: BoardDiagram): string {
+  const state = parseSfen(d.sfen)
+  const r = resolveDiagramRange(d.range)
+  const files: number[] = []
+  for (let f = r.fileMax; f >= r.fileMin; f--) files.push(f)
+  const ranks: number[] = []
+  for (let k = r.rankMin; k <= r.rankMax; k++) ranks.push(k)
+  const tone = new Map((d.highlights ?? []).map((h) => [h.square, h.tone]))
+  const cells: string[] = []
+  for (const rank of ranks) {
+    for (const file of files) {
+      const piece = state.board[rank - 1][9 - file]
+      const t = tone.get(`${file}${String.fromCharCode(96 + rank)}`)
+      const cls = ['cell', t ? `h-${t}` : '', piece?.owner === 'gote' ? 'gote-cell' : '']
+      cells.push(
+        `<div class="${cls.join(' ').trim()}">${piece ? pieceTag(piece.type, piece.owner) : ''}</div>`,
+      )
+    }
   }
+  const w = files.length
+  const h = ranks.length
+  // 矢印: マスの中心どうしを結ぶ（座標はマス単位）
+  const center = (sq: string) => {
+    const p = parseDiagramSquare(sq)
+    if (!p) return { x: 0, y: 0 }
+    return { x: r.fileMax - p.file + 0.5, y: p.rank - r.rankMin + 0.5 }
+  }
+  const arrows = (d.arrows ?? [])
+    .map((a) => {
+      const f = center(a.from)
+      const t = center(a.to)
+      return `<line x1="${f.x}" y1="${f.y}" x2="${t.x}" y2="${t.y}" />`
+    })
+    .join('')
+  const svg = arrows
+    ? `<svg class="arrows" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07a1f"/></marker></defs><g stroke="#e07a1f" stroke-width="0.12" stroke-linecap="round" marker-end="url(#ah)">${arrows}</g></svg>`
+    : ''
+  const fileLabels = files.map((f) => `<div class="file">${FILES[9 - f]}</div>`).join('')
+  const rankLabels = ranks.map((k) => `<div class="rank">${RANKS[k - 1]}</div>`).join('')
+  const range = d.range
+    ? `筋${d.range.fileMax}〜${d.range.fileMin}・段${d.range.rankMin}〜${d.range.rankMax}`
+    : '盤全体'
+  return `<div class="diagram" style="--w:${w};--h:${h}">
+<div class="dg-files" style="grid-template-columns:repeat(${w},1fr)">${fileLabels}</div>
+<div class="dg-body"><div class="dg-board"><div class="dg-cells" style="grid-template-columns:repeat(${w},1fr)">${cells.join('')}</div>${svg}</div><div class="dg-ranks" style="grid-template-rows:repeat(${h},1fr)">${rankLabels}</div></div>
+<p class="muted">範囲: ${range} ／ SFEN: <code>${esc(d.sfen)}</code></p>
+</div>`
+}
+
+function lectureHtml(v: ViewLecture): string {
+  const { step } = v
+  const diagram = step.content.diagram
+    ? diagramHtml(step.content.diagram)
+    : '<p class="muted">盤の図なし</p>'
+  if (step.type === 'slide') {
+    return `<section class="problem lecture" id="${v.key}">
+<h3><span class="kind slide">説明</span> ${esc(step.content.title)}</h3>
+<div class="layout"><div>${diagram}</div><div class="text"><p class="label">駒猫</p><p class="bubble">${esc(step.content.body)}</p><p class="muted">${step.content.body.length}字</p></div></div>
+</section>`
+  }
+  const choices = step.content.choices
+    .map(
+      (c, i) =>
+        `<li class="${i === step.content.answerIndex ? 'correct' : ''}">${i === step.content.answerIndex ? '◯ ' : ''}${esc(c)}</li>`,
+    )
+    .join('')
+  return `<section class="problem lecture" id="${v.key}">
+<h3><span class="kind quiz">クイズ</span> ${esc(step.content.question)}</h3>
+<div class="layout"><div>${diagram}</div><div class="text"><p class="label">選択肢（◯ が正解）</p><ol class="choices">${choices}</ol><p class="label">答えたあとの解説</p><p class="bubble">${esc(step.content.explanation)}</p></div></div>
+</section>`
+}
+
+function pageHtml(): string {
+  const groups = new Map<string, { lectures: ViewLecture[]; problems: ViewProblem[] }>()
+  for (const k of lessonOrder) groups.set(k, { lectures: [], problems: [] })
+  const groupOf = (v: { course: string; section: string; lesson: string }) => {
+    const k = `${v.course} ／ ${v.section} ／ ${v.lesson}`
+    const g = groups.get(k) ?? { lectures: [], problems: [] }
+    groups.set(k, g)
+    return g
+  }
+  for (const v of lectures) groupOf(v).lectures.push(v)
+  for (const v of problems) groupOf(v).problems.push(v)
+  const firstKey = (g: { lectures: ViewLecture[]; problems: ViewProblem[] }) =>
+    (g.lectures[0] ?? g.problems[0])?.key ?? ''
   const nav = [...groups.entries()]
-    .map(([k, list]) => `<a href="#${list[0].key}">${esc(k.split(' ／ ').pop() as string)}</a>`)
+    .map(([k, g]) => `<a href="#${firstKey(g)}">${esc(k.split(' ／ ').pop() as string)}</a>`)
     .join('')
   const body = [...groups.entries()]
-    .map(([k, list]) => `<h2>${esc(k)}</h2>${list.map(problemHtml).join('')}`)
+    .map(([k, g]) => {
+      const counts =
+        g.lectures.length > 0
+          ? `<p class="muted">説明${g.lectures.filter((x) => x.step.type === 'slide').length}・クイズ${g.lectures.filter((x) => x.step.type === 'quiz').length}・指す問題${g.problems.length}${g.problems.length === 0 ? '（座学だけ。ハートを使わない）' : ''}</p>`
+          : ''
+      return `<h2>${esc(k)}</h2>${counts}${g.lectures.map(lectureHtml).join('')}${g.problems.map(problemHtml).join('')}`
+    })
     .join('')
+  const lectureNote =
+    lectures.length > 0 ? `座学のステップ（説明・クイズ）${lectures.length}個と、` : ''
   return `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>駒塾 自動生成レッスン 問題一覧</title><style>${CSS}
 ${PIECE_CSS}</style></head>
 <body><main>
 <h1>駒塾 自動生成レッスン 問題一覧</h1>
-<p class="muted">seed=${seed} で生成した全${problems.length}問。盤面・正解・解説はすべて生成スクリプトが計算したもの（手では書いていない）。</p>
+<p class="muted">seed=${seed} で生成した${lectureNote}全${problems.length}問。指す問題の盤面・正解・解説は生成スクリプトが計算したもの（手では書いていない）。座学の文と図は patterns/castleLecture.ts に手で書いたもの。</p>
 ${LEGEND}
 <nav>${nav}</nav>
 ${body}
@@ -442,7 +576,7 @@ body{background:#fff;width:${multi ? 860 : 440}px}main{padding:14px 18px}.board{
 
 mkdirSync(outDir, { recursive: true })
 writeFileSync(join(outDir, 'index.html'), pageHtml())
-console.log(`${join(outDir, 'index.html')}（${problems.length}問）`)
+console.log(`${join(outDir, 'index.html')}（座学${lectures.length}・${problems.length}問）`)
 
 if (!values['no-png']) {
   if (!existsSync(CHROME)) {

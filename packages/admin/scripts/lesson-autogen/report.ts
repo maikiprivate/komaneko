@@ -11,6 +11,7 @@ import {
   type CourseSpec,
   type GeneratedLesson,
   type GeneratedProblem,
+  type LectureStep,
   type LessonSpec,
   type Step,
   stepMove,
@@ -122,12 +123,19 @@ export function renderCourseReport(
   lines.push(
     `- レッスン数: ${lessons.length}、問題数: ${lessons.reduce((s, l) => s + l.problems.length, 0)}`,
   )
+  const lectures = lessons.reduce((s, l) => s + l.lecture.length, 0)
+  if (lectures > 0) lines.push(`- 座学のステップ（説明・クイズ）: ${lectures}`)
   lines.push('- 盤面図の記号: `v` = 相手の駒、`◎` = 正解の行き先、`*` = 正解で取る相手の駒')
   lines.push('- 手順の記号: ▲ = 自分（先手）、△ = 相手（アプリが自動で指す）')
   lines.push('')
   for (const lesson of lessons) {
     lines.push(`## ${lesson.sectionTitle} / ${lesson.lessonTitle}`)
     lines.push('')
+    if (lesson.problems.length === 0) {
+      lines.push('座学だけのレッスン（ハートを使わない）')
+      lines.push('')
+    }
+    lines.push(...renderLecture(lesson.lecture))
     for (const [i, p] of lesson.problems.entries()) {
       const stars = p.difficulty ? ` ${'★'.repeat(p.difficulty)}` : ''
       lines.push(`### 問${i + 1}: ${p.patternId}${stars}`)
@@ -166,4 +174,41 @@ export function renderCourseReport(
     }
   }
   return lines.join('\n')
+}
+
+/** 座学のステップ（説明・クイズ）のレポート */
+function renderLecture(steps: LectureStep[]): string[] {
+  const lines: string[] = []
+  let slides = 0
+  let quizzes = 0
+  for (const step of steps) {
+    const d = step.content.diagram
+    if (step.type === 'slide') {
+      slides++
+      lines.push(`### 説明${slides}: ${step.content.title}`)
+      lines.push('')
+      lines.push(`- 本文: ${step.content.body}`)
+    } else {
+      quizzes++
+      lines.push(`### クイズ${quizzes}: ${step.content.question}`)
+      lines.push('')
+      for (const [i, c] of step.content.choices.entries()) {
+        lines.push(`- ${i === step.content.answerIndex ? '◯' : '　'} ${c}`)
+      }
+      lines.push(`- 解説: ${step.content.explanation}`)
+    }
+    if (d) {
+      const r = d.range
+      const range = r ? `筋${r.fileMax}〜${r.fileMin}・段${r.rankMin}〜${r.rankMax}` : '盤全体'
+      const marks = [
+        ...(d.highlights ?? []).map((h) => `${h.square}(${h.tone})`),
+        ...(d.arrows ?? []).map((a) => `${a.from}→${a.to}`),
+      ]
+      lines.push(
+        `- 盤の図: \`${d.sfen}\` ${range}${marks.length > 0 ? ` ／ ${marks.join(' ')}` : ''}`,
+      )
+    }
+    lines.push('')
+  }
+  return lines
 }

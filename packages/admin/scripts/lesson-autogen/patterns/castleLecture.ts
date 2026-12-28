@@ -1,0 +1,466 @@
+/**
+ * コース「囲いを覚えよう」の座学（説明・クイズ）
+ *
+ * 文は駒猫のせりふ（語尾「〜にゃ」）。1枚の本文は 80 字前後まで。
+ * 盤の図は castleBuild.ts の完成形から作る。範囲は囲いが見える 5筋×4段。玉は強調（strong）、守りの金銀は soft。
+ * 将棋の内容は一般に知られている定説だけを書く。
+ * 詳細: docs/designs/lesson-lecture-steps.md
+ */
+
+import type { BoardDiagram, DiagramArrow, DiagramRange } from '@komaneko/shared'
+import { toDiagramSquare } from '@komaneko/shared'
+import type { LectureStep } from '../generator'
+import { ANAGUMA, type CastleDef, FUNE, MINO, YAGURA } from './castleBuild'
+
+// =============================================================================
+// 盤の図
+// =============================================================================
+
+/** 右側の囲い（美濃）の範囲: 筋5〜1・段6〜9 */
+const RIGHT: DiagramRange = { fileMin: 1, fileMax: 5, rankMin: 6, rankMax: 9 }
+/** 左側の囲い（舟・矢倉・穴熊）の範囲: 筋9〜5・段6〜9 */
+const LEFT: DiagramRange = { fileMin: 5, fileMax: 9, rankMin: 6, rankMax: 9 }
+/** 自陣の横いっぱい（飛車と玉の位置を見せる）: 筋9〜1・段7〜9 */
+const WIDE: DiagramRange = { fileMin: 1, fileMax: 9, rankMin: 7, rankMax: 9 }
+/** 美濃囲いの前と後をくらべる範囲: 筋6〜2・段6〜9（飛車・玉・金銀が入る） */
+const MINO_MOVE: DiagramRange = { fileMin: 2, fileMax: 6, rankMin: 6, rankMax: 9 }
+
+/**
+ * 美濃囲いを組む前（玉がまん中のまま。飛車は左に振ってある）。
+ * 完成形（MINO.completedSfen）から、玉を５九・銀を３九・金を６九に戻した局面
+ */
+export const BEFORE_MINO_SFEN = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1'
+
+/** 囲いの完成形の図（玉は strong、守りの金銀は soft） */
+function castleDiagram(
+  castle: CastleDef,
+  range: DiagramRange,
+  arrows?: DiagramArrow[],
+): BoardDiagram {
+  const highlights = castle.formation
+    .filter((f) => f.type === 'ou' || f.type === 'kin' || f.type === 'gin')
+    .map((f) => ({
+      square: toDiagramSquare(9 - f.pos.col, f.pos.row + 1),
+      tone: f.type === 'ou' ? ('strong' as const) : ('soft' as const),
+    }))
+  return { sfen: castle.completedSfen, range, highlights, ...(arrows ? { arrows } : {}) }
+}
+
+const king = (square: string) => [{ square, tone: 'strong' as const }]
+
+// =============================================================================
+// 選択肢
+// =============================================================================
+
+/** 4つの囲いの名前（まとめのクイズはこの順で出す） */
+const NAMES = ['美濃囲い', '舟囲い', '矢倉囲い', '穴熊囲い']
+
+// =============================================================================
+// 囲いを知る
+// =============================================================================
+
+export const whatIsCastle: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '玉が詰んだら負け',
+      body: '将棋は、玉が逃げられなくなったら（詰んだら）負けにゃ。だから攻めるのと同じくらい、自分の玉を守るのが大事にゃ。',
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '囲う前の玉',
+      body: '玉がまん中にいて、すぐそばに飛車もいるにゃ。戦いが始まると、玉まで巻きこまれやすくて危ないにゃ。',
+      diagram: { sfen: BEFORE_MINO_SFEN, range: MINO_MOVE, highlights: king('5i') },
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '玉を移して囲う',
+      body: '玉を戦いから遠いほうへ移して、金や銀をそばに集めるにゃ。この守りの形を「囲い」というにゃ。',
+      diagram: {
+        sfen: BEFORE_MINO_SFEN,
+        range: MINO_MOVE,
+        highlights: king('5i'),
+        arrows: [{ from: '5i', to: '2h' }],
+      },
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '囲った後の玉',
+      body: '玉のまわりを金と銀が守っているにゃ。これなら少し攻められても、すぐには詰まないにゃ。',
+      diagram: castleDiagram(MINO, MINO_MOVE),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: 'このコースで学ぶ囲い',
+      body: '美濃囲い・舟囲い・矢倉囲い・穴熊囲いの4つを学ぶにゃ。形と、強いところ・弱いところを覚えていくにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '囲いは、何のための形かにゃ？',
+      choices: ['自分の玉を守るため', '相手の玉を早く詰ますため', '駒をたくさん取るため'],
+      answerIndex: 0,
+      explanation: '囲いは、自分の玉を守るための形にゃ。玉が詰んだら負けだから、守りも大事にゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '囲いで、玉のそばに置いて守ることが多い駒はどれかにゃ？',
+      diagram: castleDiagram(MINO, MINO_MOVE),
+      choices: ['飛車と角', '金と銀', '桂と香'],
+      answerIndex: 1,
+      explanation: '玉のそばで守るのは、金と銀が多いにゃ。図でも、玉のまわりに金と銀がいるにゃ。',
+    },
+  },
+]
+
+export const kindsOfCastle: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '居飛車と振り飛車',
+      body: '飛車をはじめの場所のまま戦うのが居飛車、横に動かして戦うのが振り飛車にゃ。どちらかで、組む囲いが変わるにゃ。',
+      diagram: { sfen: MINO.completedSfen, range: WIDE, arrows: [{ from: '2h', to: '6h' }] },
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '居飛車の囲い',
+      body: '居飛車は飛車が右にいるから、玉を左に寄せるにゃ。舟囲い・矢倉囲い・穴熊囲いが、居飛車の囲いにゃ。',
+      diagram: {
+        sfen: FUNE.completedSfen,
+        range: WIDE,
+        highlights: king('7h'),
+        arrows: [{ from: '5i', to: '7h' }],
+      },
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '振り飛車の囲い',
+      body: '振り飛車は飛車が左に行くから、玉を右に寄せるにゃ。美濃囲いが、振り飛車でいちばんよく使う囲いにゃ。',
+      diagram: {
+        sfen: MINO.completedSfen,
+        range: WIDE,
+        highlights: king('2h'),
+        arrows: [{ from: '5i', to: '2h' }],
+      },
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '玉と飛車ははなす',
+      body: '飛車のいるほうは、戦いが始まりやすい場所にゃ。だから玉は、飛車と反対のほうへ寄せると安心にゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '振り飛車のとき、玉はどちらに寄せるかにゃ？',
+      diagram: { sfen: MINO.completedSfen, range: WIDE },
+      choices: ['飛車と反対のほう（右）', '飛車と同じほう（左）', 'まん中のまま動かさない'],
+      answerIndex: 0,
+      explanation:
+        '振り飛車は飛車を左に動かすから、玉は反対の右に寄せるにゃ。玉と飛車ははなすのが基本にゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '振り飛車でいちばんよく使う囲いはどれかにゃ？',
+      choices: ['舟囲い', '美濃囲い', '矢倉囲い'],
+      answerIndex: 1,
+      explanation: '振り飛車の代表の囲いは美濃囲いにゃ。舟囲いと矢倉囲いは、居飛車で使う囲いにゃ。',
+    },
+  },
+]
+
+// =============================================================================
+// 4つの囲いの形と特徴
+// =============================================================================
+
+export const minoLecture: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '美濃囲いの形',
+      body: '玉を右はしの近くに寄せて、銀1枚と金2枚で守る形にゃ。振り飛車でいちばんよく使う囲いにゃ。',
+      diagram: castleDiagram(MINO, RIGHT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '美濃囲いの強いところ',
+      body: '金と銀がななめにつながっていて、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。',
+      diagram: castleDiagram(MINO, RIGHT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '美濃囲いの弱いところ',
+      body: '端（はし）からの攻めや、玉の上からの攻めには弱めにゃ。端の歩を突いて攻められたら、気をつけるにゃ。',
+      diagram: castleDiagram(MINO, RIGHT),
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '美濃囲いで、玉を守っている駒はどれかにゃ？',
+      diagram: { sfen: MINO.completedSfen, range: RIGHT, highlights: king('2h') },
+      choices: ['金2枚と銀1枚', '金1枚と銀2枚', '飛車と角'],
+      answerIndex: 0,
+      explanation: '美濃囲いは、銀1枚と金2枚で玉を守る形にゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '美濃囲いが強いのは、どこからの攻めかにゃ？',
+      choices: ['端からの攻め', '横からの攻め'],
+      answerIndex: 1,
+      explanation: '美濃囲いは横からの攻めに強いにゃ。端からの攻めには弱めだから気をつけるにゃ。',
+    },
+  },
+]
+
+export const funeLecture: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '舟囲いの形',
+      body: '玉を左に寄せて、2枚の金で守る形にゃ。居飛車でよく使う、かんたんな囲いにゃ。',
+      diagram: castleDiagram(FUNE, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '舟囲いの強いところ',
+      body: '組むのにかかる手数が少ないにゃ。だから、早く攻めたいときに向いている囲いにゃ。',
+      diagram: castleDiagram(FUNE, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '舟囲いの弱いところ',
+      body: '玉の上があいていて、守りがうすいにゃ。上から攻められると、くずれやすいにゃ。',
+      diagram: castleDiagram(FUNE, LEFT),
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: 'この囲いの名前はどれかにゃ？',
+      diagram: castleDiagram(FUNE, LEFT),
+      choices: ['美濃囲い', '舟囲い', '穴熊囲い'],
+      answerIndex: 1,
+      explanation: '玉を左に寄せて、2枚の金で守るのは舟囲いにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '舟囲いのいいところはどれかにゃ？',
+      choices: ['少ない手数で組める', '上からの攻めにとても強い', '玉が隅にいて王手がかかりにくい'],
+      answerIndex: 0,
+      explanation: '舟囲いは少ない手数で組めるのがいいところにゃ。上からの攻めには弱いにゃ。',
+    },
+  },
+]
+
+export const yaguraLecture: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '矢倉囲いの形',
+      body: '玉を左に寄せて、金2枚と銀1枚で玉の上と横を守る形にゃ。ここで学ぶのは「金矢倉」という形にゃ。',
+      diagram: castleDiagram(YAGURA, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '矢倉囲いの強いところ',
+      body: '金銀3枚が玉の上をしっかり守るから、正面（上）からの攻めに強いにゃ。居飛車どうしの戦いでよく使うにゃ。',
+      diagram: castleDiagram(YAGURA, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '矢倉囲いの弱いところ',
+      body: '組むのに手数がかかるにゃ。それに、端（はし）から攻められるのは苦手にゃ。',
+      diagram: castleDiagram(YAGURA, LEFT),
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: 'この囲いの名前はどれかにゃ？',
+      diagram: castleDiagram(YAGURA, LEFT),
+      choices: ['舟囲い', '美濃囲い', '矢倉囲い'],
+      answerIndex: 2,
+      explanation: '金2枚と銀1枚が玉の上と横を守るのは矢倉囲い（金矢倉）にゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '矢倉囲いが特に強いのは、どこからの攻めかにゃ？',
+      choices: ['正面（上）からの攻め', '端からの攻め'],
+      answerIndex: 0,
+      explanation: '矢倉囲いは、正面（上）からの攻めに強いにゃ。端からの攻めは苦手にゃ。',
+    },
+  },
+]
+
+export const anagumaLecture: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '穴熊囲いの形',
+      body: '香を1つ上げて、玉をいちばん隅にもぐらせ、銀と金でふたをする形にゃ。ここで学ぶのは居飛車の穴熊にゃ。',
+      diagram: castleDiagram(ANAGUMA, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '穴熊囲いの強いところ',
+      body: '玉が隅の奥にいるから、王手がかかりにくいにゃ。とても固くて、相手の攻めがなかなか届かないにゃ。',
+      diagram: castleDiagram(ANAGUMA, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '穴熊囲いの弱いところ',
+      body: '組むのに手数がかかるにゃ。それに玉の逃げ道が少ないから、端から攻められると苦しくなることがあるにゃ。',
+      diagram: castleDiagram(ANAGUMA, LEFT),
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: 'この囲いの名前はどれかにゃ？',
+      diagram: castleDiagram(ANAGUMA, LEFT),
+      choices: NAMES,
+      answerIndex: 3,
+      explanation: '玉がいちばん隅にもぐって、銀と金でふたをしているのは穴熊囲いにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '穴熊囲いの、こまるところはどれかにゃ？',
+      choices: ['組むのに手数がかかる', '王手がかかりやすい', '金銀が玉から遠い'],
+      answerIndex: 0,
+      explanation:
+        '穴熊囲いはとても固いけれど、組むのに手数がかかるにゃ。王手はかかりにくい囲いにゃ。',
+    },
+  },
+]
+
+// =============================================================================
+// くらべて選ぶ
+// =============================================================================
+
+export const compareCastles: LectureStep[] = [
+  {
+    type: 'slide',
+    content: {
+      title: '固さをくらべる',
+      body: '4つの中でいちばん固いのは穴熊囲いにゃ。舟囲いは手軽なぶん、守りはうすめにゃ。',
+      diagram: castleDiagram(ANAGUMA, LEFT),
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '組みやすさをくらべる',
+      body: '舟囲いと美濃囲いは、少ない手数で組めるにゃ。矢倉囲いと穴熊囲いは固いけれど、組むのに手数がかかるにゃ。',
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '強い向きをくらべる',
+      body: '美濃囲いは横からの攻めに強く、矢倉囲いは正面（上）からの攻めに強いにゃ。囲いによって強い向きがちがうにゃ。',
+    },
+  },
+  {
+    type: 'slide',
+    content: {
+      title: '囲いの選び方',
+      body: '早く攻めたいなら手数の少ない囲い、じっくり戦うなら固い囲いを選ぶにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: 'いちばん固いけれど、組むのに手数がかかる囲いはどれかにゃ？',
+      choices: ['舟囲い', '美濃囲い', '穴熊囲い'],
+      answerIndex: 2,
+      explanation: '穴熊囲いはいちばん固いけれど、組むのに手数がかかるにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: '早く攻めたいときに向いている、手数の少ない居飛車の囲いはどれかにゃ？',
+      choices: ['舟囲い', '矢倉囲い', '穴熊囲い'],
+      answerIndex: 0,
+      explanation: '舟囲いは少ない手数で組めるから、早く攻めたいときに向いているにゃ。',
+    },
+  },
+]
+
+/** まとめ: 形から囲いを見抜く（名前は選択肢にだけ出す） */
+export const guessCastle: LectureStep[] = [
+  {
+    type: 'quiz',
+    content: {
+      question: 'この形の囲いはどれかにゃ？',
+      diagram: castleDiagram(MINO, RIGHT),
+      choices: NAMES,
+      answerIndex: 0,
+      explanation: '玉を右に寄せて、銀1枚と金2枚がななめに並ぶのは美濃囲いにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: 'この形の囲いはどれかにゃ？',
+      diagram: castleDiagram(YAGURA, LEFT),
+      choices: NAMES,
+      answerIndex: 2,
+      explanation: '金2枚と銀1枚が玉の上と横をしっかり守るのは矢倉囲いにゃ。',
+    },
+  },
+  {
+    type: 'quiz',
+    content: {
+      question: 'この形の囲いはどれかにゃ？',
+      diagram: castleDiagram(ANAGUMA, LEFT),
+      choices: NAMES,
+      answerIndex: 3,
+      explanation: '玉がいちばん隅にもぐって、銀と金でふたをしているのは穴熊囲いにゃ。',
+    },
+  },
+]

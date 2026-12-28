@@ -9,12 +9,12 @@
     {
       "order": 3,
       "title": "囲いを覚えよう",
-      "description": "玉を守る「囲い」の考え方と、美濃囲い・舟囲い・矢倉囲い・穴熊囲いの組み方、囲いの弱いところの攻め方を学ぶコース",
+      "description": "玉を守る「囲い」の考え方と、美濃囲い・舟囲い・矢倉囲い・穴熊囲いの形と特徴・組み方、囲いの弱いところの攻め方を学ぶコース",
       "status": "draft",
       "sections": [
         {
           "order": 1,
-          "title": "囲いの考え方",
+          "title": "囲いを知る",
           "lessons": [
             {
               "order": 1,
@@ -22,68 +22,358 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1B1KG2R1/LNSG2SNL b - 1",
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
                   "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "6h7h"
-                    ]
-                  ],
-                  "instruction": "囲いは、玉を金や銀のそばに置いて守る形にゃ。玉を囲いの中に入れるにゃ！玉を動かして、あと1手で舟囲いを完成させるにゃ。",
-                  "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉が詰んだら負け",
+                    "body": "将棋は、玉が逃げられなくなったら（詰んだら）負けにゃ。だから攻めるのと同じくらい、自分の玉を守るのが大事にゃ。"
+                  }
                 },
                 {
                   "order": 2,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1S2/LN3GKNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
                   "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "3i2h"
-                    ]
-                  ],
-                  "instruction": "囲いは、玉を金や銀のそばに置いて守る形にゃ。玉を囲いの中に入れるにゃ！玉を動かして、あと1手で美濃囲いを完成させるにゃ。",
-                  "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "囲う前の玉",
+                    "body": "玉がまん中にいて、すぐそばに飛車もいるにゃ。戦いが始まると、玉まで巻きこまれやすくて危ないにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
+                      "range": {
+                        "fileMin": 2,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5i",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK4R1/LNSG1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
                   "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "4i5h"
-                    ]
-                  ],
-                  "instruction": "囲いは、金や銀を玉のそばに寄せて守る形にゃ。金を玉に近づけるにゃ！金を動かして、あと1手で舟囲いを完成させるにゃ。",
-                  "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉を移して囲う",
+                    "body": "玉を戦いから遠いほうへ移して、金や銀をそばに集めるにゃ。この守りの形を「囲い」というにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
+                      "range": {
+                        "fileMin": 2,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5i",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "2h"
+                        }
+                      ]
+                    }
+                  }
                 },
                 {
                   "order": 4,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPS2PP1P/1KG1GS1R1/LNB4NL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
                   "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "5h6g"
-                    ]
-                  ],
-                  "instruction": "囲いは、金や銀を玉のそばに寄せて守る形にゃ。金を玉に近づけるにゃ！金を動かして、あと1手で矢倉囲いを完成させるにゃ。",
-                  "explanation": "金矢倉の完成にゃ！玉を８八に入れて、７八の金・７七の銀・６七の金で守る形にゃ。金銀3枚が玉の上と横をしっかり守るから、正面（上）からの攻めに強いにゃ。居飛車どうしの戦いでよく使う、じっくり組む囲いにゃ。"
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "囲った後の玉",
+                    "body": "玉のまわりを金と銀が守っているにゃ。これなら少し攻められても、すぐには詰まないにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 2,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRGKS2/LN3G1NL b - 1",
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
                   "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "4h3i",
-                      "9c9d",
-                      {
-                        "move": "3i2h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "このコースで学ぶ囲い",
+                    "body": "美濃囲い・舟囲い・矢倉囲い・穴熊囲いの4つを学ぶにゃ。形と、強いところ・弱いところを覚えていくにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "囲いは、何のための形かにゃ？",
+                    "choices": [
+                      "自分の玉を守るため",
+                      "相手の玉を早く詰ますため",
+                      "駒をたくさん取るため"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "囲いは、自分の玉を守るための形にゃ。玉が詰んだら負けだから、守りも大事にゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "囲いで、玉のそばに置いて守ることが多い駒はどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 2,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "飛車と角",
+                      "金と銀",
+                      "桂と香"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "玉のそばで守るのは、金と銀が多いにゃ。図でも、玉のまわりに金と銀がいるにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "いろいろな囲い",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "居飛車と振り飛車",
+                    "body": "飛車をはじめの場所のまま戦うのが居飛車、横に動かして戦うのが振り飛車にゃ。どちらかで、組む囲いが変わるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 7,
+                        "rankMax": 9
+                      },
+                      "arrows": [
+                        {
+                          "from": "2h",
+                          "to": "6h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "居飛車の囲い",
+                    "body": "居飛車は飛車が右にいるから、玉を左に寄せるにゃ。舟囲い・矢倉囲い・穴熊囲いが、居飛車の囲いにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 7,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "7h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "振り飛車の囲い",
+                    "body": "振り飛車は飛車が左に行くから、玉を右に寄せるにゃ。美濃囲いが、振り飛車でいちばんよく使う囲いにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 7,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "2h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉と飛車ははなす",
+                    "body": "飛車のいるほうは、戦いが始まりやすい場所にゃ。だから玉は、飛車と反対のほうへ寄せると安心にゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "振り飛車のとき、玉はどちらに寄せるかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 7,
+                        "rankMax": 9
                       }
-                    ]
-                  ],
-                  "instruction": "囲いは、玉を金や銀のそばに置いて守る形にゃ。玉を囲いの中に入れるにゃ！玉を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
-                  "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
+                    },
+                    "choices": [
+                      "飛車と反対のほう（右）",
+                      "飛車と同じほう（左）",
+                      "まん中のまま動かさない"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "振り飛車は飛車を左に動かすから、玉は反対の右に寄せるにゃ。玉と飛車ははなすのが基本にゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "振り飛車でいちばんよく使う囲いはどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "美濃囲い",
+                      "矢倉囲い"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "振り飛車の代表の囲いは美濃囲いにゃ。舟囲いと矢倉囲いは、居飛車で使う囲いにゃ。"
+                  }
                 }
               ]
             }
@@ -91,10 +381,188 @@
         },
         {
           "order": 2,
-          "title": "囲いを組む",
+          "title": "美濃囲い",
           "lessons": [
             {
               "order": 1,
+              "title": "美濃囲いの形と特徴",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "美濃囲いの形",
+                    "body": "玉を右はしの近くに寄せて、銀1枚と金2枚で守る形にゃ。振り飛車でいちばんよく使う囲いにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "美濃囲いの強いところ",
+                    "body": "金と銀がななめにつながっていて、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "美濃囲いの弱いところ",
+                    "body": "端（はし）からの攻めや、玉の上からの攻めには弱めにゃ。端の歩を突いて攻められたら、気をつけるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いで、玉を守っている駒はどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "金2枚と銀1枚",
+                      "金1枚と銀2枚",
+                      "飛車と角"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "美濃囲いは、銀1枚と金2枚で玉を守る形にゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いが強いのは、どこからの攻めかにゃ？",
+                    "choices": [
+                      "端からの攻め",
+                      "横からの攻め"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "美濃囲いは横からの攻めに強いにゃ。端からの攻めには弱めだから気をつけるにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 2,
               "title": "美濃囲いを組む",
               "problems": [
                 {
@@ -123,6 +591,31 @@
                 },
                 {
                   "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR3K1/LN1G1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i5h",
+                      "9c9d",
+                      {
+                        "move": "3i3h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
+                      }
+                    ],
+                    [
+                      "3i3h",
+                      "9c9d",
+                      {
+                        "move": "6i5h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
+                      }
+                    ]
+                  ],
+                  "instruction": "美濃囲いを組むにゃ！金と銀を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
+                },
+                {
+                  "order": 4,
                   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR2S2/LN1G1GKNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
@@ -144,23 +637,6 @@
                     ]
                   ],
                   "instruction": "美濃囲いを組むにゃ！玉と金を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
-                  "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
-                },
-                {
-                  "order": 4,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRGKS2/LN3G1NL b - 1",
-                  "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "4h3i",
-                      "9c9d",
-                      {
-                        "move": "3i2h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
-                      }
-                    ]
-                  ],
-                  "instruction": "美濃囲いを組むにゃ！玉を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
                 },
                 {
@@ -210,6 +686,187 @@
                   ],
                   "instruction": "美濃囲いを組むにゃ！玉と金と銀を動かして、あと3手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "舟囲い",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "舟囲いの形と特徴",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "舟囲いの形",
+                    "body": "玉を左に寄せて、2枚の金で守る形にゃ。居飛車でよく使う、かんたんな囲いにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "舟囲いの強いところ",
+                    "body": "組むのにかかる手数が少ないにゃ。だから、早く攻めたいときに向いている囲いにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "舟囲いの弱いところ",
+                    "body": "玉の上があいていて、守りがうすいにゃ。上から攻められると、くずれやすいにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "美濃囲い",
+                      "舟囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "玉を左に寄せて、2枚の金で守るのは舟囲いにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "舟囲いのいいところはどれかにゃ？",
+                    "choices": [
+                      "少ない手数で組める",
+                      "上からの攻めにとても強い",
+                      "玉が隅にいて王手がかかりにくい"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "舟囲いは少ない手数で組めるのがいいところにゃ。上からの攻めには弱いにゃ。"
+                  }
                 }
               ]
             },
@@ -320,10 +977,206 @@
                   "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "矢倉",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "矢倉の形と特徴",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "矢倉囲いの形",
+                    "body": "玉を左に寄せて、金2枚と銀1枚で玉の上と横を守る形にゃ。ここで学ぶのは「金矢倉」という形にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "矢倉囲いの強いところ",
+                    "body": "金銀3枚が玉の上をしっかり守るから、正面（上）からの攻めに強いにゃ。居飛車どうしの戦いでよく使うにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "矢倉囲いの弱いところ",
+                    "body": "組むのに手数がかかるにゃ。それに、端（はし）から攻められるのは苦手にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "舟囲い",
+                      "美濃囲い",
+                      "矢倉囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "金2枚と銀1枚が玉の上と横を守るのは矢倉囲い（金矢倉）にゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "矢倉囲いが特に強いのは、どこからの攻めかにゃ？",
+                    "choices": [
+                      "正面（上）からの攻め",
+                      "端からの攻め"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "矢倉囲いは、正面（上）からの攻めに強いにゃ。端からの攻めは苦手にゃ。"
+                  }
+                }
+              ]
             },
             {
-              "order": 3,
-              "title": "矢倉囲い（金矢倉）を組む",
+              "order": 2,
+              "title": "金矢倉を組む",
               "problems": [
                 {
                   "order": 1,
@@ -440,10 +1293,192 @@
                   "explanation": "金矢倉の完成にゃ！玉を８八に入れて、７八の金・７七の銀・６七の金で守る形にゃ。金銀3枚が玉の上と横をしっかり守るから、正面（上）からの攻めに強いにゃ。居飛車どうしの戦いでよく使う、じっくり組む囲いにゃ。"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "穴熊",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "穴熊の形と特徴",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "穴熊囲いの形",
+                    "body": "香を1つ上げて、玉をいちばん隅にもぐらせ、銀と金でふたをする形にゃ。ここで学ぶのは居飛車の穴熊にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "穴熊囲いの強いところ",
+                    "body": "玉が隅の奥にいるから、王手がかかりにくいにゃ。とても固くて、相手の攻めがなかなか届かないにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "穴熊囲いの弱いところ",
+                    "body": "組むのに手数がかかるにゃ。それに玉の逃げ道が少ないから、端から攻められると苦しくなることがあるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "美濃囲い",
+                      "舟囲い",
+                      "矢倉囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "玉がいちばん隅にもぐって、銀と金でふたをしているのは穴熊囲いにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "穴熊囲いの、こまるところはどれかにゃ？",
+                    "choices": [
+                      "組むのに手数がかかる",
+                      "王手がかかりやすい",
+                      "金銀が玉から遠い"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "穴熊囲いはとても固いけれど、組むのに手数がかかるにゃ。王手はかかりにくい囲いにゃ。"
+                  }
+                }
+              ]
             },
             {
-              "order": 4,
-              "title": "穴熊囲い（居飛車穴熊）を組む",
+              "order": 2,
+              "title": "居飛車穴熊を組む",
               "problems": [
                 {
                   "order": 1,
@@ -530,11 +1565,130 @@
           ]
         },
         {
-          "order": 3,
-          "title": "囲いを崩す",
+          "order": 6,
+          "title": "くらべて選ぶ",
           "lessons": [
             {
               "order": 1,
+              "title": "囲いをくらべよう",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "固さをくらべる",
+                    "body": "4つの中でいちばん固いのは穴熊囲いにゃ。舟囲いは手軽なぶん、守りはうすめにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "組みやすさをくらべる",
+                    "body": "舟囲いと美濃囲いは、少ない手数で組めるにゃ。矢倉囲いと穴熊囲いは固いけれど、組むのに手数がかかるにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "強い向きをくらべる",
+                    "body": "美濃囲いは横からの攻めに強く、矢倉囲いは正面（上）からの攻めに強いにゃ。囲いによって強い向きがちがうにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "囲いの選び方",
+                    "body": "早く攻めたいなら手数の少ない囲い、じっくり戦うなら固い囲いを選ぶにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いちばん固いけれど、組むのに手数がかかる囲いはどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "美濃囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "穴熊囲いはいちばん固いけれど、組むのに手数がかかるにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "早く攻めたいときに向いている、手数の少ない居飛車の囲いはどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "矢倉囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "舟囲いは少ない手数で組めるから、早く攻めたいときに向いているにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 2,
               "title": "囲いの崩し方",
               "problems": [
                 {
@@ -598,19 +1752,150 @@
                   "explanation": "２三に金を打つ手で詰みにゃ！矢倉囲いは金銀3枚で固いけれど、銀や歩がはがれると玉のそばにすき間ができるにゃ。金を玉のすぐそばに打つのが、詰ませるときの基本にゃ。"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "order": 4,
-          "title": "まとめ",
-          "lessons": [
+            },
             {
-              "order": 1,
-              "title": "囲いのまとめ",
+              "order": 3,
+              "title": "まとめ",
               "problems": [
                 {
                   "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形の囲いはどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "美濃囲い",
+                      "舟囲い",
+                      "矢倉囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "玉を右に寄せて、銀1枚と金2枚がななめに並ぶのは美濃囲いにゃ。"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形の囲いはどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "美濃囲い",
+                      "舟囲い",
+                      "矢倉囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "金2枚と銀1枚が玉の上と横をしっかり守るのは矢倉囲いにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形の囲いはどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
+                    "choices": [
+                      "美濃囲い",
+                      "舟囲い",
+                      "矢倉囲い",
+                      "穴熊囲い"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "玉がいちばん隅にもぐって、銀と金でふたをしているのは穴熊囲いにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
                   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
@@ -627,7 +1912,7 @@
                   "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
                 },
                 {
-                  "order": 2,
+                  "order": 5,
                   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR3K1/LN1G1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
@@ -652,7 +1937,7 @@
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
                 },
                 {
-                  "order": 3,
+                  "order": 6,
                   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PP1G1PP1P/2KS1S1R1/LNBG3NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
@@ -700,7 +1985,7 @@
                   "explanation": "金矢倉の完成にゃ！玉を８八に入れて、７八の金・７七の銀・６七の金で守る形にゃ。金銀3枚が玉の上と横をしっかり守るから、正面（上）からの攻めに強いにゃ。居飛車どうしの戦いでよく使う、じっくり組む囲いにゃ。"
                 },
                 {
-                  "order": 4,
+                  "order": 7,
                   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LK2GS1R1/1NSG3NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
@@ -722,7 +2007,7 @@
                   "explanation": "居飛車穴熊の完成にゃ！香を９八に上げて、玉をいちばん隅の９九にもぐらせ、８八の銀と７九の金でふたをする形にゃ。玉が王手のかかりにくい隅にいるから、とても固い囲いにゃ。そのかわり組むのに手数がかかるにゃ。"
                 },
                 {
-                  "order": 5,
+                  "order": 8,
                   "sfen": "ln1g5/1k7/p8/1P7/9/9/9/9/2+R6 b G 1",
                   "playerTurn": "black",
                   "moveTree": [

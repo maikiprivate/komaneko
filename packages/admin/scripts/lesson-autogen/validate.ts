@@ -5,11 +5,17 @@
  * 2. 管理画面の問題作成スキーマ（SFEN・手の正規表現）に通るか
  * 3. moveTree の手がすべて合法手か（初期局面から順に再生して確認）
  * 4. アプリの手のパーサーで読めるか
+ * 説明・クイズのステップ（type が slide / quiz）は、2 と中身の検査（validateLessonStepContent）だけ行う。
  * 5. コースの定義を渡したとき: レッスンで置いてよい駒（CourseSpec の pieces）だけか
  *    （初期局面の盤・両方の持ち駒と、moveTree を進めたあとの局面のすべて）
  */
 
-import { isPassMove, normalizeMoveTree, validateMoveTree } from '@komaneko/shared'
+import {
+  isPassMove,
+  normalizeMoveTree,
+  validateLessonStepContent,
+  validateMoveTree,
+} from '@komaneko/shared'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { createProblemObjectSchema } from '../../../api/src/modules/admin/lesson/lesson.schema'
 import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
@@ -62,10 +68,22 @@ export function validateProblem(
     moveTree?: unknown
     instruction: string
     explanation: string
+    type?: string
+    content?: unknown
   },
   pieces?: ReadonlySet<PieceType>,
 ): string[] {
   const errors: string[] = []
+  if (problem.type === 'slide' || problem.type === 'quiz') {
+    const input = problemInputSchema.safeParse(problem)
+    if (!input.success) {
+      errors.push(`${label}: 問題作成スキーマ: ${JSON.stringify(input.error.flatten())}`)
+    }
+    for (const e of validateLessonStepContent(problem.type, problem.content ?? null)) {
+      errors.push(`${label}: ${e}`)
+    }
+    return errors
+  }
   const checkPieces = (state: BoardState, where: string) => {
     if (!pieces) return
     const extra = [...piecesIn(state)].filter((t) => !pieces.has(t))
