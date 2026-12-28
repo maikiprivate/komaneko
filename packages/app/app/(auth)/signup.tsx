@@ -3,6 +3,7 @@
  * - メールアドレスとパスワードで新規登録
  */
 
+import { LegalLinks } from '@/components/auth/LegalLinks'
 import { ChevronIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, Text, TextInput } from '@/components/ui'
 import { router } from 'expo-router'
@@ -273,6 +274,8 @@ export default function SignupScreen() {
             accessibilityLabel="新規登録"
             style={styles.submitButton}
           />
+
+          <LegalLinks variant="consent" />
 
           <View style={styles.linkContainer}>
             <Text style={styles.linkText}>すでにアカウントをお持ちの方は</Text>

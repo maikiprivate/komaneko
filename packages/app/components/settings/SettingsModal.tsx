@@ -2,6 +2,7 @@
  * 設定画面モーダル
  * - 下からスライドインで全画面表示
  * - ログアウト、退会機能を提供
+ * - プライバシーポリシー・利用規約へのリンク
  */
 
 import { useEffect, useState } from 'react'
@@ -14,6 +15,8 @@ import Colors from '@/constants/Colors'
 import { borderWidth, spacing, typography } from '@/constants/Theme'
 import { ApiError, getErrorMessage } from '@/lib/api/client'
 import { useAuth } from '@/lib/auth/AuthContext'
+import { PRIVACY_POLICY_URL, TERMS_URL } from '@/lib/legal/links'
+import { openLegalPage } from '@/lib/legal/openLegalPage'
 import {
   clearDemoToday,
   resetStreakData,
@@ -143,6 +146,22 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
             )}
           </Card>
 
+          {/* このアプリについて */}
+          <Text style={styles.sectionTitle}>このアプリについて</Text>
+          <Card contentStyle={styles.card}>
+            <SettingsRow
+              label="プライバシーポリシー"
+              onPress={() => openLegalPage(PRIVACY_POLICY_URL)}
+              accessibilityRole="link"
+            />
+            <SettingsRow
+              label="利用規約"
+              onPress={() => openLegalPage(TERMS_URL)}
+              accessibilityRole="link"
+              divider
+            />
+          </Card>
+
           {/* アカウント */}
           <Text style={styles.sectionTitle}>アカウント</Text>
           <Card contentStyle={styles.card}>
@@ -172,6 +191,7 @@ function SettingsRow({
   onPress,
   subtle = false,
   divider = false,
+  accessibilityRole = 'button',
 }: {
   label: string
   onPress: () => void
@@ -179,11 +199,13 @@ function SettingsRow({
   subtle?: boolean
   /** 上に区切り線を引く */
   divider?: boolean
+  /** ページを開く行は link */
+  accessibilityRole?: 'button' | 'link'
 }) {
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole="button"
+      accessibilityRole={accessibilityRole}
       accessibilityLabel={label}
       style={({ pressed }) => [
         styles.listItem,

@@ -1,0 +1,274 @@
+/* 駒猫 プライバシーポリシー・利用規約のページ
+   色はアプリと同じ（packages/app/constants/Colors.ts） */
+
+:root {
+  --cream: #fff7ec;
+  --white: #ffffff;
+  --line: #f0e0c8;
+  --ink: #4a2e1f;
+  --ink-sub: #7d5d47;
+  --orange: #e8691e;
+  --orange-ink: #b4520f;
+  --orange-soft: #ffe7d1;
+  --card-step: #ebd5b5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI",
+    "Meiryo", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--orange-ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.site-header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+}
+
+.doc {
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--card-step);
+  padding: 28px 24px 32px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+h2 {
+  margin: 36px 0 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--orange-soft);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 900;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 14px;
+}
+
+ul,
+ol {
+  padding-left: 1.6em;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+li::marker {
+  color: var(--orange-ink);
+  font-weight: 700;
+}
+
+.enacted {
+  margin-top: 24px;
+  color: var(--ink-sub);
+  font-size: 14px;
+}
+
+/* 表 */
+.table {
+  margin: 0 0 16px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--cream);
+  color: var(--ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* スマホでは表を1件ずつのカードにする */
+@media (max-width: 600px) {
+  .doc {
+    padding: 22px 18px 26px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  tr {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+  }
+
+  td {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-sub);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  td:first-child {
+    font-weight: 700;
+  }
+}
+
+/* トップページ */
+.hero {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.links li + li {
+  margin-top: 10px;
+}
+
+.links a {
+  display: block;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--card-step);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.links a::after {
+  content: "›";
+  float: right;
+  color: var(--orange-ink);
+}
+
+.links a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--card-step);
+}
+
+.site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+  color: var(--ink-sub);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+
+.site-footer p {
+  margin: 0;
+}
