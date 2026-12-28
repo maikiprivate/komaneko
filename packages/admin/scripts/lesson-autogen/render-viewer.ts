@@ -5,7 +5,9 @@
  *
  *   pnpm exec tsx scripts/lesson-autogen/render-viewer.ts --seed 42 --course minimum --out scripts/lesson-autogen/output/viewer-minimum
  *
- * --course: all（既定。最小コース＋試作2コース）/ minimum（最小コースだけ）/ poc（試作2コースだけ）
+ *   pnpm exec tsx scripts/lesson-autogen/render-viewer.ts --seed 42 --course winning --out scripts/lesson-autogen/output/viewer-winning
+ *
+ * --course: all（既定。最小コース＋試作2コース）/ minimum（最小コースだけ）/ poc（試作2コースだけ）/ winning（応用コース「勝ち方の基本」だけ）
  *
  * 出力（scripts/lesson-autogen/output/viewer/）:
  *   index.html        … 全問題を1枚で見られる HTML（外部読み込みなし。駒の画像は埋め込み）
@@ -35,6 +37,7 @@ import {
 import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
 import { minimumCourse } from './patterns/minimum'
+import { winningCourse } from './patterns/winning'
 import { describeSequence } from './report'
 import { createRng } from './rng'
 
@@ -74,6 +77,22 @@ if (values.course === 'all' || values.course === 'minimum') {
       problems.push({
         key: `min${String(li + 1).padStart(2, '0')}-${i + 1}`,
         course: minimumCourse.courseTitle,
+        section: l.sectionTitle,
+        lesson: l.lessonTitle,
+        order: i + 1,
+        description: l.patterns[i].description,
+        problem: p,
+      }),
+    ),
+  )
+}
+if (values.course === 'winning') {
+  const { lessons } = generateCourse(winningCourse, createRng(seed), EXPORTED_AT)
+  lessons.forEach((l, li) =>
+    l.problems.forEach((p, i) =>
+      problems.push({
+        key: `win${String(li + 1).padStart(2, '0')}-${i + 1}`,
+        course: winningCourse.courseTitle,
         section: l.sectionTitle,
         lesson: l.lessonTitle,
         order: i + 1,
