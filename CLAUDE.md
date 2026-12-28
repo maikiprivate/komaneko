@@ -240,7 +240,9 @@ users ─────┬──── sessions（匿名対応）
 - [ ] レッスン結果画面の「次のレッスンへ」
 - [ ] プライバシーポリシー・利用規約と、設定からのリンク
 - [ ] ストア提出準備（eas.json、buildNumber/versionCode、supportsTablet の見直し、Bundle ID の確認、強制アップデートのストアURL差し替え）
-- [ ] 本番環境の確認（本番DBの中身、Railway でのバックアップ保存先、`backups/` を .gitignore に追加）
+- [ ] 本番環境を Fly.io（東京）に移す（決定 2026-12-28。Railway は停止中、データは作り直し）。手順書 `docs/designs/deployment-fly.md`
+  - 設定とドキュメントは `feature/fly-deploy` で準備済み（`fly.toml`、ルートの `.dockerignore`、`.github/workflows/fly-deploy.yml`、アプリの本番 URL）。アカウント作成・デプロイはまだ
+  - 残り: バックアップファイルの保存先（マシンの中なのでデプロイで消える）
 - [ ] 詰将棋の問題数を増やす（既存のインポートスクリプトで）
 - [ ] レッスンのハート消費: ハートを消費するレッスンと消費しないレッスンを、管理画面でレッスンごとに設定できるようにする（Lesson に設定項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）
 
