@@ -4,7 +4,8 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 
 # pnpmを有効化
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# package.json の packageManager と同じ版に固定する（違うと起動時に corepack が別の版を取りに行く）
+RUN corepack enable && corepack prepare pnpm@9.14.2 --activate
 
 # 依存関係のインストール（キャッシュ効率化のため先にコピー）
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
@@ -34,7 +35,8 @@ FROM node:22-alpine
 WORKDIR /app
 
 # pnpmを有効化
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# package.json の packageManager と同じ版に固定する（違うと起動時に corepack が別の版を取りに行く）
+RUN corepack enable && corepack prepare pnpm@9.14.2 --activate
 
 # ビルド成果物をコピー
 COPY --from=builder /app/node_modules ./node_modules
@@ -42,11 +44,9 @@ COPY --from=builder /app/packages ./packages
 
 WORKDIR /app/packages/api
 
-# 起動スクリプトに実行権限を付与
-RUN chmod +x scripts/start.sh
-
 # ポート公開
 EXPOSE 3000
 
-# 起動時にマイグレーションを実行してからサーバーを起動
-CMD ["./scripts/start.sh"]
+# 移行（prisma migrate deploy）は起動時ではなく、デプロイ時に別に流す
+# （Fly.io では fly.toml の release_command）
+CMD ["node", "dist/index.js"]

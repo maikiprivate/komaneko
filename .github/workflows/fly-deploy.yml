@@ -1,0 +1,56 @@
+# main への push で本番 API を Fly.io にデプロイする
+# 手順書: docs/designs/deployment-fly.md
+#
+# FLY_API_TOKEN は駒猫のアプリ専用のデプロイ用トークン（fly tokens create deploy -a <app>）。
+# デプロイ先は fly.toml の app。
+# リポジトリの secret FLY_API_TOKEN が入るまでは、デプロイを飛ばして成功で終わる。
+
+name: Fly Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/api/**
+      - packages/shared/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - tsconfig.base.json
+      - fly.toml
+      - .dockerignore
+      - .github/workflows/fly-deploy.yml
+  workflow_dispatch:
+
+# 同時に2つのデプロイを走らせない（後から来たほうは前の完了を待つ）
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy API
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - name: Check FLY_API_TOKEN
+        id: token
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "FLY_API_TOKEN が未設定のため、デプロイを飛ばします" >> "$GITHUB_STEP_SUMMARY"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.present == 'true'
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.token.outputs.present == 'true'
+
+      # Docker イメージは Fly のリモートビルダーで作る。移行は fly.toml の release_command で流れる
+      - name: Deploy
+        if: steps.token.outputs.present == 'true'
+        run: flyctl deploy --remote-only

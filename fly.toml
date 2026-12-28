@@ -1,0 +1,51 @@
+# Fly.io 設定（本番 API）
+# 手順書: docs/designs/deployment-fly.md
+#
+# ビルドはリポジトリのルートを build context にする（pnpm モノレポで、
+# Dockerfile が pnpm-lock.yaml や packages/shared をコピーするため）。
+# `fly deploy` はこのファイルがあるルートで実行する。
+
+# 同じ Fly アカウントに別のサービスがある。app は Fly 全体で一意の名前にし、
+# 変えたら packages/app/lib/api/config.ts の PRODUCTION_API_URL も合わせる
+app = "komaneko-api" # 仮の名前。fly launch で決まった名前に合わせる
+primary_region = "nrt"
+
+[build]
+  dockerfile = "packages/api/Dockerfile"
+
+[deploy]
+  # 新しいマシンに切り替える前に、一時マシンで移行を流す。失敗したらデプロイは止まる
+  release_command = "pnpm prisma migrate deploy"
+  strategy = "rolling"
+
+[env]
+  NODE_ENV = "production"
+  HOST = "0.0.0.0"
+  PORT = "3000"
+  # MIN_APP_VERSION は強制アップデートを使うときだけ設定する（既定 0.0.0 で無効）
+  # DATABASE_URL・JWT_SECRET・ALLOWED_ORIGINS は fly secrets で設定する
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Managed Postgres の Developer プランは、つながっているクライアントがないと止まる。
+  # API を止めないことで、DB への接続を保つ
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
