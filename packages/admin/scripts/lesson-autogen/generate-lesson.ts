@@ -12,6 +12,8 @@
  *   <out>/advanced-lesson.md
  *   <out>/minimum-course.json   … 最小コース「駒の動かし方」（15レッスン・88問）
  *   <out>/minimum-course.md
+ *   <out>/winning-course.json   … 応用コース「勝ち方の基本」（6レッスン・30問。最小コースの次）
+ *   <out>/winning-course.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -21,6 +23,7 @@ import { generateCourse, generateLesson } from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { kinLesson } from './patterns/kin'
 import { minimumCourse } from './patterns/minimum'
+import { winningCourse } from './patterns/winning'
 import { renderCourseReport, renderReport } from './report'
 import { createRng } from './rng'
 import { validateExport } from './validate'
@@ -45,11 +48,13 @@ const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
 const advanced = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
 const minimum = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
+const winning = generateCourse(winningCourse, createRng(seed), EXPORTED_AT)
 
 const errors = [
   ...validateExport(data),
   ...validateExport(advanced.data),
   ...validateExport(minimum.data, minimumCourse),
+  ...validateExport(winning.data, winningCourse),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')
@@ -72,6 +77,11 @@ writeFileSync(
   join(outDir, 'minimum-course.md'),
   renderCourseReport(minimumCourse, minimum.lessons, seed),
 )
+writeFileSync(join(outDir, 'winning-course.json'), `${JSON.stringify(winning.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'winning-course.md'),
+  renderCourseReport(winningCourse, winning.lessons, seed),
+)
 
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {
@@ -79,7 +89,7 @@ for (const [i, p] of problems.entries()) {
     `  金の動き 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
   )
 }
-for (const lesson of [...advanced.lessons, ...minimum.lessons]) {
+for (const lesson of [...advanced.lessons, ...minimum.lessons, ...winning.lessons]) {
   for (const [i, p] of lesson.problems.entries()) {
     console.log(
       `  ${lesson.lessonTitle} 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
