@@ -1244,8 +1244,8 @@ packages/admin/src/
 - 手順書: `docs/designs/deployment-fly.md`
 - API は Fly Machines（`nrt`、shared-cpu-1x・512MB、常時1台）、DB は Fly Managed Postgres の Developer プラン（`nrt`）。今の本番データは捨てて作り直す
 - [x] 設定とドキュメントの準備（`feature/fly-deploy`: `fly.toml`、ルートの `.dockerignore`、Dockerfile の修正、`.github/workflows/fly-deploy.yml`、アプリの本番 URL を `https://komaneko-api.fly.dev` に）
-- [ ] オーナー: Fly.io のアカウント作成、flyctl の導入、ログイン
-- [ ] アプリと DB の作成、secret の設定、初回デプロイ（Dockerfile のビルド確認もここで）
+- [x] オーナー: Fly.io のアカウント作成、flyctl の導入、ログイン
+- [x] アプリと DB の作成、secret の設定、初回デプロイ（2026-12-28。`komaneko-api`、`https://komaneko-api.fly.dev`、MPG `komaneko-db`。`/api/health` が 200、約 45ms）
 - [ ] GitHub の `FLY_API_TOKEN` を設定して自動デプロイを有効にする
 - [ ] 本番 DB の中身を作り直す（管理者、レッスン、詰将棋）
 - [ ] 管理画面のバックアップファイルの保存先（マシンの中なのでデプロイで消える。必要なら Fly Volume）

@@ -3,6 +3,27 @@
 前の構成（Railway、シンガポール）は止まっているため、本番の API と DB を Fly.io に移す。
 比較と Railway の構成は `deployment.md`（履歴として残す）。
 
+## 今の本番（2026-12-28 構築）
+
+| 項目 | 値 |
+|------|-----|
+| アプリ | `komaneko-api`（組織 `personal`） |
+| URL | `https://komaneko-api.fly.dev` |
+| マシン | 1台、shared-cpu-1x・512MB、nrt |
+| DB | MPG `komaneko-db`（クラスタ ID `w76geop4g7noplk4`）、Developer（dev-256）、nrt、Postgres 17 |
+| IP | 共有 IPv4 と専用 IPv6（どちらも無料）。専用 IPv4 はなし |
+| secret | `DATABASE_URL`（attach）、`JWT_SECRET`、`ALLOWED_ORIGINS=http://localhost:5173` |
+| デプロイ用トークン | `komaneko github actions`（アプリ単位、2027-12-28 まで）。GitHub の `FLY_API_TOKEN` に入れる |
+| 応答時間 | `/api/health` が約 40〜50ms（Railway のシンガポールは 280〜450ms） |
+
+同じ組織には別のサービス（`pokemon-school`、`pokemon-app-db`）がある。触らない。
+
+シェルの変数はこれ:
+
+```sh
+APP=komaneko-api; ORG=personal; DB_NAME=komaneko-db; DB_CLUSTER=w76geop4g7noplk4
+```
+
 ## 決まっていること（2026-12-28 オーナー決定）
 
 | 項目 | 内容 |
@@ -126,8 +147,10 @@ DB_NAME=komaneko-db     # MPG クラスタの名前
 ### 1. アプリを作る（デプロイはしない）
 
 ```sh
-fly launch --no-deploy --copy-config --name "$APP" --region nrt --org "$ORG"
+fly apps create "$APP" --org "$ORG"
 ```
+
+- `fly.toml` はリポジトリにあるので、`fly launch` ではなく `fly apps create` でアプリだけを作る（実際にこうした）。`fly launch` は名前が取られていると勝手に後ろに文字を足し、`fly.toml` も書き換えうる。`fly apps create` は名前が取られていれば失敗するので、次の名前で打ち直せばよい。
 
 - 既存の `fly.toml` を使うかを聞かれたら「使う」。終わったら `git diff fly.toml` で、書き換えられたところがないか確かめる。Postgres・Redis を足すかを聞かれたら「いいえ」（DB は次で別に作る）。
 - 名前が取られていたら、上の「変数」の代わりの名前で打ち直す。
@@ -136,15 +159,16 @@ fly launch --no-deploy --copy-config --name "$APP" --region nrt --org "$ORG"
 ### 2. DB を作ってつなぐ
 
 ```sh
-fly mpg create --name "$DB_NAME" --region nrt --org "$ORG"   # プランは Developer を選ぶ
+umask 077
+fly mpg create --name "$DB_NAME" --region nrt --org "$ORG" --plan Dev-256 --json > mpg.json   # 出力に接続文字列（パスワード入り）が出るので画面に出さない。使ったら消す
 fly mpg list --org "$ORG"                                   # $DB_NAME のクラスタ ID を控える（別サービスの DB と取り違えない）
 DB_CLUSTER=<控えたクラスタID>
 fly mpg status "$DB_CLUSTER"                                # 名前・リージョン nrt・プランを確かめる
-fly mpg attach "$DB_CLUSTER" -a "$APP"                      # DATABASE_URL を駒猫のアプリの secret に入れる
+fly mpg attach "$DB_CLUSTER" -a "$APP" --hide-connection-string </dev/null   # DATABASE_URL を駒猫のアプリの secret に入れる
 ```
 
-- `fly mpg create --help` でプランの指定方法を確かめる（対話で選ぶか `--plan`）。
-- `attach` が入れる接続文字列が PgBouncer 経由（pooled）か直接かを確かめる。Prisma の移行は PgBouncer の transaction モードでは動かないので、pooled なら直接の接続文字列（`fly mpg status "$DB_CLUSTER"` / Dashboard の Connect）を `DATABASE_URL` に入れ直す。今のトラフィックなら直接で足りる。
+- Developer プランの名前は `Dev-256`（`fly mpg plans` で一覧）。何も付けないと Basic（月 $38）になる。
+- 確かめた結果（2026-12-28）: `attach` が入れる接続文字列は `direct.<クラスタID>.flympg.net:5432` への直接の接続で、PgBouncer は通らない。`prisma migrate deploy` はそのまま通った。将来 pooled に変わったときのために:Prisma の移行は PgBouncer の transaction モードでは動かないので、pooled なら直接の接続文字列（`fly mpg status "$DB_CLUSTER"` / Dashboard の Connect）を `DATABASE_URL` に入れ直す。今のトラフィックなら直接で足りる。
 
 ### 3. secret を入れる
 
@@ -157,8 +181,10 @@ fly secrets list -a "$APP"   # DATABASE_URL・JWT_SECRET・ALLOWED_ORIGINS が�
 ### 4. 初回デプロイ（手元から）
 
 ```sh
-fly deploy --remote-only -a "$APP"
+fly deploy --remote-only -a "$APP" --ha=false
 ```
+
+- `--ha=false`: アプリの最初のデプロイでは、何も付けないと予備のマシンを足して2台にする。1台にするため付ける。
 
 - Docker はこの PC に入っていないので、ビルドは Fly のリモートビルダーで行う。**Dockerfile のビルド確認はこのときに行う**（ローカルでは確かめていない）。
 - release_command（`prisma migrate deploy`）のログで、全マイグレーションが当たったことを見る。
@@ -167,10 +193,17 @@ fly deploy --remote-only -a "$APP"
 ### 5. GitHub Actions の自動デプロイを有効にする
 
 ```sh
-fly tokens create deploy -a "$APP" -x 8760h
+(umask 077; fly tokens create deploy -a "$APP" -x 8760h -n "komaneko github actions" > ~/.komaneko-fly-token)
 ```
 
-出力を GitHub のリポジトリ → Settings → Secrets and variables → Actions に `FLY_API_TOKEN` として入れる（オーナーがやる。`gh secret set FLY_API_TOKEN` でも可）。以降、`packages/api`・`packages/shared`・lockfile・`fly.toml` などを変えた main への push でデプロイされる。Actions の画面から手動（workflow_dispatch）でも動かせる。
+2026-12-28 に作成済みで、`~/.komaneko-fly-token`（chmod 600）に置いてある。オーナーが自分のターミナルで入れる:
+
+```sh
+gh secret set FLY_API_TOKEN < ~/.komaneko-fly-token   # リポジトリのルートで
+rm ~/.komaneko-fly-token                              # 入れたら消す
+```
+
+手で入れるなら、ファイルの中身を GitHub のリポジトリ → Settings → Secrets and variables → Actions に `FLY_API_TOKEN` として入れる（オーナーがやる。`gh secret set FLY_API_TOKEN` でも可）。以降、`packages/api`・`packages/shared`・lockfile・`fly.toml` などを変えた main への push でデプロイされる。Actions の画面から手動（workflow_dispatch）でも動かせる。
 
 ### 6. データを作り直す
 
@@ -194,6 +227,7 @@ fly checks list -a "$APP"
 fly mpg status "$DB_CLUSTER"                # DB が動いていること
 ```
 
+- 作ったばかりのときは、手元の DNS が「名前がない」を覚えていて `curl` が `Could not resolve host` になることがある。少し待つか、`curl --resolve "$APP.fly.dev:443:<fly ips list の IPv4>" ...` で確かめる。
 - 日本から `curl -w '%{time_total}\n' -o /dev/null -s "https://$APP.fly.dev/api/health"` で応答時間を見る（Railway のシンガポールは 280〜450ms だった）。
 - アプリ: 本番ビルド（`EXPO_PUBLIC_API_URL` なし）で、登録・ログイン・ハート・詰将棋・レッスンを一通り。
 - 管理画面: `VITE_API_URL` を本番にして、ログイン・レッスン一覧・バックアップの取り込み。ブラウザの開発者ツールで CORS エラーが出ないこと。
