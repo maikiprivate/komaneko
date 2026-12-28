@@ -410,7 +410,8 @@ export interface CourseSpec {
     title: string
     lessons: {
       title: string
-      patterns: Pattern[]
+      /** 指す問題の型（steps を書いたときは書かない） */
+      patterns?: Pattern[]
       /** 盤に置いてよい駒（自分・相手・持ち駒。省略時は制限なし。pieces.ts） */
       pieces?: PieceType[]
       /**
@@ -418,8 +419,28 @@ export interface CourseSpec {
        * patterns が空なら座学だけのレッスン（ハートを使わない）。docs/designs/lesson-lecture-steps.md
        */
       lecture?: LectureStep[]
+      /**
+       * 説明・クイズ・指す問題を好きな順で混ぜた並び。書いたときは lecture・patterns を書かない。
+       * 指す問題はこの順で作る（乱数の使い方は patterns に並べたときと同じ）
+       */
+      steps?: LessonStepSpec[]
     }[]
   }[]
+}
+
+/** レッスンの1ステップの定義（座学のステップか、指す問題の型） */
+export type LessonStepSpec = LectureStep | Pattern
+
+export function isLectureStep(step: LessonStepSpec): step is LectureStep {
+  return 'type' in step && (step.type === 'slide' || step.type === 'quiz')
+}
+
+/** レッスンのステップの並び（steps がなければ 座学 → 指す問題） */
+export function lessonSteps(lesson: CourseSpec['sections'][number]['lessons'][number]) {
+  if (lesson.steps && (lesson.lecture || lesson.patterns)) {
+    throw new Error(`${lesson.title}: steps と lecture・patterns は一緒に書けない`)
+  }
+  return lesson.steps ?? [...(lesson.lecture ?? []), ...(lesson.patterns ?? [])]
 }
 
 /** 座学のステップ1つ（盤面も文も手で書く。乱数は使わない） */
@@ -466,6 +487,8 @@ export interface GeneratedLesson {
   /** 座学のステップ（指す問題より前に並ぶ） */
   lecture: LectureStep[]
   problems: GeneratedProblem[]
+  /** ステップの並び（lecture・problems の何番目か） */
+  order: { kind: 'lecture' | 'move'; index: number }[]
 }
 
 /** コース定義から、複数レッスンをまとめた lessonFullExport を作る */
@@ -479,37 +502,49 @@ export function generateCourse(
     order: si + 1,
     title: section.title,
     lessons: section.lessons.map((lesson, li) => {
+      const steps = lessonSteps(lesson)
+      const patterns = steps.filter((s): s is Pattern => !isLectureStep(s))
+      const lecture = steps.filter(isLectureStep)
       const used = new Set<string>()
       const problems = withPieces(lesson.pieces, () =>
-        lesson.patterns.map((pattern) => {
+        patterns.map((pattern) => {
           const p = generateProblem(pattern, rng, used)
           used.add(p.sfen)
           used.add(p.signature)
           return p
         }),
       )
+      // 並び（座学の何番目か・指す問題の何番目か）
+      let nl = 0
+      let np = 0
+      const order = steps.map((s) =>
+        isLectureStep(s)
+          ? { kind: 'lecture' as const, index: nl++ }
+          : { kind: 'move' as const, index: np++ },
+      )
       lessons.push({
         sectionTitle: section.title,
         lessonTitle: lesson.title,
-        patterns: lesson.patterns,
-        lecture: lesson.lecture ?? [],
+        patterns,
+        lecture,
         problems,
+        order,
       })
-      const lecture = (lesson.lecture ?? []).map((step, i) => lectureToExport(step, i + 1))
       return {
         order: li + 1,
         title: lesson.title,
-        problems: [
-          ...lecture,
-          ...problems.map((p, i) => ({
-            order: lecture.length + i + 1,
+        problems: order.map((o, i) => {
+          if (o.kind === 'lecture') return lectureToExport(lecture[o.index], i + 1)
+          const p = problems[o.index]
+          return {
+            order: i + 1,
             sfen: p.sfen,
             playerTurn: p.playerTurn,
             moveTree: p.moveTree,
             instruction: p.instruction,
             explanation: p.explanation,
-          })),
-        ],
+          }
+        }),
       }
     }),
   }))

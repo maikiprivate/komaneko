@@ -1,0 +1,214 @@
+/**
+ * コース「駒とルール」の座学で使う盤の図の部品
+ *
+ * 盤の図は駒の置き場所だけを書き、光らせるマス（駒の動ける先など）は lib/shogi の駒の動きで計算する。手で書かない。
+ * 図や問いの「事実」（光ったマスが駒の動ける先と同じか、答えのマスの名前が合っているか など）は fact に書き、
+ * テスト（komaRules.test.ts）がアプリ側のルールで確かめ直す。
+ */
+
+import type { BoardDiagram, DiagramHighlight, DiagramRange } from '@komaneko/shared'
+import { getPossibleMoves } from '../../../src/lib/shogi/moveGenerator'
+import type { CapturedPieces, PieceType, Player, Position } from '../../../src/lib/shogi/types'
+import { type Placement, buildState, toSfen } from '../board'
+import type { LectureStep } from '../generator'
+
+// =============================================================================
+// マス
+// =============================================================================
+
+/** 図のマス（"5e" = ５五）→ 盤の位置 */
+export function toPos(square: string): Position {
+  const file = Number(square[0])
+  const rank = square.charCodeAt(1) - 96
+  if (!(file >= 1 && file <= 9 && rank >= 1 && rank <= 9))
+    throw new Error(`マスがおかしい: ${square}`)
+  return { row: rank - 1, col: 9 - file }
+}
+
+/** 盤の位置 → 図のマス */
+export function toSquare(pos: Position): string {
+  return `${9 - pos.col}${String.fromCharCode(97 + pos.row)}`
+}
+
+const FILE_ZEN = ['', '１', '２', '３', '４', '５', '６', '７', '８', '９']
+const RANK_KANJI = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+
+/** 図のマス → 日本語の名前（"7f" → "７六"） */
+export function squareLabel(square: string): string {
+  return `${FILE_ZEN[Number(square[0])]}${RANK_KANJI[square.charCodeAt(1) - 96]}`
+}
+
+/** 筋の全部のマス（上から） */
+export function fileSquares(file: number): string[] {
+  return Array.from({ length: 9 }, (_, i) => `${file}${String.fromCharCode(97 + i)}`)
+}
+
+/** 段の全部のマス（右=1筋から） */
+export function rankSquares(rank: number): string[] {
+  return Array.from({ length: 9 }, (_, i) => `${i + 1}${String.fromCharCode(96 + rank)}`)
+}
+
+// =============================================================================
+// 盤
+// =============================================================================
+
+/** 図に置く駒（"5e" のマスに、先手 / 後手の駒） */
+export interface DiagramPiece {
+  type: PieceType
+  owner: Player
+  square: string
+}
+
+export const me = (type: PieceType, square: string): DiagramPiece => ({
+  type,
+  owner: 'sente',
+  square,
+})
+export const opp = (type: PieceType, square: string): DiagramPiece => ({
+  type,
+  owner: 'gote',
+  square,
+})
+
+/** 駒の並び → SFEN（先手番） */
+export function sfenOf(pieces: DiagramPiece[], hand: CapturedPieces = {}): string {
+  const placements: Placement[] = pieces.map((p) => ({
+    type: p.type,
+    owner: p.owner,
+    pos: toPos(p.square),
+  }))
+  return toSfen(buildState(placements, hand))
+}
+
+/** 平手の初期配置 */
+export const INITIAL_SFEN = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+/** 何も置いていない盤 */
+export const EMPTY_SFEN = '9/9/9/9/9/9/9/9/9 b - 1'
+
+/** 盤の上で、square の駒が動ける先（味方の駒のマスには行けない。相手の駒は取れる） */
+export function reachOn(pieces: DiagramPiece[], square: string): string[] {
+  const state = buildState(
+    pieces.map((p) => ({ type: p.type, owner: p.owner, pos: toPos(p.square) })),
+  )
+  const from = toPos(square)
+  const piece = state.board[from.row][from.col]
+  if (!piece) throw new Error(`${square} に駒がない`)
+  return getPossibleMoves(state.board, from, piece).map(toSquare)
+}
+
+/** 何もない盤に駒を1つだけ置いたときに動ける先 */
+export function reachAlone(type: PieceType, square: string): string[] {
+  return reachOn([me(type, square)], square)
+}
+
+const strong = (square: string): DiagramHighlight => ({ square, tone: 'strong' })
+const soft = (square: string): DiagramHighlight => ({ square, tone: 'soft' })
+
+/** 範囲（筋 fileMin〜fileMax・段 rankMin〜rankMax） */
+export const range = (
+  fileMin: number,
+  fileMax: number,
+  rankMin: number,
+  rankMax: number,
+): DiagramRange => ({ fileMin, fileMax, rankMin, rankMax })
+
+/**
+ * 駒の動ける先を光らせた図。from の駒は濃く、動ける先は淡く光る
+ * （相手の駒のマスも、取れるなら淡く光る）
+ */
+export function movesDiagram(
+  pieces: DiagramPiece[],
+  from: string[],
+  diagramRange?: DiagramRange,
+): BoardDiagram {
+  const targets = [...new Set(from.flatMap((sq) => reachOn(pieces, sq)))]
+  return {
+    sfen: sfenOf(pieces),
+    ...(diagramRange && { range: diagramRange }),
+    highlights: [...from.map(strong), ...targets.filter((t) => !from.includes(t)).map(soft)],
+  }
+}
+
+/** マスを光らせただけの図（strong は濃く、soft は淡く） */
+export function marksDiagram(
+  sfen: string,
+  marks: { strong?: string[]; soft?: string[] },
+  diagramRange?: DiagramRange,
+): BoardDiagram {
+  return {
+    sfen,
+    ...(diagramRange && { range: diagramRange }),
+    highlights: [...(marks.strong ?? []).map(strong), ...(marks.soft ?? []).map(soft)],
+  }
+}
+
+// =============================================================================
+// 図や問いの「事実」（テストがアプリ側のルールで確かめる）
+// =============================================================================
+
+export type LectureFact =
+  /** 淡く光ったマスが、濃く光ったマス（from）の駒の動ける先とちょうど同じ */
+  | { kind: 'reach'; from: string[] }
+  /**
+   * 「光ったマスに動ける駒はどれ？」: 選択肢 i は駒 pieces[i]。何もない盤の at に置いたとき、
+   * 答えの駒だけが、淡く光ったマスにちょうど動ける
+   */
+  | { kind: 'which-piece'; at: string; pieces: PieceType[] }
+  /** 答え（クイズは正解の選択肢、説明は本文）に、濃く光ったマスの名前が書いてある */
+  | { kind: 'square-name' }
+  /** 「何マス動ける？」: 選択肢 i は counts[i] マス。答えが from の駒の動ける先の数 */
+  | { kind: 'reach-count'; from: string; counts: number[] }
+  /** 「どの筋に打てる？」: 選択肢 i は筋 files[i]。持ち駒 piece を、答えの筋にだけ打てる */
+  | { kind: 'drop-files'; piece: PieceType; files: number[] }
+  /** 「どの段に打てない？」: 選択肢 i は段 ranks[i]。何もない盤で、持ち駒 piece を答えの段にだけ打てない */
+  | { kind: 'drop-ranks'; piece: PieceType; ranks: number[] }
+  /** 「打てる？」: 持ち駒 piece を筋 file に打てるなら、答えが「打てる」で始まる */
+  | { kind: 'can-drop'; piece: PieceType; file: number }
+  /** 図の局面で、side の玉が王手されている（されていない） */
+  | { kind: 'check'; side: Player; inCheck: boolean }
+  /** 「どこに置く？」: 選択肢 i はマス squares[i]。答えのマスにだけ、自分の piece がある */
+  | { kind: 'piece-at'; piece: PieceType; squares: string[] }
+
+/** 座学の1ステップ（テスト用の事実つき） */
+export type FactStep = LectureStep & { fact?: LectureFact }
+
+export const slide = (
+  title: string,
+  body: string,
+  diagram?: BoardDiagram,
+  fact?: LectureFact,
+): FactStep => ({
+  type: 'slide',
+  content: { title, body, ...(diagram && { diagram }) },
+  ...(fact && { fact }),
+})
+
+/** 図のない説明（駒猫が主役） */
+export const talk = (title: string, body: string): FactStep => ({
+  type: 'slide',
+  content: { title, body, layout: 'character' },
+})
+
+/** 図のない説明（ポイントカード） */
+export const points = (
+  title: string,
+  body: string,
+  headline: string,
+  items: { icon?: 'bolt' | 'shield' | 'check' | 'clock' | 'star'; title: string; text: string }[],
+): FactStep => ({
+  type: 'slide',
+  content: { title, body, layout: 'points', points: { headline, items } },
+})
+
+export const quiz = (
+  question: string,
+  choices: string[],
+  answerIndex: number,
+  explanation: string,
+  diagram?: BoardDiagram,
+  fact?: LectureFact,
+): FactStep => ({
+  type: 'quiz',
+  content: { question, choices, answerIndex, explanation, ...(diagram && { diagram }) },
+  ...(fact && { fact }),
+})

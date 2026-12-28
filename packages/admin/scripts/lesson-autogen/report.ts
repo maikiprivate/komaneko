@@ -13,6 +13,7 @@ import {
   type GeneratedProblem,
   type LectureStep,
   type LessonSpec,
+  type Pattern,
   type Step,
   stepMove,
 } from './generator'
@@ -137,47 +138,130 @@ export function renderCourseReport(
     }
     lines.push(...renderLecture(lesson.lecture))
     for (const [i, p] of lesson.problems.entries()) {
-      const stars = p.difficulty ? ` ${'★'.repeat(p.difficulty)}` : ''
-      lines.push(`### 問${i + 1}: ${p.patternId}${stars}`)
-      lines.push('')
-      lines.push(`型: ${lesson.patterns[i].description}`)
-      lines.push('')
-      lines.push('```')
-      lines.push(p.diagram)
-      lines.push('```')
-      lines.push('')
-      lines.push(`- SFEN: \`${p.sfen}\``)
-      lines.push(`- 持ち駒: ${describeHand(p.sfen)}`)
-      lines.push(`- 指示文: ${p.instruction}`)
-      lines.push(`- 正解（${p.moveTree.length}通り）:`)
-      for (const seq of p.moveTree) {
-        lines.push(`  - ${describeSequence(p.sfen, seq)} \`${seq.map(stepMove).join(' ')}\``)
-        for (const [k, step] of seq.entries()) {
-          if (typeof step !== 'string' && step.instruction) {
-            lines.push(`    - ${k + 1}手目の前の指示文: ${step.instruction}`)
-          }
-        }
+      lines.push(...renderProblem(`問${i + 1}`, p, lesson.patterns[i]))
+    }
+  }
+  return lines.join('\n')
+}
+
+/** 指す問題1問のレポート */
+function renderProblem(heading: string, p: GeneratedProblem, pattern: Pattern): string[] {
+  const lines: string[] = []
+  const stars = p.difficulty ? ` ${'★'.repeat(p.difficulty)}` : ''
+  lines.push(`### ${heading}: ${p.patternId}${stars}`)
+  lines.push('')
+  lines.push(`型: ${pattern.description}`)
+  lines.push('')
+  lines.push('```')
+  lines.push(p.diagram)
+  lines.push('```')
+  lines.push('')
+  lines.push(`- SFEN: \`${p.sfen}\``)
+  lines.push(`- 持ち駒: ${describeHand(p.sfen)}`)
+  lines.push(`- 指示文: ${p.instruction}`)
+  lines.push(`- 正解（${p.moveTree.length}通り）:`)
+  for (const seq of p.moveTree) {
+    lines.push(`  - ${describeSequence(p.sfen, seq)} \`${seq.map(stepMove).join(' ')}\``)
+    for (const [k, step] of seq.entries()) {
+      if (typeof step !== 'string' && step.instruction) {
+        lines.push(`    - ${k + 1}手目の前の指示文: ${step.instruction}`)
       }
-      lines.push(`- 解説: ${p.explanation}`)
-      const rej = Object.entries(p.rejections)
+    }
+  }
+  lines.push(`- 解説: ${p.explanation}`)
+  const rej = Object.entries(p.rejections)
+  lines.push(
+    `- 採用までの試行: ${p.attempts}回${rej.length > 0 ? `（不採用: ${rej.map(([r, n]) => `${r} ×${n}`).join('、')}）` : ''}`,
+  )
+  if (p.rejectedExample) {
+    lines.push(`- 捨てた候補の例: ${p.rejectedExample.reason}`)
+    lines.push('')
+    lines.push('```')
+    lines.push(p.rejectedExample.diagram)
+    lines.push('```')
+  }
+  lines.push('')
+  return lines
+}
+
+/**
+ * 説明・クイズ・指す問題を混ぜたコースのレポート（コース「駒とルール」）
+ * はじめに一覧（ユニット・レッスン・ステップ数）、続けてレッスンごとにステップを並び順に書く
+ */
+export function renderMixedCourseReport(
+  spec: CourseSpec,
+  lessons: GeneratedLesson[],
+  seed: number,
+): string {
+  const lines: string[] = []
+  const count = (l: GeneratedLesson, type: 'slide' | 'quiz') =>
+    l.lecture.filter((s) => s.type === type).length
+  const total = (f: (l: GeneratedLesson) => number) => lessons.reduce((n, l) => n + f(l), 0)
+  lines.push(`# ${spec.courseTitle}`)
+  lines.push('')
+  lines.push(spec.courseDescription)
+  lines.push('')
+  lines.push(`- seed: ${seed}`)
+  lines.push(`- ユニット（セクション）: ${spec.sections.length}、レッスン: ${lessons.length}`)
+  lines.push(
+    `- ステップ: ${total((l) => l.order.length)}（説明 ${total((l) => count(l, 'slide'))}・クイズ ${total((l) => count(l, 'quiz'))}・指す問題 ${total((l) => l.problems.length)}）`,
+  )
+  lines.push(
+    `- ハートを使わない（指す問題のない）レッスン: ${lessons.filter((l) => l.problems.length === 0).length}`,
+  )
+  lines.push('- 文はすべて下書き（オーナーがあとで直す）')
+  lines.push('')
+  lines.push('## 一覧')
+  lines.push('')
+  lines.push('| ユニット | # | レッスン | ステップ | 説明 | クイズ | 指す問題 | ハート |')
+  lines.push('|---|---|---|---|---|---|---|---|')
+  let n = 0
+  for (const [si, section] of spec.sections.entries()) {
+    for (const [li, lesson] of lessons.filter((l) => l.sectionTitle === section.title).entries()) {
+      n++
       lines.push(
-        `- 採用までの試行: ${p.attempts}回${rej.length > 0 ? `（不採用: ${rej.map(([r, n]) => `${r} ×${n}`).join('、')}）` : ''}`,
+        `| ${li === 0 ? `${si + 1}. ${section.title}` : ''} | ${n} | ${lesson.lessonTitle} | ${lesson.order.length} | ${count(lesson, 'slide')} | ${count(lesson, 'quiz')} | ${lesson.problems.length} | ${lesson.problems.length > 0 ? '使う' : 'なし'} |`,
       )
-      if (p.rejectedExample) {
-        lines.push(`- 捨てた候補の例: ${p.rejectedExample.reason}`)
-        lines.push('')
-        lines.push('```')
-        lines.push(p.rejectedExample.diagram)
-        lines.push('```')
-      }
+    }
+  }
+  lines.push('')
+  lines.push('- 盤面図の記号: `v` = 相手の駒、`◎` = 正解の行き先、`*` = 正解で取る相手の駒')
+  lines.push('- 手順の記号: ▲ = 自分（先手）、△ = 相手（アプリが自動で指す）')
+  lines.push(
+    '- 盤の図の記号: マスは `5e` = ５五（筋の数字＋段の a〜i）。strong = 濃く光る、soft = 淡く光る',
+  )
+  lines.push('')
+  let currentSection = ''
+  for (const lesson of lessons) {
+    if (lesson.sectionTitle !== currentSection) {
+      currentSection = lesson.sectionTitle
+      lines.push(`## ${currentSection}`)
       lines.push('')
+    }
+    lines.push(`### ${lesson.lessonTitle}（${lesson.order.length}ステップ）`)
+    lines.push('')
+    if (lesson.problems.length === 0) {
+      lines.push('座学だけのレッスン（ハートを使わない）')
+      lines.push('')
+    }
+    for (const [i, o] of lesson.order.entries()) {
+      if (o.kind === 'lecture') {
+        lines.push(...renderLecture([lesson.lecture[o.index]], `${i + 1}. `, '####'))
+      } else {
+        const p = lesson.problems[o.index]
+        lines.push(
+          ...renderProblem(`${i + 1}. 指す問題`, p, lesson.patterns[o.index]).map((l) =>
+            l.startsWith('### ') ? `#${l}` : l,
+          ),
+        )
+      }
     }
   }
   return lines.join('\n')
 }
 
 /** 座学のステップ（説明・クイズ）のレポート */
-function renderLecture(steps: LectureStep[]): string[] {
+function renderLecture(steps: LectureStep[], prefix = '', heading = '###'): string[] {
   const lines: string[] = []
   let slides = 0
   let quizzes = 0
@@ -185,7 +269,7 @@ function renderLecture(steps: LectureStep[]): string[] {
     const d = step.content.diagram
     if (step.type === 'slide') {
       slides++
-      lines.push(`### 説明${slides}: ${step.content.title}`)
+      lines.push(`${heading} ${prefix}説明${prefix ? '' : slides}: ${step.content.title}`)
       lines.push('')
       lines.push(`- 本文: ${step.content.body}`)
       const { layout, points, chart } = step.content
@@ -202,7 +286,7 @@ function renderLecture(steps: LectureStep[]): string[] {
       }
     } else {
       quizzes++
-      lines.push(`### クイズ${quizzes}: ${step.content.question}`)
+      lines.push(`${heading} ${prefix}クイズ${prefix ? '' : quizzes}: ${step.content.question}`)
       lines.push('')
       for (const [i, c] of step.content.choices.entries()) {
         lines.push(`- ${i === step.content.answerIndex ? '◯' : '　'} ${c}`)
