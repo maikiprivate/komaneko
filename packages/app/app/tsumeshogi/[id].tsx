@@ -256,6 +256,7 @@ export default function TsumeshogiPlayScreen() {
     onIncorrect: handleIncorrect,
     onNotCheck: () =>
       Alert.alert('王手ではありません', '詰将棋では王手の連続で詰ませる必要があります'),
+    onDropPawnMate: () => Alert.alert('打ち歩詰めです', '歩を打って詰ませるのは反則です'),
   })
 
   // 正解時の「次の問題へ」ボタンアニメーション

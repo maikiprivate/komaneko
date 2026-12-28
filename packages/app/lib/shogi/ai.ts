@@ -86,14 +86,20 @@ function getMoveScore(boardState: BoardState, move: Move, defender: Player): num
  * @param defender 玉方（防御側）のプレイヤー
  */
 export function getBestEvasion(boardState: BoardState, defender: Player): Move | null {
+  return sortEvasions(boardState, defender)[0] ?? null
+}
+
+/**
+ * 玉方の合法手を、優先順位の高い順に並べて返す
+ * 詰将棋の玉方の応手（lib/tsumeshogi/defense.ts）で、同じだけ粘れる手の中から選ぶときの順にも使う
+ */
+export function sortEvasions(boardState: BoardState, defender: Player): Move[] {
   const legalMoves = getAllLegalMoves(boardState, defender)
-
-  if (legalMoves.length === 0) return null
-
-  // 優先順位でソート（降順）
-  const sorted = [...legalMoves].sort((a, b) => {
-    return getMoveScore(boardState, b, defender) - getMoveScore(boardState, a, defender)
-  })
-
-  return sorted[0]
+  const scored = legalMoves.map((move) => ({
+    move,
+    score: getMoveScore(boardState, move, defender),
+  }))
+  // 優先順位でソート（降順。同点は元の順）
+  scored.sort((a, b) => b.score - a.score)
+  return scored.map((s) => s.move)
 }
