@@ -317,7 +317,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -325,7 +325,22 @@
                   "type": "slide",
                   "content": {
                     "title": "玉と飛車ははなす",
-                    "body": "飛車のいるほうは、戦いが始まりやすい場所にゃ。だから玉は、飛車と反対のほうへ寄せると安心にゃ。"
+                    "body": "飛車のいるほうは、戦いが始まりやすい場所にゃ。だから玉は、飛車と反対のほうへ寄せると安心にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
+                      "range": {
+                        "fileMin": 2,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5i",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
                   }
                 },
                 {
@@ -543,7 +558,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -551,6 +566,33 @@
                   "type": "quiz",
                   "content": {
                     "question": "美濃囲いが強いのは、どこからの攻めかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
                     "choices": [
                       "端からの攻め",
                       "横からの攻め"
@@ -851,7 +893,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -859,6 +901,29 @@
                   "type": "quiz",
                   "content": {
                     "question": "舟囲いのいいところはどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
                     "choices": [
                       "少ない手数で組める",
                       "上からの攻めにとても強い",
@@ -1156,7 +1221,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -1164,6 +1229,33 @@
                   "type": "quiz",
                   "content": {
                     "question": "矢倉囲いが特に強いのは、どこからの攻めかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPP2P1/PPSG1PP1P/1KG2S1R1/LNB4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
                     "choices": [
                       "正面（上）からの攻め",
                       "端からの攻め"
@@ -1457,7 +1549,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -1465,6 +1557,29 @@
                   "type": "quiz",
                   "content": {
                     "question": "穴熊囲いの、こまるところはどれかにゃ？",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PPBP1PP1P/LS2GS1R1/KNG4NL b - 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "9i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    },
                     "choices": [
                       "組むのに手数がかかる",
                       "王手がかかりやすい",

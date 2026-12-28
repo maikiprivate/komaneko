@@ -24,7 +24,7 @@ const FRAME_RADIUS = 12
 const FRAME_STEP = 4
 const FRAME_PADDING = 5
 const LABEL_SIZE = 18
-/** 1マスの最大（狭い範囲でも大きくなりすぎないように） */
+/** 1マスの最大の既定値（狭い範囲でも大きくなりすぎないように） */
 const MAX_CELL = 64
 
 const TONE_COLORS = {
@@ -38,9 +38,16 @@ interface BoardDiagramProps {
   maxWidth: number
   /** 使える高さ（省略時は幅だけで決める） */
   maxHeight?: number
+  /** 1マスの最大（省略時は 64） */
+  maxCell?: number
 }
 
-export function BoardDiagram({ diagram, maxWidth, maxHeight }: BoardDiagramProps) {
+export function BoardDiagram({
+  diagram,
+  maxWidth,
+  maxHeight,
+  maxCell = MAX_CELL,
+}: BoardDiagramProps) {
   const grid = useMemo(() => buildDiagramGrid(diagram), [diagram])
 
   const chromeX = FRAME_PADDING * 2 + LABEL_SIZE
@@ -48,7 +55,7 @@ export function BoardDiagram({ diagram, maxWidth, maxHeight }: BoardDiagramProps
   const byWidth = (maxWidth - chromeX) / grid.cols
   const byHeight =
     maxHeight !== undefined ? (maxHeight - chromeY) / grid.rows : Number.POSITIVE_INFINITY
-  const cell = Math.max(16, Math.floor(Math.min(byWidth, byHeight, MAX_CELL)))
+  const cell = Math.max(16, Math.floor(Math.min(byWidth, byHeight, maxCell)))
   const boardWidth = cell * grid.cols
   const boardHeight = cell * grid.rows
 

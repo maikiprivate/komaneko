@@ -24,6 +24,13 @@ interface LectureSlideStepProps {
   onNext: () => void
 }
 
+/** 盤の図に使える高さの割合（画面の高さに対して） */
+const DIAGRAM_HEIGHT_RATIO = 0.46
+/** 座学の盤の図の1マスの最大（3段などの狭い図でも大きく見せる） */
+const DIAGRAM_MAX_CELL = 84
+/** 図がないときの駒猫の大きさ */
+const BIG_CHARACTER = 132
+
 export function LectureSlideStep({ content, label, isLast, onNext }: LectureSlideStepProps) {
   const { width, height } = useWindowDimensions()
 
@@ -38,23 +45,32 @@ export function LectureSlideStep({ content, label, isLast, onNext }: LectureSlid
         </View>
 
         {content.diagram ? (
-          <View style={styles.diagram}>
-            <BoardDiagram
-              diagram={content.diagram}
-              maxWidth={width - spacing.xxl * 2}
-              maxHeight={height * 0.42}
-            />
+          // 図があるとき: 盤のすぐ下に駒猫のせりふを続ける（段数が少なくても間が空かない）
+          <>
+            <View style={styles.diagram}>
+              <BoardDiagram
+                diagram={content.diagram}
+                maxWidth={width - spacing.lg * 2}
+                maxHeight={height * DIAGRAM_HEIGHT_RATIO}
+                maxCell={DIAGRAM_MAX_CELL}
+              />
+            </View>
+            <View style={styles.speech}>
+              <Image source={characterImage} style={styles.character} resizeMode="contain" />
+              <SpeechBubble style={styles.bubble} textStyle={styles.body}>
+                {content.body}
+              </SpeechBubble>
+            </View>
+          </>
+        ) : (
+          // 図がないとき: 吹き出しを画面の中ほどに置き、その下に駒猫を大きめに出す
+          <View style={styles.centered}>
+            <SpeechBubble style={styles.bigBubble} textStyle={styles.bigBody}>
+              {content.body}
+            </SpeechBubble>
+            <Image source={characterImage} style={styles.bigCharacter} resizeMode="contain" />
           </View>
-        ) : null}
-
-        <View style={styles.spacer} />
-
-        <View style={styles.speech}>
-          <Image source={characterImage} style={styles.character} resizeMode="contain" />
-          <SpeechBubble style={styles.bubble} textStyle={styles.body}>
-            {content.body}
-          </SpeechBubble>
-        </View>
+        )}
       </ScrollView>
 
       <View style={styles.footer}>
@@ -89,14 +105,11 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
     alignItems: 'center',
   },
-  spacer: {
-    flexGrow: 1,
-    minHeight: spacing.lg,
-  },
   speech: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: spacing.sm,
+    paddingTop: spacing.lg,
     paddingHorizontal: spacing.xl,
   },
   character: {
@@ -111,6 +124,29 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 25,
     color: palette.ink,
+  },
+  centered: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.xl,
+  },
+  bigBubble: {
+    alignSelf: 'stretch',
+    paddingVertical: spacing.lg,
+    paddingHorizontal: spacing.xl,
+  },
+  bigBody: {
+    fontSize: 17,
+    fontWeight: '500',
+    lineHeight: 29,
+    color: palette.ink,
+  },
+  bigCharacter: {
+    width: BIG_CHARACTER,
+    height: BIG_CHARACTER,
+    marginTop: spacing.sm,
+    marginLeft: spacing.xs,
   },
   footer: {
     paddingHorizontal: spacing.xl,

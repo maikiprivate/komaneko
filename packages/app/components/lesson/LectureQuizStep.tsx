@@ -10,17 +10,23 @@
  */
 
 import type { QuizStepContent } from '@komaneko/shared'
-import { useState } from 'react'
+import { type ComponentRef, useEffect, useRef, useState } from 'react'
 import { Image, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
 import { CheckIcon, CloseIcon } from '@/components/icons/AppIcons'
 import { BoardDiagram } from '@/components/shogi/BoardDiagram'
-import { PrimaryButton, Text } from '@/components/ui'
+import { PrimaryButton, SpeechBubble, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { radius, spacing, typography } from '@/constants/Theme'
 
 const { palette } = Colors
 const characterImage = require('@/assets/images/character/peek.png')
+const sittingImage = require('@/assets/images/character/sitting.png')
+
+/** 盤の図に使える高さの割合（選択肢と解説のシートの場所を残す） */
+const DIAGRAM_HEIGHT_RATIO = 0.34
+/** 座学の盤の図の1マスの最大（説明と同じ） */
+const DIAGRAM_MAX_CELL = 84
 
 const CHOICE_MARKS = ['A', 'B', 'C', 'D']
 
@@ -37,10 +43,18 @@ type ChoiceState = 'idle' | 'correct' | 'wrong' | 'dimmed'
 export function LectureQuizStep({ content, label, isLast, onNext }: LectureQuizStepProps) {
   const { width, height } = useWindowDimensions()
   const [picked, setPicked] = useState<number | null>(null)
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
 
   const answered = picked !== null
   const isRight = picked === content.answerIndex
   const answerText = content.choices[content.answerIndex] ?? ''
+
+  // 答えたら下までスクロールする（解説のシートで選択肢、特に正解の緑が隠れないように）
+  useEffect(() => {
+    if (!answered) return
+    const timer = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 50)
+    return () => clearTimeout(timer)
+  }, [answered])
 
   const stateOf = (index: number): ChoiceState => {
     if (!answered) return 'idle'
@@ -51,7 +65,7 @@ export function LectureQuizStep({ content, label, isLast, onNext }: LectureQuizS
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll}>
         <View style={styles.heading}>
           <Text style={styles.label}>{label}</Text>
           <Text style={styles.title} accessibilityRole="header">
@@ -63,31 +77,38 @@ export function LectureQuizStep({ content, label, isLast, onNext }: LectureQuizS
           <View style={styles.diagram}>
             <BoardDiagram
               diagram={content.diagram}
-              maxWidth={width - spacing.xxl * 2}
-              maxHeight={height * 0.3}
+              maxWidth={width - spacing.lg * 2}
+              maxHeight={height * DIAGRAM_HEIGHT_RATIO}
+              maxCell={DIAGRAM_MAX_CELL}
             />
           </View>
         ) : null}
 
-        <View style={styles.choices}>
-          {content.choices.map((choice, index) => (
-            <ChoiceButton
-              // biome-ignore lint/suspicious/noArrayIndexKey: 選択肢の番号そのものがキー
-              key={index}
-              mark={CHOICE_MARKS[index] ?? String(index + 1)}
-              text={choice}
-              state={stateOf(index)}
-              disabled={answered}
-              onPress={() => setPicked(index)}
-            />
-          ))}
-        </View>
+        {/* 図がないときは、選択肢のまとまりを画面の中ほどに置く（下が大きく空かないように） */}
+        <View style={content.diagram ? null : styles.centered}>
+          <View style={styles.choices}>
+            {content.choices.map((choice, index) => (
+              <ChoiceButton
+                // biome-ignore lint/suspicious/noArrayIndexKey: 選択肢の番号そのものがキー
+                key={index}
+                mark={CHOICE_MARKS[index] ?? String(index + 1)}
+                text={choice}
+                state={stateOf(index)}
+                disabled={answered}
+                onPress={() => setPicked(index)}
+              />
+            ))}
+          </View>
 
-        {!answered && (
-          <Text style={styles.hint}>
-            答えを選ぶと、駒猫が解説するにゃ。間違えてもハートは減らないよ。
-          </Text>
-        )}
+          {!answered && (
+            <View style={styles.hintRow}>
+              <Image source={sittingImage} style={styles.hintCharacter} resizeMode="contain" />
+              <SpeechBubble style={styles.hintBubble} textStyle={styles.hintText}>
+                答えを選ぶと、駒猫が解説するにゃ。間違えてもハートは減らないにゃ。
+              </SpeechBubble>
+            </View>
+          )}
+        </View>
       </ScrollView>
 
       {answered && (
@@ -254,12 +275,29 @@ const styles = StyleSheet.create({
   choiceTextDimmed: {
     color: palette.inkMute,
   },
-  hint: {
-    ...typography.body,
-    color: palette.inkSub,
-    paddingHorizontal: spacing.xxl,
+  centered: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+  hintRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: spacing.sm,
     paddingTop: spacing.lg,
-    textAlign: 'center',
+    paddingHorizontal: spacing.xl,
+  },
+  hintCharacter: {
+    width: 64,
+    height: 64,
+  },
+  hintBubble: {
+    flex: 1,
+  },
+  hintText: {
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 22,
+    color: palette.inkSub,
   },
   sheet: {
     borderTopLeftRadius: radius.sheet,

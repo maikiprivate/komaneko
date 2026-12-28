@@ -164,6 +164,8 @@ export const kindsOfCastle: LectureStep[] = [
     content: {
       title: '玉と飛車ははなす',
       body: '飛車のいるほうは、戦いが始まりやすい場所にゃ。だから玉は、飛車と反対のほうへ寄せると安心にゃ。',
+      // 囲う前: 玉のすぐそばに飛車がいる形
+      diagram: { sfen: BEFORE_MINO_SFEN, range: MINO_MOVE, highlights: king('5i') },
     },
   },
   {
@@ -231,6 +233,7 @@ export const minoLecture: LectureStep[] = [
     type: 'quiz',
     content: {
       question: '美濃囲いが強いのは、どこからの攻めかにゃ？',
+      diagram: castleDiagram(MINO, RIGHT),
       choices: ['端からの攻め', '横からの攻め'],
       answerIndex: 1,
       explanation: '美濃囲いは横からの攻めに強いにゃ。端からの攻めには弱めだから気をつけるにゃ。',
@@ -277,6 +280,7 @@ export const funeLecture: LectureStep[] = [
     type: 'quiz',
     content: {
       question: '舟囲いのいいところはどれかにゃ？',
+      diagram: castleDiagram(FUNE, LEFT),
       choices: ['少ない手数で組める', '上からの攻めにとても強い', '玉が隅にいて王手がかかりにくい'],
       answerIndex: 0,
       explanation: '舟囲いは少ない手数で組めるのがいいところにゃ。上からの攻めには弱いにゃ。',
@@ -323,6 +327,7 @@ export const yaguraLecture: LectureStep[] = [
     type: 'quiz',
     content: {
       question: '矢倉囲いが特に強いのは、どこからの攻めかにゃ？',
+      diagram: castleDiagram(YAGURA, LEFT),
       choices: ['正面（上）からの攻め', '端からの攻め'],
       answerIndex: 0,
       explanation: '矢倉囲いは、正面（上）からの攻めに強いにゃ。端からの攻めは苦手にゃ。',
@@ -369,6 +374,7 @@ export const anagumaLecture: LectureStep[] = [
     type: 'quiz',
     content: {
       question: '穴熊囲いの、こまるところはどれかにゃ？',
+      diagram: castleDiagram(ANAGUMA, LEFT),
       choices: ['組むのに手数がかかる', '王手がかかりやすい', '金銀が玉から遠い'],
       answerIndex: 0,
       explanation:
