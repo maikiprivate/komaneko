@@ -31,6 +31,30 @@ const MINO_MOVE: DiagramRange = { fileMin: 2, fileMax: 6, rankMin: 6, rankMax: 9
  */
 export const BEFORE_MINO_SFEN = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1'
 
+/** 平手の初期配置（飛車は２八。振る前） */
+export const INITIAL_SFEN = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+
+/**
+ * 舟囲いを組む前（玉が５九のまま）。完成形（FUNE.completedSfen）から玉を５九に戻した局面
+ */
+export const BEFORE_FUNE_SFEN =
+  'lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1'
+
+/**
+ * 矢印の決まり: 動く駒のいるマスから、空いているマスへ、まっすぐ（縦・横・ななめ）に引く。途中のマスに駒を置かない。
+ * 玉の通り道のように曲がるときは、矢印をつなげる（2本目の矢印は1本目の行き先から引く）
+ */
+/** 美濃囲い: 玉の通り道（５九 → ４八 → ２八） */
+const MINO_KING_PATH: DiagramArrow[] = [
+  { from: '5i', to: '4h' },
+  { from: '4h', to: '2h' },
+]
+/** 舟囲い: 玉の通り道（５九 → ６八 → ７八） */
+const FUNE_KING_PATH: DiagramArrow[] = [
+  { from: '5i', to: '6h' },
+  { from: '6h', to: '7h' },
+]
+
 /** 囲いの完成形の図（玉は strong、守りの金銀は soft） */
 function castleDiagram(
   castle: CastleDef,
@@ -84,7 +108,7 @@ export const whatIsCastle: LectureStep[] = [
         sfen: BEFORE_MINO_SFEN,
         range: MINO_MOVE,
         highlights: king('5i'),
-        arrows: [{ from: '5i', to: '2h' }],
+        arrows: MINO_KING_PATH,
       },
     },
   },
@@ -130,7 +154,8 @@ export const kindsOfCastle: LectureStep[] = [
     content: {
       title: '居飛車と振り飛車',
       body: '飛車をはじめの場所のまま戦うのが居飛車、横に動かして戦うのが振り飛車にゃ。どちらかで、組む囲いが変わるにゃ。',
-      diagram: { sfen: MINO.completedSfen, range: WIDE, arrows: [{ from: '2h', to: '6h' }] },
+      // 飛車が２八にいて、まだ振っていない局面（矢印が別の駒に重ならない）
+      diagram: { sfen: INITIAL_SFEN, range: WIDE, arrows: [{ from: '2h', to: '6h' }] },
     },
   },
   {
@@ -139,10 +164,10 @@ export const kindsOfCastle: LectureStep[] = [
       title: '居飛車の囲い',
       body: '居飛車は飛車が右にいるから、玉を左に寄せるにゃ。舟囲い・矢倉囲い・穴熊囲いが、居飛車の囲いにゃ。',
       diagram: {
-        sfen: FUNE.completedSfen,
+        sfen: BEFORE_FUNE_SFEN,
         range: WIDE,
-        highlights: king('7h'),
-        arrows: [{ from: '5i', to: '7h' }],
+        highlights: king('5i'),
+        arrows: FUNE_KING_PATH,
       },
     },
   },
@@ -152,10 +177,10 @@ export const kindsOfCastle: LectureStep[] = [
       title: '振り飛車の囲い',
       body: '振り飛車は飛車が左に行くから、玉を右に寄せるにゃ。美濃囲いが、振り飛車でいちばんよく使う囲いにゃ。',
       diagram: {
-        sfen: MINO.completedSfen,
+        sfen: BEFORE_MINO_SFEN,
         range: WIDE,
-        highlights: king('2h'),
-        arrows: [{ from: '5i', to: '2h' }],
+        highlights: king('5i'),
+        arrows: MINO_KING_PATH,
       },
     },
   },

@@ -22,7 +22,7 @@
 ### 説明3: 玉を移して囲う
 
 - 本文: 玉を戦いから遠いほうへ移して、金や銀をそばに集めるにゃ。この守りの形を「囲い」というにゃ。
-- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1` 筋6〜2・段6〜9 ／ 5i(strong) 5i→2h
+- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1` 筋6〜2・段6〜9 ／ 5i(strong) 5i→4h 4h→2h
 
 ### 説明4: 囲った後の玉
 
@@ -55,17 +55,17 @@
 ### 説明1: 居飛車と振り飛車
 
 - 本文: 飛車をはじめの場所のまま戦うのが居飛車、横に動かして戦うのが振り飛車にゃ。どちらかで、組む囲いが変わるにゃ。
-- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1` 筋9〜1・段7〜9 ／ 2h→6h
+- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1` 筋9〜1・段7〜9 ／ 2h→6h
 
 ### 説明2: 居飛車の囲い
 
 - 本文: 居飛車は飛車が右にいるから、玉を左に寄せるにゃ。舟囲い・矢倉囲い・穴熊囲いが、居飛車の囲いにゃ。
-- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1` 筋9〜1・段7〜9 ／ 7h(strong) 5i→7h
+- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1` 筋9〜1・段7〜9 ／ 5i(strong) 5i→6h 6h→7h
 
 ### 説明3: 振り飛車の囲い
 
 - 本文: 振り飛車は飛車が左に行くから、玉を右に寄せるにゃ。美濃囲いが、振り飛車でいちばんよく使う囲いにゃ。
-- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1` 筋9〜1・段7〜9 ／ 2h(strong) 5i→2h
+- 盤の図: `lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1` 筋9〜1・段7〜9 ／ 5i(strong) 5i→4h 4h→2h
 
 ### 説明4: 玉と飛車ははなす
 

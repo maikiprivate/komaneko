@@ -89,6 +89,10 @@
                       "arrows": [
                         {
                           "from": "5i",
+                          "to": "4h"
+                        },
+                        {
+                          "from": "4h",
                           "to": "2h"
                         }
                       ]
@@ -221,7 +225,7 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -231,7 +235,7 @@
                     "title": "居飛車と振り飛車",
                     "body": "飛車をはじめの場所のまま戦うのが居飛車、横に動かして戦うのが振り飛車にゃ。どちらかで、組む囲いが変わるにゃ。",
                     "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
@@ -249,7 +253,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -259,7 +263,7 @@
                     "title": "居飛車の囲い",
                     "body": "居飛車は飛車が右にいるから、玉を左に寄せるにゃ。舟囲い・矢倉囲い・穴熊囲いが、居飛車の囲いにゃ。",
                     "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1",
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
@@ -268,13 +272,17 @@
                       },
                       "highlights": [
                         {
-                          "square": "7h",
+                          "square": "5i",
                           "tone": "strong"
                         }
                       ],
                       "arrows": [
                         {
                           "from": "5i",
+                          "to": "6h"
+                        },
+                        {
+                          "from": "6h",
                           "to": "7h"
                         }
                       ]
@@ -283,7 +291,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -293,7 +301,7 @@
                     "title": "振り飛車の囲い",
                     "body": "振り飛車は飛車が左に行くから、玉を右に寄せるにゃ。美濃囲いが、振り飛車でいちばんよく使う囲いにゃ。",
                     "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR5/LN1GKGSNL b - 1",
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
@@ -302,13 +310,17 @@
                       },
                       "highlights": [
                         {
-                          "square": "2h",
+                          "square": "5i",
                           "tone": "strong"
                         }
                       ],
                       "arrows": [
                         {
                           "from": "5i",
+                          "to": "4h"
+                        },
+                        {
+                          "from": "4h",
                           "to": "2h"
                         }
                       ]

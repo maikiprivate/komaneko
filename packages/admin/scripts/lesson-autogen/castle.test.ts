@@ -20,6 +20,7 @@ import {
   isSquareInRange,
   lessonUsesHearts,
   parseDiagramSquare,
+  toDiagramSquare,
   validateLessonStepContent,
 } from '@komaneko/shared'
 import { describe, expect, it } from 'vitest'
@@ -439,9 +440,37 @@ describe('コース「囲いを覚えよう」の自動生成', () => {
           if (h.tone === 'strong') expect(piece?.type, `${label} ${h.square}`).toBe('ou')
           else expect(['kin', 'gin'], `${label} ${h.square}`).toContain(piece?.type)
         }
-        for (const a of d.arrows ?? []) {
-          expect(isSquareInRange(a.from, d.range), `${label} ${a.from}`).toBe(true)
-          expect(isSquareInRange(a.to, d.range), `${label} ${a.to}`).toBe(true)
+        // 矢印: 動く駒のいるマス（または前の矢印の行き先）から、空いているマスへ、まっすぐ引く。途中に駒がない
+        const pieceAt = (sq: string) => {
+          const p = parseDiagramSquare(sq)
+          return p ? s.board[p.rank - 1][9 - p.file] : null
+        }
+        const arrows = d.arrows ?? []
+        for (const a of arrows) {
+          const where = `${label} ${a.from}→${a.to}`
+          expect(isSquareInRange(a.from, d.range), where).toBe(true)
+          expect(isSquareInRange(a.to, d.range), where).toBe(true)
+          const chained = arrows.some((b) => b.to === a.from)
+          expect(
+            chained || pieceAt(a.from)?.owner === 'sente',
+            `${where}: 始まりに動く駒がない`,
+          ).toBe(true)
+          expect(pieceAt(a.to), `${where}: 行き先に駒がある`).toBeNull()
+          const f = parseDiagramSquare(a.from)
+          const t = parseDiagramSquare(a.to)
+          if (!f || !t) throw new Error(where)
+          const df = Math.sign(t.file - f.file)
+          const dr = Math.sign(t.rank - f.rank)
+          const straight =
+            f.file === t.file ||
+            f.rank === t.rank ||
+            Math.abs(t.file - f.file) === Math.abs(t.rank - f.rank)
+          expect(straight, `${where}: まっすぐでない`).toBe(true)
+          for (let file = f.file + df, rank = f.rank + dr; file !== t.file || rank !== t.rank; ) {
+            expect(pieceAt(toDiagramSquare(file, rank)), `${where}: 途中に駒がある`).toBeNull()
+            file += df
+            rank += dr
+          }
         }
       }
     }
