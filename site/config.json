@@ -3,15 +3,15 @@
   "placeholders": {
     "contactEmail": {
       "placeholder": "【問い合わせ用メールアドレス】",
-      "value": ""
+      "value": "komaneko.support@gmail.com"
     },
     "enactedDate": {
       "placeholder": "【制定日】",
-      "value": ""
+      "value": "2026年12月28日"
     },
     "court": {
       "placeholder": "【運営者の所在地を管轄する地方裁判所】",
-      "value": ""
+      "value": "東京地方裁判所"
     }
   }
 }
