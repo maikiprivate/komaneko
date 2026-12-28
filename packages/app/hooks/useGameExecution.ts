@@ -6,10 +6,10 @@
 
 import { useCallback, useRef } from 'react'
 
-import { getBestEvasion } from '@/lib/shogi/ai'
 import { applyMove, makeMove } from '@/lib/shogi/moveGenerator'
-import { isCheck, isCheckmate } from '@/lib/shogi/rules'
-import type { BoardState, Player, Position } from '@/lib/shogi/types'
+import type { BoardState, PieceType, Player, Position } from '@/lib/shogi/types'
+import { chooseDefense } from '@/lib/tsumeshogi/defense'
+import { judgePlayerMove } from '@/lib/tsumeshogi/judge'
 
 /** 最後に指された手（ハイライト用） */
 interface LastMoveHighlight {
@@ -26,6 +26,8 @@ interface GameCallbacks {
   onCorrect?: () => Promise<boolean>
   onIncorrect?: () => void
   onNotCheck?: () => void
+  /** 歩を打って詰ませた時（打ち歩詰めの反則。手は戻す） */
+  onDropPawnMate?: () => void
 }
 
 /** 状態更新用コールバック */
@@ -49,7 +51,11 @@ interface UseGameExecutionParams {
 }
 
 interface UseGameExecutionReturn {
-  executeMove: (newState: BoardState, moveHighlight: LastMoveHighlight) => void
+  executeMove: (
+    newState: BoardState,
+    moveHighlight: LastMoveHighlight,
+    droppedPiece?: PieceType,
+  ) => void
   handlePromotionSelect: (
     promote: boolean,
     pendingPromotion: { from: Position; to: Position } | null,
@@ -91,10 +97,10 @@ export function useGameExecution({
     }
   }, [])
 
-  // AI応手を実行
+  // AI応手を実行（remainingPlies: 応手のあと攻め方に残っている手数）
   const executeAIResponse = useCallback(
-    (state: BoardState, onComplete?: () => void) => {
-      const evasion = getBestEvasion(state, opponentSide)
+    (state: BoardState, remainingPlies: number, onComplete?: () => void) => {
+      const evasion = chooseDefense(state, opponentSide, remainingPlies)?.move
       if (evasion) {
         const afterAI = applyMove(state, evasion)
         setBoardState(afterAI)
@@ -113,14 +119,22 @@ export function useGameExecution({
 
   // 手を実行して結果を処理
   const executeMove = useCallback(
-    (newState: BoardState, moveHighlight: LastMoveHighlight) => {
+    (newState: BoardState, moveHighlight: LastMoveHighlight, droppedPiece?: PieceType) => {
       // ヒントをクリア
       setHintHighlight(null)
 
+      const judgement = judgePlayerMove(newState, opponentSide, droppedPiece)
+
       // 1. 王手チェック
-      if (!isCheck(newState.board, opponentSide)) {
+      if (judgement === 'not_check') {
         // 王手でない → アラートを出して手を戻す（不正解カウントはしない）
         callbacks?.onNotCheck?.()
+        return
+      }
+
+      // 打ち歩詰め → 反則なのでアラートを出して手を戻す（不正解カウントはしない）
+      if (judgement === 'drop_pawn_mate') {
+        callbacks?.onDropPawnMate?.()
         return
       }
 
@@ -128,7 +142,7 @@ export function useGameExecution({
       setLastMove(moveHighlight)
 
       // 2. 詰みチェック
-      if (isCheckmate(newState, opponentSide)) {
+      if (judgement === 'mate') {
         // 詰み → 正解！
         setBoardState(newState)
         setCurrentMoveCount((prev) => prev + 1)
@@ -160,7 +174,8 @@ export function useGameExecution({
         setIsThinking(true)
 
         timerRef.current = setTimeout(() => {
-          executeAIResponse(newState, () => {
+          // 残りの手数はないので、どの応手でもよい（これまでの優先順で選ぶ）
+          executeAIResponse(newState, 0, () => {
             setIsFinished(true)
             // 相手の手を見せてから不正解
             timerRef.current = setTimeout(() => {
@@ -179,7 +194,9 @@ export function useGameExecution({
 
       // 少し遅延してAI応手を実行（UIの更新を見せるため）
       timerRef.current = setTimeout(() => {
-        executeAIResponse(newState, () => {
+        // 応手のあと攻め方に残る手数（例: 7手詰めの1手目のあとなら 5）
+        const remainingPlies = maxMoves ? maxMoves - currentMoveCount - 1 : 0
+        executeAIResponse(newState, remainingPlies, () => {
           setCurrentMoveCount((prev) => prev + 1)
         })
       }, AI_RESPONSE_DELAY_MS)

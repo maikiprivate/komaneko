@@ -11,12 +11,13 @@ import {
   type BoardState,
   type Move,
   type Player,
-  appGetBestEvasion,
-  appIsCheck,
+  appChooseDefense,
   appIsCheckmate,
+  appJudgePlayerMove,
   appMakeDrop,
   appMakeMove,
   appParseSfen,
+  appSortEvasions,
   encodeMove,
 } from './appBridge'
 import { MateSolver, NodeLimitError } from './solver'
@@ -239,6 +240,20 @@ export interface Analysis {
   /** アプリの詰将棋画面で、玉方がアプリの応手をしたときの手順 */
   appLine?: LineMove[]
   metrics?: Metrics
+  /** アプリの玉方が読んだ量 */
+  defenseStats?: DefenseStats
+}
+
+/** アプリの玉方（chooseDefense）が読んだ量 */
+export interface DefenseStats {
+  /** 応手を選んだ回数 */
+  decisions: number
+  /** 1手で読んだ局面の数の最大 */
+  maxNodes: number
+  /** 1手にかかった時間の最大（ミリ秒、Node） */
+  maxMs: number
+  /** 上限に達して読み切れなかった回数 */
+  incomplete: number
 }
 
 export interface AnalyzeOptions {
@@ -310,7 +325,8 @@ function sameMove(a: Move, b: Move): boolean {
 }
 
 /**
- * 本手順を作る。攻め方はいちばん早く詰む手、玉方はいちばん長く粘る手（同じ長さならアプリの応手）
+ * 本手順を作る。攻め方はいちばん早く詰む手、玉方はいちばん長く粘る手（同じ長さならアプリの優先順で先の手）
+ * 局面の数の上限なしで読む（アプリの玉方は上限つきなので、読み切れないときだけ違う手になりうる）
  */
 function buildBookLine(solver: MateSolver, start: BoardState, n: number): LineMove[] {
   const pos = solver.pos
@@ -335,18 +351,12 @@ function buildBookLine(solver: MateSolver, start: BoardState, n: number): LineMo
       remaining--
       if (remaining === 0 || appIsCheckmate(state, defender)) break
 
-      const longest = solver.longestDefense(remaining)
-      if (!longest) throw new Error('book line: defense escapes')
-      let defMove = longest.move
-      // 同じ長さなら、アプリの玉方が選ぶ手を本手順にする（アプリで見る手順に近づける）
-      const appMove = appGetBestEvasion(state, defender)
-      if (appMove) {
-        const appCode = encodeMove(appMove)
-        pos.doMove(appCode)
-        const mate = solver.shortestMate(remaining - 1)
-        pos.undoMove(appCode)
-        if (mate !== null && mate + 1 === longest.depth) defMove = appCode
+      const codes = appSortEvasions(state, defender).map(encodeMove)
+      const longest = solver.longestDefense(codes, remaining - 1)
+      if (!longest || (longest.complete && longest.mateIn === null)) {
+        throw new Error('book line: defense escapes')
       }
+      const defMove = longest.move
       const dm = pos.toMove(defMove)
       line.push({ usi: toUsi(dm), kif: toKif(dm, defender, prevTo, state) })
       state = applyAppMove(state, dm, defender)
@@ -363,11 +373,16 @@ function buildBookLine(solver: MateSolver, start: BoardState, n: number): LineMo
 
 /**
  * アプリの詰将棋画面と同じ進め方で解く。
- * 攻め方はソルバーのいちばん早く詰む手、玉方はアプリの応手（getBestEvasion）。
- * 攻め方の手はアプリの isCheck で王手か、最後はアプリの isCheckmate で詰みかを確かめる。
- * 手数以内に詰めば手順を、そうでなければ null を返す。
+ * 攻め方はソルバーのいちばん早く詰む手、玉方はアプリの応手（lib/tsumeshogi/defense.ts の chooseDefense。
+ * アプリと同じ局面の数・時間の上限で読む）。攻め方の手はアプリの判定（judgePlayerMove）で確かめる。
+ * 手数以内に詰めば手順を、そうでなければ null を返す。stats に玉方が読んだ量を足していく。
  */
-function simulateApp(solver: MateSolver, start: BoardState, n: number): LineMove[] | null {
+function simulateApp(
+  solver: MateSolver,
+  start: BoardState,
+  n: number,
+  stats: DefenseStats,
+): LineMove[] | null {
   const pos = solver.pos
   const attacker = start.turn
   const defender: Player = attacker === 'sente' ? 'gote' : 'sente'
@@ -383,16 +398,28 @@ function simulateApp(solver: MateSolver, start: BoardState, n: number): LineMove
       const move = pos.toMove(best.move)
       line.push({ usi: toUsi(move), kif: toKif(move, attacker, prevTo, state) })
       const next = applyAppMove(state, move, attacker)
-      if (!appIsCheck(next.board, defender)) return null
+      const judgement = appJudgePlayerMove(
+        next,
+        defender,
+        move.type === 'drop' ? move.piece : undefined,
+      )
+      if (judgement === 'not_check' || judgement === 'drop_pawn_mate') return null
       pos.doMove(best.move)
       played.push(best.move)
       prevTo = move.to
       plies++
-      if (appIsCheckmate(next, defender)) return line
+      if (judgement === 'mate') return line
       if (plies >= n) return null
 
-      const evasion = appGetBestEvasion(next, defender)
-      if (!evasion) return null
+      const t = performance.now()
+      const defense = appChooseDefense(next, defender, n - plies - 1)
+      const ms = performance.now() - t
+      if (!defense) return null
+      stats.decisions++
+      stats.maxNodes = Math.max(stats.maxNodes, defense.nodes)
+      stats.maxMs = Math.max(stats.maxMs, ms)
+      if (!defense.complete) stats.incomplete++
+      const evasion = defense.move
       const code = encodeMove(evasion)
       const back = pos.toMove(code)
       if (!sameMove(back, evasion)) throw new Error('move conversion mismatch')
@@ -448,8 +475,10 @@ export function analyzeLine(
       .map((m) => m.alternatives!)
     const unique = attackerAlts.every((a) => a === 1)
     const uniqueExceptLast = attackerAlts.slice(0, -1).every((a) => a === 1)
-    const appLine = simulateApp(solver, start, moveCount)
+    const defenseStats: DefenseStats = { decisions: 0, maxNodes: 0, maxMs: 0, incomplete: 0 }
+    const appLine = simulateApp(solver, start, moveCount, defenseStats)
     const result: Analysis = {
+      defenseStats,
       ...base,
       ok: appLine !== null,
       mateLength: mate,

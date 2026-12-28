@@ -87,7 +87,7 @@ describe('MateSolver', () => {
 
   it('局面の数の上限を超えたら投げる', () => {
     const solver = new MateSolver(toSenteToMove(MATE7_LINE0), { nodeLimit: 5 })
-    expect(() => solver.shortestMate(7)).toThrow('node limit')
+    expect(() => solver.shortestMate(7)).toThrow('search limit')
   })
 })
 

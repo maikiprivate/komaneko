@@ -18,7 +18,7 @@
  *   backup-tsumeshogi.json  … 管理画面の「詰将棋インポート（ファイルアップロード）」でそのまま取り込める形式
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 
@@ -146,8 +146,41 @@ export interface SelectionFile {
     analyzed: number
     accepted: number
     criteria: SelectCriteria
+    /** --refresh で調べ直した日時 */
+    refreshedAt?: string
   }
   items: SelectedProblem[]
+}
+
+/**
+ * すでに選んだ問題（mate{N}.json）を、選び直さずに調べ直す（並び・問題は変えない）
+ * アプリの判定を変えたあと、本手順・アプリでの手順・目安を新しくするときに使う
+ */
+function refreshSelections(dir: string, moves: number[], nodeLimit: number) {
+  for (const moveCount of moves) {
+    const file = path.join(dir, `mate${moveCount}.json`)
+    const data = JSON.parse(readFileSync(file, 'utf8')) as SelectionFile
+    let ng = 0
+    data.items = data.items.map((item) => {
+      const a = analyzeLine(item.sfen, item.sourceLine, moveCount, { nodeLimit, toSente: false })
+      if (!a.bookLine || !a.appLine || !a.metrics || a.appLine.length !== moveCount) {
+        ng++
+        console.log(`  [${moveCount}手] ${item.rank} 番が手数どおりでない: ${a.reject ?? `アプリで ${a.appLine?.length} 手`}`)
+        return item
+      }
+      const attackerMoves = a.bookLine.filter((m) => m.alternatives !== undefined)
+      return {
+        ...item,
+        metrics: a.metrics,
+        lastMoveAlternatives: attackerMoves[attackerMoves.length - 1]!.alternatives!,
+        bookLine: a.bookLine,
+        appLine: a.appLine,
+      }
+    })
+    data.meta.refreshedAt = new Date().toISOString()
+    writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
+    console.log(`[${moveCount}手詰め] ${data.items.length} 問を調べ直した（手数どおりでない: ${ng}）→ ${file}`)
+  }
 }
 
 async function main() {
@@ -163,6 +196,7 @@ async function main() {
       'max-attacker-hand': { type: 'string', default: String(DEFAULT_CRITERIA.maxAttackerHand) },
       'max-defender-hand': { type: 'string', default: String(DEFAULT_CRITERIA.maxDefenderHand) },
       'node-limit': { type: 'string', default: '2000000' },
+      refresh: { type: 'boolean', default: false },
     },
   })
   const count = Number(values.count)
@@ -176,6 +210,11 @@ async function main() {
     maxDefenderHand: Number(values['max-defender-hand']),
   }
   mkdirSync(values.out!, { recursive: true })
+
+  if (values.refresh) {
+    refreshSelections(values.out!, moves, nodeLimit)
+    return
+  }
 
   const backupItems: {
     sfen: string

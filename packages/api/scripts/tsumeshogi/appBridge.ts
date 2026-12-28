@@ -13,6 +13,9 @@ import * as aiNs from '../../../app/lib/shogi/ai'
 import * as moveGenNs from '../../../app/lib/shogi/moveGenerator'
 import * as rulesNs from '../../../app/lib/shogi/rules'
 import * as sfenNs from '../../../app/lib/shogi/sfen'
+import * as defenseNs from '../../../app/lib/tsumeshogi/defense'
+import * as judgeNs from '../../../app/lib/tsumeshogi/judge'
+import * as solverNs from '../../../app/lib/tsumeshogi/mateSolver'
 
 export type { BoardState, Move, PieceType, Player } from '../../../app/lib/shogi/types'
 
@@ -25,6 +28,19 @@ const ai = unwrap(aiNs, 'getBestEvasion')
 const moveGen = unwrap(moveGenNs, 'makeMove')
 const rules = unwrap(rulesNs, 'isCheckmate')
 const sfen = unwrap(sfenNs, 'parseSfen')
+const defense = unwrap(defenseNs, 'chooseDefense')
+const judge = unwrap(judgeNs, 'judgePlayerMove')
+const solver = unwrap(solverNs, 'MateSolver')
+
+/** アプリの詰将棋ソルバー */
+export const AppMateSolver = solver.MateSolver
+export const SearchLimitError = solver.SearchLimitError
+/** アプリの詰将棋画面で、玉方（相手）が指す手を選ぶ関数（ソルバーで最長の応手） */
+export const appChooseDefense = defense.chooseDefense
+/** アプリの詰将棋画面が、攻め方の手を判定する関数（王手か・打ち歩詰めか・詰みか） */
+export const appJudgePlayerMove = judge.judgePlayerMove
+/** 玉方の合法手を、アプリの優先順に並べる */
+export const appSortEvasions = ai.sortEvasions
 
 /** CPU 対局の探索用の局面（速い。指す・戻すで書き換える） */
 export const SearchPosition = position.SearchPosition
@@ -40,7 +56,7 @@ export const appParseSfen = sfen.parseSfen
 export const appIsCheck = rules.isCheck
 export const appIsCheckmate = rules.isCheckmate
 export const appGetAllLegalMoves = rules.getAllLegalMoves
-/** アプリの詰将棋画面で、玉方（相手）が指す手を選ぶ関数 */
+/** 以前の玉方の応手（先を読まない優先順だけ） */
 export const appGetBestEvasion = ai.getBestEvasion
 /** アプリの盤面を1手進める関数 */
 export const appMakeMove = moveGen.makeMove
