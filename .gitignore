@@ -38,3 +38,6 @@ temp/
 
 # 管理画面のバックアップファイル（packages/api/backups）
 backups/
+
+# GitHub Pages の公開用（site/build.mjs が作る）
+_site/

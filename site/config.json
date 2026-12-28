@@ -1,0 +1,17 @@
+{
+  "$comment": "【 】の中身を決めたら value に書く。value が空のあいだは【 】のまま出る。書いたら main に push すると全ページに入る。",
+  "placeholders": {
+    "contactEmail": {
+      "placeholder": "【問い合わせ用メールアドレス】",
+      "value": ""
+    },
+    "enactedDate": {
+      "placeholder": "【制定日】",
+      "value": ""
+    },
+    "court": {
+      "placeholder": "【運営者の所在地を管轄する地方裁判所】",
+      "value": ""
+    }
+  }
+}
