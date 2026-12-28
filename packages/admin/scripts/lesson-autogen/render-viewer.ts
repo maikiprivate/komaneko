@@ -7,7 +7,9 @@
  *
  *   pnpm exec tsx scripts/lesson-autogen/render-viewer.ts --seed 42 --course winning --out scripts/lesson-autogen/output/viewer-winning
  *
- * --course: all（既定。最小コース＋試作2コース）/ minimum（最小コースだけ）/ poc（試作2コースだけ）/ winning（応用コース「勝ち方の基本」だけ）
+ *   pnpm exec tsx scripts/lesson-autogen/render-viewer.ts --seed 42 --course castle --out scripts/lesson-autogen/output/viewer-castle
+ *
+ * --course: all（既定。最小コース＋試作2コース）/ minimum（最小コースだけ）/ poc（試作2コースだけ）/ winning（応用コース「勝ち方の基本」だけ）/ castle（コース「囲いを覚えよう」だけ）
  *
  * 出力（scripts/lesson-autogen/output/viewer/）:
  *   index.html        … 全問題を1枚で見られる HTML（外部読み込みなし。駒の画像は埋め込み）
@@ -35,6 +37,7 @@ import {
   stepMove,
 } from './generator'
 import { advancedCourse } from './patterns/advanced'
+import { castleCourse } from './patterns/castleCourse'
 import { kinLesson } from './patterns/kin'
 import { minimumCourse } from './patterns/minimum'
 import { winningCourse } from './patterns/winning'
@@ -77,6 +80,22 @@ if (values.course === 'all' || values.course === 'minimum') {
       problems.push({
         key: `min${String(li + 1).padStart(2, '0')}-${i + 1}`,
         course: minimumCourse.courseTitle,
+        section: l.sectionTitle,
+        lesson: l.lessonTitle,
+        order: i + 1,
+        description: l.patterns[i].description,
+        problem: p,
+      }),
+    ),
+  )
+}
+if (values.course === 'castle') {
+  const { lessons } = generateCourse(castleCourse, createRng(seed), EXPORTED_AT)
+  lessons.forEach((l, li) =>
+    l.problems.forEach((p, i) =>
+      problems.push({
+        key: `castle${String(li + 1).padStart(2, '0')}-${i + 1}`,
+        course: castleCourse.courseTitle,
         section: l.sectionTitle,
         lesson: l.lessonTitle,
         order: i + 1,
@@ -241,30 +260,33 @@ const LEGEND = `<div class="legend">
 </div>`
 
 /**
- * 2手の問題: 正解の1つ目の手順で、相手の応手（アプリが自動で指す）の後の局面。
- * 相手の応手の印と、そこからの正解（3手目）の行き先・取る駒の印をつける
+ * 何手も続く問題: 正解の1つ目の手順で、最後の相手の手（アプリが自動で指す）の後の局面。
+ * 相手の手の印と、そこからの正解（最後の自分の手）の行き先・取る駒の印をつける
+ * （3手の問題なら「相手の応手の後」の局面と3手目）
  */
 function replyView(
   p: GeneratedProblem,
 ): { state: BoardState; marks: BoardMarks; reply: ReplyMark; text: string } | null {
   const seq = p.moveTree[0]
   if (seq.length < 3) return null
-  const state = finalState(p.sfen, seq.slice(0, 2))
-  const r = stepMove(seq[1])
+  const last = seq.length - 1
+  const state = finalState(p.sfen, seq.slice(0, last))
+  const r = stepMove(seq[last - 1])
   const to = { row: r.charCodeAt(3) - 97, col: 9 - Number(r[2]) }
   const reply: ReplyMark =
     r[1] === '*' ? { to } : { from: { row: r.charCodeAt(1) - 97, col: 9 - Number(r[0]) }, to }
-  // 同じ1手目・同じ応手に続く3手目の正解
+  // 同じ手順（最後の自分の手の前まで）に続く、最後の手の正解
+  const prefix = seq.slice(0, last).map(stepMove).join(' ')
   const thirds = p.moveTree
-    .filter((x) => stepMove(x[0]) === stepMove(seq[0]) && stepMove(x[1]) === r)
-    .map((x) => stepMove(x[2]))
+    .filter((x) => x.length === seq.length && x.slice(0, last).map(stepMove).join(' ') === prefix)
+    .map((x) => stepMove(x[last]))
   const pos = (m: string, k: 0 | 2) => ({ row: m.charCodeAt(k + 1) - 97, col: 9 - Number(m[k]) })
   const marks: BoardMarks = {
     from: thirds.filter((m) => m[1] !== '*').map((m) => pos(m, 0)),
     to: thirds.filter((m) => !state.board[pos(m, 2).row][pos(m, 2).col]).map((m) => pos(m, 2)),
     targets: thirds.filter((m) => state.board[pos(m, 2).row][pos(m, 2).col]).map((m) => pos(m, 2)),
   }
-  const third = seq[2]
+  const third = seq[last]
   const text = typeof third !== 'string' ? (third.instruction ?? '') : ''
   return { state, marks, reply, text }
 }
@@ -272,7 +294,11 @@ function replyView(
 function replyBoard(p: GeneratedProblem, size: 'large' | 'small'): string {
   const v = replyView(p)
   if (!v) return ''
-  return `<div class="reply"><p class="label">△相手の応手の後（ここから自分が指す）</p>${handHtml(v.state, 'gote')}${boardHtml(v.state, v.marks, size, v.reply)}${handHtml(v.state, 'sente')}<p class="bubble">${esc(v.text)}</p></div>`
+  const label =
+    p.moveTree[0].length > 3
+      ? '△最後の相手の手の後（ここから自分が最後の手を指す）'
+      : '△相手の応手の後（ここから自分が指す）'
+  return `<div class="reply"><p class="label">${label}</p>${handHtml(v.state, 'gote')}${boardHtml(v.state, v.marks, size, v.reply)}${handHtml(v.state, 'sente')}<p class="bubble">${esc(v.text)}</p></div>`
 }
 
 function finalState(sfen: string, sequence: Step[]): BoardState {
