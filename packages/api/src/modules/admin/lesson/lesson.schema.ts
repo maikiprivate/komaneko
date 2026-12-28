@@ -2,7 +2,13 @@
  * レッスン管理API用Zodスキーマ
  */
 
-import { type MoveTreeData, validateMoveTree } from '@komaneko/shared'
+import {
+  LESSON_STEP_TYPES,
+  type LessonStepContent,
+  type MoveTreeData,
+  validateLessonStepContent,
+  validateMoveTree,
+} from '@komaneko/shared'
 import { z } from 'zod'
 
 // =============================================================================
@@ -137,23 +143,59 @@ export const moveTreeSchema = z
 /** SFEN局面のバリデーション */
 const sfenSchema = z.string().min(1, 'SFENは必須です').regex(SFEN_PATTERN, '無効なSFEN形式です')
 
-export const createProblemSchema = z.object({
-  sfen: sfenSchema,
-  playerTurn: z.enum(['black', 'white']).default('black'),
-  moveTree: moveTreeSchema.default([]),
-  instruction: z.string().default(''),
-  explanation: z.string().default(''),
-  lessonId: z.string().uuid('無効なレッスンIDです'),
-})
+/** ステップの種類（move: 指す問題 / slide: 説明 / quiz: 選択クイズ） */
+export const lessonStepTypeSchema = z.enum(LESSON_STEP_TYPES)
+
+/**
+ * ステップの中身（slide・quiz）。move は null
+ *
+ * 形の検査は種類と合わせて行う（refineLessonStep）。規則は @komaneko/shared の validateLessonStepContent。
+ */
+export const lessonStepContentSchema = z.custom<LessonStepContent | null>(() => true)
+
+/** 種類と中身の組み合わせを検査する（content がなければ null として扱う） */
+export function refineLessonStep(
+  value: { type: z.infer<typeof lessonStepTypeSchema>; content?: unknown },
+  ctx: z.RefinementCtx,
+): void {
+  const location = ctx.path.length > 0 ? `${ctx.path.join('.')}: ` : ''
+  for (const message of validateLessonStepContent(value.type, value.content ?? null)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${location}${message}`,
+      path: ['content'],
+    })
+  }
+}
+
+export const createProblemSchema = z
+  .object({
+    sfen: sfenSchema,
+    playerTurn: z.enum(['black', 'white']).default('black'),
+    moveTree: moveTreeSchema.default([]),
+    instruction: z.string().default(''),
+    explanation: z.string().default(''),
+    type: lessonStepTypeSchema.default('move'),
+    content: lessonStepContentSchema.optional(),
+    lessonId: z.string().uuid('無効なレッスンIDです'),
+  })
+  .superRefine(refineLessonStep)
 
 export type CreateProblemInput = z.infer<typeof createProblemSchema>
 
+/**
+ * 問題の更新
+ *
+ * type・content は今の値と合わせて Service で検査する（片方だけ変えることもあるため）。
+ */
 export const updateProblemSchema = z.object({
   sfen: sfenSchema.optional(),
   playerTurn: z.enum(['black', 'white']).optional(),
   moveTree: moveTreeSchema.optional(),
   instruction: z.string().optional(),
   explanation: z.string().optional(),
+  type: lessonStepTypeSchema.optional(),
+  content: lessonStepContentSchema.optional(),
 })
 
 export type UpdateProblemInput = z.infer<typeof updateProblemSchema>

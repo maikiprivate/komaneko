@@ -2,6 +2,8 @@
  * レッスンサービス（ユーザー向け、読み取り専用）
  */
 
+import { lessonUsesHearts } from '@komaneko/shared'
+
 import { AppError } from '../../shared/errors/AppError.js'
 import type {
   CourseWithNested,
@@ -84,6 +86,20 @@ export class LessonService {
     }
 
     return lesson
+  }
+
+  /**
+   * レッスンの完了でハートを使うか（指す問題を1つでも含むか）
+   *
+   * 完了の記録で使う。公開状態は問わない（記録は今までどおり受け付ける）。
+   * レッスンがなければ LESSON_NOT_FOUND。
+   */
+  async lessonUsesHearts(id: string): Promise<boolean> {
+    const lesson = await this.repository.findLessonById(id)
+    if (!lesson) {
+      throw new AppError('LESSON_NOT_FOUND')
+    }
+    return lessonUsesHearts(lesson.problems)
   }
 
   /**

@@ -13,7 +13,8 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
-    "import:tsumeshogi": "tsx scripts/import-tsumeshogi.ts"
+    "import:tsumeshogi": "tsx scripts/import-tsumeshogi.ts",
+    "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.1",

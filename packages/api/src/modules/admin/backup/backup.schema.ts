@@ -4,7 +4,12 @@
 
 import { z } from 'zod'
 
-import { moveTreeSchema } from '../lesson/lesson.schema.js'
+import {
+  lessonStepContentSchema,
+  lessonStepTypeSchema,
+  moveTreeSchema,
+  refineLessonStep,
+} from '../lesson/lesson.schema.js'
 
 // =============================================================================
 // 共通
@@ -54,16 +59,22 @@ export const tsumeshogiImportRequestSchema = z.object({
 // レッスン
 // =============================================================================
 
-/** レッスン問題エクスポート */
-export const lessonProblemExportSchema = z.object({
-  order: z.number(),
-  sfen: z.string(),
-  playerTurn: z.enum(['black', 'white']),
-  /** 手順（省略時は空。形式は moveTreeSchema と同じ） */
-  moveTree: moveTreeSchema.default([]),
-  instruction: z.string(),
-  explanation: z.string(),
-})
+/** レッスン問題（ステップ）エクスポート */
+export const lessonProblemExportSchema = z
+  .object({
+    order: z.number(),
+    sfen: z.string(),
+    playerTurn: z.enum(['black', 'white']),
+    /** 手順（省略時は空。形式は moveTreeSchema と同じ） */
+    moveTree: moveTreeSchema.default([]),
+    instruction: z.string(),
+    explanation: z.string(),
+    /** ステップの種類（省略時は move。今までのファイルはすべて move） */
+    type: lessonStepTypeSchema.default('move'),
+    /** slide・quiz の中身（move は省略か null） */
+    content: lessonStepContentSchema.optional(),
+  })
+  .superRefine(refineLessonStep)
 
 /** レッスンエクスポート */
 export const lessonExportSchema = z.object({

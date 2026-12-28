@@ -53,6 +53,8 @@ const createMockProblem = (overrides: Partial<LessonProblem> = {}): LessonProble
   moveTree: [],
   instruction: '',
   explanation: '',
+  type: 'move',
+  content: null,
   lessonId: 'lesson-1',
   createdAt: mockDate,
   updatedAt: mockDate,
@@ -412,10 +414,12 @@ describe('LessonService', () => {
           moveTree: [],
           instruction: '',
           explanation: '',
+          type: 'move',
           lessonId: 'lesson-1',
         })
 
         expect(mockRepository.createProblem).toHaveBeenCalledWith({
+          type: 'move',
           sfen: '9/9/9/9/9/9/9/9/9 b - 1',
           playerTurn: 'black',
           moveTree: [],
@@ -436,6 +440,7 @@ describe('LessonService', () => {
             moveTree: [],
             instruction: '',
             explanation: '',
+            type: 'move',
             lessonId: 'non-existent',
           }),
         ).rejects.toMatchObject({ code: 'LESSON_NOT_FOUND' })
@@ -460,6 +465,66 @@ describe('LessonService', () => {
         await expect(service.updateProblem('non-existent', { sfen: 'x' })).rejects.toMatchObject({
           code: 'PROBLEM_NOT_FOUND',
         })
+      })
+
+      it('説明に変えるときは中身を検査して保存する', async () => {
+        vi.mocked(mockRepository.findProblemById).mockResolvedValue(createMockProblem())
+        vi.mocked(mockRepository.updateProblem).mockResolvedValue(createMockProblem())
+        const content = { title: '囲いとは', body: '王を守る形にゃ' }
+
+        await service.updateProblem('problem-1', { type: 'slide', content })
+
+        expect(mockRepository.updateProblem).toHaveBeenCalledWith('problem-1', {
+          type: 'slide',
+          content,
+        })
+      })
+
+      it('中身のない説明はINVALID_INPUT', async () => {
+        vi.mocked(mockRepository.findProblemById).mockResolvedValue(createMockProblem())
+
+        await expect(service.updateProblem('problem-1', { type: 'slide' })).rejects.toMatchObject({
+          code: 'INVALID_INPUT',
+        })
+        expect(mockRepository.updateProblem).not.toHaveBeenCalled()
+      })
+
+      it('中身だけを変えるときは今の種類で検査する', async () => {
+        vi.mocked(mockRepository.findProblemById).mockResolvedValue(
+          createMockProblem({
+            type: 'quiz',
+            content: { question: 'q', choices: ['a', 'b'], answerIndex: 0, explanation: '' },
+          }),
+        )
+
+        await expect(
+          service.updateProblem('problem-1', {
+            content: { question: 'q', choices: ['a', 'b'], answerIndex: 5, explanation: '' },
+          }),
+        ).rejects.toMatchObject({ code: 'INVALID_INPUT' })
+      })
+
+      it('指す問題に戻すと中身を消す', async () => {
+        vi.mocked(mockRepository.findProblemById).mockResolvedValue(
+          createMockProblem({ type: 'slide', content: { title: 't', body: 'b' } }),
+        )
+        vi.mocked(mockRepository.updateProblem).mockResolvedValue(createMockProblem())
+
+        await service.updateProblem('problem-1', { type: 'move' })
+
+        expect(mockRepository.updateProblem).toHaveBeenCalledWith('problem-1', {
+          type: 'move',
+          content: null,
+        })
+      })
+
+      it('種類・中身を送らない更新は今までどおり', async () => {
+        vi.mocked(mockRepository.findProblemById).mockResolvedValue(createMockProblem())
+        vi.mocked(mockRepository.updateProblem).mockResolvedValue(createMockProblem())
+
+        await service.updateProblem('problem-1', { instruction: 'x' })
+
+        expect(mockRepository.updateProblem).toHaveBeenCalledWith('problem-1', { instruction: 'x' })
       })
     })
 
