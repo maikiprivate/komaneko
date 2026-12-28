@@ -11,7 +11,7 @@
 
 import { isPassMove, normalizeMoveTree, validateMoveTree } from '@komaneko/shared'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
-import { createProblemSchema } from '../../../api/src/modules/admin/lesson/lesson.schema'
+import { createProblemObjectSchema } from '../../../api/src/modules/admin/lesson/lesson.schema'
 import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { BoardState, PieceType, Player } from '../../src/lib/shogi/types'
@@ -20,7 +20,7 @@ import { legalMoves } from './board'
 import type { CourseSpec } from './generator'
 import { piecesIn } from './pieces'
 
-const problemInputSchema = createProblemSchema.omit({ lessonId: true })
+const problemInputSchema = createProblemObjectSchema.omit({ lessonId: true })
 
 export function validateExport(data: unknown, course?: CourseSpec): string[] {
   const errors: string[] = []

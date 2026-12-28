@@ -168,18 +168,24 @@ export function refineLessonStep(
   }
 }
 
-export const createProblemSchema = z
-  .object({
-    sfen: sfenSchema,
-    playerTurn: z.enum(['black', 'white']).default('black'),
-    moveTree: moveTreeSchema.default([]),
-    instruction: z.string().default(''),
-    explanation: z.string().default(''),
-    type: lessonStepTypeSchema.default('move'),
-    content: lessonStepContentSchema.optional(),
-    lessonId: z.string().uuid('無効なレッスンIDです'),
-  })
-  .superRefine(refineLessonStep)
+/**
+ * 問題作成の項目（種類と中身の組み合わせの検査なし）
+ *
+ * .omit / .extend したいとき用（スクリプトなど）。API では createProblemSchema を使う。
+ */
+export const createProblemObjectSchema = z.object({
+  sfen: sfenSchema,
+  playerTurn: z.enum(['black', 'white']).default('black'),
+  moveTree: moveTreeSchema.default([]),
+  instruction: z.string().default(''),
+  explanation: z.string().default(''),
+  type: lessonStepTypeSchema.default('move'),
+  content: lessonStepContentSchema.optional(),
+  lessonId: z.string().uuid('無効なレッスンIDです'),
+})
+
+/** 問題作成（種類と中身の組み合わせも検査する） */
+export const createProblemSchema = createProblemObjectSchema.superRefine(refineLessonStep)
 
 export type CreateProblemInput = z.infer<typeof createProblemSchema>
 

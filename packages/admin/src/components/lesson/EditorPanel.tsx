@@ -19,6 +19,8 @@ interface EditorPanelProps {
   onPieceSelect: (piece: PieceType | null, owner: Player) => void
   onReset: () => void
   onSetInitialPosition: () => void
+  /** 「解答設定」を出さない（説明・クイズは手を指さない） */
+  hideMovesMode?: boolean
 }
 
 export function EditorPanel({
@@ -29,6 +31,7 @@ export function EditorPanel({
   onPieceSelect,
   onReset,
   onSetInitialPosition,
+  hideMovesMode = false,
 }: EditorPanelProps) {
   const isSelected = (piece: PieceType, owner: Player) =>
     selectedPiece === piece && selectedOwner === owner
@@ -75,24 +78,26 @@ export function EditorPanel({
             </svg>
             初期配置
           </button>
-          <button
-            onClick={() => onModeChange('moves')}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-              mode === 'moves'
-                ? 'bg-white text-slate-800 shadow-sm'
-                : 'text-slate-500 hover:text-slate-700'
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 5l7 7-7 7M5 5l7 7-7 7"
-              />
-            </svg>
-            解答設定
-          </button>
+          {!hideMovesMode && (
+            <button
+              onClick={() => onModeChange('moves')}
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
+                mode === 'moves'
+                  ? 'bg-white text-slate-800 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-700'
+              }`}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 5l7 7-7 7M5 5l7 7-7 7"
+                />
+              </svg>
+              解答設定
+            </button>
+          )}
         </div>
       </div>
 

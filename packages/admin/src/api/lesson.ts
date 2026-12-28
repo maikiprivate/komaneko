@@ -4,7 +4,7 @@
  * Course → Section → Lesson → Problem のCRUD操作
  */
 
-import type { MoveTreeData } from '@komaneko/shared'
+import type { LessonStepContent, LessonStepType, MoveTreeData } from '@komaneko/shared'
 
 import { apiRequest } from './client'
 
@@ -24,6 +24,10 @@ export interface ApiProblem {
   moveTree: MoveTreeData // SFEN手順の配列（各手は文字列か { move, instruction }。相手の手番に "pass" も）
   instruction: string // 指示文
   explanation: string // 解説文（正解後に表示）
+  /** ステップの種類（move: 指す問題 / slide: 説明 / quiz: 選択クイズ） */
+  type: LessonStepType
+  /** slide・quiz の中身。move は null */
+  content: LessonStepContent | null
   lessonId: string
   createdAt: string
   updatedAt: string
@@ -103,6 +107,8 @@ export interface CreateProblemInput {
   moveTree?: MoveTreeData
   instruction?: string
   explanation?: string
+  type?: LessonStepType
+  content?: LessonStepContent | null
   lessonId: string
 }
 
@@ -112,6 +118,8 @@ export interface UpdateProblemInput {
   moveTree?: MoveTreeData
   instruction?: string
   explanation?: string
+  type?: LessonStepType
+  content?: LessonStepContent | null
 }
 
 // =============================================================================
