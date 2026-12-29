@@ -35,7 +35,7 @@ function problemLabel(problem: DailyProblem): string {
 }
 
 /**
- * ホームのカードの状態を決める
+ * ホームのカードの状態を決める（週間カードの一番下の段に出す。解くと連続記録がのびることを伝える）
  */
 export function getDailyCardState(
   problem: DailyProblem | null,
@@ -47,18 +47,19 @@ export function getDailyCardState(
   }
   const label = problemLabel(problem)
   if (problem.result) {
-    return {
-      status: 'done',
-      isCorrect: problem.result.isCorrect,
-      title: problem.result.isCorrect ? '今日は解いたにゃ！' : '今日の1問はおしまい',
-      sub: problem.result.isCorrect
-        ? `${label} ・ また明日あそぼうにゃ`
-        : `${label} ・ 明日またちょうせんにゃ`,
-    }
+    return problem.result.isCorrect
+      ? {
+          status: 'done',
+          isCorrect: true,
+          title: '今日の1問 クリア',
+          sub: '連続記録がのびたにゃ',
+        }
+      : {
+          status: 'done',
+          isCorrect: false,
+          title: '今日の1問 おしまい',
+          sub: '駒塾や詰将棋でも連続記録はのばせるにゃ',
+        }
   }
-  return {
-    status: 'ready',
-    title: `${label}にちょうせん`,
-    sub: 'ハートなし ・ 毎日0時に入れ替わる',
-  }
+  return { status: 'ready', title: '今日の1問で連続記録をのばそう', sub: `${label} ・ ハートなし` }
 }

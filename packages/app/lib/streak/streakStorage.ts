@@ -21,6 +21,24 @@ export interface StreakData {
   completedDates: string[]
 }
 
+/** 連続記録のキャッシュが変わったときに呼ぶ関数（ホームなどの表示を読み直す） */
+const listeners = new Set<() => void>()
+
+/**
+ * 連続記録のキャッシュが保存・削除されたときに呼んでもらう
+ * @returns 呼ぶのをやめる関数
+ */
+export function subscribeStreakData(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function notifyStreakDataChanged(): void {
+  for (const listener of listeners) listener()
+}
+
 const DEFAULT_STREAK_DATA: StreakData = {
   currentCount: 0,
   longestCount: 0,
@@ -58,6 +76,7 @@ export async function getStreakData(): Promise<StreakData> {
 export async function saveStreakData(data: StreakData): Promise<boolean> {
   try {
     await AsyncStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(data))
+    notifyStreakDataChanged()
     return true
   } catch (error) {
     console.error('[streakStorage] Failed to save streak data:', error)
@@ -66,11 +85,12 @@ export async function saveStreakData(data: StreakData): Promise<boolean> {
 }
 
 /**
- * ストリークデータをリセット（テスト用）
+ * ストリークデータを消す（ログイン・ログアウトのとき。前の人の連続記録を出さないため）
  */
 export async function resetStreakData(): Promise<void> {
   try {
     await AsyncStorage.removeItem(STREAK_STORAGE_KEY)
+    notifyStreakDataChanged()
   } catch (error) {
     console.error('[streakStorage] Failed to reset streak data:', error)
   }

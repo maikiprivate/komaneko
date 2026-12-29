@@ -60,26 +60,39 @@ describe('dailyCache', () => {
 })
 
 describe('getDailyCardState', () => {
-  it('まだ解いていない: 手数とハートを使わないことを出す', () => {
+  it('まだ解いていない: 連続記録をのばそうと誘い、手数とハートを使わないことを出す', () => {
     const state = getDailyCardState(problem(), { isLoading: false, hasError: false })
-    expect(state).toMatchObject({ status: 'ready', title: '3手詰めにちょうせん' })
-    if (state.status === 'ready') expect(state.sub).toContain('ハートなし')
+    expect(state).toEqual({
+      status: 'ready',
+      title: '今日の1問で連続記録をのばそう',
+      sub: '3手詰め ・ ハートなし',
+    })
   })
 
-  it('正解した: 今日は解いた', () => {
+  it('正解した: 連続記録がのびた', () => {
     const state = getDailyCardState(problem({ result: { isCorrect: true } }), {
       isLoading: false,
       hasError: false,
     })
-    expect(state).toMatchObject({ status: 'done', isCorrect: true, title: '今日は解いたにゃ！' })
+    expect(state).toEqual({
+      status: 'done',
+      isCorrect: true,
+      title: '今日の1問 クリア',
+      sub: '連続記録がのびたにゃ',
+    })
   })
 
-  it('間違えた: 今日の分はおしまい', () => {
+  it('間違えた: 今日の分はおしまい。ほかの学習でも連続記録はのばせると伝える', () => {
     const state = getDailyCardState(problem({ result: { isCorrect: false } }), {
       isLoading: false,
       hasError: false,
     })
-    expect(state).toMatchObject({ status: 'done', isCorrect: false })
+    expect(state).toEqual({
+      status: 'done',
+      isCorrect: false,
+      title: '今日の1問 おしまい',
+      sub: '駒塾や詰将棋でも連続記録はのばせるにゃ',
+    })
   })
 
   it('取れなかった・読み込み中', () => {

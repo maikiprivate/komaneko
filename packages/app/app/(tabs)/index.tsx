@@ -7,7 +7,7 @@
 
 import { useRouter } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { ActivityIndicator, Image, ScrollView, StyleSheet, View } from 'react-native'
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 
 import { WeeklyStreakProgress } from '@/components/WeeklyStreakProgress'
 import { ChevronIcon, GearIcon } from '@/components/icons/AppIcons'
@@ -104,9 +104,6 @@ export default function HomeScreen() {
           <SpeechBubble style={styles.bubble}>{komanekoMessage}</SpeechBubble>
         </View>
 
-        {/* 今日の1問（日本時間の0時に入れ替わる） */}
-        <DailyCard state={dailyCard} onRetry={daily.reload} />
-
         {/* つづきから */}
         <ContinueCard state={continueLesson} />
 
@@ -123,6 +120,8 @@ export default function HomeScreen() {
             weeklyProgress={streakInfo.weeklyProgress}
             todayIndex={streakInfo.todayIndex}
           />
+          {/* 今日の1問（解くと連続記録がのびる） */}
+          <DailyStreakRow state={dailyCard} onRetry={daily.reload} />
         </Card>
 
         {/* 詰将棋への行（3手詰めのつぎの問題へ進む） */}
@@ -137,47 +136,32 @@ export default function HomeScreen() {
   )
 }
 
-/** 今日の1問のカード（タップで解く画面へ。解いたあとは「今日は解いた」） */
-function DailyCard({ state, onRetry }: { state: DailyCardState; onRetry: () => void }) {
+/** 今日の1問の段（週間カードの一番下。タップで解く画面へ。読み込めなかったときはタップで読み直す） */
+function DailyStreakRow({ state, onRetry }: { state: DailyCardState; onRetry: () => void }) {
   const router = useRouter()
-
-  if (state.status === 'loading') {
-    return (
-      <Card style={styles.dailyCard} contentStyle={[styles.dailyContent, styles.dailyLoading]}>
-        <ActivityIndicator color={palette.orange} />
-      </Card>
-    )
-  }
-
+  if (state.status === 'loading') return null
+  const isError = state.status === 'error'
   const isDone = state.status === 'done'
-  const title = state.status === 'error' ? '読み込めませんでした' : state.title
-  const sub = state.status === 'error' ? 'タップしてもう一度' : state.sub
-
+  const title = isError ? '今日の1問を読み込めませんでした' : state.title
+  const sub = isError ? 'タップしてもう一度' : state.sub
   return (
-    <Card
-      style={styles.dailyCard}
-      contentStyle={[styles.dailyContent, isDone && styles.dailyContentDone]}
-      onPress={state.status === 'error' ? onRetry : () => router.push('/daily')}
-      accessibilityLabel={`今日の1問 ${title} ${sub}`}
+    <Pressable
+      onPress={isError ? onRetry : () => router.push('/daily')}
+      accessibilityRole="button"
+      accessibilityLabel={`${title} ${sub}`}
+      style={({ pressed }) => [styles.dailyRow, pressed && styles.pressed]}
     >
-      <View style={[styles.dailyIconBox, isDone && styles.dailyIconBoxDone]}>
-        {isDone ? (
-          <Text style={styles.dailyCheck}>{state.isCorrect ? '○' : '✓'}</Text>
-        ) : (
-          <Image source={getPieceImage('ou')} style={styles.tsumeIcon} resizeMode="contain" />
-        )}
+      <View style={[styles.dailyIcon, isDone && styles.dailyIconDone]}>
+        <Text style={isDone ? styles.dailyCheck : styles.dailyToday}>{isDone ? '✓' : '今日'}</Text>
       </View>
       <View style={styles.tsumeText}>
-        <Text style={styles.dailyLabel}>今日の1問</Text>
-        <Text style={styles.tsumeTitle} numberOfLines={1}>
-          {title}
-        </Text>
+        <Text style={styles.dailyTitle}>{title}</Text>
         <Text style={styles.tsumeSub} numberOfLines={1}>
           {sub}
         </Text>
       </View>
-      <ChevronIcon />
-    </Card>
+      {!isDone && <ChevronIcon />}
+    </Pressable>
   )
 }
 
@@ -341,46 +325,6 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     marginBottom: 44,
   },
-  // 今日の1問
-  dailyCard: {
-    marginHorizontal: spacing.screen,
-    marginBottom: 14,
-  },
-  dailyContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-  },
-  dailyContentDone: {
-    opacity: 0.85,
-  },
-  dailyLoading: {
-    height: 74,
-    justifyContent: 'center',
-  },
-  dailyIconBox: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.small,
-    backgroundColor: palette.orangeTint,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dailyIconBoxDone: {
-    backgroundColor: palette.greenTint,
-  },
-  dailyCheck: {
-    fontSize: 24,
-    fontWeight: '900',
-    color: palette.green,
-  },
-  dailyLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: palette.orangeInk,
-  },
   // つづきから
   continueCard: {
     marginHorizontal: spacing.screen,
@@ -454,6 +398,45 @@ const styles = StyleSheet.create({
   weekCard: {
     marginTop: 18,
     marginHorizontal: spacing.screen,
+  },
+  // 今日の1問（週間カードの一番下の段）
+  dailyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 2,
+    paddingTop: 12,
+    borderTopWidth: 1.5,
+    borderTopColor: palette.line,
+  },
+  dailyIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.small,
+    backgroundColor: palette.orangeTint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dailyIconDone: {
+    backgroundColor: palette.greenTint,
+  },
+  dailyToday: {
+    fontSize: 12,
+    fontWeight: '900',
+    color: palette.orangeInk,
+  },
+  dailyCheck: {
+    fontSize: 18,
+    fontWeight: '900',
+    color: palette.green,
+  },
+  dailyTitle: {
+    fontSize: 14,
+    fontWeight: '900',
+    color: palette.ink,
+  },
+  pressed: {
+    opacity: 0.7,
   },
   weekCardContent: {
     paddingTop: 14,
