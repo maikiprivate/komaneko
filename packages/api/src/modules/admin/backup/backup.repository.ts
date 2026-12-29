@@ -46,6 +46,7 @@ export interface CourseWithNested {
     lessons: {
       order: number
       title: string
+      kind: string
       problems: {
         order: number
         sfen: string
@@ -72,6 +73,7 @@ export interface CourseCreateInput {
     lessons: {
       order: number
       title: string
+      kind: string
       problems: {
         order: number
         sfen: string
@@ -209,6 +211,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           lessons: section.lessons.map((lesson) => ({
             order: lesson.order,
             title: lesson.title,
+            kind: lesson.kind,
             problems: lesson.problems.map((problem) => ({
               order: problem.order,
               sfen: problem.sfen,
@@ -260,6 +263,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
                 create: section.lessons.map((lesson) => ({
                   order: lesson.order,
                   title: lesson.title,
+                  kind: lesson.kind,
                   problems: {
                     create: lesson.problems.map((problem) => ({
                       order: problem.order,

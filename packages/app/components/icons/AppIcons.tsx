@@ -234,6 +234,27 @@ export function RetryIcon({ size = 18, color = palette.ink, strokeWidth = 2.4 }:
   )
 }
 
+/** ぐるっと回る矢印2本（おさらいのレッスン） */
+export function ReviewIcon({ size = 18, color = palette.ink, strokeWidth = 2.4 }: IconProps) {
+  return (
+    <Svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <Path d="M19.5 9.5A8 8 0 0 0 5.2 7.4" />
+      <Path d="M4.5 14.5a8 8 0 0 0 14.3 2.1" />
+      <Path d="M20 4.5v5h-5" />
+      <Path d="M4 19.5v-5h5" />
+    </Svg>
+  )
+}
+
 /** 電球（ヒント） */
 export function HintIcon({ size = 18, color = palette.ink, strokeWidth = 2.2 }: IconProps) {
   return (

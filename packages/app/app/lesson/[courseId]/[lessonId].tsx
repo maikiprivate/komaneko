@@ -8,9 +8,9 @@
  * 指す問題を含まないレッスン（座学）はハートを使わない。詳細: docs/designs/lesson-lecture-steps.md
  */
 
-import { lessonUsesHearts } from '@komaneko/shared'
+import { lessonUsesHearts, normalizeLessonKind } from '@komaneko/shared'
 
-import { BookIcon, CloseIcon, HeartIcon } from '@/components/icons/AppIcons'
+import { BookIcon, CloseIcon, HeartIcon, ReviewIcon } from '@/components/icons/AppIcons'
 import { SegmentedProgress, Text } from '@/components/ui'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -153,8 +153,12 @@ export default function LessonPlayScreen() {
   const isLoading = heartsLoading || isLoadingLesson
   const error = heartsError || lessonError
 
-  // 指す問題を含むか（含まない「座学」はハートを使わない。完了時もサーバーが同じ判断をする）
-  const usesHearts = lessonData ? lessonUsesHearts(lessonData.problems) : true
+  // おさらいのレッスン（前に習ったユニットの復習。ハートを使わない）
+  const isReviewLesson = normalizeLessonKind(lessonData?.kind) === 'review'
+  // ハートを使うか（座学・おさらいは使わない。完了時もサーバーが同じ判断をする）
+  const usesHearts = lessonData
+    ? (lessonData.usesHearts ?? lessonUsesHearts(lessonData.problems, lessonData.kind))
+    : true
 
   // 初回ロード完了時にハートチェック（復習モード・座学ではスキップ）
   useEffect(() => {
@@ -351,7 +355,16 @@ export default function LessonPlayScreen() {
               completed={game.problem.index}
               style={styles.progressBar}
             />
-            {usesHearts ? (
+            {isReviewLesson ? (
+              <View
+                style={styles.lectureChip}
+                accessible
+                accessibilityLabel="おさらいのレッスン（ハートを使いません）"
+              >
+                <ReviewIcon size={14} color={palette.orangeText} strokeWidth={2.6} />
+                <Text style={styles.lectureChipText}>おさらい</Text>
+              </View>
+            ) : usesHearts ? (
               <View
                 style={styles.hearts}
                 accessible

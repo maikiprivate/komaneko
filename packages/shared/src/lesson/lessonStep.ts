@@ -7,7 +7,7 @@
  * - quiz: 選択クイズ。問い、任意の盤の図、選択肢 2〜4、正解の番号、解説
  *
  * slide・quiz の中身は LessonProblem.content（JSON）に入れる。move の content は null。
- * 指す問題を1つも含まないレッスンはハートを使わない（lessonUsesHearts）。
+ * 指す問題を1つも含まないレッスンと、おさらい（復習）のレッスンはハートを使わない（lessonUsesHearts）。
  *
  * 詳細: docs/designs/lesson-lecture-steps.md
  */
@@ -20,6 +20,16 @@ export const LESSON_STEP_TYPES = ['move', 'slide', 'quiz'] as const
 
 /** ステップの種類 */
 export type LessonStepType = (typeof LESSON_STEP_TYPES)[number]
+
+/**
+ * レッスンの種類
+ * - normal: ふつうのレッスン
+ * - review: おさらい（復習）のレッスン。前に習ったユニットから出す。ハートを使わない
+ *
+ * 詳細: docs/designs/lesson-review.md
+ */
+export const LESSON_KINDS = ['normal', 'review'] as const
+export type LessonKind = (typeof LESSON_KINDS)[number]
 
 /** 強調するマスの色の種類（strong: 濃いオレンジ、soft: 淡いオレンジ） */
 export const DIAGRAM_HIGHLIGHT_TONES = ['strong', 'soft'] as const
@@ -176,8 +186,27 @@ export function normalizeLessonStepType(value: unknown): LessonStepType {
   return isLessonStepType(value) ? value : 'move'
 }
 
-/** 指す問題を1つでも含むか（含まないレッスンはハートを使わない） */
-export function lessonUsesHearts(steps: ReadonlyArray<{ type?: unknown }>): boolean {
+/** レッスンの種類か */
+export function isLessonKind(value: unknown): value is LessonKind {
+  return typeof value === 'string' && (LESSON_KINDS as readonly string[]).includes(value)
+}
+
+/** 種類をそろえる（なし・知らない値は normal。今までのレッスンは normal） */
+export function normalizeLessonKind(value: unknown): LessonKind {
+  return isLessonKind(value) ? value : 'normal'
+}
+
+/**
+ * レッスンの完了でハートを使うか
+ *
+ * - おさらい（kind = review）のレッスンは使わない
+ * - 指す問題を1つも含まないレッスン（座学だけ）は使わない
+ */
+export function lessonUsesHearts(
+  steps: ReadonlyArray<{ type?: unknown }>,
+  kind?: unknown,
+): boolean {
+  if (normalizeLessonKind(kind) === 'review') return false
   return steps.some((step) => normalizeLessonStepType(step.type) === 'move')
 }
 

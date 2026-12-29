@@ -4,6 +4,7 @@
  * 階層構造: Course → Section → Lesson → Problem
  */
 
+import type { LessonKind } from '@komaneko/shared'
 import type { CorrectMove, MoveTree } from '../lib/lesson/types'
 
 // =============================================================================
@@ -32,6 +33,8 @@ export interface Lesson {
   id: string
   order: number
   title: string
+  /** レッスンの種類（省略時は normal。review = おさらい） */
+  kind?: LessonKind
   problems: Problem[]
 }
 

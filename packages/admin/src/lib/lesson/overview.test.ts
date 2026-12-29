@@ -160,6 +160,11 @@ describe('summarizeLesson', () => {
     const s = summarizeLesson([{ type: 'slide' }, {}])
     expect(s).toMatchObject({ usesHearts: true, countsText: '説明 1・指す問題 1' })
   })
+
+  it('おさらいのレッスンは、指す問題があってもハートを使わない', () => {
+    expect(summarizeLesson([{ type: 'move' }], 'review').usesHearts).toBe(false)
+    expect(summarizeLesson([{ type: 'move' }], 'normal').usesHearts).toBe(true)
+  })
 })
 
 describe('buildBoardGrid', () => {

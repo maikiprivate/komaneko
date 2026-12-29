@@ -205,6 +205,7 @@ model Lesson {
   id        String   @id @default(uuid())
   order     Int      // 表示順
   title     String
+  kind      String   @default("normal") // normal（ふつう）| review（おさらい。ハートを使わない）
   sectionId String   @map("section_id")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")

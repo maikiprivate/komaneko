@@ -1,0 +1,35 @@
+# 駒塾レッスンの自動生成
+
+型（何を教えるか）から盤面を組み立て、正解を合法手から計算して、管理画面で取り込める lessonFullExport の JSON を出します。
+仕組みと各コースの詳細は [docs/designs/lesson-autogen.md](../../../../docs/designs/lesson-autogen.md) にあります。
+
+```bash
+cd packages/admin
+pnpm generate:lesson -- --seed 42   # output/ に JSON と Markdown を出す（検証に落ちたら出さない）
+pnpm test                            # 検証テスト
+pnpm typecheck:scripts               # 型チェック
+```
+
+## おさらい（復習）レッスンを入れる
+
+`review.ts` の `withReviewLessons` で、コースの定義を包みます。解説ユニット（L）の3レッスン目のあとに、おさらいのレッスン（`kind: 'review'`、ハートを使わない）が1つずつ入ります。
+
+```ts
+import { withReviewLessons } from '../review'
+
+export const baseCourse: CourseSpec = { ... }
+export const course: CourseSpec = withReviewLessons(baseCourse, {
+  units: ['L', 'L', 'P', 'L'],             // セクションと同じ順のユニットの種類（L = 解説、P = 練習）
+  titles: { 0: 'ここまでのおさらい' },     // セクションの番号（0 始まり）→ レッスン名。省略時は「おさらい」
+  summaries: { 0: { headline: '…', items: [{ icon: 'check', title: '…', text: '…', lesson: 0 }, ...] } },
+  //   ユニットの要点（必須）。最初の要点スライド「ここまでのおさらい」に使う。大事な順に3つ以上
+  // after: 3（何レッスン目のあとか）、count: 8（問題の数。5〜8。要点スライドと合わせて10ステップまで）
+})
+```
+
+- 最初に要点スライドが1枚（ポイントカード）。出題したユニットの要点を3つ並べます
+- 問題は 約6割が1つ前のユニット、約3割が2〜3つ前、約1割がそれより前。クイズと盤の問題はだいたい半々で、交互に並べます。足りない分は、いまのユニットのそれまでのレッスンなどで埋めます
+- 指す問題は元と同じ型で局面を作り直し、コースのほかの問題と同じ局面は出しません。クイズはそのまま使います
+- おさらいは、ほかのレッスンをすべて作ってから作るので、足してもほかのレッスンの問題は変わりません
+
+決まりとデータの形: [docs/designs/lesson-review.md](../../../../docs/designs/lesson-review.md)。例: `patterns/komaRules.ts`（第1章）と、`komaRules.test.ts` の「おさらい（復習）レッスン」のテスト。

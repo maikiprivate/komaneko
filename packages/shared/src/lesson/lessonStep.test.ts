@@ -4,6 +4,7 @@ import {
   countLessonSteps,
   isSquareInRange,
   lessonUsesHearts,
+  normalizeLessonKind,
   normalizeLessonStepType,
   parseDiagramSquare,
   resolveSlideLayout,
@@ -32,6 +33,21 @@ describe('lessonUsesHearts', () => {
   it('説明とクイズだけなら使わない', () => {
     expect(lessonUsesHearts([{ type: 'slide' }, { type: 'quiz' }])).toBe(false)
     expect(lessonUsesHearts([])).toBe(false)
+  })
+  it('おさらいのレッスンは、指す問題があっても使わない', () => {
+    expect(lessonUsesHearts([{ type: 'move' }], 'review')).toBe(false)
+    expect(lessonUsesHearts([{ type: 'move' }], 'normal')).toBe(true)
+    expect(lessonUsesHearts([{ type: 'move' }], undefined)).toBe(true)
+    expect(lessonUsesHearts([{ type: 'move' }], 'unknown')).toBe(true)
+  })
+})
+
+describe('normalizeLessonKind', () => {
+  it('なし・知らない値は normal', () => {
+    expect(normalizeLessonKind(undefined)).toBe('normal')
+    expect(normalizeLessonKind(null)).toBe('normal')
+    expect(normalizeLessonKind('weak')).toBe('normal')
+    expect(normalizeLessonKind('review')).toBe('review')
   })
 })
 

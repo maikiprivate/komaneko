@@ -10,11 +10,15 @@
  * 成った駒は「成る・成らない」のユニットから。打ち歩詰めは第2章に回すので、ここでは出さない。
  * 座学は「説明1つ → クイズ2〜3問」のまとまり（lectureRules.ts）。指す問題はまとまりの後に置く。
  * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。「どこへ動かしても正解」の問題は、そのレッスンの最初の指す問題だけ。
+ *
+ * 解説ユニットの3レッスン目のあとに、おさらい（復習）のレッスンを1つずつ入れる（review.ts の withReviewLessons）。
+ * 練習ユニットには入れない。おさらいはハートを使わない。
  */
 
 import type { PieceType } from '../../../src/lib/shogi/types'
 import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
 import { balanceAnswers } from '../lectureRules'
+import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
 import {
   ikidokoro,
   ikidokoroKyo,
@@ -95,7 +99,11 @@ const lesson = (title: string, steps: LessonStepSpec[], pieces?: PieceType[]) =>
   ...(pieces && { pieces }),
 })
 
-export const komaRulesCourse: CourseSpec = balanceAnswers({
+/** ユニットの種類（L = 解説、P = 練習。docs/content-plan/content-plan.md の新1〜9） */
+export const KOMA_RULES_UNITS: UnitKind[] = ['L', 'L', 'L', 'L', 'P', 'L', 'L', 'L', 'P']
+
+/** おさらいのレッスンを入れる前のコース */
+export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
   // 入門の第1章なので order 1（いまの「駒の動かし方」と入れ替える想定）。
   // 取り込みは order で重複判定する（overwrite だと同じ order の既存コースが消える）ので、
   // 取り込む前に order 1 の中身を確かめること
@@ -430,4 +438,118 @@ export const komaRulesCourse: CourseSpec = balanceAnswers({
       ],
     },
   ],
+})
+
+/**
+ * ユニットの要点（おさらいの最初のスライド「ここまでのおさらい」に使う）
+ * 座学の説明から大事なところを抜き出して、短くまとめたもの。大事な順。lesson はその要点を教えるレッスン（0 始まり）
+ */
+const KOMA_RULES_SUMMARIES: Record<number, UnitSummary> = {
+  0: {
+    headline: '相手の玉を捕まえたら勝ち',
+    items: [
+      {
+        icon: 'shield',
+        title: '玉は8方向に1マス',
+        text: 'まわりの8マスに1つずつ動ける',
+        lesson: 5,
+      },
+      { icon: 'clock', title: '交互に1手ずつ', text: '先手▲から、2人で交互に指す', lesson: 4 },
+      { icon: 'clock', title: '交互に指すゲーム', text: '2人で交互に駒を動かして戦う', lesson: 0 },
+      { icon: 'check', title: 'マスの名前', text: '筋の数字と段の漢数字で「７六」', lesson: 1 },
+      { icon: 'check', title: 'はじめの並べ方', text: '玉はまん中、歩は前に9枚並べる', lesson: 2 },
+    ],
+  },
+  1: {
+    headline: '歩・香・桂は前にだけ進む',
+    items: [
+      { icon: 'check', title: '歩と香はまっすぐ前', text: '歩は1マス、香は何マスでも', lesson: 1 },
+      { icon: 'bolt', title: '桂は2つ前の左右へ', text: '間の駒を飛びこえて跳べる', lesson: 2 },
+      { icon: 'shield', title: '後ろには下がれない', text: '3つとも、前にしか進めない', lesson: 4 },
+    ],
+  },
+  2: {
+    headline: '金と銀は、似ているけどちがう',
+    items: [
+      { icon: 'shield', title: '金は6方向', text: '斜め後ろには行けない', lesson: 0 },
+      { icon: 'shield', title: '銀は5方向', text: '横と真後ろには行けない', lesson: 1 },
+      { icon: 'bolt', title: '両取り', text: '1つの駒で、2つの駒をねらう', lesson: 4 },
+    ],
+  },
+  3: {
+    headline: '大駒は遠くまで行ける',
+    items: [
+      { icon: 'bolt', title: '飛車は縦横、角は斜め', text: 'どちらも何マスでも進める', lesson: 1 },
+      {
+        icon: 'shield',
+        title: '間に駒があると止まる',
+        text: '相手の駒なら、そこで取れる',
+        lesson: 2,
+      },
+      { icon: 'star', title: '8種類の駒', text: 'これで全部の動きがそろった', lesson: 4 },
+    ],
+  },
+  4: {
+    headline: '動ける駒を見つけて取る',
+    items: [
+      { icon: 'check', title: '取れる駒を探す', text: 'どの駒で取れるか、よく見る', lesson: 0 },
+      { icon: 'star', title: '強い方を取る', text: '2つ取れるなら、得な方を選ぶ', lesson: 0 },
+      { icon: 'shield', title: '取り返されない？', text: '取る前に、相手の利きを見る', lesson: 0 },
+    ],
+  },
+  5: {
+    headline: '取った駒は、自分の持ち駒になる',
+    items: [
+      { icon: 'bolt', title: '持ち駒を打つ', text: '空いているマスに、表の向きで置く', lesson: 1 },
+      {
+        icon: 'shield',
+        title: '取り返しに注意',
+        text: '取る前に、取り返されないか見る',
+        lesson: 0,
+      },
+      { icon: 'star', title: 'タダの駒', text: '取り返されない駒は、取るチャンス', lesson: 4 },
+    ],
+  },
+  6: {
+    headline: '敵陣で成ると、駒が強くなる',
+    items: [
+      { icon: 'star', title: '敵陣で成れる', text: '相手側の3段で、駒を裏返す', lesson: 0 },
+      { icon: 'shield', title: 'と金は金の動き', text: '成香・成桂・成銀も金と同じ', lesson: 1 },
+      { icon: 'bolt', title: '龍と馬', text: '大駒の動きに、1マスが加わる', lesson: 2 },
+      {
+        icon: 'check',
+        title: '成らなくてもいい',
+        text: '不成もできる。成ったら戻れない',
+        lesson: 4,
+      },
+    ],
+  },
+  7: {
+    headline: '反則をすると、その場で負け',
+    items: [
+      { icon: 'shield', title: '二歩', text: '歩のいる筋に、歩は打てない', lesson: 1 },
+      {
+        icon: 'shield',
+        title: '行き所のない駒',
+        text: '動けなくなるところへは、必ず成る',
+        lesson: 2,
+      },
+      { icon: 'shield', title: '王手放置', text: '王手されたら、必ず玉を守る', lesson: 4 },
+    ],
+  },
+}
+
+/** コース「駒とルール」（おさらいのレッスン入り） */
+export const komaRulesCourse: CourseSpec = withReviewLessons(komaRulesBaseCourse, {
+  units: KOMA_RULES_UNITS,
+  titles: {
+    0: 'ここまでのおさらい',
+    1: 'おさらい: 将棋の基本と玉',
+    2: 'おさらい: 歩・香・桂',
+    3: 'おさらい: 金・銀',
+    5: 'おさらい: 駒の動き',
+    6: 'おさらい: 取る・打つ',
+    7: 'おさらい: 成る・成らない',
+  },
+  summaries: KOMA_RULES_SUMMARIES,
 })

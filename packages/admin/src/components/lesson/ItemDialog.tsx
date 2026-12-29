@@ -18,8 +18,13 @@ interface ItemDialogProps {
   placeholder: string
   /** 編集モード時の初期値 */
   initialValue?: string
+  /**
+   * 「おさらいのレッスン」のチェックを出す（レッスンのときだけ渡す）。値は初期値
+   * 送信時は review に結果が入る
+   */
+  reviewOption?: { initial: boolean }
   /** 送信時のコールバック */
-  onSubmit: (data: { title: string }) => void
+  onSubmit: (data: { title: string; review?: boolean }) => void
   /** キャンセル時のコールバック */
   onCancel: () => void
 }
@@ -31,11 +36,13 @@ export function ItemDialog({
   inputLabel,
   placeholder,
   initialValue,
+  reviewOption,
   onSubmit,
   onCancel,
 }: ItemDialogProps) {
   const isEdit = initialValue !== undefined
   const [inputValue, setInputValue] = useState(initialValue ?? '')
+  const [review, setReview] = useState(reviewOption?.initial ?? false)
   const [touched, setTouched] = useState(false)
 
   // ESCキーでダイアログを閉じる
@@ -52,7 +59,7 @@ export function ItemDialog({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!inputValue.trim()) return
-    onSubmit({ title: inputValue.trim() })
+    onSubmit({ title: inputValue.trim(), ...(reviewOption && { review }) })
   }
 
   const showError = touched && !inputValue.trim()
@@ -97,6 +104,22 @@ export function ItemDialog({
                 <p className="mt-1.5 text-xs text-red-500">{inputLabel}を入力してください</p>
               )}
             </div>
+            {reviewOption && (
+              <label className="mt-4 flex items-start gap-2 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={review}
+                  onChange={(e) => setReview(e.target.checked)}
+                  className="mt-0.5"
+                />
+                <span>
+                  おさらいのレッスン
+                  <span className="block text-xs text-slate-400">
+                    前に習ったユニットの復習。ハートを使わず、アプリの道のりでは「おさらい」の丸になります
+                  </span>
+                </span>
+              </label>
+            )}
           </div>
           <div className="px-6 py-4 bg-slate-50 rounded-b-xl flex justify-end gap-3">
             <button

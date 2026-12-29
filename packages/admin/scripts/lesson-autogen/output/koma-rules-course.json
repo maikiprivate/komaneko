@@ -962,6 +962,325 @@
             },
             {
               "order": 4,
+              "title": "ここまでのおさらい",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「将棋ってどんなゲーム？」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "相手の玉を捕まえたら勝ち",
+                      "items": [
+                        {
+                          "icon": "clock",
+                          "title": "交互に指すゲーム",
+                          "text": "2人で交互に駒を動かして戦う"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "マスの名前",
+                          "text": "筋の数字と段の漢数字で「７六」"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "はじめの並べ方",
+                          "text": "玉はまん中、歩は前に9枚並べる"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "将棋は、どうなったら勝ちかにゃ？",
+                    "choices": [
+                      "相手の駒を全部取ったとき",
+                      "相手の玉を捕まえたとき",
+                      "相手の陣地に入ったとき"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "相手の玉を逃げられなくしたら勝ちにゃ。駒を全部取らなくても、玉を捕まえれば勝ちにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "将棋では、どうやって駒を動かすかにゃ？",
+                    "choices": [
+                      "2手ずつ交互に",
+                      "好きなだけ続けて",
+                      "1手ずつ交互に"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "自分と相手で、1手ずつ交互に指すにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "はじめに盤に並べる駒は、1人何枚かにゃ？",
+                    "choices": [
+                      "20枚",
+                      "16枚",
+                      "9枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "自分も相手も20枚ずつ、全部で40枚の駒を並べるにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っている縦の列は、何筋かにゃ？",
+                    "choices": [
+                      "７筋",
+                      "３筋",
+                      "８筋"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "右から数えて7番目の列だから、７筋にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "highlights": [
+                        {
+                          "square": "7a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っている縦の列は、何筋かにゃ？",
+                    "choices": [
+                      "７筋",
+                      "３筋",
+                      "２筋"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "右から数えて3番目の列だから、３筋にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "highlights": [
+                        {
+                          "square": "3a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っている横の列は、何段目かにゃ？",
+                    "choices": [
+                      "四段目",
+                      "三段目",
+                      "六段目"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "上から数えて6番目の列だから、六段目にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "highlights": [
+                        {
+                          "square": "1f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "2f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "9f",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の駒は、下の何段に並べるかにゃ？",
+                    "choices": [
+                      "2段",
+                      "3段",
+                      "4段"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "自分の駒は、下の3段（七〜九段目）に並べるにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の駒は、どこに並んでいるかにゃ？",
+                    "choices": [
+                      "下の3段",
+                      "まん中の3段",
+                      "上の3段"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "相手の駒は上の3段に、こちら向きに逆さまに並んでいるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "先手と後手",
               "problems": [
                 {
@@ -1102,7 +1421,7 @@
               ]
             },
             {
-              "order": 5,
+              "order": 6,
               "title": "玉の動き",
               "problems": [
                 {
@@ -1824,6 +2143,260 @@
             },
             {
               "order": 4,
+              "title": "おさらい: 将棋の基本と玉",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「将棋ってどんなゲーム？」「歩・香・桂」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "相手の玉を捕まえたら勝ち",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "玉は8方向に1マス",
+                          "text": "まわりの8マスに1つずつ動ける"
+                        },
+                        {
+                          "icon": "clock",
+                          "title": "交互に1手ずつ",
+                          "text": "先手▲から、2人で交互に指す"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "歩と香はまっすぐ前",
+                          "text": "歩は1マス、香は何マスでも"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "盤の下側に並んでいるのは、どちらの駒かにゃ？",
+                    "choices": [
+                      "相手の駒",
+                      "自分の駒"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "下に並んでいるのが自分の駒、上が相手の駒にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/3K5/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f7e"
+                    ],
+                    [
+                      "6f6e"
+                    ],
+                    [
+                      "6f5e"
+                    ],
+                    [
+                      "6f7f"
+                    ],
+                    [
+                      "6f5f"
+                    ],
+                    [
+                      "6f7g"
+                    ],
+                    [
+                      "6f6g"
+                    ],
+                    [
+                      "6f5g"
+                    ]
+                  ],
+                  "instruction": "玉を動かしてみるにゃ！玉はまわりの8マスなら、どこへでも1マス動けるにゃ。",
+                  "explanation": "玉はどの方向にも1マス動けるにゃ。玉を取られたら負けだから、いちばん大事な駒にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っている横の列は、何段目かにゃ？",
+                    "choices": [
+                      "二段目",
+                      "八段目",
+                      "一段目"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "上から数えて2番目の列だから、二段目にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "highlights": [
+                        {
+                          "square": "1b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "2b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "9b",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/1p4p2/2P3P2/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d"
+                    ]
+                  ],
+                  "instruction": "歩で相手の駒を取るにゃ！",
+                  "explanation": "歩はまっすぐ前にいる駒を取れるにゃ。斜め前の歩は取れないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉を置くマスはどれかにゃ？",
+                    "choices": [
+                      "５九",
+                      "５一",
+                      "５七"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "自分の玉は、いちばん下の段のまん中、５九にゃ。５一は相手の玉の場所にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/3l5/9/9/2lL5/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h6e"
+                    ]
+                  ],
+                  "instruction": "香で相手の駒を取るにゃ！",
+                  "explanation": "香はまっすぐ前なら、遠くの香も取れるにゃ。横の香は取れないにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/4gs3/4P4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩で取れるのはどちらの駒かにゃ？",
+                    "choices": [
+                      "斜め前の駒",
+                      "どちらも取れる",
+                      "まっすぐ前の駒"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "歩は、まっすぐ前の駒だけ取れるにゃ。斜め前の駒は取れないにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/4gs3/4P4/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 3,
+                        "fileMax": 7,
+                        "rankMin": 3,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5f",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5e",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/1PPP5/2N6/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g8e"
+                    ],
+                    [
+                      "7g6e"
+                    ]
+                  ],
+                  "instruction": "前が味方の歩でふさがっているにゃ。それでも桂は動けるかな？桂を動かすにゃ！",
+                  "explanation": "桂は駒をとびこえられる、ただ1つの駒にゃ。前がふさがっていても、とんで進めるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "前に進む駒のまとめ",
               "problems": [
                 {
@@ -2651,6 +3224,234 @@
             },
             {
               "order": 4,
+              "title": "おさらい: 歩・香・桂",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「歩・香・桂」「将棋ってどんなゲーム？」「金・銀」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "歩・香・桂は前にだけ進む",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "歩と香はまっすぐ前",
+                          "text": "歩は1マス、香は何マスでも"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "桂は2つ前の左右へ",
+                          "text": "間の駒を飛びこえて跳べる"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "玉は8方向に1マス",
+                          "text": "まわりの8マスに1つずつ動ける"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "駒は全部で何種類かにゃ？",
+                    "choices": [
+                      "5種類",
+                      "8種類",
+                      "12種類"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "歩・香・桂・銀・金・角・飛車・玉の8種類にゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/7K1/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2g3f"
+                    ],
+                    [
+                      "2g2f"
+                    ],
+                    [
+                      "2g1f"
+                    ],
+                    [
+                      "2g3g"
+                    ],
+                    [
+                      "2g1g"
+                    ],
+                    [
+                      "2g3h"
+                    ],
+                    [
+                      "2g2h"
+                    ],
+                    [
+                      "2g1h"
+                    ]
+                  ],
+                  "instruction": "玉を動かしてみるにゃ！玉はまわりの8マスなら、どこへでも1マス動けるにゃ。",
+                  "explanation": "玉はどの方向にも1マス動けるにゃ。玉を取られたら負けだから、いちばん大事な駒にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っているマスに動ける駒はどれかにゃ？",
+                    "choices": [
+                      "歩",
+                      "金",
+                      "銀"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "まっすぐ前の1マスだけに動けるのは歩にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 3,
+                        "fileMax": 7,
+                        "rankMin": 3,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5d",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/2p1P4/9/2P6/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5e5d"
+                    ]
+                  ],
+                  "instruction": "相手の駒に取られない方の歩を、1マス進めるにゃ！",
+                  "explanation": "ほかの歩を進めると、すぐ前の相手の駒に取られてしまうにゃ。進む先を相手の駒がねらっていないか、確かめてから進むにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "香は、後ろに下がれるかにゃ？",
+                    "choices": [
+                      "1マスだけ下がれる",
+                      "下がれない",
+                      "何マスでも下がれる"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "香は前にしか進めないにゃ。だから、進む前によく考えるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/2l6/9/5p3/2P6/2L6/5L3 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4i4f"
+                    ]
+                  ],
+                  "instruction": "香で相手の駒を取るにゃ！取れるのはどっちの香かな？",
+                  "explanation": "香は味方の駒をとびこえられないにゃ。前に味方の歩がいる香は、その先の駒には届かないにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っているマスに動ける駒はどれかにゃ？",
+                    "choices": [
+                      "桂",
+                      "歩",
+                      "香"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "2つ前の右と左に跳べるのは桂にゃ。歩は前に1マス、香は前にまっすぐにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 3,
+                        "fileMax": 7,
+                        "rankMin": 3,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4c",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/9/5G3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4h"
+                    ]
+                  ],
+                  "instruction": "金を真後ろに1マス下げるにゃ！",
+                  "explanation": "金は真後ろに1マス下がれるにゃ。でも斜め後ろには下がれないにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "金・銀で両取り",
               "problems": [
                 {
@@ -3466,6 +4267,299 @@
             },
             {
               "order": 4,
+              "title": "おさらい: 金・銀",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「金・銀」「歩・香・桂」「飛車・角」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "金と銀は、似ているけどちがう",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "金は6方向",
+                          "text": "斜め後ろには行けない"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "銀は5方向",
+                          "text": "横と真後ろには行けない"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "歩と香はまっすぐ前",
+                          "text": "歩は1マス、香は何マスでも"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/6s2/9/9/9/6L2/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この香は、何マスに動けるかにゃ？",
+                    "choices": [
+                      "6マス",
+                      "3マス",
+                      "4マス"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "前の３六・３五・３四と、相手の銀がいる３三（取れる）の4マスにゃ。銀の先へは行けないにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6s2/9/9/9/6L2/9/9 b - 1",
+                      "range": {
+                        "fileMin": 2,
+                        "fileMax": 4,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "3g",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/3Gg4/2g6/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g5g"
+                    ]
+                  ],
+                  "instruction": "金で相手の駒を取るにゃ！",
+                  "explanation": "金は斜め後ろには行けないから、金は取れないにゃ。金なら取れるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/4G4/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "金が動けないのはどこかにゃ？",
+                    "choices": [
+                      "真後ろ",
+                      "横",
+                      "斜め後ろ"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "金は、斜め後ろにだけ行けないにゃ。玉のそばで守るのが得意な駒にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/4G4/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 3,
+                        "fileMax": 7,
+                        "rankMin": 3,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5f",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/3S5/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g7h"
+                    ]
+                  ],
+                  "instruction": "銀を左斜め後ろに1マス下げるにゃ！",
+                  "explanation": "銀は真後ろには下がれないけど、斜め後ろになら下がれるにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っているマスに動ける駒はどれかにゃ？",
+                    "choices": [
+                      "金",
+                      "銀",
+                      "玉"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "前と斜め4つに動けるのは銀にゃ。金は斜め後ろに行けず、玉はまわり全部に行けるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 3,
+                        "fileMax": 7,
+                        "rankMin": 3,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4f",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/3G5/2r6/3R2r2/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f3f"
+                    ]
+                  ],
+                  "instruction": "飛車で相手の駒を取るにゃ！",
+                  "explanation": "飛車は横にも、何マスでも動けるにゃ。だから遠くの飛車も取れるにゃ。斜めの飛車は取れないにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っているマスに動ける駒はどれかにゃ？",
+                    "choices": [
+                      "金",
+                      "銀",
+                      "玉"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "前・斜め前・横・真後ろに動けるのは金にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 3,
+                        "fileMax": 7,
+                        "rankMin": 3,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5f",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/p8/3P4p/P8/8P/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e6d"
+                    ]
+                  ],
+                  "instruction": "歩が3枚あるにゃ。相手の駒に取られない歩を、1マス進めるにゃ！",
+                  "explanation": "ほかの歩を進めると、すぐ前の相手の駒に取られてしまうにゃ。進む先を相手の駒がねらっていないか、確かめてから進むにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "駒の動きのまとめ",
               "problems": [
                 {
@@ -4962,6 +6056,170 @@
             },
             {
               "order": 4,
+              "title": "おさらい: 駒の動き",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「練習: 駒の動き」「飛車・角」「歩・香・桂」「取る・打つ」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "動ける駒を見つけて取る",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "取れる駒を探す",
+                          "text": "どの駒で取れるか、よく見る"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "強い方を取る",
+                          "text": "2つ取れるなら、得な方を選ぶ"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "飛車は縦横、角は斜め",
+                          "text": "どちらも何マスでも進める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "飛車が動けないのはどの向きかにゃ？",
+                    "choices": [
+                      "斜め",
+                      "横",
+                      "真後ろ"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "飛車は縦と横にまっすぐ進む駒にゃ。斜めには行けないにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/3n5/2l6/2N6/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g6e"
+                    ]
+                  ],
+                  "instruction": "桂で相手の駒を取るにゃ！",
+                  "explanation": "桂がとべる所にいる桂は取れるにゃ。すぐ前の香には、桂は行けないにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "取った相手の駒は、どうなるかにゃ？",
+                    "choices": [
+                      "自分の持ち駒になる",
+                      "盤から消える",
+                      "相手に返す"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "取った駒は自分の持ち駒になって、あとで盤に打って使えるにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/7g1/9/9/4sP1R1/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2g2d"
+                    ]
+                  ],
+                  "instruction": "飛車で相手の駒を取るにゃ！取れるのはどっちかな？",
+                  "explanation": "間に味方の歩がいると、飛車はその先へは進めないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒を打てないのはどんなマスかにゃ？",
+                    "choices": [
+                      "相手の陣地のマス",
+                      "駒があるマス",
+                      "玉のとなりのマス"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "持ち駒は、空いているマスにだけ打てるにゃ。駒がいるマスには打てないにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/1s7/9/1L1g5/3L5 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i6h"
+                    ]
+                  ],
+                  "instruction": "香で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
+                  "explanation": "銀より金の方が強い駒にゃ。取れる駒が選べるときは、強い方を取るのが得にゃ。駒の強さは、だいたい飛車・角・金・銀・桂・香・歩の順にゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "1回の手番で、持ち駒を打って、さらに盤の駒も動かせるかにゃ？",
+                    "choices": [
+                      "できない（どちらか1つ）",
+                      "できる"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "1回の手番でできるのは、駒を1つ動かすか、持ち駒を1つ打つか、どちらか1つにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/3r5/4S4/3S5/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f6e"
+                    ]
+                  ],
+                  "instruction": "銀が2枚あるにゃ。相手の駒を取れるのはどっちの銀かな？取るにゃ！",
+                  "explanation": "銀の動ける所をよく見るにゃ。もう1枚の銀からは、相手の駒のいるマスへは行けないにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "タダの駒を取る",
               "problems": [
                 {
@@ -6022,6 +7280,185 @@
             },
             {
               "order": 4,
+              "title": "おさらい: 取る・打つ",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「取る・打つ」「練習: 駒の動き」「飛車・角」「金・銀」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "取った駒は、自分の持ち駒になる",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "持ち駒を打つ",
+                          "text": "空いているマスに、表の向きで置く"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "取り返しに注意",
+                          "text": "取る前に、取り返されないか見る"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "取れる駒を探す",
+                          "text": "どの駒で取れるか、よく見る"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/4R4/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "まん中にいる飛車は、何マスに動けるかにゃ？",
+                    "choices": [
+                      "8マス",
+                      "16マス",
+                      "12マス"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "縦に8マス、横に8マスで、全部で16マスにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/4R4/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/8p/6lG1/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e3e"
+                    ]
+                  ],
+                  "instruction": "金で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
+                  "explanation": "歩より香の方が強い駒にゃ。取れる駒が選べるときは、強い方を取るのが得にゃ。駒の強さは、だいたい飛車・角・金・銀・桂・香・歩の順にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の駒を取れるのは、どんなときかにゃ？",
+                    "choices": [
+                      "となりにいれば、いつでも",
+                      "自分の駒が動けるマスにいるとき",
+                      "いつでも取れる"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "自分の駒が動けるマスにいる相手の駒だけ取れるにゃ。となりでも、動けない向きなら取れないにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/4s4/4N4/3N5/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h5f"
+                    ]
+                  ],
+                  "instruction": "桂が2枚あるにゃ。相手の駒を取れるのはどっちの桂かな？取るにゃ！",
+                  "explanation": "桂の動ける所をよく見るにゃ。もう1枚の桂からは、相手の駒のいるマスへは行けないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒を打つと、1手使うかにゃ？",
+                    "choices": [
+                      "1手使う",
+                      "使わない（もう1回指せる）"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "持ち駒を打つのも1手にゃ。打ったら相手の番になるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/3g5/4Gb3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g4g"
+                    ]
+                  ],
+                  "instruction": "取れる相手の駒が2つあるにゃ。強い方の駒を取るにゃ！",
+                  "explanation": "金より角の方が強い駒にゃ。強い駒を取ると、持ち駒にしてあとで使えるにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒を打てるのは、どんなマスかにゃ？",
+                    "choices": [
+                      "空いているマス",
+                      "相手の駒がいるマス",
+                      "自分の駒がいるマス"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "持ち駒は空いているマスに打つにゃ。相手の駒のマスに打って取ることはできないにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/1s7/9/9/9 b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "P*8g"
+                    ]
+                  ],
+                  "instruction": "持ち駒の歩を打って、相手の銀を取れるようにするにゃ！",
+                  "explanation": "歩は前に1マス進めるから、銀のすぐ下に打てば、次に銀を取れるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "成らないこともできる",
               "problems": [
                 {
@@ -6187,7 +7624,7 @@
               ]
             },
             {
-              "order": 5,
+              "order": 6,
               "title": "成って攻める",
               "problems": [
                 {
@@ -6929,6 +8366,266 @@
             },
             {
               "order": 4,
+              "title": "おさらい: 成る・成らない",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「成る・成らない」「取る・打つ」「飛車・角」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "敵陣で成ると、駒が強くなる",
+                      "items": [
+                        {
+                          "icon": "star",
+                          "title": "敵陣で成れる",
+                          "text": "相手側の3段で、駒を裏返す"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "と金は金の動き",
+                          "text": "成香・成桂・成銀も金と同じ"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "持ち駒を打つ",
+                          "text": "空いているマスに、表の向きで置く"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "駒を取る前に、何を見るかにゃ？",
+                    "choices": [
+                      "相手の持ち駒の数",
+                      "盤のまん中が空いているか",
+                      "取り返されないか"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "取ったあとに取り返されないかを見るにゃ。取り返されると、自分の駒も減るにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/7G1/7R1/9/9/9/7g1 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e2i"
+                    ]
+                  ],
+                  "instruction": "飛車で相手の駒を取るにゃ！",
+                  "explanation": "飛車は後ろにも、何マスでも下がれるにゃ。だから後ろの金も取れるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "敵陣は、どの段かにゃ？",
+                    "choices": [
+                      "一〜三段目",
+                      "一〜二段目",
+                      "一〜四段目"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "相手側の3段、一〜三段目が敵陣にゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/g8/g8/1G7/1g7/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8f8g"
+                    ]
+                  ],
+                  "instruction": "相手の金が2つあるにゃ。取り返されない方の金を、金で取るにゃ！",
+                  "explanation": "もう1つの金を取ると、相手の金に取り返されてしまうにゃ。取ったあとに取られない方を選ぶにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "と金の動きは、どの駒と同じかにゃ？",
+                    "choices": [
+                      "銀",
+                      "金",
+                      "歩"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "と金は金と同じ動きにゃ。歩のときは前にしか行けなかったけど、横や後ろにも動けるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/2r6/9/9/2R6/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7f7c+"
+                    ]
+                  ],
+                  "instruction": "飛車で相手の飛車を取って、成るにゃ！",
+                  "explanation": "飛車は成ると「龍」になるにゃ。飛車の動きに加えて、斜めにも1マス動けるようになる、とても強い駒にゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光っているマスに動ける駒はどれかにゃ？",
+                    "choices": [
+                      "龍",
+                      "飛車",
+                      "馬"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "縦と横に何マスでも、それに斜め1マスにも動けるのは龍にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "9e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "2e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "1e",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/4+P4/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5d5e"
+                    ]
+                  ],
+                  "instruction": "と金を真後ろに1マス下げるにゃ！",
+                  "explanation": "と金は金と同じ動きにゃ。歩のときは後ろに下がれなかったけど、成ると真後ろにも下がれるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
               "title": "王手と王手放置",
               "problems": [
                 {
@@ -7140,7 +8837,7 @@
               ]
             },
             {
-              "order": 5,
+              "order": 6,
               "title": "反則のまとめ",
               "problems": [
                 {

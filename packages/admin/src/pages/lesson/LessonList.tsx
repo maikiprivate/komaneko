@@ -4,6 +4,7 @@
  * コース → セクション → レッスン のネスト型テーブル
  */
 
+import { type LessonKind, normalizeLessonKind } from '@komaneko/shared'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -49,6 +50,7 @@ interface UiLesson {
   id: string
   order: number
   title: string
+  kind: LessonKind
   problems: UiProblem[]
 }
 
@@ -80,6 +82,7 @@ function toUiLesson(apiLesson: ApiLesson): UiLesson {
     id: apiLesson.id,
     order: apiLesson.order,
     title: apiLesson.title,
+    kind: normalizeLessonKind(apiLesson.kind),
     // 問題は一覧では表示しないため簡易変換
     problems: apiLesson.problems.map((p) => ({
       id: p.id,
@@ -157,7 +160,7 @@ type DialogState =
   | { type: 'addSection'; courseId: string; courseName: string }
   | { type: 'editSection'; sectionId: string; title: string; courseName: string }
   | { type: 'addLesson'; sectionId: string; sectionName: string }
-  | { type: 'editLesson'; lessonId: string; title: string; sectionName: string }
+  | { type: 'editLesson'; lessonId: string; title: string; sectionName: string; kind: LessonKind }
 
 // =============================================================================
 // メインコンポーネント
@@ -216,12 +219,12 @@ export function LessonList() {
   }
 
   // レッスン追加
-  const handleAddLesson = async (data: { title: string }) => {
+  const handleAddLesson = async (data: { title: string; review?: boolean }) => {
     if (dialog.type !== 'addLesson') return
     const { sectionId } = dialog
 
     try {
-      await createLesson({ title: data.title, sectionId })
+      await createLesson({ title: data.title, kind: data.review ? 'review' : 'normal', sectionId })
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
@@ -262,12 +265,12 @@ export function LessonList() {
   }
 
   // レッスン編集
-  const handleEditLesson = async (data: { title: string }) => {
+  const handleEditLesson = async (data: { title: string; review?: boolean }) => {
     if (dialog.type !== 'editLesson') return
     const { lessonId } = dialog
 
     try {
-      await updateLesson(lessonId, data)
+      await updateLesson(lessonId, { title: data.title, kind: data.review ? 'review' : 'normal' })
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
@@ -472,8 +475,8 @@ export function LessonList() {
             onEditSection={(sectionId, title, courseName) =>
               setDialog({ type: 'editSection', sectionId, title, courseName })
             }
-            onEditLesson={(lessonId, title, sectionName) =>
-              setDialog({ type: 'editLesson', lessonId, title, sectionName })
+            onEditLesson={(lessonId, title, sectionName, kind) =>
+              setDialog({ type: 'editLesson', lessonId, title, sectionName, kind })
             }
             onAddSection={(courseId, courseName) =>
               setDialog({ type: 'addSection', courseId, courseName })
@@ -562,6 +565,7 @@ export function LessonList() {
           parentName={dialog.sectionName}
           inputLabel="レッスン名"
           placeholder="例: 歩の動き方"
+          reviewOption={{ initial: false }}
           onSubmit={handleAddLesson}
           onCancel={() => setDialog({ type: 'none' })}
         />
@@ -574,6 +578,7 @@ export function LessonList() {
           inputLabel="レッスン名"
           placeholder="例: 歩の動き方"
           initialValue={dialog.title}
+          reviewOption={{ initial: dialog.kind === 'review' }}
           onSubmit={handleEditLesson}
           onCancel={() => setDialog({ type: 'none' })}
         />

@@ -2,6 +2,7 @@
  * コース行コンポーネント
  */
 
+import type { LessonKind } from '@komaneko/shared'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Course, CourseStatus } from '../../mocks/lessonData'
@@ -14,7 +15,7 @@ interface CourseRowProps {
   total: number
   onEditCourse: (courseId: string, title: string, description: string, status: CourseStatus) => void
   onEditSection: (sectionId: string, title: string, courseName: string) => void
-  onEditLesson: (lessonId: string, title: string, sectionName: string) => void
+  onEditLesson: (lessonId: string, title: string, sectionName: string, kind: LessonKind) => void
   onAddSection: (courseId: string, courseName: string) => void
   onAddLesson: (sectionId: string, sectionName: string) => void
   onDeleteLesson: (lessonId: string) => void

@@ -271,6 +271,7 @@ users ─────┬──── sessions（匿名対応）
 - **詰将棋の問題選び・インポート**（`feature/tsumeshogi-import`）: 元データ（実戦の終盤の局面）をソルバーで確かめ、簡単な順に選んで `packages/api/scripts/tsumeshogi/output/selected/` に出し、`pnpm import:tsumeshogi` で DB に追加する。詳細 `docs/designs/tsumeshogi-import.md`
 - **レッスンの復習モード**: 間違えた問題だけを解き直す（API記録はスキップ）
 - **今日の1問**（`feature/daily-problem`）: ホームの週間カード（連続記録）の一番下の段から、日本時間の0時に入れ替わる詰将棋（1・3手）を1日1回解く。ハートなし、正解ならストリークに数える。`GET /api/daily/today`、`POST /api/daily/record`。詳細 `docs/designs/daily-problem.md`
+- **おさらい（復習）レッスン**（`feature/review-lessons`）: レッスンに種類 `kind`（normal / review）。解説ユニットの3レッスン目のあとに全員共通のおさらいを1つ入れ、ハートを使わない。最初に要点スライド「ここまでのおさらい」を1枚、そのあと問題8問（クイズと盤の問題がだいたい半々）。出どころは約6割が1つ前のユニット、約3割が2〜3つ前、約1割がそれより前。盤の問題は同じ型で局面を作り直す。生成は `packages/admin/scripts/lesson-autogen/review.ts` の `withReviewLessons`（使い方は同じフォルダの README）。第1章「駒とルール」に7つ。詳細 `docs/designs/lesson-review.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能
 

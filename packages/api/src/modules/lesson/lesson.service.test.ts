@@ -39,6 +39,7 @@ describe('LessonService', () => {
             id: 'lesson-1',
             order: 1,
             title: '歩を前に進める',
+            kind: 'normal',
             sectionId: 'section-1',
             createdAt: mockDate,
             updatedAt: mockDate,
@@ -69,6 +70,7 @@ describe('LessonService', () => {
     id: 'lesson-1',
     order: 1,
     title: '歩を前に進める',
+    kind: 'normal',
     sectionId: 'section-1',
     createdAt: mockDate,
     updatedAt: mockDate,
@@ -216,6 +218,13 @@ describe('LessonService', () => {
     it('説明とクイズだけのレッスンはハートを使わない', async () => {
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(
         createMockLesson({ problems: [slide, { ...slide, id: 'quiz-1', type: 'quiz' }] }),
+      )
+      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
+    })
+
+    it('おさらいのレッスンは、指す問題があってもハートを使わない', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(
+        createMockLesson({ kind: 'review', problems: [slide, ...createMockLesson().problems] }),
       )
       await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
     })

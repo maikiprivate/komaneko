@@ -4,7 +4,7 @@
  * Course → Section → Lesson → Problem のCRUD操作
  */
 
-import type { LessonStepContent, LessonStepType, MoveTreeData } from '@komaneko/shared'
+import type { LessonKind, LessonStepContent, LessonStepType, MoveTreeData } from '@komaneko/shared'
 
 import { apiRequest } from './client'
 
@@ -38,6 +38,8 @@ export interface ApiLesson {
   id: string
   order: number
   title: string
+  /** レッスンの種類（normal / review = おさらい。ハートを使わない） */
+  kind: LessonKind
   sectionId: string
   problems: ApiProblem[]
   createdAt: string
@@ -94,11 +96,13 @@ export interface UpdateSectionInput {
 
 export interface CreateLessonInput {
   title: string
+  kind?: LessonKind
   sectionId: string
 }
 
 export interface UpdateLessonInput {
   title?: string
+  kind?: LessonKind
 }
 
 export interface CreateProblemInput {

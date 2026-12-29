@@ -7,6 +7,7 @@
 import {
   type LessonStepContent,
   type MoveTreeData,
+  normalizeLessonKind,
   normalizeLessonStepType,
 } from '@komaneko/shared'
 import { Prisma } from '@prisma/client'
@@ -203,6 +204,7 @@ export class BackupService {
           lessons: section.lessons.map((lesson) => ({
             order: lesson.order,
             title: lesson.title,
+            kind: normalizeLessonKind(lesson.kind),
             problems: lesson.problems.map((problem) => ({
               order: problem.order,
               sfen: problem.sfen,
@@ -317,6 +319,7 @@ export class BackupService {
         lessons: section.lessons.map((lesson) => ({
           order: lesson.order,
           title: lesson.title,
+          kind: lesson.kind,
           problems: lesson.problems.map((problem) => ({
             order: problem.order,
             sfen: problem.sfen,
