@@ -53,7 +53,7 @@ import type { ProblemAttemptData } from './learning-record.repository.js'
 export interface RecordCompletionOptions {
   consumeHeart: boolean
   heartAmount?: number
-  contentType?: 'tsumeshogi' | 'lesson'
+  contentType?: 'tsumeshogi' | 'lesson' | 'daily'
   contentId?: string
   isCorrect?: boolean
   /** レッスン用: 問題ごとの詳細 */
@@ -110,6 +110,17 @@ export class LearningService {
           userId,
           {
             tsumeshogiId: options.contentId,
+            isCorrect,
+            completedDate,
+          },
+          tx,
+        )
+      } else if (options.contentType === 'daily' && options.contentId) {
+        // 今日の1問（詰将棋と同じく、正解のときだけ completedDate を入れてストリークに数える）
+        await this.learningRecordRepository.createWithDailyProblem(
+          userId,
+          {
+            dailyProblemId: options.contentId,
             isCorrect,
             completedDate,
           },

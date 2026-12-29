@@ -123,6 +123,10 @@ function RootLayoutNav() {
           options={{ ...stackHeaderOptions, headerShown: true, title: '詰将棋' }}
         />
         <Stack.Screen
+          name="daily/index"
+          options={{ ...stackHeaderOptions, headerShown: true, title: '今日の1問' }}
+        />
+        <Stack.Screen
           name="vs-cpu/index"
           options={{ ...stackHeaderOptions, headerShown: true, title: '駒猫と対局' }}
         />

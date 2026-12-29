@@ -23,6 +23,9 @@ export type ApiErrorCode =
   | 'MISSING_REQUIRED_FIELD'
   | 'USER_NOT_FOUND'
   | 'NO_HEARTS_LEFT'
+  | 'DAILY_PROBLEM_NOT_FOUND'
+  | 'DAILY_PROBLEM_UNAVAILABLE'
+  | 'DAILY_PROBLEM_EXPIRED'
   | 'INTERNAL_ERROR'
   | 'DATABASE_ERROR'
   | 'NETWORK_ERROR'
@@ -216,6 +219,9 @@ export function getErrorMessage(code: ApiErrorCode): string {
     MISSING_REQUIRED_FIELD: '必須項目が入力されていません',
     USER_NOT_FOUND: 'ユーザーが見つかりません',
     NO_HEARTS_LEFT: 'ハートが足りません',
+    DAILY_PROBLEM_NOT_FOUND: '今日の1問が見つかりません',
+    DAILY_PROBLEM_UNAVAILABLE: '今日の1問を用意できませんでした',
+    DAILY_PROBLEM_EXPIRED: 'この問題の受付は終わりました',
     INTERNAL_ERROR: 'サーバーエラーが発生しました',
     DATABASE_ERROR: 'サーバーエラーが発生しました',
     NETWORK_ERROR: 'ネットワークに接続できません',

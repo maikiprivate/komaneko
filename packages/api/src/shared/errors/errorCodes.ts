@@ -26,10 +26,15 @@ export const ErrorCodes = {
   COURSE_NOT_FOUND: { status: 404, message: 'コースが見つかりません' },
   SECTION_NOT_FOUND: { status: 404, message: 'セクションが見つかりません' },
   PROBLEM_NOT_FOUND: { status: 404, message: '問題が見つかりません' },
+  DAILY_PROBLEM_NOT_FOUND: { status: 404, message: '今日の1問が見つかりません' },
+  DAILY_PROBLEM_UNAVAILABLE: { status: 404, message: '今日の1問を用意できませんでした' },
   BACKUP_FILE_NOT_FOUND: { status: 404, message: 'バックアップファイルが見つかりません' },
 
   // ========== バックアップ ==========
   INVALID_BACKUP_FILE: { status: 400, message: 'バックアップファイルの形式が不正です' },
+
+  // ========== 今日の1問 ==========
+  DAILY_PROBLEM_EXPIRED: { status: 400, message: 'この問題の受付は終わりました' },
 
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },

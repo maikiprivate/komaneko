@@ -20,7 +20,9 @@ import {
   logoutApi,
   registerApi,
 } from '../api/auth'
+import { clearDailyCache } from '../daily/dailyCache'
 import { clearLocalData } from '../storage/localData'
+import { resetStreakData } from '../streak/streakStorage'
 import { clearToken, getToken, saveToken } from './tokenStorage'
 import {
   setAuthState,
@@ -100,8 +102,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const login = async (email: string, password: string): Promise<void> => {
     const result = await loginApi(email, password)
 
-    // トークンを保存
+    // トークンを保存（前の人の今日の1問の結果と連続記録を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
+    clearDailyCache()
+    await resetStreakData()
 
     // 認証状態を更新
     const newState: AuthState = {
@@ -117,8 +121,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const signup = async (params: SignupParams): Promise<void> => {
     const result = await registerApi(params.email, params.password, params.username)
 
-    // トークンを保存
+    // トークンを保存（前の人の今日の1問の結果と連続記録を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
+    clearDailyCache()
+    await resetStreakData()
 
     // 認証状態を更新
     const newState: AuthState = {
@@ -139,7 +145,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       console.error('[AuthContext] Logout API failed:', error)
     }
 
-    // トークンと認証状態をクリア
+    // トークンと認証状態をクリア（今日の1問と連続記録のキャッシュも消す）
+    clearDailyCache()
+    await resetStreakData()
     await clearToken()
     await clearAuthState()
     setAuthStateLocal({ isAuthenticated: false })
@@ -152,6 +160,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await clearToken()
     await clearAuthState()
     await clearLocalData()
+    clearDailyCache()
     setAuthStateLocal({ isAuthenticated: false })
   }
 
