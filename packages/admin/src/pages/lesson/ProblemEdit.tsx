@@ -14,8 +14,8 @@ import {
   validateLessonStepContent,
 } from '@komaneko/shared'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   type ApiCourse,
   type ApiProblem,
@@ -180,6 +180,9 @@ import {
 
 export function ProblemEdit() {
   const { lessonId } = useParams<{ lessonId: string }>()
+  // ?step=3 で3番目のステップを開く（「駒塾の中身」ページから）
+  const [searchParams] = useSearchParams()
+  const initialStepRef = useRef(Number(searchParams.get('step')))
 
   // データ取得状態
   const [lessonData, setLessonData] = useState<LessonData | null>(null)
@@ -209,6 +212,10 @@ export function ProblemEdit() {
         if (result) {
           setLessonData(result.lessonData)
           setProblems(result.problems)
+          const initialStep = initialStepRef.current
+          if (Number.isInteger(initialStep) && initialStep >= 1 && result.problems.length > 0) {
+            setSelectedIndex(Math.min(initialStep, result.problems.length) - 1)
+          }
         } else {
           setError('レッスンが見つかりません')
         }

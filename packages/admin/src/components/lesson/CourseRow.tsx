@@ -3,6 +3,7 @@
  */
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Course, CourseStatus } from '../../mocks/lessonData'
 import { ActionButton, ChevronIcon, OrderButtons, StatusBadge } from '../common'
 import { SectionRow } from './SectionRow'
@@ -80,6 +81,13 @@ export function CourseRow({
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <Link
+            to={`/lessons/overview?course=${course.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-primary hover:bg-slate-100 rounded-md transition-colors"
+          >
+            中身を見る
+          </Link>
           <ActionButton
             onClick={(e) => {
               e.stopPropagation()
