@@ -358,7 +358,7 @@ describe('型の不採用条件', () => {
 
   it('囲い: 2手のはずが1手で完成してしまう局面は不採用', () => {
     const lesson = advancedCourse.sections[1].lessons[0] // 美濃囲い
-    const two = lesson.patterns[1]
+    const two = (lesson.patterns ?? [])[1]
     // 金だけが６九にいる（1手で完成する）
     const ctx = buildContext(
       parseSfenPlacements('lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR2SK1/LN1G1G1NL b - 1'),
