@@ -2,6 +2,7 @@
  * セクション行コンポーネント
  */
 
+import type { LessonKind } from '@komaneko/shared'
 import { useState } from 'react'
 import type { Section } from '../../mocks/lessonData'
 import { ActionButton, ChevronIcon, OrderButtons } from '../common'
@@ -13,7 +14,7 @@ interface SectionRowProps {
   index: number
   total: number
   onEditSection: (sectionId: string, title: string, courseName: string) => void
-  onEditLesson: (lessonId: string, title: string, sectionName: string) => void
+  onEditLesson: (lessonId: string, title: string, sectionName: string, kind: LessonKind) => void
   onAddLesson: (sectionId: string, sectionName: string) => void
   onDeleteLesson: (lessonId: string) => void
   onDeleteSection: (sectionId: string, sectionName: string, lessonCount: number) => void

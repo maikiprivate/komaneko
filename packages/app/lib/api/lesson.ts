@@ -2,7 +2,7 @@
  * レッスンAPI関数
  */
 
-import type { LessonStepType } from '@komaneko/shared'
+import type { LessonKind, LessonStepType } from '@komaneko/shared'
 
 import { apiRequest } from './client'
 
@@ -14,6 +14,11 @@ import { apiRequest } from './client'
 export interface LessonSummary {
   id: string
   title: string
+  /**
+   * レッスンの種類（古いサーバーは返さない＝normal）。review は「おさらい」でハートを使わない。
+   * 知らない値が来たら normal として扱う（normalizeLessonKind）
+   */
+  kind?: LessonKind | string
   /** ステップ（指す問題・説明・クイズ）の数 */
   problemCount: number
   /** 種類ごとの数（古いサーバーは返さない） */
@@ -72,6 +77,10 @@ export interface ProblemData {
 export interface LessonData {
   id: string
   title: string
+  /** レッスンの種類（古いサーバーは返さない＝normal） */
+  kind?: LessonKind | string
+  /** ハートを使うか（古いサーバーは返さない＝ステップと種類から決める） */
+  usesHearts?: boolean
   sectionId: string
   problems: ProblemData[]
 }

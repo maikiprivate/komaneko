@@ -325,6 +325,11 @@ export function LessonOverview() {
                               {si + 1}-{li + 1}
                             </span>
                             {lesson.title}
+                            {lesson.kind === 'review' && (
+                              <span className="ml-1" style={{ color: koma.orangeText }}>
+                                ↻
+                              </span>
+                            )}
                           </button>
                         </li>
                       )
@@ -383,7 +388,7 @@ export function LessonOverview() {
                 )}
                 <div className="space-y-6">
                   {section.lessons.map((lesson, li) => {
-                    const summary = summarizeLesson(lesson.problems)
+                    const summary = summarizeLesson(lesson.problems, lesson.kind)
                     return (
                       <div
                         key={lesson.id}
@@ -403,6 +408,18 @@ export function LessonOverview() {
                             {si + 1}-{li + 1}
                           </span>
                           <h3 className="text-[17px] font-extrabold">{lesson.title}</h3>
+                          {lesson.kind === 'review' && (
+                            <span
+                              className="rounded-full px-2.5 py-0.5 text-[11.5px] font-extrabold"
+                              style={{
+                                background: koma.orangeSoft,
+                                color: koma.orangeText,
+                                printColorAdjust: 'exact',
+                              }}
+                            >
+                              おさらい
+                            </span>
+                          )}
                           <span
                             className="text-[11.5px] font-bold tabular-nums"
                             style={{ color: koma.inkMute }}

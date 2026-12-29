@@ -33,6 +33,7 @@ import {
 } from './board'
 import { checkSingle } from './material'
 import { isAllowedPiece, piecesIn, withPieces } from './pieces'
+import type { ReviewInfo, ReviewSource } from './review'
 import type { Rng } from './rng'
 
 /** moveTree の1手（SFEN の文字列か { move, instruction }。相手の手番には "pass" も書ける） */
@@ -334,6 +335,8 @@ export interface LessonFullExport {
       lessons: {
         order: number
         title: string
+        /** おさらいのレッスンだけ書く（省略 = normal） */
+        kind?: 'review'
         problems: {
           order: number
           sfen: string
@@ -424,6 +427,13 @@ export interface CourseSpec {
        * 指す問題はこの順で作る（乱数の使い方は patterns に並べたときと同じ）
        */
       steps?: LessonStepSpec[]
+      /**
+       * おさらい（復習）のレッスン。ハートを使わない。withReviewLessons（review.ts）が作る。
+       * 指す問題は元の問題と同じ型で局面を作り直す（コースのほかのレッスンと同じ局面は出さない）
+       */
+      kind?: 'review'
+      /** おさらいのステップの出どころと、ステップごとの置いてよい駒（kind = review のとき） */
+      review?: ReviewInfo
     }[]
   }[]
 }
@@ -489,53 +499,87 @@ export interface GeneratedLesson {
   problems: GeneratedProblem[]
   /** ステップの並び（lecture・problems の何番目か） */
   order: { kind: 'lecture' | 'move'; index: number }[]
+  /** おさらいのレッスン */
+  kind?: 'review'
+  /** おさらいのステップの出どころ（order と同じ順） */
+  sources?: ReviewSource[]
 }
 
-/** コース定義から、複数レッスンをまとめた lessonFullExport を作る */
+/**
+ * コース定義から、複数レッスンをまとめた lessonFullExport を作る
+ *
+ * おさらいのレッスン（kind = review）は、ほかのレッスンをすべて作ってから、続きの乱数で作る。
+ * そのため、おさらいを足しても、ほかのレッスンの問題は変わらない。
+ * おさらいの指す問題は、コースのほかのレッスンで出た局面を避ける（同じ問題の丸写しにしない）。
+ */
 export function generateCourse(
   spec: CourseSpec,
   rng: Rng,
   exportedAt: string,
 ): { data: LessonFullExport; lessons: GeneratedLesson[] } {
-  const lessons: GeneratedLesson[] = []
+  type SpecLesson = CourseSpec['sections'][number]['lessons'][number]
+  const flat = spec.sections.flatMap((section) =>
+    section.lessons.map((lesson) => ({ section, lesson })),
+  )
+  const courseSfens = new Set<string>()
+
+  const build = ({ section, lesson }: { section: { title: string }; lesson: SpecLesson }) => {
+    const steps = lessonSteps(lesson)
+    const isReview = lesson.kind === 'review'
+    if (isReview && lesson.review && lesson.review.sources.length !== steps.length) {
+      throw new Error(`${lesson.title}: review.sources と steps の数が合わない`)
+    }
+    const used = new Set<string>(isReview ? courseSfens : [])
+    const problems: GeneratedProblem[] = []
+    for (const [i, step] of steps.entries()) {
+      if (isLectureStep(step)) continue
+      const pieces = isReview && lesson.review ? lesson.review.pieces[i] : lesson.pieces
+      const p = withPieces(pieces, () => generateProblem(step, rng, used))
+      used.add(p.sfen)
+      used.add(p.signature)
+      problems.push(p)
+    }
+    if (!isReview) for (const p of problems) courseSfens.add(p.sfen)
+    // 並び（座学の何番目か・指す問題の何番目か）
+    let nl = 0
+    let np = 0
+    const order = steps.map((s) =>
+      isLectureStep(s)
+        ? { kind: 'lecture' as const, index: nl++ }
+        : { kind: 'move' as const, index: np++ },
+    )
+    const generated: GeneratedLesson = {
+      sectionTitle: section.title,
+      lessonTitle: lesson.title,
+      patterns: steps.filter((s): s is Pattern => !isLectureStep(s)),
+      lecture: steps.filter(isLectureStep),
+      problems,
+      order,
+      ...(isReview && { kind: 'review' as const }),
+      ...(isReview && lesson.review && { sources: lesson.review.sources }),
+    }
+    return generated
+  }
+
+  // ふつうのレッスン → おさらいのレッスン の順に作る
+  const built = new Map<number, GeneratedLesson>()
+  for (const [i, x] of flat.entries()) if (x.lesson.kind !== 'review') built.set(i, build(x))
+  for (const [i, x] of flat.entries()) if (x.lesson.kind === 'review') built.set(i, build(x))
+  const lessons = flat.map((_, i) => built.get(i) as GeneratedLesson)
+
+  let k = 0
   const sections = spec.sections.map((section, si) => ({
     order: si + 1,
     title: section.title,
     lessons: section.lessons.map((lesson, li) => {
-      const steps = lessonSteps(lesson)
-      const patterns = steps.filter((s): s is Pattern => !isLectureStep(s))
-      const lecture = steps.filter(isLectureStep)
-      const used = new Set<string>()
-      const problems = withPieces(lesson.pieces, () =>
-        patterns.map((pattern) => {
-          const p = generateProblem(pattern, rng, used)
-          used.add(p.sfen)
-          used.add(p.signature)
-          return p
-        }),
-      )
-      // 並び（座学の何番目か・指す問題の何番目か）
-      let nl = 0
-      let np = 0
-      const order = steps.map((s) =>
-        isLectureStep(s)
-          ? { kind: 'lecture' as const, index: nl++ }
-          : { kind: 'move' as const, index: np++ },
-      )
-      lessons.push({
-        sectionTitle: section.title,
-        lessonTitle: lesson.title,
-        patterns,
-        lecture,
-        problems,
-        order,
-      })
+      const g = lessons[k++]
       return {
         order: li + 1,
         title: lesson.title,
-        problems: order.map((o, i) => {
-          if (o.kind === 'lecture') return lectureToExport(lecture[o.index], i + 1)
-          const p = problems[o.index]
+        ...(lesson.kind === 'review' && { kind: 'review' as const }),
+        problems: g.order.map((o, i) => {
+          if (o.kind === 'lecture') return lectureToExport(g.lecture[o.index], i + 1)
+          const p = g.problems[o.index]
           return {
             order: i + 1,
             sfen: p.sfen,
