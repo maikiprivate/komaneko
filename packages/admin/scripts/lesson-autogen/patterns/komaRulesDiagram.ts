@@ -168,6 +168,34 @@ export type LectureFact =
   | { kind: 'check'; side: Player; inCheck: boolean }
   /** 「どこに置く？」: 選択肢 i はマス squares[i]。答えのマスにだけ、自分の piece がある */
   | { kind: 'piece-at'; piece: PieceType; squares: string[] }
+  // ---- ここから第2章「王手と詰み」（outeTsumiLecture.ts）で使う ----
+  /** 図の局面で、相手（後手）の玉が詰んでいる（いない）。クイズなら「詰んでいる」の選択肢が答えと合う */
+  | { kind: 'mate'; mated: boolean }
+  /** 図の局面で、自分（先手）の手 move（SFEN の手）は指せて、指すと相手の玉が詰む */
+  | { kind: 'mate-move'; move: string }
+  /** 「どれで詰む？」: 選択肢 i は手 moves[i]（指せる手）。答えの手だけ相手の玉が詰む。選択肢に行き先のマスの名前がある */
+  | { kind: 'mate-choice'; moves: string[] }
+  /** 図の局面で、自分の玉は王手されていて、手 move は指せて、かわし方は how */
+  | { kind: 'evasion'; move: string; how: Evasion }
+  /** 図の局面で、自分の玉は王手されていて、できるかわし方はちょうど available */
+  | { kind: 'evasion-set'; available: Evasion[] }
+  /** 「どうかわす？」: 選択肢 i はかわし方 kinds[i]。答えのかわし方だけができる */
+  | { kind: 'evasion-kinds'; kinds: Evasion[] }
+  /** 淡く光ったマスが、濃く光った from の玉が（王手をかわして）逃げられるマスとちょうど同じ */
+  | { kind: 'escapes'; from: string }
+  /** 「どのマス？」: 選択肢 i はマス squares[i]。from の玉がそこへ逃げられるか（指せるか）が legal と同じなのは答えだけ */
+  | { kind: 'escape-choice'; from: string; squares: string[]; legal: boolean }
+  /** 淡く光ったマスが、持ち駒 piece を打てる（王手を防げる）マスとちょうど同じ */
+  | { kind: 'block-drops'; piece: PieceType }
+  /** 「どれ？」: 選択肢 i は手 moves[i]。答えの手だけ指せる。選択肢に動かす駒の名前がある */
+  | { kind: 'legal-choice'; moves: string[] }
+  /** 持ち駒の歩を to に打つと打ち歩詰め（詰むが、打てない）。クイズなら答えが「打てない」で始まる */
+  | { kind: 'uchifuzume'; to: string }
+  /** from → to の手の棋譜（「７六歩」）。図に矢印があり、説明なら本文に、クイズなら答えの選択肢に書いてある */
+  | { kind: 'kifu'; from: string; to: string }
+
+/** 王手のかわし方（逃げる・取る・合駒） */
+export type Evasion = 'nige' | 'toru' | 'aigoma'
 
 /** 座学の1ステップ（テスト用の事実つき） */
 export type FactStep = LectureStep & { fact?: LectureFact }
