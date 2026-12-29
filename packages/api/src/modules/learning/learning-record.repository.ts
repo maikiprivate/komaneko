@@ -46,6 +46,21 @@ export interface LearningRecordRepository {
   ): Promise<LearningRecord>
 
   /**
+   * 今日の1問の学習記録を作成（LearningRecord + DailyProblemRecord）
+   *
+   * 同じ人が同じ日の問題をもう一度送ると、DailyProblemRecord の一意制約（P2002）で失敗する
+   */
+  createWithDailyProblem(
+    userId: string,
+    data: {
+      dailyProblemId: string
+      isCorrect: boolean
+      completedDate: string | null // 正解時のみ設定（YYYY-MM-DD）
+    },
+    tx?: PrismaClientOrTx,
+  ): Promise<LearningRecord>
+
+  /**
    * 完了日リスト取得（過去N日間、ストリーク・カレンダー用）
    * 重複排除済みのユニークな日付リストを返す
    */
@@ -123,6 +138,33 @@ export function createLearningRecordRepository(prisma: PrismaClient): LearningRe
                   usedSolution: p.usedSolution,
                 })),
               },
+            },
+          },
+        },
+      })
+    },
+
+    async createWithDailyProblem(
+      userId: string,
+      data: {
+        dailyProblemId: string
+        isCorrect: boolean
+        completedDate: string | null
+      },
+      tx?: PrismaClientOrTx,
+    ): Promise<LearningRecord> {
+      const client = tx ?? prisma
+      return client.learningRecord.create({
+        data: {
+          userId,
+          contentType: 'daily',
+          isCompleted: data.isCorrect,
+          completedDate: data.completedDate,
+          dailyProblemRecord: {
+            create: {
+              userId,
+              dailyProblemId: data.dailyProblemId,
+              isCorrect: data.isCorrect,
             },
           },
         },

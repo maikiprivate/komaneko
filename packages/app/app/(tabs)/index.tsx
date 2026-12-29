@@ -1,7 +1,7 @@
 /**
  * ホーム画面
  *
- * 上から: ヘッダー（ロゴ・連続日数・体力・設定）/ 駒猫と吹き出し /
+ * 上から: ヘッダー（ロゴ・連続日数・体力・設定）/ 駒猫と吹き出し / 今日の1問 /
  * 「つづきから」カード（主ボタンはこの画面でこれだけ）/ 週間カード / 詰将棋への行 / 駒猫と対局への行
  */
 
@@ -24,6 +24,8 @@ import {
 } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { radius, spacing, typography } from '@/constants/Theme'
+import { type DailyCardState, getDailyCardState } from '@/lib/daily/dailyState'
+import { useDailyProblem } from '@/lib/daily/useDailyProblem'
 import { type DialogueCategory, useDialogueWithPriority } from '@/lib/dialogue'
 import { formatRecoveryTime } from '@/lib/hearts/heartsUtils'
 import { useHearts } from '@/lib/hearts/useHearts'
@@ -48,6 +50,11 @@ export default function HomeScreen() {
   const streakInfo = useWeeklyStreak()
   const continueLesson = useContinueLesson()
   const tsumeshogi = useTsumeshogiSummary(HOME_TSUMESHOGI_MOVE_COUNT)
+  const daily = useDailyProblem()
+  const dailyCard = getDailyCardState(daily.problem, {
+    isLoading: daily.isLoading,
+    hasError: daily.hasError,
+  })
 
   // 駒猫セリフ（コンテキストに応じて選択）
   const dialogueContext = useMemo(
@@ -97,6 +104,9 @@ export default function HomeScreen() {
           <SpeechBubble style={styles.bubble}>{komanekoMessage}</SpeechBubble>
         </View>
 
+        {/* 今日の1問（日本時間の0時に入れ替わる） */}
+        <DailyCard state={dailyCard} onRetry={daily.reload} />
+
         {/* つづきから */}
         <ContinueCard state={continueLesson} />
 
@@ -115,7 +125,7 @@ export default function HomeScreen() {
           />
         </Card>
 
-        {/* 詰将棋への行（仮: 「今日の1問」の仕組みはまだなく、3手詰めのつぎの問題へ進む） */}
+        {/* 詰将棋への行（3手詰めのつぎの問題へ進む） */}
         <TsumeshogiRow summary={tsumeshogi} />
 
         {/* 駒猫と対局（CPU 対局） */}
@@ -124,6 +134,50 @@ export default function HomeScreen() {
 
       <SettingsModal visible={isSettingsVisible} onClose={() => setIsSettingsVisible(false)} />
     </View>
+  )
+}
+
+/** 今日の1問のカード（タップで解く画面へ。解いたあとは「今日は解いた」） */
+function DailyCard({ state, onRetry }: { state: DailyCardState; onRetry: () => void }) {
+  const router = useRouter()
+
+  if (state.status === 'loading') {
+    return (
+      <Card style={styles.dailyCard} contentStyle={[styles.dailyContent, styles.dailyLoading]}>
+        <ActivityIndicator color={palette.orange} />
+      </Card>
+    )
+  }
+
+  const isDone = state.status === 'done'
+  const title = state.status === 'error' ? '読み込めませんでした' : state.title
+  const sub = state.status === 'error' ? 'タップしてもう一度' : state.sub
+
+  return (
+    <Card
+      style={styles.dailyCard}
+      contentStyle={[styles.dailyContent, isDone && styles.dailyContentDone]}
+      onPress={state.status === 'error' ? onRetry : () => router.push('/daily')}
+      accessibilityLabel={`今日の1問 ${title} ${sub}`}
+    >
+      <View style={[styles.dailyIconBox, isDone && styles.dailyIconBoxDone]}>
+        {isDone ? (
+          <Text style={styles.dailyCheck}>{state.isCorrect ? '○' : '✓'}</Text>
+        ) : (
+          <Image source={getPieceImage('ou')} style={styles.tsumeIcon} resizeMode="contain" />
+        )}
+      </View>
+      <View style={styles.tsumeText}>
+        <Text style={styles.dailyLabel}>今日の1問</Text>
+        <Text style={styles.tsumeTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        <Text style={styles.tsumeSub} numberOfLines={1}>
+          {sub}
+        </Text>
+      </View>
+      <ChevronIcon />
+    </Card>
   )
 }
 
@@ -286,6 +340,46 @@ const styles = StyleSheet.create({
   bubble: {
     flexShrink: 1,
     marginBottom: 44,
+  },
+  // 今日の1問
+  dailyCard: {
+    marginHorizontal: spacing.screen,
+    marginBottom: 14,
+  },
+  dailyContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  dailyContentDone: {
+    opacity: 0.85,
+  },
+  dailyLoading: {
+    height: 74,
+    justifyContent: 'center',
+  },
+  dailyIconBox: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.small,
+    backgroundColor: palette.orangeTint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dailyIconBoxDone: {
+    backgroundColor: palette.greenTint,
+  },
+  dailyCheck: {
+    fontSize: 24,
+    fontWeight: '900',
+    color: palette.green,
+  },
+  dailyLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: palette.orangeInk,
   },
   // つづきから
   continueCard: {

@@ -20,6 +20,7 @@ import {
   logoutApi,
   registerApi,
 } from '../api/auth'
+import { clearDailyCache } from '../daily/dailyCache'
 import { clearLocalData } from '../storage/localData'
 import { clearToken, getToken, saveToken } from './tokenStorage'
 import {
@@ -100,8 +101,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const login = async (email: string, password: string): Promise<void> => {
     const result = await loginApi(email, password)
 
-    // トークンを保存
+    // トークンを保存（前の人の今日の1問の結果を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
+    clearDailyCache()
 
     // 認証状態を更新
     const newState: AuthState = {
@@ -117,8 +119,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const signup = async (params: SignupParams): Promise<void> => {
     const result = await registerApi(params.email, params.password, params.username)
 
-    // トークンを保存
+    // トークンを保存（前の人の今日の1問の結果を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
+    clearDailyCache()
 
     // 認証状態を更新
     const newState: AuthState = {
@@ -140,6 +143,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
 
     // トークンと認証状態をクリア
+    clearDailyCache()
     await clearToken()
     await clearAuthState()
     setAuthStateLocal({ isAuthenticated: false })
@@ -152,6 +156,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await clearToken()
     await clearAuthState()
     await clearLocalData()
+    clearDailyCache()
     setAuthStateLocal({ isAuthenticated: false })
   }
 

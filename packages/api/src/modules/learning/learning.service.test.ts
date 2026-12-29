@@ -19,6 +19,7 @@ vi.mock('../../db/client.js', () => ({
 const mockLearningRecordRepository: LearningRecordRepository = {
   createWithTsumeshogi: vi.fn(),
   createWithLesson: vi.fn(),
+  createWithDailyProblem: vi.fn(),
   findCompletedDates: vi.fn(),
   findLastCompletedDate: vi.fn(),
   findAllCompletedDates: vi.fn(),
@@ -590,6 +591,90 @@ describe('LearningService', () => {
 
         expect(result.streak.updated).toBe(false) // 同日2回目
         expect(result.streak.currentCount).toBe(1)
+      } finally {
+        restoreDate()
+      }
+    })
+  })
+
+  describe('recordCompletion (daily)', () => {
+    it('正解: ハートを使わず、今日の日付で記録してストリークに数える', async () => {
+      const restoreDate = mockDate('2025-01-15T10:00:00+09:00')
+      try {
+        vi.mocked(mockLearningRecordRepository.findCompletedDates).mockResolvedValue(['2025-01-14'])
+        vi.mocked(mockLearningRecordRepository.findAllCompletedDates).mockResolvedValue([
+          '2025-01-14',
+          '2025-01-15',
+        ])
+
+        const result = await service.recordCompletion('user-1', {
+          consumeHeart: false,
+          contentType: 'daily',
+          contentId: 'daily-1',
+          isCorrect: true,
+        })
+
+        expect(mockLearningRecordRepository.createWithDailyProblem).toHaveBeenCalledWith(
+          'user-1',
+          { dailyProblemId: 'daily-1', isCorrect: true, completedDate: '2025-01-15' },
+          expect.anything(),
+        )
+        expect(mockLearningRecordRepository.createWithTsumeshogi).not.toHaveBeenCalled()
+        expect(mockHeartsService.consumeHearts).not.toHaveBeenCalled()
+        expect(result.hearts).toBeNull()
+        expect(result.streak.currentCount).toBe(2)
+        expect(result.streak.updated).toBe(true)
+      } finally {
+        restoreDate()
+      }
+    })
+
+    it('不正解: 記録は残すが completedDate は null で、ストリークに数えない', async () => {
+      const restoreDate = mockDate('2025-01-15T10:00:00+09:00')
+      try {
+        vi.mocked(mockLearningRecordRepository.findCompletedDates).mockResolvedValue(['2025-01-14'])
+        vi.mocked(mockLearningRecordRepository.findAllCompletedDates).mockResolvedValue([
+          '2025-01-14',
+        ])
+
+        const result = await service.recordCompletion('user-1', {
+          consumeHeart: false,
+          contentType: 'daily',
+          contentId: 'daily-1',
+          isCorrect: false,
+        })
+
+        expect(mockLearningRecordRepository.createWithDailyProblem).toHaveBeenCalledWith(
+          'user-1',
+          { dailyProblemId: 'daily-1', isCorrect: false, completedDate: null },
+          expect.anything(),
+        )
+        expect(mockHeartsService.consumeHearts).not.toHaveBeenCalled()
+        expect(result.streak.updated).toBe(false)
+        expect(result.streak.currentCount).toBe(1)
+      } finally {
+        restoreDate()
+      }
+    })
+
+    it('同じ日にほかの学習で数えていれば、今日の1問を解いても updated は false（1日1回だけ数える）', async () => {
+      const restoreDate = mockDate('2025-01-15T10:00:00+09:00')
+      try {
+        vi.mocked(mockLearningRecordRepository.findCompletedDates).mockResolvedValue(['2025-01-15'])
+        vi.mocked(mockLearningRecordRepository.findAllCompletedDates).mockResolvedValue([
+          '2025-01-15',
+        ])
+
+        const result = await service.recordCompletion('user-1', {
+          consumeHeart: false,
+          contentType: 'daily',
+          contentId: 'daily-1',
+          isCorrect: true,
+        })
+
+        expect(result.streak.currentCount).toBe(1)
+        expect(result.streak.updated).toBe(false)
+        expect(result.completedDates).toEqual(['2025-01-15'])
       } finally {
         restoreDate()
       }

@@ -69,8 +69,9 @@ model LearningRecord {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // コンテンツ別詳細（1対1、どれか1つのみ紐づく）
-  tsumeshogiRecord TsumeshogiRecord?
-  lessonRecord     LessonRecord?
+  tsumeshogiRecord   TsumeshogiRecord?
+  lessonRecord       LessonRecord?
+  dailyProblemRecord DailyProblemRecord?
 
   @@index([userId, completedDate])
   @@index([userId, isCompleted])
@@ -87,6 +88,22 @@ model TsumeshogiRecord {
 
   @@index([tsumeshogiId])
   @@map("tsumeshogi_records")
+}
+
+// 今日の1問の解答（1人1日1回。2回目以降の送信は記録しない）
+model DailyProblemRecord {
+  id               String  @id @default(uuid())
+  learningRecordId String  @unique @map("learning_record_id")
+  userId           String  @map("user_id")
+  dailyProblemId   String  @map("daily_problem_id")
+  isCorrect        Boolean @map("is_correct")
+
+  learningRecord LearningRecord @relation(fields: [learningRecordId], references: [id], onDelete: Cascade)
+  dailyProblem   DailyProblem   @relation(fields: [dailyProblemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dailyProblemId])
+  @@index([dailyProblemId])
+  @@map("daily_problem_records")
 }
 
 model LessonRecord {
@@ -129,9 +146,26 @@ model Tsumeshogi {
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 
+  dailyProblems DailyProblem[]
+
   @@unique([moveCount, problemNumber]) // 手数ごとに問題番号はユニーク
   @@index([moveCount, status])
   @@map("tsumeshogis")
+}
+
+// 今日の1問（日本時間の日付ごとに1問。その日はじめて聞かれたときにサーバーが選んで保存する）
+model DailyProblem {
+  id           String   @id @default(uuid())
+  date         String   @unique // "YYYY-MM-DD"（JST）
+  contentType  String   @map("content_type") // "tsumeshogi"（将来: 受けの次の一手など）
+  tsumeshogiId String?  @map("tsumeshogi_id") // contentType が tsumeshogi のとき
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  tsumeshogi Tsumeshogi?          @relation(fields: [tsumeshogiId], references: [id], onDelete: Cascade)
+  records    DailyProblemRecord[]
+
+  @@index([tsumeshogiId])
+  @@map("daily_problems")
 }
 
 // ========== レッスンコンテンツ ==========

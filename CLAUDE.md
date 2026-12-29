@@ -270,6 +270,7 @@ users ─────┬──── sessions（匿名対応）
 - **詰将棋のカーソル型ページネーション**（`problemNumber` + `afterNumber`）、**ステータスフィルタ**（`statusFilter`: solved / in_progress / unsolved）、**後手番対応**（SFEN の手番から視点を決定）
 - **詰将棋の問題選び・インポート**（`feature/tsumeshogi-import`）: 元データ（実戦の終盤の局面）をソルバーで確かめ、簡単な順に選んで `packages/api/scripts/tsumeshogi/output/selected/` に出し、`pnpm import:tsumeshogi` で DB に追加する。詳細 `docs/designs/tsumeshogi-import.md`
 - **レッスンの復習モード**: 間違えた問題だけを解き直す（API記録はスキップ）
+- **今日の1問**（`feature/daily-problem`）: ホームのカードから、日本時間の0時に入れ替わる詰将棋（1・3手）を1日1回解く。ハートなし、正解ならストリークに数える。`GET /api/daily/today`、`POST /api/daily/record`。詳細 `docs/designs/daily-problem.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能
 

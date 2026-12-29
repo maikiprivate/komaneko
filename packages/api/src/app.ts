@@ -6,6 +6,7 @@ import { prisma } from './db/client.js'
 import { adminBackupRouter } from './modules/admin/backup/backup.router.js'
 import { adminLessonRouter } from './modules/admin/lesson/lesson.router.js'
 import { authRouter } from './modules/auth/auth.router.js'
+import { dailyRouter } from './modules/daily/daily.router.js'
 import { heartsRouter } from './modules/hearts/hearts.router.js'
 import { learningRouter } from './modules/learning/learning.router.js'
 import { lessonRouter } from './modules/lesson/lesson.router.js'
@@ -82,6 +83,9 @@ export async function buildApp() {
 
   // 詰将棋API
   await app.register(tsumeshogiRouter, { prefix: '/api/tsumeshogi' })
+
+  // 今日の1問API
+  await app.register(dailyRouter, { prefix: '/api/daily' })
 
   // 管理者用レッスンAPI
   await app.register(adminLessonRouter, { prefix: '/api/admin/lesson' })
