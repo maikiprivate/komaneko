@@ -8,22 +8,18 @@
  *   指せる手をすべて試して、正解になる手が「指示文どおりの手」とちょうど一致するか（2手の問題は3手目も）
  * - 座学: 中身の検査、駒猫の口調、盤の図の「事実」（光ったマス・マスの名前・打てる筋・王手など）を、
  *   生成とは別にアプリ側のルール（app/lib/shogi）で確かめ直す
- * - コースの形: 9ユニット、1ユニット4〜6レッスン、1レッスン5〜8ステップ、練習ユニットは指す問題だけ
+ * - コースの形: 9ユニット、1ユニット4〜6レッスン、1レッスン5〜10ステップ、練習ユニットは指す問題だけ
+ * - 座学の決まり（lectureRules.ts）: 新しいことの説明の直後にクイズ2〜3問、正解の位置が偏らない
  */
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  type BoardDiagram,
-  isSquareInRange,
-  lessonUsesHearts,
-  validateLessonStepContent,
-} from '@komaneko/shared'
+import { isSquareInRange, lessonUsesHearts, validateLessonStepContent } from '@komaneko/shared'
 import { describe, expect, it } from 'vitest'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
-import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
+import type { PieceType } from '../../src/lib/shogi/types'
 import { allUiMoves, checkProblem, playerStates } from './appCheck'
-import { appGetDropPositions, appGetPossibleMoves, appIsCheck, appParseSfen } from './appLogic'
+import { appParseSfen } from './appLogic'
 import {
   type GeneratedLesson,
   type LessonFullExport,
@@ -31,8 +27,10 @@ import {
   isLectureStep,
   lessonSteps,
 } from './generator'
+import { appReach, checkFact, pos } from './lectureFactCheck'
+import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
 import { LEARN_ORDER, komaRulesCourse } from './patterns/komaRules'
-import type { FactStep, LectureFact } from './patterns/komaRulesDiagram'
+import type { FactStep } from './patterns/komaRulesDiagram'
 import { piecesIn } from './pieces'
 import { createRng } from './rng'
 import { validateExport } from './validate'
@@ -75,172 +73,6 @@ const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
 
 // =============================================================================
-// 盤の図の「事実」を、アプリ側のルールで確かめる（生成とは別に書いたもの）
-// =============================================================================
-
-const ZEN = ['', '１', '２', '３', '４', '５', '６', '７', '８', '９']
-const KANJI = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
-const LABEL: Record<string, string> = {
-  fu: '歩',
-  kyo: '香',
-  kei: '桂',
-  gin: '銀',
-  kin: '金',
-  kaku: '角',
-  hi: '飛車',
-  ou: '玉',
-}
-
-/** "5e" → 盤の位置（9筋が col 0、一段目が row 0） */
-const pos = (square: string): Position => ({
-  row: square.charCodeAt(1) - 'a'.charCodeAt(0),
-  col: 9 - Number(square[0]),
-})
-const name = (square: string) => `${ZEN[Number(square[0])]}${KANJI[pos(square).row + 1]}`
-const key = (p: Position) => `${9 - p.col}${String.fromCharCode(97 + p.row)}`
-const sorted = (xs: string[]) => [...xs].sort()
-
-function appReach(state: BoardState, square: string): string[] {
-  const p = pos(square)
-  const piece = state.board[p.row][p.col]
-  if (!piece) throw new Error(`${square} に駒がない`)
-  return appGetPossibleMoves(state.board, p, piece).map(key)
-}
-
-/** 何もない盤に先手の駒を1つ置いたときの動ける先 */
-function appReachAlone(type: PieceType, square: string): string[] {
-  const state = appParseSfen('9/9/9/9/9/9/9/9/9 b - 1')
-  const p = pos(square)
-  state.board[p.row][p.col] = { type, owner: 'sente' }
-  return appReach(state, square)
-}
-
-const tone = (d: BoardDiagram, t: 'strong' | 'soft') =>
-  (d.highlights ?? []).filter((h) => h.tone === t).map((h) => h.square)
-
-/** 事実が正しければ空の配列、まちがいがあれば理由 */
-function checkFact(step: FactStep, fact: LectureFact): string[] {
-  const errors: string[] = []
-  const d = step.content.diagram
-  const isQuiz = step.type === 'quiz'
-  const choices = step.type === 'quiz' ? step.content.choices : []
-  const answer = step.type === 'quiz' ? step.content.answerIndex : -1
-  const state = d ? appParseSfen(d.sfen) : null
-  const need = (cond: boolean, msg: string) => {
-    if (!cond) errors.push(msg)
-  }
-
-  switch (fact.kind) {
-    case 'reach': {
-      if (!d || !state) return ['図がない']
-      need(
-        JSON.stringify(sorted(tone(d, 'strong'))) === JSON.stringify(sorted(fact.from)),
-        '濃く光ったマスが、動かす駒のマスでない',
-      )
-      const want = sorted([...new Set(fact.from.flatMap((sq) => appReach(state, sq)))])
-      need(
-        JSON.stringify(sorted(tone(d, 'soft'))) === JSON.stringify(want),
-        `淡く光ったマスが、駒の動ける先（${want.join(',')}）と同じでない`,
-      )
-      break
-    }
-    case 'which-piece': {
-      if (!d) return ['図がない']
-      need(isQuiz, 'クイズでない')
-      need(d.sfen.startsWith('9/9/9/9/9/9/9/9/9 '), '何もない盤でない')
-      need(JSON.stringify(tone(d, 'strong')) === JSON.stringify([fact.at]), '濃いマスが at でない')
-      const soft = JSON.stringify(sorted(tone(d, 'soft')))
-      fact.pieces.forEach((t, i) => {
-        need(choices[i] === LABEL[t], `選択肢${i + 1}が ${LABEL[t]} でない`)
-        const same = JSON.stringify(sorted(appReachAlone(t, fact.at))) === soft
-        need(same === (i === answer), `${LABEL[t]}: 光ったマスとの一致が答えと合わない`)
-      })
-      break
-    }
-    case 'square-name': {
-      if (!d) return ['図がない']
-      const strong = tone(d, 'strong')
-      need(strong.length === 1, '濃く光ったマスが1つでない')
-      const n = name(strong[0])
-      if (step.type === 'quiz') {
-        need(choices[answer] === n, `答えが ${n} でない`)
-        need(choices.filter((c) => c === n).length === 1, `${n} の選択肢が1つでない`)
-      } else {
-        need(step.content.body.includes(`「${n}」`), `本文に「${n}」がない`)
-      }
-      break
-    }
-    case 'reach-count': {
-      if (!state) return ['図がない']
-      const n = appReach(state, fact.from).length
-      need(fact.counts[answer] === n, `答えが ${n}マス でない`)
-      fact.counts.forEach((c, i) => {
-        need(choices[i] === `${c}マス`, `選択肢${i + 1}が ${c}マス でない`)
-        if (i !== answer) need(c !== n, `選択肢${i + 1}も正しい`)
-      })
-      break
-    }
-    case 'drop-files': {
-      if (!state) return ['図がない']
-      need((state.capturedPieces.sente[fact.piece] ?? 0) > 0, '持ち駒にない')
-      const files = new Set(
-        appGetDropPositions(state.board, fact.piece, 'sente').map((p: Position) => 9 - p.col),
-      )
-      fact.files.forEach((f, i) => {
-        need(choices[i] === `${ZEN[f]}筋`, `選択肢${i + 1}が ${ZEN[f]}筋 でない`)
-        need(files.has(f) === (i === answer), `${ZEN[f]}筋: 打てるかどうかが答えと合わない`)
-      })
-      break
-    }
-    case 'can-drop': {
-      if (!state) return ['図がない']
-      need((state.capturedPieces.sente[fact.piece] ?? 0) > 0, '持ち駒にない')
-      const can = appGetDropPositions(state.board, fact.piece, 'sente').some(
-        (p: Position) => 9 - p.col === fact.file,
-      )
-      need(choices[answer].startsWith('打てる') === can, '打てるかどうかが答えと合わない')
-      break
-    }
-    case 'drop-ranks': {
-      const empty = appParseSfen('9/9/9/9/9/9/9/9/9 b - 1')
-      const ranks = new Set(
-        appGetDropPositions(empty.board, fact.piece, 'sente').map((p: Position) => p.row + 1),
-      )
-      fact.ranks.forEach((r, i) => {
-        need(choices[i] === `${KANJI[r]}段目`, `選択肢${i + 1}が ${KANJI[r]}段目 でない`)
-        need(!ranks.has(r) === (i === answer), `${KANJI[r]}段目: 打てないかどうかが答えと合わない`)
-      })
-      break
-    }
-    case 'check': {
-      if (!state) return ['図がない']
-      need(appIsCheck(state.board, fact.side) === fact.inCheck, '王手かどうかが図と合わない')
-      if (isQuiz) {
-        need(
-          (choices[answer] === 'されている') === fact.inCheck,
-          '「王手されているか」の答えが図と合わない',
-        )
-      }
-      break
-    }
-    case 'piece-at': {
-      if (!state) return ['図がない']
-      fact.squares.forEach((sq, i) => {
-        need(choices[i] === name(sq), `選択肢${i + 1}が ${name(sq)} でない`)
-        const p = state.board[pos(sq).row][pos(sq).col]
-        const has = p?.owner === 'sente' && p.type === fact.piece
-        need(
-          has === (i === answer),
-          `${name(sq)}: 自分の${LABEL[fact.piece]}があるかが答えと合わない`,
-        )
-      })
-      break
-    }
-  }
-  return errors
-}
-
-// =============================================================================
 // テスト
 // =============================================================================
 
@@ -257,7 +89,7 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
     expect(generated(42).data).toEqual(committed)
   })
 
-  it('コースの形: order 1・draft、9ユニット（練習は新5・新9）、1ユニット4〜6レッスン、1レッスン5〜8ステップ', () => {
+  it('コースの形: order 1・draft、9ユニット（練習は新5・新9）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -270,8 +102,8 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
       expect(section.lessons.length, section.title).toBeLessThanOrEqual(6)
       for (const lesson of section.lessons) {
         const label = `${section.title}/${lesson.title}`
-        expect(lesson.problems.length, label).toBeGreaterThanOrEqual(5)
-        expect(lesson.problems.length, label).toBeLessThanOrEqual(8)
+        expect(lesson.problems.length, label).toBeGreaterThanOrEqual(MIN_STEPS)
+        expect(lesson.problems.length, label).toBeLessThanOrEqual(MAX_STEPS)
         // order は 1 から連番
         expect(
           lesson.problems.map((p) => p.order),
@@ -279,7 +111,7 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    expect(lessons).toHaveLength(40)
+    expect(lessons).toHaveLength(41)
     // 練習ユニットは指す問題だけ。解説ユニットは、どのレッスンにも説明かクイズがある
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
@@ -299,6 +131,30 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
         spec.title,
       ).toEqual(types)
     }
+  })
+
+  it('座学の決まり: 新しいことの説明の直後にクイズが2〜3問（同じクイズをくり返さない）', () => {
+    const errors = komaRulesCourse.sections.flatMap((s) =>
+      s.lessons.flatMap((l) => checkLessonSteps(l.title, lessonSteps(l))),
+    )
+    expect(errors).toEqual([])
+    // 決まりの確かめ方は、クイズが1問しかない並びを見落とさない
+    const steps = lessonSteps(komaRulesCourse.sections[0].lessons[1])
+    const firstQuiz = steps.findIndex((s) => isLectureStep(s) && s.type === 'quiz')
+    expect(
+      checkLessonSteps('壊した並び', [
+        ...steps.slice(0, firstQuiz + 1),
+        ...steps.slice(firstQuiz + 2),
+      ]),
+    ).not.toEqual([])
+  })
+
+  it('クイズの正解の位置が偏らない', () => {
+    const quizzes = generated(42).lessons.flatMap((l) =>
+      l.lecture.flatMap((s) => (s.type === 'quiz' ? [s.content] : [])),
+    )
+    expect(checkAnswerBalance(quizzes)).toEqual([])
+    expect(checkAnswerBalance(quizzes.map((q) => ({ ...q, answerIndex: 0 })))).not.toEqual([])
   })
 
   it('ハート: 指す問題のないレッスンだけハートを使わない（座学だけのレッスンがユニット1・4・8にある）', () => {
@@ -496,13 +352,15 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
       }
     }
     expect(errors).toEqual([])
-    expect(n).toBeGreaterThanOrEqual(30)
+    expect(n).toBeGreaterThanOrEqual(60)
     expect([...kinds].sort()).toEqual([
       'can-drop',
       'check',
       'drop-files',
       'drop-ranks',
+      'file',
       'piece-at',
+      'rank',
       'reach',
       'reach-count',
       'square-name',
@@ -569,7 +427,7 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
         }
       }
     }
-    expect(problems).toBe(30 * 130)
+    expect(problems).toBe(30 * generated(42).lessons.reduce((n, l) => n + l.problems.length, 0))
     expect(errors).toEqual([])
   }, 600_000)
 })

@@ -1,0 +1,4204 @@
+{
+  "meta": {
+    "version": "1.0",
+    "exportedAt": "2026-01-01T00:00:00.000Z",
+    "type": "lesson",
+    "count": 1
+  },
+  "items": [
+    {
+      "order": 2,
+      "title": "王手と詰み",
+      "description": "王手と3つのかわし方（逃げる・取る・合駒）、詰みとは何か、頭金・腹金・尻金・銀の1手詰め、打ち歩詰め・千日手・投了などの勝負の決まり方、棋譜の読み方と対局の流れを学ぶ、入門の第2章",
+      "status": "draft",
+      "sections": [
+        {
+          "order": 1,
+          "title": "王手と3つのかわし方",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "王手をかける",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/9/9/9/4R4/9/9/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "王手をかける",
+                    "body": "次の手で相手の玉を取れる、とねらう手が「王手」にゃ。光っている玉に、飛車がまっすぐ王手をかけているにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/4R4/9/9/9/4K4 b - 1",
+                      "highlights": [
+                        {
+                          "square": "5a",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5e",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5e",
+                          "to": "5a"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "4k4/9/2p6/9/B8/9/9/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は王手されているかにゃ？",
+                    "choices": [
+                      "されている",
+                      "されていない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "角は斜めに利くけど、間に相手の歩がいるにゃ。角は駒を飛びこえられないから、王手ではないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/2p6/9/B8/9/9/9/4K4 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "5k3/9/4N4/9/9/9/9/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は王手されているかにゃ？",
+                    "choices": [
+                      "されている",
+                      "されていない"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "桂は2つ前の斜めへ跳ぶ駒にゃ。跳んだ先に玉がいるから、王手にゃ。",
+                    "diagram": {
+                      "sfen": "5k3/9/4N4/9/9/9/9/9/4K4 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "4k4/5S3/9/9/9/9/9/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は王手されているかにゃ？",
+                    "choices": [
+                      "されていない",
+                      "されている"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "銀は斜め前に動けるにゃ。斜め前に玉がいるから、王手にゃ。",
+                    "diagram": {
+                      "sfen": "4k4/5S3/9/9/9/9/9/9/4K4 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/4k4/9/5R3/9/2B6/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4d4c+"
+                    ],
+                    [
+                      "4d4b"
+                    ],
+                    [
+                      "4d4b+"
+                    ],
+                    [
+                      "4d4a+"
+                    ],
+                    [
+                      "4d5d"
+                    ],
+                    [
+                      "7f8e"
+                    ],
+                    [
+                      "7f4c"
+                    ],
+                    [
+                      "7f4c+"
+                    ]
+                  ],
+                  "instruction": "相手の玉に「王手」をかけるにゃ！王手は、次に玉を取るぞ、とねらう手のことにゃ。",
+                  "explanation": "王手をかけられたら、相手は玉を守らないといけないにゃ。王手をどうやっても防げなくなったら「詰み」で、こちらの勝ちにゃ！"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "王手されたら必ず防ぐ",
+                    "body": "王手をされたら、ほかの手を指す前に必ず玉を守るにゃ。ほうっておくと「王手放置」の反則で負けだったにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "3つのかわし方",
+                    "body": "次のレッスンから、1つずつ練習するにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "王手のかわし方は3つ",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "逃げる",
+                          "text": "玉を、相手の駒が利いていないマスへ"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "取る",
+                          "text": "王手をしている駒を取る"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "合駒",
+                          "text": "間に駒を置いて、利きを止める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手のかわし方ではないのはどれかにゃ？",
+                    "choices": [
+                      "玉を逃がす",
+                      "王手をほうっておいて攻める",
+                      "間に駒を置く"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "王手をほうっておくのは「王手放置」の反則にゃ。逃げる・取る・合駒のどれかでかわすにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手している駒と玉の間に駒を置いて防ぐことを、何というかにゃ？",
+                    "choices": [
+                      "両取り",
+                      "成り",
+                      "合駒"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "間に駒を置いて利きを止めるのが「合駒」にゃ。"
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/9/4k4/9/4S4/9/5G3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5e6d"
+                    ],
+                    [
+                      "5e5d"
+                    ],
+                    [
+                      "5e4d"
+                    ]
+                  ],
+                  "instruction": "相手の玉に「王手」をかけるにゃ！王手は、次に玉を取るぞ、とねらう手のことにゃ。",
+                  "explanation": "王手をかけられたら、相手は玉を守らないといけないにゃ。王手をどうやっても防げなくなったら「詰み」で、こちらの勝ちにゃ！"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "逃げる",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/9/4r4/9/9/9/9/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉が逃げる",
+                    "body": "飛車に王手されているにゃ。光っているマスへ逃げれば大丈夫にゃ。まっすぐ下がっても、まだ飛車の利きの中にゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4r4/9/9/9/9/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "4k4/9/4r4/9/9/9/9/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉が逃げても、王手のままになるマスはどれかにゃ？",
+                    "choices": [
+                      "５九",
+                      "４八",
+                      "６九"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５九は、飛車がまっすぐ利いている筋の上にゃ。逃げても王手のままだから、そこへは行けないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4r4/9/9/9/9/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "4k4/9/9/9/7b1/9/9/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "角に王手されているにゃ。逃げても王手のままになるマスはどれかにゃ？",
+                    "choices": [
+                      "６七",
+                      "６九",
+                      "４九"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "６九は、角が斜めに利いている線の先にゃ。玉の向こう側も、角の利きの中にゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/7b1/9/9/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 4,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/r4K3/9/3g5 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g5f"
+                    ],
+                    [
+                      "4g4f"
+                    ],
+                    [
+                      "4g3f"
+                    ],
+                    [
+                      "4g5h"
+                    ],
+                    [
+                      "4g4h"
+                    ],
+                    [
+                      "4g3h"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！玉を、取られないマスへ逃がすにゃ！",
+                  "explanation": "飛車がまっすぐねらっている先へ逃げても、まだ王手のままにゃ。相手の駒が動けないマスへ逃げるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/4g4/9/2K3r2/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7e8d"
+                    ],
+                    [
+                      "7e7d"
+                    ],
+                    [
+                      "7e8f"
+                    ],
+                    [
+                      "7e7f"
+                    ],
+                    [
+                      "7e6f"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！玉を、取られないマスへ逃がすにゃ！",
+                  "explanation": "飛車がまっすぐねらっている先へ逃げても、まだ王手のままにゃ。相手の駒が動けないマスへ逃げるにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "逃げる前に確かめる",
+                    "body": "逃げる先に、ほかの相手の駒が利いていないか確かめるにゃ。利いているマスへ逃げると、玉が取られてしまうにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "4k4/9/4r4/9/9/9/6g2/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉が逃げられるマスはどれかにゃ？",
+                    "choices": [
+                      "４八",
+                      "４七",
+                      "６八"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "４八と４七には、相手の金が利いているにゃ。飛車の利きも金の利きもない６八へ逃げるにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4r4/9/9/9/6g2/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉を逃がす前に、何を確かめるかにゃ？",
+                    "choices": [
+                      "逃げる先に相手の駒が利いていないか",
+                      "持ち駒がいくつあるか",
+                      "自分の駒がいくつあるか"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "逃げた先に相手の駒が利いていると、そこでも王手になってしまうにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/1b7/6l2/9/9/4s4/6K2/r2r4b b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2g"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！玉が逃げられる安全なマスは、1つだけにゃ。相手の駒の利きをよく見て逃げるにゃ。",
+                  "explanation": "香の利きの先へ逃げても王手のままだし、ほかの相手の駒が利いているマスに行くと取られてしまうにゃ。逃げる前に、相手の駒がどこに利いているか1つずつ確かめるにゃ！"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "取る",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/9/9/9/9/9/4g2R1/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "王手している駒を取る",
+                    "body": "王手をしている金を、飛車で取ってしまえば王手はなくなるにゃ。取れば駒も増えて一石二鳥にゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/9/9/4g2R1/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5g",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2g",
+                          "to": "5g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "4k4/9/9/9/9/7b1/8S/7G1/4K2L1 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手をしている角を取れるのは、どの駒かにゃ？",
+                    "choices": [
+                      "金",
+                      "銀",
+                      "香"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "銀は斜め前に動けるから、角を取れるにゃ。金は２六まで届かないし、香は前の金にじゃまされているにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/9/7b1/8S/7G1/4K2L1 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "4k4/9/9/4r4/9/5N3/9/3G5/4KS3 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手をしている飛車を取れるのは、どの駒かにゃ？",
+                    "choices": [
+                      "金",
+                      "銀",
+                      "桂"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "桂は2つ前の斜めへ跳べるから、飛車に届くにゃ。金と銀は、飛車まで届かないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/4r4/9/5N3/9/3G5/4KS3 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 4,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/2Gr5/9/9/3K5/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7c6c"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！王手をしている相手の駒を取るにゃ！",
+                  "explanation": "王手をしている飛車を取ってしまえば、王手はなくなるにゃ。逃げるだけが守り方じゃないにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/2b6/1B7/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g7f"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！王手をしている相手の駒を取るにゃ！",
+                  "explanation": "王手をしている角を取ってしまえば、王手はなくなるにゃ。逃げるだけが守り方じゃないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "取り返されないか見る",
+                    "body": "王手をしている駒をタダで取れるなら、取るのがいちばんにゃ。でも、取った駒が取り返されないかも見るにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "k8/9/4l4/9/9/9/4g2R1/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手をしている金を取るにゃ。どちらで取れるかにゃ？",
+                    "choices": [
+                      "飛車で取る",
+                      "玉で取る"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "金は香にささえられているから、玉で取ると香に取られてしまうにゃ。飛車で取れば大丈夫にゃ。",
+                    "diagram": {
+                      "sfen": "k8/9/4l4/9/9/9/4g2R1/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 3,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手している駒を取るときに、気をつけることはどれかにゃ？",
+                    "choices": [
+                      "取った駒が取り返されないか",
+                      "持ち駒がいくつあるか",
+                      "すぐに成れるか"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "取った駒が取り返されると、損をすることがあるにゃ。玉で取るときは、特に気をつけるにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "合駒",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/9/4r4/9/9/9/9/9/4K4 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "合駒",
+                    "body": "飛車と玉の間に駒を打てば、飛車の利きが止まるにゃ。これを「合駒」というにゃ。光っているマスに、持ち駒の金を打てるにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4r4/9/9/9/9/9/4K4 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 3,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5g",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "4k4/9/4r4/9/9/9/9/9/4K4 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手を防げる金の打ち方はどれかにゃ？",
+                    "choices": [
+                      "４八に金を打つ",
+                      "５六に金を打つ",
+                      "６八に金を打つ"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "飛車と玉の間（５筋）に打てば、飛車の利きが止まるにゃ。４八や６八に打っても、王手のままにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4r4/9/9/9/9/9/4K4 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 3,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "合駒で防げない王手はどれかにゃ？",
+                    "choices": [
+                      "遠くからの飛車の王手",
+                      "遠くからの香の王手",
+                      "桂の王手"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "桂は駒を飛びこえて王手するから、間に駒を置いても止まらないにゃ。飛車や香の遠くからの王手は、合駒で止められるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/5l3/9/9/9/5K3/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*4e"
+                    ],
+                    [
+                      "G*4f"
+                    ],
+                    [
+                      "G*4g"
+                    ]
+                  ],
+                  "instruction": "相手の香に王手されているにゃ！持ち駒の金を、玉と香の間に打って防ぐにゃ！",
+                  "explanation": "間に駒を打って王手を防ぐことを「合い駒」というにゃ。玉が逃げなくても、王手は防げるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "4k4/9/9/9/9/9/5n3/9/3GK4 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "桂の王手は逃げるか取る",
+                    "body": "桂に王手されているにゃ。持ち駒の金があっても、間に打つマスがないにゃ。ここは玉が逃げるしかないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/9/9/5n3/9/3GK4 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5i",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "4g",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "4k4/9/9/9/9/9/5n3/3SPS3/3GKG3 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉が王手されているにゃ。どうやってかわせるかにゃ？",
+                    "choices": [
+                      "取る",
+                      "逃げる",
+                      "合駒"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "玉のまわりは自分の駒でいっぱいで逃げられないし、桂の王手は合駒できないにゃ。銀で桂を取るにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/9/9/5n3/3SPS3/3GKG3 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "4k4/9/9/9/9/9/5n3/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉が王手されているにゃ。どうやってかわせるかにゃ？",
+                    "choices": [
+                      "取る",
+                      "逃げる",
+                      "合駒"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "桂の王手は合駒できないし、桂を取れる駒もいないにゃ。桂が利いていないマスへ、玉を逃がすにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/9/9/5n3/9/4K4 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/2r6/9/9/9/9/2K6/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7c"
+                    ],
+                    [
+                      "G*7d"
+                    ],
+                    [
+                      "G*7e"
+                    ],
+                    [
+                      "G*7f"
+                    ]
+                  ],
+                  "instruction": "相手の飛車に王手されているにゃ！持ち駒の金を、玉と飛車の間に打って防ぐにゃ！",
+                  "explanation": "間に駒を打って王手を防ぐことを「合い駒」というにゃ。玉が逃げなくても、王手は防げるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "かわし方のまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "かわし方のまとめ",
+                    "body": "王手されたら、まずこの3つを思い出すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "かわし方を全部さがす",
+                      "items": [
+                        {
+                          "icon": "star",
+                          "title": "取れる？",
+                          "text": "王手している駒を取れるか見る"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "合駒できる？",
+                          "text": "遠くからの王手なら間に駒を置く"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "逃げられる？",
+                          "text": "利いていないマスへ玉を動かす"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "4k4/9/9/9/9/9/9/8g/7GK b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉が王手されているにゃ。どうやってかわせるかにゃ？",
+                    "choices": [
+                      "逃げる",
+                      "合駒",
+                      "取る"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "金がすぐ前で王手しているにゃ。２八も金が利いていて逃げられないし、すぐ前の王手は合駒できないにゃ。金を取るにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/9/9/9/9/9/8g/7GK b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "4k4/4r4/9/9/9/9/9/3S1S3/3GKG3 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉が王手されているにゃ。どうやってかわせるかにゃ？",
+                    "choices": [
+                      "合駒",
+                      "逃げる",
+                      "取る"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "まわりは自分の駒でふさがっていて逃げられないし、飛車は遠くて取れないにゃ。間に金を打つか、銀や金を動かして合駒するにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/4r4/9/9/9/9/9/3S1S3/3GKG3 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "4k4/9/4r4/9/9/9/9/4K4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉が王手されているにゃ。どうやってかわせるかにゃ？",
+                    "choices": [
+                      "取る",
+                      "逃げる",
+                      "合駒"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "持ち駒も、ほかの自分の駒もないから、取ることも合駒もできないにゃ。飛車の利きの外へ逃げるにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4r4/9/9/9/9/4K4/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 5,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/1bG6/9/9/9/5K3/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7d8d"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！王手をしている相手の駒を取るにゃ！",
+                  "explanation": "王手をしている角を取ってしまえば、王手はなくなるにゃ。逃げるだけが守り方じゃないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/6r2/9/9/9/9/6K2/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*3c"
+                    ],
+                    [
+                      "G*3d"
+                    ],
+                    [
+                      "G*3e"
+                    ],
+                    [
+                      "G*3f"
+                    ]
+                  ],
+                  "instruction": "相手の飛車に王手されているにゃ！持ち駒の金を、玉と飛車の間に打って防ぐにゃ！",
+                  "explanation": "間に駒を打って王手を防ぐことを「合い駒」というにゃ。玉が逃げなくても、王手は防げるにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/b3r4/9/9/4l3b/9/5K1s1/r8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h4g"
+                    ]
+                  ],
+                  "instruction": "王手されているにゃ！玉が逃げられる安全なマスは、1つだけにゃ。相手の駒の利きをよく見て逃げるにゃ。",
+                  "explanation": "角の利きの先へ逃げても王手のままだし、ほかの相手の駒が利いているマスに行くと取られてしまうにゃ。逃げる前に、相手の駒がどこに利いているか1つずつ確かめるにゃ！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "詰みとは・1手詰め",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "詰みとは",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "詰みとは",
+                    "body": "王手をされて、どうやってもかわせない状態を「詰み」というにゃ。相手の玉を詰ませたら、こちらの勝ちにゃ！",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の玉を詰ませると、どうなるかにゃ？",
+                    "choices": [
+                      "引き分け",
+                      "もう一度やり直し",
+                      "詰ませた方の勝ち"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "相手の玉を詰ませたら、その場でこちらの勝ちにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「詰み」はどれかにゃ？",
+                    "choices": [
+                      "王手を、どうやってもかわせない",
+                      "王手をかけたところ",
+                      "王手はないけど、玉が動けない"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "王手をかけても、かわされたら詰みではないにゃ。どうやってもかわせない王手が詰みにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "4k4/4G4/4P4/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "これが詰み",
+                    "body": "金が王手しているにゃ。玉はどこへ逃げても金に取られるし、金を取っても歩に取り返されるにゃ。だから詰みにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/4G4/4P4/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "5a",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5b",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "4k4/4G4/9/9/9/9/9/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいる",
+                      "詰んでいない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "金が王手しているけど、金をささえる駒がいないにゃ。玉が金を取ってしまえるから、詰んでいないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/4G4/9/9/9/9/9/9/4K4 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "8k/8G/9/9/8L/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいる",
+                      "詰んでいない"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "玉の逃げる所は金が全部押さえているし、金を取ると香に取られるにゃ。かわし方がないから詰みにゃ。",
+                    "diagram": {
+                      "sfen": "8k/8G/9/9/8L/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "詰みの確かめ方",
+                    "body": "3つとも「できない」なら、詰みにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "かわし方が1つもない",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "逃げられない",
+                          "text": "玉の行ける所が全部ふさがっている"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "取れない",
+                          "text": "王手の駒を取れない（取ると取られる）"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "合駒できない",
+                          "text": "間に駒を置いて防げない"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "8k/9/9/9/8R/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいる",
+                      "詰んでいない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "飛車が王手しているけど、玉は横の２一や２二へ逃げられるにゃ。逃げられるから、詰んでいないにゃ。",
+                    "diagram": {
+                      "sfen": "8k/9/9/9/8R/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "7nk/7p1/7g1/9/8R/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいない",
+                      "詰んでいる"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "玉は逃げられないけど、相手の金が１三に動いて、飛車の利きを止められるにゃ。合駒できるから、詰んでいないにゃ。",
+                    "diagram": {
+                      "sfen": "7nk/7p1/7g1/9/8R/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "4kl3/9/4P4/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*5b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金は歩にささえられているから、玉は取れないにゃ。玉の逃げる所も、金が全部ふさいでいるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "頭金",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/9/4P4/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "頭金",
+                    "body": "玉のすぐ前（頭）に金を打つ詰み方を「頭金」というにゃ。歩がささえているから、玉は金を取れないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4P4/9/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "5b",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "6k2/9/6P2/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の金をどこに打てば詰むかにゃ？",
+                    "choices": [
+                      "２二に打つ",
+                      "３二に打つ",
+                      "４二に打つ"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "３二に打つと、歩がささえているから玉は金を取れないにゃ。２二や４二に打つと、玉に金を取られてしまうにゃ。",
+                    "diagram": {
+                      "sfen": "6k2/9/6P2/9/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "2k6/9/9/1N7/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の金をどこに打てば詰むかにゃ？",
+                    "choices": [
+                      "６二に打つ",
+                      "８二に打つ",
+                      "７二に打つ"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "桂が７二に利いているから、７二の金は取られないにゃ。ささえるのは歩でなくてもいいにゃ。",
+                    "diagram": {
+                      "sfen": "2k6/9/9/1N7/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "1kn6/9/1P7/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*8b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金は歩にささえられているから、玉は取れないにゃ。玉の逃げる所も、金が全部ふさいでいるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "3k5/9/3P5/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*6b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金は歩にささえられているから、玉は取れないにゃ。玉の逃げる所も、金が全部ふさいでいるにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "金にはささえが大事",
+                    "body": "金を玉のすぐそばに打っても、ささえる駒がいないと玉に取られてしまうにゃ。打つ前に、ささえる駒がいるか見るにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "6k2/6G2/9/9/6L2/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいない",
+                      "詰んでいる"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "遠くの香が、まっすぐ金をささえているにゃ。玉は金を取れないし、逃げ道もないから詰みにゃ。",
+                    "diagram": {
+                      "sfen": "6k2/6G2/9/9/6L2/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "頭金で、金をささえる駒がいないとどうなるかにゃ？",
+                    "choices": [
+                      "玉に金を取られる",
+                      "それでも詰み",
+                      "金が成る"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "ささえのない金は、玉に取られてしまうにゃ。詰みにならないにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "6k2/9/6GG1/9/6S2/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3c3b"
+                    ],
+                    [
+                      "2c3b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！",
+                  "explanation": "金を玉のすぐ前へ動かせば詰みにゃ！もう1枚の金がささえているから、玉は取れないにゃ。持ち駒がなくても、盤の上の駒を動かして詰ませられるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "腹金・尻金",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "3nk4/3pg1S2/9/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "腹金",
+                    "body": "玉の横（腹）に金を打つ詰み方を「腹金」というにゃ。銀が金をささえているし、玉の逃げ道もふさがっているにゃ。",
+                    "diagram": {
+                      "sfen": "3nk4/3pg1S2/9/9/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "4a",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "8k/6S1g/9/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の金をどこに打てば詰むかにゃ？",
+                    "choices": [
+                      "２二に打つ",
+                      "２一に打つ",
+                      "３一に打つ"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "２一に打つと、銀がささえているから玉は金を取れないにゃ。２二は銀がささえていないし、３一では王手にならないにゃ。",
+                    "diagram": {
+                      "sfen": "8k/6S1g/9/9/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉の横に金を打つ詰み方を、何というかにゃ？",
+                    "choices": [
+                      "頭金",
+                      "尻金",
+                      "腹金"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "玉の横（腹）に打つのが腹金、すぐ前が頭金、うしろが尻金にゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "7kn/7gp/5N3/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*3a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金はささえられているから玉は取れないし、玉の逃げる所も全部ふさがっているにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/3gkg3/4pN3/3P1P3/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "尻金",
+                    "body": "玉のうしろ（尻）に金を打つ詰み方を「尻金」というにゃ。金は真後ろにも動けるから、玉に王手できるにゃ。",
+                    "diagram": {
+                      "sfen": "9/3gkg3/4pN3/3P1P3/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "5a",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉のうしろ（上の段）に金を打つ詰み方を、何というかにゃ？",
+                    "choices": [
+                      "尻金",
+                      "頭金",
+                      "腹金"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "玉のうしろに打つのが尻金にゃ。金は真後ろにも動けるから、うしろからでも王手になるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "4G4/4k4/4p4/9/9/9/9/9/4K4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいない",
+                      "詰んでいる"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "金をささえる駒がいないから、玉が金を取れるにゃ。それに、玉の横も空いているにゃ。",
+                    "diagram": {
+                      "sfen": "4G4/4k4/4p4/9/9/9/9/9/4K4 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/7kl/6lsg/4B4/6S2/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*2a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のおしり側（上の段）に金を打つ「尻金」で詰みにゃ！金は真後ろにも動けるから、玉に利いているにゃ。金はささえられているから玉は取れないし、横の逃げ道も金が押さえているにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "4k4/3s1p3/2N2B3/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*5b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "銀で詰ます",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/3p1p3/4P4/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "銀で詰ます",
+                    "body": "銀は前と斜めに動ける駒にゃ。玉の頭に銀を打つと、斜め前の逃げ道もふさげるにゃ。横は相手の歩がふさいでいるにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/3p1p3/4P4/9/9/9/9/9/9 b S 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "5b",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "kn7/1p7/9/9/L8/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の銀をどこに打てば詰むかにゃ？",
+                    "choices": [
+                      "９三に打つ",
+                      "９二に打つ",
+                      "８三に打つ"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "９二に打つと、香がささえているから玉は銀を取れないにゃ。玉のまわりは相手の駒でふさがっているから、詰みにゃ。",
+                    "diagram": {
+                      "sfen": "kn7/1p7/9/9/L8/9/9/9/9 b S 1",
+                      "range": {
+                        "fileMin": 5,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "8k/8p/7P1/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の銀をどこに打てば詰むかにゃ？",
+                    "choices": [
+                      "２一に打つ",
+                      "１三に打つ",
+                      "２二に打つ"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２二の銀は斜め前の玉に利いて、まっすぐ前の２一もふさいでいるにゃ。歩がささえているから、取られないにゃ。",
+                    "diagram": {
+                      "sfen": "8k/8p/7P1/9/9/9/9/9/9 b S 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "7nk/6Bs1/7B1/7S1/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*1b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "銀は横が苦手",
+                    "body": "銀は横と真後ろに動けないにゃ。銀で詰ますときは、玉の横の逃げ道がふさがっているかを見るにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "4k4/4S4/4P4/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいる",
+                      "詰んでいない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "銀は横に利かないから、玉は横の４二や６二へ逃げられるにゃ。だから詰んでいないにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/4S4/4P4/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀が動けない向きはどれかにゃ？",
+                    "choices": [
+                      "横と真後ろ",
+                      "斜め後ろ",
+                      "まっすぐ前"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "銀は前と斜め4つに動けて、横と真後ろには動けないにゃ。"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "6pk1/8p/7S1/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*2b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "7pk/7l1/7B1/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*1b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "詰みを見つけるコツ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "詰みを見つけるコツ",
+                    "body": "慣れてきたら、頭の中で1つずつ試すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "王手を全部さがして試す",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "王手をさがす",
+                          "text": "打つ手・動かす手で王手を全部さがす"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "逃げ道を見る",
+                          "text": "玉の行ける所が残っていないか"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "ささえを見る",
+                          "text": "王手の駒が取られないか"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "7nk/9/9/6N2/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の金をどこに打てば詰むかにゃ？",
+                    "choices": [
+                      "１二に打つ",
+                      "２二に打つ",
+                      "２三に打つ"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "１二に打つと、ささえる駒がいないから玉に取られるにゃ。２二なら桂がささえていて、玉の逃げ道もないから詰みにゃ。",
+                    "diagram": {
+                      "sfen": "7nk/9/9/6N2/9/9/9/9/9 b G 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "4k4/9/4P4/9/9/9/9/9/9 b GS 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒は金と銀にゃ。どの手で詰むかにゃ？",
+                    "choices": [
+                      "５二に銀を打つ",
+                      "４二に金を打つ",
+                      "５二に金を打つ"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "５二の金は、玉の横も斜め前も押さえているにゃ。銀だと横に利かないから、玉が４二や６二へ逃げてしまうにゃ。",
+                    "diagram": {
+                      "sfen": "4k4/9/4P4/9/9/9/9/9/9 b GS 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "7k1/9/7GG/4P4/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2c2b"
+                    ],
+                    [
+                      "1c2b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！",
+                  "explanation": "金を玉のすぐ前へ動かせば詰みにゃ！もう1枚の金がささえているから、玉は取れないにゃ。持ち駒がなくても、盤の上の駒を動かして詰ませられるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "3kn4/2npl4/1N7/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金はささえられているから玉は取れないし、玉の逃げる所も全部ふさがっているにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "sk7/plR6/B1B6/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "次は練習にゃ",
+                    "body": "頭金・腹金・尻金・銀の詰み方を覚えたにゃ。次の練習ユニットで、たくさん詰ませてみるにゃ！",
+                    "layout": "character"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "練習: 1手詰め①",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "練習: 頭金",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "3k5/9/3P5/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*6b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金は歩にささえられているから、玉は取れないにゃ。玉の逃げる所も、金が全部ふさいでいるにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "6k2/9/6P2/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*3b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金は歩にささえられているから、玉は取れないにゃ。玉の逃げる所も、金が全部ふさいでいるにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "2k6/9/1GG6/9/4S4/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8c7b"
+                    ],
+                    [
+                      "7c7b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！",
+                  "explanation": "金を玉のすぐ前へ動かせば詰みにゃ！もう1枚の金がささえているから、玉は取れないにゃ。持ち駒がなくても、盤の上の駒を動かして詰ませられるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "6k2/9/5GG2/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4c3b"
+                    ],
+                    [
+                      "3c3b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！",
+                  "explanation": "金を玉のすぐ前へ動かせば詰みにゃ！もう1枚の金がささえているから、玉は取れないにゃ。持ち駒がなくても、盤の上の駒を動かして詰ませられるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "2pkn4/9/3N5/3N5/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*5b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のななめ前（肩）に金を打つ形で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "6nk1/6ss1/9/6NN1/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*1b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のななめ前（肩）に金を打つ形で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "練習: 腹金・尻金",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "1lk6/1ngnS4/9/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*6a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金はささえられているから玉は取れないし、玉の逃げる所も全部ふさがっているにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "lk7/pp1S5/9/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金はささえられているから玉は取れないし、玉の逃げる所も全部ふさがっているにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/3kp4/1Bppn4/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*6a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のおしり側（上の段）に金を打つ「尻金」で詰みにゃ！金は真後ろにも動けるから、玉に利いているにゃ。金はささえられているから玉は取れないし、横の逃げ道も金が押さえているにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/5nkl1/5gpN1/7P1/6P2/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*3a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のおしり側（上の段）に金を打つ「尻金」で詰みにゃ！金は真後ろにも動けるから、玉に利いているにゃ。金はささえられているから玉は取れないし、横の逃げ道も金が押さえているにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "6kp1/7l1/5R3/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*4b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のななめ前（肩）に金を打つ形で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "7kn/5Bplg/7GB/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*3a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "練習: 銀",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "4k4/3pBsS2/5G3/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3b4a+"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "銀を動かすと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "1kn6/1gnS5/9/1RB6/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*9b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "5gk2/5sp2/6S2/5S3/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*2b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "4gk3/5s3/4PP1G1/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*3b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "5gk2/4Bn3/5G3/6N2/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*2b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "5pkp1/5n1l1/5G3/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*3b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "練習: 金と銀",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "5kl2/9/5P3/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*4b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のすぐ前に金を打つ「頭金」で詰みにゃ！金は歩にささえられているから、玉は取れないにゃ。玉の逃げる所も、金が全部ふさいでいるにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "4nk3/4pg3/7N1/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*3a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金はささえられているから玉は取れないし、玉の逃げる所も全部ふさがっているにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "3nk4/3l1p3/3S5/2P6/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*5b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/4nk3/4npnB1/4P4/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*4a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のおしり側（上の段）に金を打つ「尻金」で詰みにゃ！金は真後ろにも動けるから、玉に利いているにゃ。金はささえられているから玉は取れないし、横の逃げ道も金が押さえているにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "6kp1/7gR/6S2/6P2/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*4b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "6nk1/6g2/6B2/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*1a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "練習: 1手詰めのまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "1k7/9/1GG6/S8/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8c8b"
+                    ],
+                    [
+                      "7c8b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！",
+                  "explanation": "金を玉のすぐ前へ動かせば詰みにゃ！もう1枚の金がささえているから、玉は取れないにゃ。持ち駒がなくても、盤の上の駒を動かして詰ませられるにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "2kg5/2pn5/N8/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*8a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉の横に金を打つ「腹金」で詰みにゃ！金はささえられているから玉は取れないし、玉の逃げる所も全部ふさがっているにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "7nk/8p/6S1R/9/9/9/9/9/9 b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "S*2b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の銀を打つと詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/1gkn5/1Nps5/2GP5/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7a"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のおしり側（上の段）に金を打つ「尻金」で詰みにゃ！金は真後ろにも動けるから、玉に利いているにゃ。金はささえられているから玉は取れないし、横の逃げ道も金が押さえているにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "2nks4/1G2s4/9/9/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "玉のななめ前（肩）に金を打つ形で詰みにゃ！金を打てる所はたくさんあるけど、玉の逃げ道が全部なくなって、金も取られない所は1つだけにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "5+R3/3k1S3/9/2P6/9/9/9/9/9 b G 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*7c"
+                    ]
+                  ],
+                  "instruction": "実戦の形にゃ。1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+                  "explanation": "持ち駒の金を打つと詰みにゃ！駒がたくさんあっても、玉の逃げ道を1つずつ確かめれば見つかるにゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "勝負の決まり方",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "打ち歩詰め",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "3lkn3/3p1p3/5S3/9/9/9/9/9/9 b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "打ち歩詰め",
+                    "body": "持ち駒の歩を打って、相手の玉を詰ませるのは反則にゃ。これを「打ち歩詰め」というにゃ。光っているマスに歩は打てないにゃ。",
+                    "diagram": {
+                      "sfen": "3lkn3/3p1p3/5S3/9/9/9/9/9/9 b P 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "5b",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "3lkn3/3p1p3/5S3/9/9/9/9/9/9 b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の歩を５二に打てるかにゃ？",
+                    "choices": [
+                      "打てない（打ち歩詰め）",
+                      "打てる"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５二に歩を打つと、玉はどこへも逃げられず、歩も銀にささえられて取れないにゃ。詰んでしまうから打ち歩詰めにゃ。",
+                    "diagram": {
+                      "sfen": "3lkn3/3p1p3/5S3/9/9/9/9/9/9 b P 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "7nk/7p1/9/7N1/9/9/9/9/9 b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の歩を１二に打てるかにゃ？",
+                    "choices": [
+                      "打てる",
+                      "打てない（打ち歩詰め）"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "１二に歩を打つと、玉は逃げられず、歩も桂にささえられて取れないにゃ。詰んでしまうから打てないにゃ。",
+                    "diagram": {
+                      "sfen": "7nk/7p1/9/7N1/9/9/9/9/9 b P 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "王手だけなら大丈夫",
+                    "body": "歩を打って王手するだけなら大丈夫にゃ。打った歩で詰んでしまうときだけ、反則になるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "3lkn3/5p3/5S3/9/9/9/9/9/9 b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒の歩を５二に打てるかにゃ？",
+                    "choices": [
+                      "打てる",
+                      "打てない（打ち歩詰め）"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５二に歩を打つと王手だけど、玉は６二へ逃げられるにゃ。詰まないから、打ち歩詰めではないにゃ。",
+                    "diagram": {
+                      "sfen": "3lkn3/5p3/5S3/9/9/9/9/9/9 b P 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "打ち歩詰めになるのはどれかにゃ？",
+                    "choices": [
+                      "持ち駒の歩を打って詰ます",
+                      "持ち駒の歩を打って王手する（詰まない）",
+                      "持ち駒の香を打って詰ます"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "反則になるのは、持ち駒の歩を打って詰ませるときだけにゃ。王手だけなら大丈夫だし、香を打って詰ますのも大丈夫にゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "4nkl2/4p1p2/6G2/9/9/9/9/9/9 b LP 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "L*4b"
+                    ],
+                    [
+                      "L*4c"
+                    ],
+                    [
+                      "L*4d"
+                    ],
+                    [
+                      "L*4e"
+                    ],
+                    [
+                      "L*4f"
+                    ],
+                    [
+                      "L*4g"
+                    ],
+                    [
+                      "L*4h"
+                    ],
+                    [
+                      "L*4i"
+                    ]
+                  ],
+                  "instruction": "持ち駒を打って、相手の玉に王手をかけるにゃ！でも、反則には気をつけるにゃ。",
+                  "explanation": "歩を打って玉を詰ませるのは「打ち歩詰め」という反則にゃ。香なら、打って王手しても大丈夫にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "突いた歩の詰み",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "3lkn3/3p1p3/4PS3/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "突いた歩なら大丈夫",
+                    "body": "盤の上の歩を前に進めて詰ませるのは反則ではないにゃ。だめなのは、持ち駒の歩を「打って」詰ませるときだけにゃ。",
+                    "diagram": {
+                      "sfen": "3lkn3/3p1p3/4PS3/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      },
+                      "highlights": [
+                        {
+                          "square": "5b",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5c",
+                          "to": "5b"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "盤の上の歩を前に進めて詰ませるのは、反則かにゃ？",
+                    "choices": [
+                      "打ち歩詰めの反則",
+                      "反則ではない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "打ち歩詰めは、持ち駒の歩を「打って」詰ませるときだけにゃ。盤の上の歩を進めて詰ますのは大丈夫にゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "3lkn3/3pPp3/5S3/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、相手の玉は詰んでいるかにゃ？",
+                    "choices": [
+                      "詰んでいる",
+                      "詰んでいない"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "盤の上の歩を５二へ進めて詰ませた形にゃ。銀がささえていて逃げ道もないから詰みで、反則でもないにゃ。",
+                    "diagram": {
+                      "sfen": "3lkn3/3pPp3/5S3/9/9/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "4lkn2/4p1p2/4G4/9/9/9/9/9/9 b GP 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*4b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！でも、反則には気をつけるにゃ。",
+                  "explanation": "歩を打って詰ませるのは「打ち歩詰め」の反則にゃ。金を打てば、反則にならずに詰みにゃ！"
+                },
+                {
+                  "order": 5,
+                  "sfen": "2lkn4/2p1p4/2G6/9/9/9/9/9/9 b LP 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "L*6b"
+                    ],
+                    [
+                      "L*6c"
+                    ],
+                    [
+                      "L*6d"
+                    ],
+                    [
+                      "L*6e"
+                    ],
+                    [
+                      "L*6f"
+                    ],
+                    [
+                      "L*6g"
+                    ],
+                    [
+                      "L*6h"
+                    ],
+                    [
+                      "L*6i"
+                    ]
+                  ],
+                  "instruction": "持ち駒を打って、相手の玉に王手をかけるにゃ！でも、反則には気をつけるにゃ。",
+                  "explanation": "歩を打って玉を詰ませるのは「打ち歩詰め」という反則にゃ。香なら、打って王手しても大丈夫にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "千日手",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "千日手",
+                    "body": "おたがいに同じ手をくり返して、同じ局面が4回出てきたら「千日手」にゃ。勝ち負けなしで、指し直しになるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "同じ局面が何回出てきたら千日手かにゃ？",
+                    "choices": [
+                      "2回",
+                      "4回",
+                      "10回"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "同じ局面が4回出てきたら千日手にゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "ふつうの千日手になると、どうなるかにゃ？",
+                    "choices": [
+                      "先手の勝ち",
+                      "後手の勝ち",
+                      "指し直し"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "ふつうの千日手は勝ち負けなしで、先手と後手を入れかえて指し直すにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "連続王手の千日手",
+                    "body": "王手をずっとかけ続けて千日手になったら、王手をかけていた方の反則負けにゃ。王手は詰ませるためにかけるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手をかけ続けて千日手になったら、どうなるかにゃ？",
+                    "choices": [
+                      "王手をかけた方の負け",
+                      "引き分けで指し直し",
+                      "王手をかけた方の勝ち"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "連続王手の千日手は反則で、王手をかけ続けた方の負けにゃ。ふつうの千日手は指し直しにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "千日手なのに、反則負けになるのはどんなときかにゃ？",
+                    "choices": [
+                      "先手のとき",
+                      "王手をかけ続けたとき",
+                      "4回目を指したとき"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "王手をかけ続けてできた千日手だけは、王手をかけた方の反則負けにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "入玉と持将棋",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/4K4/9/9/9/9/9/4k4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "入玉",
+                    "body": "玉が相手の陣地（光っている上の3段）まで入ることを「入玉」というにゃ。入玉した玉は、とても詰ましにくいにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/4K4/9/9/9/9/9/4k4 b - 1",
+                      "highlights": [
+                        {
+                          "square": "5c",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "1a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "2a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "9a",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "1b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "2b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "9b",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "1c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "2c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "6c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "9c",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉が相手の陣地まで入ることを、何というかにゃ？",
+                    "choices": [
+                      "成る",
+                      "持将棋",
+                      "入玉"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "玉が相手の陣地に入るのが入玉にゃ。玉は成れないにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分から見て、相手の陣地はどこかにゃ？",
+                    "choices": [
+                      "上の3段",
+                      "上の2段",
+                      "まん中の3段"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "相手の陣地は、相手の駒が並んでいた上の3段にゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "持将棋",
+                    "body": "おたがいの玉が入玉して、どちらも詰ませられなくなると「持将棋」になることがあるにゃ。いまは名前だけ覚えておけば大丈夫にゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持将棋になると、どうなることがあるかにゃ？",
+                    "choices": [
+                      "先手の勝ちになる",
+                      "引き分けになる",
+                      "反則負けになる"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "持将棋は、勝ち負けがつかずに引き分けになることがあるにゃ。くわしいきまりは、もっと先で習うにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持将棋になりやすいのは、どんなときかにゃ？",
+                    "choices": [
+                      "同じ局面が4回出たとき",
+                      "反則をしたとき",
+                      "おたがいの玉が入玉したとき"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "おたがいの玉が入玉して詰ませられなくなると、持将棋になることがあるにゃ。同じ局面4回は千日手にゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "投了と「負けました」",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "勝負のつき方",
+                    "body": "一局は、だいたいこの3つのどれかで終わるにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "勝ち負けが決まるとき",
+                      "items": [
+                        {
+                          "icon": "star",
+                          "title": "詰み",
+                          "text": "玉が詰んだら負け"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "投了",
+                          "text": "負けを認めたら負け"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "反則",
+                          "text": "反則をしたら負け"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "勝ち負けがつかない終わり方はどれかにゃ？",
+                    "choices": [
+                      "千日手",
+                      "詰み",
+                      "投了"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "ふつうの千日手は、勝ち負けなしで指し直しにゃ。詰みと投了は、勝ち負けが決まるにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "反則をすると、どうなるかにゃ？",
+                    "choices": [
+                      "1回休み",
+                      "反則をした方の負け",
+                      "やり直し"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "反則をしたら、その場で負けにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "投了",
+                    "body": "もう勝てないと思ったら、詰まされる前に自分から負けを認めてもいいにゃ。これを「投了」というにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「投了」はどれかにゃ？",
+                    "choices": [
+                      "勝ちを宣言して終わる",
+                      "引き分けにして終わる",
+                      "自分から負けを認めて終わる"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "投了は、自分から負けを認めて終わることにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "投了するのは、どんなときかにゃ？",
+                    "choices": [
+                      "もう勝てないと思ったとき",
+                      "王手をかけたとき",
+                      "持ち駒がなくなったとき"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "もう勝てないと思ったら、詰まされる前に投了していいにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "「負けました」",
+                    "body": "投了するときは「負けました」と言って、軽く頭を下げるにゃ。最後は2人で「ありがとうございました」にゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "投了するときに言う言葉はどれかにゃ？",
+                    "choices": [
+                      "勝ちました",
+                      "負けました",
+                      "もう一回"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "投了するときは「負けました」と言うにゃ。はっきり言えたら、それも立派な将棋の作法にゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "対局が終わったら、最後に2人で何と言うかにゃ？",
+                    "choices": [
+                      "お願いします",
+                      "いただきます",
+                      "ありがとうございました"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "最後は勝った人も負けた人も「ありがとうございました」にゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "title": "勝負の決まり方のまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "反則になるのはどれかにゃ？",
+                    "choices": [
+                      "持ち駒の歩を打って詰ます",
+                      "盤の上の歩を進めて詰ます",
+                      "持ち駒の金を打って詰ます"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "持ち駒の歩を打って詰ますのが打ち歩詰めの反則にゃ。盤の上の歩を進めたり、金を打ったりして詰ますのは大丈夫にゃ。"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "連続王手の千日手になったら、どうなるかにゃ？",
+                    "choices": [
+                      "引き分けで指し直し",
+                      "王手をかけた方の負け",
+                      "王手をかけられた方の負け"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "王手をかけ続けた方の反則負けにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "3nkl3/3p1p3/5G3/9/9/9/9/9/9 b LP 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "L*5b"
+                    ],
+                    [
+                      "L*5c"
+                    ],
+                    [
+                      "L*5d"
+                    ],
+                    [
+                      "L*5e"
+                    ],
+                    [
+                      "L*5f"
+                    ],
+                    [
+                      "L*5g"
+                    ],
+                    [
+                      "L*5h"
+                    ],
+                    [
+                      "L*5i"
+                    ]
+                  ],
+                  "instruction": "持ち駒を打って、相手の玉に王手をかけるにゃ！でも、反則には気をつけるにゃ。",
+                  "explanation": "歩を打って玉を詰ませるのは「打ち歩詰め」という反則にゃ。香なら、打って王手しても大丈夫にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "nkn6/p1p6/G8/9/9/9/9/9/9 b GP 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "G*8b"
+                    ]
+                  ],
+                  "instruction": "1手で相手の玉を詰ませるにゃ！でも、反則には気をつけるにゃ。",
+                  "explanation": "歩を打って詰ませるのは「打ち歩詰め」の反則にゃ。金を打てば、反則にならずに詰みにゃ！"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "勝負の決まり方はばっちり",
+                    "body": "詰み・投了・反則で勝ち負けが決まって、千日手は指し直しにゃ。いよいよ、一局指してみる準備ができたにゃ！",
+                    "layout": "character"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "title": "はじめての一局",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "対局の流れ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "対局の流れ",
+                    "body": "最初は、この順番で始めるにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "一局はこうして始まる",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "並べる",
+                          "text": "自分の駒をはじめの形に並べる"
+                        },
+                        {
+                          "icon": "clock",
+                          "title": "先手・後手",
+                          "text": "振り駒などで、どちらが先か決める"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "あいさつ",
+                          "text": "「お願いします」で始める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "対局の前に、まずすることはどれかにゃ？",
+                    "choices": [
+                      "持ち駒を配る",
+                      "駒を1枚ずつ取る",
+                      "駒をはじめの形に並べる"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "まず、自分の駒をはじめの形に並べるにゃ。持ち駒は、はじめはないにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "最初の1手を指すのはどちらかにゃ？",
+                    "choices": [
+                      "先手",
+                      "後手",
+                      "どちらでもよい"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "1手目は先手が指して、そのあと後手・先手…と交互に指すにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "振り駒",
+                    "body": "先手と後手は「振り駒」で決めることが多いにゃ。歩を5枚投げて、表の歩が多いか裏のと金が多いかで決めるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "振り駒で投げる駒はどれかにゃ？",
+                    "choices": [
+                      "玉",
+                      "歩",
+                      "飛車"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "振り駒では、歩を5枚投げるにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "振り駒で決めるのはどれかにゃ？",
+                    "choices": [
+                      "勝ち負け",
+                      "駒の並べ方",
+                      "先手と後手"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "振り駒は、どちらが先手かを決めるためのものにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "「お願いします」",
+                    "body": "始める前に、相手と「お願いします」とあいさつするにゃ。それから先手が1手目を指して、交互に指していくにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "対局を始めるときのあいさつはどれかにゃ？",
+                    "choices": [
+                      "お願いします",
+                      "いただきます",
+                      "負けました"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "始めるときは「お願いします」、終わったら「ありがとうございました」にゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「お願いします」のあと、何をするかにゃ？",
+                    "choices": [
+                      "後手が1手目を指す",
+                      "先手が1手目を指す",
+                      "持ち駒を打つ"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "あいさつしたら、先手が1手目を指して対局が始まるにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "棋譜の読み方",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "棋譜",
+                    "body": "指した手を記録したものを「棋譜」というにゃ。先手の手には▲、後手の手には△を付けて書くにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「棋譜」はどれかにゃ？",
+                    "choices": [
+                      "駒の並べ方の図",
+                      "反則の一覧",
+                      "指した手の記録"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "棋譜は、指した手を順番に書いた記録にゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "棋譜で、先手の手に付ける記号はどれかにゃ？",
+                    "choices": [
+                      "△",
+                      "▲"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "先手は▲、後手は△にゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "「７六歩」",
+                    "body": "棋譜は「マスの名前＋駒の名前」で書くにゃ。矢印の手は、７六のマスに歩を動かすから「７六歩」にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "7f",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "7g",
+                          "to": "7f"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "矢印の手を、棋譜で書くとどれかにゃ？",
+                    "choices": [
+                      "２七歩",
+                      "８六歩",
+                      "２六歩",
+                      "２六飛"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２六のマスに歩を動かしているから「２六歩」にゃ。動いた先のマスを書くにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "2f",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2g",
+                          "to": "2f"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "矢印の手を、棋譜で書くとどれかにゃ？",
+                    "choices": [
+                      "４八銀",
+                      "３八銀",
+                      "４八金",
+                      "６八銀"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "銀を４八のマスへ動かしているから「４八銀」にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "4h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "3i",
+                          "to": "4h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "矢印の手を、棋譜で書くとどれかにゃ？",
+                    "choices": [
+                      "５八玉",
+                      "６八金",
+                      "４八玉",
+                      "６八玉"
+                    ],
+                    "answerIndex": 3,
+                    "explanation": "玉を６八のマスへ動かしているから「６八玉」にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "6h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "「同」と「打」",
+                    "body": "直前に動いた駒を同じマスで取るときは「同歩」のように「同」と書くにゃ。持ち駒を打つときは「５五角打」のように書くにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "直前に動いた駒を、同じマスで取るときに書く字はどれかにゃ？",
+                    "choices": [
+                      "同",
+                      "打",
+                      "成"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "同じマスで取るときは「同」にゃ。「同歩」なら、歩で取ったという意味にゃ。"
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "持ち駒を打ったときに書く字はどれかにゃ？",
+                    "choices": [
+                      "同",
+                      "打",
+                      "成"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "持ち駒を打ったときは「打」にゃ。「５五角打」なら、持ち駒の角を５五に打ったという意味にゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "棋譜どおりに指す",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "棋譜どおりに指す",
+                    "body": "棋譜を見て、盤の駒を動かしてみるにゃ。数字が筋、漢数字が段、最後が駒の名前だったにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h4h"
+                    ]
+                  ],
+                  "instruction": "棋譜の「▲４八飛」のとおりに指すにゃ！",
+                  "explanation": "「４八飛」は、４八のマスへ飛車を動かす手にゃ。数字が筋、漢数字が段、最後が駒の名前にゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i3h"
+                    ]
+                  ],
+                  "instruction": "棋譜の「▲３八銀」のとおりに指すにゃ！",
+                  "explanation": "「３八銀」は、３八のマスへ銀を動かす手にゃ。数字が筋、漢数字が段、最後が駒の名前にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "矢印の手を、棋譜で書くとどれかにゃ？",
+                    "choices": [
+                      "７七歩",
+                      "７七角",
+                      "８八角",
+                      "７七銀"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "角を７七のマスへ動かしているから「７七角」にゃ。動かした駒の名前を最後に書くにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "7g",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "8h",
+                          "to": "7g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7i7h"
+                    ]
+                  ],
+                  "instruction": "棋譜の「▲７八銀」のとおりに指すにゃ！",
+                  "explanation": "「７八銀」は、７八のマスへ銀を動かす手にゃ。数字が筋、漢数字が段、最後が駒の名前にゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g7f"
+                    ]
+                  ],
+                  "instruction": "棋譜の「▲７六歩」のとおりに指すにゃ！",
+                  "explanation": "「７六歩」は、７六のマスへ歩を動かす手にゃ。数字が筋、漢数字が段、最後が駒の名前にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "対局の心得",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "対局の心得",
+                    "body": "気持ちよく指せるように、この3つを守るにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "最後まで楽しく指す",
+                      "items": [
+                        {
+                          "icon": "clock",
+                          "title": "待ったはしない",
+                          "text": "指した手は取り消さない"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "反則に気をつける",
+                          "text": "二歩・王手放置・打ち歩詰めなど"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "あいさつ",
+                          "text": "「お願いします」から「ありがとうございました」まで"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "待った",
+                    "body": "一度指した手を取り消してやり直すことを「待った」というにゃ。対局では、待ったはしないのがきまりにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "対局で、指した手を取り消してやり直すことを何というかにゃ？",
+                    "choices": [
+                      "投了",
+                      "千日手",
+                      "待った"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "取り消すことを「待った」というにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "対局で「待った」はしてもいいかにゃ？",
+                    "choices": [
+                      "しない",
+                      "1回だけならしてよい",
+                      "何回でもしてよい"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "対局では待ったはしないのがきまりにゃ。1手1手、よく考えて指すにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "駒落ち",
+                    "body": "強い人が自分の駒を何枚か減らして指すことを「駒落ち」というにゃ。強さがちがっても、いい勝負ができるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「駒落ち」はどれかにゃ？",
+                    "choices": [
+                      "駒を盤から落としたら負け",
+                      "強い人が駒を減らして指す",
+                      "取った駒を相手に返す"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "駒落ちは、強い人が駒を減らして指すハンデにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "駒落ちで、駒を減らすのはどちらかにゃ？",
+                    "choices": [
+                      "弱い人",
+                      "先手",
+                      "強い人"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "強い人が駒を減らすから、強さがちがってもいい勝負になるにゃ。"
+                  }
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "駒猫と対局してみよう",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "一局指す準備ができたにゃ",
+                    "body": "駒の動き、反則、王手のかわし方、詰ませ方、勝負のつき方まで覚えたにゃ。もう一局指せるにゃ！",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "対局で気をつけること",
+                    "body": "これだけ覚えておけば大丈夫にゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "王手と詰みを見のがさない",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "王手されたら",
+                          "text": "逃げる・取る・合駒でかわす"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "詰みをねらう",
+                          "text": "頭金など、覚えた形をさがす"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "反則しない",
+                          "text": "二歩・王手放置・打ち歩詰め"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "王手をされたら、どうするかにゃ？",
+                    "choices": [
+                      "逃げる・取る・合駒でかわす",
+                      "ほうっておく",
+                      "すぐ投了する"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "王手はかならずかわすにゃ。ほうっておくと王手放置の反則にゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "どうなったら勝ちかにゃ？",
+                    "choices": [
+                      "相手の駒をたくさん取ったとき",
+                      "相手の玉を詰ませたとき",
+                      "千日手になったとき"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "相手の玉を詰ませたら勝ちにゃ。相手が投了したときも勝ちにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "駒猫と対局してみよう",
+                    "body": "さあ、駒猫と対局してみるにゃ！負けても大丈夫にゃ。「お願いします」で始めて、最後は「ありがとうございました」にゃ。",
+                    "layout": "character"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
