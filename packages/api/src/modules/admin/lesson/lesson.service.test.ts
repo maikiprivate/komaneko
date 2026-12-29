@@ -39,6 +39,7 @@ const createMockLesson = (overrides: Partial<Lesson> = {}): Lesson => ({
   id: 'lesson-1',
   order: 1,
   title: 'テストレッスン',
+  kind: 'normal',
   sectionId: 'section-1',
   createdAt: mockDate,
   updatedAt: mockDate,

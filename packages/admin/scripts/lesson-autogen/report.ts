@@ -206,9 +206,16 @@ export function renderMixedCourseReport(
   lines.push(
     `- ステップ: ${total((l) => l.order.length)}（説明 ${total((l) => count(l, 'slide'))}・クイズ ${total((l) => count(l, 'quiz'))}・指す問題 ${total((l) => l.problems.length)}）`,
   )
+  const usesHearts = (l: GeneratedLesson) => l.kind !== 'review' && l.problems.length > 0
   lines.push(
-    `- ハートを使わない（指す問題のない）レッスン: ${lessons.filter((l) => l.problems.length === 0).length}`,
+    `- ハートを使わない（指す問題のない）レッスン: ${lessons.filter((l) => l.kind !== 'review' && l.problems.length === 0).length}`,
   )
+  const reviews = lessons.filter((l) => l.kind === 'review')
+  if (reviews.length > 0) {
+    lines.push(
+      `- おさらいのレッスン（ハートを使わない。指す問題は元と同じ型で局面を作り直す）: ${reviews.length}`,
+    )
+  }
   lines.push('- 文はすべて下書き（オーナーがあとで直す）')
   lines.push('')
   lines.push('## 一覧')
@@ -220,7 +227,7 @@ export function renderMixedCourseReport(
     for (const [li, lesson] of lessons.filter((l) => l.sectionTitle === section.title).entries()) {
       n++
       lines.push(
-        `| ${li === 0 ? `${si + 1}. ${section.title}` : ''} | ${n} | ${lesson.lessonTitle} | ${lesson.order.length} | ${count(lesson, 'slide')} | ${count(lesson, 'quiz')} | ${lesson.problems.length} | ${lesson.problems.length > 0 ? '使う' : 'なし'} |`,
+        `| ${li === 0 ? `${si + 1}. ${section.title}` : ''} | ${n} | ${lesson.lessonTitle} | ${lesson.order.length} | ${count(lesson, 'slide')} | ${count(lesson, 'quiz')} | ${lesson.problems.length} | ${usesHearts(lesson) ? '使う' : 'なし'} |`,
       )
     }
   }
@@ -240,11 +247,28 @@ export function renderMixedCourseReport(
     }
     lines.push(`### ${lesson.lessonTitle}（${lesson.order.length}ステップ）`)
     lines.push('')
-    if (lesson.problems.length === 0) {
+    if (lesson.kind === 'review') {
+      lines.push('おさらいのレッスン（ハートを使わない）。出どころ:')
+      lines.push('')
+      const counts = new Map<string, number>()
+      for (const src of lesson.sources ?? []) {
+        const k = src.back === 0 ? 'いまのユニット' : `${src.back}つ前`
+        counts.set(`${k}（${src.section}）`, (counts.get(`${k}（${src.section}）`) ?? 0) + 1)
+      }
+      for (const [k, n] of counts) lines.push(`- ${k}: ${n}問`)
+      lines.push('')
+    } else if (lesson.problems.length === 0) {
       lines.push('座学だけのレッスン（ハートを使わない）')
       lines.push('')
     }
     for (const [i, o] of lesson.order.entries()) {
+      const src = lesson.sources?.[i]
+      if (src) {
+        lines.push(
+          `${i + 1}. の出どころ: ${src.section} / ${src.lesson}（${src.back === 0 ? 'いまのユニット' : `${src.back}つ前のユニット`}）`,
+        )
+        lines.push('')
+      }
       if (o.kind === 'lecture') {
         lines.push(...renderLecture([lesson.lecture[o.index]], `${i + 1}. `, '####'))
       } else {

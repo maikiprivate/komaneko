@@ -89,7 +89,7 @@ export class LessonService {
   }
 
   /**
-   * レッスンの完了でハートを使うか（指す問題を1つでも含むか）
+   * レッスンの完了でハートを使うか（指す問題を1つでも含み、おさらいのレッスンでないか）
    *
    * 完了の記録で使う。公開状態は問わない（記録は今までどおり受け付ける）。
    * レッスンがなければ LESSON_NOT_FOUND。
@@ -99,7 +99,7 @@ export class LessonService {
     if (!lesson) {
       throw new AppError('LESSON_NOT_FOUND')
     }
-    return lessonUsesHearts(lesson.problems)
+    return lessonUsesHearts(lesson.problems, lesson.kind)
   }
 
   /**

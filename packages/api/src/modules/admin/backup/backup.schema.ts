@@ -5,6 +5,7 @@
 import { z } from 'zod'
 
 import {
+  lessonKindSchema,
   lessonStepContentSchema,
   lessonStepTypeSchema,
   moveTreeSchema,
@@ -80,6 +81,8 @@ export const lessonProblemExportSchema = z
 export const lessonExportSchema = z.object({
   order: z.number(),
   title: z.string(),
+  /** レッスンの種類（省略時は normal。review = おさらい。今までのファイルはすべて normal） */
+  kind: lessonKindSchema.default('normal'),
   problems: z.array(lessonProblemExportSchema),
 })
 

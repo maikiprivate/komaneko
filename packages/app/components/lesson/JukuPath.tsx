@@ -5,12 +5,15 @@
  * 配置の計算は lib/lesson/pathLayout.ts（テスト済み）。ここは描くだけ。
  *
  * 指す問題を含まないレッスン（座学）は、丸に本のマークを描き、名前の下に「ハートなし」を出す。
+ * おさらいのレッスン（kind = review）は、丸にぐるっと回る矢印を描き、名前の下に「おさらい」を出す。
+ * 古いアプリは kind を読まないので、おさらいは座学と同じ見た目になる（サーバーが usesHearts = false を返す）。
  */
 
+import { normalizeLessonKind } from '@komaneko/shared'
 import { useMemo } from 'react'
 import { Image, Pressable, StyleSheet, View } from 'react-native'
 
-import { BookIcon, CheckIcon, LockIcon } from '@/components/icons/AppIcons'
+import { BookIcon, CheckIcon, LockIcon, ReviewIcon } from '@/components/icons/AppIcons'
 import { Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { spacing } from '@/constants/Theme'
@@ -41,12 +44,15 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
     let peekShown = false
     return course.sections.map((section, index) => {
       const layout = layoutPathSection(
-        section.lessons.map((lesson) => ({
-          id: lesson.id,
-          title: lesson.title,
-          status: statuses.get(lesson.id) ?? 'locked',
-          ...(isLectureLesson(lesson) && { note: LECTURE_NOTE }),
-        })),
+        section.lessons.map((lesson) => {
+          const kind = nodeKindOf(lesson)
+          return {
+            id: lesson.id,
+            title: lesson.title,
+            status: statuses.get(lesson.id) ?? 'locked',
+            ...(kind !== 'move' && { note: NOTES[kind] }),
+          }
+        }),
         { width, startIndex },
       )
       startIndex += section.lessons.length
@@ -107,7 +113,7 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
                   <PathNode
                     key={node.id}
                     node={node}
-                    isLecture={isLectureLesson(lesson)}
+                    kind={nodeKindOf(lesson)}
                     onPress={() => onLessonPress(lesson)}
                   />
                 )
@@ -120,20 +126,46 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
   )
 }
 
-/** 座学（指す問題なし。ハートを使わない）か。古いサーバーは usesHearts を返さない＝指す問題 */
-function isLectureLesson(lesson: LessonSummary): boolean {
-  return lesson.usesHearts === false
+/**
+ * 丸の種類
+ * - review: おさらい（kind = review）
+ * - lecture: 座学（指す問題なし。ハートを使わない。古いサーバーは usesHearts を返さない＝指す問題）
+ * - move: ふつうのレッスン
+ */
+type NodeKind = 'move' | 'lecture' | 'review'
+
+function nodeKindOf(lesson: LessonSummary): NodeKind {
+  if (normalizeLessonKind(lesson.kind) === 'review') return 'review'
+  return lesson.usesHearts === false ? 'lecture' : 'move'
 }
 
-const LECTURE_NOTE = 'ハートなし'
+const NOTES: Record<Exclude<NodeKind, 'move'>, string> = {
+  lecture: 'ハートなし',
+  review: 'おさらい',
+}
+const A11Y_KIND: Record<NodeKind, string> = {
+  move: '',
+  lecture: '（座学・ハートなし）',
+  review: '（おさらい・ハートなし）',
+}
+
+/** 丸の中のマーク（座学は本、おさらいは回る矢印） */
+function KindIcon({ kind, size, color }: { kind: NodeKind; size: number; color: string }) {
+  return kind === 'review' ? (
+    <ReviewIcon size={size} color={color} strokeWidth={2.6} />
+  ) : (
+    <BookIcon size={size} color={color} strokeWidth={2.4} />
+  )
+}
 
 function PathNode({
   node,
-  isLecture,
+  kind,
   onPress,
-}: { node: PathNodeLayout; isLecture: boolean; onPress: () => void }) {
+}: { node: PathNodeLayout; kind: NodeKind; onPress: () => void }) {
   const piece = getPieceImage(pieceTypeForLessonTitle(node.title) ?? 'fu')
-  const a11yKind = isLecture ? '（座学・ハートなし）' : ''
+  const isLecture = kind !== 'move'
+  const a11yKind = A11Y_KIND[kind]
   const note = node.noteRect ? (
     <View
       style={[
@@ -149,7 +181,11 @@ function PathNode({
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
-      <BookIcon size={12} color={palette.orangeInk} strokeWidth={2.6} />
+      {kind === 'review' ? (
+        <ReviewIcon size={12} color={palette.orangeInk} strokeWidth={2.8} />
+      ) : (
+        <BookIcon size={12} color={palette.orangeInk} strokeWidth={2.6} />
+      )}
       <Text style={styles.noteText} numberOfLines={1}>
         {node.note}
       </Text>
@@ -176,7 +212,7 @@ function PathNode({
           <View style={styles.currentRing} />
           <View style={styles.currentFace}>
             {isLecture ? (
-              <BookIcon size={40} color={palette.white} strokeWidth={2.4} />
+              <KindIcon kind={kind} size={40} color={palette.white} />
             ) : (
               <Image source={piece} style={styles.currentPiece} resizeMode="contain" />
             )}
@@ -225,11 +261,7 @@ function PathNode({
         {done && <View style={styles.doneStep} />}
         <View style={[styles.smallFace, done ? styles.doneFace : styles.lockedFace]}>
           {isLecture ? (
-            <BookIcon
-              size={30}
-              color={done ? palette.orangeInk : palette.inkFaint}
-              strokeWidth={2.4}
-            />
+            <KindIcon kind={kind} size={30} color={done ? palette.orangeInk : palette.inkFaint} />
           ) : (
             <Image
               source={piece}

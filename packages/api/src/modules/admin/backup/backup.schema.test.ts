@@ -116,3 +116,26 @@ describe('lessonFullExportSchema のステップの種類', () => {
     )
   })
 })
+
+describe('lessonFullExportSchema のレッスンの種類（kind）', () => {
+  const withKind = (kind: unknown) => {
+    const data = exportData([['7g7f']])
+    const lesson = data.items[0]?.sections[0]?.lessons[0] as Record<string, unknown>
+    if (kind !== undefined) lesson.kind = kind
+    return data
+  }
+  const kindOf = (data: unknown) =>
+    lessonFullExportSchema.parse(data).items[0]?.sections[0]?.lessons[0]?.kind
+
+  it('省略したら normal（今までのファイル）', () => {
+    expect(kindOf(withKind(undefined))).toBe('normal')
+  })
+
+  it('review（おさらい）を受け入れる', () => {
+    expect(kindOf(withKind('review'))).toBe('review')
+  })
+
+  it('知らない種類は取り込まない', () => {
+    expect(lessonFullExportSchema.safeParse(withKind('weak')).success).toBe(false)
+  })
+})

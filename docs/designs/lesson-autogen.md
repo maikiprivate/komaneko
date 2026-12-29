@@ -325,6 +325,12 @@ iPhone 18 Pro シミュレータの Expo Go で、Metro（ポート 8083、`EXPO
 - 検証（`komaRules.test.ts`）: 最小コースと同じ確かめ方（取り込みスキーマ・合法手・管理画面の読み込み・アプリの判定、seed 1〜30）に加えて、
   座学の盤の図の「事実」（光ったマスが駒の動ける先と同じか、マスの名前、打てる筋・段、王手かどうか、駒の置き場所）を、アプリ側のルールで確かめ直す
 
+### おさらい（復習）レッスン
+
+解説ユニットの3レッスン目のあとに、おさらいのレッスン（`kind: review`、ハートを使わない）を1つずつ入れた（7つ。41 → 48レッスン）。
+`patterns/komaRules.ts` の最後で、元のコース `komaRulesBaseCourse` を `review.ts` の `withReviewLessons` で包んでいる。
+決まり・選び方・使い方は [lesson-review.md](lesson-review.md) と `scripts/lesson-autogen/README.md`。
+
 ## 使い方
 
 ```bash

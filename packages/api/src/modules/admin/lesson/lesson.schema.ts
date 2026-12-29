@@ -3,6 +3,7 @@
  */
 
 import {
+  LESSON_KINDS,
   LESSON_STEP_TYPES,
   type LessonStepContent,
   type MoveTreeData,
@@ -73,11 +74,16 @@ export type UpdateSectionInput = z.infer<typeof updateSectionSchema>
 // Lesson
 // =============================================================================
 
+/** レッスンの種類（normal: ふつう / review: おさらい。ハートを使わない） */
+export const lessonKindSchema = z.enum(LESSON_KINDS)
+
 export const createLessonSchema = z.object({
   title: z
     .string()
     .min(1, 'タイトルは必須です')
     .max(MAX_TITLE_LENGTH, `タイトルは${MAX_TITLE_LENGTH}文字以内で入力してください`),
+  /** 省略時は normal */
+  kind: lessonKindSchema.optional(),
   sectionId: z.string().uuid('無効なセクションIDです'),
 })
 
@@ -89,6 +95,7 @@ export const updateLessonSchema = z.object({
     .min(1, 'タイトルは必須です')
     .max(MAX_TITLE_LENGTH, `タイトルは${MAX_TITLE_LENGTH}文字以内で入力してください`)
     .optional(),
+  kind: lessonKindSchema.optional(),
 })
 
 export type UpdateLessonInput = z.infer<typeof updateLessonSchema>

@@ -2,7 +2,12 @@
  * レッスンAPIルーター
  */
 
-import { countLessonSteps, lessonUsesHearts, normalizeLessonStepType } from '@komaneko/shared'
+import {
+  countLessonSteps,
+  lessonUsesHearts,
+  normalizeLessonKind,
+  normalizeLessonStepType,
+} from '@komaneko/shared'
 import type { FastifyInstance } from 'fastify'
 
 import { prisma } from '../../db/client.js'
@@ -23,15 +28,17 @@ import { LessonService } from './lesson.service.js'
  *
  * - problemCount: ステップ（指す問題・説明・クイズ）の数。今までのアプリ向けにそのまま残す
  * - stepCounts: 種類ごとの数
- * - usesHearts: 指す問題を含むか（含まなければハートを使わない「座学」）
+ * - kind: レッスンの種類（normal / review = おさらい）。古いアプリは読まない（知らなければふつうのレッスン）
+ * - usesHearts: ハートを使うか（指す問題のない「座学」と、おさらいのレッスンは使わない）
  */
 function toLessonSummary(lesson: LessonWithSteps) {
   return {
     id: lesson.id,
     title: lesson.title,
+    kind: normalizeLessonKind(lesson.kind),
     problemCount: lesson.problems.length,
     stepCounts: countLessonSteps(lesson.problems),
-    usesHearts: lessonUsesHearts(lesson.problems),
+    usesHearts: lessonUsesHearts(lesson.problems, lesson.kind),
   }
 }
 
@@ -129,6 +136,8 @@ export async function lessonRouter(app: FastifyInstance) {
       data: {
         id: lesson.id,
         title: lesson.title,
+        kind: normalizeLessonKind(lesson.kind),
+        usesHearts: lessonUsesHearts(lesson.problems, lesson.kind),
         sectionId: lesson.sectionId,
         problems: lesson.problems.map((problem) => ({
           id: problem.id,
@@ -151,7 +160,7 @@ export async function lessonRouter(app: FastifyInstance) {
    * レッスンの学習結果を記録し、ハート消費とストリーク更新を行う。
    * - 完了時のみ呼び出し（中断時はAPI呼び出しなし）
    * - 問題ごとの詳細（isCorrect, usedHint, usedSolution）を記録。説明・クイズは送らない
-   * - 指す問題を含むレッスンは1ハート消費。説明とクイズだけのレッスンは消費しない（サーバーで判断）
+   * - 指す問題を含むレッスンは1ハート消費。説明とクイズだけのレッスンと、おさらいのレッスンは消費しない（サーバーで判断）
    * - 常にストリーク更新
    */
   app.post('/record', async (request, reply) => {

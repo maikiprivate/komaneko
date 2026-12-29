@@ -10,11 +10,15 @@
  * 成った駒は「成る・成らない」のユニットから。打ち歩詰めは第2章に回すので、ここでは出さない。
  * 座学は「説明1つ → クイズ2〜3問」のまとまり（lectureRules.ts）。指す問題はまとまりの後に置く。
  * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。「どこへ動かしても正解」の問題は、そのレッスンの最初の指す問題だけ。
+ *
+ * 解説ユニットの3レッスン目のあとに、おさらい（復習）のレッスンを1つずつ入れる（review.ts の withReviewLessons）。
+ * 練習ユニットには入れない。おさらいはハートを使わない。
  */
 
 import type { PieceType } from '../../../src/lib/shogi/types'
 import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
 import { balanceAnswers } from '../lectureRules'
+import { type UnitKind, withReviewLessons } from '../review'
 import {
   ikidokoro,
   ikidokoroKyo,
@@ -95,7 +99,11 @@ const lesson = (title: string, steps: LessonStepSpec[], pieces?: PieceType[]) =>
   ...(pieces && { pieces }),
 })
 
-export const komaRulesCourse: CourseSpec = balanceAnswers({
+/** ユニットの種類（L = 解説、P = 練習。docs/content-plan/content-plan.md の新1〜9） */
+export const KOMA_RULES_UNITS: UnitKind[] = ['L', 'L', 'L', 'L', 'P', 'L', 'L', 'L', 'P']
+
+/** おさらいのレッスンを入れる前のコース */
+export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
   // 入門の第1章なので order 1（いまの「駒の動かし方」と入れ替える想定）。
   // 取り込みは order で重複判定する（overwrite だと同じ order の既存コースが消える）ので、
   // 取り込む前に order 1 の中身を確かめること
@@ -430,4 +438,18 @@ export const komaRulesCourse: CourseSpec = balanceAnswers({
       ],
     },
   ],
+})
+
+/** コース「駒とルール」（おさらいのレッスン入り） */
+export const komaRulesCourse: CourseSpec = withReviewLessons(komaRulesBaseCourse, {
+  units: KOMA_RULES_UNITS,
+  titles: {
+    0: 'ここまでのおさらい',
+    1: 'おさらい: 将棋の基本と玉',
+    2: 'おさらい: 歩・香・桂',
+    3: 'おさらい: 金・銀',
+    5: 'おさらい: 駒の動き',
+    6: 'おさらい: 取る・打つ',
+    7: 'おさらい: 成る・成らない',
+  },
 })

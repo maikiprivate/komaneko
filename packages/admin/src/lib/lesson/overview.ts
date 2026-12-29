@@ -242,7 +242,11 @@ export const STEP_TYPE_LABELS: Record<LessonStepType, string> = {
 }
 
 /** レッスンのまとめ（ステップ数・種類ごとの数・ハートを使うか） */
-export function summarizeLesson(steps: ReadonlyArray<{ type?: unknown }>): {
+export function summarizeLesson(
+  steps: ReadonlyArray<{ type?: unknown }>,
+  /** レッスンの種類（おさらい = review はハートを使わない） */
+  kind?: unknown,
+): {
   total: number
   counts: Record<LessonStepType, number>
   usesHearts: boolean
@@ -254,7 +258,7 @@ export function summarizeLesson(steps: ReadonlyArray<{ type?: unknown }>): {
   return {
     total: steps.length,
     counts,
-    usesHearts: lessonUsesHearts(steps),
+    usesHearts: lessonUsesHearts(steps, kind),
     countsText: order
       .filter((t) => counts[t] > 0)
       .map((t) => `${STEP_TYPE_LABELS[t]} ${counts[t]}`)
