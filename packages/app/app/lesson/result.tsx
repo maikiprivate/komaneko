@@ -11,6 +11,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { LessonFeedbackCard } from '@/components/feedback/LessonFeedbackCard'
 import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, ProgressBar, SecondaryButton, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
@@ -202,6 +203,11 @@ export default function LessonResultScreen() {
             </View>
           </View>
 
+          {/* どうだったにゃ？（送らずにそのまま下のボタンで進める） */}
+          <View style={styles.feedbackSection}>
+            <LessonFeedbackCard lessonId={params.lessonId} />
+          </View>
+
           <View style={styles.spacerBottom} />
 
           {/* アクションボタン */}
@@ -332,6 +338,9 @@ const styles = StyleSheet.create({
   statLabel: {
     fontSize: 12,
     fontWeight: '700',
+  },
+  feedbackSection: {
+    marginTop: 16,
   },
   spacerBottom: {
     flex: 1,

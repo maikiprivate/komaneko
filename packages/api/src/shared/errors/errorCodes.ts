@@ -28,6 +28,7 @@ export const ErrorCodes = {
   PROBLEM_NOT_FOUND: { status: 404, message: '問題が見つかりません' },
   DAILY_PROBLEM_NOT_FOUND: { status: 404, message: '今日の1問が見つかりません' },
   DAILY_PROBLEM_UNAVAILABLE: { status: 404, message: '今日の1問を用意できませんでした' },
+  FEEDBACK_NOT_FOUND: { status: 404, message: 'ご意見が見つかりません' },
   BACKUP_FILE_NOT_FOUND: { status: 404, message: 'バックアップファイルが見つかりません' },
 
   // ========== バックアップ ==========
@@ -35,6 +36,13 @@ export const ErrorCodes = {
 
   // ========== 今日の1問 ==========
   DAILY_PROBLEM_EXPIRED: { status: 400, message: 'この問題の受付は終わりました' },
+
+  // ========== ご意見 ==========
+  FEEDBACK_RATE_LIMITED: {
+    status: 429,
+    message: 'ご意見の送信が続いています。しばらくしてからもう一度送ってください',
+  },
+  FEEDBACK_EDIT_EXPIRED: { status: 400, message: 'このご意見はもう書き直せません' },
 
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },

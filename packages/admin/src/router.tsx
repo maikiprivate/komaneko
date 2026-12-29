@@ -7,6 +7,7 @@ import { Layout } from './components/Layout'
 import { useAuth } from './hooks/useAuth'
 import { Backup } from './pages/Backup'
 import { Dashboard } from './pages/Dashboard'
+import { Feedback } from './pages/Feedback'
 import { Login } from './pages/Login'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
@@ -99,6 +100,10 @@ export const router = createBrowserRouter([
       {
         path: 'backup',
         element: <Backup />,
+      },
+      {
+        path: 'feedback',
+        element: <Feedback />,
       },
     ],
   },

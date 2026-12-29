@@ -3,18 +3,22 @@
  * - 下からスライドインで全画面表示
  * - ログアウト、退会機能を提供
  * - プライバシーポリシー・利用規約へのリンク
+ * - ご意見・ご要望のフォーム
  */
 
 import { useEffect, useState } from 'react'
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { FeedbackFormModal } from '@/components/feedback/FeedbackFormModal'
 import { ChevronIcon, CloseIcon } from '@/components/icons/AppIcons'
 import { Card, IconButton, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { borderWidth, spacing, typography } from '@/constants/Theme'
 import { ApiError, getErrorMessage } from '@/lib/api/client'
+import { sendGeneralFeedback } from '@/lib/api/feedback'
 import { useAuth } from '@/lib/auth/AuthContext'
+import { GENERAL_FEEDBACK_TEXT } from '@/lib/feedback/feedback'
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/lib/legal/links'
 import { openLegalPage } from '@/lib/legal/openLegalPage'
 import {
@@ -35,11 +39,14 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
   const { user, logout, deleteAccount } = useAuth()
   // ログアウト/退会時はアニメーションを無効にして白い画面が見えるのを防ぐ
   const [disableAnimation, setDisableAnimation] = useState(false)
+  // ご意見・ご要望のフォーム
+  const [feedbackVisible, setFeedbackVisible] = useState(false)
 
   // モーダルが閉じられたときにアニメーション状態をリセット
   useEffect(() => {
     if (!visible) {
       setDisableAnimation(false)
+      setFeedbackVisible(false)
     }
   }, [visible])
 
@@ -149,10 +156,12 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
           {/* このアプリについて */}
           <Text style={styles.sectionTitle}>このアプリについて</Text>
           <Card contentStyle={styles.card}>
+            <SettingsRow label="ご意見・ご要望を送る" onPress={() => setFeedbackVisible(true)} />
             <SettingsRow
               label="プライバシーポリシー"
               onPress={() => openLegalPage(PRIVACY_POLICY_URL)}
               accessibilityRole="link"
+              divider
             />
             <SettingsRow
               label="利用規約"
@@ -181,6 +190,16 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
           )}
         </ScrollView>
       </View>
+
+      <FeedbackFormModal
+        visible={feedbackVisible}
+        onClose={() => setFeedbackVisible(false)}
+        text={GENERAL_FEEDBACK_TEXT}
+        required
+        onSubmit={async (message) => {
+          await sendGeneralFeedback(message)
+        }}
+      />
     </Modal>
   )
 }

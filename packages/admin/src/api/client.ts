@@ -48,9 +48,17 @@ export function clearToken(): void {
 }
 
 /**
- * APIリクエストを実行
+ * APIリクエストを実行（data を返す）
  */
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const json = await apiRequestJson<{ data: T }>(path, options)
+  return json?.data as T
+}
+
+/**
+ * APIリクエストを実行し、レスポンスの JSON 全体を返す（pagination など data 以外も使うとき）
+ */
+export async function apiRequestJson<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken()
 
   const headers: HeadersInit = {
@@ -83,5 +91,5 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     )
   }
 
-  return json.data as T
+  return json as T
 }

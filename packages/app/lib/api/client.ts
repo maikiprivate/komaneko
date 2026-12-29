@@ -26,6 +26,10 @@ export type ApiErrorCode =
   | 'DAILY_PROBLEM_NOT_FOUND'
   | 'DAILY_PROBLEM_UNAVAILABLE'
   | 'DAILY_PROBLEM_EXPIRED'
+  | 'LESSON_NOT_FOUND'
+  | 'FEEDBACK_NOT_FOUND'
+  | 'FEEDBACK_RATE_LIMITED'
+  | 'FEEDBACK_EDIT_EXPIRED'
   | 'INTERNAL_ERROR'
   | 'DATABASE_ERROR'
   | 'NETWORK_ERROR'
@@ -222,6 +226,10 @@ export function getErrorMessage(code: ApiErrorCode): string {
     DAILY_PROBLEM_NOT_FOUND: '今日の1問が見つかりません',
     DAILY_PROBLEM_UNAVAILABLE: '今日の1問を用意できませんでした',
     DAILY_PROBLEM_EXPIRED: 'この問題の受付は終わりました',
+    LESSON_NOT_FOUND: 'レッスンが見つかりません',
+    FEEDBACK_NOT_FOUND: 'ご意見が見つかりません',
+    FEEDBACK_RATE_LIMITED: 'しばらくしてからもう一度送ってください',
+    FEEDBACK_EDIT_EXPIRED: 'このご意見はもう書き直せません',
     INTERNAL_ERROR: 'サーバーエラーが発生しました',
     DATABASE_ERROR: 'サーバーエラーが発生しました',
     NETWORK_ERROR: 'ネットワークに接続できません',
