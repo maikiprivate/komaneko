@@ -9,6 +9,7 @@ import { Backup } from './pages/Backup'
 import { Dashboard } from './pages/Dashboard'
 import { Login } from './pages/Login'
 import { LessonList } from './pages/lesson/LessonList'
+import { LessonOverview } from './pages/lesson/LessonOverview'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
 
 /**
@@ -86,6 +87,10 @@ export const router = createBrowserRouter([
       {
         path: 'lessons',
         element: <LessonList />,
+      },
+      {
+        path: 'lessons/overview',
+        element: <LessonOverview />,
       },
       {
         path: 'lessons/problems/:lessonId',

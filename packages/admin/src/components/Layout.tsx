@@ -9,6 +9,7 @@ const navItems = [
   { path: '/', label: 'ホーム', icon: 'home' },
   { path: '/tsumeshogi', label: '詰将棋', icon: 'puzzle' },
   { path: '/lessons', label: 'レッスン', icon: 'book' },
+  { path: '/lessons/overview', label: '駒塾の中身', icon: 'document' },
   { path: '/backup', label: 'バックアップ', icon: 'archive' },
 ]
 
@@ -45,6 +46,16 @@ function NavIcon({ name, className }: { name: string; className?: string }) {
         />
       </svg>
     ),
+    document: (
+      <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+        />
+      </svg>
+    ),
     archive: (
       <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -73,6 +84,13 @@ export function Layout() {
   const { user, logout } = useAuth()
   const location = useLocation()
 
+  // いちばん長く一致する項目だけを選択中にする（/lessons と /lessons/overview）
+  const matches = (path: string) =>
+    location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`))
+  const activePath = navItems
+    .filter((item) => matches(item.path))
+    .sort((a, b) => b.path.length - a.path.length)[0]?.path
+
   const handleLogout = async () => {
     try {
       await logout()
@@ -82,9 +100,9 @@ export function Layout() {
   }
 
   return (
-    <div className="h-screen flex overflow-hidden">
+    <div className="h-screen flex overflow-hidden print:h-auto print:block print:overflow-visible">
       {/* サイドバー（画面高さに固定） */}
-      <aside className="w-44 bg-slate-800 text-white flex flex-col flex-shrink-0">
+      <aside className="w-44 bg-slate-800 text-white flex flex-col flex-shrink-0 print:hidden">
         {/* ロゴ */}
         <div className="px-4 py-4 border-b border-slate-700 text-center">
           <span className="text-xl font-serif tracking-widest">駒猫</span>
@@ -94,9 +112,7 @@ export function Layout() {
         <nav className="flex-1 py-3 px-2 overflow-y-auto">
           <ul className="space-y-1">
             {navItems.map((item) => {
-              const isActive =
-                location.pathname === item.path ||
-                (item.path !== '/' && location.pathname.startsWith(item.path + '/'))
+              const isActive = item.path === activePath
               return (
                 <li key={item.path}>
                   <Link
@@ -130,7 +146,7 @@ export function Layout() {
       </aside>
 
       {/* メインコンテンツ */}
-      <main className="flex-1 bg-gray-100 overflow-y-auto">
+      <main className="flex-1 bg-gray-100 overflow-y-auto print:overflow-visible print:bg-white">
         <Outlet />
       </main>
     </div>

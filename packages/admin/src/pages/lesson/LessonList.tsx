@@ -5,6 +5,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   type ApiCourse,
   type ApiLesson,
@@ -433,15 +434,28 @@ export function LessonList() {
             コース・セクション・レッスンの追加・編集・並び替え
           </p>
         </div>
-        <button
-          onClick={() => setDialog({ type: 'addCourse' })}
-          className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-colors shadow-sm"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
-          コース追加
-        </button>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/lessons/overview"
+            className="px-4 py-2.5 border border-slate-300 bg-white text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50 transition-colors shadow-sm"
+          >
+            駒塾の中身を見る
+          </Link>
+          <button
+            onClick={() => setDialog({ type: 'addCourse' })}
+            className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-colors shadow-sm"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            コース追加
+          </button>
+        </div>
       </div>
 
       {/* コース一覧 */}
