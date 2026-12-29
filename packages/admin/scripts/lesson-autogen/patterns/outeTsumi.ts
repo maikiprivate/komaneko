@@ -9,9 +9,12 @@
  * 1手詰めの正解は、合法手を全部指して詰む手を全部集めたもの（手で書かない）。合法手には打ち歩詰めの手が入らない。
  * 第1章で、駒の動き・取る・打つ・成る・反則は習った前提。手筋や囲いは使わない。
  * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。
+ * 座学の決まり（lectureRules.ts）: 新しいことの説明の直後にクイズを2〜3問。1レッスンは5〜10ステップ。
+ * クイズの正解の位置は balanceAnswers でコース全体をならす。
  */
 
 import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
+import { balanceAnswers } from '../lectureRules'
 import {
   outeAigoma,
   outeCapture,
@@ -39,7 +42,7 @@ const hard = (p: Pattern) => level(withinSet(p), 3)
 
 const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
 
-export const outeTsumiCourse: CourseSpec = {
+export const outeTsumiCourse: CourseSpec = balanceAnswers({
   // 入門の第2章なので order 2（第1章「駒とルール」の次）。
   // 取り込みは order で重複判定する（overwrite だと同じ order の既存コースが消える）ので、
   // 取り込む前に、その order が空いているか確かめること
@@ -51,40 +54,19 @@ export const outeTsumiCourse: CourseSpec = {
     {
       title: '王手と3つのかわし方',
       lessons: [
-        lesson('王手をかける', [
-          ...L.outeLecture,
-          easy(outeGive),
-          ...L.outeAfter,
-          mid(outeGive),
-          ...L.outeThreeWays,
-        ]),
+        lesson('王手をかける', [...L.outeIntro, easy(outeGive), ...L.outeThreeWays, mid(outeGive)]),
         lesson('逃げる', [
-          ...L.nigeLecture,
+          ...L.nigeIntro,
           easy(outeEscape),
-          L.nigeQuiz,
           mid(outeEscape),
-          ...L.nigeAfter,
+          ...L.nigeCheck,
           hard(outeEscapeOne),
         ]),
-        lesson('取る', [
-          ...L.toruLecture,
-          mid(outeCapture),
-          L.toruQuiz,
-          mid(outeCapture),
-          ...L.toruAfter,
-        ]),
-        lesson('合駒', [
-          ...L.aigomaLecture,
-          easy(outeAigoma),
-          L.aigomaQuiz,
-          ...L.aigomaKei,
-          mid(outeAigoma),
-          L.aigomaKindsQuiz,
-        ]),
+        lesson('取る', [...L.toruIntro, mid(outeCapture), mid(outeCapture), ...L.toruCheck]),
+        lesson('合駒', [...L.aigomaIntro, easy(outeAigoma), ...L.aigomaKei, mid(outeAigoma)]),
         lesson('かわし方のまとめ', [
           ...L.outeReview,
           mid(outeCapture),
-          L.outeReviewQuiz,
           mid(outeAigoma),
           hard(outeEscapeOne),
         ]),
@@ -93,29 +75,31 @@ export const outeTsumiCourse: CourseSpec = {
     {
       title: '詰みとは・1手詰め',
       lessons: [
-        lesson('詰みとは', [...L.tsumiLecture, easy(mateAtamaKinDrop), ...L.tsumiAfter]),
-        lesson('頭金', [
-          ...L.atamaKinLecture,
+        lesson('詰みとは', [
+          ...L.tsumiIntro,
+          ...L.tsumiExample,
+          ...L.tsumiHowTo,
           easy(mateAtamaKinDrop),
-          L.atamaKinQuiz,
+        ]),
+        lesson('頭金', [
+          ...L.atamaKinIntro,
+          easy(mateAtamaKinDrop),
           mid(mateAtamaKinDrop),
-          ...L.atamaKinAfter,
+          ...L.atamaKinSupport,
           mid(mateAtamaKinMove),
         ]),
         lesson('腹金・尻金', [
-          ...L.haraKinLecture,
+          ...L.haraKinIntro,
           mid(mateHaraKin),
-          ...L.shiriKinLecture,
+          ...L.shiriKinIntro,
           mid(mateShiriKin),
-          L.kinShapeQuiz,
           hard(mateKinDrop),
         ]),
         lesson('銀で詰ます', [
-          ...L.ginLecture,
+          ...L.ginIntro,
           mid(mateGin),
-          L.ginQuiz,
+          ...L.ginSide,
           mid(mateGin),
-          ...L.ginAfter,
           hard(mateGin),
         ]),
         lesson('詰みを見つけるコツ', [
@@ -175,12 +159,8 @@ export const outeTsumiCourse: CourseSpec = {
     {
       title: '勝負の決まり方',
       lessons: [
-        lesson('打ち歩詰め', [
-          ...L.uchifuLecture,
-          mid(uchifuzume),
-          ...L.tsukiFuLecture,
-          mid(uchifuzumeMate),
-        ]),
+        lesson('打ち歩詰め', [...L.uchifuIntro, ...L.uchifuCheckOk, mid(uchifuzume)]),
+        lesson('突いた歩の詰み', [...L.tsukiFuIntro, mid(uchifuzumeMate), mid(uchifuzume)]),
         lesson('千日手', L.sennichite),
         lesson('入玉と持将棋', L.jishogi),
         lesson('投了と「負けました」', L.touryo),
@@ -196,7 +176,7 @@ export const outeTsumiCourse: CourseSpec = {
       title: 'はじめての一局',
       lessons: [
         lesson('対局の流れ', L.flow),
-        lesson('棋譜の読み方', L.kifuLecture),
+        lesson('棋譜の読み方', [...L.kifuIntro, ...L.kifuRead, ...L.kifuMarks]),
         lesson('棋譜どおりに指す', [
           ...L.kifuPlayLecture,
           easy(kifuMove),
@@ -210,4 +190,4 @@ export const outeTsumiCourse: CourseSpec = {
       ],
     },
   ],
-}
+})

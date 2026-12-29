@@ -193,12 +193,22 @@ export type LectureFact =
   | { kind: 'uchifuzume'; to: string }
   /** from → to の手の棋譜（「７六歩」）。図に矢印があり、説明なら本文に、クイズなら答えの選択肢に書いてある */
   | { kind: 'kifu'; from: string; to: string }
+  /** 淡く光ったマスが筋 file の全部のマスで、答え（クイズ）は「◯筋」 */
+  | { kind: 'file'; file: number }
+  /** 淡く光ったマスが段 rank の全部のマスで、答え（クイズ）は「◯段目」 */
+  | { kind: 'rank'; rank: number }
+  /** 持ち駒の歩を to に打てて、王手になるが詰まない（打ち歩詰めではない）。クイズなら答えが「打てる」で始まる */
+  | { kind: 'drop-check'; to: string }
 
 /** 王手のかわし方（逃げる・取る・合駒） */
 export type Evasion = 'nige' | 'toru' | 'aigoma'
 
-/** 座学の1ステップ（テスト用の事実つき） */
-export type FactStep = LectureStep & { fact?: LectureFact }
+/**
+ * 座学の1ステップ（テスト用の事実つき）
+ * role: 'wrap' は、新しいことを教えない説明（あいさつ・まとめの一言・次への誘い）。
+ * それ以外の説明は「新しいことの説明」で、直後にクイズを2〜3問置く（lectureRules.ts・テストで確かめる）
+ */
+export type FactStep = LectureStep & { fact?: LectureFact; role?: 'wrap' }
 
 export const slide = (
   title: string,
@@ -215,6 +225,12 @@ export const slide = (
 export const talk = (title: string, body: string): FactStep => ({
   type: 'slide',
   content: { title, body, layout: 'character' },
+})
+
+/** 新しいことを教えない説明（あいさつ・まとめの一言・次への誘い。駒猫が主役） */
+export const wrap = (title: string, body: string): FactStep => ({
+  ...talk(title, body),
+  role: 'wrap',
 })
 
 /** 図のない説明（ポイントカード） */

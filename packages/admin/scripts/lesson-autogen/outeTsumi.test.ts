@@ -15,34 +15,12 @@
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  type BoardDiagram,
-  isSquareInRange,
-  lessonUsesHearts,
-  validateLessonStepContent,
-} from '@komaneko/shared'
+import { isSquareInRange, lessonUsesHearts, validateLessonStepContent } from '@komaneko/shared'
 import { describe, expect, it } from 'vitest'
 import type { SequenceMove, SequenceStep } from '../../../app/mocks/lessonData'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
-import type { BoardState, Position } from '../../src/lib/shogi/types'
-import {
-  type Ctx,
-  appApply,
-  appLegal,
-  asTurn,
-  checkProblem,
-  movesPiece,
-  toAppProblem,
-} from './appCheck'
-import {
-  appGetPossibleMoves,
-  appIsCheck,
-  appIsCheckmate,
-  appIsDropPawnMate,
-  appParseSfen,
-  movesMatch,
-  parseSfenMove,
-} from './appLogic'
+import { type Ctx, appLegal, checkProblem, movesPiece, toAppProblem } from './appCheck'
+import { appGetPossibleMoves, appIsDropPawnMate, appParseSfen, movesMatch } from './appLogic'
 import {
   type GeneratedLesson,
   type GeneratedProblem,
@@ -52,7 +30,19 @@ import {
   lessonSteps,
   stepMove,
 } from './generator'
-import type { Evasion, FactStep, LectureFact } from './patterns/komaRulesDiagram'
+import {
+  KANJI,
+  KIFU,
+  ZEN,
+  checkFact,
+  isLegalFor,
+  key,
+  matesApp,
+  parseMove as parse,
+  pos,
+} from './lectureFactCheck'
+import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import type { FactStep } from './patterns/komaRulesDiagram'
 import { outeTsumiCourse } from './patterns/outeTsumi'
 import { createRng } from './rng'
 import { validateExport } from './validate'
@@ -83,268 +73,10 @@ const UNITS: [string, 'L' | 'P'][] = [
 ]
 const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.sectionTitle)
 
-const ZEN = ['', '１', '２', '３', '４', '５', '６', '７', '８', '９']
-const KANJI = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
-const LABEL: Record<string, string> = {
-  fu: '歩',
-  kyo: '香',
-  kei: '桂',
-  gin: '銀',
-  kin: '金',
-  kaku: '角',
-  hi: '飛車',
-  ou: '玉',
-}
-/** 棋譜の駒の名前（生成とは別に書く） */
-const KIFU: Record<string, string> = { ...LABEL, hi: '飛' }
-
-/** "5e" → 盤の位置（9筋が col 0、一段目が row 0） */
-const pos = (square: string): Position => ({
-  row: square.charCodeAt(1) - 'a'.charCodeAt(0),
-  col: 9 - Number(square[0]),
-})
-const name = (square: string) => `${ZEN[Number(square[0])]}${KANJI[pos(square).row + 1]}`
-const key = (p: Position) => `${9 - p.col}${String.fromCharCode(97 + p.row)}`
-const sorted = (xs: string[]) => [...xs].sort()
-const same = (a: string[], b: string[]) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b))
-
-function parse(move: string): SequenceMove {
-  const m = parseSfenMove(move)
-  if (!m) throw new Error(`手が読めない: ${move}`)
-  return m
-}
-
 /** 正解の手順の1手目（相手の手番の pass ではない） */
 function firstMove(step: SequenceStep): SequenceMove {
   if (step.type === 'pass') throw new Error('1手目が pass')
   return step
-}
-
-const isLegalFor = (state: BoardState, m: SequenceMove) =>
-  appLegal(state, 'sente').some((l) => movesMatch(m, l))
-
-/** 指すと相手（後手）の玉が詰むか（アプリのルール） */
-function matesApp(state: BoardState, m: SequenceMove): boolean {
-  const next = asTurn(appApply(state, m), 'gote')
-  return appIsCheck(next.board, 'gote') && appIsCheckmate(next, 'gote')
-}
-
-/** 自分の玉の位置 */
-function ownKing(state: BoardState): Position {
-  for (let row = 0; row < 9; row++) {
-    for (let col = 0; col < 9; col++) {
-      const p = state.board[row][col]
-      if (p?.type === 'ou' && p.owner === 'sente') return { row, col }
-    }
-  }
-  throw new Error('自分の玉がない')
-}
-
-/** 王手のかわし方の種類（生成とは別に、アプリのルールで分ける） */
-function evasionOf(state: BoardState, m: SequenceMove): Evasion {
-  const king = ownKing(state)
-  const target = state.board[m.to.row][m.to.col]
-  if (target && target.owner === 'gote') {
-    const attacks = appGetPossibleMoves(state.board, m.to, target).some(
-      (p: Position) => p.row === king.row && p.col === king.col,
-    )
-    if (attacks) return 'toru'
-  }
-  const fromKing = m.type === 'move' && m.from && m.from.row === king.row && m.from.col === king.col
-  return fromKing ? 'nige' : 'aigoma'
-}
-
-/** 王手されている局面で、できるかわし方 */
-function evasionKinds(state: BoardState): Set<Evasion> {
-  return new Set(appLegal(state, 'sente').map((m) => evasionOf(state, m)))
-}
-
-const pieceAt = (state: BoardState, square: string) => {
-  const p = pos(square)
-  return state.board[p.row][p.col]
-}
-
-const tone = (d: BoardDiagram, t: 'strong' | 'soft') =>
-  (d.highlights ?? []).filter((h) => h.tone === t).map((h) => h.square)
-
-/** 事実が正しければ空の配列、まちがいがあれば理由 */
-function checkFact(step: FactStep, fact: LectureFact): string[] {
-  const errors: string[] = []
-  const d = step.content.diagram
-  const isQuiz = step.type === 'quiz'
-  const choices = step.type === 'quiz' ? step.content.choices : []
-  const answer = step.type === 'quiz' ? step.content.answerIndex : -1
-  const state = d ? appParseSfen(d.sfen) : null
-  const need = (cond: boolean, msg: string) => {
-    if (!cond) errors.push(msg)
-  }
-  if (!state && !['evasion-kinds'].includes(fact.kind)) return ['図がない']
-  const s = state as BoardState
-
-  switch (fact.kind) {
-    case 'check': {
-      need(appIsCheck(s.board, fact.side) === fact.inCheck, '王手かどうかが図と合わない')
-      if (isQuiz) {
-        need(
-          (choices[answer] === 'されている') === fact.inCheck,
-          '「王手されているか」の答えが図と合わない',
-        )
-      }
-      break
-    }
-    case 'mate': {
-      const g = asTurn(s, 'gote')
-      const mated = appIsCheck(s.board, 'gote') && appIsCheckmate(g, 'gote')
-      need(mated === fact.mated, '詰んでいるかどうかが図と合わない')
-      if (isQuiz) {
-        need(
-          (choices[answer] === '詰んでいる') === fact.mated,
-          '「詰んでいるか」の答えが図と合わない',
-        )
-      }
-      break
-    }
-    case 'mate-move': {
-      const m = parse(fact.move)
-      need(isLegalFor(s, m), `${fact.move} が指せない`)
-      need(matesApp(s, m), `${fact.move} で詰まない`)
-      if (m.type === 'drop') {
-        need(m.piece !== 'fu', '持ち駒の歩を打って詰ませている（打ち歩詰め）')
-      }
-      // 図で濃く光らせるのは行き先（矢印があれば矢印の先）
-      need(tone(d as BoardDiagram, 'strong').includes(key(m.to)), '行き先が光っていない')
-      break
-    }
-    case 'mate-choice': {
-      need(fact.moves.length === choices.length, '選択肢の数と手の数が合わない')
-      fact.moves.forEach((mv, i) => {
-        const m = parse(mv)
-        need(isLegalFor(s, m), `選択肢${i + 1}（${mv}）が指せない`)
-        need(matesApp(s, m) === (i === answer), `選択肢${i + 1}: 詰むかどうかが答えと合わない`)
-        need(choices[i].includes(name(key(m.to))), `選択肢${i + 1}に ${name(key(m.to))} がない`)
-      })
-      break
-    }
-    case 'evasion': {
-      need(appIsCheck(s.board, 'sente'), '自分の玉が王手されていない')
-      const m = parse(fact.move)
-      need(isLegalFor(s, m), `${fact.move} が指せない`)
-      need(evasionOf(s, m) === fact.how, `${fact.move} のかわし方が ${fact.how} でない`)
-      need(
-        (d?.arrows ?? []).some((a) => a.from === fact.move.slice(0, 2) && a.to === key(m.to)),
-        '手の矢印がない',
-      )
-      break
-    }
-    case 'evasion-set': {
-      need(appIsCheck(s.board, 'sente'), '自分の玉が王手されていない')
-      need(same([...evasionKinds(s)], fact.available), 'できるかわし方が図と合わない')
-      break
-    }
-    case 'evasion-kinds': {
-      if (!state) return ['図がない']
-      need(appIsCheck(s.board, 'sente'), '自分の玉が王手されていない')
-      const kinds = evasionKinds(s)
-      const label: Record<Evasion, string> = { nige: '逃げる', toru: '取る', aigoma: '合駒' }
-      fact.kinds.forEach((k, i) => {
-        need(choices[i] === label[k], `選択肢${i + 1}が ${label[k]} でない`)
-        need(kinds.has(k) === (i === answer), `${label[k]}: できるかどうかが答えと合わない`)
-      })
-      break
-    }
-    case 'escapes': {
-      need(appIsCheck(s.board, 'sente'), '自分の玉が王手されていない')
-      const from = pos(fact.from)
-      need(pieceAt(s, fact.from)?.type === 'ou', 'from に玉がない')
-      const dests = appLegal(s, 'sente')
-        .filter((m) => m.type === 'move' && m.from?.row === from.row && m.from?.col === from.col)
-        .map((m) => key(m.to))
-      need(same(tone(d as BoardDiagram, 'strong'), [fact.from]), '濃く光ったマスが玉でない')
-      need(
-        same(tone(d as BoardDiagram, 'soft'), dests),
-        `淡く光ったマスが逃げられるマス（${sorted(dests)}）でない`,
-      )
-      break
-    }
-    case 'escape-choice': {
-      need(appIsCheck(s.board, 'sente'), '自分の玉が王手されていない')
-      fact.squares.forEach((sq, i) => {
-        need(choices[i] === name(sq), `選択肢${i + 1}が ${name(sq)} でない`)
-        const m: SequenceMove = { type: 'move', from: pos(fact.from), to: pos(sq) }
-        // アプリで押せるマス（玉の動ける先）であること
-        const reach = appGetPossibleMoves(s.board, pos(fact.from), { type: 'ou', owner: 'sente' })
-        need(
-          reach.some((p: Position) => key(p) === sq),
-          `${name(sq)} は玉の動ける先でない`,
-        )
-        need(
-          (isLegalFor(s, m) === fact.legal) === (i === answer),
-          `${name(sq)}: 逃げられるかどうかが答えと合わない`,
-        )
-      })
-      break
-    }
-    case 'block-drops': {
-      need(appIsCheck(s.board, 'sente'), '自分の玉が王手されていない')
-      const drops = appLegal(s, 'sente')
-        .filter((m) => m.type === 'drop' && m.piece === fact.piece)
-        .map((m) => key(m.to))
-      need(drops.length > 0, '打てるマスがない')
-      need(
-        same(tone(d as BoardDiagram, 'soft'), drops),
-        `淡く光ったマスが打てるマス（${sorted(drops)}）でない`,
-      )
-      break
-    }
-    case 'legal-choice': {
-      need(fact.moves.length === choices.length, '選択肢の数と手の数が合わない')
-      fact.moves.forEach((mv, i) => {
-        const m = parse(mv)
-        need(
-          isLegalFor(s, m) === (i === answer),
-          `選択肢${i + 1}（${mv}）: 指せるかどうかが答えと合わない`,
-        )
-        const piece = m.type === 'move' && m.from ? s.board[m.from.row][m.from.col] : null
-        need(
-          piece?.owner === 'sente' && choices[i].includes(LABEL[piece.type]),
-          `選択肢${i + 1}の駒が合わない`,
-        )
-      })
-      break
-    }
-    case 'uchifuzume': {
-      const to = pos(fact.to)
-      need((s.capturedPieces.sente.fu ?? 0) > 0, '持ち駒に歩がない')
-      need(!s.board[to.row][to.col], '打つマスがふさがっている')
-      need(appIsDropPawnMate(s, to, 'sente'), '歩を打っても詰まない（打ち歩詰めでない）')
-      need(!isLegalFor(s, { type: 'drop', piece: 'fu', to }), '打ち歩詰めの手が合法手に入っている')
-      if (isQuiz) need(choices[answer].startsWith('打てない'), '答えが「打てない」でない')
-      break
-    }
-    case 'kifu': {
-      const piece = pieceAt(s, fact.from)
-      if (!piece) return ['from に駒がない']
-      const label = `${name(fact.to)}${KIFU[piece.type]}`
-      need(
-        (d?.arrows ?? []).some((a) => a.from === fact.from && a.to === fact.to),
-        '手の矢印がない',
-      )
-      need(
-        isLegalFor(s, { type: 'move', from: pos(fact.from), to: pos(fact.to) }),
-        '矢印の手が指せない',
-      )
-      if (isQuiz) {
-        need(choices[answer] === label, `答えが ${label} でない`)
-        need(choices.filter((c) => c === label).length === 1, `${label} の選択肢が1つでない`)
-      } else {
-        need(step.content.body.includes(`「${label}」`), `本文に「${label}」がない`)
-      }
-      break
-    }
-    default:
-      return [`確かめ方がない事実: ${fact.kind}`]
-  }
-  return errors
 }
 
 /** 棋譜どおりの手か（指示文の「▲７六歩」を、生成とは別に読む） */
@@ -394,7 +126,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     expect(generated(42).data).toEqual(committed)
   })
 
-  it('コースの形: order 2・draft、5ユニット（練習は新12）、1ユニット4〜6レッスン、1レッスン5〜8ステップ', () => {
+  it('コースの形: order 2・draft、5ユニット（練習は新12）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -407,15 +139,15 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
       expect(section.lessons.length, section.title).toBeLessThanOrEqual(6)
       for (const lesson of section.lessons) {
         const label = `${section.title}/${lesson.title}`
-        expect(lesson.problems.length, label).toBeGreaterThanOrEqual(5)
-        expect(lesson.problems.length, label).toBeLessThanOrEqual(8)
+        expect(lesson.problems.length, label).toBeGreaterThanOrEqual(MIN_STEPS)
+        expect(lesson.problems.length, label).toBeLessThanOrEqual(MAX_STEPS)
         expect(
           lesson.problems.map((p) => p.order),
           label,
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    expect(lessons).toHaveLength(25)
+    expect(lessons).toHaveLength(26)
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
       if (kind === 'P') {
@@ -459,6 +191,31 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
       '対局の心得',
       '駒猫と対局してみよう',
     ])
+  })
+
+  it('座学の決まり: 新しいことの説明の直後にクイズが2〜3問（同じクイズをくり返さない）', () => {
+    const errors = outeTsumiCourse.sections.flatMap((s) =>
+      s.lessons.flatMap((l) => checkLessonSteps(l.title, lessonSteps(l))),
+    )
+    expect(errors).toEqual([])
+    // 決まりの確かめ方は、クイズが1問しかない並びを見落とさない
+    const lesson = outeTsumiCourse.sections[0].lessons[0]
+    const steps = lessonSteps(lesson)
+    const firstQuiz = steps.findIndex((s) => isLectureStep(s) && s.type === 'quiz')
+    expect(
+      checkLessonSteps('壊した並び', [
+        ...steps.slice(0, firstQuiz + 1),
+        ...steps.slice(firstQuiz + 3),
+      ]),
+    ).not.toEqual([])
+  })
+
+  it('クイズの正解の位置が偏らない', () => {
+    const quizzes = generated(42).lessons.flatMap((l) =>
+      l.lecture.flatMap((s) => (s.type === 'quiz' ? [s.content] : [])),
+    )
+    expect(checkAnswerBalance(quizzes)).toEqual([])
+    expect(checkAnswerBalance(quizzes.map((q) => ({ ...q, answerIndex: 0 })))).not.toEqual([])
   })
 
   it('難しさ: 各レッスンの指す問題は 易→難 の順', () => {
@@ -667,6 +424,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     expect([...kinds].sort()).toEqual([
       'block-drops',
       'check',
+      'drop-check',
       'escape-choice',
       'escapes',
       'evasion',
@@ -758,7 +516,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
         }
       }
     }
-    expect(problems).toBe(30 * 63)
+    expect(problems).toBe(30 * generated(42).lessons.reduce((n, l) => n + l.problems.length, 0))
     expect(errors).toEqual([])
   }, 600_000)
 })

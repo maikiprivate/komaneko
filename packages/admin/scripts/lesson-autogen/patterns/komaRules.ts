@@ -8,11 +8,13 @@
  * 指す問題は、最小コース「駒の動かし方」（patterns/minimum.ts）の型を並べ直して使う。
  * 駒は 玉 → 歩 → 香 → 桂 → 金 → 銀 → 飛車 → 角 の順に習う（まだ習っていない駒は盤に出さない）。
  * 成った駒は「成る・成らない」のユニットから。打ち歩詰めは第2章に回すので、ここでは出さない。
+ * 座学は「説明1つ → クイズ2〜3問」のまとまり（lectureRules.ts）。指す問題はまとまりの後に置く。
  * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。「どこへ動かしても正解」の問題は、そのレッスンの最初の指す問題だけ。
  */
 
 import type { PieceType } from '../../../src/lib/shogi/types'
 import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
+import { balanceAnswers } from '../lectureRules'
 import {
   ikidokoro,
   ikidokoroKyo,
@@ -93,7 +95,7 @@ const lesson = (title: string, steps: LessonStepSpec[], pieces?: PieceType[]) =>
   ...(pieces && { pieces }),
 })
 
-export const komaRulesCourse: CourseSpec = {
+export const komaRulesCourse: CourseSpec = balanceAnswers({
   // 入門の第1章なので order 1（いまの「駒の動かし方」と入れ替える想定）。
   // 取り込みは order で重複判定する（overwrite だと同じ order の既存コースが消える）ので、
   // 取り込む前に order 1 の中身を確かめること
@@ -117,7 +119,7 @@ export const komaRulesCourse: CourseSpec = {
       lessons: [
         lesson(
           '歩の動き',
-          [...L.fuLecture, easy(fuFree), mid(fuCapture), L.fuQuiz, mid(fuSafe(2)), hard(fuSafe(3))],
+          [...L.fuLecture, easy(fuFree), mid(fuCapture), mid(fuSafe(2)), hard(fuSafe(3))],
           upTo('fu'),
         ),
         lesson(
@@ -126,7 +128,6 @@ export const komaRulesCourse: CourseSpec = {
             ...L.kyoLecture,
             easy(kyoFree),
             mid(kyoCapture),
-            L.kyoQuiz,
             mid(kyoWhich),
             mid(bestCapture('kyo')),
             hard(freeCapture('kyo')),
@@ -139,7 +140,6 @@ export const komaRulesCourse: CourseSpec = {
             ...L.keiLecture,
             easy(keiFree),
             mid(keiJump),
-            L.keiQuiz,
             mid(keiCapture),
             mid(whichPiece('kei')),
             hard(freeCapture('kei')),
@@ -148,7 +148,7 @@ export const komaRulesCourse: CourseSpec = {
         ),
         lesson(
           '前に進む駒のまとめ',
-          [...L.forwardSummary, hard(chase('kyo')), L.forwardSummaryQuiz, hard(fork('kei'))],
+          [...L.forwardSummary, hard(chase('kyo')), hard(fork('kei'))],
           upTo('kei'),
         ),
       ],
@@ -162,7 +162,6 @@ export const komaRulesCourse: CourseSpec = {
             ...L.kinLecture,
             easy(kinFree),
             mid(kinTarget),
-            L.kinQuiz,
             mid(kinCapture),
             mid(bestCapture('kin')),
           ],
@@ -170,36 +169,17 @@ export const komaRulesCourse: CourseSpec = {
         ),
         lesson(
           '銀の動き',
-          [
-            ...L.ginLecture,
-            easy(ginFree),
-            mid(ginBack),
-            L.ginQuiz,
-            mid(ginCapture),
-            mid(bestCapture('gin')),
-          ],
+          [...L.ginLecture, easy(ginFree), mid(ginBack), mid(ginCapture), mid(bestCapture('gin'))],
           upTo('gin'),
         ),
         lesson(
           '金と銀のちがい',
-          [
-            ...L.kinGinLecture,
-            mid(kinVsGin),
-            mid(whichPiece('gin')),
-            L.kinGinQuiz,
-            hard(freeCapture('gin')),
-          ],
+          [...L.kinGinLecture, mid(kinVsGin), mid(whichPiece('gin')), hard(freeCapture('gin'))],
           upTo('gin'),
         ),
         lesson(
           '金・銀で両取り',
-          [
-            ...L.forkLecture,
-            mid(freeCapture('kin')),
-            hard(fork('kin')),
-            L.forkQuiz,
-            hard(fork('gin')),
-          ],
+          [...L.forkLecture, mid(freeCapture('kin')), hard(fork('kin')), hard(fork('gin'))],
           upTo('gin'),
         ),
       ],
@@ -209,19 +189,12 @@ export const komaRulesCourse: CourseSpec = {
       lessons: [
         lesson(
           '飛車の動き',
-          [...L.hiLecture, easy(hiFree), mid(hiSide), L.hiQuiz, mid(hiBlocked), mid(hiBack)],
+          [...L.hiLecture, easy(hiFree), mid(hiSide), mid(hiBlocked), mid(hiBack)],
           upTo('hi'),
         ),
         lesson(
           '角の動き',
-          [
-            ...L.kakuLecture,
-            easy(kakuFree),
-            mid(kakuCapture),
-            L.kakuQuiz,
-            mid(kakuBlocked),
-            mid(kakuBack),
-          ],
+          [...L.kakuLecture, easy(kakuFree), mid(kakuCapture), mid(kakuBlocked), mid(kakuBack)],
           upTo('kaku'),
         ),
         lesson(
@@ -230,7 +203,6 @@ export const komaRulesCourse: CourseSpec = {
             ...L.bigPiecesLecture,
             mid(freeCapture('hi')),
             hard(chase('kaku')),
-            L.bigPiecesQuiz,
             hard(fork('hi')),
             hard(fork('kaku')),
           ],
@@ -308,19 +280,12 @@ export const komaRulesCourse: CourseSpec = {
       lessons: [
         lesson(
           '駒を取る',
-          [
-            ...L.takeLecture,
-            easy(takeToHand),
-            L.takeQuiz,
-            mid(takeValue),
-            ...L.takeAfter,
-            mid(takeSafe),
-          ],
+          [...L.takeLecture, easy(takeToHand), mid(takeValue), ...L.takeAfter, mid(takeSafe)],
           BASE,
         ),
         lesson(
           '持ち駒を打つ',
-          [...L.dropLecture, easy(utsuFree), L.dropQuiz, ...L.dropAfter, mid(utsuFu), mid(utsuKei)],
+          [...L.dropLecture, easy(utsuFree), ...L.dropAfter, mid(utsuFu), mid(utsuKei)],
           BASE,
         ),
         lesson(
@@ -329,7 +294,6 @@ export const komaRulesCourse: CourseSpec = {
             ...L.dropAttackLecture,
             mid(dropAim('gin')),
             mid(dropAim('kin')),
-            L.dropAttackQuiz,
             hard(dropFork('gin')),
             hard(dropFork('kei')),
           ],
@@ -337,13 +301,7 @@ export const komaRulesCourse: CourseSpec = {
         ),
         lesson(
           'タダの駒を取る',
-          [
-            ...L.freePieceLecture,
-            mid(bestCapture('hi')),
-            L.freePieceQuiz,
-            hard(takeBestSafe),
-            hard(chase('hi')),
-          ],
+          [...L.freePieceLecture, mid(bestCapture('hi')), hard(takeBestSafe), hard(chase('hi'))],
           BASE,
         ),
       ],
@@ -353,22 +311,27 @@ export const komaRulesCourse: CourseSpec = {
       lessons: [
         lesson(
           '成るとは',
-          [...L.naruLecture, easy(naruFu), L.naruQuiz, mid(naruHi)],
+          [...L.naruLecture, ...L.naruPoints, easy(naruFu), mid(naruHi)],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '成った駒の動き',
-          [...L.promotedLecture, mid(naruTo), L.promotedQuiz, ...L.ryuUmaLecture, mid(ryuDiagonal)],
+          [...L.promotedLecture, mid(naruTo), mid(naruFu)],
+          [...BASE, ...PROMOTED],
+        ),
+        lesson(
+          '龍と馬',
+          [...L.ryuLecture, ...L.umaLecture, mid(ryuDiagonal)],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '成らないこともできる',
-          [...L.narazuLecture, mid(naruGinNarazu), L.narazuQuiz, ...L.narazuAfter, L.narazuQuiz2],
+          [...L.narazuLecture, mid(naruGinNarazu), ...L.narazuAfter],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '成って攻める',
-          [...L.naruAttackLecture, mid(naruHi), mid(ryuDiagonal), L.naruAttackQuiz, hard(naruFork)],
+          [...L.naruAttackLecture, mid(naruHi), mid(ryuDiagonal), hard(naruFork)],
           [...BASE, ...PROMOTED],
         ),
       ],
@@ -379,25 +342,12 @@ export const komaRulesCourse: CourseSpec = {
         lesson('反則ってなに？', L.fouls),
         lesson(
           '二歩',
-          [
-            ...L.nifuLecture,
-            easy(nifuAll),
-            L.nifuQuiz,
-            mid(nifuTarget),
-            ...L.nifuAfter,
-            L.nifuToQuiz,
-          ],
+          [...L.nifuLecture, easy(nifuAll), mid(nifuTarget), ...L.nifuAfter],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '行き所のない駒',
-          [
-            ...L.ikidokoroLecture,
-            mid(ikidokoro),
-            L.ikidokoroQuiz,
-            ...L.ikidokoroAfter,
-            mid(ikidokoroKyo),
-          ],
+          [...L.ikidokoroLecture, mid(ikidokoro), ...L.ikidokoroAfter, mid(ikidokoroKyo)],
           [...BASE, ...PROMOTED],
         ),
         lesson(
@@ -407,7 +357,6 @@ export const komaRulesCourse: CourseSpec = {
             easy(outeGive),
             ...L.outeHouchiLecture,
             mid(outeEscape),
-            L.outeHouchiQuiz,
             mid(outeCapture),
           ],
           [...BASE, ...PROMOTED],
@@ -481,4 +430,4 @@ export const komaRulesCourse: CourseSpec = {
       ],
     },
   ],
-}
+})
