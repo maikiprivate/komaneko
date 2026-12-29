@@ -1,18 +1,24 @@
 /**
  * 駒塾の中身（読むだけ）
  *
- * コースを選ぶと、そのコースの全セクション・全レッスン・全ステップを上から順に1ページで出す。
- * 左の目次からセクション・レッスンへ飛べる。文字の検索はブラウザの検索（⌘F / Ctrl+F）を使う。
+ * コースを選ぶと、そのコースの全セクション・全レッスン・全ステップを、アプリの見た目に近いプレビューで
+ * 1ページに出す。上の見出しはスクロールしても残り、左の目次は今見ている位置を強調する。
+ * 文字の検索はブラウザの検索（⌘F / Ctrl+F）を使う。
  * データは管理用のコース一覧 API（GET /api/admin/lesson/courses）。中身まで入っている。
  */
 
-import { useEffect, useMemo, useState } from 'react'
+import type { LessonStepType } from '@komaneko/shared'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
-import { type ApiCourse, getCourses } from '../../api/lesson'
-import { StatusBadge } from '../../components/common'
-import { OverviewStep } from '../../components/lesson/OverviewStep'
+import { type ApiCourse, type CourseStatus, getCourses } from '../../api/lesson'
+import { StepPreview } from '../../components/lesson/overview/StepPreview'
+import { koma, roundedFont, stepAccents } from '../../components/lesson/overview/theme'
 import { summarizeLesson } from '../../lib/lesson/overview'
+
+/** 上の見出しの高さ（目次の sticky の位置と、飛び先の余白に使う） */
+const HEADER_HEIGHT = 72
+const STEP_TYPES: LessonStepType[] = ['slide', 'quiz', 'move']
 
 function sectionAnchor(id: string) {
   return `section-${id}`
@@ -22,14 +28,85 @@ function lessonAnchor(id: string) {
   return `lesson-${id}`
 }
 
-function scrollToAnchor(anchor: string) {
-  document.getElementById(anchor)?.scrollIntoView({ block: 'start' })
+/** 種類ごとの数を色の点で（0 の種類は出さない） */
+function TypeDots({
+  counts,
+  size = 'sm',
+}: {
+  counts: Record<LessonStepType, number>
+  size?: 'sm' | 'md'
+}) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      {STEP_TYPES.filter((t) => counts[t] > 0).map((t) => (
+        <span
+          key={t}
+          className={`inline-flex items-center gap-1 font-bold tabular-nums ${
+            size === 'md' ? 'text-[12.5px]' : 'text-[11.5px]'
+          }`}
+          style={{ color: stepAccents[t].ink }}
+          title={stepAccents[t].label}
+        >
+          <span
+            className="inline-block w-2 h-2 rounded-full"
+            style={{ background: stepAccents[t].main, printColorAdjust: 'exact' }}
+          />
+          {size === 'md' && <span>{stepAccents[t].label}</span>}
+          {counts[t]}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function StatusPill({ status }: { status: CourseStatus }) {
+  const published = status === 'published'
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full px-2 py-[1px] text-[10.5px] font-bold"
+      style={{
+        background: published ? koma.greenSoft : '#FFF4D6',
+        color: published ? koma.greenInk : '#8A6400',
+      }}
+    >
+      <span
+        className="w-1.5 h-1.5 rounded-full"
+        style={{ background: published ? koma.green : '#D9A400' }}
+      />
+      {published ? '公開中' : '下書き'}
+    </span>
+  )
+}
+
+function HeartPill({ usesHearts }: { usesHearts: boolean }) {
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full px-2 py-[1px] text-[10.5px] font-bold"
+      style={{
+        background: usesHearts ? '#FDE8E6' : koma.track,
+        color: usesHearts ? '#B3332C' : koma.inkMute,
+      }}
+    >
+      <svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 5.4 3 1.8-1.8 3.3-3 5.4-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"
+          fill={usesHearts ? koma.red : 'none'}
+          stroke={usesHearts ? koma.red : koma.inkFaint}
+          strokeWidth="2"
+        />
+      </svg>
+      {usesHearts ? 'ハートを使う' : 'ハートなし'}
+    </span>
+  )
 }
 
 export function LessonOverview() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [courses, setCourses] = useState<ApiCourse[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const tocRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     getCourses()
@@ -53,61 +130,129 @@ export function LessonOverview() {
     }
   }, [course])
 
+  /** レイアウトのスクロールする要素（管理画面の main） */
+  const getScroller = useCallback(
+    () => (rootRef.current?.closest('main') as HTMLElement | null) ?? null,
+    [],
+  )
+
+  // 今見ているレッスン（見出しのすぐ下を通り過ぎた最後のレッスン）
+  useEffect(() => {
+    const scroller = getScroller()
+    if (!scroller || !course) return
+    const lessonIds = course.sections.flatMap((s) => s.lessons.map((l) => l.id))
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const top = scroller.getBoundingClientRect().top + HEADER_HEIGHT + 24
+      let current: string | null = lessonIds[0] ?? null
+      for (const id of lessonIds) {
+        const el = document.getElementById(lessonAnchor(id))
+        if (el && el.getBoundingClientRect().top <= top) current = id
+      }
+      setActiveLessonId(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    scroller.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      scroller.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [course, getScroller])
+
+  // 目次の強調している項目が見えるように目次だけをスクロールする
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 強調が変わったときに動かす（DOM から読む）
+  useEffect(() => {
+    const toc = tocRef.current
+    const item = toc?.querySelector<HTMLElement>('[data-active="true"]')
+    if (!toc || !item) return
+    const itemTop = item.offsetTop
+    if (itemTop < toc.scrollTop + 40 || itemTop > toc.scrollTop + toc.clientHeight - 60) {
+      toc.scrollTop = itemTop - toc.clientHeight / 3
+    }
+  }, [activeLessonId])
+
+  const scrollToAnchor = (anchor: string) => {
+    const scroller = getScroller()
+    const el = document.getElementById(anchor)
+    if (!scroller || !el) return
+    const offset = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+    scroller.scrollTo({ top: scroller.scrollTop + offset - HEADER_HEIGHT - 12, behavior: 'smooth' })
+  }
+
+  const pageStyle = { background: koma.cream, fontFamily: roundedFont, color: koma.ink }
+
   if (error) {
     return <div className="p-8 text-red-600">{error}</div>
   }
   if (!courses) {
-    return <div className="p-8 text-slate-500">読み込み中...</div>
+    return (
+      <div className="p-8 min-h-full" style={pageStyle}>
+        読み込み中...
+      </div>
+    )
   }
   if (!course || !totals) {
-    return <div className="p-8 text-slate-500">コースがありません</div>
+    return (
+      <div className="p-8 min-h-full" style={pageStyle}>
+        コースがありません
+      </div>
+    )
   }
 
-  return (
-    <div className="flex min-h-full print:block">
-      {/* 目次 */}
-      <nav className="w-60 shrink-0 border-r border-slate-200 bg-white print:hidden">
-        <div className="sticky top-0 max-h-screen overflow-y-auto p-4 text-sm">
-          <div className="text-xs font-medium text-slate-400 mb-2">目次</div>
-          <ol className="space-y-3">
-            {course.sections.map((section, si) => (
-              <li key={section.id}>
-                <button
-                  type="button"
-                  onClick={() => scrollToAnchor(sectionAnchor(section.id))}
-                  className="text-left font-semibold text-slate-700 hover:text-primary"
-                >
-                  {si + 1}. {section.title}
-                </button>
-                <ol className="mt-1 ml-3 space-y-0.5">
-                  {section.lessons.map((lesson, li) => (
-                    <li key={lesson.id}>
-                      <button
-                        type="button"
-                        onClick={() => scrollToAnchor(lessonAnchor(lesson.id))}
-                        className="text-left text-slate-500 hover:text-primary"
-                      >
-                        {si + 1}-{li + 1} {lesson.title}
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </nav>
+  const activeSectionId = course.sections.find((s) =>
+    s.lessons.some((l) => l.id === activeLessonId),
+  )?.id
 
-      {/* 本文 */}
-      <div className="flex-1 min-w-0 p-8 max-w-4xl print:p-0 print:max-w-none">
-        <div className="flex flex-wrap items-center gap-3 mb-2 print:hidden">
-          <Link to="/lessons" className="text-sm text-slate-500 hover:text-primary">
-            ← レッスン管理
-          </Link>
+  return (
+    <div ref={rootRef} className="min-h-full print:bg-white" style={pageStyle}>
+      {/* 上の見出し（スクロールしても残る） */}
+      <header
+        className="sticky top-0 z-20 flex items-center gap-4 px-6 border-b backdrop-blur print:static print:border-b-2 print:px-0"
+        style={{
+          height: HEADER_HEIGHT,
+          background: 'rgba(255, 247, 236, 0.92)',
+          borderColor: koma.line,
+        }}
+      >
+        <Link
+          to="/lessons"
+          className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center border bg-white hover:brightness-95 print:hidden"
+          style={{ borderColor: koma.line, color: koma.inkSub }}
+          title="レッスン管理へ戻る"
+        >
+          ‹
+        </Link>
+        <div className="min-w-0">
+          <div className="text-[11px] font-bold" style={{ color: koma.orangeInk }}>
+            駒塾の中身
+          </div>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <h1 className="text-[20px] font-extrabold truncate leading-tight">{course.title}</h1>
+            <StatusPill status={course.status} />
+          </div>
+        </div>
+        <div
+          className="hidden lg:flex items-center gap-3 text-[12px] font-bold pl-4 border-l"
+          style={{ color: koma.inkSub, borderColor: koma.line }}
+        >
+          <span className="tabular-nums">
+            {totals.sections}セクション・{totals.lessons}レッスン・{totals.total}ステップ
+          </span>
+          <TypeDots counts={totals.counts} size="md" />
+        </div>
+        <div className="ml-auto flex items-center gap-2 print:hidden">
           <select
             value={course.id}
-            onChange={(e) => setSearchParams({ course: e.target.value })}
-            className="ml-auto px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white"
+            onChange={(e) => {
+              setSearchParams({ course: e.target.value })
+              getScroller()?.scrollTo({ top: 0 })
+            }}
+            className="h-9 pl-3 pr-8 rounded-full border bg-white text-[13px] font-bold max-w-[16rem]"
+            style={{ borderColor: koma.line, color: koma.ink }}
             aria-label="コース"
           >
             {courses.map((c) => (
@@ -119,93 +264,187 @@ export function LessonOverview() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white hover:bg-slate-50"
+            className="h-9 px-4 rounded-full text-[13px] font-extrabold text-white hover:brightness-105"
+            style={{ background: koma.orange, boxShadow: `0 3px 0 ${koma.orangeDeep}` }}
           >
             印刷・PDF
           </button>
         </div>
+      </header>
 
-        <header className="mb-8">
-          <div className="text-xs text-slate-400">駒塾の中身</div>
-          <div className="flex items-center gap-3 mt-1">
-            <h1 className="text-2xl font-bold text-slate-800">{course.title}</h1>
-            <StatusBadge status={course.status} />
-          </div>
+      <div className="flex print:block">
+        {/* 目次 */}
+        <nav
+          ref={tocRef}
+          className="w-60 shrink-0 sticky overflow-y-auto px-3 py-5 print:hidden"
+          style={{ top: HEADER_HEIGHT, height: `calc(100vh - ${HEADER_HEIGHT}px)` }}
+          aria-label="目次"
+        >
+          <ol className="space-y-4">
+            {course.sections.map((section, si) => {
+              const sectionActive = section.id === activeSectionId
+              return (
+                <li key={section.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToAnchor(sectionAnchor(section.id))}
+                    className="w-full flex items-center gap-2 px-2 text-left text-[13px] font-extrabold"
+                    style={{ color: sectionActive ? koma.orangeText : koma.ink }}
+                  >
+                    <span
+                      className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10.5px]"
+                      style={{
+                        background: sectionActive ? koma.orange : koma.track,
+                        color: sectionActive ? koma.white : koma.inkSub,
+                      }}
+                    >
+                      {si + 1}
+                    </span>
+                    <span className="truncate">{section.title}</span>
+                  </button>
+                  <ol
+                    className="mt-1 ml-[18px] border-l pl-2 space-y-px"
+                    style={{ borderColor: koma.line }}
+                  >
+                    {section.lessons.map((lesson, li) => {
+                      const active = lesson.id === activeLessonId
+                      return (
+                        <li key={lesson.id}>
+                          <button
+                            type="button"
+                            data-active={active}
+                            onClick={() => scrollToAnchor(lessonAnchor(lesson.id))}
+                            className="w-full text-left text-[12.5px] px-2 py-1 rounded-lg transition-colors"
+                            style={{
+                              background: active ? koma.orangeSoft : undefined,
+                              color: active ? koma.orangeText : koma.inkSub,
+                              fontWeight: active ? 800 : 600,
+                            }}
+                          >
+                            <span className="tabular-nums mr-1.5" style={{ color: koma.inkFaint }}>
+                              {si + 1}-{li + 1}
+                            </span>
+                            {lesson.title}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </li>
+              )
+            })}
+          </ol>
+        </nav>
+
+        {/* 本文 */}
+        <div className="flex-1 min-w-0 px-6 xl:px-10 pt-6 pb-24 print:p-0">
           {course.description && (
-            <p className="mt-2 text-sm text-slate-600 whitespace-pre-wrap">{course.description}</p>
+            <p
+              className="max-w-3xl text-[13.5px] leading-relaxed mb-2 whitespace-pre-wrap"
+              style={{ color: koma.inkSub }}
+            >
+              {course.description}
+            </p>
           )}
-          <p className="mt-2 text-sm text-slate-500">
-            {totals.sections}セクション・{totals.lessons}レッスン・{totals.total}ステップ
-            {totals.countsText && `（${totals.countsText}）`}
-          </p>
-          <p className="mt-1 text-xs text-slate-400 print:hidden">
+          <p className="text-[11px] mb-8 print:hidden" style={{ color: koma.inkFaint }}>
             文字の検索はブラウザの検索（⌘F / Ctrl+F）で。公開状態はコース単位です。
           </p>
-        </header>
 
-        {course.sections.length === 0 && (
-          <p className="text-sm text-slate-400">セクションがありません</p>
-        )}
+          {course.sections.length === 0 && (
+            <p className="text-sm" style={{ color: koma.inkMute }}>
+              セクションがありません
+            </p>
+          )}
 
-        <div className="space-y-12">
-          {course.sections.map((section, si) => (
-            <section key={section.id} id={sectionAnchor(section.id)} className="scroll-mt-4">
-              <h2 className="text-xl font-bold text-slate-800 border-b-2 border-slate-300 pb-1 mb-6 break-after-avoid">
-                {si + 1}. {section.title}
-              </h2>
-              {section.lessons.length === 0 && (
-                <p className="text-sm text-slate-400">レッスンがありません</p>
-              )}
-              <div className="space-y-10">
-                {section.lessons.map((lesson, li) => {
-                  const summary = summarizeLesson(lesson.problems)
-                  return (
-                    <div key={lesson.id} id={lessonAnchor(lesson.id)} className="scroll-mt-4">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3 break-after-avoid">
-                        <h3 className="text-lg font-semibold text-slate-800">
-                          {si + 1}-{li + 1} {lesson.title}
-                        </h3>
-                        <span className="text-xs text-slate-500">
-                          {summary.total}ステップ
-                          {summary.countsText && `（${summary.countsText}）`}
-                        </span>
-                        <span
-                          className={`text-xs px-2 py-0.5 rounded-full border ${
-                            summary.usesHearts
-                              ? 'border-rose-200 bg-rose-50 text-rose-700'
-                              : 'border-slate-200 bg-slate-50 text-slate-500'
-                          }`}
-                        >
-                          {summary.usesHearts ? 'ハートを使う' : 'ハートなし'}
-                        </span>
-                        <StatusBadge status={course.status} />
-                        <Link
-                          to={`/lessons/problems/${lesson.id}`}
-                          className="ml-auto text-sm text-primary hover:text-primary-dark print:hidden"
-                        >
-                          問題編集へ →
-                        </Link>
-                      </div>
-                      {lesson.problems.length === 0 ? (
-                        <p className="text-sm text-slate-400">ステップがありません</p>
-                      ) : (
-                        <div className="space-y-3">
-                          {lesson.problems.map((problem, pi) => (
-                            <OverviewStep
-                              key={problem.id}
-                              problem={problem}
-                              index={pi}
-                              lessonId={lesson.id}
-                            />
-                          ))}
+          <div className="space-y-14">
+            {course.sections.map((section, si) => (
+              <section key={section.id} id={sectionAnchor(section.id)}>
+                {/* セクションの帯（アプリのセクションの帯の色） */}
+                <div
+                  className="flex items-center gap-3 rounded-[18px] px-5 py-3 mb-5 break-after-avoid"
+                  style={{
+                    background: koma.orangeSoft,
+                    color: koma.orangeText,
+                    printColorAdjust: 'exact',
+                  }}
+                >
+                  <span className="text-[12px] font-extrabold tabular-nums opacity-80">
+                    セクション {si + 1}
+                  </span>
+                  <h2 className="text-[19px] font-extrabold">{section.title}</h2>
+                  <span className="ml-auto text-[12px] font-bold opacity-80">
+                    {section.lessons.length}レッスン
+                  </span>
+                </div>
+                {section.lessons.length === 0 && (
+                  <p className="text-sm" style={{ color: koma.inkMute }}>
+                    レッスンがありません
+                  </p>
+                )}
+                <div className="space-y-6">
+                  {section.lessons.map((lesson, li) => {
+                    const summary = summarizeLesson(lesson.problems)
+                    return (
+                      <div
+                        key={lesson.id}
+                        id={lessonAnchor(lesson.id)}
+                        className="rounded-[22px] bg-white border p-5"
+                        style={{ borderColor: koma.line, boxShadow: `0 4px 0 ${koma.cardStep}` }}
+                      >
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 break-after-avoid">
+                          <span
+                            className="rounded-full px-2.5 py-0.5 text-[12px] font-extrabold tabular-nums"
+                            style={{
+                              background: koma.ink,
+                              color: koma.white,
+                              printColorAdjust: 'exact',
+                            }}
+                          >
+                            {si + 1}-{li + 1}
+                          </span>
+                          <h3 className="text-[17px] font-extrabold">{lesson.title}</h3>
+                          <span
+                            className="text-[11.5px] font-bold tabular-nums"
+                            style={{ color: koma.inkMute }}
+                          >
+                            {summary.total}ステップ
+                          </span>
+                          <TypeDots counts={summary.counts} />
+                          <span className="flex items-center gap-1.5">
+                            <HeartPill usesHearts={summary.usesHearts} />
+                            <StatusPill status={course.status} />
+                          </span>
+                          <Link
+                            to={`/lessons/problems/${lesson.id}`}
+                            className="ml-auto rounded-full border px-3 py-1 text-[12px] font-bold hover:brightness-95 bg-white print:hidden"
+                            style={{ borderColor: koma.line, color: koma.orangeInk }}
+                          >
+                            問題編集へ →
+                          </Link>
                         </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          ))}
+                        {lesson.problems.length === 0 ? (
+                          <p className="text-sm" style={{ color: koma.inkMute }}>
+                            ステップがありません
+                          </p>
+                        ) : (
+                          <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(100%,360px),1fr))] print:grid-cols-2">
+                            {lesson.problems.map((problem, pi) => (
+                              <StepPreview
+                                key={problem.id}
+                                problem={problem}
+                                index={pi}
+                                lessonId={lesson.id}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
       </div>
     </div>

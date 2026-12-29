@@ -261,3 +261,52 @@ export function summarizeLesson(steps: ReadonlyArray<{ type?: unknown }>): {
       .join('・'),
   }
 }
+
+// =============================================================================
+// 盤の切り出し（プレビューの小さな盤）
+// =============================================================================
+
+/** 盤の1マス（表示の位置と、元の盤面の位置） */
+export interface GridCell {
+  /** 表示の行・列（0 から） */
+  displayRow: number
+  displayCol: number
+  /** 元の盤面の位置（row 0 = 一段目、col 0 = 9筋） */
+  pos: Position
+}
+
+/**
+ * 表示する範囲のマスを、表示の順に並べる
+ *
+ * - 先手から見る: 左が大きい筋、上が一段目
+ * - 後手から見る: 左が1筋、上が九段目
+ * - range を省略すると盤全体
+ *
+ * files / ranks は表示の順の筋・段（盤の上と右に出す数字）。
+ */
+export function buildBoardGrid(
+  range: { fileMin: number; fileMax: number; rankMin: number; rankMax: number } | undefined,
+  perspective: Player = 'sente',
+): { files: number[]; ranks: number[]; cells: GridCell[] } {
+  const r = range ?? { fileMin: 1, fileMax: 9, rankMin: 1, rankMax: 9 }
+  const files: number[] = []
+  for (let f = r.fileMax; f >= r.fileMin; f--) files.push(f)
+  const ranks: number[] = []
+  for (let k = r.rankMin; k <= r.rankMax; k++) ranks.push(k)
+  if (perspective === 'gote') {
+    files.reverse()
+    ranks.reverse()
+  }
+  const cells: GridCell[] = []
+  ranks.forEach((rank, displayRow) => {
+    files.forEach((file, displayCol) => {
+      cells.push({ displayRow, displayCol, pos: { row: rank - 1, col: 9 - file } })
+    })
+  })
+  return { files, ranks, cells }
+}
+
+/** 段の漢数字 */
+export function rankToKanji(rank: number): string {
+  return RANK_KANJI[rank - 1] ?? String(rank)
+}

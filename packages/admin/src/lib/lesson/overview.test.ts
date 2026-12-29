@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import { INITIAL_SFEN } from '../shogi/sfen'
 import {
+  buildBoardGrid,
   describeDiagramRange,
   describeHint,
   diagramToOverlay,
   formatMoveSequence,
   formatMoveTree,
   formatSquares,
+  rankToKanji,
   summarizeLesson,
 } from './overview'
 
@@ -157,5 +159,39 @@ describe('summarizeLesson', () => {
   it('指す問題があればハートを使う（type なしは指す問題）', () => {
     const s = summarizeLesson([{ type: 'slide' }, {}])
     expect(s).toMatchObject({ usesHearts: true, countsText: '説明 1・指す問題 1' })
+  })
+})
+
+describe('buildBoardGrid', () => {
+  it('盤全体を先手から見る: 左上が9一、右下が1九', () => {
+    const g = buildBoardGrid(undefined)
+    expect(g.files).toEqual([9, 8, 7, 6, 5, 4, 3, 2, 1])
+    expect(g.ranks).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+    expect(g.cells).toHaveLength(81)
+    expect(g.cells[0]).toEqual({ displayRow: 0, displayCol: 0, pos: { row: 0, col: 0 } })
+    expect(g.cells[80]).toEqual({ displayRow: 8, displayCol: 8, pos: { row: 8, col: 8 } })
+  })
+
+  it('範囲だけを切り出す', () => {
+    const g = buildBoardGrid({ fileMin: 6, fileMax: 9, rankMin: 7, rankMax: 9 })
+    expect(g.files).toEqual([9, 8, 7, 6])
+    expect(g.ranks).toEqual([7, 8, 9])
+    expect(g.cells).toHaveLength(12)
+    // 左上は9七
+    expect(g.cells[0].pos).toEqual({ row: 6, col: 0 })
+    // 右下は6九
+    expect(g.cells[11]).toEqual({ displayRow: 2, displayCol: 3, pos: { row: 8, col: 3 } })
+  })
+
+  it('後手から見ると左上が1九', () => {
+    const g = buildBoardGrid(undefined, 'gote')
+    expect(g.files[0]).toBe(1)
+    expect(g.ranks[0]).toBe(9)
+    expect(g.cells[0].pos).toEqual({ row: 8, col: 8 })
+  })
+
+  it('段の漢数字', () => {
+    expect(rankToKanji(1)).toBe('一')
+    expect(rankToKanji(9)).toBe('九')
   })
 })
