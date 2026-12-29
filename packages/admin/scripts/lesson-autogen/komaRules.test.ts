@@ -468,27 +468,86 @@ describe('コース「駒とルール」のおさらい（復習）レッスン'
     ])
   })
 
+  it('最初のステップは「ここまでのおさらい」の要点スライド（ポイントカード）。座学の説明は丸写ししない', () => {
+    const normalSlides = new Set(
+      generated(42)
+        .lessons.filter((l) => l.kind !== 'review')
+        .flatMap((l) =>
+          l.lecture.filter((s) => s.type === 'slide').map((s) => JSON.stringify(s.content)),
+        ),
+    )
+    for (const l of reviews(42)) {
+      expect(l.order[0], l.lessonTitle).toEqual({ kind: 'lecture', index: 0 })
+      const first = l.lecture[0]
+      if (first.type !== 'slide') throw new Error(`${l.lessonTitle}: 最初が説明でない`)
+      expect(first.content.title, l.lessonTitle).toBe('ここまでのおさらい')
+      expect(first.content.layout, l.lessonTitle).toBe('points')
+      expect(first.content.points?.items, l.lessonTitle).toHaveLength(3)
+      expect(first.content.body, l.lessonTitle).toMatch(/にゃ/)
+      expect(normalSlides.has(JSON.stringify(first.content)), l.lessonTitle).toBe(false)
+      // 説明は要点スライドの1枚だけ（あとはクイズと盤の問題）
+      expect(
+        l.lecture.filter((s) => s.type === 'slide'),
+        l.lessonTitle,
+      ).toHaveLength(1)
+      expect(l.sources?.[0].summary, l.lessonTitle).toBe(true)
+      // 要点は、出題したユニットのもの（いちばん多く出したユニットの大事な一文）
+      const sections = new Set((l.sources ?? []).slice(1).map((s) => s.section))
+      expect(sections.size, l.lessonTitle).toBeGreaterThan(0)
+      for (const name of sections) expect(first.content.body).toContain(name.replace(/（.*）$/, ''))
+    }
+  })
+
+  it('1レッスンは10ステップまで（要点スライド1枚＋問題8問）', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const l of reviews(seed)) {
+        expect(l.order.length, l.lessonTitle).toBeLessThanOrEqual(10)
+        expect(l.order.length - 1, l.lessonTitle).toBeGreaterThanOrEqual(5)
+        expect(l.order.length - 1, l.lessonTitle).toBeLessThanOrEqual(8)
+      }
+    }
+  })
+
+  it('クイズと盤の問題はだいたい半々で、交互に並ぶ（ユニット1つ目は、それまでに盤の問題がないのでクイズだけ）', () => {
+    const counts = reviews(42).map((l) => [
+      l.lecture.filter((s) => s.type === 'quiz').length,
+      l.problems.length,
+    ])
+    expect(counts).toEqual([
+      [8, 0],
+      [4, 4],
+      [4, 4],
+      [4, 4],
+      [4, 4],
+      [4, 4],
+      [4, 4],
+    ])
+    for (const l of reviews(42).slice(1)) {
+      // 後半（取る・打つ / 成る・成らない / 反則）のおさらいにも、座学のクイズが入る
+      const kinds = l.order.slice(1).map((o) => (o.kind === 'move' ? 'M' : 'Q'))
+      expect(kinds.join(''), l.lessonTitle).toBe('QMQMQMQM')
+    }
+  })
+
   it('出どころ: 約6割が1つ前、約3割が2〜3つ前、約1割がそれより前（足りない分はいまのユニットのそれまで）', () => {
-    // [1つ前, 2〜3つ前, それより前, いまのユニット]
+    // [1つ前, 2〜3つ前, それより前, いまのユニット]（要点スライドは数えない）
     const counts = reviews(42).map((l) => {
       const c = [0, 0, 0, 0]
-      for (const src of l.sources ?? []) {
+      for (const src of (l.sources ?? []).filter((x) => !x.summary)) {
         c[src.back === 0 ? 3 : src.back === 1 ? 0 : src.back <= 3 ? 1 : 2]++
       }
       return c
     })
     expect(counts).toEqual([
-      [0, 0, 0, 7], // ユニット1: 前がないので、そのユニットのそれまでのレッスンから
-      [4, 0, 0, 3], // ユニット2: 前は1つだけ
-      [4, 2, 0, 1],
-      [4, 2, 0, 1],
-      [4, 2, 1, 0],
-      [4, 2, 1, 0],
-      [4, 2, 1, 0],
+      [0, 0, 0, 8], // ユニット1: 前がないので、そのユニットのそれまでのレッスンから
+      [4, 0, 0, 4], // ユニット2: 前は1つだけ
+      [5, 2, 0, 1],
+      [5, 2, 0, 1],
+      [2, 2, 1, 3], // ユニット6: 1つ前が練習ユニット（クイズがない）ので、クイズはいまのユニットから
+      [5, 2, 1, 0],
+      [5, 2, 1, 0],
     ])
     for (const l of reviews(42)) {
-      expect(l.order.length, l.lessonTitle).toBeGreaterThanOrEqual(5)
-      expect(l.order.length, l.lessonTitle).toBeLessThanOrEqual(8)
       // 出どころは、いまのユニットか前のユニットだけ（あとのユニットからは出さない）
       for (const src of l.sources ?? []) expect(src.back, l.lessonTitle).toBeGreaterThanOrEqual(0)
     }
@@ -504,6 +563,7 @@ describe('コース「駒とルール」のおさらい（復習）レッスン'
         expect(sources, l.lessonTitle).toHaveLength(l.order.length)
         for (const [i, o] of l.order.entries()) {
           const src = sources[i]
+          if (src.summary) continue
           const from = normal.find(
             (x) => x.sectionTitle === src.section && x.lessonTitle === src.lesson,
           )

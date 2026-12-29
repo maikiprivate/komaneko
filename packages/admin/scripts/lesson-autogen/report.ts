@@ -248,10 +248,10 @@ export function renderMixedCourseReport(
     lines.push(`### ${lesson.lessonTitle}（${lesson.order.length}ステップ）`)
     lines.push('')
     if (lesson.kind === 'review') {
-      lines.push('おさらいのレッスン（ハートを使わない）。出どころ:')
+      lines.push('おさらいのレッスン（ハートを使わない）。最初に要点スライドが1枚。問題の出どころ:')
       lines.push('')
       const counts = new Map<string, number>()
-      for (const src of lesson.sources ?? []) {
+      for (const src of (lesson.sources ?? []).filter((x) => !x.summary)) {
         const k = src.back === 0 ? 'いまのユニット' : `${src.back}つ前`
         counts.set(`${k}（${src.section}）`, (counts.get(`${k}（${src.section}）`) ?? 0) + 1)
       }
@@ -263,7 +263,10 @@ export function renderMixedCourseReport(
     }
     for (const [i, o] of lesson.order.entries()) {
       const src = lesson.sources?.[i]
-      if (src) {
+      if (src?.summary) {
+        lines.push(`${i + 1}. 要点スライド（出題したユニットの要点をまとめたもの）`)
+        lines.push('')
+      } else if (src) {
         lines.push(
           `${i + 1}. の出どころ: ${src.section} / ${src.lesson}（${src.back === 0 ? 'いまのユニット' : `${src.back}つ前のユニット`}）`,
         )

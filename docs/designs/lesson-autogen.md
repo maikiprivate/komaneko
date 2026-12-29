@@ -328,6 +328,7 @@ iPhone 18 Pro シミュレータの Expo Go で、Metro（ポート 8083、`EXPO
 ### おさらい（復習）レッスン
 
 解説ユニットの3レッスン目のあとに、おさらいのレッスン（`kind: review`、ハートを使わない）を1つずつ入れた（7つ。41 → 48レッスン）。
+中身は、要点スライド「ここまでのおさらい」1枚と、クイズと盤の問題をだいたい半々で8問（9ステップ）。
 `patterns/komaRules.ts` の最後で、元のコース `komaRulesBaseCourse` を `review.ts` の `withReviewLessons` で包んでいる。
 決まり・選び方・使い方は [lesson-review.md](lesson-review.md) と `scripts/lesson-autogen/README.md`。
 

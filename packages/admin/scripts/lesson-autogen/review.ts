@@ -3,13 +3,18 @@
  *
  * 決めたこと（docs/designs/lesson-review.md）:
  * - 入れる場所: 解説ユニット（L）の、after レッスン目（既定 3）のあとに1つ。練習ユニット（P）には入れない
- * - 中身: 約6割を1つ前のユニット、約3割を2〜3つ前、約1割をそれより前から出す。
- *   足りない分は、いまのユニットのそれまでのレッスン → 1つ前 → 2〜3つ前 → それより前 の順で埋める
- *   （ユニット1つ目は前がないので、そのユニットのそれまでのレッスンから出す）
+ * - 最初に「ここまでのおさらい」の要点スライドを1枚（ポイントカード。role: 'wrap'）。
+ *   出題したユニットの要点（options.summaries に書いたもの）から3つを選ぶ。いちばん多く出したユニットから2つ、次のユニットから1つ
+ * - 問題: 既定 8問（スライドと合わせて9ステップ。1レッスンは10ステップまで）。
+ *   約6割を1つ前のユニット、約3割を2〜3つ前、約1割をそれより前から出す。
+ *   クイズと盤の問題はだいたい半々（数のちがいは1まで）。まとまりごとに、少ない方の種類から割り当てる。
+ *   ある種類が足りないときは、同じ種類を いまのユニットのそれまでのレッスン → 1つ前 → 2〜3つ前 → それより前 の順で探し、
+ *   それでも足りなければ、もう一方の種類で埋める（ユニット1つ目は前がないので、そのユニットのそれまでのレッスンから出す）
+ * - 並び: クイズ → 盤の問題 → クイズ … の交互
  * - 盤の問題は、元の問題と同じ型（Pattern）を入れておき、生成器が局面を新しく作る。
  *   元の問題と同じ局面は出さない（generateCourse が、コースの全レッスンの局面を避ける）。
  *   正解が一意かどうかは、ふつうの問題と同じ型の判定・検証・テストで確かめる
- * - 座学のクイズは、そのまま抜き出す。説明（slide）は出さない
+ * - 座学のクイズは、そのまま抜き出す。座学の説明（slide）は出さない（要点スライドは別に書く）
  * - おさらいのレッスンは kind = review。ハートを使わない（@komaneko/shared の lessonUsesHearts）
  *
  * 使い方（第2章以降でも同じ）:
@@ -17,6 +22,7 @@
  *   units はセクションと同じ順のユニットの種類。乱数は使わない（どの問題を選ぶかはシードによらず同じ）
  */
 
+import type { SlidePointIcon } from '@komaneko/shared'
 import type { PieceType } from '../../src/lib/shogi/types'
 import {
   type CourseSpec,
@@ -34,10 +40,20 @@ export interface ReviewOptions {
   units: UnitKind[]
   /** 何レッスン目のあとに入れるか（既定 3）。レッスンがこれより少ないユニットには入れない */
   after?: number
-  /** 1レッスンのステップ数（既定 7。5〜8） */
+  /** 1レッスンの問題の数（要点スライドを除く。既定 8。5〜8） */
   count?: number
   /** レッスン名（セクションの番号 0 始まり → 名前）。省略時は「おさらい」 */
   titles?: Record<number, string>
+  /** ユニットの要点（セクションの番号 0 始まり → 要点）。おさらいの最初のスライドに使う。おさらいの出どころになるユニットには必ず書く */
+  summaries: Record<number, UnitSummary>
+}
+
+/** 1つのユニットの要点（座学の説明から抜き出して短くまとめたもの） */
+export interface UnitSummary {
+  /** ポイントカードの大事な一文（そのユニットがいちばん多く出たときに使う） */
+  headline: string
+  /** 要点。大事な順に3つ以上。lesson はその要点を教えるレッスン（0 始まり。いまのユニットから出すときは、それまでのレッスンの要点だけ使う） */
+  items: { icon: SlidePointIcon; title: string; text: string; lesson: number }[]
 }
 
 /** おさらいの1ステップの出どころ（レポート用） */
@@ -48,6 +64,8 @@ export interface ReviewSource {
   lesson: string
   /** いまのユニットから数えて何ユニット前か（0 = いまのユニット） */
   back: number
+  /** 要点スライド（おさらいの最初のステップ。section・lesson はおさらい自身） */
+  summary?: true
 }
 
 /** おさらいのレッスンが持つ情報（CourseSpec のレッスンの review） */
@@ -71,7 +89,9 @@ interface Candidate {
 }
 
 const DEFAULT_AFTER = 3
-const DEFAULT_COUNT = 7
+const DEFAULT_COUNT = 8
+/** 要点スライドの名前 */
+export const REVIEW_SUMMARY_TITLE = 'ここまでのおさらい'
 /** 1つ前・2〜3つ前・それより前 の割合 */
 const RATIOS = [0.6, 0.3, 0.1] as const
 
@@ -146,6 +166,26 @@ export function reviewQuota(count: number): [number, number, number] {
   return [prev, mid, Math.max(0, count - prev - mid)]
 }
 
+type StepType = 'quiz' | 'move'
+const typeOf = (c: Candidate): StepType => (isLectureStep(c.step) ? 'quiz' : 'move')
+
+/**
+ * まとまりごとの、クイズと盤の問題の数。まとまりの中で1問ずつ、それまでに少ない方の種類に割り当てる（同じならクイズ）
+ * 例: 8問 = [5, 2, 1] → 1つ前 クイズ3・盤2、2〜3つ前 クイズ1・盤1、それより前 盤1（合わせて 4・4）
+ */
+export function reviewTypeQuota(count: number): Record<StepType, number>[] {
+  const total = { quiz: 0, move: 0 }
+  return reviewQuota(count).map((n) => {
+    const q = { quiz: 0, move: 0 }
+    for (let i = 0; i < n; i++) {
+      const t: StepType = total.quiz <= total.move ? 'quiz' : 'move'
+      q[t]++
+      total[t]++
+    }
+    return q
+  })
+}
+
 /**
  * ステップの並び: クイズ → 指す問題 → クイズ … の交互。指す問題は やさしい順（★ → ★★★）
  */
@@ -168,15 +208,57 @@ function arrange(picked: Candidate[]): Candidate[] {
   return out
 }
 
+/**
+ * 要点スライド: 出したユニットを、出した数の多い順（同じなら近い順。いまのユニットは最後）に並べ、
+ * 1つ目のユニットから要点2つ、2つ目から1つ（ユニットが1つなら3つ）
+ */
+function summarySlide(
+  spec: CourseSpec,
+  u: number,
+  picked: Candidate[],
+  summaries: Record<number, UnitSummary>,
+  after: number,
+): LessonStepSpec {
+  const counts = new Map<number, number>()
+  for (const c of picked) counts.set(c.source.back, (counts.get(c.source.back) ?? 0) + 1)
+  const backs = [...counts.keys()].sort(
+    (a, b) =>
+      (a === 0 ? 1 : 0) - (b === 0 ? 1 : 0) || (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || a - b,
+  )
+  const itemsOf = (back: number) => {
+    const unit = u - back
+    const summary = summaries[unit]
+    if (!summary) throw new Error(`${spec.sections[unit].title}: おさらいの要点（summaries）がない`)
+    return summary.items.filter((it) => back !== 0 || it.lesson < after)
+  }
+  const items = (
+    backs.length === 1
+      ? itemsOf(backs[0]).slice(0, 3)
+      : [...itemsOf(backs[0]).slice(0, 2), ...itemsOf(backs[1]).slice(0, 1)]
+  ).map(({ icon, title, text }) => ({ icon, title, text }))
+  const headline = summaries[u - backs[0]].headline
+  const names = backs.map((b) => `「${spec.sections[u - b].title.replace(/（.*）$/, '')}」`)
+  return {
+    type: 'slide',
+    content: {
+      title: REVIEW_SUMMARY_TITLE,
+      body: `${names.join('')}から出すにゃ。思い出しながら解いてみるにゃ！`,
+      layout: 'points',
+      points: { headline, items },
+    },
+    role: 'wrap',
+  } as LessonStepSpec
+}
+
 /** おさらいのレッスンを入れたコースの定義を返す（元の定義は変えない） */
 export function withReviewLessons(spec: CourseSpec, options: ReviewOptions): CourseSpec {
-  const { units, after = DEFAULT_AFTER, count = DEFAULT_COUNT, titles = {} } = options
+  const { units, after = DEFAULT_AFTER, count = DEFAULT_COUNT, titles = {}, summaries } = options
   if (units.length !== spec.sections.length) {
     throw new Error(
       `${spec.courseTitle}: units（${units.length}）とセクションの数（${spec.sections.length}）が合わない`,
     )
   }
-  if (count < 5 || count > 8) throw new Error(`おさらいのステップ数は5〜8: ${count}`)
+  if (count < 5 || count > 8) throw new Error(`おさらいの問題の数は5〜8: ${count}`)
 
   // 元のコースの並び（古い順の番号）
   let seq = 0
@@ -204,36 +286,54 @@ export function withReviewLessons(spec: CourseSpec, options: ReviewOptions): Cou
     const current = unitCandidates(u, 0, after)
 
     const picked: Candidate[] = []
-    const take = (cands: Candidate[], n: number) => {
+    const take = (cands: Candidate[], n: number, type?: StepType) => {
       const chosen = new Set(picked.map((c) => c.key))
       let left = n
       for (const c of preferenceOrder(cands, usedKeys)) {
         if (left <= 0) break
-        if (chosen.has(c.key)) continue
+        if (chosen.has(c.key) || (type && typeOf(c) !== type)) continue
         picked.push(c)
         chosen.add(c.key)
         left--
       }
     }
-    reviewQuota(count).forEach((n, i) => take(buckets[i], n))
-    // 足りない分: いまのユニットのそれまで → 1つ前 → 2〜3つ前 → それより前
-    for (const cands of [current, ...buckets]) take(cands, count - picked.length)
+    const typeQuota = reviewTypeQuota(count)
+    typeQuota.forEach((q, i) => {
+      take(buckets[i], q.quiz, 'quiz')
+      take(buckets[i], q.move, 'move')
+    })
+    // 足りない分: 同じ種類を いまのユニットのそれまで → 1つ前 → 2〜3つ前 → それより前。それでもなければもう一方の種類
+    const fallback = [current, ...buckets]
+    for (const type of ['quiz', 'move'] as const) {
+      const want = typeQuota.reduce((n, q) => n + q[type], 0)
+      for (const cands of fallback) {
+        take(cands, want - picked.filter((c) => typeOf(c) === type).length, type)
+      }
+    }
+    for (const cands of fallback) take(cands, count - picked.length)
     if (picked.length < 5) {
       throw new Error(`${section.title}: おさらいに使えるステップが ${picked.length} 個しかない`)
     }
     for (const c of picked) usedKeys.add(c.key)
 
     const ordered = arrange(picked)
-    const allPieces = ordered.map((c) => c.pieces)
-    const union = allPieces.some((p) => p === undefined)
+    const stepPieces = ordered.map((c) => c.pieces)
+    const union = stepPieces.some((p) => p === undefined)
       ? undefined
-      : [...new Set(allPieces.flatMap((p) => p ?? []))]
+      : [...new Set(stepPieces.flatMap((p) => p ?? []))]
+    const title = titles[u] ?? 'おさらい'
     const review: SpecLesson = {
-      title: titles[u] ?? 'おさらい',
+      title,
       kind: 'review',
-      steps: ordered.map((c) => c.step),
+      steps: [summarySlide(spec, u, picked, summaries, after), ...ordered.map((c) => c.step)],
       ...(union && { pieces: union }),
-      review: { sources: ordered.map((c) => c.source), pieces: allPieces },
+      review: {
+        sources: [
+          { section: section.title, lesson: title, back: 0, summary: true },
+          ...ordered.map((c) => c.source),
+        ],
+        pieces: [undefined, ...stepPieces],
+      },
     }
     const lessons = [...section.lessons]
     lessons.splice(after, 0, review)
