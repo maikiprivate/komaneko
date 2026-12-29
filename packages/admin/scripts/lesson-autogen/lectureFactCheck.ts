@@ -8,7 +8,7 @@
 import type { BoardDiagram } from '@komaneko/shared'
 import type { SequenceMove } from '../../../app/mocks/lessonData'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
-import { appApply, appLegal, asTurn } from './appCheck'
+import { appApply, appExchange, appLegal, appMoveGain, asTurn } from './appCheck'
 import {
   appGetDropPositions,
   appGetPossibleMoves,
@@ -16,6 +16,7 @@ import {
   appIsCheckmate,
   appIsDropPawnMate,
   appParseSfen,
+  appPieceValues,
   movesMatch,
   parseSfenMove,
 } from './appLogic'
@@ -110,6 +111,132 @@ export function evasionKinds(state: BoardState): Set<Evasion> {
   return new Set(appLegal(state, 'sente').map((m) => evasionOf(state, m)))
 }
 
+// ---- 第3章「損をしない」で使う（駒の損得・ひも・両取り） ----
+
+/** 手で動かす（打つ）駒の種類 */
+function moverOf(state: BoardState, m: SequenceMove): PieceType | undefined {
+  return m.type === 'drop'
+    ? m.piece
+    : m.from
+      ? state.board[m.from.row][m.from.col]?.type
+      : undefined
+}
+
+/** from の駒が target のマスに利いているか（target の駒の持ち主によらない） */
+function coversApp(state: BoardState, from: Position, target: Position): boolean {
+  const piece = state.board[from.row][from.col]
+  if (!piece) return false
+  const board = state.board.map((r) => [...r])
+  board[target.row][target.col] = { type: 'fu', owner: piece.owner === 'sente' ? 'gote' : 'sente' }
+  return appGetPossibleMoves(board, from, piece).some(
+    (p: Position) => p.row === target.row && p.col === target.col,
+  )
+}
+
+/** square の駒にひもを付けている（利いている）自分の駒のマス */
+export function himoOf(state: BoardState, square: string): string[] {
+  const t = pos(square)
+  const out: string[] = []
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = state.board[row][col]
+      if (p?.owner !== 'sente' || (row === t.row && col === t.col)) continue
+      if (coversApp(state, { row, col }, t)) out.push(key({ row, col }))
+    }
+  }
+  return out
+}
+
+/**
+ * square での取り合いだけを読んだ、player のいちばん大きい得（取らずにやめれば 0）。
+ * ほかのマスの駒は数えない（「この駒はタダで取られるか」を、駒ごとに見るため）
+ */
+export function exchangeOn(
+  state: BoardState,
+  square: string,
+  player: 'sente' | 'gote',
+  depth = 6,
+): number {
+  if (depth <= 0) return 0
+  const t = pos(square)
+  const target = state.board[t.row][t.col]
+  if (!target || target.owner === player) return 0
+  let best = 0
+  for (const m of appLegal(state, player)) {
+    if (m.to.row !== t.row || m.to.col !== t.col) continue
+    const next = appApply(asTurn(state, player), m, player)
+    const gain =
+      appPieceValues[target.type] -
+      exchangeOn(next, square, player === 'sente' ? 'gote' : 'sente', depth - 1)
+    best = Math.max(best, gain)
+  }
+  return best
+}
+
+/** 相手の番なら、square の自分の駒を取られて損をする（その駒をめぐる取り合いで、相手が得をする） */
+export function hangingApp(state: BoardState, square: string): boolean {
+  return exchangeOn(state, square, 'gote') > 0
+}
+
+/** 自分の駒のうち、相手の番なら取られて損をする駒のマス */
+function hangingAll(state: BoardState): string[] {
+  const out: string[] = []
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      if (state.board[row][col]?.owner !== 'sente') continue
+      const sq = key({ row, col })
+      if (hangingApp(state, sq)) out.push(sq)
+    }
+  }
+  return out
+}
+
+/** 手 m のあと、動かした駒がねらう（利いている）相手の駒のマス */
+export function aimsAfter(state: BoardState, m: SequenceMove): string[] {
+  const next = appApply(state, m)
+  const piece = next.board[m.to.row][m.to.col]
+  if (!piece) return []
+  return appGetPossibleMoves(next.board, m.to, piece)
+    .filter((p: Position) => next.board[p.row][p.col]?.owner === 'gote')
+    .map(key)
+}
+
+/** 手 m が串刺し: ねらう相手の駒の1つがどくと、うしろの相手の駒をねらえる。[前, うしろ] */
+export function skewerOf(state: BoardState, m: SequenceMove): [string, string] | null {
+  const next = appApply(state, m)
+  for (const front of aimsAfter(state, m)) {
+    const f = pos(front)
+    const board = next.board.map((r) => [...r])
+    board[f.row][f.col] = null
+    const piece = board[m.to.row][m.to.col]
+    if (!piece) continue
+    const before = new Set(aimsAfter(state, m))
+    const back = appGetPossibleMoves(board, m.to, piece)
+      .filter((p: Position) => board[p.row][p.col]?.owner === 'gote')
+      .map(key)
+      .find((sq: string) => !before.has(sq))
+    if (back) return [front, back]
+  }
+  return null
+}
+
+/** 駒の損得の向き → 選択肢の言葉 */
+function gainLabel(gain: number, labels: [string, string, string]): string {
+  return gain > 0 ? labels[0] : gain < 0 ? labels[1] : labels[2]
+}
+
+const GAIN_LABELS: [string, string, string] = ['得をする', '損をする', '損得なし']
+const TRADE_LABELS: [string, string, string] = ['得をした', '損をした', '損得なし']
+const VALUE_TYPES = Object.fromEntries(Object.entries(LABEL).map(([t, l]) => [l, t as PieceType]))
+
+/** 手の図: 動かす手は矢印、打つ手は行き先が濃く光る */
+function moveMarked(d: BoardDiagram, move: string): boolean {
+  const to = move.slice(-2)
+  if (move[1] === '*')
+    return (d.highlights ?? []).some((h) => h.square === to && h.tone === 'strong')
+  return (d.arrows ?? []).some((a) => a.from === move.slice(0, 2) && a.to === to)
+}
+
 const tone = (d: BoardDiagram, t: 'strong' | 'soft') =>
   (d.highlights ?? []).filter((h) => h.tone === t).map((h) => h.square)
 
@@ -136,6 +263,37 @@ export function checkFact(step: FactStep, fact: LectureFact): string[] {
       need(choices[i] === `${KANJI[r]}段目`, `選択肢${i + 1}が ${KANJI[r]}段目 でない`)
       need(!ranks.has(r) === (i === answer), `${KANJI[r]}段目: 打てないかどうかが答えと合わない`)
     })
+    return errors
+  }
+  if (fact.kind === 'value-chart') {
+    const bars = step.type === 'slide' ? (step.content.chart?.bars ?? []) : []
+    need(bars.length > 0, '図解がない')
+    for (const b of bars) {
+      const t = VALUE_TYPES[b.label]
+      need(t !== undefined, `棒 ${b.label} が駒の名前でない`)
+      if (t)
+        need(b.value === appPieceValues[t] * 10, `${b.label} の棒が ${appPieceValues[t]}点でない`)
+    }
+    return errors
+  }
+  if (fact.kind === 'value-choice') {
+    const vals = fact.pieces.map((t) => appPieceValues[t])
+    const best = fact.pick === 'max' ? Math.max(...vals) : Math.min(...vals)
+    fact.pieces.forEach((t, i) => {
+      need(choices[i] === LABEL[t], `選択肢${i + 1}が ${LABEL[t]} でない`)
+      need((vals[i] === best) === (i === answer), `${LABEL[t]}: いちばんかどうかが答えと合わない`)
+    })
+    return errors
+  }
+  if (fact.kind === 'trade') {
+    const sum = (xs: PieceType[]) => xs.reduce((n, t) => n + appPieceValues[t], 0)
+    const want = gainLabel(sum(fact.got) - sum(fact.gave), TRADE_LABELS)
+    need(choices[answer] === want, `答えが ${want} でない`)
+    need(new Set(choices).size === choices.length, '選択肢が重なっている')
+    need(
+      choices.every((c) => TRADE_LABELS.includes(c)),
+      '選択肢が「得をした・損をした・損得なし」でない',
+    )
     return errors
   }
   if (!d) return ['図がない']
@@ -382,6 +540,152 @@ export function checkFact(step: FactStep, fact: LectureFact): string[] {
       } else {
         need(step.content.body.includes(`「${label}」`), `本文に「${label}」がない`)
       }
+      break
+    }
+    case 'gain': {
+      const m = parseMove(fact.move)
+      need(isLegalFor(s, m), `${fact.move} が指せない`)
+      if (isLegalFor(s, m))
+        need(
+          appMoveGain(s, m) === fact.gain,
+          `${fact.move} の損得が ${fact.gain} でない（${appMoveGain(s, m)}）`,
+        )
+      need(moveMarked(d, fact.move), '手の矢印（行き先の光）がない')
+      break
+    }
+    case 'capture-result': {
+      const m = parseMove(fact.move)
+      need(isLegalFor(s, m), `${fact.move} が指せない`)
+      if (isLegalFor(s, m)) {
+        const want = gainLabel(appMoveGain(s, m), GAIN_LABELS)
+        need(choices[answer] === want, `答えが ${want} でない`)
+      }
+      need(
+        choices.every((c) => GAIN_LABELS.includes(c)),
+        '選択肢が「得をする・損をする・損得なし」でない',
+      )
+      need(new Set(choices).size === choices.length, '選択肢が重なっている')
+      need(moveMarked(d, fact.move), '手の矢印（行き先の光）がない')
+      break
+    }
+    case 'gain-choice': {
+      need(fact.moves.length === choices.length, '選択肢の数と手の数が合わない')
+      const ms = fact.moves.map(parseMove)
+      ms.forEach((m, i) => need(isLegalFor(s, m), `選択肢${i + 1}（${fact.moves[i]}）が指せない`))
+      if (ms.every((m) => isLegalFor(s, m))) {
+        const gains = ms.map((m) => appMoveGain(s, m))
+        const best = Math.max(...gains)
+        gains.forEach((g, i) => {
+          const ok = fact.mode === 'best' ? g === best : g >= 0
+          need(ok === (i === answer), `選択肢${i + 1}: 損得（${g}）が答えと合わない`)
+          const t = moverOf(s, ms[i])
+          const label = choices[i] ?? ''
+          need(
+            label.includes(name(key(ms[i].to))) || (t !== undefined && label.includes(LABEL[t])),
+            `選択肢${i + 1}に、行き先のマスか動かす駒の名前がない`,
+          )
+        })
+      }
+      break
+    }
+    case 'himo-choice': {
+      fact.squares.forEach((sq, i) => {
+        const p = pieceAt(sq)
+        need(p?.owner === 'sente', `${sq} に自分の駒がない`)
+        if (p) need(choices[i] === LABEL[p.type], `選択肢${i + 1}が ${LABEL[p.type]} でない`)
+        const himo = himoOf(s, sq).length > 0
+        need(
+          (himo === (fact.want === 'himo')) === (i === answer),
+          `${name(sq)}: ひもが付いているかが答えと合わない`,
+        )
+      })
+      break
+    }
+    case 'hanging-choice': {
+      fact.squares.forEach((sq, i) => {
+        const p = pieceAt(sq)
+        need(p?.owner === 'sente', `${sq} に自分の駒がない`)
+        if (p) need(choices[i] === LABEL[p.type], `選択肢${i + 1}が ${LABEL[p.type]} でない`)
+        need(
+          hangingApp(s, sq) === (i === answer),
+          `${name(sq)}: 取られて損をするかが答えと合わない`,
+        )
+      })
+      break
+    }
+    case 'hanging': {
+      need(
+        same(hangingAll(s), fact.squares),
+        `取られて損をする駒が ${sorted(fact.squares)} でない（${sorted(hangingAll(s))}）`,
+      )
+      need(same(tone(d, 'strong'), fact.squares), '濃く光ったマスが、取られて損をする駒でない')
+      break
+    }
+    case 'himo': {
+      need(pieceAt(fact.square)?.owner === 'sente', `${fact.square} に自分の駒がない`)
+      need(same(himoOf(s, fact.square), fact.by), `ひもを付けている駒が ${sorted(fact.by)} でない`)
+      need(same(tone(d, 'strong'), [fact.square]), '濃く光ったマスが、ひもの付いた駒でない')
+      need(same(tone(d, 'soft'), fact.by), '淡く光ったマスが、ひもを付けている駒でない')
+      break
+    }
+    case 'safe-move': {
+      const m = parseMove(fact.move)
+      need(hangingAll(s).length > 0, '取られて損をする駒がない（守る必要がない）')
+      need(isLegalFor(s, m), `${fact.move} が指せない`)
+      if (isLegalFor(s, m)) {
+        need(appMoveGain(s, m) >= 0, `${fact.move} のあと、相手が取り合いで得をできる`)
+        need(
+          appExchange(asTurn(appApply(s, m), 'gote'), 'gote') === 0,
+          `${fact.move} のあとも駒を取られて損をする`,
+        )
+      }
+      need(moveMarked(d, fact.move), '手の矢印（行き先の光）がない')
+      break
+    }
+    case 'fork': {
+      const m = parseMove(fact.move)
+      need(isLegalFor(s, m), `${fact.move} が指せない`)
+      if (isLegalFor(s, m)) {
+        need(
+          same(aimsAfter(s, m), fact.targets),
+          `ねらう駒が ${sorted(fact.targets)} でない（${sorted(aimsAfter(s, m))}）`,
+        )
+        need(fact.targets.length >= 2, 'ねらう駒が2つより少ない')
+        need(appMoveGain(s, m) >= 0, `${fact.move} の駒が取られて損をする`)
+      }
+      need(moveMarked(d, fact.move), '手の矢印（行き先の光）がない')
+      break
+    }
+    case 'fork-choice':
+    case 'skewer-choice': {
+      need(fact.moves.length === choices.length, '選択肢の数と手の数が合わない')
+      fact.moves.forEach((mv, i) => {
+        const m = parseMove(mv)
+        need(isLegalFor(s, m), `選択肢${i + 1}（${mv}）が指せない`)
+        if (!isLegalFor(s, m)) return
+        const shape =
+          fact.kind === 'fork-choice' ? aimsAfter(s, m).length >= 2 : skewerOf(s, m) !== null
+        const ok = shape && appMoveGain(s, m) >= 0
+        need(
+          ok === (i === answer),
+          `選択肢${i + 1}: ${fact.kind === 'fork-choice' ? '両取り' : '串刺し'}で取られないかが答えと合わない`,
+        )
+        need(choices[i].includes(name(key(m.to))), `選択肢${i + 1}に ${name(key(m.to))} がない`)
+      })
+      break
+    }
+    case 'skewer': {
+      const m = parseMove(fact.move)
+      need(isLegalFor(s, m), `${fact.move} が指せない`)
+      if (isLegalFor(s, m)) {
+        const sk = skewerOf(s, m)
+        need(
+          sk?.[0] === fact.front && sk?.[1] === fact.back,
+          `串刺しが ${fact.front}→${fact.back} でない`,
+        )
+        need(appMoveGain(s, m) >= 0, `${fact.move} の駒が取られて損をする`)
+      }
+      need(moveMarked(d, fact.move), '手の矢印（行き先の光）がない')
       break
     }
     default:

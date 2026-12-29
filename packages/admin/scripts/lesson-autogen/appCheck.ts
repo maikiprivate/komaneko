@@ -265,6 +265,11 @@ export const BY_META: Record<
   // 取らずに進めて、進んだ駒が取られない
   'safe-move': (m, c, meta) =>
     pieceOf(c.state, m) === meta.piece && !captures(m, c) && !recapturable(c.state, m),
+  // 駒の損得がいちばん大きい手（第3章「損をしない」の交換・ねらってきた駒を取る）
+  'best-gain': (m, c) =>
+    appMoveGain(c.state, m) === Math.max(...c.legal.map((x) => appMoveGain(c.state, x))),
+  // 指したあと、相手が取り合いで得をできない手（第3章「損をしない」の守る型）
+  defend: (m, c) => appMoveGain(c.state, m) >= 0,
 }
 
 // --- 2手の型（seq.ts）。ゴールと1手目の条件を、アプリのルールで読み直す ---
@@ -314,7 +319,7 @@ function takenBy(s: BoardState, m: SequenceMove, player: Side): number {
 }
 
 /** player が取る手だけを続けたときの、いちばん大きい得（取らずにやめれば 0） */
-function appExchange(s: BoardState, player: Side, depth = EXCHANGE_PLIES): number {
+export function appExchange(s: BoardState, player: Side, depth = EXCHANGE_PLIES): number {
   if (depth <= 0) return 0
   let best = 0
   for (const m of appLegal(s, player)) {
