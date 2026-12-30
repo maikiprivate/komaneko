@@ -54,12 +54,12 @@ export const sonWoShinaiBaseCourse: CourseSpec = balanceAnswers({
   courseOrder: 3,
   courseTitle: '損をしない',
   courseDescription:
-    '駒の点数と損得の数え方（交換・ひも・浮き駒）、相手の狙いを見て駒を取られないように守る方法、飛車・角・桂・持ち駒の1手詰め、両取り・串刺し・王手飛車で駒得する手筋を学ぶ、入門の第3章',
+    '駒の強さの目安（点数）と損得の数え方（交換・ひも・浮き駒）、相手の狙いを見て駒を取られないように守る方法、飛車・角・桂・持ち駒の1手詰め、両取り・串刺し・王手飛車で駒得する手筋を学ぶ、入門の第3章',
   sections: [
     {
       title: '駒の価値と損得の数え方',
       lessons: [
-        lesson('駒の点数', [
+        lesson('駒の強さの目安', [
           ...L.valueIntro,
           ...L.valueBig,
           easy(takeValue),
@@ -248,7 +248,7 @@ const SON_WO_SHINAI_SUMMARIES: Record<number, UnitSummary> = {
   0: {
     headline: '取る前に、取られたあとまで数える',
     items: [
-      { icon: 'star', title: '駒の点数', text: '飛車10・角8・金6・銀5・桂4・香3・歩1', lesson: 0 },
+      { icon: 'star', title: '点数の目安', text: '目安は飛車10・角8・金6・銀5・桂4・香3・歩1', lesson: 0 },
       {
         icon: 'check',
         title: '全部たしてくらべる',

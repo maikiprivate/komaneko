@@ -473,6 +473,38 @@ describe('コース「損をしない」（入門 第3章）の自動生成', ()
     ])
   })
 
+  it('駒の点数は目安と書く: 最初のスライドで断り、見出し・図・要点は「目安」、人や本を出典にしない', () => {
+    const lessons = generated(42).lessons
+    const slides = lessons.flatMap(lectureOf).filter((s) => s.type === 'slide')
+    const charts = slides.filter((s) => s.content.layout === 'chart')
+    // 最初に点数を出すスライド
+    const first = charts[0]
+    expect(first.content.title).toBe('駒の強さの目安')
+    expect(first.content.body).toContain('将棋のルールに駒の点数はないにゃ')
+    expect(first.content.body).toContain('本や人によって少しちがうにゃ')
+    expect(first.content.body).toContain('駒塾ではこの点数で数えるにゃ')
+    for (const c of charts) {
+      expect(c.content.chart?.title, c.content.title).toContain('目安')
+      expect(c.content.chart?.note, c.content.title).toBe('歩を1点としたときの目安')
+    }
+    // 見出し（レッスン名・スライド名・要点の見出し）に「駒の点数」と言い切らない
+    for (const l of lessons) {
+      expect(l.lessonTitle).not.toContain('駒の点数')
+      for (const s of lectureOf(l)) {
+        if (s.type !== 'slide') continue
+        expect(s.content.title, l.lessonTitle).not.toContain('駒の点数')
+        for (const x of s.content.points?.items ?? []) {
+          expect(x.title, l.lessonTitle).not.toMatch(/^(駒の点数|点数をくらべる)$/)
+          if (/飛車10・角8/.test(x.text))
+            expect(`${x.title}${x.text}`, l.lessonTitle).toContain('目安')
+        }
+      }
+    }
+    // 人や本を出典として書かない
+    const all = lessons.flatMap((l) => lectureOf(l).flatMap(textsOf)).join('\n')
+    expect(all).not.toMatch(/九段|八段|七段|名人|竜王|先生の点数|本の点数|による点数/)
+  })
+
   it('事実の確かめ方は、まちがった図やクイズを見落とさない', () => {
     const steps = generated(42).lessons.flatMap(lectureOf)
     // 答えの番号をずらしたクイズ

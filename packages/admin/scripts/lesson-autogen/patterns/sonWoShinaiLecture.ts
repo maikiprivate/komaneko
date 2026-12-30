@@ -5,6 +5,7 @@
  * 決まり（lectureRules.ts）: 新しいことを説明したら、その直後にクイズを2〜3問。盤面や聞き方を変えて確かめる。
  * 下の配列は「説明1つ＋その直後のクイズ」のまとまり。指す問題は patterns/sonWoShinai.ts でまとまりの後に並べる。
  * 駒の点数はアプリの駒の価値（app/lib/shogi/pieceValue.ts）と同じ: 歩1・香3・桂4・銀5・金6・角8・飛車10。
+ * 将棋のルールに駒の点数はなく、決まった出典もないので、文では「目安」と書き、事実のように言い切らない。人や本を出典として書かない。
  * 図や問いの「事実」（駒の点数・取り合いの損得・ひも・浮き駒・両取り・串刺し）は fact に書き、
  * テスト（sonWoShinai.test.ts）がアプリ側のルールで確かめ直す。
  * 盤の図の多くは玉を置かない（駒の取り合いだけを見るため。王手飛車の図だけ相手の玉を置く）。
@@ -50,7 +51,7 @@ const plain = (pieces: DiagramPiece[], hand: CapturedPieces = {}): BoardDiagram 
   sfen: sfenOf(pieces, hand),
 })
 
-/** 図解つきの説明（駒の点数の棒） */
+/** 図解つきの説明（駒の強さの目安の棒） */
 function chartSlide(title: string, body: string, chart: SlideChart): FactStep {
   return {
     type: 'slide',
@@ -161,11 +162,11 @@ function pieceQuiz(
 
 export const valueIntro: FactStep[] = [
   chartSlide(
-    '駒の点数',
-    '駒には強さのちがいがあるにゃ。歩を1点とすると、香は3点、桂は4点、銀は5点、金は6点にゃ。',
+    '駒の強さの目安',
+    '将棋のルールに駒の点数はないにゃ。強さをくらべやすくするための目安で、本や人によって少しちがうにゃ。駒塾ではこの点数で数えるにゃ。',
     {
-      title: '駒の点数（小駒）',
-      note: '歩を1点としたとき',
+      title: '駒の強さの目安（小駒）',
+      note: '歩を1点としたときの目安',
       minLabel: '低い',
       maxLabel: '高い',
       bars: [
@@ -195,11 +196,11 @@ export const valueIntro: FactStep[] = [
 
 export const valueBig: FactStep[] = [
   chartSlide(
-    '大駒は点数が高い',
-    '飛車は10点、角は8点で、とても点数の高い駒にゃ。玉は取られたら負けだから、点数では数えないにゃ。',
+    '大駒はとても強い',
+    '目安では飛車は10点、角は8点で、とても強い駒にゃ。玉は取られたら負けだから、点数では数えないにゃ。',
     {
-      title: '駒の点数（大駒）',
-      note: '歩を1点としたとき',
+      title: '駒の強さの目安（大駒）',
+      note: '歩を1点としたときの目安',
       minLabel: '低い',
       maxLabel: '高い',
       bars: [
@@ -398,7 +399,7 @@ export const sonTokuReview: FactStep[] = [
     '駒を取る前に、この3つを思い出すにゃ。',
     '取る前に、取られたあとまで数える',
     [
-      { icon: 'star', title: '点数をくらべる', text: '飛車10・角8・金6・銀5・桂4・香3・歩1' },
+      { icon: 'star', title: '点数の目安でくらべる', text: '目安は飛車10・角8・金6・銀5・桂4・香3・歩1' },
       { icon: 'shield', title: '取り返される？', text: 'ひもが付いた駒は、取ると取り返される' },
       { icon: 'check', title: '浮き駒をねらう', text: '守られていない駒は、タダで取れる' },
     ],
