@@ -28,6 +28,8 @@
  *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
+ *   <out>/senpo-course.json … コース「戦法」（入門 第7章。4ユニット・20レッスン＋おさらい3つ）
+ *   <out>/senpo-course.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -42,6 +44,7 @@ import { kinLesson } from './patterns/kin'
 import { komaRulesCourse } from './patterns/komaRules'
 import { minimumCourse } from './patterns/minimum'
 import { outeTsumiCourse } from './patterns/outeTsumi'
+import { senpoCourse } from './patterns/senpo'
 import { shubanCourse } from './patterns/shuban'
 import { sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { winningCourse } from './patterns/winning'
@@ -77,6 +80,7 @@ const sonWoShinai = generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_
 const jobanSakusen = generateCourse(jobanSakusenCourse, createRng(seed), EXPORTED_AT)
 const chuban = generateCourse(chubanCourse, createRng(seed), EXPORTED_AT)
 const shuban = generateCourse(shubanCourse, createRng(seed), EXPORTED_AT)
+const senpo = generateCourse(senpoCourse, createRng(seed), EXPORTED_AT)
 
 const errors = [
   ...validateExport(data),
@@ -90,6 +94,7 @@ const errors = [
   ...validateExport(jobanSakusen.data, jobanSakusenCourse),
   ...validateExport(chuban.data, chubanCourse),
   ...validateExport(shuban.data, shubanCourse),
+  ...validateExport(senpo.data, senpoCourse),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')
@@ -164,6 +169,11 @@ writeFileSync(
   join(outDir, 'shuban-course.md'),
   renderMixedCourseReport(shubanCourse, shuban.lessons, seed),
 )
+writeFileSync(join(outDir, 'senpo-course.json'), `${JSON.stringify(senpo.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'senpo-course.md'),
+  renderMixedCourseReport(senpoCourse, senpo.lessons, seed),
+)
 
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {
@@ -182,6 +192,7 @@ for (const lesson of [
   ...jobanSakusen.lessons,
   ...chuban.lessons,
   ...shuban.lessons,
+  ...senpo.lessons,
 ]) {
   for (const [i, p] of lesson.problems.entries()) {
     console.log(

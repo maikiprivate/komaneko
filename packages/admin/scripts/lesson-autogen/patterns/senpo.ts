@@ -1,0 +1,265 @@
+/**
+ * コース「戦法」（駒塾 入門 第7章。docs/content-plan/content-plan.md の新32〜35）
+ *
+ * 章を1つのコース、ユニットをセクション、レッスンをレッスンにする。
+ * 4ユニット（解説3・練習1）。解説ユニットは座学（戦法の考え方・狙い・手順。patterns/senpoLecture.ts）を中心に、
+ * 説明・クイズ・指す問題を混ぜる。練習ユニット（新35）は指す問題だけ。
+ *
+ * オーナーの方針:
+ *   - 戦法は深く追わず、戦い方・方針・狙いが分かることを優先する。指す手は定跡どおりの手順（patterns/senpoPatterns.ts）
+ *   - 第4章の「攻めと守りの考え方」（新22）を前提にし、戦法ごとに「どこがうすいか」「どの駒を足して数で勝つか」
+ *     「どの歩で突破口を作るか」「玉をどこに囲うか」を新22の言葉で説明して、「数の攻めにゃ」のように一言ずつ振り返る
+ *   - 具体的な手順の前に、その戦法の考え方と狙いを、盤の問題つきで教える
+ *   - 練習ユニットの「各戦法の開始局面から CPU 対局」は、今のアプリにその機能がないので作らない（問題だけ）
+ * 講師役の意見（docs/content-plan/teacher-feedback.md）から:
+ *   - 四間飛車: 角道を止めて守り、相手が攻めてきたら大駒をさばく。美濃囲いは片美濃から高美濃まで続けて教える。
+ *     棒銀の受け方（ねらわれたマスの守りの数）を入れる。美濃の弱点は端と玉の頭
+ *   - 中飛車: 先手中飛車（５筋の位を取る）。ゴキゲン中飛車は名前だけ。銀を５筋に出して中央から戦う。角交換の心得。囲いは美濃
+ *   - 居飛車で振り飛車と戦う: 舟囲い＋急戦。居飛車穴熊は紹介だけ。美濃の端や、相手の飛車がいない筋を攻める。舟囲いは薄いので早く攻める
+ * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。
+ * 座学の決まり（lectureRules.ts）: 新しいことの説明の直後にクイズを2〜3問。1レッスンは5〜10ステップ。
+ * 指す問題のないレッスンはハートを使わない（@komaneko/shared の lessonUsesHearts。この章では、おさらいだけ）。
+ * 解説ユニットの3レッスン目のあとに、おさらい（復習）のレッスンを1つずつ入れる（review.ts の withReviewLessons）。
+ * クイズの正解の位置は balanceAnswers でコース全体をならす。
+ */
+
+import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
+import { balanceAnswers } from '../lectureRules'
+import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
+import { level } from './rule'
+import * as L from './senpoLecture'
+import { senpoStep } from './senpoPatterns'
+
+const easy = (p: Pattern) => level(p, 1)
+const mid = (p: Pattern) => level(p, 2)
+const hard = (p: Pattern) => level(p, 3)
+
+const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
+
+const shiken = (step: number) => senpoStep('shiken', step)
+const naka = (step: number) => senpoStep('naka', step)
+const kyusen = (step: number) => senpoStep('kyusen', step)
+
+/** ユニットの種類（sections と同じ順。L = 解説、P = 練習） */
+export const SENPO_UNITS: UnitKind[] = ['L', 'L', 'L', 'P']
+
+export const senpoBaseCourse: CourseSpec = balanceAnswers({
+  // 入門の第7章なので order 7（第6章「終盤の勝ち方」の次）。
+  // 取り込みは order で重複判定する（overwrite だと同じ order の既存コースが消える）ので、
+  // 取り込む前に、その order が空いているか確かめること（空いていなければ、取り込む JSON の order を変える）
+  courseOrder: 7,
+  courseTitle: '戦法',
+  courseDescription:
+    '四間飛車（角道を止めて美濃囲い、来たらさばく）、中飛車（５筋の位を取って、まん中から戦う）、居飛車で振り飛車と戦う方法（舟囲い＋急戦）の狙いと手順を学ぶ、入門の第7章',
+  sections: [
+    {
+      title: '四間飛車',
+      lessons: [
+        lesson('四間飛車ってなに？', [
+          ...L.shikenIntro,
+          ...L.shikenKakudome,
+          easy(shiken(1)),
+          mid(shiken(2)),
+        ]),
+        lesson('８筋を守って玉を囲う', [
+          ...L.shikenKaku,
+          ...L.shikenGyoku,
+          mid(shiken(3)),
+          mid(shiken(4)),
+          mid(shiken(5)),
+        ]),
+        lesson('片美濃から本美濃へ', [
+          ...L.shikenKataMino,
+          ...L.shikenHonMino,
+          mid(shiken(6)),
+          mid(shiken(7)),
+          hard(shiken(8)),
+        ]),
+        lesson('高美濃と美濃の弱点', [
+          ...L.shikenTakaMino,
+          ...L.minoWeak,
+          mid(shiken(9)),
+          hard(shiken(10)),
+        ]),
+        lesson('棒銀を受けて、さばく', [
+          ...L.shikenUke,
+          ...L.shikenSabaki,
+          ...L.shikenReview,
+          mid(shiken(2)),
+          hard(shiken(3)),
+          hard(shiken(8)),
+        ]),
+      ],
+    },
+    {
+      title: '中飛車',
+      lessons: [
+        lesson('中飛車ってなに？', [...L.nakaIntro, ...L.nakaFu, easy(naka(1)), mid(naka(2))]),
+        lesson('５筋の位を取る', [
+          ...L.nakaKurai,
+          ...L.nakaKuraiMamoru,
+          mid(naka(3)),
+          mid(naka(4)),
+          hard(naka(4)),
+        ]),
+        lesson('中飛車の美濃囲い', [
+          ...L.nakaGyoku,
+          ...L.nakaKataMino,
+          mid(naka(5)),
+          mid(naka(7)),
+          hard(naka(8)),
+        ]),
+        lesson('銀を５筋に出す', [
+          ...L.nakaGin,
+          ...L.nakaSeme,
+          mid(naka(9)),
+          mid(naka(10)),
+          hard(naka(10)),
+        ]),
+        lesson('角交換と中飛車のまとめ', [
+          ...L.kakuKokan,
+          ...L.nakaReview,
+          mid(naka(3)),
+          mid(naka(6)),
+          hard(naka(4)),
+          hard(naka(9)),
+        ]),
+      ],
+    },
+    {
+      title: '居飛車で振り飛車と戦う',
+      lessons: [
+        lesson('振り飛車と戦う方針', [
+          ...L.kyusenIntro,
+          ...L.kyusenFu,
+          easy(kyusen(1)),
+          mid(kyusen(2)),
+        ]),
+        lesson('舟囲いを組む', [
+          ...L.kyusenGyoku,
+          ...L.kyusenFune,
+          mid(kyusen(3)),
+          mid(kyusen(4)),
+          hard(kyusen(6)),
+        ]),
+        lesson('２筋をねらう', [
+          ...L.kyusenNijo,
+          ...L.kyusenKazu,
+          mid(kyusen(5)),
+          mid(kyusen(7)),
+          hard(kyusen(7)),
+        ]),
+        lesson('美濃囲いのうすい所', [
+          ...L.kyusenMino,
+          ...L.kyusenHashi,
+          mid(kyusen(3)),
+          hard(kyusen(6)),
+          hard(kyusen(7)),
+        ]),
+        lesson('振り飛車と戦うまとめ', [
+          ...L.anagumaIntro,
+          ...L.kyusenReview,
+          ...L.senpoFarewell,
+          mid(kyusen(2)),
+          hard(kyusen(5)),
+          hard(kyusen(7)),
+        ]),
+      ],
+    },
+    {
+      title: '練習: 戦法の狙い',
+      lessons: [
+        lesson('練習: 四間飛車', [
+          mid(shiken(1)),
+          mid(shiken(2)),
+          mid(shiken(3)),
+          hard(shiken(5)),
+          hard(shiken(7)),
+          hard(shiken(9)),
+        ]),
+        lesson('練習: 中飛車', [
+          mid(naka(1)),
+          mid(naka(3)),
+          mid(naka(4)),
+          hard(naka(6)),
+          hard(naka(8)),
+          hard(naka(10)),
+        ]),
+        lesson('練習: 居飛車の急戦', [
+          mid(kyusen(1)),
+          mid(kyusen(2)),
+          mid(kyusen(3)),
+          hard(kyusen(4)),
+          hard(kyusen(6)),
+          hard(kyusen(7)),
+        ]),
+        lesson('練習: 戦法の囲い', [
+          mid(shiken(4)),
+          mid(shiken(6)),
+          mid(naka(7)),
+          hard(shiken(8)),
+          hard(kyusen(6)),
+          hard(shiken(10)),
+        ]),
+        lesson('練習: 戦法のまとめ', [
+          mid(shiken(2)),
+          mid(naka(3)),
+          mid(kyusen(7)),
+          hard(naka(9)),
+          hard(shiken(10)),
+          hard(kyusen(5)),
+        ]),
+      ],
+    },
+  ],
+})
+
+/**
+ * ユニットの要点（おさらいの最初のスライド「ここまでのおさらい」に使う）
+ * 座学の説明から大事なところを抜き出して、短くまとめたもの。大事な順。lesson はその要点を教えるレッスン（0 始まり）
+ */
+const SENPO_SUMMARIES: Record<number, UnitSummary> = {
+  0: {
+    headline: '角道を止めて守り、玉は右の美濃囲い',
+    items: [
+      { icon: 'bolt', title: '四間飛車', text: '６六歩で角道を止め、飛車を６筋へ', lesson: 0 },
+      { icon: 'shield', title: '守りを足す', text: '８筋をねらわれたら７七角で守る', lesson: 1 },
+      { icon: 'check', title: '美濃囲い', text: '片美濃 → 本美濃 → 高美濃と固める', lesson: 2 },
+      {
+        icon: 'star',
+        title: 'さばく',
+        text: '来たら６五歩で角道を開け、大駒を働かせる',
+        lesson: 4,
+      },
+    ],
+  },
+  1: {
+    headline: '５筋の位を取って、まん中から戦う',
+    items: [
+      { icon: 'bolt', title: '中飛車', text: '飛車をまん中の５筋へ振る', lesson: 0 },
+      { icon: 'star', title: '５筋の位', text: '５五歩で位を取り、飛車と角で守る', lesson: 1 },
+      { icon: 'shield', title: '片美濃囲い', text: '玉は右へ。飛車が５八なので片美濃', lesson: 2 },
+      { icon: 'check', title: '数の攻め', text: '銀を５筋に出して、攻めの数を足す', lesson: 3 },
+    ],
+  },
+  2: {
+    headline: '相手の飛車がいない筋を、舟囲いで早く攻める',
+    items: [
+      { icon: 'check', title: 'うすい所', text: '相手の飛車がいない２筋をねらう', lesson: 0 },
+      { icon: 'shield', title: '舟囲い', text: '玉７八・金６九・金５八。早く組める', lesson: 1 },
+      { icon: 'bolt', title: '攻めの数', text: '守りが多ければ、銀を出して数を足す', lesson: 2 },
+      { icon: 'clock', title: '美濃の弱点', text: '端と玉の頭がうすい', lesson: 3 },
+    ],
+  },
+}
+
+/** コース「戦法」（おさらいのレッスン入り） */
+export const senpoCourse: CourseSpec = withReviewLessons(senpoBaseCourse, {
+  units: SENPO_UNITS,
+  titles: {
+    0: 'ここまでのおさらい',
+    1: 'おさらい: 四間飛車と中飛車',
+    2: 'おさらい: 中飛車と急戦',
+  },
+  summaries: SENPO_SUMMARIES,
+})

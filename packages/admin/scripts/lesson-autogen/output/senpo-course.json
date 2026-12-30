@@ -1,0 +1,3874 @@
+{
+  "meta": {
+    "version": "1.0",
+    "exportedAt": "2026-01-01T00:00:00.000Z",
+    "type": "lesson",
+    "count": 1
+  },
+  "items": [
+    {
+      "order": 7,
+      "title": "戦法",
+      "description": "四間飛車（角道を止めて美濃囲い、来たらさばく）、中飛車（５筋の位を取って、まん中から戦う）、居飛車で振り飛車と戦う方法（舟囲い＋急戦）の狙いと手順を学ぶ、入門の第7章",
+      "status": "draft",
+      "sections": [
+        {
+          "order": 1,
+          "title": "四間飛車",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "四間飛車ってなに？",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "四間飛車のねらい",
+                    "body": "四間飛車は、飛車を左に振る「振り飛車」の1つにゃ。まず守りを固めて、相手が攻めてきたところで反撃するにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "角道を止めて守り、来たら大駒をさばく",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "飛車を振る",
+                          "text": "飛車を、左から4つ目の６筋へ動かす"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "玉は右へ",
+                          "text": "飛車と反対の右に、美濃囲いを組む"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "来たらさばく",
+                          "text": "相手が攻めてきたら、飛車と角で反撃する"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形は、居飛車と振り飛車のどちらかにゃ？",
+                    "choices": [
+                      "居飛車",
+                      "振り飛車"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "振り飛車にゃ。飛車を２筋から左へ振ったので、振り飛車にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "四間飛車の飛車は、何筋にいるかにゃ？",
+                    "choices": [
+                      "２筋",
+                      "６筋",
+                      "５筋"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "６筋にゃ。左の端（９筋）から数えて4つ目の筋なので「四間」というにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "四間飛車は、どんな作戦かにゃ？",
+                    "choices": [
+                      "最初から攻め続ける",
+                      "玉を囲わずに戦う",
+                      "守ってから反撃する"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "守ってから反撃する作戦にゃ。攻められた所に守りの駒を足しながら、さばくチャンスを待つにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "角道を止める",
+                    "body": "四間飛車は、まず「６六歩」で角道を止めるにゃ。角を交換されにくくして、しっかり守ってから戦うにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6f",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "6g",
+                          "to": "6f"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が３四歩と角道を開けたにゃ。四間飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "６六歩",
+                      "２六歩",
+                      "５六歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "６六歩にゃ。角道を止めて、守りを固めてから戦うにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "角道を止めたにゃ。四間飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "７八飛",
+                      "６八飛",
+                      "２六歩"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "６八飛にゃ。角道を止めた６六の歩のうしろに、飛車を振るにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1gkgsnl/1r1s3b1/ppp1ppppp/3p5/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g6f"
+                    ]
+                  ],
+                  "instruction": "四間飛車の始まりにゃ。角の通り道（角道）を、歩で止めるにゃ！",
+                  "explanation": "６六歩で角道を止めたにゃ。角を交換されにくくなって、まずはしっかり守る形にゃ。四間飛車は、守ってから戦う作戦にゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln1gkgsnl/1r1s3b1/1p1pppppp/p1p6/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h6h"
+                    ]
+                  ],
+                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "８筋を守って玉を囲う",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "攻められた所に守りを足す",
+                    "body": "相手が８五歩と飛車先を伸ばすと、８筋がねらわれるにゃ。「７七角」と上がって、８六に守りの駒を足すにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "7g",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "8h",
+                          "to": "7g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（８六）を守っている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "８七の歩と７七の角の2枚にゃ。角が上がって、守りの駒が増えたにゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（８六）をねらっている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "0枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "８五の歩の1枚にゃ。守りが2枚で攻めが1枚。守りの数が多いので、破られないにゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉は飛車と反対へ",
+                    "body": "飛車は左の６筋で戦うから、玉は反対の右へ囲うにゃ。「４八玉」から、３八、２八と寄せていくにゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "4h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "4h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "四間飛車では、玉はどちらに囲うかにゃ？",
+                    "choices": [
+                      "右のほう",
+                      "左のほう"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "右のほうにゃ。飛車は左で戦うから、玉は反対の右に囲うにゃ。玉と飛車は離すのが基本にゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉が４八に上がったにゃ。四間飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "５九玉",
+                      "３八玉",
+                      "５八玉"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "３八玉にゃ。玉をもう1つ右へ寄せて、美濃囲いの場所へ近づけるにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppp1pp1/5p2p/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7g"
+                    ]
+                  ],
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p2pp1ppp/2p2p3/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i4h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組んでいくにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln2kgsnl/1r1sg2b1/p1p1p1ppp/3p1p3/1p7/P1PP5/1PB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h3h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "片美濃から本美濃へ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "片美濃囲い",
+                    "body": "玉を２八へ寄せて、「３八銀」と上がると、片美濃囲いができるにゃ。玉２八・銀３八・金４九の形にゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "本美濃囲い",
+                      "片美濃囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "片美濃囲いにゃ。玉の横に銀、銀の斜め下に金がいる形にゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "片美濃囲いで、玉のすぐ横にいる銀はどこかにゃ？",
+                    "choices": [
+                      "３八",
+                      "４八",
+                      "２七"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "３八にゃ。玉の左に銀がいて、横からの攻めを止めるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "本美濃囲い",
+                    "body": "左の金を「５八金」と上がると、本美濃囲いになるにゃ。守りの金が2枚になって、横からの攻めにもっと強くなるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "6i",
+                          "to": "5h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1p1/4p1p1p/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "片美濃囲い",
+                      "本美濃囲い",
+                      "舟囲い"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "本美濃囲いにゃ。片美濃に５八の金が加わった形にゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1p1/4p1p1p/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いは、どちらからの攻めに強いかにゃ？",
+                    "choices": [
+                      "真上から",
+                      "端から",
+                      "横から"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "横からの攻めに強いにゃ。金と銀が横に並んで、玉を守っているにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/2p1p1p1p/p2p1p1p1/1p7/2PP5/PPB1PPPPP/3R2K2/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g1gsnl/1r1s2kb1/p1p1p1p1p/3p1p1p1/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i3h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "explanation": "３八銀で「片美濃囲い」ができたにゃ。玉２八・銀３八・金４九の形にゃ。横からの攻めに強いにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/2p1p1p2/p2p1p1pp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i5h"
+                    ]
+                  ],
+                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "ここまでのおさらい",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「四間飛車」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "角道を止めて守り、玉は右の美濃囲い",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "四間飛車",
+                          "text": "６六歩で角道を止め、飛車を６筋へ"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "守りを足す",
+                          "text": "８筋をねらわれたら７七角で守る"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "美濃囲い",
+                          "text": "片美濃 → 本美濃 → 高美濃と固める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形は、居飛車と振り飛車のどちらかにゃ？",
+                    "choices": [
+                      "居飛車",
+                      "振り飛車"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "振り飛車にゃ。飛車を２筋から左へ振ったので、振り飛車にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsg1gsnl/1r3k1b1/pp1pppp2/2p4pp/9/P1PP4P/1P2PPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h6h"
+                    ]
+                  ],
+                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "四間飛車の飛車は、何筋にいるかにゃ？",
+                    "choices": [
+                      "２筋",
+                      "６筋",
+                      "５筋"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "６筋にゃ。左の端（９筋）から数えて4つ目の筋なので「四間」というにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppp1ppp/5p3/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7g"
+                    ]
+                  ],
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（８六）を守っている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "８七の歩と７七の角の2枚にゃ。角が上がって、守りの駒が増えたにゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p2pppppp/2p6/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i4h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組んでいくにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "本美濃囲い",
+                      "片美濃囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "片美濃囲いにゃ。玉の横に銀、銀の斜め下に金がいる形にゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lns2gsnl/1r2g1kb1/2ppp1pp1/p4p2p/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "高美濃と美濃の弱点",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln3gsnl/1r1sg1kb1/2pp1p1p1/p3p1p1p/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "高美濃囲い",
+                    "body": "本美濃から「４六歩」と突いて「４七金」と上がると、高美濃囲いになるにゃ。玉の上（頭）からの攻めにも強くなるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/2pp1p1p1/p3p1p1p/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "4g",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5h",
+                          "to": "4g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "高美濃囲い",
+                      "本美濃囲い",
+                      "片美濃囲い"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "高美濃囲いにゃ。金が４七に上がって、囲いが高くなったにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "高美濃にすると、何からの攻めに強くなるかにゃ？",
+                    "choices": [
+                      "端からの攻め",
+                      "玉の頭（上）からの攻め",
+                      "飛車の横からの攻め"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "玉の頭からの攻めにゃ。金が上がって、玉の上のマスを守る駒が増えたにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "美濃囲いの弱点",
+                    "body": "美濃囲いは横に強いけれど、うすい所もあるにゃ。うすい所をねらわれないように、気をつけるにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "端と玉の頭がうすい",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "端",
+                          "text": "玉に近い端（１筋）から攻められやすい"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "玉の頭",
+                          "text": "玉の真上のマスに、駒を打たれやすい"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いの弱点はどれかにゃ？",
+                    "choices": [
+                      "金の横",
+                      "飛車の前",
+                      "端と玉の頭"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "端と玉の頭にゃ。うすい所をねらうのが攻めの基本だから、相手もそこをねらってくるにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いで、端から攻められないように気をつけるのは、どの筋かにゃ？",
+                    "choices": [
+                      "１筋",
+                      "５筋",
+                      "９筋"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "１筋にゃ。玉が２八にいるので、すぐ近くの１筋の端がうすい所にゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4f"
+                    ]
+                  ],
+                  "instruction": "高美濃にしていくにゃ。いちばん下の段の金の、まっすぐ前の歩を突くにゃ！",
+                  "explanation": "４六歩で、金の上がる場所を空けたにゃ。次は金を斜め前へ上がるにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln3gsnl/1r1sgk1b1/p3p1p2/2pp1p1pp/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5h4g"
+                    ]
+                  ],
+                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、玉の上（頭）からの攻めにも強くなったにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "title": "棒銀を受けて、さばく",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1g1gsnl/1r4kb1/p1pppp1pp/1s4p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "棒銀が来たら",
+                    "body": "相手が銀を８筋へ進めてきた（棒銀）にゃ。ねらわれた８六に利く駒を数えて、守りが足りているか確かめるにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r4kb1/p1pppp1pp/1s4p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "8d",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g1gsnl/1r4kb1/p1pppp1pp/1s4p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（８六）をねらっている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "2枚",
+                      "1枚",
+                      "3枚"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "８五の歩の1枚にゃ。８四の銀はまだ８六に利いていないにゃ。うしろの飛車も、まだ利いていないにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r4kb1/p1pppp1pp/1s4p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln1g1gsnl/1r4kb1/p1pppp1pp/1s4p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（８六）を守っている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "８七の歩と７七の角の2枚にゃ。銀が近づいて攻めが増えたら、守りの駒を足して、数で負けないようにするにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r4kb1/p1pppp1pp/1s4p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1p1/4p1p1p/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "大駒をさばく",
+                    "body": "相手が攻めてきたら、「６五歩」と角道を開けて、角を働かせるにゃ。大駒が働くように動かすことを「さばく」というにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1p1/4p1p1p/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6e",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "6f",
+                          "to": "6e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p2p1p1p1/2p1p1p1p/1p1P5/2P6/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "６五歩で角道を開けたにゃ。光った角は、いま何マス動けるかにゃ？",
+                    "choices": [
+                      "8マス",
+                      "3マス",
+                      "5マス"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "8マスにゃ。角道を止めていたときは3マスしか動けなかったにゃ。大駒が働くと、反撃の力が大きくなるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p2p1p1p1/2p1p1p1p/1p1P5/2P6/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "7g",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "大駒（飛車・角）が働くように動かすことを、何というかにゃ？",
+                    "choices": [
+                      "囲う",
+                      "さばく",
+                      "成る"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "「さばく」というにゃ。四間飛車は、守ってから大駒をさばいて戦う作戦にゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "四間飛車をふり返る",
+                    "body": "四間飛車で使った考え方を、ふり返るにゃ。どれも「攻めと守りの考え方」で学んだことにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "守りを足して、来たらさばく",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "守りの駒を足す",
+                          "text": "８筋をねらわれたら、角を上がって守る"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "玉は飛車と反対",
+                          "text": "玉は右に、美濃囲いで守る"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "突破口は角道",
+                          "text": "６五歩で角道を開けて、大駒をさばく"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "lns1kgsnl/1r2g2b1/ppppp1ppp/5p3/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h6h"
+                    ]
+                  ],
+                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgkgsnl/1r5b1/p2pppppp/2p6/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7g"
+                    ]
+                  ],
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "l4gsnl/1r1sgk1b1/p1npp1pp1/2p2p2p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i5h"
+                    ]
+                  ],
+                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "中飛車",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "中飛車ってなに？",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "中飛車のねらい",
+                    "body": "中飛車は、飛車をまん中の５筋へ振る振り飛車にゃ。ここでは先手で指す中飛車を学ぶにゃ（後手の「ゴキゲン中飛車」という名前もあるにゃ）。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "５筋の位を取って、まん中から戦う",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "飛車をまん中へ",
+                          "text": "飛車を５筋へ動かす"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "５筋の位",
+                          "text": "５筋の歩を５五まで伸ばして、まん中を広く使う"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "銀を足す",
+                          "text": "銀を５筋へ出して、数の攻めでまん中を攻める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車の飛車は、何筋にいるかにゃ？",
+                    "choices": [
+                      "２筋",
+                      "６筋",
+                      "５筋"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "５筋にゃ。まん中の筋なので「中飛車」というにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形は、居飛車と振り飛車のどちらかにゃ？",
+                    "choices": [
+                      "居飛車",
+                      "振り飛車"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "振り飛車にゃ。飛車を２筋からまん中へ振ったので、振り飛車にゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車で、まん中から攻めるために伸ばす歩はどれかにゃ？",
+                    "choices": [
+                      "５筋の歩",
+                      "２筋の歩",
+                      "端の歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５筋の歩にゃ。飛車のすぐ前の歩を伸ばして、まん中で戦うにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "まん中の歩を突く",
+                    "body": "中飛車は「５六歩」と、まん中の歩を突くにゃ。相手が８五歩と伸ばしてきたら、四間飛車と同じく７七角で８筋を守るにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5f",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5g",
+                          "to": "5f"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車の始まりにゃ。次の手はどれかにゃ？",
+                    "choices": [
+                      "２六歩",
+                      "５六歩",
+                      "６六歩"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "５六歩にゃ。まん中の歩を伸ばして、中飛車の準備をするにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が８五歩と伸ばしてきたにゃ。次の手はどれかにゃ？",
+                    "choices": [
+                      "５八飛",
+                      "５五歩",
+                      "７七角"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "７七角にゃ。相手がねらう８筋に、守りの駒を足すにゃ。攻められた所に守りを足すにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppppp1/8p/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f"
+                    ]
+                  ],
+                  "instruction": "中飛車の始まりにゃ。まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。中飛車は、この５筋の歩と飛車で、まん中から戦う作戦にゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7g"
+                    ]
+                  ],
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "５筋の位を取る",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "５筋の位を取る",
+                    "body": "「５八飛」と飛車をまん中に振ったら、５筋の歩を５五まで伸ばすにゃ。これを「５筋の位を取る」というにゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2h",
+                          "to": "5h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "飛車をまん中に振ったにゃ。中飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "５五歩",
+                      "４八銀",
+                      "２六歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５五歩にゃ。歩を伸ばして、５筋の位を取るにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩を５段目まで伸ばして、まん中を広く使うことを、何というかにゃ？",
+                    "choices": [
+                      "歩を捨てる",
+                      "位を取る",
+                      "端を攻める"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "「位を取る」というにゃ。５五の歩がいると、相手はまん中で駒を使いにくくなるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "位の歩を守る",
+                    "body": "５五の歩は、うしろの飛車と、斜めの角が守っているにゃ。相手の駒は、まだこの歩をねらえないにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "7g",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光った５五の歩を守っている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "５八の飛車と７七の角の2枚にゃ。取られても取り返せるので、位の歩は取られにくいにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光った５五の歩をねらっている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "0枚",
+                      "1枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "0枚にゃ。５筋の位は、相手の駒にねらわれずに、まん中を広く使えるにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5e",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lns1kgsnl/1r2g2b1/2ppp1ppp/p4p3/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h5h"
+                    ]
+                  ],
+                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lns1kgsnl/1r2g2b1/2ppppp1p/p6p1/1p7/2P1P3P/PPBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e"
+                    ]
+                  ],
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "lns1kgsnl/1r2g2b1/2pppppp1/p7p/1p7/2P1P3P/PPBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e"
+                    ]
+                  ],
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "中飛車の美濃囲い",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉は右へ囲う",
+                    "body": "飛車はまん中で戦うから、玉は右へ囲うにゃ。「４八玉」から３八、２八と寄せて、美濃囲いにするにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s2kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "4h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "4h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車では、玉はどちらに囲うかにゃ？",
+                    "choices": [
+                      "右のほう",
+                      "左のほう"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "右のほうにゃ。飛車がまん中にいるときも、玉は右の美濃囲いに入れるにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4RK3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉が４八に上がったにゃ。中飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "５七玉",
+                      "３八玉",
+                      "５九玉"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "３八玉にゃ。玉をもう1つ右へ寄せて、囲いの場所に近づけるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1ppppppp/9/1p2P4/2P6/PPBP1PPPP/4RK3/LNSG1GSNL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r1sg1kb1/2ppp1pp1/p4p2p/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "中飛車の片美濃囲い",
+                    "body": "中飛車は、玉２八・銀３八・金４九の片美濃囲いで戦うことが多いにゃ。飛車が５八にいるので、金を５八に上がれないにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/2ppp1pp1/p4p2p/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3h",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln3gsnl/1r1sg1kb1/2ppp1pp1/p4p2p/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "高美濃囲い",
+                      "舟囲い",
+                      "片美濃囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "片美濃囲いにゃ。四間飛車で学んだ形と同じにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/2ppp1pp1/p4p2p/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車で、本美濃囲い（５八に金）にしにくいのはなぜかにゃ？",
+                    "choices": [
+                      "飛車が５八にいるから",
+                      "銀が足りないから",
+                      "角がじゃまだから"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "飛車が５八にいるからにゃ。中飛車では、片美濃のまま戦うことが多いにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln3gsnl/1r1sgk1b1/2ppp1ppp/p4p3/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i4h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組むにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "l1sgkgsnl/1r5b1/2n1p1p2/p1pp1p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p3p1p2/2pp1p1pp/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i3h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "explanation": "３八銀で「片美濃囲い」ができたにゃ。中飛車は飛車が５八にいるので、この片美濃囲いで戦うことが多いにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "おさらい: 四間飛車と中飛車",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「四間飛車」「中飛車」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "角道を止めて守り、玉は右の美濃囲い",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "四間飛車",
+                          "text": "６六歩で角道を止め、飛車を６筋へ"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "守りを足す",
+                          "text": "８筋をねらわれたら７七角で守る"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "中飛車",
+                          "text": "飛車をまん中の５筋へ振る"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "四間飛車は、どんな作戦かにゃ？",
+                    "choices": [
+                      "最初から攻め続ける",
+                      "玉を囲わずに戦う",
+                      "守ってから反撃する"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "守ってから反撃する作戦にゃ。攻められた所に守りの駒を足しながら、さばくチャンスを待つにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "l2gkgsnl/1r1s3b1/p1n1ppp1p/2pp3p1/1p7/P1PP4P/1PB1PPPP1/3R1K3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h3h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（８六）をねらっている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "0枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "８五の歩の1枚にゃ。守りが2枚で攻めが1枚。守りの数が多いので、破られないにゃ。",
+                    "diagram": {
+                      "sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/6p2/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "l2g1gsnl/1r1s2kb1/p1npp1p1p/2p2p1p1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i3h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "explanation": "３八銀で「片美濃囲い」ができたにゃ。玉２八・銀３八・金４九の形にゃ。横からの攻めに強いにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "片美濃囲いで、玉のすぐ横にいる銀はどこかにゃ？",
+                    "choices": [
+                      "３八",
+                      "４八",
+                      "２七"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "３八にゃ。玉の左に銀がいて、横からの攻めを止めるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1pp/4p1p2/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/p2pppppp/2p6/1p7/P1P1P4/1P1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7g"
+                    ]
+                  ],
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車の飛車は、何筋にいるかにゃ？",
+                    "choices": [
+                      "２筋",
+                      "６筋",
+                      "５筋"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "５筋にゃ。まん中の筋なので「中飛車」というにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgkgsnl/1r5b1/p2pppp1p/2p4p1/1p7/P1P1P4/1PBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h5h"
+                    ]
+                  ],
+                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "銀を５筋に出す",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln3gsnl/1r1sg1kb1/2ppp1pp1/p4p2p/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "銀を５筋へ",
+                    "body": "囲えたら、左の銀を「６八銀」から５七へ進めるにゃ。まん中に銀を足して、攻めの数を増やすにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/2ppp1pp1/p4p2p/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5g",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "7i",
+                          "to": "6h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀が６八に上がったにゃ。中飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "５九銀",
+                      "５七銀",
+                      "７九銀"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "５七銀にゃ。銀が５筋に来て、まん中の戦いに加われるにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀を５筋へ出すと、何が増えるかにゃ？",
+                    "choices": [
+                      "玉の守り",
+                      "持ち駒",
+                      "まん中の攻めの数"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "まん中の攻めの数にゃ。数の攻めで、攻める駒が守る駒より多ければ突破できるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "５筋で数の攻め",
+                    "body": "中飛車の攻めは、まん中の５筋に駒を集めるところから始まるにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "歩・飛車・銀を５筋に集める",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "数の攻め",
+                          "text": "歩・飛車・銀で、まん中の攻めの数を増やす"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "歩で突破口",
+                          "text": "５筋の歩をぶつけて、取り合いにする"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "大駒を働かせる",
+                          "text": "歩が消えると、飛車が５筋を進める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車で、突破口を作るためにぶつける歩はどれかにゃ？",
+                    "choices": [
+                      "５筋の歩",
+                      "端の歩",
+                      "８筋の歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５筋の歩にゃ。歩で突破口を作って、うしろの飛車を働かせるにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車で、攻めの数を足すために５筋へ集める駒はどれかにゃ？",
+                    "choices": [
+                      "玉",
+                      "銀",
+                      "香"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "銀にゃ。歩と飛車に銀を足して、数の攻めにするにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "l1s2gsnl/1r2gk1b1/2n1p1ppp/p1pp1p3/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7i6h"
+                    ]
+                  ],
+                  "instruction": "左の銀を、右斜め前に上がるにゃ！まん中へ銀を出していくにゃ。",
+                  "explanation": "６八銀で、左の銀が動き出したにゃ。次は５筋へ、銀を進めるにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "l4gsnl/1r1sgk1b1/2n1p1pp1/p1pp1p2p/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h5g"
+                    ]
+                  ],
+                  "instruction": "左から上がった銀を、もう1つ右斜め前に進めるにゃ！５筋に銀が来るにゃ。",
+                  "explanation": "５七銀で、銀が５筋に来たにゃ。歩と飛車と銀で、まん中に攻めの駒を足していくにゃ。数の攻めにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "l4gsnl/1r1sg1kb1/2npp1p1p/p1p2p1p1/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h5g"
+                    ]
+                  ],
+                  "instruction": "左から上がった銀を、もう1つ右斜め前に進めるにゃ！５筋に銀が来るにゃ。",
+                  "explanation": "５七銀で、銀が５筋に来たにゃ。歩と飛車と銀で、まん中に攻めの駒を足していくにゃ。数の攻めにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "title": "角交換と中飛車のまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "角を交換されたら",
+                    "body": "振り飛車で角道が開いていると、相手に角を交換されることがあるにゃ。交換した角は、持ち駒になって打てるにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "角を打ちこまれるすきを作らない",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "すきを見る",
+                          "text": "駒のいないマスに、角を打ちこまれないか見る"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "守りをくっつける",
+                          "text": "金・銀をくっつけて、守り合う形にする"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "自分も打てる",
+                          "text": "自分の持ち駒の角も、ねらいのマスに打てる"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "角を交換したあと、気をつけることはどれかにゃ？",
+                    "choices": [
+                      "玉を囲わない",
+                      "飛車を捨てる",
+                      "角を打ちこまれるすきを作らない"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "角を打ちこまれるすきを作らないことにゃ。打ち込みのすきを作らないのが、守りの考え方にゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "交換して取った角は、どうなるかにゃ？",
+                    "choices": [
+                      "持ち駒になって、打てる",
+                      "なくなって使えない",
+                      "元のマスにもどる"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "持ち駒になって、打てるにゃ。相手も同じなので、すきを作らないことが大事にゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "中飛車をふり返る",
+                    "body": "中飛車で使った考え方を、ふり返るにゃ。どれも「攻めと守りの考え方」で学んだことにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "まん中に駒を集めて、数で攻める",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "数の攻めにゃ",
+                          "text": "歩・飛車・銀を５筋に集める"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "歩で突破口にゃ",
+                          "text": "５筋の歩をぶつけて、飛車を働かせる"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "玉は右にゃ",
+                          "text": "片美濃囲いで、飛車と離して守る"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/P1P1P4/1PBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h5h"
+                    ]
+                  ],
+                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3pppppp/p1p6/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h3h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln2kgsnl/1r1sg2b1/p2pp1ppp/2p2p3/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e"
+                    ]
+                  ],
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "l3kgsnl/1r1sg2b1/2n1p1p2/p1pp1p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7i6h"
+                    ]
+                  ],
+                  "instruction": "左の銀を、右斜め前に上がるにゃ！まん中へ銀を出していくにゃ。",
+                  "explanation": "６八銀で、左の銀が動き出したにゃ。次は５筋へ、銀を進めるにゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "居飛車で振り飛車と戦う",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "振り飛車と戦う方針",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "振り飛車と戦うねらい",
+                    "body": "相手が振り飛車のときは、居飛車で戦うにゃ。相手の飛車がいない筋は、守りがうすい所にゃ。そこを早く攻めるにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "相手の飛車がいない筋を、早く攻める",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "飛車の筋を見る",
+                          "text": "相手の飛車がいない筋が、うすい所"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "舟囲い",
+                          "text": "少ない手数で囲って、早く攻める（急戦）"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "美濃の端",
+                          "text": "相手の美濃囲いの端も、ねらい目"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が飛車を振ったにゃ。相手の飛車は、何筋にいるかにゃ？",
+                    "choices": [
+                      "２筋",
+                      "４筋",
+                      "８筋"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "４筋にゃ。相手から見て、左の端から4つ目の筋なので、相手は四間飛車にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の飛車が４筋にいるにゃ。居飛車のねらい目はどこかにゃ？",
+                    "choices": [
+                      "４筋",
+                      "５筋",
+                      "２筋"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２筋にゃ。相手の飛車がいない筋は、守りの駒が少ない、うすい所にゃ。うすい所をねらうにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "飛車先の歩",
+                    "body": "居飛車は「２六歩」と、飛車先の歩を伸ばすにゃ。相手の飛車がいない２筋をねらうにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "2f",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2g",
+                          "to": "2f"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "居飛車で戦うにゃ。次の手はどれかにゃ？",
+                    "choices": [
+                      "２六歩",
+                      "６六歩",
+                      "５六歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "２六歩にゃ。飛車先の歩を伸ばして、２筋をねらうにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手は４四歩と角道を止めたにゃ。舟囲いを組む次の手はどれかにゃ？",
+                    "choices": [
+                      "７八銀",
+                      "４八銀",
+                      "２五歩"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "４八銀にゃ。右の銀を上げておくと、あとで前へ進めて攻めに使えるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgk1snl/1r2g2b1/1pppppppp/p8/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2g2f"
+                    ]
+                  ],
+                  "instruction": "居飛車で戦うにゃ。飛車の前の歩（飛車先の歩）を、1つ前に進めるにゃ！",
+                  "explanation": "２六歩で、飛車先の歩を伸ばしたにゃ。相手の飛車がいない２筋は、相手の守りがうすい所にゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4PP/PP1PPPP2/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i4h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、左斜め前に上がるにゃ！舟囲いの準備にゃ。",
+                  "explanation": "４八銀で、右の銀が上がったにゃ。急戦では、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "舟囲いを組む",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉は左へ囲う",
+                    "body": "居飛車は右の２筋で戦うから、玉は反対の左へ囲うにゃ。「６八玉」から７八へ寄せるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "6h",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5i",
+                          "to": "6h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "居飛車では、玉はどちらに囲うかにゃ？",
+                    "choices": [
+                      "右のほう",
+                      "左のほう"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "左のほうにゃ。飛車は右で戦うから、玉は反対の左にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsg1gsnl/3k1r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B1K1S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉が６八に上がったにゃ。次の手はどれかにゃ？",
+                    "choices": [
+                      "５九玉",
+                      "５八玉",
+                      "７八玉"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "７八玉にゃ。玉が舟囲いの場所に入るにゃ。",
+                    "diagram": {
+                      "sfen": "lnsg1gsnl/3k1r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B1K1S1R1/LNSG1G1NL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "舟囲い",
+                    "body": "「５八金」と右の金を寄せると、舟囲いができるにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるのがよいところにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "7h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6i",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "5h",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "美濃囲い",
+                      "矢倉囲い"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "舟囲いにゃ。玉の右斜め下と、右へ2つの所に金がいる形にゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "舟囲いのよいところはどれかにゃ？",
+                    "choices": [
+                      "上からの攻めにとても強い",
+                      "少ない手数で組める",
+                      "端からの攻めにとても強い"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "少ない手数で組めることにゃ。そのぶん早く攻められるにゃ。上はうすいので、早く攻めるのが大事にゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsg2snl/3kgr1b1/ppppp2pp/5pp2/9/P1P4PP/1P1PPPP2/1B3S1R1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i6h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の左斜め前へ動かすにゃ！",
+                  "explanation": "６八玉で、玉が飛車から離れたにゃ。居飛車は右で戦うから、玉は左に囲うにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsgk1snl/4gr1b1/1pp1p2pp/p2p1pp2/9/P1P4PP/1P1PPPP2/1B1K1S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h7h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ左へ寄せるにゃ！舟囲いの玉の場所にゃ。",
+                  "explanation": "７八玉で、玉が舟囲いの場所に入ったにゃ。あとは金を寄せて囲いを完成させるにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2P1/1P1P1PP1P/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4i5h"
+                    ]
+                  ],
+                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "２筋をねらう",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "囲えたら早く攻める",
+                    "body": "舟囲いができたら、「２五歩」と伸ばして、すぐ攻めの準備をするにゃ。舟囲いはうすいので、相手が囲いを固める前に攻める（急戦）にゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "2e",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2f",
+                          "to": "2e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g1gsnl/1ks2r3/ppppp1bpp/5pp2/7P1/2P1P4/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が３三角と上がったにゃ。光ったマス（２四）を守っている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２三の歩と３三の角の2枚にゃ。相手も、攻められそうな所に守りの駒を足してきたにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r3/ppppp1bpp/5pp2/7P1/2P1P4/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln1g1gsnl/1ks2r3/ppppp1bpp/5pp2/7P1/2P1P4/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（２四）に利いている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "2枚",
+                      "3枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "２五の歩の1枚にゃ。飛車は歩のうしろなので、まだ利いていないにゃ。攻めの数が足りないにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r3/ppppp1bpp/5pp2/7P1/2P1P4/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "攻めの数を足す",
+                    "body": "守りが多い所に歩をぶつけても、突破できないにゃ。まず攻めの駒を足すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "銀を前に出して、攻めの数を足す",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "銀を出す",
+                          "text": "銀を前に出して、ねらうマスに利かせる"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "数をくらべる",
+                          "text": "攻めが守りより多くなったら、歩をぶつける"
+                        },
+                        {
+                          "icon": "clock",
+                          "title": "早く攻める",
+                          "text": "相手が囲いを固める前に攻める（急戦）"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の守りが2枚、こちらの攻めが1枚にゃ。どうするかにゃ？",
+                    "choices": [
+                      "すぐに歩をぶつける",
+                      "銀を前に出して、攻めの数を足す",
+                      "攻めるのをやめる"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "攻めの数を足すにゃ。数の攻めで、攻めが守りより多くなってから突破するにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "舟囲いのまま、早く攻める作戦を何というかにゃ？",
+                    "choices": [
+                      "持久戦",
+                      "穴熊",
+                      "急戦"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "急戦というにゃ。舟囲いはうすいので、相手が固める前に攻めるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgk1snl/4gr1b1/ppp1p2pp/3p1pp2/9/2P4P1/PP1PPPP1P/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f"
+                    ]
+                  ],
+                  "instruction": "まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。左の銀を、まん中へ出していく道ができたにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsg2snl/2k1gr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2PP/1P1P1PP2/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。舟囲いはうすいので、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。舟囲いはうすいので、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "おさらい: 中飛車と急戦",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「中飛車」「四間飛車」「居飛車で振り飛車と戦う」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "５筋の位を取って、まん中から戦う",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "中飛車",
+                          "text": "飛車をまん中の５筋へ振る"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "５筋の位",
+                          "text": "５五歩で位を取り、飛車と角で守る"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "四間飛車",
+                          "text": "６六歩で角道を止め、飛車を６筋へ"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が３四歩と角道を開けたにゃ。四間飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "６六歩",
+                      "２六歩",
+                      "５六歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "６六歩にゃ。角道を止めて、守りを固めてから戦うにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsg1gsnl/1r3k1b1/2p1p1ppp/p2p1p3/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e"
+                    ]
+                  ],
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この形は、居飛車と振り飛車のどちらかにゃ？",
+                    "choices": [
+                      "居飛車",
+                      "振り飛車"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "振り飛車にゃ。飛車を２筋からまん中へ振ったので、振り飛車にゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p2pp1p2/2p2p1pp/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i4h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組むにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "飛車をまん中に振ったにゃ。中飛車の次の手はどれかにゃ？",
+                    "choices": [
+                      "５五歩",
+                      "４八銀",
+                      "２六歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５五歩にゃ。歩を伸ばして、５筋の位を取るにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1r1s1k1b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/ppp1pppp1/3p4p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i4h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、左斜め前に上がるにゃ！舟囲いの準備にゃ。",
+                  "explanation": "４八銀で、右の銀が上がったにゃ。急戦では、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "中飛車では、玉はどちらに囲うかにゃ？",
+                    "choices": [
+                      "右のほう",
+                      "左のほう"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "右のほうにゃ。飛車がまん中にいるときも、玉は右の美濃囲いに入れるにゃ。"
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln3gsnl/1r1sgk1b1/2ppp1p2/p4p1pp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i5h"
+                    ]
+                  ],
+                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "美濃囲いのうすい所",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "相手の美濃囲い",
+                    "body": "相手は玉を８二に寄せて、美濃囲いの形（片美濃囲い）にしたにゃ。うすい所は、端（９筋）と玉の頭（８三）にゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 4
+                      },
+                      "highlights": [
+                        {
+                          "square": "8b",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "9c",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "8c",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "片美濃囲い",
+                      "舟囲い",
+                      "高美濃囲い"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "片美濃囲いにゃ。相手から見て、玉の横に銀、銀の斜め下に金がいるにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 1,
+                        "rankMax": 4
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の玉が８二にいるにゃ。端から攻めるとき、ねらうのはどの筋かにゃ？",
+                    "choices": [
+                      "１筋",
+                      "９筋",
+                      "５筋"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "９筋にゃ。玉に近い端がうすい所にゃ。端歩を突いて、端から攻めるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "端から攻める",
+                    "body": "「９六歩」と端歩を伸ばしておくと、あとで９五歩とぶつけて、相手の美濃囲いの端を攻められるにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r1b1/ppppp2pp/5pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "9f",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "9g",
+                          "to": "9f"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いの「玉の頭」とは、どこかにゃ？",
+                    "choices": [
+                      "玉のすぐ横のマス",
+                      "端のマス",
+                      "玉のすぐ上のマス"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "玉のすぐ上のマスにゃ。美濃囲いは横に強いけれど、上からの攻めには弱いにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の美濃囲いのうすい所はどれかにゃ？",
+                    "choices": [
+                      "端と玉の頭",
+                      "金の横",
+                      "飛車の前"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "端と玉の頭にゃ。うすい所をねらうにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i6h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の左斜め前へ動かすにゃ！",
+                  "explanation": "６八玉で、玉が飛車から離れたにゃ。居飛車は右で戦うから、玉は左に囲うにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsg2snl/3kgr1b1/ppp1p2pp/3p1pp2/9/2P1P2P1/PP1P1PP1P/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4i5h"
+                    ]
+                  ],
+                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsg2snl/3kgr1b1/1pp1p2p1/p2p1pp1p/9/2P1P2PP/PP1P1PP2/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。舟囲いはうすいので、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "title": "振り飛車と戦うまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "もっと固い囲い（紹介）",
+                    "body": "居飛車には、玉を端の９九に入れる「居飛車穴熊」という、とても固い囲いもあるにゃ。組むのに手数がかかるので、もっと強くなってから学ぶにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "居飛車穴熊で、玉が入るのはどこかにゃ？",
+                    "choices": [
+                      "まん中の５九",
+                      "端の９九",
+                      "右の２八"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "端の９九にゃ。玉が隅に入るので、王手がかかりにくい固い囲いにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "舟囲いとくらべて、居飛車穴熊はどうかにゃ？",
+                    "choices": [
+                      "組むのが早い",
+                      "うすい",
+                      "固いが、組むのに手数がかかる"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "固いけれど、組むのに手数がかかるにゃ。入門では、早く組める舟囲いで急戦を覚えるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "振り飛車と戦う考え方をふり返る",
+                    "body": "居飛車で振り飛車と戦うときに使った考え方を、ふり返るにゃ。玉は舟囲いで、飛車と離して左に囲ったにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "うすい所に、攻めの数を足して早く攻める",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "うすい所をねらうにゃ",
+                          "text": "相手の飛車がいない２筋と、美濃の端"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "数の攻めにゃ",
+                          "text": "銀を出して、攻めの数を守りより多くする"
+                        },
+                        {
+                          "icon": "clock",
+                          "title": "歩で突破口にゃ",
+                          "text": "数がそろったら、２筋の歩をぶつける"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "戦法を覚えたら",
+                    "body": "四間飛車・中飛車・居飛車の急戦の狙いがわかったにゃ。次は練習で、それぞれの戦法の手順を指してみるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsg1gsnl/1r1k3b1/1pppppppp/p8/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i4h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、左斜め前に上がるにゃ！舟囲いの準備にゃ。",
+                  "explanation": "４八銀で、右の銀が上がったにゃ。急戦では、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsg1gsnl/3k1r1b1/1pppp2p1/p4pp1p/9/2P4PP/PP1PPPP2/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f"
+                    ]
+                  ],
+                  "instruction": "まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。左の銀を、まん中へ出していく道ができたにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsg2snl/3kgr1b1/1pppp2p1/p4pp1p/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。舟囲いはうすいので、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "練習: 戦法の狙い",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "練習: 四間飛車",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lns2gsnl/1r2gk1b1/ppppp1ppp/5p3/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g6f"
+                    ]
+                  ],
+                  "instruction": "四間飛車の始まりにゃ。角の通り道（角道）を、歩で止めるにゃ！",
+                  "explanation": "６六歩で角道を止めたにゃ。角を交換されにくくなって、まずはしっかり守る形にゃ。四間飛車は、守ってから戦う作戦にゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/pp2ppppp/2pp5/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h6h"
+                    ]
+                  ],
+                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/2ppppppp/p8/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7g"
+                    ]
+                  ],
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1gkgsnl/1r1s3b1/3pppppp/p1p6/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h3h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln1gkgsnl/1r1s3b1/2p1p1p1p/p2p1p1p1/1p7/2PP5/PPB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i3h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "explanation": "３八銀で「片美濃囲い」ができたにゃ。玉２八・銀３八・金４九の形にゃ。横からの攻めに強いにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "l4gsnl/1r1sgk1b1/2npp1pp1/p1p2p2p/1p7/2PP4P/PPB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4f"
+                    ]
+                  ],
+                  "instruction": "高美濃にしていくにゃ。いちばん下の段の金の、まっすぐ前の歩を突くにゃ！",
+                  "explanation": "４六歩で、金の上がる場所を空けたにゃ。次は金を斜め前へ上がるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "練習: 中飛車",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f"
+                    ]
+                  ],
+                  "instruction": "中飛車の始まりにゃ。まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。中飛車は、この５筋の歩と飛車で、まん中から戦う作戦にゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppp1ppp/5p3/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h5h"
+                    ]
+                  ],
+                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "lns1kgsnl/1r2g2b1/p2pp1p1p/2p2p1p1/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e"
+                    ]
+                  ],
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "l1sg1gsnl/1r3k1b1/2nppppp1/p1p5p/1p2P4/P1P6/1PBP1PPPP/4RK3/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h3h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsg1gsnl/1r4kb1/2p1p1p2/p2p1p1pp/1p2P4/2P5P/PPBP1PPP1/4R2K1/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i3h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "explanation": "３八銀で「片美濃囲い」ができたにゃ。中飛車は飛車が５八にいるので、この片美濃囲いで戦うことが多いにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "l3kgsnl/1r1sg2b1/p1n1p1p2/2pp1p1pp/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h5g"
+                    ]
+                  ],
+                  "instruction": "左から上がった銀を、もう1つ右斜め前に進めるにゃ！５筋に銀が来るにゃ。",
+                  "explanation": "５七銀で、銀が５筋に来たにゃ。歩と飛車と銀で、まん中に攻めの駒を足していくにゃ。数の攻めにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "練習: 居飛車の急戦",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsgkgsnl/1r5b1/1pppppppp/p8/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2g2f"
+                    ]
+                  ],
+                  "instruction": "居飛車で戦うにゃ。飛車の前の歩（飛車先の歩）を、1つ前に進めるにゃ！",
+                  "explanation": "２六歩で、飛車先の歩を伸ばしたにゃ。相手の飛車がいない２筋は、相手の守りがうすい所にゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgk1snl/4gr1b1/ppppp2pp/5pp2/9/P1P4PP/1P1PPPP2/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3i4h"
+                    ]
+                  ],
+                  "instruction": "右の銀を、左斜め前に上がるにゃ！舟囲いの準備にゃ。",
+                  "explanation": "４八銀で、右の銀が上がったにゃ。急戦では、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/5r1b1/1pppp2pp/p4pp2/9/2P4PP/PP1PPPP2/1B3S1R1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i6h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の左斜め前へ動かすにゃ！",
+                  "explanation": "６八玉で、玉が飛車から離れたにゃ。居飛車は右で戦うから、玉は左に囲うにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsg1gsnl/3k1r1b1/1pppp2p1/p4pp1p/9/P1P4PP/1P1PPPP2/1B1K1S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h7h"
+                    ]
+                  ],
+                  "instruction": "玉を、もう1つ左へ寄せるにゃ！舟囲いの玉の場所にゃ。",
+                  "explanation": "７八玉で、玉が舟囲いの場所に入ったにゃ。あとは金を寄せて囲いを完成させるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsg1gsnl/1k3r1b1/ppp1p2pp/3p1pp2/9/2P1P2PP/PP1P1PP2/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4i5h"
+                    ]
+                  ],
+                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsg2snl/3kgr1b1/1pp1p2pp/p2p1pp2/9/2P1P2P1/PP1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。舟囲いはうすいので、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "練習: 戦法の囲い",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "lnsg1gsnl/1r3k1b1/2ppp1ppp/p4p3/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i4h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組んでいくにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln2kgsnl/1r1sg2b1/p3ppp2/2pp3pp/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "l1s2gsnl/1r2gk1b1/2npp1p1p/p1p2p1p1/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsg1gsnl/1r3k1b1/3pp1p2/p1p2p1pp/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i5h"
+                    ]
+                  ],
+                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsg2snl/3kgr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2PP/1P1P1PP2/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4i5h"
+                    ]
+                  ],
+                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "l3kgsnl/1r1sg2b1/2n1p1p2/p1pp1p1pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5h4g"
+                    ]
+                  ],
+                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、玉の上（頭）からの攻めにも強くなったにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "練習: 戦法のまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1gkgsnl/1r1s3b1/ppppp1pp1/5p2p/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h6h"
+                    ]
+                  ],
+                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h5h"
+                    ]
+                  ],
+                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsg2snl/2k1gr1b1/1pppp2p1/p4pp1p/9/P1P1P2P1/1P1P1PP1P/1BK1GS1R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。舟囲いはうすいので、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "l4gsnl/1r1sgk1b1/2npp1p2/p1p2p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7i6h"
+                    ]
+                  ],
+                  "instruction": "左の銀を、右斜め前に上がるにゃ！まん中へ銀を出していくにゃ。",
+                  "explanation": "６八銀で、左の銀が動き出したにゃ。次は５筋へ、銀を進めるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln3gsnl/1r1sg1kb1/2p1p1p2/p2p1p1pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5h4g"
+                    ]
+                  ],
+                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、玉の上（頭）からの攻めにも強くなったにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgk1snl/4gr1b1/1pppp2p1/p4pp1p/9/2P4PP/PP1PPPP2/1BK2S1R1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f"
+                    ]
+                  ],
+                  "instruction": "まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。左の銀を、まん中へ出していく道ができたにゃ。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
