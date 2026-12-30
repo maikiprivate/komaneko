@@ -25,6 +25,7 @@ model User {
   sessions        Session[]
   hearts          Hearts?
   learningRecords LearningRecord[]
+  feedbacks       Feedback[]
 
   @@map("users")
 }
@@ -54,6 +55,30 @@ model Hearts {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("hearts")
+}
+
+// ========== ご意見 ==========
+
+// ユーザーからのご意見（設定画面から・レッスンのあと）。管理画面の「ご意見」で読む
+model Feedback {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  kind        String // general（設定画面から）| lesson（レッスンのあと）
+  rating      String? // good（よかった）| confusing（わかりにくかった）。lesson のときだけ
+  lessonId    String?  @map("lesson_id") // lesson のとき。レッスンは取り込み直されることがあるので外部キーにしない
+  lessonTitle String?  @map("lesson_title") // 送られたときのレッスン名
+  message     String   @default("") // 本文（lesson のときは空でもよい）
+  appVersion  String?  @map("app_version")
+  platform    String? // ios | android | web
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([kind, createdAt])
+  @@index([lessonId, createdAt])
+  @@index([userId, createdAt])
+  @@map("feedbacks")
 }
 
 // ========== 学習記録 ==========
