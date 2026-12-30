@@ -24,77 +24,43 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Colors from '@/constants/Colors'
 import { ApiError, getErrorMessage } from '@/lib/api/client'
 import { useAuth } from '@/lib/auth/AuthContext'
+import { normalizeEmail, validateSignupForm } from '@/lib/auth/authForm'
 import { authFormStyles as styles } from '@/lib/auth/authFormStyles'
-import {
-  MAX_USERNAME_LENGTH,
-  validateEmail as validateEmailFormat,
-  validatePassword as validatePasswordFormat,
-  validateUsername as validateUsernameFormat,
-} from '@/lib/auth/validation'
+import { useAuthForm } from '@/lib/auth/useAuthForm'
+import { MAX_USERNAME_LENGTH } from '@/lib/auth/validation'
+
+/** 自動生成されるパスワードが validatePassword を満たすように iOS に伝える */
+const PASSWORD_RULES = 'minlength: 8; required: lower; required: upper; required: digit;'
 
 const { palette } = Colors
 
 export default function SignupScreen() {
   const insets = useSafeAreaInsets()
   const { signup } = useAuth()
-  const [username, setUsername] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const form = useAuthForm(
+    { username: '', email: '', password: '', confirmPassword: '' },
+    validateSignupForm,
+  )
+  const { username, email, password, confirmPassword } = form.values
   const [isLoading, setIsLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [apiError, setApiError] = useState<string | null>(null)
-  const [usernameError, setUsernameError] = useState<string | null>(null)
-  const [emailError, setEmailError] = useState<string | null>(null)
-  const [passwordError, setPasswordError] = useState<string | null>(null)
-  const [confirmPasswordError, setConfirmPasswordError] = useState<string | null>(null)
-
-  const validateUsername = (): boolean => {
-    const error = validateUsernameFormat(username)
-    setUsernameError(error)
-    return error === null
-  }
-
-  const validateEmail = (): boolean => {
-    const error = validateEmailFormat(email)
-    setEmailError(error)
-    return error === null
-  }
-
-  const validatePassword = (): boolean => {
-    const error = validatePasswordFormat(password)
-    setPasswordError(error)
-    return error === null
-  }
-
-  const validateConfirmPassword = (): boolean => {
-    if (!confirmPassword) {
-      setConfirmPasswordError('パスワードを再入力してください')
-      return false
-    }
-    if (password !== confirmPassword) {
-      setConfirmPasswordError('パスワードが一致しません')
-      return false
-    }
-    setConfirmPasswordError(null)
-    return true
-  }
+  const {
+    username: usernameError,
+    email: emailError,
+    password: passwordError,
+    confirmPassword: confirmPasswordError,
+  } = form.errors
 
   const handleSignup = async () => {
     if (isLoading) return
 
-    const isUsernameValid = validateUsername()
-    const isEmailValid = validateEmail()
-    const isPasswordValid = validatePassword()
-    const isConfirmPasswordValid = validateConfirmPassword()
-    if (!isUsernameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) {
-      return
-    }
+    if (!form.trySubmit()) return
 
     setApiError(null)
     setIsLoading(true)
     try {
-      await signup({ username, email, password })
+      await signup({ username: username.trim(), email: normalizeEmail(email), password })
       // 成功時は AuthContext の状態更新により自動的にホーム画面に切り替わる
     } catch (error) {
       if (error instanceof ApiError) {
@@ -115,18 +81,13 @@ export default function SignupScreen() {
     router.push('/(auth)/login')
   }
 
-  const hasValidationError =
-    usernameError !== null ||
-    emailError !== null ||
-    passwordError !== null ||
-    confirmPasswordError !== null
   const isButtonDisabled =
     isLoading ||
     !username.trim() ||
-    !email.trim() ||
+    !normalizeEmail(email) ||
     !password.trim() ||
     !confirmPassword.trim() ||
-    hasValidationError
+    form.hasShownError
 
   return (
     <KeyboardAvoidingView
@@ -151,15 +112,12 @@ export default function SignupScreen() {
             <Text style={styles.label}>ユーザー名</Text>
             <TextInput
               style={[styles.input, usernameError && styles.inputError]}
-              value={username}
-              onChangeText={(text) => {
-                setUsername(text)
-                if (usernameError) setUsernameError(null)
-              }}
-              onBlur={validateUsername}
+              {...form.fieldProps('username')}
               placeholder="例）将棋みけねこ"
               placeholderTextColor={palette.inkFaint}
-              textContentType="username"
+              // 表示名なので username にしない（username はログインに使うメールアドレスの欄）
+              textContentType="nickname"
+              autoComplete="nickname"
               autoCapitalize="none"
               autoCorrect={false}
               maxLength={MAX_USERNAME_LENGTH}
@@ -172,16 +130,12 @@ export default function SignupScreen() {
             <Text style={styles.label}>メールアドレス</Text>
             <TextInput
               style={[styles.input, emailError && styles.inputError]}
-              value={email}
-              onChangeText={(text) => {
-                setEmail(text)
-                if (emailError) setEmailError(null)
-              }}
-              onBlur={validateEmail}
+              {...form.fieldProps('email')}
               placeholder="例）komaneko@shogi.com"
               placeholderTextColor={palette.inkFaint}
               keyboardType="email-address"
-              textContentType="emailAddress"
+              textContentType="username"
+              autoComplete="email"
               autoCapitalize="none"
               autoCorrect={false}
               accessibilityLabel="メールアドレス入力"
@@ -196,16 +150,12 @@ export default function SignupScreen() {
             >
               <TextInput
                 style={styles.passwordInput}
-                value={password}
-                onChangeText={(text) => {
-                  setPassword(text)
-                  if (passwordError) setPasswordError(null)
-                  if (confirmPasswordError) setConfirmPasswordError(null)
-                }}
-                onBlur={validatePassword}
+                {...form.fieldProps('password')}
                 placeholder="パスワードを入力"
                 placeholderTextColor={palette.inkFaint}
-                textContentType="oneTimeCode"
+                textContentType="newPassword"
+                autoComplete="new-password"
+                passwordRules={PASSWORD_RULES}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -236,15 +186,12 @@ export default function SignupScreen() {
             >
               <TextInput
                 style={styles.passwordInput}
-                value={confirmPassword}
-                onChangeText={(text) => {
-                  setConfirmPassword(text)
-                  if (confirmPasswordError) setConfirmPasswordError(null)
-                }}
-                onBlur={validateConfirmPassword}
+                {...form.fieldProps('confirmPassword')}
                 placeholder="パスワードを再入力"
                 placeholderTextColor={palette.inkFaint}
-                textContentType="oneTimeCode"
+                textContentType="newPassword"
+                autoComplete="new-password"
+                passwordRules={PASSWORD_RULES}
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoCorrect={false}
