@@ -105,6 +105,23 @@ export function skipEntryText(state: SkipEntryState, rules: SkipTestRules): stri
   }
 }
 
+/**
+ * 飛び級の近道（鍵つきのレッスンを押したときの案内・スクロール中の見出しの「飛び級」）を出すか
+ *
+ * まだ開いていなくて、問題がそろっている章だけ。受けられないとき（ハート不足・今日はもう受けた）も、
+ * 理由を見せるために出す
+ */
+export function showsSkipShortcut(state: SkipEntryState): boolean {
+  return state === 'ready' || state === 'no_hearts' || state === 'taken_today'
+}
+
+/** 飛び級の案内の見出し（鍵つきのレッスンから開いたときは、そのレッスンの名前を入れる） */
+export function skipSheetLead(lessonTitle: string | null): string {
+  return lessonTitle
+    ? `「${lessonTitle}」は、飛び級テストに合格すると開くにゃ`
+    : 'この章を飛び級テストでとばせるにゃ'
+}
+
 /** テストの進み具合（「3 / 10 問目」） */
 export function questionLabel(index: number, total: number): string {
   return `${Math.min(index + 1, total)} / ${total} 問目`
@@ -115,7 +132,12 @@ export function outcomeMessage(
   passed: boolean,
   correctCount: number,
   rules: SkipTestRules,
+  /** 答えた数（途中でやめたときは問題の数より少ない） */
+  answeredCount: number = rules.questionCount,
 ): string {
+  if (!passed && answeredCount < rules.questionCount) {
+    return '途中でやめたにゃ。\nまた明日ちょうせんしてにゃ'
+  }
   if (passed) {
     return correctCount === rules.questionCount
       ? '全問正解にゃ！文句なしの飛び級にゃ〜'

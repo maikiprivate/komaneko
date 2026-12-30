@@ -34,8 +34,10 @@ import {
   applyReply,
   outcomeMessage,
   questionLabel,
+  showsSkipShortcut,
   skipEntryState,
   skipEntryText,
+  skipSheetLead,
   toSfenMove,
 } from './skipTest'
 
@@ -120,6 +122,25 @@ describe('表示', () => {
     expect(outcomeMessage(true, 10, rules)).toContain('全問正解')
     expect(outcomeMessage(true, 9, rules)).toContain('9問正解')
     expect(outcomeMessage(false, 7, rules)).toContain('あと2問')
+    expect(outcomeMessage(false, 7, rules, 10)).toContain('あと2問')
+    // 途中でやめたときは「あと何問」を言わない
+    expect(outcomeMessage(false, 0, rules, 1)).toContain('途中でやめた')
+    expect(outcomeMessage(false, 0, rules, 1)).not.toContain('あと')
+  })
+})
+
+describe('飛び級の近道', () => {
+  it('まだ開いていない章だけ出す（受けられないときも理由を見せるために出す）', () => {
+    expect(showsSkipShortcut('ready')).toBe(true)
+    expect(showsSkipShortcut('no_hearts')).toBe(true)
+    expect(showsSkipShortcut('taken_today')).toBe(true)
+    expect(showsSkipShortcut('unlocked')).toBe(false)
+    expect(showsSkipShortcut('unavailable')).toBe(false)
+  })
+
+  it('鍵つきのレッスンから開いたときは、レッスンの名前を見出しに入れる', () => {
+    expect(skipSheetLead('駒の並べ方')).toBe('「駒の並べ方」は、飛び級テストに合格すると開くにゃ')
+    expect(skipSheetLead(null)).toContain('飛び級テスト')
   })
 })
 

@@ -3,6 +3,8 @@
  *
  * - SkipTestEntry: 選んでいる章のバナーの下。飛び級テストの対象の章だけに出す。
  *   受けられる・ハートが足りない・今日はもう受けた・飛び級で開いている、を出し分ける
+ * - SkipTestBar: 下のレッスンまでスクロールして入口が見えなくなったら、上に出す細い帯。
+ *   今の章の名前と、小さな「飛び級」ボタン（押すと案内のシートを開く）
  * - SkipTestGuide: 経験者（ルールを知っている・対局したことがある）への案内。
  *   駒塾の最初に、対象の章をならべて出す（閉じたら出さない。どれかの章を開いたら出さない）
  */
@@ -75,6 +77,45 @@ export function SkipTestEntry({ course, rules, hearts, onPress }: EntryProps) {
         <ChevronIcon direction="right" size={16} color={palette.inkMute} />
       </View>
     </Pressable>
+  )
+}
+
+interface BarProps {
+  courseTitle: string
+  state: SkipEntryState
+  onPress: () => void
+}
+
+/** スクロール中の見出し（今の章 ＋「飛び級」） */
+export function SkipTestBar({ courseTitle, state, onPress }: BarProps) {
+  const muted = state !== 'ready'
+  return (
+    <View style={styles.bar}>
+      <Text style={styles.barTitle} numberOfLines={1}>
+        {courseTitle}
+      </Text>
+      <Pressable
+        onPress={onPress}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel={`${courseTitle}の飛び級テスト`}
+        style={({ pressed }) => [
+          styles.barButton,
+          muted && styles.barButtonMuted,
+          pressed && styles.pressed,
+        ]}
+      >
+        <View style={[styles.markSmall, muted && styles.markMuted]}>
+          <Text style={styles.markSmallText}>飛</Text>
+        </View>
+        <Text style={[styles.barButtonText, muted && styles.barButtonTextMuted]}>飛び級</Text>
+        <ChevronIcon
+          direction="right"
+          size={12}
+          color={muted ? palette.inkMute : palette.orangeText}
+        />
+      </Pressable>
+    </View>
   )
 }
 
@@ -180,6 +221,32 @@ const styles = StyleSheet.create({
   },
   markSmallText: { fontSize: 11, fontWeight: '900', color: palette.white, lineHeight: 14 },
   unlockedText: { fontSize: 12, fontWeight: '700', color: palette.orangeText },
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: spacing.screen,
+    paddingVertical: 8,
+    backgroundColor: palette.cream,
+    borderBottomWidth: 1,
+    borderBottomColor: palette.line,
+  },
+  barTitle: { flex: 1, fontSize: 14, fontWeight: '900', color: palette.ink },
+  barButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingVertical: 5,
+    paddingLeft: 5,
+    paddingRight: 10,
+    borderRadius: 999,
+    backgroundColor: palette.orangeTint,
+    borderWidth: 1.5,
+    borderColor: palette.orangeMid,
+  },
+  barButtonMuted: { backgroundColor: palette.white, borderColor: palette.line },
+  barButtonText: { fontSize: 13, fontWeight: '900', color: palette.orangeText },
+  barButtonTextMuted: { color: palette.inkSub },
   guide: {
     marginHorizontal: spacing.screen,
     marginBottom: 12,

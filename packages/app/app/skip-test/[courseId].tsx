@@ -71,7 +71,8 @@ const OPPONENT_DELAY_MS = 800
 type Phase = 'intro' | 'playing' | 'result'
 
 export default function SkipTestScreen() {
-  const { courseId } = useLocalSearchParams<{ courseId: string }>()
+  // start=1: 駒塾の案内（SkipTestSheet）でもう「はじめる」を押したので、決まりの画面をとばしてすぐ始める
+  const { courseId, start } = useLocalSearchParams<{ courseId: string; start?: string }>()
   const { palette } = useTheme()
   const insets = useSafeAreaInsets()
   const { hearts, updateFromConsumeResponse, refetch: refetchHearts } = useHearts()
@@ -122,6 +123,14 @@ export default function SkipTestScreen() {
       setStarting(false)
     }
   }, [course, updateFromConsumeResponse, refetchHearts, load])
+
+  // 案内から来たときは1回だけ自動で始める（受けられないときは、はじめにの画面で理由を見せる）
+  const autoStartedRef = useRef(false)
+  useEffect(() => {
+    if (start !== '1' || autoStartedRef.current || !course || !rules || hearts === null) return
+    autoStartedRef.current = true
+    if (skipEntryState(course, hearts.current, rules) === 'ready') handleStart()
+  }, [start, course, rules, hearts, handleStart])
 
   const handleFinished = useCallback(async (result: SkipTestOutcome) => {
     setOutcome(result)
@@ -576,7 +585,7 @@ function SkipTestResult({
             {passed ? '飛び級 合格！' : '不合格'}
           </Text>
           <Text style={styles.resultMessage}>
-            {outcomeMessage(passed, outcome.correctCount, rules)}
+            {outcomeMessage(passed, outcome.correctCount, rules, outcome.answeredCount)}
           </Text>
 
           <Card style={styles.scoreCard} contentStyle={styles.scoreCardContent}>

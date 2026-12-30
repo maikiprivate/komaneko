@@ -36,9 +36,11 @@ interface JukuPathProps {
   course: CourseDetailData
   width: number
   onLessonPress: (lesson: LessonSummary) => void
+  /** 鍵つきのレッスンを押したとき（渡さなければ押せない）。飛び級テストの案内に使う */
+  onLockedPress?: (lesson: LessonSummary) => void
 }
 
-export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
+export function JukuPath({ course, width, onLessonPress, onLockedPress }: JukuPathProps) {
   const sections = useMemo(() => {
     const statuses = computeLessonStatuses(course)
     let startIndex = 0
@@ -116,6 +118,7 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
                     node={node}
                     kind={nodeKindOf(lesson)}
                     onPress={() => onLessonPress(lesson)}
+                    onLockedPress={onLockedPress ? () => onLockedPress(lesson) : undefined}
                   />
                 )
               })}
@@ -163,7 +166,13 @@ function PathNode({
   node,
   kind,
   onPress,
-}: { node: PathNodeLayout; kind: NodeKind; onPress: () => void }) {
+  onLockedPress,
+}: {
+  node: PathNodeLayout
+  kind: NodeKind
+  onPress: () => void
+  onLockedPress?: () => void
+}) {
   const piece = getPieceImage(pieceTypeForLessonTitle(node.title) ?? 'fu')
   const isLecture = kind !== 'move'
   const a11yKind = A11Y_KIND[kind]
@@ -252,11 +261,12 @@ function PathNode({
   return (
     <>
       <Pressable
-        onPress={open ? onPress : undefined}
-        disabled={!open}
+        onPress={open ? onPress : onLockedPress}
+        disabled={!open && !onLockedPress}
         accessibilityRole="button"
         accessibilityLabel={`${node.title}${a11yKind}（${stateLabel}）`}
-        accessibilityState={{ disabled: !open }}
+        accessibilityHint={!open && onLockedPress ? '飛び級テストの案内を開きます' : undefined}
+        accessibilityState={{ disabled: !open && !onLockedPress }}
         style={({ pressed }) => [
           styles.abs,
           { left: node.node.x, top: node.node.y, width: node.size, height: node.node.height },
