@@ -11,7 +11,8 @@ import {
   type ApiCourse,
   type ApiLesson,
   type ApiSection,
-  type CourseStatus,
+  type CreateCourseInput,
+  type UpdateCourseInput,
   createCourse,
   createLesson,
   createSection,
@@ -27,6 +28,10 @@ import {
   updateSection,
 } from '../../api/lesson'
 import { CourseDialog, CourseRow, ItemDialog } from '../../components/lesson'
+// ダイアログ・一覧の部品は「アーカイブ」を含む管理用の型を使う。
+// API（POST/PUT /api/admin/lesson/courses）は draft・published だけを受け付け、
+// アーカイブを選ぶと 400 になる（前からの動き。直すかどうかはオーナーが決める）
+import type { CourseStatus } from '../../mocks/lessonData'
 
 // =============================================================================
 // 型定義（UIコンポーネント用）
@@ -196,7 +201,7 @@ export function LessonList() {
     status: CourseStatus
   }) => {
     try {
-      await createCourse(data)
+      await createCourse(data as CreateCourseInput)
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
@@ -242,7 +247,7 @@ export function LessonList() {
     const { courseId } = dialog
 
     try {
-      await updateCourse(courseId, data)
+      await updateCourse(courseId, data as UpdateCourseInput)
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {

@@ -29,6 +29,10 @@ export interface BackupRepository {
   findCoursesByOrders(orders: number[]): Promise<Map<number, string>>
   deleteCourseById(id: string): Promise<void>
   createCourseWithNested(data: CourseCreateInput): Promise<{ id: string }>
+  /** 上書きの前に、いまのセクション・レッスンの ID・順番・タイトルを読む */
+  findCourseStructure(courseId: string): Promise<CourseStructure>
+  /** セクション・レッスンの ID を変えずに、コースの中身を入れ替える */
+  overwriteCourseInPlace(courseId: string, data: CourseOverwriteInput): Promise<void>
 
   // トランザクション
   runInTransaction<T>(fn: (repo: BackupRepository) => Promise<T>): Promise<T>
@@ -88,6 +92,45 @@ export interface CourseCreateInput {
     }[]
   }[]
 }
+
+/** いまのコースの形（上書きの対応づけに使う） */
+export interface CourseStructure {
+  sections: {
+    id: string
+    order: number
+    title: string
+    lessons: { id: string; order: number; title: string }[]
+  }[]
+}
+
+type ProblemCreateInput =
+  CourseCreateInput['sections'][number]['lessons'][number]['problems'][number]
+
+/** 上書きの入力。existingId があるセクション・レッスンは、その ID のまま更新する */
+export interface CourseOverwriteInput {
+  title: string
+  description: string
+  status: string
+  sections: {
+    existingId: string | null
+    order: number
+    title: string
+    lessons: {
+      existingId: string | null
+      order: number
+      title: string
+      kind: string
+      problems: ProblemCreateInput[]
+    }[]
+  }[]
+  /** 取り込むファイルにないので消すセクション（中のレッスンも消える） */
+  deleteSectionIds: string[]
+  /** 取り込むファイルにないので消すレッスン */
+  deleteLessonIds: string[]
+}
+
+/** 上書き取り込みのトランザクションの上限（既定の5秒では大きなコースで足りない） */
+const IMPORT_TRANSACTION_TIMEOUT_MS = 60_000
 
 export function createBackupRepository(prisma: PrismaClient): BackupRepository {
   return {
@@ -285,11 +328,101 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
       })
     },
 
-    async runInTransaction<T>(fn: (repo: BackupRepository) => Promise<T>): Promise<T> {
-      return prisma.$transaction(async (tx) => {
-        const txRepo = createBackupRepositoryWithClient(tx as PrismaClient)
-        return fn(txRepo)
+    async findCourseStructure(courseId: string): Promise<CourseStructure> {
+      const sections = await prisma.section.findMany({
+        where: { courseId },
+        orderBy: { order: 'asc' },
+        select: {
+          id: true,
+          order: true,
+          title: true,
+          lessons: {
+            orderBy: { order: 'asc' },
+            select: { id: true, order: true, title: true },
+          },
+        },
       })
+      return { sections }
+    },
+
+    async overwriteCourseInPlace(courseId: string, data: CourseOverwriteInput): Promise<void> {
+      await prisma.course.update({
+        where: { id: courseId },
+        data: { title: data.title, description: data.description, status: data.status },
+      })
+
+      if (data.deleteLessonIds.length > 0) {
+        await prisma.lesson.deleteMany({ where: { id: { in: data.deleteLessonIds } } })
+      }
+      if (data.deleteSectionIds.length > 0) {
+        await prisma.section.deleteMany({ where: { id: { in: data.deleteSectionIds } } })
+      }
+
+      // 順番は (courseId, order)・(sectionId, order) で重複できないので、
+      // 残すものをいったん負の順番に逃がしてから付け直す
+      const keptSectionIds = data.sections.flatMap((s) => (s.existingId ? [s.existingId] : []))
+      for (const [i, id] of keptSectionIds.entries()) {
+        await prisma.section.update({ where: { id }, data: { order: -(i + 1) } })
+      }
+      const keptLessonIds = data.sections.flatMap((s) =>
+        s.lessons.flatMap((l) => (l.existingId ? [l.existingId] : [])),
+      )
+      for (const [i, id] of keptLessonIds.entries()) {
+        await prisma.lesson.update({ where: { id }, data: { order: -(i + 1) } })
+      }
+
+      for (const section of data.sections) {
+        const sectionId = section.existingId
+          ? (
+              await prisma.section.update({
+                where: { id: section.existingId },
+                data: { order: section.order, title: section.title },
+                select: { id: true },
+              })
+            ).id
+          : (
+              await prisma.section.create({
+                data: { courseId, order: section.order, title: section.title },
+                select: { id: true },
+              })
+            ).id
+
+        for (const lesson of section.lessons) {
+          if (lesson.existingId) {
+            await prisma.lesson.update({
+              where: { id: lesson.existingId },
+              data: { order: lesson.order, title: lesson.title, kind: lesson.kind },
+            })
+            // 問題はレッスンの中身なので入れ替える（学習記録はレッスンの ID で残る）
+            await prisma.lessonProblem.deleteMany({ where: { lessonId: lesson.existingId } })
+            if (lesson.problems.length > 0) {
+              await prisma.lessonProblem.createMany({
+                data: lesson.problems.map((p) => ({ ...p, lessonId: lesson.existingId as string })),
+              })
+            }
+          } else {
+            await prisma.lesson.create({
+              data: {
+                sectionId,
+                order: lesson.order,
+                title: lesson.title,
+                kind: lesson.kind,
+                problems: { create: lesson.problems },
+              },
+            })
+          }
+        }
+      }
+    },
+
+    async runInTransaction<T>(fn: (repo: BackupRepository) => Promise<T>): Promise<T> {
+      return prisma.$transaction(
+        async (tx) => {
+          const txRepo = createBackupRepositoryWithClient(tx as PrismaClient)
+          return fn(txRepo)
+        },
+        { timeout: IMPORT_TRANSACTION_TIMEOUT_MS },
+      )
     },
   }
 }
