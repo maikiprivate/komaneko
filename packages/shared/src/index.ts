@@ -16,3 +16,6 @@ export * from './lesson/moveTree.js'
 
 // レッスンのステップ（指す問題・説明・クイズ）
 export * from './lesson/lessonStep.js'
+
+// ご意見（フィードバック）
+export * from './feedback/feedback.js'
