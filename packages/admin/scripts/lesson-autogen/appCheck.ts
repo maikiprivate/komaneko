@@ -236,6 +236,64 @@ export const INTENDED: Record<string, Intended> = {
   'ikidokoro-kyo': (m, c) => movesPiece('kyo')(m, c) && captures(m, c) && m.to.row === 0,
 }
 
+// --- 序盤の規則（第4章「序盤と作戦」。生成の patterns/joban.ts とは別に書いたもの） ---
+
+/** 自分の駒 type のマス */
+export function findOwn(state: BoardState, types: PieceType[]): Position | null {
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = state.board[row][col]
+      if (p && p.owner === 'sente' && types.includes(p.type)) return { row, col }
+    }
+  }
+  return null
+}
+
+const reachSize = (s: BoardState, at: Position | null) => {
+  if (!at) return 0
+  const piece = s.board[at.row][at.col]
+  return piece ? appGetPossibleMoves(s.board, at, piece).length : 0
+}
+const chebyshev = (a: Position, b: Position) =>
+  Math.max(Math.abs(a.row - b.row), Math.abs(a.col - b.col))
+
+/** 序盤の規則の「点」（大きいほど規則に合う。規則に合わない手は -Infinity） */
+export function openingScore(
+  state: BoardState,
+  m: SequenceMove,
+  rule: 'kakumichi' | 'hishasaki' | 'ou-away',
+): number {
+  const piece = pieceOf(state, m)
+  if (m.type !== 'move' || !m.from) return Number.NEGATIVE_INFINITY
+  if (rule === 'kakumichi') {
+    if (piece !== 'fu') return Number.NEGATIVE_INFINITY
+    const before = reachSize(state, findOwn(state, ['kaku']))
+    const next = appApply(state, m)
+    const gain = reachSize(next, findOwn(next, ['kaku'])) - before
+    return gain > 0 ? gain : Number.NEGATIVE_INFINITY
+  }
+  const hi = findOwn(state, ['hi'])
+  if (!hi) return Number.NEGATIVE_INFINITY
+  if (rule === 'hishasaki') {
+    const ok = piece === 'fu' && m.from.col === hi.col && m.to.col === hi.col && m.from.row < hi.row
+    return ok ? 0 : Number.NEGATIVE_INFINITY
+  }
+  if (piece !== 'ou') return Number.NEGATIVE_INFINITY
+  const d = chebyshev(m.to, hi)
+  return d > chebyshev(m.from, hi) ? d : Number.NEGATIVE_INFINITY
+}
+
+/** 序盤の規則に合う手（合法手のうち、点がいちばん大きい手すべて） */
+export function openingBest(
+  state: BoardState,
+  rule: 'kakumichi' | 'hishasaki' | 'ou-away',
+): SequenceMove[] {
+  const legal = appLegal(state, 'sente')
+  const scores = legal.map((m) => openingScore(state, m, rule))
+  const best = Math.max(...scores)
+  return best === Number.NEGATIVE_INFINITY ? [] : legal.filter((_, i) => scores[i] === best)
+}
+
 /** meta に書かれた問題の意図（1手の型）を、アプリのルールで判定する */
 export const BY_META: Record<
   string,
@@ -270,6 +328,85 @@ export const BY_META: Record<
     appMoveGain(c.state, m) === Math.max(...c.legal.map((x) => appMoveGain(c.state, x))),
   // 指したあと、相手が取り合いで得をできない手（第3章「損をしない」の守る型）
   defend: (m, c) => appMoveGain(c.state, m) >= 0,
+  // 序盤の次の一手（第4章「序盤と作戦」）。規則の手は、規則に合う手のうち点がいちばん大きい手すべて。
+  // plan（棒銀の手順）は型で決めた手だけ（棋譜とくらべるのはテストの boginErrors）
+  opening: (m, c, meta) => {
+    const rule = meta.rule as 'kakumichi' | 'hishasaki' | 'ou-away' | 'plan'
+    if (rule === 'plan') {
+      return (meta.next as string[]).some((n) => {
+        const want = parseSfenMove(n)
+        return !!want && movesMatch(want, m)
+      })
+    }
+    return openingBest(c.state, rule).some((b) => movesMatch(b, m))
+  },
+  // ---- 攻めと守りの考え方（第4章。patterns/kangaePatterns.ts）。利いている駒の数はアプリの駒の動きで数える ----
+  // 数の攻め: 取るマスに利く自分の駒が相手の駒より多く、駒の損得がいちばん大きい取る手
+  'kazu-capture': (m, c) =>
+    captures(m, c) &&
+    appAttackers(c.state, m.to, 'sente') > appAttackers(c.state, m.to, 'gote') &&
+    appMoveGain(c.state, m) === Math.max(...c.legal.map((x) => appMoveGain(c.state, x))),
+  // 攻めの数を足す: 取らずに、square に利く自分の駒を相手の駒より多くし、相手が取り合いで得をできない
+  'add-attacker': (m, c, meta) => {
+    if (captures(m, c)) return false
+    const square = meta.square as Position
+    const next = appApply(c.state, m)
+    return (
+      appAttackers(next, square, 'sente') > appAttackers(next, square, 'gote') &&
+      appExchange(next, 'gote') === 0
+    )
+  },
+  // 歩で突破口: 歩を相手の駒にぶつけ、そのマスに利く自分の駒が相手の駒以上で、駒を損しない
+  'pawn-break': (m, c) => {
+    if (m.type !== 'move' || pieceOf(c.state, m) !== 'fu' || m.to.row === 0) return false
+    if (c.state.board[m.to.row - 1][m.to.col]?.owner !== 'gote') return false
+    if (appMoveGain(c.state, m) < 0) return false
+    const next = appApply(c.state, m)
+    return appAttackers(next, m.to, 'sente') >= appAttackers(next, m.to, 'gote')
+  },
+  // 守りの駒を足す: square の駒を動かさず、取らずに、square に利く自分の駒を足して、相手が取り合いで得をできない
+  'add-defender': (m, c, meta) => {
+    const square = meta.square as Position
+    if (captures(m, c) || (m.from && samePos(m.from, square))) return false
+    const next = appApply(c.state, m)
+    const mine = appAttackers(next, square, 'sente')
+    return (
+      mine > appAttackers(c.state, square, 'sente') &&
+      mine >= appAttackers(next, square, 'gote') &&
+      appExchange(next, 'gote') === 0
+    )
+  },
+  // 攻めのゴール: 飛車・角を成る手で、駒を損しない（成った駒を取られない）
+  'safe-promote': (m, c) => {
+    const piece = pieceOf(c.state, m)
+    return (
+      m.promote === true && (piece === 'hi' || piece === 'kaku') && appMoveGain(c.state, m) >= 0
+    )
+  },
+}
+
+/** from の駒が target のマスに利いているか（target の駒の持ち主によらない） */
+export function appCovers(state: BoardState, from: Position, target: Position): boolean {
+  const piece = state.board[from.row][from.col]
+  if (!piece) return false
+  const board = state.board.map((r) => [...r])
+  board[target.row][target.col] = { type: 'fu', owner: piece.owner === 'sente' ? 'gote' : 'sente' }
+  return appGetPossibleMoves(board, from, piece).some(
+    (p: Position) => p.row === target.row && p.col === target.col,
+  )
+}
+
+/** マス target に利いている side の駒の数（target にいる駒は数えない） */
+export function appAttackers(state: BoardState, target: Position, side: 'sente' | 'gote'): number {
+  let n = 0
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      if (row === target.row && col === target.col) continue
+      const p = state.board[row][col]
+      if (p && p.owner === side && appCovers(state, { row, col }, target)) n++
+    }
+  }
+  return n
 }
 
 // --- 2手の型（seq.ts）。ゴールと1手目の条件を、アプリのルールで読み直す ---

@@ -1207,7 +1207,7 @@ packages/admin/src/
 
 **駒塾の最小コース**
 - 駒塾のコンテンツ全体の計画書: [docs/content-plan/](content-plan/content-plan.md)（他の学習コンテンツとの量の比較: [content-volume-research.md](content-plan/content-volume-research.md)）
-- [ ] 入門 6章・32ユニット（約160レッスン・約1,000問）。中身は docs/content-plan/content-plan.md
+- [ ] 入門 6章・33ユニット（約165レッスン・約1,000問）。中身は docs/content-plan/content-plan.md
 - [ ] レッスン自動生成スクリプト
   - 型（テンプレート）から盤面を組み立てる
   - 正解は合法手の生成で計算する
