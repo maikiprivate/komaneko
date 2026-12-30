@@ -7,7 +7,7 @@
  */
 
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   Animated,
@@ -21,6 +21,7 @@ import {
 
 import { CourseBanner } from '@/components/lesson/CourseBanner'
 import { JukuPath } from '@/components/lesson/JukuPath'
+import { NextChapterFooter } from '@/components/lesson/NextChapterFooter'
 import { SkipTestBar, SkipTestEntry, SkipTestGuide } from '@/components/lesson/SkipTestEntry'
 import { SkipTestSheet } from '@/components/lesson/SkipTestSheet'
 import { PrimaryButton, ScreenHeader, StatusBadge, Text } from '@/components/ui'
@@ -35,6 +36,7 @@ import {
 } from '@/lib/api/lesson'
 import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
 import { useHearts } from '@/lib/hearts/useHearts'
+import { chapterDoneState, nextChapter } from '@/lib/lesson/chapterDone'
 import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
 import { readSelectedCourseId, storeSelectedCourseId } from '@/lib/lesson/selectedCourse'
 import { dismissSkipGuide, readExperience, readSkipGuideDismissed } from '@/lib/skipTest/experience'
@@ -64,6 +66,7 @@ export default function JukuScreen() {
   const [skipSheet, setSkipSheet] = useState<{ lessonTitle: string | null } | null>(null)
   /** 入口のカードの下のはし（スクロールの中の y）。ここより下までスクロールしたら上に帯を出す */
   const entryBottomRef = useRef<number | null>(null)
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
   const [showSkipBar, setShowSkipBar] = useState(false)
   const barOpacity = useRef(new Animated.Value(0)).current
   const requestRef = useRef(0)
@@ -153,6 +156,14 @@ export default function JukuScreen() {
 
   const courseSummary = course ? courses.find((c) => c.id === course.id) : undefined
   const skipCourse = course ? skip?.courses.find((c) => c.courseId === course.id) : undefined
+  // 章が終わったら（飛び級で合格・ぜんぶクリア）、下に「次の章へ」を出す
+  const chapterDone = courseSummary ? chapterDoneState(courseSummary) : null
+  const next = chapterDone && course ? nextChapter(courses, course.id) : null
+  const handleNextChapter = useCallback(() => {
+    if (!next) return
+    scrollRef.current?.scrollTo({ y: 0, animated: false })
+    handleSelectCourse(next.id)
+  }, [next, handleSelectCourse])
 
   const openSkipTest = useCallback(
     (courseId: string) => router.push(`/skip-test/${courseId}`),
@@ -223,6 +234,7 @@ export default function JukuScreen() {
       ) : (
         <View style={styles.scroll}>
           <ScrollView
+            ref={scrollRef}
             style={styles.scroll}
             contentContainerStyle={styles.content}
             showsVerticalScrollIndicator={false}
@@ -275,6 +287,13 @@ export default function JukuScreen() {
                 onPress={() => setSkipSheet({ lessonTitle: null })}
               />
             </Animated.View>
+          )}
+          {chapterDone && next && (
+            <NextChapterFooter
+              done={chapterDone}
+              nextTitle={next.title}
+              onPress={handleNextChapter}
+            />
           )}
         </View>
       )}

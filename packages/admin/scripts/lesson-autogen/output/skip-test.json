@@ -11,11 +11,11 @@
       "problems": [
         {
           "order": 1,
-          "sfen": "9/9/9/9/6s2/9/2n3L2/2L6/9 b - 1",
+          "sfen": "9/9/9/1p7/9/9/1L5g1/9/7L1 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "3g3e"
+              "2i2g"
             ]
           ],
           "instruction": "香で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
@@ -24,24 +24,11 @@
         },
         {
           "order": 2,
-          "sfen": "9/9/9/9/4g4/3S5/6S2/9/9 b - 1",
+          "sfen": "9/9/9/9/9/3r5/9/s2R5/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6f5e"
-            ]
-          ],
-          "instruction": "銀が2枚あるにゃ。相手の駒を取れるのはどっちの銀かな？取るにゃ！",
-          "patternId": "which-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 3,
-          "sfen": "9/9/9/7G1/9/9/9/6bRl/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "2h3h"
+              "6h6f"
             ]
           ],
           "instruction": "飛車で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
@@ -49,37 +36,12 @@
           "difficulty": 2
         },
         {
-          "order": 4,
-          "sfen": "9/9/9/5g3/9/5K3/9/9/9 b - 1",
+          "order": 3,
+          "sfen": "9/9/9/9/9/9/9/4rG3/2G6 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "4f5f"
-            ],
-            [
-              "4f3f"
-            ],
-            [
-              "4f5g"
-            ],
-            [
-              "4f4g"
-            ],
-            [
-              "4f3g"
-            ]
-          ],
-          "instruction": "相手の駒に取られないマスに、玉を動かすにゃ！",
-          "patternId": "ou-safe",
-          "difficulty": 2
-        },
-        {
-          "order": 5,
-          "sfen": "9/9/9/9/9/3s5/4G4/9/4G4 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "5g6f"
+              "4h5h"
             ]
           ],
           "instruction": "金が2枚あるにゃ。相手の駒を取れるのはどっちの金かな？取るにゃ！",
@@ -87,12 +49,12 @@
           "difficulty": 2
         },
         {
-          "order": 6,
-          "sfen": "9/9/9/9/b8/1S7/s8/9/9 b - 1",
+          "order": 4,
+          "sfen": "9/9/9/9/9/6g2/7Gr/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "8f9e"
+              "2g1g"
             ]
           ],
           "instruction": "取れる相手の駒が2つあるにゃ。強い方の駒を取るにゃ！",
@@ -100,164 +62,30 @@
           "difficulty": 2
         },
         {
-          "order": 7,
-          "sfen": "9/9/1g7/9/9/9/9/9/9 b P 1",
+          "order": 5,
+          "sfen": "9/9/9/rb7/9/9/9/9/9 b S 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "P*8d"
+              "S*8e",
+              "9d9a",
+              {
+                "move": "8e8d",
+                "instruction": "飛車が逃げたにゃ。残った角を取るにゃ！"
+              }
             ]
           ],
-          "instruction": "持ち駒の歩を打って、相手の金を取れるようにするにゃ！",
-          "patternId": "utsu-fu",
-          "difficulty": 2
+          "instruction": "持ち駒の銀を打って、相手の駒2つを一度にねらうにゃ！どこに打てばいいかな？",
+          "patternId": "drop-fork-gin",
+          "difficulty": 3
         },
         {
-          "order": 8,
-          "sfen": "9/9/9/3P5/9/9/9/3G5/9 b - 1",
+          "order": 6,
+          "sfen": "7r1/9/9/9/9/p8/s6R1/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6d6c+"
-            ]
-          ],
-          "instruction": "歩を1マス進めて、「成る」にゃ！相手の陣地（上の3段）に入ると、駒を成らせることができるにゃ。",
-          "patternId": "naru-fu",
-          "difficulty": 2
-        },
-        {
-          "order": 9,
-          "sfen": "9/9/9/5g3/8g/9/9/8P/9 b P 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "P*4e"
-            ]
-          ],
-          "instruction": "持ち駒の歩を打って、相手の駒を取れるようにするにゃ！二歩に気をつけるにゃ。",
-          "patternId": "nifu-target",
-          "difficulty": 2
-        },
-        {
-          "order": 10,
-          "sfen": "9/9/6k2/9/9/7G1/4R4/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "5g5c"
-            ],
-            [
-              "5g5c+"
-            ],
-            [
-              "5g3g"
-            ]
-          ],
-          "instruction": "相手の玉に「王手」をかけるにゃ！王手は、次に玉を取るぞ、とねらう手のことにゃ。",
-          "patternId": "oute-give",
-          "difficulty": 2
-        },
-        {
-          "order": 11,
-          "sfen": "9/9/9/9/9/2s6/9/3N5/2N6 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "6h7f"
-            ]
-          ],
-          "instruction": "桂が2枚あるにゃ。相手の駒を取れるのはどっちの桂かな？取るにゃ！",
-          "patternId": "which-kei",
-          "difficulty": 2
-        },
-        {
-          "order": 12,
-          "sfen": "9/9/9/9/5g3/4S4/3l5/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "5f4e"
-            ]
-          ],
-          "instruction": "銀で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
-          "patternId": "best-capture-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 13,
-          "sfen": "9/9/9/9/9/2s6/1B7/9/3b5 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "8g6i"
-            ]
-          ],
-          "instruction": "角で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
-          "patternId": "best-capture-kaku",
-          "difficulty": 2
-        },
-        {
-          "order": 14,
-          "sfen": "9/9/9/9/9/9/4sK1s1/6g2/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "4g5g"
-            ]
-          ],
-          "instruction": "玉で相手の駒を取るにゃ！でも、取り返される駒は取れないにゃ。",
-          "patternId": "ou-capture",
-          "difficulty": 2
-        },
-        {
-          "order": 15,
-          "sfen": "9/9/9/9/9/9/5n3/5Gg2/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "4h3h"
-            ]
-          ],
-          "instruction": "金で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
-          "patternId": "best-capture-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 16,
-          "sfen": "9/9/9/9/1g7/2g1g4/3G5/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "6g5f"
-            ]
-          ],
-          "instruction": "相手の金が2つあるにゃ。取り返されない方の金を、金で取るにゃ！",
-          "patternId": "take-safe",
-          "difficulty": 2
-        },
-        {
-          "order": 17,
-          "sfen": "9/9/9/3g5/9/9/9/9/9 b N 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "N*7f"
-            ],
-            [
-              "N*5f"
-            ]
-          ],
-          "instruction": "持ち駒の桂を打って、相手の金を取れるようにするにゃ！",
-          "patternId": "utsu-kei",
-          "difficulty": 2
-        },
-        {
-          "order": 18,
-          "sfen": "4r4/9/9/9/4R4/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "5e5a+"
+              "2g2a+"
             ]
           ],
           "instruction": "飛車で相手の飛車を取って、成るにゃ！",
@@ -265,44 +93,124 @@
           "difficulty": 2
         },
         {
-          "order": 19,
-          "sfen": "9/9/9/3N5/9/9/5G3/9/9 b - 1",
+          "order": 7,
+          "sfen": "9/9/9/9/9/4S4/3s5/2K6/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6d7b+"
+              "5f6g"
             ],
             [
-              "6d5b+"
+              "7h6g"
             ]
           ],
-          "instruction": "桂を前にとばすにゃ！どうなるかな？",
-          "patternId": "ikidokoro",
+          "instruction": "王手されているにゃ！王手をしている相手の駒を取るにゃ！",
+          "patternId": "oute-capture",
           "difficulty": 2
         },
         {
-          "order": 20,
-          "sfen": "9/6s2/9/9/9/9/9/9/9 b N 1",
+          "order": 8,
+          "sfen": "9/3r5/9/9/3R5/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "N*4d"
-            ],
-            [
-              "N*2d"
+              "6e6b+"
             ]
           ],
-          "instruction": "持ち駒の桂を打って、相手の銀を取れるようにするにゃ！",
-          "patternId": "utsu-kei",
+          "instruction": "飛車で相手の飛車を取って、成るにゃ！",
+          "patternId": "naru-hi",
           "difficulty": 2
         },
         {
-          "order": 21,
-          "sfen": "9/9/9/9/2p4r1/9/3p5/2LL5/9 b - 1",
+          "order": 9,
+          "sfen": "9/9/9/6r2/5b3/p8/1s7/2B6/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6h6g"
+              "7h4e"
+            ]
+          ],
+          "instruction": "角で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
+          "patternId": "best-capture-kaku",
+          "difficulty": 2
+        },
+        {
+          "order": 10,
+          "sfen": "9/9/9/9/2r6/2Gn5/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7f7e"
+            ]
+          ],
+          "instruction": "金で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
+          "patternId": "best-capture-kin",
+          "difficulty": 2
+        },
+        {
+          "order": 11,
+          "sfen": "9/9/8s/6g1g/7G1/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "2e3d"
+            ]
+          ],
+          "instruction": "相手の金が2つあるにゃ。取り返されない方の金を、金で取るにゃ！",
+          "patternId": "take-safe",
+          "difficulty": 2
+        },
+        {
+          "order": 12,
+          "sfen": "9/9/9/2r6/4s4/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*6e",
+              "7d1d",
+              {
+                "move": "6e5e",
+                "instruction": "飛車が逃げたにゃ。残った銀を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "持ち駒の金を打って、相手の駒2つを一度にねらうにゃ！どこに打てばいいかな？",
+          "patternId": "drop-fork-kin",
+          "difficulty": 3
+        },
+        {
+          "order": 13,
+          "sfen": "9/9/9/r8/3s5/2+R6/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7f6e"
+            ]
+          ],
+          "instruction": "飛車が成ると「龍」になるにゃ。龍で相手の駒を取るにゃ！",
+          "patternId": "ryu-diagonal",
+          "difficulty": 2
+        },
+        {
+          "order": 14,
+          "sfen": "9/9/9/1nl6/2Gg1r3/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7e8d"
+            ]
+          ],
+          "instruction": "取れる相手の駒が3つあるにゃ。取り返されない駒のうち、いちばん得な駒を取るにゃ！",
+          "patternId": "take-best-safe",
+          "difficulty": 3
+        },
+        {
+          "order": 15,
+          "sfen": "9/9/9/6g1l/7n1/9/7L1/8L/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "1h1d"
             ]
           ],
           "instruction": "香で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。",
@@ -310,12 +218,12 @@
           "difficulty": 2
         },
         {
-          "order": 22,
-          "sfen": "9/9/9/9/1SrG5/9/9/9/9 b - 1",
+          "order": 16,
+          "sfen": "9/9/9/9/9/9/5GbS1/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6e7e"
+              "4g3g"
             ]
           ],
           "instruction": "金と銀のどちらかで、相手の駒を取れるにゃ。取るにゃ！",
@@ -323,12 +231,12 @@
           "difficulty": 2
         },
         {
-          "order": 23,
-          "sfen": "9/9/9/9/9/1p7/1r7/4s4/3B5 b - 1",
+          "order": 17,
+          "sfen": "9/9/9/9/3l5/6b2/9/8r/7B1 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6i5h"
+              "2i6e"
             ]
           ],
           "instruction": "角で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。",
@@ -336,25 +244,30 @@
           "difficulty": 2
         },
         {
-          "order": 24,
-          "sfen": "9/9/9/1bK6/3g5/9/9/9/9 b - 1",
+          "order": 18,
+          "sfen": "9/9/9/9/9/9/1l2K4/s1G6/3g5 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "7d8d"
+              "5g5h",
+              "9h8i",
+              {
+                "move": "5h6i",
+                "instruction": "相手は銀を動かしたにゃ。金を取るにゃ！"
+              }
             ]
           ],
-          "instruction": "玉で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
-          "patternId": "best-capture-ou",
-          "difficulty": 2
+          "instruction": "玉を動かして、相手の金をねらうにゃ！逃げられないねらい方を探すにゃ。",
+          "patternId": "chase-ou",
+          "difficulty": 3
         },
         {
-          "order": 25,
-          "sfen": "6r2/9/9/9/9/l8/9/9/R5g2 b - 1",
+          "order": 19,
+          "sfen": "9/9/9/4r4/9/9/2s6/3rR4/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "9i9f"
+              "5h5d"
             ]
           ],
           "instruction": "飛車で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。",
@@ -362,12 +275,12 @@
           "difficulty": 2
         },
         {
-          "order": 26,
-          "sfen": "9/9/9/9/9/6P2/6Rr1/9/6s2 b - 1",
+          "order": 20,
+          "sfen": "9/9/9/9/9/3r5/1l1R5/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "3g2g"
+              "6g6f"
             ]
           ],
           "instruction": "飛車で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
@@ -375,83 +288,12 @@
           "difficulty": 2
         },
         {
-          "order": 27,
-          "sfen": "9/9/9/9/6b2/8s/9/9/9 b S 1",
+          "order": 21,
+          "sfen": "9/9/9/1g7/2r6/2S6/3b5/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "S*3f"
-            ]
-          ],
-          "instruction": "持ち駒の銀を打って、相手の角をねらうにゃ！でも、打った銀を取られない所に打つにゃ。",
-          "patternId": "drop-aim-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 28,
-          "sfen": "9/9/9/4S4/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "5d6c"
-            ],
-            [
-              "5d5c"
-            ],
-            [
-              "5d4c"
-            ]
-          ],
-          "instruction": "銀を相手の陣地に進めるにゃ。今回は「成らず」を選ぶにゃ！",
-          "patternId": "naru-gin-narazu",
-          "difficulty": 2
-        },
-        {
-          "order": 29,
-          "sfen": "1rg6/9/9/1L7/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "8d8a+"
-            ]
-          ],
-          "instruction": "香で、いちばん奥の飛車を取るにゃ！取ったあと、香はどうなるかな？",
-          "patternId": "ikidokoro-kyo",
-          "difficulty": 2
-        },
-        {
-          "order": 30,
-          "sfen": "9/9/6s2/9/9/9/6R2/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "3g3c+"
-            ]
-          ],
-          "instruction": "飛車で相手の銀を取って、成るにゃ！",
-          "patternId": "naru-hi",
-          "difficulty": 2
-        },
-        {
-          "order": 31,
-          "sfen": "9/9/9/8n/9/5s1s1/9/6N2/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "3h4f"
-            ]
-          ],
-          "instruction": "桂で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。",
-          "patternId": "free-capture-kei",
-          "difficulty": 3
-        },
-        {
-          "order": 32,
-          "sfen": "9/9/9/9/9/9/5Sp2/4b1b2/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "4g5h"
+              "7f6g"
             ]
           ],
           "instruction": "銀で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。",
@@ -459,16 +301,16 @@
           "difficulty": 3
         },
         {
-          "order": 33,
-          "sfen": "9/9/9/5GG1s/7p1/5R3/9/9/9 b - 1",
+          "order": 22,
+          "sfen": "9/9/9/9/3P5/9/3R1n3/1p3g3/s8 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "4f1f",
-              "1d1e",
+              "6g6i",
+              "4h3h",
               {
-                "move": "1f1e",
-                "instruction": "銀が逃げたにゃ。でも逃げた先にも手が届くにゃ。銀を取るにゃ！"
+                "move": "6i9i",
+                "instruction": "相手は金を動かしたにゃ。銀を取るにゃ！"
               }
             ]
           ],
@@ -477,61 +319,241 @@
           "difficulty": 3
         },
         {
-          "order": 34,
-          "sfen": "9/9/9/9/2K6/s8/9/9/9 b - 1",
+          "order": 23,
+          "sfen": "9/9/9/9/lg7/9/4PPsS1/3B5/6S2 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "7e8f",
-              "9f8e",
+              "6h5i",
+              "9e9f",
               {
-                "move": "8f8e",
-                "instruction": "銀が逃げたにゃ。でも逃げた先にも手が届くにゃ。銀を取るにゃ！"
+                "move": "5i3g",
+                "instruction": "相手は香を動かしたにゃ。銀を取るにゃ！"
               }
             ]
           ],
-          "instruction": "玉を動かして、相手の銀をねらうにゃ！逃げられないねらい方を探すにゃ。",
-          "patternId": "chase-ou",
-          "difficulty": 3
-        },
-        {
-          "order": 35,
-          "sfen": "9/9/9/4n4/9/3p1p3/9/9/3B5 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "6i3f",
-              "6f6g",
-              {
-                "move": "3f5d",
-                "instruction": "相手は歩を動かしたにゃ。桂を取るにゃ！"
-              }
-            ],
-            [
-              "6i8g",
-              "4f4g",
-              {
-                "move": "8g5d",
-                "instruction": "相手は歩を動かしたにゃ。桂を取るにゃ！"
-              }
-            ]
-          ],
-          "instruction": "角を動かして、相手の桂をねらうにゃ！逃げられないねらい方を探すにゃ。",
+          "instruction": "角を動かして、相手の銀をねらうにゃ！逃げられないねらい方を探すにゃ。",
           "patternId": "chase-kaku",
           "difficulty": 3
         },
         {
-          "order": 36,
-          "sfen": "9/9/9/1g7/2b6/2S6/1p1s5/9/9 b - 1",
+          "order": 24,
+          "sfen": "9/9/9/9/4g4/3b5/1lGs5/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "7f6g"
+              "7g6g"
             ]
           ],
           "instruction": "取れる相手の駒が3つあるにゃ。取り返されない駒のうち、いちばん得な駒を取るにゃ！",
           "patternId": "take-best-safe",
           "difficulty": 3
+        },
+        {
+          "order": 25,
+          "sfen": "9/9/9/9/p1l6/n1p6/1GL6/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7g7f",
+              "7e7f",
+              {
+                "move": "8g7f",
+                "instruction": "香が香を取ったにゃ。取り返すにゃ！"
+              }
+            ]
+          ],
+          "instruction": "香を動かして、相手の香をねらうにゃ！逃げられないねらい方を探すにゃ。",
+          "patternId": "chase-kyo",
+          "difficulty": 3
+        },
+        {
+          "order": 26,
+          "sfen": "9/9/9/9/9/4r4/9/4S1g2/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "5h4g",
+              "5f1f",
+              {
+                "move": "4g3h",
+                "instruction": "飛車が逃げたにゃ。残った金を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "銀を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-gin",
+          "difficulty": 3
+        },
+        {
+          "order": 27,
+          "sfen": "9/9/1p7/Gs1s5/9/R8/9/3g5/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "9f6f",
+              "6h5h",
+              {
+                "move": "6f6d",
+                "instruction": "金が逃げたにゃ。残った銀を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "飛車を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-hi",
+          "difficulty": 3
+        },
+        {
+          "order": 28,
+          "sfen": "9/9/9/5b3/9/4S1g2/5p3/4s4/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "5f4e",
+              "4d1a",
+              {
+                "move": "4e3f",
+                "instruction": "角が逃げたにゃ。残った金を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "銀を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-gin",
+          "difficulty": 3
+        },
+        {
+          "order": 29,
+          "sfen": "9/9/9/9/9/P4g3/R4s3/p8/s8 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "9g9h",
+              "4f3f",
+              {
+                "move": "9h9i",
+                "instruction": "相手は金を動かしたにゃ。銀を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "飛車を動かして、相手の銀をねらうにゃ！逃げられないねらい方を探すにゃ。",
+          "patternId": "chase-hi",
+          "difficulty": 3
+        },
+        {
+          "order": 30,
+          "sfen": "9/9/9/9/1b1r5/4p4/4l4/9/3N5 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "6i7g",
+              "6e1e",
+              {
+                "move": "7g8e",
+                "instruction": "飛車が逃げたにゃ。残った角を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "桂を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-kei",
+          "difficulty": 3
+        },
+        {
+          "order": 31,
+          "sfen": "9/9/9/3r5/5s3/3G5/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "6f5e",
+              "6d1d",
+              {
+                "move": "5e4e",
+                "instruction": "飛車が逃げたにゃ。残った銀を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "金を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-kin",
+          "difficulty": 3
+        },
+        {
+          "order": 32,
+          "sfen": "9/9/9/3G3G1/8g/5B3/9/5g3/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "4f3g",
+              "1e1f",
+              {
+                "move": "3g4h",
+                "instruction": "金が逃げたにゃ。残った金を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "角を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-kaku",
+          "difficulty": 3
+        },
+        {
+          "order": 33,
+          "sfen": "9/9/9/3r1r3/9/6lg1/9/5N3/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "4h5f",
+              "4d1d",
+              {
+                "move": "5f6d",
+                "instruction": "飛車が逃げたにゃ。残った飛車を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "桂を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-kei",
+          "difficulty": 3
+        },
+        {
+          "order": 34,
+          "sfen": "9/9/9/9/3l1P3/3p5/2s6/2s6/1B2G4 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "8i9h",
+              "6f6g",
+              {
+                "move": "9h6e",
+                "instruction": "相手は歩を動かしたにゃ。香を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "角を動かして、相手の香をねらうにゃ！逃げられないねらい方を探すにゃ。",
+          "patternId": "chase-kaku",
+          "difficulty": 3
+        },
+        {
+          "order": 35,
+          "sfen": "9/9/9/1s7/9/9/3r5/1L7/3L5 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "6i6g"
+            ]
+          ],
+          "instruction": "香で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
+          "patternId": "best-capture-kyo",
+          "difficulty": 2
+        },
+        {
+          "order": 36,
+          "sfen": "9/9/9/9/9/4b4/4S4/5S3/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "5g5f"
+            ]
+          ],
+          "instruction": "銀が2枚あるにゃ。相手の駒を取れるのはどっちの銀かな？取るにゃ！",
+          "patternId": "which-gin",
+          "difficulty": 2
         }
       ]
     },
@@ -556,19 +578,6 @@
         },
         {
           "order": 2,
-          "sfen": "1lk6/1lg6/4N4/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*6a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hara-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 3,
           "sfen": "2sk5/2sp5/1N2R4/9/9/9/9/9/9 b S 1",
           "playerTurn": "black",
           "moveTree": [
@@ -581,12 +590,12 @@
           "difficulty": 2
         },
         {
-          "order": 4,
-          "sfen": "4k4/9/4P4/9/9/9/9/9/9 b G 1",
+          "order": 3,
+          "sfen": "1k7/9/1P7/9/9/9/9/9/9 b G 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "G*5b"
+              "G*8b"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -594,15 +603,15 @@
           "difficulty": 2
         },
         {
-          "order": 5,
-          "sfen": "1k7/9/GG7/9/2S6/9/9/9/9 b - 1",
+          "order": 4,
+          "sfen": "4k4/9/4GG3/9/9/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "9c8b"
+              "5c5b"
             ],
             [
-              "8c8b"
+              "4c5b"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！",
@@ -610,7 +619,7 @@
           "difficulty": 2
         },
         {
-          "order": 6,
+          "order": 5,
           "sfen": "7k1/9/6GG1/9/9/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
@@ -626,85 +635,7 @@
           "difficulty": 2
         },
         {
-          "order": 7,
-          "sfen": "1pk6/1ngl5/4N4/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*6a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hara-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 8,
-          "sfen": "4skn2/4gn3/7G1/6B2/9/9/9/9/9 b S 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "S*3b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 9,
-          "sfen": "2nk5/2lppS3/9/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*5a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hara-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 10,
-          "sfen": "7kl/7gg/5N3/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*3a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hara-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 11,
-          "sfen": "3lk4/3g5/3B5/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*4a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kin-drop",
-          "difficulty": 3
-        },
-        {
-          "order": 12,
-          "sfen": "9/6gkg/6Npn/5S3/5P3/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*2a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-shiri-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 13,
+          "order": 6,
           "sfen": "2sk5/2pn5/3RB4/3N5/9/9/9/9/9 b S 1",
           "playerTurn": "black",
           "moveTree": [
@@ -717,98 +648,7 @@
           "difficulty": 2
         },
         {
-          "order": 14,
-          "sfen": "7pk/7l1/9/7N1/9/9/9/9/9 b S 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "S*1b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 15,
-          "sfen": "kn7/p8/B8/2S6/9/9/9/9/9 b S 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "S*8b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 16,
-          "sfen": "3kl4/2l2G3/9/1B1N5/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*6b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kin-drop",
-          "difficulty": 3
-        },
-        {
-          "order": 17,
-          "sfen": "9/3pk4/4sl3/2GS5/8B/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*5a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-shiri-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 18,
-          "sfen": "3kl4/1R2l4/9/9/9/9/9/9/9 b S 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "S*6b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-gin",
-          "difficulty": 3
-        },
-        {
-          "order": 19,
-          "sfen": "9/5nkn1/5pgN1/7G1/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*3a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-shiri-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 20,
-          "sfen": "9/4kg3/2Bsgl3/9/2S6/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*5a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-shiri-kin",
-          "difficulty": 3
-        },
-        {
-          "order": 21,
+          "order": 7,
           "sfen": "4lk3/4pn3/4R2N1/9/9/9/9/9/9 b G 1",
           "playerTurn": "black",
           "moveTree": [
@@ -821,8 +661,21 @@
           "difficulty": 3
         },
         {
-          "order": 22,
-          "sfen": "7kl/6s1p/6G2/9/9/9/9/9/9 b S 1",
+          "order": 8,
+          "sfen": "9/4lkp2/4ssN2/5S3/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*4a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-shiri-kin",
+          "difficulty": 2
+        },
+        {
+          "order": 9,
+          "sfen": "5gkn1/5s3/6S2/9/9/9/9/9/9 b S 1",
           "playerTurn": "black",
           "moveTree": [
             [
@@ -831,11 +684,115 @@
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
           "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 10,
+          "sfen": "kn7/p8/S8/9/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*8b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 11,
+          "sfen": "1nk6/1gs6/G1R6/2N6/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*6b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 12,
+          "sfen": "7kl/6llg/6SN1/9/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*3a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
           "difficulty": 3
         },
         {
-          "order": 23,
-          "sfen": "3lk4/4p4/4B4/9/9/9/9/9/9 b S 1",
+          "order": 13,
+          "sfen": "9/7lk/7Ns/6GS1/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*1a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-shiri-kin",
+          "difficulty": 2
+        },
+        {
+          "order": 14,
+          "sfen": "3k5/1Pl1sS3/3G5/9/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*6b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 3
+        },
+        {
+          "order": 15,
+          "sfen": "9/k8/gg7/S1GB5/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*9a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-shiri-kin",
+          "difficulty": 2
+        },
+        {
+          "order": 16,
+          "sfen": "9/1pk6/1lgs5/4GB3/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*7a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-shiri-kin",
+          "difficulty": 3
+        },
+        {
+          "order": 17,
+          "sfen": "7kp/5Gsgl/9/6B2/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*3a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
+          "difficulty": 3
+        },
+        {
+          "order": 18,
+          "sfen": "5kn2/4l1l2/5S1P1/9/9/9/9/9/9 b S 1",
           "playerTurn": "black",
           "moveTree": [
             [
@@ -847,173 +804,8 @@
           "difficulty": 3
         },
         {
-          "order": 24,
-          "sfen": "1lk6/3n5/3S5/1G7/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*7b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kin-drop",
-          "difficulty": 3
-        },
-        {
-          "order": 25,
-          "sfen": "8k/6S1g/9/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*2a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kin-drop",
-          "difficulty": 3
-        },
-        {
-          "order": 26,
-          "sfen": "5gkn1/5s3/6S2/9/9/9/9/9/9 b S 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "S*2b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-gin",
-          "difficulty": 3
-        },
-        {
-          "order": 27,
-          "sfen": "9/1nk6/1n1sB4/9/3N5/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*7a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kin-drop",
-          "difficulty": 3
-        },
-        {
-          "order": 28,
-          "sfen": "6Sk1/9/9/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*2b"
-            ]
-          ],
-          "instruction": "実戦の形にゃ。1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate1-from-mate3",
-          "difficulty": 3
-        },
-        {
-          "order": 29,
-          "sfen": "5k3/9/5GG2/9/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "4c4b"
-            ],
-            [
-              "3c4b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
-          "patternId": "mate-atama-kin-move",
-          "difficulty": 2
-        },
-        {
-          "order": 30,
-          "sfen": "5kg2/3Sngg2/9/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*5a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hara-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 31,
-          "sfen": "5sk2/5pl1P/4R3G/9/9/9/9/9/9 b S 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "S*2b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 32,
-          "sfen": "3kn4/9/3P5/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*6b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-atama-kin-drop",
-          "difficulty": 2
-        },
-        {
-          "order": 33,
-          "sfen": "7k1/9/6GG1/9/4S4/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "3c2b"
-            ],
-            [
-              "2c2b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
-          "patternId": "mate-atama-kin-move",
-          "difficulty": 2
-        },
-        {
-          "order": 34,
-          "sfen": "2k6/9/1GG6/1P7/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "8c7b"
-            ],
-            [
-              "7c7b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
-          "patternId": "mate-atama-kin-move",
-          "difficulty": 2
-        },
-        {
-          "order": 35,
-          "sfen": "k8/gl7/2N6/9/9/9/9/9/9 b G 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "G*8a"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hara-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 36,
-          "sfen": "1nkp5/1l1s5/9/4B4/9/9/9/9/9 b S 1",
+          "order": 19,
+          "sfen": "3kn4/3s5/2G6/4R4/9/9/9/9/9 b S 1",
           "playerTurn": "black",
           "moveTree": [
             [
@@ -1022,7 +814,237 @@
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
           "patternId": "mate-gin",
+          "difficulty": 3
+        },
+        {
+          "order": 20,
+          "sfen": "7kl/8p/8S/9/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*2b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
+          "difficulty": 3
+        },
+        {
+          "order": 21,
+          "sfen": "6nkn/6lB1/9/6B2/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*1b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
+          "difficulty": 3
+        },
+        {
+          "order": 22,
+          "sfen": "4kp3/3p2R2/9/9/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*5b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 3
+        },
+        {
+          "order": 23,
+          "sfen": "9/5kg2/3Bp1p2/6R2/6N2/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*4a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
+          "difficulty": 3
+        },
+        {
+          "order": 24,
+          "sfen": "1R5n1/6kb1/4G2p1/6P2/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*4c"
+            ]
+          ],
+          "instruction": "実戦の形にゃ。1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate1-from-mate3",
+          "difficulty": 3
+        },
+        {
+          "order": 25,
+          "sfen": "2k6/9/2GG5/3S5/9/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7c7b"
+            ],
+            [
+              "6c7b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "patternId": "mate-atama-kin-move",
           "difficulty": 2
+        },
+        {
+          "order": 26,
+          "sfen": "5gk2/5n3/4NBB2/9/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*2b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 27,
+          "sfen": "4nk3/9/5P3/9/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*4b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-atama-kin-drop",
+          "difficulty": 2
+        },
+        {
+          "order": 28,
+          "sfen": "6k2/9/5GG2/4P4/9/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "4c3b"
+            ],
+            [
+              "3c3b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "patternId": "mate-atama-kin-move",
+          "difficulty": 2
+        },
+        {
+          "order": 29,
+          "sfen": "3k5/9/3GG4/9/9/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "6c6b"
+            ],
+            [
+              "5c6b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "patternId": "mate-atama-kin-move",
+          "difficulty": 2
+        },
+        {
+          "order": 30,
+          "sfen": "6sk1/6g2/6BG1/9/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*1b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 31,
+          "sfen": "6kp1/5Pgl1/6R2/7B1/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*4a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
+          "difficulty": 3
+        },
+        {
+          "order": 32,
+          "sfen": "9/3pkp3/4pN3/4S1P2/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*5a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-shiri-kin",
+          "difficulty": 2
+        },
+        {
+          "order": 33,
+          "sfen": "7nk/7l1/8S/9/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*1b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 34,
+          "sfen": "6lkl/8n/7G1/6R2/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*2b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 35,
+          "sfen": "1k7/s1n6/1S7/G8/9/9/9/9/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*8b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 36,
+          "sfen": "1k7/n1p6/S8/9/9/9/9/9/9 b G 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "G*8b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kin-drop",
+          "difficulty": 3
         }
       ]
     },
@@ -1031,11 +1053,11 @@
       "problems": [
         {
           "order": 1,
-          "sfen": "3k5/2ng5/5N3/9/9/9/9/9/9 b R 1",
+          "sfen": "3kn4/2l6/2R6/1N7/G8/9/9/9/9 b R 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "R*5a"
+              "7c7b+"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -1044,189 +1066,6 @@
         },
         {
           "order": 2,
-          "sfen": "3nk4/3n1l+B2/1BN4P1/9/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "8c6a+"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
-          "patternId": "mate-kaku",
-          "difficulty": 2
-        },
-        {
-          "order": 3,
-          "sfen": "ks7/pn7/S8/9/G8/9/9/9/9 b N 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "N*8c"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kei",
-          "difficulty": 2
-        },
-        {
-          "order": 4,
-          "sfen": "2lkl4/2p1p4/9/3P5/5G3/9/9/9/9 b L 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "L*6c"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-kyo-drop",
-          "difficulty": 2
-        },
-        {
-          "order": 5,
-          "sfen": "4pkp2/3Sl4/4P3+R/9/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "1c4c"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
-          "patternId": "mate-ryu",
-          "difficulty": 2
-        },
-        {
-          "order": 6,
-          "sfen": "9/9/9/9/9/9/1s7/2G6/2b6 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "7h7i"
-            ]
-          ],
-          "instruction": "金で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
-          "patternId": "best-capture-kin",
-          "difficulty": 2
-        },
-        {
-          "order": 7,
-          "sfen": "9/9/gn7/9/G2S5/9/g8/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "9e8e"
-            ]
-          ],
-          "instruction": "相手の桂が、金をねらっているにゃ。金を、取られない所へ逃がすにゃ！",
-          "patternId": "defend-escape",
-          "difficulty": 2
-        },
-        {
-          "order": 8,
-          "sfen": "9/9/9/9/7br/9/7S1/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "2g2f",
-              "1e1a",
-              {
-                "move": "2f2e",
-                "instruction": "飛車が逃げたにゃ。残った角を取るにゃ！"
-              }
-            ]
-          ],
-          "instruction": "銀を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
-          "patternId": "fork-gin",
-          "difficulty": 2
-        },
-        {
-          "order": 9,
-          "sfen": "9/3k2b2/4ppb2/9/9/9/6P2/9/9 b L 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "L*3d",
-              "3c1e",
-              {
-                "move": "3d3b",
-                "instruction": "角がどいたにゃ。うしろの角を取るにゃ！"
-              }
-            ],
-            [
-              "L*3d",
-              "3c1e",
-              {
-                "move": "3d3b+",
-                "instruction": "角がどいたにゃ。うしろの角を取るにゃ！"
-              }
-            ],
-            [
-              "L*3e",
-              "3c1e",
-              {
-                "move": "3e3b",
-                "instruction": "角がどいたにゃ。うしろの角を取るにゃ！"
-              }
-            ],
-            [
-              "L*3e",
-              "3c1e",
-              {
-                "move": "3e3b+",
-                "instruction": "角がどいたにゃ。うしろの角を取るにゃ！"
-              }
-            ],
-            [
-              "L*3f",
-              "3c1e",
-              {
-                "move": "3f3b",
-                "instruction": "角がどいたにゃ。うしろの角を取るにゃ！"
-              }
-            ],
-            [
-              "L*3f",
-              "3c1e",
-              {
-                "move": "3f3b+",
-                "instruction": "角がどいたにゃ。うしろの角を取るにゃ！"
-              }
-            ]
-          ],
-          "instruction": "持ち駒の香を打って、たてに並んだ2枚の角を串刺しにするにゃ！",
-          "patternId": "skewer-kyo",
-          "difficulty": 2
-        },
-        {
-          "order": 10,
-          "sfen": "9/9/9/9/9/6R1s/8R/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "3f1f"
-            ],
-            [
-              "1g1f"
-            ]
-          ],
-          "instruction": "相手の銀が、飛車をねらっているにゃ。逃げるより得な手があるにゃ。いちばん得な手を指すにゃ！",
-          "patternId": "take-attacker",
-          "difficulty": 2
-        },
-        {
-          "order": 11,
-          "sfen": "2lkn4/2n1s4/3P5/9/4P4/9/9/9/9 b R 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "R*6b"
-            ]
-          ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
-          "patternId": "mate-hi",
-          "difficulty": 2
-        },
-        {
-          "order": 12,
           "sfen": "1sk6/3n5/2G1+B4/9/9/9/9/9/9 b B 1",
           "playerTurn": "black",
           "moveTree": [
@@ -1239,12 +1078,12 @@
           "difficulty": 2
         },
         {
-          "order": 13,
-          "sfen": "2sks4/2nng4/9/5S3/2N6/9/9/9/9 b N 1",
+          "order": 3,
+          "sfen": "3pk4/3spn3/4N1S2/9/9/9/9/9/9 b N 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "N*7c"
+              "N*4c"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -1252,12 +1091,156 @@
           "difficulty": 2
         },
         {
-          "order": 14,
-          "sfen": "2kn5/1Pps5/5S3/5N3/9/9/9/9/9 b R 1",
+          "order": 4,
+          "sfen": "2kp5/1l2S4/3+RP4/9/9/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "R*8a"
+              "6c6a"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "patternId": "mate-ryu",
+          "difficulty": 2
+        },
+        {
+          "order": 5,
+          "sfen": "9/9/9/2g6/2G6/2l6/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7e7d"
+            ]
+          ],
+          "instruction": "金で取れる相手の駒が2つあるにゃ。得になるのはどっちかな？強い方を取るにゃ！",
+          "patternId": "best-capture-kin",
+          "difficulty": 2
+        },
+        {
+          "order": 6,
+          "sfen": "9/9/2g6/1n1s5/3p5/2G1s4/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "7f8e"
+            ],
+            [
+              "7f8f"
+            ],
+            [
+              "7f7g"
+            ]
+          ],
+          "instruction": "相手の桂が、金をねらっているにゃ。金を、取られない所へ逃がすにゃ！",
+          "patternId": "defend-escape",
+          "difficulty": 2
+        },
+        {
+          "order": 7,
+          "sfen": "9/9/9/rb7/9/1S7/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "8f8e",
+              "9d9a",
+              {
+                "move": "8e8d",
+                "instruction": "飛車が逃げたにゃ。残った角を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "銀を動かして、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+          "patternId": "fork-gin",
+          "difficulty": 2
+        },
+        {
+          "order": 8,
+          "sfen": "r6k1/9/b8/9/9/P8/9/9/9 b L 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "L*9d",
+              "9c8b",
+              {
+                "move": "9d9a+",
+                "instruction": "角がどいたにゃ。うしろの飛車を取るにゃ！"
+              }
+            ],
+            [
+              "L*9e",
+              "9c8b",
+              {
+                "move": "9e9a+",
+                "instruction": "角がどいたにゃ。うしろの飛車を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "持ち駒の香を打って、たてに並んだ角と飛車を串刺しにするにゃ！",
+          "patternId": "skewer-kyo",
+          "difficulty": 2
+        },
+        {
+          "order": 9,
+          "sfen": "9/9/9/9/9/6l2/7Gs/6Ss1/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "2g3f"
+            ]
+          ],
+          "instruction": "相手の香が、銀をねらっているにゃ。逃げるより得な手があるにゃ。いちばん得な手を指すにゃ！",
+          "patternId": "take-attacker",
+          "difficulty": 2
+        },
+        {
+          "order": 10,
+          "sfen": "1sk6/1n1l5/2G6/4RP3/2N6/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "5d5a"
+            ],
+            [
+              "5d5a+"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "patternId": "mate-hi",
+          "difficulty": 2
+        },
+        {
+          "order": 11,
+          "sfen": "5gkn1/5ll2/4P1S2/9/7S1/9/9/9/9 b B 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "B*2b"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kaku",
+          "difficulty": 2
+        },
+        {
+          "order": 12,
+          "sfen": "5skl1/5P1s1/6G2/9/4S4/9/9/9/9 b N 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "N*4c"
+            ]
+          ],
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "patternId": "mate-kei",
+          "difficulty": 2
+        },
+        {
+          "order": 13,
+          "sfen": "5pkp1/5n1l1/9/7R1/9/9/9/9/9 b R 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "R*3c"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -1265,12 +1248,12 @@
           "difficulty": 2
         },
         {
-          "order": 15,
-          "sfen": "7gk/7s1/5+BN2/8S/9/9/9/9/9 b - 1",
+          "order": 14,
+          "sfen": "6kn1/5psP1/6S2/3+B5/9/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "4c2a"
+              "6d4b"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！",
@@ -1278,12 +1261,12 @@
           "difficulty": 2
         },
         {
-          "order": 16,
-          "sfen": "9/8r/9/9/9/9/6g2/7S1/8g b - 1",
+          "order": 15,
+          "sfen": "9/9/9/5p3/5r3/5S3/6g2/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "2h3g"
+              "4f3g"
             ]
           ],
           "instruction": "銀で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。",
@@ -1291,24 +1274,12 @@
           "difficulty": 2
         },
         {
-          "order": 17,
-          "sfen": "9/5p3/5g1sg/6B2/9/8N/9/9/1S7 b - 1",
+          "order": 16,
+          "sfen": "9/1s7/2l6/9/9/4p4/S7R/glS6/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "3d4e"
-            ],
-            [
-              "3d5f"
-            ],
-            [
-              "3d6g"
-            ],
-            [
-              "3d7h"
-            ],
-            [
-              "3d2e"
+              "7h6i"
             ]
           ],
           "instruction": "相手の駒が、こちらのどれかの駒をねらっているにゃ。ねらわれている駒を見つけて、取られないようにするにゃ！",
@@ -1316,41 +1287,23 @@
           "difficulty": 2
         },
         {
-          "order": 18,
-          "sfen": "9/9/9/9/9/1b1g5/9/9/9 b N 1",
+          "order": 17,
+          "sfen": "1k3r3/9/9/9/9/9/9/9/9 b B 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "N*7h",
-              "8f7e",
+              "B*6c",
+              "8a7a",
               {
-                "move": "7h6f",
-                "instruction": "角が逃げたにゃ。残った金を取るにゃ！"
-              }
-            ]
-          ],
-          "instruction": "持ち駒の桂を打って、相手の駒2つを一度にねらうにゃ！どこに打てばいいかな？",
-          "patternId": "drop-fork-kei",
-          "difficulty": 2
-        },
-        {
-          "order": 19,
-          "sfen": "3k5/9/9/r8/9/9/9/9/9 b B 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "B*8c",
-              "6a5a",
-              {
-                "move": "8c9d",
+                "move": "6c4a",
                 "instruction": "玉が逃げたにゃ。飛車を取るにゃ！"
               }
             ],
             [
-              "B*8c",
-              "6a5a",
+              "B*6c",
+              "8a7a",
               {
-                "move": "8c9d+",
+                "move": "6c4a+",
                 "instruction": "玉が逃げたにゃ。飛車を取るにゃ！"
               }
             ]
@@ -1360,31 +1313,12 @@
           "difficulty": 2
         },
         {
-          "order": 20,
-          "sfen": "9/9/9/9/3S3b1/4G4/5G3/9/3G5 b - 1",
+          "order": 18,
+          "sfen": "4ks3/4g4/1+R2S4/9/9/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "5f4f"
-            ],
-            [
-              "5f5g"
-            ],
-            [
-              "6i5h"
-            ]
-          ],
-          "instruction": "相手の角が、金をねらっているにゃ。金は逃げても助からないにゃ。ほかの駒でひもを付けて守るにゃ！",
-          "patternId": "defend-himo",
-          "difficulty": 2
-        },
-        {
-          "order": 21,
-          "sfen": "4k4/3ngpG2/9/2+RS5/9/9/9/9/9 b - 1",
-          "playerTurn": "black",
-          "moveTree": [
-            [
-              "7d7a"
+              "8c8a"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！",
@@ -1392,12 +1326,12 @@
           "difficulty": 2
         },
         {
-          "order": 22,
-          "sfen": "1lk6/3p5/2N6/S8/5+B3/9/9/9/9 b - 1",
+          "order": 19,
+          "sfen": "2lk5/4n4/3S1+B3/9/9/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "4e8a"
+              "4c5b"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！",
@@ -1405,8 +1339,8 @@
           "difficulty": 2
         },
         {
-          "order": 23,
-          "sfen": "3pkn3/2Ps5/4G4/9/5P3/9/9/9/9 b N 1",
+          "order": 20,
+          "sfen": "3gkl3/3spn3/9/4N4/3S5/9/9/9/9 b N 1",
           "playerTurn": "black",
           "moveTree": [
             [
@@ -1418,25 +1352,25 @@
           "difficulty": 2
         },
         {
-          "order": 24,
-          "sfen": "1gkg5/1lBn5/9/4B4/9/9/9/9/9 b - 1",
+          "order": 21,
+          "sfen": "4nkl2/5sg2/3G2GB1/9/9/9/9/9/9 b B 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "7b8a+"
+              "B*5b"
             ]
           ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
           "patternId": "mate-kaku",
           "difficulty": 2
         },
         {
-          "order": 25,
-          "sfen": "4kg3/4pn3/9/3R5/9/9/9/9/9 b N 1",
+          "order": 22,
+          "sfen": "gkp6/1ls6/1G7/9/N1P6/9/9/9/9 b N 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "N*4c"
+              "N*9c"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -1444,12 +1378,12 @@
           "difficulty": 2
         },
         {
-          "order": 26,
-          "sfen": "9/9/9/gS7/g1Bs5/3l5/9/9/9 b - 1",
+          "order": 23,
+          "sfen": "9/1p7/1g7/9/N1B6/3l5/4s4/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "8d9e"
+              "9e8c"
             ]
           ],
           "instruction": "取れる駒が2つあるけど、どちらも取り返されそうにゃ。取って、取り返されても得をする方を選ぶにゃ！",
@@ -1457,29 +1391,32 @@
           "difficulty": 2
         },
         {
-          "order": 27,
-          "sfen": "9/9/9/9/1Bg6/9/3N5/9/9 b - 1",
+          "order": 24,
+          "sfen": "9/9/7p1/7nR/9/9/8s/7B1/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6g7e"
+              "1d1g"
+            ],
+            [
+              "2h1g"
             ]
           ],
-          "instruction": "相手の金が、角をねらっているにゃ。逃げるより得な手があるにゃ。いちばん得な手を指すにゃ！",
+          "instruction": "相手の銀が、角をねらっているにゃ。逃げるより得な手があるにゃ。いちばん得な手を指すにゃ！",
           "patternId": "take-attacker",
           "difficulty": 2
         },
         {
-          "order": 28,
-          "sfen": "9/9/9/7r1/5b3/7G1/9/9/9 b - 1",
+          "order": 25,
+          "sfen": "9/9/9/9/6r2/4s4/6G2/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "2f3e",
-              "2d1d",
+              "3g4f",
+              "3e1e",
               {
-                "move": "3e4e",
-                "instruction": "飛車が逃げたにゃ。残った角を取るにゃ！"
+                "move": "4f5f",
+                "instruction": "飛車が逃げたにゃ。残った銀を取るにゃ！"
               }
             ]
           ],
@@ -1488,42 +1425,34 @@
           "difficulty": 2
         },
         {
-          "order": 29,
-          "sfen": "9/3k5/6g2/3p5/6r2/4p3p/9/6P2/9 b L 1",
+          "order": 26,
+          "sfen": "2bp5/8k/2s6/9/9/2P6/9/9/9 b L 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "L*3g",
-              "3e1e",
+              "L*7e",
+              "7c6b",
               {
-                "move": "3g3c",
-                "instruction": "飛車がどいたにゃ。うしろの金を取るにゃ！"
-              }
-            ],
-            [
-              "L*3g",
-              "3e1e",
-              {
-                "move": "3g3c+",
-                "instruction": "飛車がどいたにゃ。うしろの金を取るにゃ！"
+                "move": "7e7a+",
+                "instruction": "銀がどいたにゃ。うしろの角を取るにゃ！"
               }
             ]
           ],
-          "instruction": "持ち駒の香を打って、たてに並んだ飛車と金を串刺しにするにゃ！どこに打てば取られないかな？",
+          "instruction": "持ち駒の香を打って、たてに並んだ銀と角を串刺しにするにゃ！どこに打てば取られないかな？",
           "patternId": "skewer-kyo-trap",
           "difficulty": 3
         },
         {
-          "order": 30,
-          "sfen": "9/9/9/1r7/3b5/9/9/9/9 b G 1",
+          "order": 27,
+          "sfen": "9/9/9/9/7r1/5s3/9/9/9 b G 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "G*7e",
-              "8d1d",
+              "G*3f",
+              "2e1e",
               {
-                "move": "7e6e",
-                "instruction": "飛車が逃げたにゃ。残った角を取るにゃ！"
+                "move": "3f4f",
+                "instruction": "飛車が逃げたにゃ。残った銀を取るにゃ！"
               }
             ]
           ],
@@ -1532,47 +1461,41 @@
           "difficulty": 2
         },
         {
-          "order": 31,
-          "sfen": "3k5/2gnl4/9/4N4/9/9/9/9/9 b R 1",
+          "order": 28,
+          "sfen": "2nk5/2plR4/1S7/4+R4/1P7/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "R*4a"
+              "5b5a"
             ],
             [
-              "R*3a"
-            ],
-            [
-              "R*2a"
-            ],
-            [
-              "R*1a"
+              "5b5a+"
             ]
           ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+          "instruction": "1手で相手の玉を詰ませるにゃ！",
           "patternId": "mate-hi",
           "difficulty": 3
         },
         {
-          "order": 32,
-          "sfen": "k8/BsG6/9/9/1+B7/9/9/9/9 b - 1",
+          "order": 29,
+          "sfen": "kn7/l2P5/B8/9/9/9/9/9/9 b B 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "9b8a+"
+              "B*8b"
             ]
           ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！",
+          "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
           "patternId": "mate-kaku",
           "difficulty": 3
         },
         {
-          "order": 33,
-          "sfen": "1lks5/1nps5/9/4R4/1R7/9/9/9/9 b N 1",
+          "order": 30,
+          "sfen": "2pkp4/3pn4/9/2R1G4/1P7/9/9/9/9 b N 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "N*8c"
+              "N*5c"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -1580,12 +1503,12 @@
           "difficulty": 3
         },
         {
-          "order": 34,
-          "sfen": "2skn4/2npp4/9/3N5/9/9/9/9/9 b N 1",
+          "order": 31,
+          "sfen": "4gkp2/4l1n2/4S4/9/9/9/9/9/9 b N 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "N*7c"
+              "N*3c"
             ]
           ],
           "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
@@ -1593,29 +1516,76 @@
           "difficulty": 3
         },
         {
-          "order": 35,
-          "sfen": "7kl/7p1/9/5S1NB/9/9/9/9/9 b - 1",
+          "order": 32,
+          "sfen": "nks6/1s7/1S7/9/R8/9/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "1d3b+"
+              "9e9b+"
             ]
           ],
-          "instruction": "1手で相手の玉を詰ませるにゃ！角を相手の陣地に入れるとき、成るか成らないか、よく考えるにゃ。",
+          "instruction": "1手で相手の玉を詰ませるにゃ！飛車を相手の陣地に入れるとき、成るか成らないか、よく考えるにゃ。",
           "patternId": "mate-naru",
           "difficulty": 3
         },
         {
-          "order": 36,
-          "sfen": "9/9/4g4/3s5/3S5/2p1n4/9/9/9 b - 1",
+          "order": 33,
+          "sfen": "9/6r2/9/9/6b1n/6sG1/9/9/9 b - 1",
           "playerTurn": "black",
           "moveTree": [
             [
-              "6e5f"
+              "2f3f"
             ]
           ],
           "instruction": "取れる相手の駒が3つあるにゃ。取り返されない駒のうち、いちばん得な駒を取るにゃ！",
           "patternId": "take-best-safe",
+          "difficulty": 3
+        },
+        {
+          "order": 34,
+          "sfen": "9/9/7b1/9/5S3/9/3N2S2/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "3g4f"
+            ],
+            [
+              "3g3f"
+            ]
+          ],
+          "instruction": "相手の角が、銀をねらっているにゃ。銀は逃げても助からないにゃ。ほかの駒でひもを付けて守るにゃ！",
+          "patternId": "defend-himo",
+          "difficulty": 3
+        },
+        {
+          "order": 35,
+          "sfen": "9/9/9/9/9/5r3/9/7g1/9 b S 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "S*3g",
+              "4f1f",
+              {
+                "move": "3g2h",
+                "instruction": "飛車が逃げたにゃ。残った金を取るにゃ！"
+              }
+            ]
+          ],
+          "instruction": "持ち駒の銀を打って、相手の駒2つを一度にねらうにゃ！どこに打てばいいかな？",
+          "patternId": "drop-fork-gin",
+          "difficulty": 3
+        },
+        {
+          "order": 36,
+          "sfen": "9/s8/1g7/6g2/N1R4l1/9/9/9/9 b - 1",
+          "playerTurn": "black",
+          "moveTree": [
+            [
+              "9e8c"
+            ]
+          ],
+          "instruction": "取れる駒が2つあるけど、どちらも取り返されそうにゃ。取って、取り返されても得をする方を選ぶにゃ！",
+          "patternId": "good-trade",
           "difficulty": 3
         }
       ]

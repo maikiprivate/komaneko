@@ -2,7 +2,7 @@
  * 駒塾の飛び級テストの入口
  *
  * - SkipTestEntry: 選んでいる章のバナーの下。飛び級テストの対象の章だけに出す。
- *   受けられる・ハートが足りない・今日はもう受けた・飛び級で開いている、を出し分ける
+ *   受けられる・ハートが足りない・今日はもう受けた、を出し分ける（飛び級で開いた章には出さない）
  * - SkipTestBar: 下のレッスンまでスクロールして入口が見えなくなったら、上に出す細い帯。
  *   今の章の名前と、小さな「飛び級」ボタン（押すと案内のシートを開く）
  * - SkipTestGuide: 経験者（ルールを知っている・対局したことがある）への案内。
@@ -39,16 +39,8 @@ export function SkipTestEntry({ course, rules, hearts, onPress }: EntryProps) {
   const state = skipEntryState(course, hearts, rules)
   if (state === 'unavailable') return null
 
-  if (state === 'unlocked') {
-    return (
-      <View style={[styles.unlocked]} accessible accessibilityLabel={skipEntryText(state, rules)}>
-        <View style={styles.markSmall}>
-          <Text style={styles.markSmallText}>飛</Text>
-        </View>
-        <Text style={styles.unlockedText}>{skipEntryText(state, rules)}</Text>
-      </View>
-    )
-  }
+  // 飛び級で開いた章は、章のバナー（「飛び級で合格」）と下の「次の章へ」で伝える
+  if (state === 'unlocked') return null
 
   const muted = state !== 'ready'
   return (
@@ -199,18 +191,6 @@ const styles = StyleSheet.create({
   side: { alignItems: 'flex-end', gap: 6 },
   cost: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   costText: { fontSize: 13, fontWeight: '900', color: palette.ink },
-  unlocked: {
-    marginHorizontal: spacing.screen,
-    marginTop: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 999,
-    backgroundColor: palette.orangeTint,
-    alignSelf: 'flex-start',
-  },
   markSmall: {
     width: 20,
     height: 20,
@@ -220,7 +200,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   markSmallText: { fontSize: 11, fontWeight: '900', color: palette.white, lineHeight: 14 },
-  unlockedText: { fontSize: 12, fontWeight: '700', color: palette.orangeText },
   bar: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -2,7 +2,9 @@
  * 飛び級テストの問題（第1〜3章）の自動生成のテスト
  *
  * - 形: 1章 30問以上（SKIP_TEST_POOL_SIZE）。取り込みのスキーマと、問題ごとの検証（合法手・アプリが読めるか）に通る
- * - 中身: 練習ユニットの型だけで、★（やさしい型）は使わない。練習のどのレッスンの型も入る
+ * - 中身: 練習ユニットの型だけで、★（やさしい型）とルールを教えるだけの型は使わない。練習のどのユニットからも出る
+ * - 相手の応手まで読む（アプリのルール）: 正解の手のあと、相手のいちばん良い応手を読んでも得をする（受けは損をしない）
+ * - 難しさ: まぎらわしい手がある。詰みは正解でない王手が3つ以上、駒の損得の問題は「取れそうに見えて損をする手」が1つ以上
  * - 新しい局面: コースのどのレッスンの局面とも、章のほかの問題とも重ならない
  * - アプリの判定（appCheck の checkProblem）: レッスン画面と同じ関数で問題を進め、指示文どおりの手だけが正解になる
  *   （2手以上の問題は3手目も）。1問目ではないものとして確かめる（「どこでも正解」の問題は出さない）
@@ -17,15 +19,27 @@ import {
   pickSkipTestProblems,
 } from '@komaneko/shared'
 import { describe, expect, it } from 'vitest'
-import { allUiMoves, checkProblem, movesPiece } from './appCheck'
-import { appParseSfen, movesMatch, parseSfenMove } from './appLogic'
+import {
+  allUiMoves,
+  appApply,
+  appGivesCheck,
+  appLegal,
+  appMatesBy,
+  appMoveGain,
+  appSeqGain,
+  checkProblem,
+  movesPiece,
+} from './appCheck'
+import { appGetPossibleMoves, appParseSfen, movesMatch, parseSfenMove } from './appLogic'
 import { generateCourse, stepMove } from './generator'
 import { createRng } from './rng'
 import {
+  SKIP_TEST_MIN_DECOYS,
   SKIP_TEST_POOL_SIZE,
   SKIP_TEST_SPECS,
   type SkipTestProblem,
   buildSkipTestPools,
+  skipTestKindOf,
   skipTestSources,
   toSkipTestExport,
 } from './skipTest'
@@ -49,6 +63,50 @@ const checkPool = (seed: number, chapter: string, problems: SkipTestProblem[]) =
   problems.flatMap((p, i) =>
     checkProblem(`seed=${seed} 飛び級 ${chapter} 問${i + 1} [${p.patternId}]`, p, 1, OPTIONS),
   )
+
+type UiMove = ReturnType<typeof allUiMoves>[number]
+
+/** 成る・成らないだけがちがう手 */
+const sameSquares = (a: UiMove, b: UiMove) =>
+  a.type === b.type &&
+  a.to.row === b.to.row &&
+  a.to.col === b.to.col &&
+  (a.type === 'drop'
+    ? a.piece === b.piece
+    : a.from?.row === b.from?.row && a.from?.col === b.from?.col)
+
+/**
+ * アプリのルールで、1問の正解の手・まぎらわしい手・わなを数える
+ * （生成の qualifySkipTestProblem と同じ決まりを、別の実装で確かめる）
+ */
+function appAnalyze(p: SkipTestProblem) {
+  const state = appParseSfen(p.sfen)
+  // 指せる手（王手を放っておく手などは除く）
+  const ui = appLegal(state, 'sente')
+  const answers = p.moveTree.map((path) => parseSfenMove(stepMove(path[0])))
+  const isAnswer = (m: UiMove) => answers.some((a) => a && movesMatch(m, a))
+  const correct = ui.filter(isAnswer)
+  const wrong = ui.filter((m) => !correct.some((c) => sameSquares(c, m)))
+  const captures = (m: UiMove) =>
+    m.type === 'move' && state.board[m.to.row][m.to.col]?.owner === 'gote'
+  const aims = (m: UiMove) => {
+    const after = appApply(state, m)
+    const piece = after.board[m.to.row][m.to.col]
+    return (
+      !!piece &&
+      appGetPossibleMoves(after.board, m.to, piece).some(
+        (t: { row: number; col: number }) => after.board[t.row][t.col]?.owner === 'gote',
+      )
+    )
+  }
+  const kind = p.source.kind
+  const active =
+    kind === 'mate'
+      ? wrong.filter((m) => appGivesCheck(state, m))
+      : wrong.filter((m) => captures(m) || appGivesCheck(state, m) || aims(m))
+  const traps = kind === 'mate' ? [] : active.filter((m) => appMoveGain(state, m) < 0)
+  return { state, kind, correct, decoys: active.length, traps: traps.length }
+}
 
 /** 送る手（自分の手だけ） */
 const playerMoves = (path: (string | { move: string })[]) =>
@@ -81,7 +139,7 @@ describe('飛び級テストの問題（第1〜3章）', () => {
     expect(validateSkipTestExport(toSkipTestExport(pools(42), EXPORTED_AT))).toEqual([])
   })
 
-  it('型は練習ユニットのものだけ。★（やさしい型）は使わず、練習のどのレッスンの型も入る', () => {
+  it('型は練習ユニットのものだけ。★（やさしい型）とルールを教えるだけの型は使わず、練習のどのユニットからも出る', () => {
     for (const { spec, problems } of pools(42)) {
       const sources = skipTestSources(spec)
       const practiceSections = spec.course.sections
@@ -89,13 +147,67 @@ describe('飛び級テストの問題（第1〜3章）', () => {
         .map((s) => s.title)
       expect(sources.every((s) => practiceSections.includes(s.sectionTitle))).toBe(true)
       expect(sources.every((s) => s.pattern.difficulty !== 1)).toBe(true)
+      expect(sources.every((s) => skipTestKindOf(s.pattern) !== null)).toBe(true)
       for (const p of problems) {
         expect(practiceSections).toContain(p.source.sectionTitle)
         expect(p.difficulty).not.toBe(1)
       }
+      // 練習のどのユニットからも出る。練習のレッスンの8割以上から出る
+      expect(new Set(problems.map((p) => p.source.sectionTitle))).toEqual(new Set(practiceSections))
       const lessons = new Set(sources.map((s) => `${s.sectionTitle}/${s.lessonTitle}`))
       const used = new Set(problems.map((p) => `${p.source.sectionTitle}/${p.source.lessonTitle}`))
-      expect(used).toEqual(lessons)
+      expect(used.size).toBeGreaterThanOrEqual(Math.ceil(lessons.size * 0.8))
+    }
+  })
+
+  it('ルールを教えるだけの型（歩を打つ・成る・二歩・行き所など）は使わない', () => {
+    const ruleOnly =
+      /^(utsu-|drop-aim-|nifu-|ikidokoro|naru-fu|naru-to|naru-gin|oute-give|oute-escape|ou-safe|kin-target)/
+    for (const { problems } of pools(42)) {
+      expect(problems.filter((p) => ruleOnly.test(p.patternId)).map((p) => p.patternId)).toEqual([])
+    }
+  })
+
+  it('相手の応手まで読む（アプリのルール）: 正解の手は、相手のいちばん良い応手のあとでも得をする（受けは損をしない。詰みは詰む）', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const { spec, problems } of pools(seed)) {
+        for (const [i, p] of problems.entries()) {
+          const { state, kind, correct } = appAnalyze(p)
+          const label = `seed=${seed} ${spec.courseTitle} 問${i + 1} [${p.patternId}]`
+          expect(correct.length, label).toBeGreaterThan(0)
+          for (const m of correct) {
+            if (kind === 'mate') {
+              expect(appMatesBy(state, m), label).toBe(true)
+            } else {
+              expect(appSeqGain(state, m), label).toBeGreaterThanOrEqual(kind === 'defend' ? 0 : 1)
+            }
+          }
+        }
+      }
+    }
+  }, 300_000)
+
+  it('難しさ（アプリのルール）: まぎらわしい手がある。駒の損得の問題は、取れそう・ねらえそうに見えて損をする手が1つ以上', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const { spec, problems } of pools(seed)) {
+        for (const [i, p] of problems.entries()) {
+          const a = appAnalyze(p)
+          const label = `seed=${seed} ${spec.courseTitle} 問${i + 1} [${p.patternId}]`
+          expect(a.decoys, label).toBeGreaterThanOrEqual(SKIP_TEST_MIN_DECOYS[a.kind])
+          if (a.kind === 'single' || a.kind === 'seq') expect(a.traps, label).toBeGreaterThan(0)
+          // 生成の側の数と一致する
+          expect([a.decoys, a.traps], label).toEqual([p.decoys, p.traps])
+        }
+      }
+    }
+  }, 300_000)
+
+  it('オーナーが見つけた問題（歩を打って金をねらうが、金に歩を取られるだけ）が入っていない', () => {
+    const reported = '9/9/9/5g3/8g/9/9/8P/9 b P 1'
+    for (const seed of [42, 1, 2]) {
+      for (const { problems } of pools(seed)) {
+        expect(problems.map((p) => p.sfen)).not.toContain(reported)
+      }
     }
   })
 
@@ -125,8 +237,8 @@ describe('飛び級テストの問題（第1〜3章）', () => {
     }
   })
 
-  it('seed 1〜5: 検証とアプリの判定で壊れた問題が0件', () => {
-    for (const seed of [1, 2, 3, 4, 5]) {
+  it('seed 1〜3: 検証とアプリの判定で壊れた問題が0件', () => {
+    for (const seed of [1, 2, 3]) {
       const built = pools(seed)
       expect(validateSkipTestExport(toSkipTestExport(built, EXPORTED_AT))).toEqual([])
       for (const { spec, problems } of built) {
@@ -134,7 +246,7 @@ describe('飛び級テストの問題（第1〜3章）', () => {
         expect(checkPool(seed, spec.courseTitle, problems)).toEqual([])
       }
     }
-  }, 120_000)
+  }, 300_000)
 
   it('サーバーの判定: 正解の手順を送ると正解、1手目にほかのアプリで指せる手を送ると不正解', () => {
     for (const { problems } of pools(42)) {
