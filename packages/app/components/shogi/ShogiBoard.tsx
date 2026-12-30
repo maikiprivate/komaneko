@@ -2,12 +2,19 @@
  * 将棋盤コンポーネント
  */
 
+import { memo, useCallback, useRef } from 'react'
 import { StyleSheet, View, TouchableOpacity } from 'react-native'
 import { Text } from '@/components/ui/Text'
 
 import { Raised } from '@/components/ui/Raised'
 import Colors from '@/constants/Colors'
-import type { Board, Perspective, Position } from '../../lib/shogi/types'
+import {
+  type CellHighlight,
+  type MoveHighlight,
+  getCellHighlight,
+  toOriginalCoord,
+} from '../../lib/shogi/boardCells'
+import type { Board, Perspective, PieceType, Position } from '../../lib/shogi/types'
 import {
   transformBoardForPerspective,
   getFileLabels,
@@ -22,18 +29,6 @@ const BOARD_COLORS = Colors.light.shogi
 const FRAME_RADIUS = 14
 const FRAME_STEP = 5
 
-/** 最後に指された手（ハイライト用） */
-interface LastMoveHighlight {
-  from?: Position
-  to: Position
-}
-
-/** ヒントのハイライト情報 */
-interface HintHighlight {
-  from?: Position
-  to: Position
-}
-
 interface ShogiBoardProps {
   board: Board
   perspective: Perspective
@@ -45,9 +40,9 @@ interface ShogiBoardProps {
   /** 移動可能なマス一覧（元の盤面座標） */
   possibleMoves?: Position[]
   /** 最後に指された手（ハイライト用） */
-  lastMove?: LastMoveHighlight | null
+  lastMove?: MoveHighlight | null
   /** ヒントのハイライト */
-  hintHighlight?: HintHighlight | null
+  hintHighlight?: MoveHighlight | null
 }
 
 // 星の位置（罫線の交点）
@@ -73,13 +68,63 @@ function hasStarAtBottomRight(row: number, col: number, perspective: Perspective
   return positions.some((pos) => pos.row === row && pos.col === col)
 }
 
+interface BoardCellProps extends CellHighlight {
+  displayRow: number
+  displayCol: number
+  cellSize: number
+  pieceType?: PieceType
+  isOpponent: boolean
+  star: boolean
+  /** 表示の座標で呼ぶ（盤全体で同じ関数） */
+  onPress: (displayRow: number, displayCol: number) => void
+}
+
+/**
+ * 盤の1マス。props はすべて値なので、表示が変わったマスだけ描き直す
+ * （1手指すたびに81マスと駒を全部描き直さない）
+ */
+const BoardCell = memo(function BoardCell({
+  displayRow,
+  displayCol,
+  cellSize,
+  pieceType,
+  isOpponent,
+  star,
+  selected,
+  possible,
+  lastFrom,
+  lastTo,
+  hint,
+  onPress,
+}: BoardCellProps) {
+  return (
+    <TouchableOpacity
+      style={[
+        styles.cell,
+        { width: cellSize, height: cellSize },
+        lastFrom && styles.lastMoveFromCell,
+        lastTo && styles.lastMoveToCell,
+        hint && styles.hintCell,
+        selected && styles.selectedCell,
+        possible && styles.possibleCell,
+      ]}
+      onPress={() => onPress(displayRow, displayCol)}
+      activeOpacity={0.7}
+    >
+      {possible && !pieceType && <View style={styles.possibleDot} />}
+      {pieceType && <Piece type={pieceType} isOpponent={isOpponent} size={cellSize - 4} />}
+      {star && <View style={styles.star} />}
+    </TouchableOpacity>
+  )
+})
+
 export function ShogiBoard({
   board,
   perspective,
   cellSize = 36,
   onCellPress,
   selectedPosition,
-  possibleMoves = [],
+  possibleMoves,
   lastMove,
   hintHighlight,
 }: ShogiBoardProps) {
@@ -87,54 +132,18 @@ export function ShogiBoard({
   const transformedBoard = transformBoardForPerspective(board, perspective)
   const fileLabels = getFileLabels(perspective)
   const rankLabels = getRankLabels(perspective)
+  const highlights = { selectedPosition, possibleMoves, lastMove, hintHighlight }
 
-  // 表示座標から元の盤面座標に変換
-  const toOriginalCoord = (displayRow: number, displayCol: number): { row: number; col: number } => {
-    if (perspective === 'gote') {
-      return { row: 8 - displayRow, col: 8 - displayCol }
-    }
-    return { row: displayRow, col: displayCol }
-  }
-
-  // 元の盤面座標が選択中かどうか
-  const isSelected = (displayRow: number, displayCol: number): boolean => {
-    if (!selectedPosition) return false
-    const orig = toOriginalCoord(displayRow, displayCol)
-    return orig.row === selectedPosition.row && orig.col === selectedPosition.col
-  }
-
-  // 元の盤面座標が移動可能かどうか
-  const isPossibleMove = (displayRow: number, displayCol: number): boolean => {
-    const orig = toOriginalCoord(displayRow, displayCol)
-    return possibleMoves.some((p) => p.row === orig.row && p.col === orig.col)
-  }
-
-  // 最後に指された手のハイライト（移動元）
-  const isLastMoveFrom = (displayRow: number, displayCol: number): boolean => {
-    if (!lastMove?.from) return false
-    const orig = toOriginalCoord(displayRow, displayCol)
-    return orig.row === lastMove.from.row && orig.col === lastMove.from.col
-  }
-
-  // 最後に指された手のハイライト（移動先）
-  const isLastMoveTo = (displayRow: number, displayCol: number): boolean => {
-    if (!lastMove) return false
-    const orig = toOriginalCoord(displayRow, displayCol)
-    return orig.row === lastMove.to.row && orig.col === lastMove.to.col
-  }
-
-  // ヒントのハイライト（動かす駒）
-  const isHint = (displayRow: number, displayCol: number): boolean => {
-    if (!hintHighlight?.from) return false
-    const orig = toOriginalCoord(displayRow, displayCol)
-    return orig.row === hintHighlight.from.row && orig.col === hintHighlight.from.col
-  }
-
-  const handleCellPress = (displayRow: number, displayCol: number) => {
-    if (!onCellPress) return
-    const orig = toOriginalCoord(displayRow, displayCol)
-    onCellPress(orig.row, orig.col)
-  }
+  // マスに渡す関数は描き直しても同じものにして、マスの memo を効かせる。
+  // 呼ばれたときに最新の onCellPress と perspective を使う
+  const latest = useRef({ onCellPress, perspective })
+  latest.current = { onCellPress, perspective }
+  const handleCellPress = useCallback((displayRow: number, displayCol: number) => {
+    const { onCellPress: press, perspective: p } = latest.current
+    if (!press) return
+    const orig = toOriginalCoord(displayRow, displayCol, p)
+    press(orig.row, orig.col)
+  }, [])
 
   return (
     <Raised
@@ -156,42 +165,19 @@ export function ShogiBoard({
       {/* 盤面 + 段の番号 */}
       {transformedBoard.map((row, rowIndex) => (
         <View key={rowIndex} style={styles.row}>
-          {row.map((piece, colIndex) => {
-            const selected = isSelected(rowIndex, colIndex)
-            const possible = isPossibleMove(rowIndex, colIndex)
-            const lastFrom = isLastMoveFrom(rowIndex, colIndex)
-            const lastTo = isLastMoveTo(rowIndex, colIndex)
-            const hint = isHint(rowIndex, colIndex)
-
-            return (
-              <TouchableOpacity
-                key={`${rowIndex}-${colIndex}`}
-                style={[
-                  styles.cell,
-                  { width: cellSize, height: cellSize },
-                  lastFrom && styles.lastMoveFromCell,
-                  lastTo && styles.lastMoveToCell,
-                  hint && styles.hintCell,
-                  selected && styles.selectedCell,
-                  possible && styles.possibleCell,
-                ]}
-                onPress={() => handleCellPress(rowIndex, colIndex)}
-                activeOpacity={0.7}
-              >
-                {possible && !piece && <View style={styles.possibleDot} />}
-                {piece && (
-                  <Piece
-                    type={piece.type}
-                    isOpponent={piece.owner !== perspective}
-                    size={cellSize - 4}
-                  />
-                )}
-                {hasStarAtBottomRight(rowIndex, colIndex, perspective) && (
-                  <View style={styles.star} />
-                )}
-              </TouchableOpacity>
-            )
-          })}
+          {row.map((piece, colIndex) => (
+            <BoardCell
+              key={`${rowIndex}-${colIndex}`}
+              displayRow={rowIndex}
+              displayCol={colIndex}
+              cellSize={cellSize}
+              pieceType={piece?.type}
+              isOpponent={!!piece && piece.owner !== perspective}
+              star={hasStarAtBottomRight(rowIndex, colIndex, perspective)}
+              onPress={handleCellPress}
+              {...getCellHighlight(rowIndex, colIndex, perspective, highlights)}
+            />
+          ))}
           {/* 段の番号（右側） */}
           <Text style={[styles.label, styles.rankLabel, { width: labelSize, height: cellSize, lineHeight: cellSize }]}>
             {rankLabels[rowIndex]}

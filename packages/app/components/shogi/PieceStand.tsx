@@ -6,6 +6,7 @@
  */
 
 import { Text } from '@/components/ui/Text'
+import { memo } from 'react'
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
 
 import Colors from '@/constants/Colors'
@@ -35,7 +36,8 @@ export function getPieceStandHeight(pieceSize: number): number {
   return pieceSize + PIECE_STAND_PADDING
 }
 
-export function PieceStand({
+/** 持ち駒や選択が変わらなければ描き直さない（盤だけ変わる手が多いため） */
+export const PieceStand = memo(function PieceStand({
   pieces,
   isOpponent = false,
   pieceSize = 32,
@@ -104,7 +106,7 @@ export function PieceStand({
       </ScrollView>
     </View>
   )
-}
+})
 
 const styles = StyleSheet.create({
   container: {
