@@ -248,7 +248,12 @@ const SON_WO_SHINAI_SUMMARIES: Record<number, UnitSummary> = {
   0: {
     headline: '取る前に、取られたあとまで数える',
     items: [
-      { icon: 'star', title: '点数の目安', text: '目安は飛車10・角8・金6・銀5・桂4・香3・歩1', lesson: 0 },
+      {
+        icon: 'star',
+        title: '点数の目安',
+        text: '目安は飛車10・角8・金6・銀5・桂4・香3・歩1',
+        lesson: 0,
+      },
       {
         icon: 'check',
         title: '全部たしてくらべる',
