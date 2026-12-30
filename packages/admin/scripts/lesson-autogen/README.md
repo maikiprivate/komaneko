@@ -32,4 +32,4 @@ export const course: CourseSpec = withReviewLessons(baseCourse, {
 - 指す問題は元と同じ型で局面を作り直し、コースのほかの問題と同じ局面は出しません。クイズはそのまま使います
 - おさらいは、ほかのレッスンをすべて作ってから作るので、足してもほかのレッスンの問題は変わりません
 
-決まりとデータの形: [docs/designs/lesson-review.md](../../../../docs/designs/lesson-review.md)。例: `patterns/komaRules.ts`（第1章）と、`komaRules.test.ts` の「おさらい（復習）レッスン」のテスト。
+決まりとデータの形: [docs/designs/lesson-review.md](../../../../docs/designs/lesson-review.md)。例: `patterns/komaRules.ts`（第1章）・`patterns/sonWoShinai.ts`（第3章）と、`komaRules.test.ts`・`sonWoShinai.test.ts` の「おさらい（復習）レッスン」のテスト。

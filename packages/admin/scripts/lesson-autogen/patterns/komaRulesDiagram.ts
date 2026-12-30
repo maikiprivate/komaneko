@@ -199,6 +199,40 @@ export type LectureFact =
   | { kind: 'rank'; rank: number }
   /** 持ち駒の歩を to に打てて、王手になるが詰まない（打ち歩詰めではない）。クイズなら答えが「打てる」で始まる */
   | { kind: 'drop-check'; to: string }
+  // ---- ここから第3章「損をしない」（sonWoShinaiLecture.ts）で使う ----
+  /** 図解の棒が駒の点数（アプリの駒の価値 × 10）と同じ。棒の名前は駒の名前 */
+  | { kind: 'value-chart' }
+  /** 「どれが高い（安い）？」: 選択肢 i は駒 pieces[i]。答えの駒だけが、いちばん高い（安い） */
+  | { kind: 'value-choice'; pieces: PieceType[]; pick: 'max' | 'min' }
+  /** 「どうなった？」: 自分の駒 gave を取られて、相手の駒 got を取った。答えが「得をした・損をした・損得なし」の正しいもの */
+  | { kind: 'trade'; gave: PieceType[]; got: PieceType[] }
+  /** 図の局面で、自分の手 move の駒の損得（取った駒 − 取り合いで取られる駒）が gain。矢印がある */
+  | { kind: 'gain'; move: string; gain: number }
+  /** 「取るとどうなる？」: 手 move の駒の損得の向きが、答え（得をする・損をする・損得なし）と同じ。矢印がある */
+  | { kind: 'capture-result'; move: string }
+  /**
+   * 「どの手？」: 選択肢 i は手 moves[i]（指せる手）。
+   * best: 答えの手だけ駒の損得がいちばん大きい / safe: 答えの手だけ、指したあと相手に取り合いで得をされない（損得が 0 以上）
+   */
+  | { kind: 'gain-choice'; moves: string[]; mode: 'best' | 'safe' }
+  /** 「どの駒？」: 選択肢 i は自分の駒 squares[i]。want が himo なら答えだけひもが付いている、uki なら答えだけ浮き駒 */
+  | { kind: 'himo-choice'; squares: string[]; want: 'himo' | 'uki' }
+  /** 「どの駒？」: 選択肢 i は自分の駒 squares[i]。答えの駒だけ、相手の番なら取られて損をする（タダで取られる） */
+  | { kind: 'hanging-choice'; squares: string[] }
+  /** 図の局面で、相手の番なら取られて損をする自分の駒が、ちょうど squares（濃く光らせる） */
+  | { kind: 'hanging'; squares: string[] }
+  /** 図の局面で、自分の駒 square にひもを付けている自分の駒が、ちょうど by（square を濃く、by を淡く光らせる） */
+  | { kind: 'himo'; square: string; by: string[] }
+  /** 図の局面で、自分の駒がどれか取られて損をする。手 move を指すと、相手は取り合いで得をできない。矢印がある */
+  | { kind: 'safe-move'; move: string }
+  /** 手 move のあと、動かした（打った）駒が、ちょうど targets の相手の駒をねらう（2つ以上）。その駒は取られて損をしない */
+  | { kind: 'fork'; move: string; targets: string[] }
+  /** 「どこ？」: 選択肢 i は手 moves[i]。答えの手だけ、両取り（相手の駒を2つ以上ねらう）で、取られて損をしない */
+  | { kind: 'fork-choice'; moves: string[] }
+  /** 手 move のあと、動かした駒が front の相手の駒をねらい、front がどくと、うしろの back をねらう（串刺し） */
+  | { kind: 'skewer'; move: string; front: string; back: string }
+  /** 「どこ？」: 選択肢 i は手 moves[i]。答えの手だけ串刺しになり、取られて損をしない */
+  | { kind: 'skewer-choice'; moves: string[] }
 
 /** 王手のかわし方（逃げる・取る・合駒） */
 export type Evasion = 'nige' | 'toru' | 'aigoma'

@@ -20,6 +20,8 @@
  *   <out>/koma-rules-course.md   … 中身の一覧（ユニット・レッスン・ステップ数・座学の文章・盤面図）
  *   <out>/oute-tsumi-course.json … コース「王手と詰み」（入門 第2章。5ユニット・25レッスン。説明・クイズ・指す問題を混ぜる）
  *   <out>/oute-tsumi-course.md
+ *   <out>/son-wo-shinai-course.json … コース「損をしない」（入門 第3章。5ユニット・25レッスン＋おさらい3つ）
+ *   <out>/son-wo-shinai-course.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -32,6 +34,7 @@ import { kinLesson } from './patterns/kin'
 import { komaRulesCourse } from './patterns/komaRules'
 import { minimumCourse } from './patterns/minimum'
 import { outeTsumiCourse } from './patterns/outeTsumi'
+import { sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { winningCourse } from './patterns/winning'
 import { renderCourseReport, renderMixedCourseReport, renderReport } from './report'
 import { createRng } from './rng'
@@ -61,6 +64,7 @@ const winning = generateCourse(winningCourse, createRng(seed), EXPORTED_AT)
 const castle = generateCourse(castleCourse, createRng(seed), EXPORTED_AT)
 const komaRules = generateCourse(komaRulesCourse, createRng(seed), EXPORTED_AT)
 const outeTsumi = generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT)
+const sonWoShinai = generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_AT)
 
 const errors = [
   ...validateExport(data),
@@ -70,6 +74,7 @@ const errors = [
   ...validateExport(castle.data, castleCourse),
   ...validateExport(komaRules.data, komaRulesCourse),
   ...validateExport(outeTsumi.data, outeTsumiCourse),
+  ...validateExport(sonWoShinai.data, sonWoShinaiCourse),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')
@@ -118,6 +123,14 @@ writeFileSync(
   join(outDir, 'oute-tsumi-course.md'),
   renderMixedCourseReport(outeTsumiCourse, outeTsumi.lessons, seed),
 )
+writeFileSync(
+  join(outDir, 'son-wo-shinai-course.json'),
+  `${JSON.stringify(sonWoShinai.data, null, 2)}\n`,
+)
+writeFileSync(
+  join(outDir, 'son-wo-shinai-course.md'),
+  renderMixedCourseReport(sonWoShinaiCourse, sonWoShinai.lessons, seed),
+)
 
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {
@@ -132,6 +145,7 @@ for (const lesson of [
   ...castle.lessons,
   ...komaRules.lessons,
   ...outeTsumi.lessons,
+  ...sonWoShinai.lessons,
 ]) {
   for (const [i, p] of lesson.problems.entries()) {
     console.log(
