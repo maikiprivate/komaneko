@@ -383,6 +383,45 @@ export const BY_META: Record<
       m.promote === true && (piece === 'hi' || piece === 'kaku') && appMoveGain(c.state, m) >= 0
     )
   },
+  // ---- 中盤の考え方（第5章。patterns/chubanPatterns.ts）。距離は縦・横の差の大きいほう ----
+  // 遊び駒を働かせる: 戦いから遠い自分の駒が idle の1枚だけのとき、idle を取らずに動かして戦いに近づき、相手が取り合いで得をできない
+  activate: (m, c, meta) => {
+    const battle = meta.battle as Position
+    const idle = meta.idle as Position
+    const dist = (p: Position) =>
+      Math.max(Math.abs(p.row - battle.row), Math.abs(p.col - battle.col))
+    const far = ownSquares(c.state).filter((p) => dist(p) >= 4)
+    if (far.length !== 1 || !samePos(far[0], idle)) return false
+    if (captures(m, c) || !m.from || !samePos(m.from, idle) || dist(m.to) >= dist(idle))
+      return false
+    return appExchange(appApply(c.state, m), 'gote') === 0
+  },
+  // 大駒の筋を通す: 飛車・角がいま敵陣に利いていないとき、ほかの駒を取らずに動かして敵陣に利くようにし、相手が取り合いで得をできない
+  'open-line': (m, c, meta) => {
+    const major = meta.major as Position
+    const piece = c.state.board[major.row][major.col]?.type
+    if (piece !== 'hi' && piece !== 'kaku') return false
+    if (appReachesCamp(c.state, major)) return false
+    if (captures(m, c) || (m.from && samePos(m.from, major))) return false
+    const next = appApply(c.state, m)
+    return appReachesCamp(next, major) && appExchange(next, 'gote') === 0
+  },
+}
+
+/** 先手の駒（盤上）のマス */
+function ownSquares(state: BoardState): Position[] {
+  const out: Position[] = []
+  for (let row = 0; row < 9; row++)
+    for (let col = 0; col < 9; col++)
+      if (state.board[row][col]?.owner === 'sente') out.push({ row, col })
+  return out
+}
+
+/** at の駒が、敵陣（一〜三段目）のどこかに動ける（利いている）か */
+export function appReachesCamp(state: BoardState, at: Position): boolean {
+  const piece = state.board[at.row][at.col]
+  if (!piece) return false
+  return appGetPossibleMoves(state.board, at, piece).some((p: Position) => p.row <= 2)
 }
 
 /** from の駒が target のマスに利いているか（target の駒の持ち主によらない） */
