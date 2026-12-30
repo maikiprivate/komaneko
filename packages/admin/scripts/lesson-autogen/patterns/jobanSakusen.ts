@@ -1,9 +1,11 @@
 /**
- * コース「序盤と作戦」（駒塾 入門 第4章。docs/content-plan/content-plan.md の新20〜23）
+ * コース「序盤と作戦」（駒塾 入門 第4章。docs/content-plan/content-plan.md の新20〜24）
  *
  * 章を1つのコース、ユニットをセクション、レッスンをレッスンにする。
- * 4ユニット（解説3・練習1）。解説ユニットは座学（考え方・狙い・駒組みの手順。patterns/jobanLecture.ts）を中心に、
- * 説明・クイズ・指す問題を混ぜる。練習ユニット（新23）は指す問題だけ。
+ * 5ユニット（解説4・練習1）。解説ユニットは座学（考え方・狙い・駒組みの手順。patterns/jobanLecture.ts・patterns/kangaeLecture.ts）を中心に、
+ * 説明・クイズ・指す問題を混ぜる。練習ユニット（新24）は指す問題だけ。
+ * 攻めと守りの考え方（新22）は、具体的な戦法（棒銀・第6章）の前に置く（オーナーの指示）。指す問題は駒を置いただけの局面で、
+ * 指針だけで正解が決まる（patterns/kangaePatterns.ts）。棒銀では、その指針を「数の攻めにゃ」のように一言ずつ振り返る。
  *
  * 講師役の意見（docs/content-plan/teacher-feedback.md）から:
  *   - 玉を囲う理由（居玉が怖いこと、玉飛接近すべからず）を、囲いより先に教える
@@ -30,6 +32,8 @@ import {
   ouAwayFuribisha,
   ouAwayIbisha,
 } from './jobanPatterns'
+import * as K from './kangaeLecture'
+import { addAttacker, addDefender, kazuCapture, pawnBreak, safePromote } from './kangaePatterns'
 import { level } from './rule'
 
 const easy = (p: Pattern) => level(p, 1)
@@ -39,7 +43,7 @@ const hard = (p: Pattern) => level(p, 3)
 const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
 
 /** ユニットの種類（sections と同じ順。L = 解説、P = 練習） */
-export const JOBAN_SAKUSEN_UNITS: UnitKind[] = ['L', 'L', 'L', 'P']
+export const JOBAN_SAKUSEN_UNITS: UnitKind[] = ['L', 'L', 'L', 'L', 'P']
 
 export const jobanSakusenBaseCourse: CourseSpec = balanceAnswers({
   // 入門の第4章なので order 4（第3章「損をしない」の次）。
@@ -117,6 +121,47 @@ export const jobanSakusenBaseCourse: CourseSpec = balanceAnswers({
       ],
     },
     {
+      // 具体的な戦法（棒銀・第6章の戦法）の前に、攻めと守りの指針を学ぶ。指す問題は駒を置いただけの局面で、指針だけで正解が決まる
+      title: '攻めと守りの考え方',
+      lessons: [
+        lesson('攻める駒と攻めのゴール', [
+          ...K.semeMamoriPieces,
+          ...K.semeGoal,
+          easy(safePromote),
+          mid(safePromote),
+          hard(safePromote),
+        ]),
+        lesson('数の攻め', [
+          ...K.kazuNoSeme,
+          ...K.onajiKazu,
+          easy(kazuCapture),
+          mid(kazuCapture),
+          hard(kazuCapture),
+        ]),
+        lesson('うすい所に攻めを足す', [
+          ...K.usuiTokoro,
+          ...K.semeWoTasu,
+          easy(addAttacker),
+          mid(addAttacker),
+          hard(addAttacker),
+        ]),
+        lesson('歩で突破口を作る', [
+          ...K.fuDeToppa,
+          ...K.fuNoMae,
+          easy(pawnBreak),
+          mid(pawnBreak),
+          hard(pawnBreak),
+        ]),
+        lesson('守りの考え方', [
+          ...K.mamoriWoTasu,
+          ...K.gyokuNoMamori,
+          easy(addDefender),
+          mid(addDefender),
+          hard(addDefender),
+        ]),
+      ],
+    },
+    {
       title: '棒銀',
       lessons: [
         lesson('棒銀ってなに？', [...L.boginIntro, ...L.boginPawn, easy(bogin(0)), mid(bogin(1))]),
@@ -177,6 +222,14 @@ export const jobanSakusenBaseCourse: CourseSpec = balanceAnswers({
           hard(buildCastle('fune', 3)),
           hard(bogin(9)),
         ]),
+        lesson('練習: 攻めと守り', [
+          mid(kazuCapture),
+          mid(addAttacker),
+          mid(pawnBreak),
+          mid(addDefender),
+          hard(safePromote),
+          hard(kazuCapture),
+        ]),
         lesson('練習: 次の一手のまとめ', [
           mid(kakumichi),
           mid(ouAwayFuribisha),
@@ -234,6 +287,26 @@ const JOBAN_SAKUSEN_SUMMARIES: Record<number, UnitSummary> = {
     ],
   },
   2: {
+    headline: '数で勝つ所を攻め、攻められた所は守りを足す',
+    items: [
+      {
+        icon: 'bolt',
+        title: '数の攻め',
+        text: '利いている駒を数え、攻めが多ければ突破できる',
+        lesson: 1,
+      },
+      {
+        icon: 'check',
+        title: 'うすい所をねらう',
+        text: '守りが少ない所に、攻めの駒を足す',
+        lesson: 2,
+      },
+      { icon: 'star', title: '攻めのゴール', text: '大駒を成りこむか、駒得をする', lesson: 0 },
+      { icon: 'shield', title: '守りの駒を足す', text: '取られても取り返せる形にする', lesson: 4 },
+      { icon: 'clock', title: '歩で突破口', text: '取り返せる所で、歩をぶつける', lesson: 3 },
+    ],
+  },
+  3: {
     headline: '銀と飛車で２筋を破り、龍を作る',
     items: [
       { icon: 'bolt', title: '銀の通り道', text: '３八→２七→２六→１五と進める', lesson: 1 },
@@ -249,7 +322,8 @@ export const jobanSakusenCourse: CourseSpec = withReviewLessons(jobanSakusenBase
   titles: {
     0: 'ここまでのおさらい',
     1: 'おさらい: 序盤と囲い',
-    2: 'おさらい: 囲いと棒銀',
+    2: 'おさらい: 囲いと考え方',
+    3: 'おさらい: 考え方と棒銀',
   },
   summaries: JOBAN_SAKUSEN_SUMMARIES,
 })

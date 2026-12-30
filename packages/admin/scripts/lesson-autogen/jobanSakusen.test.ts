@@ -11,7 +11,9 @@
  * - 囲いを組む問題: castleCheck.ts の checkBuild（残りの手数で囲いが完成する手だけが正解・相手の手・途中の局面）
  * - 座学: 中身の検査、駒猫の口調、盤の図の「事実」（手順・棋譜・角道・飛車先・玉と飛車・囲いの形・利いている駒の数・王手）を、
  *   生成とは別にアプリ側のルール（app/lib/shogi）で確かめ直す
- * - コースの形: 4ユニット、1ユニット5〜6レッスン、1レッスン5〜10ステップ、練習ユニットは指す問題だけ、
+ * - 攻めと守りの考え方: 指す問題の正解が、利いている駒の数の比べ方（アプリの駒の動きで数え直す）と駒の損得で決めた手とちょうど一致し、
+ *   正解の手で駒を損しない（appCheck の BY_META の kazu-capture・add-attacker・pawn-break・add-defender・safe-promote）
+ * - コースの形: 5ユニット、1ユニット5〜6レッスン、1レッスン5〜10ステップ、練習ユニットは指す問題だけ、
  *   指す問題のないレッスンはハートを使わない
  * - おさらい（復習）レッスン: 解説ユニットの3レッスン目のあと、ハートを使わない、要点スライド＋問題8問
  */
@@ -22,8 +24,16 @@ import { isSquareInRange, lessonUsesHearts, validateLessonStepContent } from '@k
 import { describe, expect, it } from 'vitest'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
-import type { BoardState } from '../../src/lib/shogi/types'
-import { appLegal, appMoveGain, checkProblem, pieceOf, toAppProblem } from './appCheck'
+import type { BoardState, Position } from '../../src/lib/shogi/types'
+import {
+  appApply,
+  appAttackers,
+  appLegal,
+  appMoveGain,
+  checkProblem,
+  pieceOf,
+  toAppProblem,
+} from './appCheck'
 import { appGetPossibleMoves, appIsCheck, appParseSfen, movesMatch } from './appLogic'
 import { checkBuild, isBuild, senteKing } from './castleCheck'
 import {
@@ -73,6 +83,7 @@ const NOT_KOMANEKO = /ねこ|ネコ|(?<!駒)猫/
 const UNITS: [string, 'L' | 'P'][] = [
   ['序盤の基本と玉を囲う理由', 'L'],
   ['美濃囲いと舟囲い', 'L'],
+  ['攻めと守りの考え方', 'L'],
   ['棒銀', 'L'],
   ['練習: 序盤の次の一手', 'P'],
 ]
@@ -81,6 +92,7 @@ const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.secti
 const metaOf = (p: GeneratedProblem) => p.meta as { kind?: string } | undefined
 const isOpening = (p: GeneratedProblem) => metaOf(p)?.kind === 'opening'
 const isBogin = (p: GeneratedProblem) => p.patternId.startsWith('joban-bogin-')
+const isKangae = (p: GeneratedProblem) => p.patternId.startsWith('kangae-')
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
 
 const checkOne = (label: string, p: GeneratedProblem, i: number) =>
@@ -128,7 +140,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     expect(generated(42).data).toEqual(committed)
   })
 
-  it('コースの形: order 4・draft、4ユニット（練習は新23）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {
+  it('コースの形: order 4・draft、5ユニット（練習は新24）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -149,9 +161,9 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    // 20レッスン ＋ おさらい3つ（解説ユニット3つに1つずつ）
-    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(20)
-    expect(lessons).toHaveLength(23)
+    // 26レッスン ＋ おさらい4つ（解説ユニット4つに1つずつ）
+    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(26)
+    expect(lessons).toHaveLength(30)
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
       if (kind === 'P') {
@@ -189,7 +201,8 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       'ここまでのおさらい',
       'おさらい: 序盤と囲い',
       '矢倉と穴熊（紹介）',
-      'おさらい: 囲いと棒銀',
+      'おさらい: 囲いと考え方',
+      'おさらい: 考え方と棒銀',
     ])
   })
 
@@ -209,7 +222,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
   })
 
   it('座学を中心にする: 解説ユニットでは、説明とクイズが指す問題より多い', () => {
-    for (const u of [0, 1, 2]) {
+    for (const u of [0, 1, 2, 3]) {
       const ls = generated(42).lessons.filter((l) => unitIndex(l) === u && l.kind !== 'review')
       const lecture = ls.reduce((n, l) => n + l.lecture.length, 0)
       const moves = ls.reduce((n, l) => n + l.problems.length, 0)
@@ -237,13 +250,18 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     }
   })
 
-  it('並び: 序盤の基本 → 囲い → 棒銀 の順に教える。組む囲いは美濃と舟だけ（矢倉・穴熊は紹介だけ）', () => {
+  it('並び: 序盤の基本 → 囲い → 攻めと守りの考え方 → 棒銀 の順に教える。組む囲いは美濃と舟だけ（矢倉・穴熊は紹介だけ）', () => {
     const lessons = generated(42).lessons.filter((l) => l.kind !== 'review')
     const first = (f: (p: GeneratedProblem) => boolean) =>
       lessons.findIndex((l) => l.problems.some(f))
     expect(first(isOpening)).toBeLessThan(first(isBuild))
-    expect(first(isBuild)).toBeLessThan(first(isBogin))
-    for (const l of lessons.filter((x) => unitIndex(x) < 2)) {
+    expect(first(isBuild)).toBeLessThan(first(isKangae))
+    expect(first(isKangae)).toBeLessThan(first(isBogin))
+    // 考え方のユニットの指す問題は、考え方の型だけ（棒銀などの形を使わない）
+    for (const l of lessons.filter((x) => unitIndex(x) === 2)) {
+      expect(l.problems.every(isKangae), l.lessonTitle).toBe(true)
+    }
+    for (const l of lessons.filter((x) => unitIndex(x) < 3)) {
       expect(l.problems.some(isBogin), l.lessonTitle).toBe(false)
     }
     const castles = new Set(
@@ -334,6 +352,80 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
         }
       }
     }
+  })
+
+  it('攻めと守りの考え方: 正解は合法手で、利いている駒の数の比べ方どおりで、駒を損しない（アプリのルールで数え直す）', () => {
+    let n = 0
+    const kinds = new Set<string>()
+    for (const seed of [42, 1, 2, 3, 4, 5]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter(isKangae)) {
+          n++
+          const label = `seed=${seed} ${l.lessonTitle} ${p.sfen}`
+          const meta = p.meta as { kind: string; square?: Position }
+          kinds.add(meta.kind)
+          const state = appParseSfen(p.sfen)
+          const legal = appLegal(state, 'sente')
+          const count = (s: BoardState, at: Position) =>
+            [appAttackers(s, at, 'sente'), appAttackers(s, at, 'gote')] as const
+          // 間違える手がある
+          expect(legal.length, label).toBeGreaterThan(answersOf(p).length + 1)
+          for (const mv of answersOf(p)) {
+            const m = parseMove(mv)
+            expect(
+              legal.some((x) => movesMatch(x, m)),
+              `${label}: ${mv} が指せない`,
+            ).toBe(true)
+            expect(appMoveGain(state, m), `${label}: ${mv} で駒を損する`).toBeGreaterThanOrEqual(0)
+            const next = appApply(state, m)
+            if (meta.kind === 'kazu-capture') {
+              // 攻め2枚・守り1枚の歩を取って、歩1枚の得
+              expect(count(state, m.to), label).toEqual([2, 1])
+              expect(appMoveGain(state, m), label).toBe(1)
+            } else if (meta.kind === 'add-attacker' && meta.square) {
+              expect(count(state, meta.square), label).toEqual([1, 1])
+              expect(count(next, meta.square), label).toEqual([2, 1])
+            } else if (meta.kind === 'pawn-break') {
+              expect(pieceOf(state, m), label).toBe('fu')
+              const [mine, theirs] = count(next, m.to)
+              expect(mine, label).toBeGreaterThanOrEqual(theirs)
+            } else if (meta.kind === 'add-defender' && meta.square) {
+              expect(count(state, meta.square), label).toEqual([0, 1])
+              const [mine, theirs] = count(next, meta.square)
+              expect(mine, label).toBeGreaterThanOrEqual(Math.max(1, theirs))
+            } else if (meta.kind === 'safe-promote') {
+              expect(m.promote, label).toBe(true)
+              expect(['hi', 'kaku']).toContain(pieceOf(state, m))
+            } else throw new Error(`${label}: 確かめ方のない meta ${meta.kind}`)
+          }
+          // わな: 数で負ける取り・歩のぶつけ・成りは損をする
+          if (meta.kind !== 'add-attacker' && meta.kind !== 'add-defender') {
+            const traps = legal.filter((m) => {
+              if (meta.kind === 'kazu-capture')
+                return state.board[m.to.row][m.to.col]?.owner === 'gote'
+              if (meta.kind === 'safe-promote') return m.promote === true
+              return (
+                pieceOf(state, m) === 'fu' &&
+                state.board[m.to.row - 1]?.[m.to.col]?.owner === 'gote'
+              )
+            })
+            const wrong = traps.filter(
+              (m) => !answersOf(p).some((a) => movesMatch(parseMove(a), m)),
+            )
+            expect(wrong.length, `${label}: わながない`).toBeGreaterThan(0)
+            for (const m of wrong) expect(appMoveGain(state, m), label).toBeLessThan(0)
+          }
+        }
+      }
+    }
+    expect([...kinds].sort()).toEqual([
+      'add-attacker',
+      'add-defender',
+      'kazu-capture',
+      'pawn-break',
+      'safe-promote',
+    ])
+    expect(n).toBeGreaterThanOrEqual(6 * 21)
   })
 
   it('棒銀: 手順と正解の手が、別に書いた棒銀の棋譜（▲２六歩 … ▲同飛成）と同じ', () => {
@@ -488,6 +580,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     expect(n).toBeGreaterThanOrEqual(40)
     expect([...kinds].sort()).toEqual([
       'attackers',
+      'capture-result',
       'castle',
       'check',
       'kifu',
@@ -508,6 +601,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       'opening-choice',
       'castle',
       'attackers',
+      'capture-result',
       'king-side',
       'senkei',
       'piece-at',
@@ -627,7 +721,8 @@ describe('コース「序盤と作戦」のおさらい（復習）レッスン'
     expect(reviews(42).map((l) => l.lessonTitle)).toEqual([
       'ここまでのおさらい',
       'おさらい: 序盤と囲い',
-      'おさらい: 囲いと棒銀',
+      'おさらい: 囲いと考え方',
+      'おさらい: 考え方と棒銀',
     ])
   })
 
@@ -681,7 +776,8 @@ describe('コース「序盤と作戦」のおさらい（復習）レッスン'
     expect(counts).toEqual([
       [0, 0, 0, 8], // 新20: コースの最初のユニットなので、そのユニットのそれまでのレッスンから
       [5, 0, 0, 3], // 新21: 前は1つだけ。足りない分はいまのユニットのそれまでから
-      [5, 2, 0, 1], // 新22: 1つ前（囲い）から5、2つ前（序盤の基本）から2、いまのユニットのそれまでから1
+      [5, 2, 0, 1], // 新22（考え方）: 1つ前（囲い）から5、2つ前（序盤の基本）から2、いまのユニットのそれまでから1
+      [5, 2, 0, 1], // 新23（棒銀）: 1つ前（考え方）から5、2〜3つ前（囲い・序盤の基本）から2、いまのユニットのそれまでから1
     ])
   })
 
@@ -731,11 +827,11 @@ describe('コース「序盤と作戦」のおさらい（復習）レッスン'
 
   it('取り込みの形式に kind: review が入り、ほかのレッスンには kind を書かない', () => {
     const lessons = generated(42).data.items[0].sections.flatMap((s) => s.lessons)
-    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(3)
+    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(4)
     expect(lessons.filter((l) => 'kind' in l && l.kind !== 'review')).toHaveLength(0)
     const parsed = lessonFullExportSchema.parse(generated(42).data)
     expect(
       parsed.items[0].sections.flatMap((s) => s.lessons).filter((l) => l.kind === 'review'),
-    ).toHaveLength(3)
+    ).toHaveLength(4)
   })
 })

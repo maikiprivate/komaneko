@@ -340,6 +340,73 @@ export const BY_META: Record<
     }
     return openingBest(c.state, rule).some((b) => movesMatch(b, m))
   },
+  // ---- 攻めと守りの考え方（第4章。patterns/kangaePatterns.ts）。利いている駒の数はアプリの駒の動きで数える ----
+  // 数の攻め: 取るマスに利く自分の駒が相手の駒より多く、駒の損得がいちばん大きい取る手
+  'kazu-capture': (m, c) =>
+    captures(m, c) &&
+    appAttackers(c.state, m.to, 'sente') > appAttackers(c.state, m.to, 'gote') &&
+    appMoveGain(c.state, m) === Math.max(...c.legal.map((x) => appMoveGain(c.state, x))),
+  // 攻めの数を足す: 取らずに、square に利く自分の駒を相手の駒より多くし、相手が取り合いで得をできない
+  'add-attacker': (m, c, meta) => {
+    if (captures(m, c)) return false
+    const square = meta.square as Position
+    const next = appApply(c.state, m)
+    return (
+      appAttackers(next, square, 'sente') > appAttackers(next, square, 'gote') &&
+      appExchange(next, 'gote') === 0
+    )
+  },
+  // 歩で突破口: 歩を相手の駒にぶつけ、そのマスに利く自分の駒が相手の駒以上で、駒を損しない
+  'pawn-break': (m, c) => {
+    if (m.type !== 'move' || pieceOf(c.state, m) !== 'fu' || m.to.row === 0) return false
+    if (c.state.board[m.to.row - 1][m.to.col]?.owner !== 'gote') return false
+    if (appMoveGain(c.state, m) < 0) return false
+    const next = appApply(c.state, m)
+    return appAttackers(next, m.to, 'sente') >= appAttackers(next, m.to, 'gote')
+  },
+  // 守りの駒を足す: square の駒を動かさず、取らずに、square に利く自分の駒を足して、相手が取り合いで得をできない
+  'add-defender': (m, c, meta) => {
+    const square = meta.square as Position
+    if (captures(m, c) || (m.from && samePos(m.from, square))) return false
+    const next = appApply(c.state, m)
+    const mine = appAttackers(next, square, 'sente')
+    return (
+      mine > appAttackers(c.state, square, 'sente') &&
+      mine >= appAttackers(next, square, 'gote') &&
+      appExchange(next, 'gote') === 0
+    )
+  },
+  // 攻めのゴール: 飛車・角を成る手で、駒を損しない（成った駒を取られない）
+  'safe-promote': (m, c) => {
+    const piece = pieceOf(c.state, m)
+    return (
+      m.promote === true && (piece === 'hi' || piece === 'kaku') && appMoveGain(c.state, m) >= 0
+    )
+  },
+}
+
+/** from の駒が target のマスに利いているか（target の駒の持ち主によらない） */
+export function appCovers(state: BoardState, from: Position, target: Position): boolean {
+  const piece = state.board[from.row][from.col]
+  if (!piece) return false
+  const board = state.board.map((r) => [...r])
+  board[target.row][target.col] = { type: 'fu', owner: piece.owner === 'sente' ? 'gote' : 'sente' }
+  return appGetPossibleMoves(board, from, piece).some(
+    (p: Position) => p.row === target.row && p.col === target.col,
+  )
+}
+
+/** マス target に利いている side の駒の数（target にいる駒は数えない） */
+export function appAttackers(state: BoardState, target: Position, side: 'sente' | 'gote'): number {
+  let n = 0
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      if (row === target.row && col === target.col) continue
+      const p = state.board[row][col]
+      if (p && p.owner === side && appCovers(state, { row, col }, target)) n++
+    }
+  }
+  return n
 }
 
 // --- 2手の型（seq.ts）。ゴールと1手目の条件を、アプリのルールで読み直す ---

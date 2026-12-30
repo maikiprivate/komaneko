@@ -742,7 +742,7 @@ export const castleFarewell: FactStep[] = [
 export const boginIntro: FactStep[] = [
   lineSlide(
     '棒銀のねらい',
-    '「棒銀」は、銀を棒のようにまっすぐ進めて、飛車といっしょに２筋を破る作戦にゃ。最後は飛車を成りこむのがねらいにゃ。',
+    '「棒銀」は、攻めの駒の銀を棒のようにまっすぐ進めて、飛車といっしょに２筋を破る作戦にゃ。守りのうすい所をねらって、最後は飛車を成りこむにゃ。',
     B5,
     { strong: ['2f'], soft: ['2h', '2e'], range: BOGIN_RANGE },
   ),
@@ -756,14 +756,23 @@ export const boginIntro: FactStep[] = [
     '棒銀の最後のねらいはどれかにゃ？',
     ['飛車を成りこむ', '玉を囲う', '角を交換する'],
     0,
-    '飛車を成りこむことにゃ。龍ができれば、相手の陣地で大あばれできるにゃ。',
+    '飛車を成りこむことにゃ。攻めのゴールにゃ。龍ができれば、相手の陣地で大あばれできるにゃ。',
+  ),
+  lineQuiz(
+    'はじめの形にゃ。光ったマス（２三）を守っている相手の駒は、何枚かにゃ？',
+    B2,
+    ['0枚', '1枚', '2枚'],
+    0,
+    '1枚もないにゃ。うすい所をねらうにゃ。だから棒銀は２筋から攻めるにゃ。',
+    { kind: 'attackers', square: '2c', side: 'gote', counts: [0, 1, 2] },
+    { strong: ['2c'], range: BOGIN_RANGE },
   ),
 ]
 
 export const boginPawn: FactStep[] = [
   lineSlide(
     'まず飛車先の歩',
-    '棒銀は、まず「２六歩」「２五歩」と、飛車先の歩を伸ばすにゃ。歩が進んだあとの道を、銀が通っていくにゃ。',
+    '棒銀は、まず「２六歩」「２五歩」と、飛車先の歩を伸ばすにゃ。歩が進んだあとの道を、銀が通っていくにゃ。この歩が、あとで突破口を作るにゃ。',
     B1,
     { next: '2f2e', range: BOGIN_RANGE },
   ),
@@ -798,7 +807,7 @@ export const boginPawn: FactStep[] = [
 export const boginSilver: FactStep[] = [
   lineSlide(
     '銀の通り道',
-    '銀は「３八銀」「２七銀」「２六銀」と、飛車の前へ進めるにゃ。淡く光ったマスが、銀の通り道にゃ。',
+    '銀は「３八銀」「２七銀」「２六銀」と、飛車の前へ進めるにゃ。淡く光ったマスが、銀の通り道にゃ。銀を足して、攻めの数を増やすにゃ。',
     B2,
     { next: '3i3h', soft: ['2g', '2f'], range: BOGIN_RANGE },
   ),
@@ -833,7 +842,7 @@ export const boginSilver: FactStep[] = [
 export const boginCount: FactStep[] = [
   lineSlide(
     '攻めの数を足す',
-    '「１五銀」と端へ出ると、銀が２四のマスにも利くにゃ。２四をねらう駒が増えて、相手の守りより多くなるにゃ。',
+    '「１五銀」と端へ出ると、銀が２四のマスにも利くにゃ。２四をねらう駒が増えて、相手の守りより多くなるにゃ。数の攻めにゃ。',
     B5,
     { next: '2f1e', range: BOGIN_RANGE },
   ),
@@ -860,7 +869,7 @@ export const boginCount: FactStep[] = [
 export const boginBreak: FactStep[] = [
   lineSlide(
     '歩をぶつける',
-    '準備ができたら「２四歩」と歩をぶつけるにゃ。相手が歩で取ったら、銀で取り返して、銀が２四まで進めるにゃ。',
+    '歩で突破口を作るにゃ。準備ができたら「２四歩」と歩をぶつけるにゃ。相手が歩で取ったら、銀で取り返して、銀が２四まで進めるにゃ。',
     B6,
     { next: '2e2d', range: BOGIN_RANGE },
   ),
@@ -890,7 +899,7 @@ export const boginBreak: FactStep[] = [
 export const boginSacrifice: FactStep[] = [
   lineSlide(
     '銀を捨てて突破',
-    '相手が「２三歩」と守ったら、「同銀成」と銀を捨てて突っこむにゃ。金で取られても、飛車で取り返して成れるにゃ。',
+    '相手が「２三歩」と守ったら、「同銀成」と銀を捨てて突っこむにゃ。金で取られても、飛車で取り返して成れるにゃ。数の攻めで突破にゃ。',
     B8,
     { next: '2d2c+', range: BOGIN_RANGE },
   ),
@@ -920,7 +929,7 @@ export const boginSacrifice: FactStep[] = [
 export const boginRyu: FactStep[] = [
   lineSlide(
     '龍ができた',
-    '飛車が成って龍になったにゃ。龍は飛車の動きに、斜めに1マスずつ動けるのが加わった、とても強い駒にゃ。棒銀の成功にゃ。',
+    '飛車が成って龍になったにゃ。龍は飛車の動きに、斜めに1マスずつ動けるのが加わった、とても強い駒にゃ。攻めのゴールにとどいたにゃ。',
     B10,
     { strong: ['2c'], range: BOGIN_RANGE },
   ),
@@ -944,7 +953,7 @@ export const boginRyu: FactStep[] = [
 export const boginMistakes: FactStep[] = [
   points(
     '棒銀でよくある失敗',
-    '攻める前に、この3つを思い出すにゃ。',
+    '玉を囲ってから攻めるにゃ。攻める前に、この3つを思い出すにゃ。',
     '攻めの数と、相手の利きを見る',
     [
       { icon: 'check', title: '攻めの数が足りない', text: '守りの駒より多くの駒で攻める' },
@@ -958,9 +967,9 @@ export const boginMistakes: FactStep[] = [
   ),
   quiz(
     '棒銀で、歩をぶつける前にたしかめることはどれかにゃ？',
-    ['攻めの数が足りているか', '持ち駒が何枚あるか', '相手の玉が囲えているか'],
+    ['攻めの数が足りているか', '持ち駒が何枚あるか', '飛車が何マス動けるか'],
     0,
-    '攻めの数にゃ。攻める駒が守る駒より多ければ、突破できるにゃ。',
+    '攻めの数にゃ。数の攻めで、攻める駒が守る駒より多ければ、突破できるにゃ。',
   ),
   quiz(
     '棒銀でよくある失敗はどれかにゃ？',

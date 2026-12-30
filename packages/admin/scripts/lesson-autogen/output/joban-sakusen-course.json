@@ -652,7 +652,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lns1kgsnl/1r2g2b1/1pppppppp/p8/9/8P/PPPPPPPP1/1BG4R1/LNS1KGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/8P/PPPPPPPP1/1B2G2R1/LNSGK1SNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -683,7 +683,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/pp1pppppp/2p6/9/8P/PPPPPPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln2kgsnl/1rs1g2b1/pppppp1pp/6p2/9/P8/1PPPPPPPP/1BG1G2R1/LNS1K1SNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -723,7 +723,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsg1gsnl/1r3k1b1/ppppppppp/9/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/1pppppppp/p8/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -754,7 +754,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lnsg1gsnl/1r3k1b1/1ppppp1pp/p5p2/9/2P4P1/PP1PPPP1P/1B3S1R1/LNSGKG1NL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/ppppp1ppp/5p3/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1777,7 +1777,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/pp1pppppp/2p6/9/8P/PPPPPPPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1817,7 +1817,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/p1pppppp1/1p6p/9/2PPPP3/PPB3PPP/2SRG2K1/LN3GSNL b - 1",
+                  "sfen": "ln1gkgsnl/1rs4b1/pppppppp1/8p/9/2PPPP3/PPB3PPP/2SRG2K1/LN3GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1866,12 +1866,12 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/P1PPPP3/1PB3PPP/2SR3K1/LN1G1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/1pppppppp/p8/9/2PPPP2P/PPB3PP1/2SR3K1/LN1G1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6i5h",
-                      "9c9d",
+                      "1c1d",
                       {
                         "move": "3i3h",
                         "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
@@ -1879,7 +1879,7 @@
                     ],
                     [
                       "3i3h",
-                      "9c9d",
+                      "1c1d",
                       {
                         "move": "6i5h",
                         "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
@@ -1919,7 +1919,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lns2gsnl/1r2gk1b1/2ppppppp/p8/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1BR6/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2316,6 +2316,1447 @@
         },
         {
           "order": 3,
+          "title": "攻めと守りの考え方",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "攻める駒と攻めのゴール",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "攻める駒と守る駒",
+                    "body": "攻めに使うのは、飛車・角・銀・桂と歩にゃ。守りに使うのは、金と銀にゃ。銀は、攻めにも守りにも使える働き者にゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "攻めの主役になる駒はどれかにゃ？",
+                    "choices": [
+                      "金",
+                      "玉",
+                      "飛車"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "飛車にゃ。遠くまで利く飛車や角は、攻めの主役にゃ。金は玉のそばで守りに使うにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉の守りに使う駒はどれかにゃ？",
+                    "choices": [
+                      "金",
+                      "桂",
+                      "角"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "金にゃ。金は横にもうしろにも動けるので、玉のそばで守るのに向いているにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "攻めのゴール",
+                    "body": "攻めのゴールは2つにゃ。飛車や角を敵陣に成りこんで、龍や馬を作ること。相手の駒を取って、駒得すること。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "角が敵陣で成ると、何になるかにゃ？",
+                    "choices": [
+                      "龍",
+                      "馬",
+                      "と金"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "馬にゃ。飛車は龍、角は馬になるにゃ。どちらも、とても強い駒にゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩を1枚取られて、銀を1枚取ったにゃ。駒の損得はどうなったかにゃ？",
+                    "choices": [
+                      "損をした",
+                      "損得なし",
+                      "得をした"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "歩は1点、銀は5点なので、4点の得をしたにゃ。駒得も、攻めのゴールにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "攻めがうまくいったのはどれかにゃ？",
+                    "choices": [
+                      "飛車が成って龍になった",
+                      "銀をタダで取られた",
+                      "歩を1枚損した"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "龍ができたときにゃ。成りこむときは、取られないマスを選ぶのが大事にゃ。"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "1g4g2/g8/9/9/9/9/5R3/9/1S7 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4c+"
+                    ]
+                  ],
+                  "instruction": "飛車を、相手に取られないマスに成りこむにゃ！龍を作るのが、攻めのゴールにゃ。",
+                  "explanation": "飛車が成って、龍になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/3g1p3/8g/9/9/4B4/9/8S/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f8c+"
+                    ],
+                    [
+                      "5f9b+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/3s2g2/3s5/9/7B1/9/9/8S/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e6a+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "数の攻め",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "数の攻め",
+                    "body": "ねらうマスに利いている駒を、自分と相手で数えて足し算するにゃ。攻める駒のほうが多ければ、取って取られてをくり返して、最後に自分の駒が残るにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "2e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "1e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3f",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（２四）に利いている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "2枚",
+                      "3枚",
+                      "4枚"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "２五の歩、１五の銀、３六の桂の3枚にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（２四）に利いている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２三の銀と３三の金の2枚にゃ。攻めが3枚、守りが2枚で、攻めの数が勝っているにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩で２四の歩を取るにゃ。駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "得をする",
+                      "損をする",
+                      "損得なし"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "得をするにゃ。相手が取り返しても、また取り返せるので、相手は取り返すと損をするにゃ。歩1枚の得にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/6g2/7p1/8S/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "同じ数なら取らない",
+                    "body": "攻める駒と守る駒が同じ数だと、取ると、最後に相手の駒が残るにゃ。そのときは取らずに、先に攻めの駒を足すにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6g2/7p1/8S/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "1e",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "3c",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/6g2/7p1/8S/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀で２四の歩を取るにゃ。駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "得をする",
+                      "損をする",
+                      "損得なし"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "損をするにゃ。歩を取っても、金で銀を取られるにゃ。1枚と1枚では、攻めが足りないにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6g2/7p1/8S/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "1e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "攻める駒と守る駒が1枚ずつのときは、どうするとよいかにゃ？",
+                    "choices": [
+                      "すぐに取る",
+                      "攻めをあきらめる",
+                      "攻めの駒を足す"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "攻めの駒を足すにゃ。2枚と1枚にしてから取れば、数の攻めで突破できるにゃ。"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/7s1/2s5p/2p4G1/3S5/3N5/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f7e"
+                    ],
+                    [
+                      "6g7e"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると金を取られて損をするにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/1s7/1p6g/2S5p/2N4S1/9/9/1S7 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7e8d"
+                    ],
+                    [
+                      "7f8d"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると銀を取られて損をするにゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/9/s8/p5s2/1S3p3/6S2/6N2/6S2/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3f4e"
+                    ],
+                    [
+                      "3g4e"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると銀を取られて損をするにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "うすい所に攻めを足す",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "うすい所をねらう",
+                    "body": "攻めるのは、相手の守りがうすい所にゃ。守っている駒が少ないマスなら、少ない攻めで突破できるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4d",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "1d",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（４四）を守っている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "2枚",
+                      "0枚",
+                      "1枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "３三の金と５三の銀の2枚にゃ。ここは守りが厚いにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（１四）を守っている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "0枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "1枚もないにゃ。守りのない所は、うすい所にゃ。攻めるならこっちにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "1d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/5g3/6p2/7S1/5S3/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "攻めの数を足す",
+                    "body": "攻めの数が足りないときは、駒を1枚足すにゃ。足した駒が取られない所から、ねらうマスに利かせるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/5g3/6p2/7S1/5S3/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4e",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3d",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "4f",
+                          "to": "4e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/5g3/6p2/5S1S1/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀を足したにゃ。光ったマス（３四）に利いている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "3枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２五の銀と４五の銀の2枚にゃ。守りの金は1枚なので、攻めの数が勝ったにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/5g3/6p2/5S1S1/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "3d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "攻めの駒を足すときは、どこに置くとよいかにゃ？",
+                    "choices": [
+                      "相手に取られない所",
+                      "相手の駒のすぐ前",
+                      "どこでもよい"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "相手に取られない所にゃ。足した駒をタダで取られたら、数の攻めにならないにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/3s5/2p6/1G7/2S6/9/6S2/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7f6e"
+                    ]
+                  ],
+                  "instruction": "ねらっている相手の歩は、攻める駒1枚と守る駒1枚にゃ。いま取ると損にゃ。攻めの駒を1枚足して、数で勝つにゃ！",
+                  "explanation": "銀を足して、攻める駒が2枚、守る駒が1枚になったにゃ。次に歩を取れば、取り返されても、もう1枚で取り返せるにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/6s2/7p1/6S2/8S/9/2S6 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1g1f"
+                    ]
+                  ],
+                  "instruction": "ねらっている相手の歩は、攻める駒1枚と守る駒1枚にゃ。いま取ると損にゃ。攻めの駒を1枚足して、数で勝つにゃ！",
+                  "explanation": "銀を足して、攻める駒が2枚、守る駒が1枚になったにゃ。次に歩を取れば、取り返されても、もう1枚で取り返せるにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/2s6/1p7/G8/9/9/1N5G1 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8i9g"
+                    ],
+                    [
+                      "8i7g"
+                    ]
+                  ],
+                  "instruction": "ねらっている相手の歩は、攻める駒1枚と守る駒1枚にゃ。いま取ると損にゃ。攻めの駒を1枚足して、数で勝つにゃ！",
+                  "explanation": "桂を足して、攻める駒が2枚、守る駒が1枚になったにゃ。次に歩を取れば、取り返されても、もう1枚で取り返せるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "おさらい: 囲いと考え方",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「美濃囲いと舟囲い」「序盤の基本と玉を囲う理由」「攻めと守りの考え方」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "振り飛車は美濃、居飛車は舟",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "美濃囲い",
+                          "text": "玉２八・銀３八・金４九と５八。横に強い"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "美濃の弱点",
+                          "text": "端と玉の頭（真上）"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "角道と飛車先",
+                          "text": "７六歩で角道、２六歩で飛車先を伸ばす"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "角道を開けたにゃ。光った角は、いま何マス動けるかにゃ？",
+                    "choices": [
+                      "1マス",
+                      "5マス",
+                      "3マス"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "７七・６六・５五・４四と、相手の歩のいる３三まで、5マス動けるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppp1ppp/5p3/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g7f"
+                    ]
+                  ],
+                  "instruction": "角の通り道（角道）を開けるにゃ！歩を1つ突くにゃ。",
+                  "explanation": "７六歩で角道が開いたにゃ。角が斜めに遠くまで動けるようになって、序盤から働く駒になるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "この囲いの名前はどれかにゃ？",
+                    "choices": [
+                      "舟囲い",
+                      "矢倉囲い",
+                      "美濃囲い"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "美濃囲いにゃ。２八の玉を、３八の銀と４九・５八の金が守っているにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln1gkgsnl/1rs4b1/pppppppp1/8p/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i6h",
+                      "9c9d",
+                      {
+                        "move": "6h7h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                      }
+                    ]
+                  ],
+                  "instruction": "舟囲いを組むにゃ！玉を動かして、あと2手で舟囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いを組んだ形にゃ。居飛車と振り飛車のどちらかにゃ？",
+                    "choices": [
+                      "居飛車",
+                      "振り飛車"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "飛車を左の６八に振っているから、振り飛車にゃ。だから玉は右の２八に囲うにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 6,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "1g7/7g1/8p/9/9/5B3/9/6S2/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4f7c+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "舟囲いで、玉がいるマスはどこかにゃ？",
+                    "choices": [
+                      "７八",
+                      "６八",
+                      "５九"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "７八にゃ。飛車のいる右とは反対の、左のほうへ寄せるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "range": {
+                        "fileMin": 4,
+                        "fileMax": 9,
+                        "rankMin": 6,
+                        "rankMax": 9
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln1gkgsnl/1rs4b1/pppppppp1/8p/9/2PPPP2P/PPB3PP1/2SRGK3/LN3GSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h3h",
+                      "9c9d",
+                      {
+                        "move": "3h2h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と銀を動かすにゃ。"
+                      },
+                      "8c8d",
+                      {
+                        "move": "3i3h",
+                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
+                      }
+                    ],
+                    [
+                      "3i3h",
+                      "9c9d",
+                      {
+                        "move": "4h3i",
+                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉を動かすにゃ。"
+                      },
+                      "8c8d",
+                      {
+                        "move": "3i2h",
+                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                      }
+                    ]
+                  ],
+                  "instruction": "美濃囲いを組むにゃ！玉と銀を動かして、あと3手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "歩で突破口を作る",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "5g3/9/7p1/9/7PS/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "歩をぶつける",
+                    "body": "相手の歩がじゃまなときは、「２四歩」と歩を突いてぶつけるにゃ。取られても取り返せば、歩を取り替えて、攻めの道が開くにゃ。",
+                    "diagram": {
+                      "sfen": "5g3/9/7p1/9/7PS/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "1e",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "ぶつける駒に歩を使うのは、なぜかにゃ？",
+                    "choices": [
+                      "いちばん強い駒だから",
+                      "いちばん安い駒だから",
+                      "成れない駒だから"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "いちばん安い駒だからにゃ。歩なら、取られても損が小さいにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "5g3/9/7p1/7P1/8S/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩を突いたにゃ。光ったマス（２四）に利いている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "0枚",
+                      "2枚",
+                      "1枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "１五の銀の1枚にゃ。相手の歩が取っても、銀で取り返せるにゃ。",
+                    "diagram": {
+                      "sfen": "5g3/9/7p1/7P1/8S/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "5g3/9/7p1/9/7PS/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "２四に歩を突くにゃ。駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "損得なし",
+                      "得をする",
+                      "損をする"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "損得なしにゃ。歩を取られても、銀で歩を取り返せるにゃ。歩を1枚ずつ取り替えて、銀が前に出られるにゃ。",
+                    "diagram": {
+                      "sfen": "5g3/9/7p1/9/7PS/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/4gp3/9/5P3/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "取り返せない歩は突かない",
+                    "body": "取り返す駒がない所で歩をぶつけると、歩をタダで取られるにゃ。ぶつける前に、そのマスの攻めと守りを数えるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/4gp3/9/5P3/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4d",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "4c",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "4e",
+                          "to": "4d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/4gp3/9/5P3/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "４四に歩を突くにゃ。駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "得をする",
+                      "損をする",
+                      "損得なし"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "損をするにゃ。相手の歩に取られても、取り返す駒がないにゃ。歩をタダで取られるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/4gp3/9/5P3/9/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "4e",
+                          "to": "4d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩をぶつけてよいのは、どんなときかにゃ？",
+                    "choices": [
+                      "相手の守りのほうが多いとき",
+                      "いつでもよい",
+                      "取られても取り返せるとき"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "取られても取り返せるときにゃ。攻めの数が守りより多いか、同じかを数えるにゃ。"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/4p1sp1/9/4P2P1/3N5/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e"
+                    ]
+                  ],
+                  "instruction": "歩をぶつけて、突破口を作るにゃ！取られても取り返せる歩を選んで、1つ前に突くにゃ。",
+                  "explanation": "この歩は、取られても桂で取り返せるにゃ。歩を取り替えると、攻めの道が開くにゃ。ほかの歩は、相手の守りのほうが多くて、取られて損をするにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/1sp1sp1p1/9/1SP1GPGP1/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "歩をぶつけて、突破口を作るにゃ！取られても取り返せる歩を選んで、1つ前に突くにゃ。",
+                  "explanation": "この歩は、取られても金で取り返せるにゃ。歩を取り替えると、攻めの道が開くにゃ。ほかの歩は、相手の守りのほうが多くて、取られて損をするにゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/9/9/3p1psgp/9/3P1P2P/2N6/9/6S2 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f6e"
+                    ]
+                  ],
+                  "instruction": "歩をぶつけて、突破口を作るにゃ！取られても取り返せる歩を選んで、1つ前に突くにゃ。",
+                  "explanation": "この歩は、取られても桂で取り返せるにゃ。歩を取り替えると、攻めの道が開くにゃ。ほかの歩は、相手の守りのほうが多くて、取られて損をするにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "title": "守りの考え方",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/6Sg1/9/5G3/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "守りの駒を足す",
+                    "body": "攻められている所には、守りの駒を足すにゃ。取られても取り返せる形にすれば、相手は取りにくくなるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/6Sg1/9/5G3/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 3,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "4g",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "3f",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "4h",
+                          "to": "4g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/6Sg1/9/5G3/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光った銀（３六）を守っている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "0枚",
+                      "1枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "1枚もないにゃ。横の金に取られても、取り返せないにゃ。だから守りの駒を足すにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/6Sg1/9/5G3/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 3,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "3f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/6Sg1/9/5G3/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光った銀（３六）をねらっている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "0枚",
+                      "1枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "横の金の1枚にゃ。守りを1枚足せば、取られても取り返せるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/9/9/6Sg1/9/5G3/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 3,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "3f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉の守り",
+                    "body": "玉を守るときは、この3つを思い出すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "囲ってから攻め、すきを作らない",
+                      "items": [
+                        {
+                          "icon": "shield",
+                          "title": "玉は囲いの中へ",
+                          "text": "金銀で囲った中に、玉を入れる"
+                        },
+                        {
+                          "icon": "clock",
+                          "title": "囲ってから攻める",
+                          "text": "攻める前に、玉を囲っておく"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "打ち込みのすきを作らない",
+                          "text": "大駒を打たれる空いたマスを、金銀で埋める"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "攻める前にしておくとよいことはどれかにゃ？",
+                    "choices": [
+                      "金を前に出す",
+                      "持ち駒を使い切る",
+                      "玉を囲う"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "玉を囲うことにゃ。攻めると、相手も攻め返してくるにゃ。囲っておけば、安心して攻められるにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "玉はどこに置くとよいかにゃ？",
+                    "choices": [
+                      "金銀の囲いの中",
+                      "盤のまん中",
+                      "飛車のとなり"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "金銀の囲いの中にゃ。まわりを金銀で守ると、玉がつかまりにくくなるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自陣の「打ち込みのすき」はどこかにゃ？",
+                    "choices": [
+                      "金銀が利いているマス",
+                      "自分の駒が利いていない空いたマス",
+                      "玉のいるマス"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "自分の駒が利いていない空いたマスにゃ。そこに大駒を打たれると、両取りなどで攻められるにゃ。"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/9/3gS4/9/6S2/1S7 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h4g"
+                    ]
+                  ],
+                  "instruction": "自分の銀が、相手にねらわれているにゃ。逃げずに、ほかの駒で守りの駒を足すにゃ！",
+                  "explanation": "銀を動かして、ねらわれた銀に守りの駒を足したにゃ。取られても取り返せるので、相手は取りにくいにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/6gS1/9/8S/5G3/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1g1f"
+                    ]
+                  ],
+                  "instruction": "自分の銀が、相手にねらわれているにゃ。逃げずに、ほかの駒で守りの駒を足すにゃ！",
+                  "explanation": "銀を動かして、ねらわれた銀に守りの駒を足したにゃ。取られても取り返せるので、相手は取りにくいにゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/9/9/9/9/3Sg4/9/2S6/3G5 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7h7g"
+                    ]
+                  ],
+                  "instruction": "自分の銀が、相手にねらわれているにゃ。逃げずに、ほかの駒で守りの駒を足すにゃ！",
+                  "explanation": "銀を動かして、ねらわれた銀に守りの駒を足したにゃ。取られても取り返せるので、相手は取りにくいにゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 4,
           "title": "棒銀",
           "lessons": [
             {
@@ -2332,7 +3773,7 @@
                   "type": "slide",
                   "content": {
                     "title": "棒銀のねらい",
-                    "body": "「棒銀」は、銀を棒のようにまっすぐ進めて、飛車といっしょに２筋を破る作戦にゃ。最後は飛車を成りこむのがねらいにゃ。",
+                    "body": "「棒銀」は、攻めの駒の銀を棒のようにまっすぐ進めて、飛車といっしょに２筋を破る作戦にゃ。守りのうすい所をねらって、最後は飛車を成りこむにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/p1ppppppp/9/1p5P1/7S1/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
                       "range": {
@@ -2393,11 +3834,45 @@
                       "角を交換する"
                     ],
                     "answerIndex": 0,
-                    "explanation": "飛車を成りこむことにゃ。龍ができれば、相手の陣地で大あばれできるにゃ。"
+                    "explanation": "飛車を成りこむことにゃ。攻めのゴールにゃ。龍ができれば、相手の陣地で大あばれできるにゃ。"
                   }
                 },
                 {
                   "order": 4,
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p5P1/9/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "はじめの形にゃ。光ったマス（２三）を守っている相手の駒は、何枚かにゃ？",
+                    "choices": [
+                      "1枚",
+                      "0枚",
+                      "2枚"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "1枚もないにゃ。うすい所をねらうにゃ。だから棒銀は２筋から攻めるにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p5P1/9/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2c",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
                   "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
@@ -2406,7 +3881,7 @@
                   "type": "slide",
                   "content": {
                     "title": "まず飛車先の歩",
-                    "body": "棒銀は、まず「２六歩」「２五歩」と、飛車先の歩を伸ばすにゃ。歩が進んだあとの道を、銀が通っていくにゃ。",
+                    "body": "棒銀は、まず「２六歩」「２五歩」と、飛車先の歩を伸ばすにゃ。歩が進んだあとの道を、銀が通っていくにゃ。この歩が、あとで突破口を作るにゃ。",
                     "diagram": {
                       "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                       "range": {
@@ -2431,7 +3906,7 @@
                   }
                 },
                 {
-                  "order": 5,
+                  "order": 6,
                   "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
@@ -2442,10 +3917,10 @@
                     "question": "棒銀の始まりにゃ。最初に指す手はどれかにゃ？",
                     "choices": [
                       "７六歩",
-                      "２六歩",
-                      "５六歩"
+                      "５六歩",
+                      "２六歩"
                     ],
-                    "answerIndex": 1,
+                    "answerIndex": 2,
                     "explanation": "２六歩にゃ。棒銀は、飛車先の歩を伸ばすところから始まるにゃ。",
                     "diagram": {
                       "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
@@ -2459,7 +3934,7 @@
                   }
                 },
                 {
-                  "order": 6,
+                  "order": 7,
                   "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
@@ -2469,11 +3944,11 @@
                   "content": {
                     "question": "相手が８四歩と突いたにゃ。棒銀の次の手はどれかにゃ？",
                     "choices": [
+                      "２五歩",
                       "３八銀",
-                      "７六歩",
-                      "２五歩"
+                      "７六歩"
                     ],
-                    "answerIndex": 2,
+                    "answerIndex": 0,
                     "explanation": "２五歩にゃ。歩を先に伸ばしておくと、あとから銀が進む道ができるにゃ。",
                     "diagram": {
                       "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
@@ -2487,8 +3962,8 @@
                   }
                 },
                 {
-                  "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/9/PPPPPPPPP/1BG4R1/LNS1KGSNL b - 1",
+                  "order": 8,
+                  "sfen": "lnsgkgsnl/1r5b1/p1p1ppppp/1p1p5/9/9/PPPPPPPPP/1BGK3R1/LNS2GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2499,8 +3974,8 @@
                   "explanation": "２六歩で、飛車先の歩を伸ばしたにゃ。棒銀は、飛車のいる２筋から攻める作戦にゃ。"
                 },
                 {
-                  "order": 8,
-                  "sfen": "ln1gkgsnl/1rs4b1/ppppppppp/9/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "order": 9,
+                  "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/1p7/9/P6P1/1PPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2526,7 +4001,7 @@
                   "type": "slide",
                   "content": {
                     "title": "銀の通り道",
-                    "body": "銀は「３八銀」「２七銀」「２六銀」と、飛車の前へ進めるにゃ。淡く光ったマスが、銀の通り道にゃ。",
+                    "body": "銀は「３八銀」「２七銀」「２六銀」と、飛車の前へ進めるにゃ。淡く光ったマスが、銀の通り道にゃ。銀を足して、攻めの数を増やすにゃ。",
                     "diagram": {
                       "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p5P1/9/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                       "range": {
@@ -2569,11 +4044,11 @@
                   "content": {
                     "question": "銀が３八に上がったにゃ。棒銀の次の手はどれかにゃ？",
                     "choices": [
-                      "２七銀",
                       "７六歩",
+                      "２七銀",
                       "５八金"
                     ],
-                    "answerIndex": 0,
+                    "answerIndex": 1,
                     "explanation": "２七銀にゃ。右斜め前に上がって、飛車の前に出ていくにゃ。",
                     "diagram": {
                       "sfen": "lnsgk1snl/1r4gb1/p1ppppppp/9/1p5P1/9/PPPPPPP1P/1B4SR1/LNSGKG1NL b - 1",
@@ -2598,10 +4073,10 @@
                     "question": "銀が２七に来たにゃ。棒銀の次の手はどれかにゃ？",
                     "choices": [
                       "３六銀",
-                      "２六銀",
-                      "１六歩"
+                      "１六歩",
+                      "２六銀"
                     ],
-                    "answerIndex": 1,
+                    "answerIndex": 2,
                     "explanation": "２六銀にゃ。まっすぐ前に進んで、歩のすぐうしろまで行くにゃ。",
                     "diagram": {
                       "sfen": "ln1gk1snl/1rs3gb1/p1ppppppp/9/1p5P1/9/PPPPPPPSP/1B5R1/LNSGKG1NL b - 1",
@@ -2616,7 +4091,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "ln1gk1snl/1rs3gb1/1pp1ppppp/p2p5/7P1/P8/1PPPPPP1P/1B1K3R1/LNSG1GSNL b - 1",
+                  "sfen": "lns1k1snl/1r2g1gb1/ppppppppp/9/7P1/9/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2628,7 +4103,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsg2snl/1r3kgb1/1p1pppppp/p1p6/7P1/9/PPPPPPP1P/1BG3SR1/LNS1KG1NL b - 1",
+                  "sfen": "lns3snl/1r2gkgb1/ppppppppp/9/7P1/9/PPPPPPP1P/1B4SR1/LNSGKG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2640,7 +4115,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "lns3snl/1r2gkgb1/1pp1p1ppp/p2p1p3/7P1/P8/1PPPPPPSP/1B1K3R1/LNSG1G1NL b - 1",
+                  "sfen": "ln1g2snl/1rs2kgb1/3pppppp/ppp6/7P1/P8/1PPPPPPSP/1BG4R1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2666,7 +4141,7 @@
                   "type": "slide",
                   "content": {
                     "title": "攻めの数を足す",
-                    "body": "「１五銀」と端へ出ると、銀が２四のマスにも利くにゃ。２四をねらう駒が増えて、相手の守りより多くなるにゃ。",
+                    "body": "「１五銀」と端へ出ると、銀が２四のマスにも利くにゃ。２四をねらう駒が増えて、相手の守りより多くなるにゃ。数の攻めにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/p1ppppppp/9/1p5P1/7S1/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
                       "range": {
@@ -2701,11 +4176,11 @@
                   "content": {
                     "question": "光ったマス（２四）に利いている自分の駒は、何枚かにゃ？",
                     "choices": [
+                      "2枚",
                       "1枚",
-                      "3枚",
-                      "2枚"
+                      "3枚"
                     ],
-                    "answerIndex": 2,
+                    "answerIndex": 0,
                     "explanation": "２五の歩と１五の銀の2枚にゃ。飛車は歩のうしろなので、まだ利いていないにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/2ppppppp/p8/1p5PS/9/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
@@ -2735,11 +4210,11 @@
                   "content": {
                     "question": "光ったマス（２四）を守っている相手の駒は、何枚かにゃ？",
                     "choices": [
-                      "1枚",
                       "2枚",
+                      "1枚",
                       "3枚"
                     ],
-                    "answerIndex": 0,
+                    "answerIndex": 1,
                     "explanation": "２三の歩の1枚にゃ。攻める駒が2枚で、守る駒が1枚。攻めの数が多いと突破できるにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/2ppppppp/p8/1p5PS/9/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
@@ -2768,7 +4243,7 @@
                   "type": "slide",
                   "content": {
                     "title": "歩をぶつける",
-                    "body": "準備ができたら「２四歩」と歩をぶつけるにゃ。相手が歩で取ったら、銀で取り返して、銀が２四まで進めるにゃ。",
+                    "body": "歩で突破口を作るにゃ。準備ができたら「２四歩」と歩をぶつけるにゃ。相手が歩で取ったら、銀で取り返して、銀が２四まで進めるにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/2ppppppp/p8/1p5PS/9/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
                       "range": {
@@ -2804,10 +4279,10 @@
                     "question": "２四歩を、相手が歩で取ったにゃ。棒銀の次の手はどれかにゃ？",
                     "choices": [
                       "同飛",
-                      "同銀",
-                      "１四銀"
+                      "１四銀",
+                      "同銀"
                     ],
-                    "answerIndex": 1,
+                    "answerIndex": 2,
                     "explanation": "同銀にゃ。飛車で取ると、歩を打たれて追い返されやすいにゃ。銀で取って、攻めを続けるにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/2ppppp1p/p6p1/1p6S/9/PPPPPPP1P/1B5R1/LNSGKG1NL b p 1",
@@ -2831,17 +4306,17 @@
                   "content": {
                     "question": "２四歩、同歩、同銀と進んだにゃ。駒の損得はどうなったかにゃ？",
                     "choices": [
+                      "損得なし",
                       "得をした",
-                      "損をした",
-                      "損得なし"
+                      "損をした"
                     ],
-                    "answerIndex": 2,
+                    "answerIndex": 0,
                     "explanation": "歩を1枚取られて、歩を1枚取り返したにゃ。損得なしで、銀が２四まで進めたにゃ。"
                   }
                 },
                 {
                   "order": 7,
-                  "sfen": "ln2k1snl/1rs1g1gb1/1p2p1ppp/p1pp1p3/7P1/P6S1/1PPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
+                  "sfen": "lnsg2snl/1r3kgb1/1p2p1ppp/p1pp1p3/7P1/7S1/PPPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2849,11 +4324,11 @@
                     ]
                   ],
                   "instruction": "銀を、端のほうへ右斜め前に出るにゃ！",
-                  "explanation": "１五銀で、銀が２四のマスにも利くようになったにゃ。２四には、歩と銀の2枚で攻めかかれるにゃ。"
+                  "explanation": "１五銀で、銀が２四のマスにも利くようになったにゃ。２四には、歩と銀の2枚で攻めかかれるにゃ。数の攻めにゃ。"
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1g2snl/1rs2kgb1/4ppppp/pppp5/7PS/9/PPPPPPP1P/1B1K3R1/LNSG1G1NL b - 1",
+                  "sfen": "ln4snl/1rs1gkgb1/1p2p1ppp/p1pp1p3/7PS/P8/1PPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2861,11 +4336,11 @@
                     ]
                   ],
                   "instruction": "いよいよ攻めにゃ。飛車先の歩を突いて、ぶつけるにゃ！",
-                  "explanation": "２四歩で、歩をぶつけたにゃ。相手が歩で取っても、銀で取り返せるにゃ。攻めの数が多いほうが勝つにゃ。"
+                  "explanation": "２四歩で、歩をぶつけて突破口を作ったにゃ。相手が歩で取っても、銀で取り返せるにゃ。攻めの数が多いほうが勝つにゃ。"
                 },
                 {
                   "order": 9,
-                  "sfen": "lnsg2snl/1r3kgb1/p3p1p1p/1ppp1p1p1/8S/9/PPPPPPP1P/1B5R1/LNSGKG1NL b p 1",
+                  "sfen": "lnsg2snl/1r3kgb1/3pp1p1p/ppp2p1p1/8S/9/PPPPPPP1P/1B5R1/LNSGKG1NL b p 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2879,7 +4354,7 @@
             },
             {
               "order": 4,
-              "title": "おさらい: 囲いと棒銀",
+              "title": "おさらい: 考え方と棒銀",
               "kind": "review",
               "problems": [
                 {
@@ -2892,25 +4367,25 @@
                   "type": "slide",
                   "content": {
                     "title": "ここまでのおさらい",
-                    "body": "「美濃囲いと舟囲い」「序盤の基本と玉を囲う理由」「棒銀」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "body": "「攻めと守りの考え方」「美濃囲いと舟囲い」「棒銀」から出すにゃ。思い出しながら解いてみるにゃ！",
                     "layout": "points",
                     "points": {
-                      "headline": "振り飛車は美濃、居飛車は舟",
+                      "headline": "数で勝つ所を攻め、攻められた所は守りを足す",
                       "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "数の攻め",
+                          "text": "利いている駒を数え、攻めが多ければ突破できる"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "うすい所をねらう",
+                          "text": "守りが少ない所に、攻めの駒を足す"
+                        },
                         {
                           "icon": "shield",
                           "title": "美濃囲い",
                           "text": "玉２八・銀３八・金４九と５八。横に強い"
-                        },
-                        {
-                          "icon": "check",
-                          "title": "美濃の弱点",
-                          "text": "端と玉の頭（真上）"
-                        },
-                        {
-                          "icon": "bolt",
-                          "title": "角道と飛車先",
-                          "text": "７六歩で角道、２六歩で飛車先を伸ばす"
                         }
                       ]
                     }
@@ -2918,26 +4393,97 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
                   "explanation": "",
                   "type": "quiz",
                   "content": {
-                    "question": "角道を開けたにゃ。光った角は、いま何マス動けるかにゃ？",
+                    "question": "美濃囲いが強いのは、どこからの攻めかにゃ？",
                     "choices": [
-                      "1マス",
-                      "5マス",
-                      "3マス"
+                      "横からの攻め",
+                      "真上からの攻め",
+                      "端からの攻め"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "横からの攻めにゃ。金銀が横に並んで、玉をしっかり守っているにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/7s1/8p/1gp4S1/3S5/3N5/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f7e"
+                    ],
+                    [
+                      "6g7e"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると銀を取られて損をするにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "攻めの主役になる駒はどれかにゃ？",
+                    "choices": [
+                      "金",
+                      "玉",
+                      "飛車"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "飛車にゃ。遠くまで利く飛車や角は、攻めの主役にゃ。金は玉のそばで守りに使うにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/4s4/3p5/4S4/2G6/S8/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g7f"
+                    ]
+                  ],
+                  "instruction": "ねらっている相手の歩は、攻める駒1枚と守る駒1枚にゃ。いま取ると損にゃ。攻めの駒を1枚足して、数で勝つにゃ！",
+                  "explanation": "金を足して、攻める駒が2枚、守る駒が1枚になったにゃ。次に歩を取れば、取り返されても、もう1枚で取り返せるにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "光ったマス（２四）に利いている自分の駒は、何枚かにゃ？",
+                    "choices": [
+                      "2枚",
+                      "3枚",
+                      "4枚"
                     ],
                     "answerIndex": 1,
-                    "explanation": "７七・６六・５五・４四と、相手の歩のいる３三まで、5マス動けるにゃ。",
+                    "explanation": "２五の歩、１五の銀、３六の桂の3枚にゃ。",
                     "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                      "sfen": "9/9/6gs1/7p1/7PS/6N2/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
                       "highlights": [
                         {
-                          "square": "8h",
+                          "square": "2d",
                           "tone": "strong"
                         }
                       ]
@@ -2945,92 +4491,8 @@
                   }
                 },
                 {
-                  "order": 3,
-                  "sfen": "lnsgkgsnl/1r5b1/pp2pp1pp/2pp2p2/9/7PP/PPPPPPP2/1B2G2R1/LNSGK1SNL b - 1",
-                  "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "7g7f"
-                    ]
-                  ],
-                  "instruction": "角の通り道（角道）を開けるにゃ！歩を1つ突くにゃ。",
-                  "explanation": "７六歩で角道が開いたにゃ。角が斜めに遠くまで動けるようになって、序盤から働く駒になるにゃ。"
-                },
-                {
-                  "order": 4,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
-                  "playerTurn": "black",
-                  "moveTree": [],
-                  "instruction": "",
-                  "explanation": "",
-                  "type": "quiz",
-                  "content": {
-                    "question": "この囲いの名前はどれかにゃ？",
-                    "choices": [
-                      "舟囲い",
-                      "矢倉囲い",
-                      "美濃囲い"
-                    ],
-                    "answerIndex": 2,
-                    "explanation": "美濃囲いにゃ。２八の玉を、３八の銀と４九・５八の金が守っているにゃ。",
-                    "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
-                      "range": {
-                        "fileMin": 1,
-                        "fileMax": 6,
-                        "rankMin": 6,
-                        "rankMax": 9
-                      }
-                    }
-                  }
-                },
-                {
-                  "order": 5,
-                  "sfen": "lnsgk1snl/1r4gb1/pppppppp1/8p/9/P1P1P2P1/1P1P1PP1P/1B2G2R1/LNSGK1SNL b - 1",
-                  "playerTurn": "black",
-                  "moveTree": [
-                    [
-                      "5i6h",
-                      "9c9d",
-                      {
-                        "move": "6h7h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
-                      }
-                    ]
-                  ],
-                  "instruction": "舟囲いを組むにゃ！玉を動かして、あと2手で舟囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
-                  "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
-                },
-                {
-                  "order": 6,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
-                  "playerTurn": "black",
-                  "moveTree": [],
-                  "instruction": "",
-                  "explanation": "",
-                  "type": "quiz",
-                  "content": {
-                    "question": "美濃囲いを組んだ形にゃ。居飛車と振り飛車のどちらかにゃ？",
-                    "choices": [
-                      "居飛車",
-                      "振り飛車"
-                    ],
-                    "answerIndex": 1,
-                    "explanation": "飛車を左の６八に振っているから、振り飛車にゃ。だから玉は右の２八に囲うにゃ。",
-                    "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SRG1SK1/LN3G1NL b - 1",
-                      "range": {
-                        "fileMin": 1,
-                        "fileMax": 6,
-                        "rankMin": 6,
-                        "rankMax": 9
-                      }
-                    }
-                  }
-                },
-                {
                   "order": 7,
-                  "sfen": "ln1gkgsnl/1rs4b1/p2pppppp/1pp6/9/7P1/PPPPPPP1P/1BGK3R1/LNS2GSNL b - 1",
+                  "sfen": "ln1gkgsnl/1rs4b1/ppppp1ppp/5p3/9/7P1/PPPPPPP1P/1BG4R1/LNS1KGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3042,66 +4504,85 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                  "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
                   "explanation": "",
                   "type": "quiz",
                   "content": {
-                    "question": "舟囲いで、玉がいるマスはどこかにゃ？",
+                    "question": "光ったマス（４四）を守っている相手の駒は、何枚かにゃ？",
                     "choices": [
-                      "７八",
-                      "６八",
-                      "５九"
+                      "2枚",
+                      "0枚",
+                      "1枚"
                     ],
                     "answerIndex": 0,
-                    "explanation": "７八にゃ。飛車のいる右とは反対の、左のほうへ寄せるにゃ。",
+                    "explanation": "３三の金と５三の銀の2枚にゃ。ここは守りが厚いにゃ。",
                     "diagram": {
-                      "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P1P2P1/PP1P1PP1P/1BK1G2R1/LNSG2SNL b - 1",
+                      "sfen": "9/9/4s1g2/5p2p/9/5P3/9/9/9 b - 1",
                       "range": {
-                        "fileMin": 4,
-                        "fileMax": 9,
-                        "rankMin": 6,
-                        "rankMax": 9
-                      }
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4d",
+                          "tone": "strong"
+                        }
+                      ]
                     }
                   }
                 },
                 {
                   "order": 9,
-                  "sfen": "lns1kgsnl/1r2g2b1/ppppppppp/9/9/P1PPPP3/1PB3PPP/2SRGK3/LN3GSNL b - 1",
+                  "sfen": "lns1k1snl/1r2g1gb1/ppppppppp/9/9/2P1P2PP/PP1P1PP2/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
-                      "4h3h",
+                      "5i6h",
                       "9c9d",
                       {
-                        "move": "3h2h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と銀を動かすにゃ。"
+                        "move": "6h7h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と金を動かすにゃ。"
                       },
                       "1c1d",
                       {
-                        "move": "3i3h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
+                        "move": "4i5h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
                       }
                     ],
                     [
-                      "3i3h",
+                      "5i6h",
                       "9c9d",
                       {
-                        "move": "4h3i",
+                        "move": "4i5h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と金を動かすにゃ。"
+                      },
+                      "1c1d",
+                      {
+                        "move": "6h7h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                      }
+                    ],
+                    [
+                      "4i5h",
+                      "9c9d",
+                      {
+                        "move": "5i6h",
                         "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉を動かすにゃ。"
                       },
                       "1c1d",
                       {
-                        "move": "3i2h",
+                        "move": "6h7h",
                         "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
                       }
                     ]
                   ],
-                  "instruction": "美濃囲いを組むにゃ！玉と銀を動かして、あと3手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
-                  "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
+                  "instruction": "舟囲いを組むにゃ！玉と金を動かして、あと3手で舟囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
                 }
               ]
             },
@@ -3119,7 +4600,7 @@
                   "type": "slide",
                   "content": {
                     "title": "銀を捨てて突破",
-                    "body": "相手が「２三歩」と守ったら、「同銀成」と銀を捨てて突っこむにゃ。金で取られても、飛車で取り返して成れるにゃ。",
+                    "body": "相手が「２三歩」と守ったら、「同銀成」と銀を捨てて突っこむにゃ。金で取られても、飛車で取り返して成れるにゃ。数の攻めで突破にゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g1gb1/2ppppppp/p6S1/1p7/9/PPPPPPP1P/1B5R1/LNSGKG1NL b P 1",
                       "range": {
@@ -3154,11 +4635,11 @@
                   "content": {
                     "question": "相手が金で取ったにゃ。棒銀の次の手はどれかにゃ？",
                     "choices": [
-                      "同飛成",
                       "９六歩",
+                      "同飛成",
                       "２四飛"
                     ],
-                    "answerIndex": 0,
+                    "answerIndex": 1,
                     "explanation": "同飛成にゃ。金を取って、飛車が龍に成れるにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g2b1/2pppppgp/p8/1p7/9/PPPPPPP1P/1B5R1/LNSGKG1NL b 2Ps 1",
@@ -3183,10 +4664,10 @@
                     "question": "２四歩から龍ができるまでに、歩と銀を取られ、歩2枚と金を取ったにゃ。駒の損得はどうなったかにゃ？",
                     "choices": [
                       "損をした",
-                      "得をした",
-                      "損得なし"
+                      "損得なし",
+                      "得をした"
                     ],
-                    "answerIndex": 1,
+                    "answerIndex": 2,
                     "explanation": "取られたのは歩1点と銀5点、取ったのは歩2点と金6点で、2点の得にゃ。そのうえ龍もできたにゃ。"
                   }
                 },
@@ -3200,7 +4681,7 @@
                   "type": "slide",
                   "content": {
                     "title": "龍ができた",
-                    "body": "飛車が成って龍になったにゃ。龍は飛車の動きに、斜めに1マスずつ動けるのが加わった、とても強い駒にゃ。棒銀の成功にゃ。",
+                    "body": "飛車が成って龍になったにゃ。龍は飛車の動きに、斜めに1マスずつ動けるのが加わった、とても強い駒にゃ。攻めのゴールにとどいたにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g2b1/2ppppp+Rp/p8/1p7/9/PPPPPPP1P/1B7/LNSGKG1NL b G2Ps 1",
                       "range": {
@@ -3229,11 +4710,11 @@
                   "content": {
                     "question": "光った龍は、いま何マス動けるかにゃ？",
                     "choices": [
+                      "12マス",
                       "5マス",
-                      "8マス",
-                      "12マス"
+                      "8マス"
                     ],
-                    "answerIndex": 2,
+                    "answerIndex": 0,
                     "explanation": "たて横に遠くまでと、斜めに1マスずつ。相手の駒も取れるので、12マス動けるにゃ。大あばれできるにゃ。",
                     "diagram": {
                       "sfen": "ln2k1snl/1rs1g2b1/2ppppp+Rp/p8/1p7/9/PPPPPPP1P/1B7/LNSGKG1NL b G2Ps 1",
@@ -3263,17 +4744,17 @@
                   "content": {
                     "question": "棒銀で、最後に成りこんだ駒はどれかにゃ？",
                     "choices": [
-                      "飛車",
                       "銀",
+                      "飛車",
                       "角"
                     ],
-                    "answerIndex": 0,
+                    "answerIndex": 1,
                     "explanation": "飛車にゃ。銀は捨てて、飛車が龍になって成りこんだにゃ。"
                   }
                 },
                 {
                   "order": 7,
-                  "sfen": "ln4snl/1rs1gkgb1/2p1p1ppp/pp1p1p1S1/9/9/PPPPPPP1P/1BGK3R1/LNS2G1NL b P 1",
+                  "sfen": "ln4snl/1rs1gkgb1/3pppppp/p1p4S1/1p7/P8/1PPPPPP1P/1B1K3R1/LNSG1G1NL b P 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3285,7 +4766,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "lns3snl/1r2gk1b1/p3pppgp/1ppp5/9/9/PPPPPPP1P/1B5R1/LNSGKG1NL b 2Ps 1",
+                  "sfen": "ln2k1snl/1rs1g2b1/4pppgp/p1pp5/1p7/9/PPPPPPP1P/1BGK3R1/LNS2G1NL b 2Ps 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3293,7 +4774,7 @@
                     ]
                   ],
                   "instruction": "相手が金で取ったにゃ。飛車で金を取って、成るにゃ！",
-                  "explanation": "同飛成で、龍ができたにゃ！銀を1枚わたしたけれど、金と歩を取って、龍も作れたにゃ。棒銀の成功にゃ。"
+                  "explanation": "同飛成で、龍ができたにゃ！銀を1枚わたしたけれど、金と歩を取って、龍も作れたにゃ。攻めのゴールにとどいたにゃ。"
                 }
               ]
             },
@@ -3311,7 +4792,7 @@
                   "type": "slide",
                   "content": {
                     "title": "棒銀でよくある失敗",
-                    "body": "攻める前に、この3つを思い出すにゃ。",
+                    "body": "玉を囲ってから攻めるにゃ。攻める前に、この3つを思い出すにゃ。",
                     "layout": "points",
                     "points": {
                       "headline": "攻めの数と、相手の利きを見る",
@@ -3347,11 +4828,11 @@
                     "question": "棒銀で、歩をぶつける前にたしかめることはどれかにゃ？",
                     "choices": [
                       "持ち駒が何枚あるか",
-                      "攻めの数が足りているか",
-                      "相手の玉が囲えているか"
+                      "飛車が何マス動けるか",
+                      "攻めの数が足りているか"
                     ],
-                    "answerIndex": 1,
-                    "explanation": "攻めの数にゃ。攻める駒が守る駒より多ければ、突破できるにゃ。"
+                    "answerIndex": 2,
+                    "explanation": "攻めの数にゃ。数の攻めで、攻める駒が守る駒より多ければ、突破できるにゃ。"
                   }
                 },
                 {
@@ -3365,11 +4846,11 @@
                   "content": {
                     "question": "棒銀でよくある失敗はどれかにゃ？",
                     "choices": [
+                      "相手の角の利きを見落とす",
                       "飛車先の歩を伸ばす",
-                      "銀を前に出す",
-                      "相手の角の利きを見落とす"
+                      "銀を前に出す"
                     ],
-                    "answerIndex": 2,
+                    "answerIndex": 0,
                     "explanation": "角の利きの見落としにゃ。角道が開いていると、進めた銀や飛車を、遠くから角にねらわれるにゃ。"
                   }
                 },
@@ -3389,7 +4870,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgk1snl/1r4gb1/1pppp1ppp/p4p3/7P1/9/PPPPPPP1P/1B4SR1/LNSGKG1NL b - 1",
+                  "sfen": "lnsg2snl/1r3kgb1/pp2p1ppp/2pp1p3/7P1/P8/1PPPPPP1P/1BG3SR1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3401,7 +4882,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "ln1gk1snl/1rs3gb1/pp2p1ppp/2pp1p3/7P1/7S1/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
+                  "sfen": "ln1g2snl/1rs2kgb1/1p2p1ppp/p1pp1p3/7P1/P6S1/1PPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3409,11 +4890,11 @@
                     ]
                   ],
                   "instruction": "銀を、端のほうへ右斜め前に出るにゃ！",
-                  "explanation": "１五銀で、銀が２四のマスにも利くようになったにゃ。２四には、歩と銀の2枚で攻めかかれるにゃ。"
+                  "explanation": "１五銀で、銀が２四のマスにも利くようになったにゃ。２四には、歩と銀の2枚で攻めかかれるにゃ。数の攻めにゃ。"
                 },
                 {
                   "order": 7,
-                  "sfen": "ln4snl/1rs1gkgb1/1pp1ppppp/p2p3S1/9/9/PPPPPPP1P/1B5R1/LNSGKG1NL b P 1",
+                  "sfen": "ln2k1snl/1rs1g1gb1/2p1p1ppp/p2p1p1S1/1p7/P8/1PPPPPP1P/1BG4R1/LNS1KG1NL b P 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3425,7 +4906,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1g2snl/1rs2k1b1/p3pppgp/2pp5/1p7/9/PPPPPPP1P/1B1K3R1/LNSG1G1NL b 2Ps 1",
+                  "sfen": "ln2k1snl/1rs1g2b1/4pppgp/pppp5/9/P8/1PPPPPP1P/1B5R1/LNSGKG1NL b 2Ps 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3433,14 +4914,14 @@
                     ]
                   ],
                   "instruction": "相手が金で取ったにゃ。飛車で金を取って、成るにゃ！",
-                  "explanation": "同飛成で、龍ができたにゃ！銀を1枚わたしたけれど、金と歩を取って、龍も作れたにゃ。棒銀の成功にゃ。"
+                  "explanation": "同飛成で、龍ができたにゃ！銀を1枚わたしたけれど、金と歩を取って、龍も作れたにゃ。攻めのゴールにとどいたにゃ。"
                 }
               ]
             }
           ]
         },
         {
-          "order": 4,
+          "order": 5,
           "title": "練習: 序盤の次の一手",
           "lessons": [
             {
@@ -3449,7 +4930,7 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/9/PPPPPPPPP/1BG4R1/LNS1KGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1rs4b1/ppppppppp/9/9/9/PPPPPPPPP/1BG4R1/LNS1KGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3461,7 +4942,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppp1ppp/5p3/9/9/PPPPPPPPP/1B2G2R1/LNSGK1SNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3473,11 +4954,14 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsgkgsnl/1r5b1/pp2ppppp/2pp5/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/p2pp1ppp/1pp2p3/9/2P4P1/PP1PPPP1P/1BG2S1R1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5i6h"
+                    ],
+                    [
+                      "5i6i"
                     ]
                   ],
                   "instruction": "玉を動かして、飛車から遠ざけるにゃ！",
@@ -3485,7 +4969,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "lns1k1snl/1r2g1gb1/ppp1ppppp/3p5/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "ln1g1gsnl/1rs2k1b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3497,7 +4981,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/1pp1ppppp/p2p5/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1g1gsnl/1rs2k1b1/ppppppppp/9/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3509,7 +4993,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "ln1g2snl/1rs2kgb1/pp2ppppp/2pp5/9/P1PP4P/1P2PPPP1/1BR6/LNSGKGSNL b - 1",
+                  "sfen": "lns1k1snl/1r2g1gb1/p1p1ppppp/1p1p5/9/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3527,19 +5011,19 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2PPPP2P/PPB3PP1/2SRG1S2/LN3GKNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/P1PPPP3/1PB3PPP/2SR2SK1/LN1G1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
-                      "3i2h"
+                      "6i5h"
                     ]
                   ],
-                  "instruction": "美濃囲いを組むにゃ！玉を動かして、あと1手で美濃囲いを完成させるにゃ。",
+                  "instruction": "美濃囲いを組むにゃ！金を動かして、あと1手で美濃囲いを完成させるにゃ。",
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
                 },
                 {
                   "order": 2,
-                  "sfen": "ln1gkgsnl/1rs4b1/p1ppppppp/1p7/9/P1P1P2P1/1P1P1PP1P/1BK4R1/LNSG1GSNL b - 1",
+                  "sfen": "ln1gkgsnl/1rs4b1/p1ppppppp/1p7/9/2P1P2PP/PP1P1PP2/1BK4R1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3551,7 +5035,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/1p7/9/P1PPPP3/1PB3PPP/2SR3K1/LN1G1GSNL b - 1",
+                  "sfen": "lns1k1snl/1r2g1gb1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR3K1/LN1G1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3576,12 +5060,12 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "lnsgkgsnl/1r5b1/1pppppppp/p8/9/2P1P2P1/PP1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/pppppppp1/8p/9/P1P1P2P1/1P1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6h7h",
-                      "1c1d",
+                      "9c9d",
                       {
                         "move": "4i5h",
                         "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
@@ -3589,7 +5073,7 @@
                     ],
                     [
                       "4i5h",
-                      "1c1d",
+                      "9c9d",
                       {
                         "move": "6h7h",
                         "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
@@ -3601,50 +5085,37 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lns1kgsnl/1r2g2b1/pppppppp1/8p/9/2PPPP2P/PPB3PP1/2SR2K2/LN1G1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppppp1/1p6p/9/2PPPP2P/PPB3PP1/2SRGK3/LN3GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
-                      "3h2h",
-                      "9c9d",
-                      {
-                        "move": "6i5h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！金と銀を動かすにゃ。"
-                      },
-                      "8c8d",
-                      {
-                        "move": "3i3h",
-                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
-                      }
-                    ],
-                    [
-                      "3h2h",
-                      "9c9d",
-                      {
-                        "move": "3i3h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！金と銀を動かすにゃ。"
-                      },
-                      "8c8d",
-                      {
-                        "move": "6i5h",
-                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
-                      }
-                    ],
-                    [
-                      "6i5h",
+                      "4h3h",
                       "9c9d",
                       {
                         "move": "3h2h",
                         "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と銀を動かすにゃ。"
                       },
-                      "8c8d",
+                      "7c7d",
                       {
                         "move": "3i3h",
                         "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
                       }
+                    ],
+                    [
+                      "3i3h",
+                      "9c9d",
+                      {
+                        "move": "4h3i",
+                        "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉を動かすにゃ。"
+                      },
+                      "7c7d",
+                      {
+                        "move": "3i2h",
+                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                      }
                     ]
                   ],
-                  "instruction": "美濃囲いを組むにゃ！玉と金と銀を動かして、あと3手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "instruction": "美濃囲いを組むにゃ！玉と銀を動かして、あと3手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
                 }
               ]
@@ -3655,7 +5126,7 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "ln1gk1snl/1rs3gb1/2ppppppp/pp7/7P1/9/PPPPPPP1P/1BGK3R1/LNS2GSNL b - 1",
+                  "sfen": "lnsgk1snl/1r4gb1/pp1pp1ppp/2p2p3/7P1/9/PPPPPPP1P/1BG4R1/LNS1KGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3667,7 +5138,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "lns1k1snl/1r2g1gb1/ppp1p1ppp/3p1p3/7P1/9/PPPPPPP1P/1B1K2SR1/LNSG1G1NL b - 1",
+                  "sfen": "ln4snl/1rs1gkgb1/ppppp1ppp/5p3/7P1/9/PPPPPPP1P/1BGK2SR1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3679,7 +5150,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "ln1g2snl/1rs2kgb1/pp1pppppp/2p6/7P1/9/PPPPPPPSP/1B5R1/LNSGKG1NL b - 1",
+                  "sfen": "lnsg2snl/1r3kgb1/p3ppppp/1ppp5/7P1/P8/1PPPPPPSP/1B5R1/LNSGKG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3691,7 +5162,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "lns3snl/1r2gkgb1/3pppppp/p1p6/1p5P1/P6S1/1PPPPPP1P/1B1K3R1/LNSG1G1NL b - 1",
+                  "sfen": "ln2k1snl/1rs1g1gb1/p3ppppp/1ppp5/7P1/P6S1/1PPPPPP1P/1B5R1/LNSGKG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3699,11 +5170,11 @@
                     ]
                   ],
                   "instruction": "銀を、端のほうへ右斜め前に出るにゃ！",
-                  "explanation": "１五銀で、銀が２四のマスにも利くようになったにゃ。２四には、歩と銀の2枚で攻めかかれるにゃ。"
+                  "explanation": "１五銀で、銀が２四のマスにも利くようになったにゃ。２四には、歩と銀の2枚で攻めかかれるにゃ。数の攻めにゃ。"
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsg2snl/1r3kgb1/4ppppp/p1pp5/1p5PS/P8/1PPPPPP1P/1B5R1/LNSGKG1NL b - 1",
+                  "sfen": "lns3snl/1r2gkgb1/1p2p1ppp/p1pp1p3/7PS/9/PPPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3711,11 +5182,11 @@
                     ]
                   ],
                   "instruction": "いよいよ攻めにゃ。飛車先の歩を突いて、ぶつけるにゃ！",
-                  "explanation": "２四歩で、歩をぶつけたにゃ。相手が歩で取っても、銀で取り返せるにゃ。攻めの数が多いほうが勝つにゃ。"
+                  "explanation": "２四歩で、歩をぶつけて突破口を作ったにゃ。相手が歩で取っても、銀で取り返せるにゃ。攻めの数が多いほうが勝つにゃ。"
                 },
                 {
                   "order": 6,
-                  "sfen": "ln2k1snl/1rs1g1gb1/4ppp1p/p1pp3p1/1p6S/P8/1PPPPPP1P/1B1K3R1/LNSG1G1NL b p 1",
+                  "sfen": "ln4snl/1rs1gkgb1/p1p1ppp1p/1p1p3p1/8S/9/PPPPPPP1P/1B5R1/LNSGKG1NL b p 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3733,23 +5204,23 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "ln1gkgsnl/1rs4b1/1pppppppp/p8/9/P1P1P2P1/1P1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P1P2P1/PP1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6h7h",
-                      "1c1d",
+                      "8c8d",
                       {
                         "move": "4i5h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
+                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
                       }
                     ],
                     [
                       "4i5h",
-                      "1c1d",
+                      "8c8d",
                       {
                         "move": "6h7h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
                       }
                     ]
                   ],
@@ -3758,7 +5229,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "lnsg1gsnl/1r3k1b1/1pppppppp/p8/9/P6P1/1PPPPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1BG4R1/LNS1KGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3770,24 +5241,32 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "ln1gkgsnl/1rs4b1/pppppppp1/8p/9/2PPPP3/PPB3PPP/2SRGKS2/LN3G1NL b - 1",
+                  "sfen": "ln1gkgsnl/1rs4b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR3K1/LN1G1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
-                      "4h3i",
+                      "6i5h",
                       "9c9d",
                       {
-                        "move": "3i2h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                        "move": "3i3h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！銀を動かすにゃ。"
+                      }
+                    ],
+                    [
+                      "3i3h",
+                      "9c9d",
+                      {
+                        "move": "6i5h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
                       }
                     ]
                   ],
-                  "instruction": "美濃囲いを組むにゃ！玉を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "instruction": "美濃囲いを組むにゃ！金と銀を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
                 },
                 {
                   "order": 4,
-                  "sfen": "ln4snl/1rs1gkgb1/1p2p1ppp/p1pp1p1S1/9/P8/1PPPPPP1P/1BG4R1/LNS1KG1NL b P 1",
+                  "sfen": "ln4snl/1rs1gkgb1/p3p1ppp/1ppp1p1S1/9/P8/1PPPPPP1P/1B1K3R1/LNSG1G1NL b P 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3799,7 +5278,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/pppppppp1/8p/9/2P1P2P1/PP1P1PP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1rs4b1/p1ppppppp/1p7/9/2P1P2P1/PP1P1PP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3809,10 +5288,10 @@
                         "move": "6h7h",
                         "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と金を動かすにゃ。"
                       },
-                      "8c8d",
+                      "1c1d",
                       {
                         "move": "4i5h",
-                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
                       }
                     ],
                     [
@@ -3822,10 +5301,10 @@
                         "move": "4i5h",
                         "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉と金を動かすにゃ。"
                       },
-                      "8c8d",
+                      "1c1d",
                       {
                         "move": "6h7h",
-                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
                       }
                     ],
                     [
@@ -3835,10 +5314,10 @@
                         "move": "5i6h",
                         "instruction": "相手は端の歩を突いたにゃ。あと2手で完成にゃ！玉を動かすにゃ。"
                       },
-                      "8c8d",
+                      "1c1d",
                       {
                         "move": "6h7h",
-                        "instruction": "相手は歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
                       }
                     ]
                   ],
@@ -3847,7 +5326,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "ln4snl/1rs1gk1b1/1p2pppgp/p1pp5/9/9/PPPPPPP1P/1B1K3R1/LNSG1G1NL b 2Ps 1",
+                  "sfen": "lnsgk1snl/1r5b1/4p1pgp/pppp1p3/9/9/PPPPPPP1P/1B5R1/LNSGKG1NL b 2Ps 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3855,17 +5334,104 @@
                     ]
                   ],
                   "instruction": "相手が金で取ったにゃ。飛車で金を取って、成るにゃ！",
-                  "explanation": "同飛成で、龍ができたにゃ！銀を1枚わたしたけれど、金と歩を取って、龍も作れたにゃ。棒銀の成功にゃ。"
+                  "explanation": "同飛成で、龍ができたにゃ！銀を1枚わたしたけれど、金と歩を取って、龍も作れたにゃ。攻めのゴールにとどいたにゃ。"
                 }
               ]
             },
             {
               "order": 5,
+              "title": "練習: 攻めと守り",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/6s2/3s1p3/3p1PS2/4S4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4e4d"
+                    ],
+                    [
+                      "3e4d"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると銀を取られて損をするにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/1Gpg5/9/9/9/2N4S1 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7i8g"
+                    ],
+                    [
+                      "7i6g"
+                    ]
+                  ],
+                  "instruction": "ねらっている相手の歩は、攻める駒1枚と守る駒1枚にゃ。いま取ると損にゃ。攻めの駒を1枚足して、数で勝つにゃ！",
+                  "explanation": "桂を足して、攻める駒が2枚、守る駒が1枚になったにゃ。次に歩を取れば、取り返されても、もう1枚で取り返せるにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/ps1gp2p1/5G3/PG2P1SP1/9/9/8S b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e"
+                    ]
+                  ],
+                  "instruction": "歩をぶつけて、突破口を作るにゃ！取られても取り返せる歩を選んで、1つ前に突くにゃ。",
+                  "explanation": "この歩は、取られても銀で取り返せるにゃ。歩を取り替えると、攻めの道が開くにゃ。ほかの歩は、相手の守りのほうが多くて、取られて損をするにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/3gP4/9/5S3/9/3G5 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4f"
+                    ]
+                  ],
+                  "instruction": "自分の歩が、相手にねらわれているにゃ。逃げずに、ほかの駒で守りの駒を足すにゃ！",
+                  "explanation": "銀を動かして、ねらわれた歩に守りの駒を足したにゃ。取られても取り返せるので、相手は取りにくいにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/2g6/8g/9/9/1R7/9/4G4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8f8a+"
+                    ]
+                  ],
+                  "instruction": "飛車を、相手に取られないマスに成りこむにゃ！龍を作るのが、攻めのゴールにゃ。",
+                  "explanation": "飛車が成って、龍になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/1s7/2p4pg/1G4G2/6N2/9/S8/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e2d"
+                    ],
+                    [
+                      "3f2d"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると金を取られて損をするにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 6,
               "title": "練習: 次の一手のまとめ",
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/2p1ppppp/pp1p5/9/7PP/PPPPPPP2/1BG4R1/LNS1KGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3877,7 +5443,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "lns1k1snl/1r2g1gb1/p1p1ppppp/1p1p5/9/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p3p2pp/1ppp1pp2/9/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3889,7 +5455,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "ln2k1snl/1rs1g1gb1/p1p1p1ppp/3p1p3/1p5PS/9/PPPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
+                  "sfen": "ln4snl/1rs1gkgb1/p2pppppp/1pp6/7PS/9/PPPPPPP1P/1B5R1/LNSGKG1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3897,28 +5463,36 @@
                     ]
                   ],
                   "instruction": "いよいよ攻めにゃ。飛車先の歩を突いて、ぶつけるにゃ！",
-                  "explanation": "２四歩で、歩をぶつけたにゃ。相手が歩で取っても、銀で取り返せるにゃ。攻めの数が多いほうが勝つにゃ。"
+                  "explanation": "２四歩で、歩をぶつけて突破口を作ったにゃ。相手が歩で取っても、銀で取り返せるにゃ。攻めの数が多いほうが勝つにゃ。"
                 },
                 {
                   "order": 4,
-                  "sfen": "lns1kgsnl/1r2g2b1/ppppppppp/9/9/2PPPP2P/PPB3PP1/2SRGKS2/LN3G1NL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/P1PPPP3/1PB3PPP/2SR2S2/LN1G1GKNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
-                      "4h3i",
+                      "6i5h",
                       "9c9d",
                       {
                         "move": "3i2h",
                         "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！玉を動かすにゃ。"
                       }
+                    ],
+                    [
+                      "3i2h",
+                      "9c9d",
+                      {
+                        "move": "6i5h",
+                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
+                      }
                     ]
                   ],
-                  "instruction": "美濃囲いを組むにゃ！玉を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "instruction": "美濃囲いを組むにゃ！玉と金を動かして、あと2手で美濃囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "美濃囲いの完成にゃ！飛車を左に振って、玉を２八まで動かし、３八の銀と４九・５八の金で守る形にゃ。振り飛車でいちばんよく使う囲いで、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。"
                 },
                 {
                   "order": 5,
-                  "sfen": "lns3snl/1r2gkgb1/1p1pp1p1p/p1p2p1p1/8S/9/PPPPPPP1P/1B5R1/LNSGKG1NL b p 1",
+                  "sfen": "ln2k1snl/1rs1g1gb1/3pp1p1p/ppp2p1p1/8S/9/PPPPPPP1P/1BG4R1/LNS1KG1NL b p 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3930,19 +5504,11 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "lnsgk1snl/1r4gb1/pppppppp1/8p/9/P1P1P2P1/1P1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppppp1/1p6p/9/2P1P2P1/PP1P1PP1P/1B2G2R1/LNSGK1SNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
-                      "6h7h",
-                      "9c9d",
-                      {
-                        "move": "4i5h",
-                        "instruction": "相手は端の歩を突いたにゃ。あと1手で完成にゃ！金を動かすにゃ。"
-                      }
-                    ],
-                    [
-                      "4i5h",
+                      "5i6h",
                       "9c9d",
                       {
                         "move": "6h7h",
@@ -3950,7 +5516,7 @@
                       }
                     ]
                   ],
-                  "instruction": "舟囲いを組むにゃ！玉と金を動かして、あと2手で舟囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
+                  "instruction": "舟囲いを組むにゃ！玉を動かして、あと2手で舟囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
                 }
               ]

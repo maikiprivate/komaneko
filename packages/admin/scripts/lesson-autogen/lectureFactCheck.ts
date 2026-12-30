@@ -10,6 +10,8 @@ import type { SequenceMove } from '../../../app/mocks/lessonData'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
 import {
   appApply,
+  appAttackers,
+  appCovers,
   appExchange,
   appLegal,
   appMoveGain,
@@ -130,16 +132,7 @@ function moverOf(state: BoardState, m: SequenceMove): PieceType | undefined {
       : undefined
 }
 
-/** from の駒が target のマスに利いているか（target の駒の持ち主によらない） */
-function coversApp(state: BoardState, from: Position, target: Position): boolean {
-  const piece = state.board[from.row][from.col]
-  if (!piece) return false
-  const board = state.board.map((r) => [...r])
-  board[target.row][target.col] = { type: 'fu', owner: piece.owner === 'sente' ? 'gote' : 'sente' }
-  return appGetPossibleMoves(board, from, piece).some(
-    (p: Position) => p.row === target.row && p.col === target.col,
-  )
-}
+const coversApp = appCovers
 
 /** square の駒にひもを付けている（利いている）自分の駒のマス */
 export function himoOf(state: BoardState, square: string): string[] {
@@ -383,15 +376,7 @@ export function hasCastle(state: BoardState, castle: string): boolean {
 
 /** マス square に利いている side の駒の数 */
 export function attackersOf(state: BoardState, square: string, side: 'sente' | 'gote'): number {
-  const t = pos(square)
-  let n = 0
-  for (let row = 0; row < 9; row++) {
-    for (let col = 0; col < 9; col++) {
-      const p = state.board[row][col]
-      if (p && p.owner === side && coversApp(state, { row, col }, t)) n++
-    }
-  }
-  return n
+  return appAttackers(state, pos(square), side)
 }
 
 const sameState = (a: BoardState, b: BoardState) => {
