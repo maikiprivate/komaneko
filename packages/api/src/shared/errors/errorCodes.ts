@@ -19,6 +19,21 @@ export const ErrorCodes = {
   INVALID_INPUT: { status: 400, message: '入力が不正です' },
   MISSING_REQUIRED_FIELD: { status: 400, message: '必須項目が入力されていません' },
 
+  // ========== リクエスト（Fastify が本文を読む段階で返すもの） ==========
+  BAD_REQUEST: { status: 400, message: 'リクエストが不正です' },
+  INVALID_JSON: { status: 400, message: 'リクエストの本文が JSON として読めません' },
+  PAYLOAD_TOO_LARGE: { status: 413, message: 'リクエストの本文が大きすぎます' },
+  UNSUPPORTED_MEDIA_TYPE: {
+    status: 415,
+    message:
+      'この形式（Content-Type）の本文には対応していません。application/json で送ってください',
+  },
+  RATE_LIMITED: {
+    status: 429,
+    message: 'リクエストが多すぎます。しばらくしてからもう一度お試しください',
+  },
+  ROUTE_NOT_FOUND: { status: 404, message: '指定された URL が見つかりません' },
+
   // ========== リソース ==========
   USER_NOT_FOUND: { status: 404, message: 'ユーザーが見つかりません' },
   LESSON_NOT_FOUND: { status: 404, message: 'レッスンが見つかりません' },

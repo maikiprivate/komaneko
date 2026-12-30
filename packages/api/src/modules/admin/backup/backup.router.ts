@@ -15,6 +15,7 @@ import { getAuthenticatedUserId } from '../../../shared/utils/getAuthenticatedUs
 import { createAuthRepository } from '../../auth/auth.repository.js'
 import { createBackupRepository } from './backup.repository.js'
 import {
+  type ImportOptions,
   importOptionsSchema,
   lessonFullExportSchema,
   lessonImportRequestSchema,
@@ -23,6 +24,29 @@ import {
 } from './backup.schema.js'
 import { BackupService } from './backup.service.js'
 import { backupFileExists, getBackupFilePath } from './backup.storage.js'
+
+/**
+ * アップロードで受け付ける本文の大きさの上限。
+ * Fastify の既定は 1 MiB で、レッスン全体のエクスポートはコースが増えるといずれこえる
+ * （2026-12 時点で1章あたり 60〜120 KB。サーバーに保存するファイルは整形済みでその約2〜3倍）
+ */
+const UPLOAD_BODY_LIMIT = 10 * 1024 * 1024
+
+/**
+ * アップロードのオプション（クエリの duplicateAction）を読む。
+ * 打ち間違いを黙って skip にすると、上書きしたつもりで何も変わらないので 400 にする
+ */
+function parseUploadOptions(query: unknown): ImportOptions {
+  const { duplicateAction } = (query ?? {}) as { duplicateAction?: string }
+  const result = importOptionsSchema.safeParse({ duplicateAction: duplicateAction ?? 'skip' })
+  if (!result.success) {
+    throw new AppError('INVALID_INPUT', {
+      message: 'duplicateAction は skip か overwrite を指定してください',
+      errors: result.error.flatten().fieldErrors,
+    })
+  }
+  return result.data
+}
 
 /** レスポンス用のタイムスタンプを生成 */
 function getMeta() {
@@ -61,36 +85,30 @@ export async function adminBackupRouter(app: FastifyInstance) {
   /**
    * DELETE /files/:filename - バックアップファイル削除
    */
-  app.delete<{ Params: { filename: string } }>(
-    '/files/:filename',
-    async (request, reply) => {
-      await backupService.deleteFile(request.params.filename)
-      return reply.status(204).send()
-    }
-  )
+  app.delete<{ Params: { filename: string } }>('/files/:filename', async (request, reply) => {
+    await backupService.deleteFile(request.params.filename)
+    return reply.status(204).send()
+  })
 
   /**
    * GET /files/:filename/download - バックアップファイルダウンロード
    */
-  app.get<{ Params: { filename: string } }>(
-    '/files/:filename/download',
-    async (request, reply) => {
-      const { filename } = request.params
+  app.get<{ Params: { filename: string } }>('/files/:filename/download', async (request, reply) => {
+    const { filename } = request.params
 
-      const exists = await backupFileExists(filename)
-      if (!exists) {
-        throw new AppError('BACKUP_FILE_NOT_FOUND')
-      }
-
-      const filePath = getBackupFilePath(filename)
-      const stream = createReadStream(filePath)
-
-      return reply
-        .header('Content-Type', 'application/json')
-        .header('Content-Disposition', `attachment; filename="${filename}"`)
-        .send(stream)
+    const exists = await backupFileExists(filename)
+    if (!exists) {
+      throw new AppError('BACKUP_FILE_NOT_FOUND')
     }
-  )
+
+    const filePath = getBackupFilePath(filename)
+    const stream = createReadStream(filePath)
+
+    return reply
+      .header('Content-Type', 'application/json')
+      .header('Content-Disposition', `attachment; filename="${filename}"`)
+      .send(stream)
+  })
 
   // ===========================================================================
   // 詰将棋
@@ -107,8 +125,8 @@ export async function adminBackupRouter(app: FastifyInstance) {
   /**
    * POST /tsumeshogi/import - 詰将棋インポート
    *
-   * ボディに filename を指定した場合はサーバー上のファイルからインポート。
-   * multipart/form-data でファイルをアップロードした場合はそのファイルからインポート。
+   * ボディに filename を指定して、サーバー上のファイルからインポートする。
+   * （ファイルを送って取り込むのは /tsumeshogi/import/upload）
    */
   app.post('/tsumeshogi/import', async (request, reply) => {
     // リクエストボディをパース
@@ -136,31 +154,29 @@ export async function adminBackupRouter(app: FastifyInstance) {
 
   /**
    * POST /tsumeshogi/import/upload - 詰将棋インポート（ファイルアップロード）
+   *
+   * 管理画面はファイルを読んで JSON の本文（application/json）で送る。
+   * multipart/form-data は受け付けず、415 UNSUPPORTED_MEDIA_TYPE を返す
    */
-  app.post('/tsumeshogi/import/upload', async (request, reply) => {
-    // JSONボディとしてデータを受け取る
-    const parseResult = tsumeshogiExportSchema.safeParse(request.body)
-    if (!parseResult.success) {
-      throw new AppError('INVALID_INPUT', {
-        errors: parseResult.error.flatten().fieldErrors,
-      })
-    }
+  app.post(
+    '/tsumeshogi/import/upload',
+    { bodyLimit: UPLOAD_BODY_LIMIT },
+    async (request, reply) => {
+      // JSONボディとしてデータを受け取る
+      const parseResult = tsumeshogiExportSchema.safeParse(request.body)
+      if (!parseResult.success) {
+        throw new AppError('INVALID_INPUT', {
+          errors: parseResult.error.flatten().fieldErrors,
+        })
+      }
 
-    // オプションはクエリパラメータから取得
-    const query = request.query as { duplicateAction?: string }
-    const optionsResult = importOptionsSchema.safeParse({
-      duplicateAction: query.duplicateAction ?? 'skip',
-    })
-    const options = optionsResult.success
-      ? optionsResult.data
-      : { duplicateAction: 'skip' as const }
+      // オプションはクエリパラメータから取得
+      const options = parseUploadOptions(request.query)
 
-    const result = await backupService.importTsumeshogiFromData(
-      parseResult.data.items,
-      options
-    )
-    return reply.send({ data: result, meta: getMeta() })
-  })
+      const result = await backupService.importTsumeshogiFromData(parseResult.data.items, options)
+      return reply.send({ data: result, meta: getMeta() })
+    },
+  )
 
   // ===========================================================================
   // レッスン
@@ -200,8 +216,11 @@ export async function adminBackupRouter(app: FastifyInstance) {
 
   /**
    * POST /lesson/import/upload - レッスンインポート（ファイルアップロード）
+   *
+   * 管理画面はファイルを読んで JSON の本文（application/json）で送る。
+   * multipart/form-data は受け付けず、415 UNSUPPORTED_MEDIA_TYPE を返す
    */
-  app.post('/lesson/import/upload', async (request, reply) => {
+  app.post('/lesson/import/upload', { bodyLimit: UPLOAD_BODY_LIMIT }, async (request, reply) => {
     const parseResult = lessonFullExportSchema.safeParse(request.body)
     if (!parseResult.success) {
       throw new AppError('INVALID_INPUT', {
@@ -209,18 +228,9 @@ export async function adminBackupRouter(app: FastifyInstance) {
       })
     }
 
-    const query = request.query as { duplicateAction?: string }
-    const optionsResult = importOptionsSchema.safeParse({
-      duplicateAction: query.duplicateAction ?? 'skip',
-    })
-    const options = optionsResult.success
-      ? optionsResult.data
-      : { duplicateAction: 'skip' as const }
+    const options = parseUploadOptions(request.query)
 
-    const result = await backupService.importLessonFromData(
-      parseResult.data.items,
-      options
-    )
+    const result = await backupService.importLessonFromData(parseResult.data.items, options)
     return reply.send({ data: result, meta: getMeta() })
   })
 }
