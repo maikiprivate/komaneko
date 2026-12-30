@@ -4,7 +4,6 @@
  * 管理者専用のデータバックアップ・リストア機能。
  */
 
-import { createReadStream } from 'node:fs'
 import type { FastifyInstance } from 'fastify'
 
 import { prisma } from '../../../db/client.js'
@@ -23,7 +22,7 @@ import {
   tsumeshogiImportRequestSchema,
 } from './backup.schema.js'
 import { BackupService } from './backup.service.js'
-import { backupFileExists, getBackupFilePath } from './backup.storage.js'
+import { backupFileExists, getDriver, readBackupFileContent } from './backup.storage.js'
 
 /**
  * アップロードで受け付ける本文の大きさの上限。
@@ -60,6 +59,8 @@ export async function adminBackupRouter(app: FastifyInstance) {
   const adminMiddleware = createAdminMiddleware(authRepository)
   const backupRepository = createBackupRepository(prisma)
   const backupService = new BackupService(backupRepository)
+  // 保存先の設定（BACKUP_STORAGE・BACKUP_DIR）が間違っていれば、起動時に止める
+  getDriver()
 
   // 認証・認可フック: 全エンドポイントで管理者権限必須
   app.addHook('preHandler', async (request) => {
@@ -101,13 +102,13 @@ export async function adminBackupRouter(app: FastifyInstance) {
       throw new AppError('BACKUP_FILE_NOT_FOUND')
     }
 
-    const filePath = getBackupFilePath(filename)
-    const stream = createReadStream(filePath)
+    // 保存先を差し替えられるように、パスでなく中身を読んで返す（数 MB までなので十分）
+    const content = await readBackupFileContent(filename)
 
     return reply
       .header('Content-Type', 'application/json')
       .header('Content-Disposition', `attachment; filename="${filename}"`)
-      .send(stream)
+      .send(content)
   })
 
   // ===========================================================================

@@ -73,6 +73,8 @@ APP=komaneko-api; ORG=personal; DB_NAME=komaneko-db; DB_CLUSTER=w76geop4g7noplk4
 | `ALLOWED_ORIGINS` | secret（または [env]） | 管理画面を使うなら○ | CORS で許すオリジン。カンマ区切り |
 | `JWT_EXPIRES_IN` | [env] | － | 既定 `30d` |
 | `MIN_APP_VERSION` | [env] | － | 強制アップデート。既定 `0.0.0`（無効） |
+| `BACKUP_STORAGE`・`BACKUP_DIR` | [env] | － | 管理画面のバックアップの保存先。既定は `local`・`packages/api/backups`（デプロイで消える）。`docs/designs/admin-backup.md` の「本番の保存先（案）」 |
+| `FLY_APP_NAME` | Fly が自動で入れる | － | これがあるときだけ、利用回数の制限で `Fly-Client-IP` を利用者の IP として使う（`shared/utils/clientIp.ts`） |
 
 - `.env.example` の `SESSION_SECRET` はコードから読んでいないので不要。
 - `ADMIN_EMAIL`・`ADMIN_PASSWORD` はシード（管理者の作成）を流すときだけ使う。secret には入れない。
@@ -257,6 +259,6 @@ fly mpg status "$DB_CLUSTER"                # DB が動いていること
 
 ## 気をつけること・あとでやること
 
-- **管理画面のバックアップファイルはマシンを作り直すと消える。** 保存先は `packages/api/backups`（`backup.storage.ts`）でコンテナの中。デプロイのたびに消えるので、エクスポートしたらすぐダウンロードする。残したくなったら Fly Volume（1GB で月 $0.15 程度）を `/app/packages/api/backups` にマウントする（ボリュームはマシン1台に結びつく）。
-- **レート制限がユーザーごとに効いていない可能性。** Fastify の `trustProxy` が未設定なので、`request.ip` が Fly のプロキシの IP になり、全員で「1分100リクエスト」を分け合うおそれがある。Fly は `Fly-Client-IP` ヘッダを付けるので、`trustProxy: true` か rate-limit の `keyGenerator` で直す（別タスク）。
+- **管理画面のバックアップファイルはマシンを作り直すと消える。** 保存先は既定で `packages/api/backups`（`backup.storage.ts`）でコンテナの中。デプロイのたびに消えるので、エクスポートしたらすぐダウンロードする。保存先の案（Volume・DB・Tigris）と比べは `docs/designs/admin-backup.md` の「本番の保存先（案）」。
+- **利用回数の制限は利用者の IP ごと**（`feature/server-hardening`）。Fly の上（`FLY_APP_NAME` があるとき）は rate-limit の `keyGenerator` で `Fly-Client-IP` を使う。`X-Forwarded-For` と Fastify の `trustProxy` は使わない（利用者が送った値が残り、偽れるため）。Fly の前に Cloudflare などのプロキシを置くと `Fly-Client-IP` がそのプロキシの IP になるので、そのときは見直す。
 - health check（`/api/health`）は DB に `SELECT 1` を打つ。DB が止まるとマシンが unhealthy になる。

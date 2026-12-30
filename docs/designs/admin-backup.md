@@ -15,8 +15,9 @@
 | **対象外** | User, Session, Hearts, LearningRecord, 各種Record |
 
 ### バックアップファイル保存先
-- **保存場所**: サーバーのファイルシステム（`packages/api/backups/`）
-- **将来拡張**: S3、GCS等のクラウドストレージ対応可能
+- **保存場所**: 既定はサーバーのファイルシステム（`packages/api/backups/`。`BACKUP_DIR` で変えられる）
+- 保存先は `backup.storage.ts` の `BackupStorageDriver` で差し替えられる（`BACKUP_STORAGE`、いまは `local` のみ）
+- **本番（Fly.io）では、既定のままだとデプロイのたびに消える。** 下の「本番の保存先（案）」を参照
 
 ---
 
@@ -71,8 +72,53 @@
 - レッスン: `Course.order` (ユニーク)
 
 ### インポート方法
-1. **サーバー上のファイルから**: `{ "filename": "tsumeshogi-2026-01-10.json" }`
-2. **アップロードファイルから**: multipart/form-data でファイル送信
+1. **サーバー上のファイルから**: `POST /…/import` に `{ "filename": "tsumeshogi-2026-01-10.json", "options": { "duplicateAction": "skip" } }`
+2. **アップロードファイルから**: `POST /…/import/upload?duplicateAction=skip|overwrite` に、ファイルの中身を **JSON の本文（`application/json`）** で送る。
+   管理画面はブラウザでファイルを読み、`JSON.stringify` して送っている（`packages/admin/src/api/backup.ts`）
+   - multipart/form-data は受け付けない（415 `UNSUPPORTED_MEDIA_TYPE`）。送り手が管理画面だけで、
+     multipart にすると `@fastify/multipart` を足し、ファイルを読んでから JSON として検証し直すことになるため
+   - 本文の上限は 10 MiB（Fastify の既定 1 MiB から上げた。こえると 413 `PAYLOAD_TOO_LARGE`）
+   - `duplicateAction` が skip・overwrite 以外なら 400（以前は黙って skip になっていた）
+
+### 上書き（overwrite）の動き
+
+- **詰将棋**: `sfen` または (`moveCount`, `problemNumber`) が同じものを、ID を変えずに更新する
+- **レッスン**: `Course.order` が同じコースの中身を、**セクション・レッスンの ID を変えずに**入れ替える
+  - 学習記録（`LessonRecord.lessonId`）とご意見（`Feedback.lessonId`）はレッスンの ID を外部キーなしで持つ。
+    以前の「コースを消して作り直す」では ID が変わり、利用者の「完了したレッスン」とロックの状態が消えていた
+  - セクション・レッスンの対応づけ（`backup.merge.ts`）: ① タイトルが同じもの（両方でそのタイトルが1つだけのとき）
+    → ② 残りで順番が同じもの → ③ どちらにもなければ新しく作る。DB 側で余ったものは消す
+  - 問題（LessonProblem）はレッスンごとに消して作り直す（問題の ID は学習記録の明細 `LessonProblemAttempt.problemId` にしか残らない）
+  - 全体を1つのトランザクションで行う（上限60秒）
+
+---
+
+## 本番の保存先（案）
+
+2026-12 時点の作り:
+
+| 項目 | 内容 |
+|------|------|
+| 書く場所 | `packages/api/backups/`（コンテナでは `/app/packages/api/backups`）。`backup.storage.ts` |
+| 書くもの | エクスポートした JSON（整形あり）。`tsumeshogi-YYYYMMDD-HHmmss.json`・`lesson-YYYYMMDD-HHmmss.json` |
+| 使う画面 | 管理画面の「バックアップ」: エクスポート → 一覧 → ダウンロード・削除・サーバー上のファイルから取り込み |
+| 大きさ | レッスン4章（約1100ステップ）で約 1.0 MB、詰将棋330問で数十 KB。1回のエクスポートで多くても数 MB |
+| 困ること | Fly ではデプロイ・マシンの作り直しのたびに消える。エクスポートしたらすぐダウンロードすれば実害はない |
+
+| | A. Fly Volume | B. DB に保存 | C. Tigris（S3 互換） |
+|--|--|--|--|
+| 費用 | 1 GB で月 $0.15（スナップショットは別） | 0（MPG の容量の中） | 月 5 GB まで無料、そのあと $0.02/GB・月。転送料なし |
+| コードの手間 | なし（`BACKUP_DIR` を向けるだけ） | 中（テーブルと migration、ドライバー） | 中（`@aws-sdk/client-s3` を足してドライバー） |
+| 本番で要る作業 | `fly volumes create`、`fly.toml` に `[mounts]`、`BACKUP_DIR` | migration（`release_command` で流れる） | `fly storage create`（secrets が自動で入る）、`BACKUP_STORAGE` |
+| 災害復旧になるか | △ マシンのある1台のホストに結びつく。ボリュームのスナップショット頼み | × DB が壊れるとバックアップも一緒に消える | ○ DB ともマシンとも別の場所 |
+| ほかの影響 | ボリュームがあるとマシンを2台にしづらい。デプロイは同じホストで入れ替え | DB が大きくなる（数 MB×回数。古いものは消す運用） | なし |
+
+**おすすめ: C（Tigris）。** 費用はほぼ0で、DB とマシンのどちらが壊れても残るので「災害復旧」の目的に合う。
+本番の作業も `fly storage create` 1回で、secrets（`AWS_ACCESS_KEY_ID` など）は Fly が入れる。
+コードは `BackupStorageDriver` の S3 版を足すだけで、サービス・ルーター・管理画面は変えなくてよい。
+
+急ぎでなければ、当面は「エクスポートしたらすぐダウンロードして手元に置く」でも困らない（MPG にも DB のバックアップがある）。
+A は今日のコードのまま使えるが、ボリュームはマシン1台に結びつくので、のちにマシンを増やすときに外すことになる。
 
 ---
 
@@ -174,7 +220,7 @@ packages/admin/src/
 1. Repository: `createCourseWithNested()`, `deleteCourseById()`, `findCourseByOrder()`
 2. Service: `importLesson(data, options)`
 3. Router: `POST /lesson/import`
-4. 重複処理: skip（スキップ）, overwrite（削除→再作成）
+4. 重複処理: skip（スキップ）, overwrite（ID を変えずに中身を入れ替える。上の「上書きの動き」）
 
 ### Step 6: レッスンバックアップUI（フロントエンド）
 **対象ファイル:**
@@ -245,6 +291,6 @@ packages/admin/src/
 - 全エンドポイントで管理者認証必須
 - Zodによる厳密な入力バリデーション
 - インポート時はトランザクションで実行（部分失敗を防ぐ）
-- `id`, `createdAt`, `updatedAt` はエクスポートから除外（インポート時に再生成）
+- `id`, `createdAt`, `updatedAt` はエクスポートから除外（新しく作るものはインポート時に生成。上書きでは既存の ID を残す）
 - `backups/` ディレクトリは `.gitignore` に追加
-- 将来のクラウドストレージ対応を考慮し、Storage層を抽象化
+- 保存先は `BackupStorageDriver` で差し替える（`BACKUP_STORAGE`・`BACKUP_DIR`。設定が間違っていれば起動時に止まる）
