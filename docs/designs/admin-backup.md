@@ -16,8 +16,10 @@
 
 ### バックアップファイル保存先
 - **保存場所**: 既定はサーバーのファイルシステム（`packages/api/backups/`。`BACKUP_DIR` で変えられる）
-- 保存先は `backup.storage.ts` の `BackupStorageDriver` で差し替えられる（`BACKUP_STORAGE`、いまは `local` のみ）
-- **本番（Fly.io）では、既定のままだとデプロイのたびに消える。** 下の「本番の保存先（案）」を参照
+- 保存先は `backup.storage.ts` の `BackupStorageDriver` で差し替えられる（`BACKUP_STORAGE`: `local`（既定）か `s3`）
+- **本番（Fly.io）は Tigris（`BACKUP_STORAGE=s3`）。** バケットの `backups/` の下に置く（`backup.storage.s3.ts`）。
+  `fly storage create` が入れる `BUCKET_NAME`・`AWS_ACCESS_KEY_ID`・`AWS_SECRET_ACCESS_KEY`・`AWS_ENDPOINT_URL_S3`・`AWS_REGION` を使う。
+  `BACKUP_STORAGE` がなければ、AWS_* があってもローカルに書く
 
 ---
 
@@ -113,7 +115,7 @@
 | 災害復旧になるか | △ マシンのある1台のホストに結びつく。ボリュームのスナップショット頼み | × DB が壊れるとバックアップも一緒に消える | ○ DB ともマシンとも別の場所 |
 | ほかの影響 | ボリュームがあるとマシンを2台にしづらい。デプロイは同じホストで入れ替え | DB が大きくなる（数 MB×回数。古いものは消す運用） | なし |
 
-**おすすめ: C（Tigris）。** 費用はほぼ0で、DB とマシンのどちらが壊れても残るので「災害復旧」の目的に合う。
+**おすすめ: C（Tigris）。→ 2026-12-30 オーナーが C に決定。** 費用はほぼ0で、DB とマシンのどちらが壊れても残るので「災害復旧」の目的に合う。
 本番の作業も `fly storage create` 1回で、secrets（`AWS_ACCESS_KEY_ID` など）は Fly が入れる。
 コードは `BackupStorageDriver` の S3 版を足すだけで、サービス・ルーター・管理画面は変えなくてよい。
 

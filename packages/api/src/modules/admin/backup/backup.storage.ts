@@ -2,17 +2,19 @@
  * バックアップファイルストレージ
  *
  * バックアップファイルの保存・読み込み。保存先は「ドライバー」で差し替えられる。
- * いまはローカルのディレクトリだけ（BACKUP_DIR、既定は packages/api/backups）。
+ * ローカルのディレクトリ（BACKUP_DIR、既定は packages/api/backups）か、
+ * S3 互換のオブジェクトストレージ（BACKUP_STORAGE=s3。本番は Tigris。backup.storage.s3.ts）。
  *
  * 本番（Fly.io）では、ローカルのディレクトリはコンテナの中なのでデプロイのたびに消える。
  * 保存先の案は docs/designs/admin-backup.md の「保存先」を参照。
  * Fly Volume を使うときは BACKUP_DIR をマウント先に向けるだけでよい。
- * S3 互換（Tigris など）にするときは BackupStorageDriver を実装して getDriver で選ぶ。
  */
 
 import { mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { createS3StorageDriverFromEnv } from './backup.storage.s3.js'
 
 /** バックアップファイル情報 */
 export interface BackupFileInfo {
@@ -137,7 +139,7 @@ export function createLocalStorageDriver(dir: string): BackupStorageDriver {
 
 /**
  * 環境変数から保存先を選ぶ
- * - BACKUP_STORAGE: local（既定）
+ * - BACKUP_STORAGE: local（既定）| s3（Tigris など。BUCKET_NAME と AWS_* を使う）
  * - BACKUP_DIR: local のときのディレクトリ
  */
 export function createStorageDriverFromEnv(
@@ -147,7 +149,10 @@ export function createStorageDriverFromEnv(
   if (kind === 'local') {
     return createLocalStorageDriver(env.BACKUP_DIR || DEFAULT_BACKUP_DIR)
   }
-  throw new Error(`BACKUP_STORAGE=${kind} には対応していません（local のみ）`)
+  if (kind === 's3') {
+    return createS3StorageDriverFromEnv(env)
+  }
+  throw new Error(`BACKUP_STORAGE=${kind} には対応していません（local か s3）`)
 }
 
 let driver: BackupStorageDriver | undefined
