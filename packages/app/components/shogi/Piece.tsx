@@ -2,6 +2,7 @@
  * 駒コンポーネント
  */
 
+import { memo } from 'react'
 import { Image, StyleSheet } from 'react-native'
 
 import type { PieceType } from '../../lib/shogi/types'
@@ -13,7 +14,8 @@ interface PieceProps {
   size?: number
 }
 
-export function Piece({ type, isOpponent = false, size = 32 }: PieceProps) {
+/** 同じ駒・向き・大きさなら描き直さない */
+export const Piece = memo(function Piece({ type, isOpponent = false, size = 32 }: PieceProps) {
   const imageSource = getPieceImage(type)
 
   return (
@@ -27,7 +29,7 @@ export function Piece({ type, isOpponent = false, size = 32 }: PieceProps) {
       resizeMode="contain"
     />
   )
-}
+})
 
 const styles = StyleSheet.create({
   piece: {
