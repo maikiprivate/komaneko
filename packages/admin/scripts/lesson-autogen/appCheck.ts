@@ -236,6 +236,64 @@ export const INTENDED: Record<string, Intended> = {
   'ikidokoro-kyo': (m, c) => movesPiece('kyo')(m, c) && captures(m, c) && m.to.row === 0,
 }
 
+// --- 序盤の規則（第4章「序盤と作戦」。生成の patterns/joban.ts とは別に書いたもの） ---
+
+/** 自分の駒 type のマス */
+export function findOwn(state: BoardState, types: PieceType[]): Position | null {
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = state.board[row][col]
+      if (p && p.owner === 'sente' && types.includes(p.type)) return { row, col }
+    }
+  }
+  return null
+}
+
+const reachSize = (s: BoardState, at: Position | null) => {
+  if (!at) return 0
+  const piece = s.board[at.row][at.col]
+  return piece ? appGetPossibleMoves(s.board, at, piece).length : 0
+}
+const chebyshev = (a: Position, b: Position) =>
+  Math.max(Math.abs(a.row - b.row), Math.abs(a.col - b.col))
+
+/** 序盤の規則の「点」（大きいほど規則に合う。規則に合わない手は -Infinity） */
+export function openingScore(
+  state: BoardState,
+  m: SequenceMove,
+  rule: 'kakumichi' | 'hishasaki' | 'ou-away',
+): number {
+  const piece = pieceOf(state, m)
+  if (m.type !== 'move' || !m.from) return Number.NEGATIVE_INFINITY
+  if (rule === 'kakumichi') {
+    if (piece !== 'fu') return Number.NEGATIVE_INFINITY
+    const before = reachSize(state, findOwn(state, ['kaku']))
+    const next = appApply(state, m)
+    const gain = reachSize(next, findOwn(next, ['kaku'])) - before
+    return gain > 0 ? gain : Number.NEGATIVE_INFINITY
+  }
+  const hi = findOwn(state, ['hi'])
+  if (!hi) return Number.NEGATIVE_INFINITY
+  if (rule === 'hishasaki') {
+    const ok = piece === 'fu' && m.from.col === hi.col && m.to.col === hi.col && m.from.row < hi.row
+    return ok ? 0 : Number.NEGATIVE_INFINITY
+  }
+  if (piece !== 'ou') return Number.NEGATIVE_INFINITY
+  const d = chebyshev(m.to, hi)
+  return d > chebyshev(m.from, hi) ? d : Number.NEGATIVE_INFINITY
+}
+
+/** 序盤の規則に合う手（合法手のうち、点がいちばん大きい手すべて） */
+export function openingBest(
+  state: BoardState,
+  rule: 'kakumichi' | 'hishasaki' | 'ou-away',
+): SequenceMove[] {
+  const legal = appLegal(state, 'sente')
+  const scores = legal.map((m) => openingScore(state, m, rule))
+  const best = Math.max(...scores)
+  return best === Number.NEGATIVE_INFINITY ? [] : legal.filter((_, i) => scores[i] === best)
+}
+
 /** meta に書かれた問題の意図（1手の型）を、アプリのルールで判定する */
 export const BY_META: Record<
   string,
@@ -270,6 +328,18 @@ export const BY_META: Record<
     appMoveGain(c.state, m) === Math.max(...c.legal.map((x) => appMoveGain(c.state, x))),
   // 指したあと、相手が取り合いで得をできない手（第3章「損をしない」の守る型）
   defend: (m, c) => appMoveGain(c.state, m) >= 0,
+  // 序盤の次の一手（第4章「序盤と作戦」）。規則の手は、規則に合う手のうち点がいちばん大きい手すべて。
+  // plan（棒銀の手順）は型で決めた手だけ（棋譜とくらべるのはテストの boginErrors）
+  opening: (m, c, meta) => {
+    const rule = meta.rule as 'kakumichi' | 'hishasaki' | 'ou-away' | 'plan'
+    if (rule === 'plan') {
+      return (meta.next as string[]).some((n) => {
+        const want = parseSfenMove(n)
+        return !!want && movesMatch(want, m)
+      })
+    }
+    return openingBest(c.state, rule).some((b) => movesMatch(b, m))
+  },
 }
 
 // --- 2手の型（seq.ts）。ゴールと1手目の条件を、アプリのルールで読み直す ---

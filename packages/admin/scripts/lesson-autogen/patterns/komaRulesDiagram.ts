@@ -233,6 +233,31 @@ export type LectureFact =
   | { kind: 'skewer'; move: string; front: string; back: string }
   /** 「どこ？」: 選択肢 i は手 moves[i]。答えの手だけ串刺しになり、取られて損をしない */
   | { kind: 'skewer-choice'; moves: string[] }
+  // ---- ここから第4章「序盤と作戦」（jobanLecture.ts）で使う ----
+  /**
+   * 図の局面は、初期配置から moves を（先手・後手の交互に）指した局面。
+   * next があれば、その手は指せて、その手の矢印があり、棋譜（「２六歩」「同銀成」）が本文か答えの選択肢にある
+   */
+  | { kind: 'opening-line'; moves: string[]; next?: string }
+  /**
+   * 「どの手？」: 図は初期配置から line を指した局面。選択肢 i は手 moves[i]（指せる手）の棋譜。答えの手だけが rule に合う。
+   * kakumichi: 角の動ける先がいちばん増える / hishasaki: 飛車の前の歩を進める / ou-away: 玉が飛車からいちばん遠くなる /
+   * bogin: 棒銀の棋譜（lectureFactCheck.ts に別に書いたもの）の次の手
+   */
+  | {
+      kind: 'opening-choice'
+      line: string[]
+      moves: string[]
+      rule: 'kakumichi' | 'hishasaki' | 'ou-away' | 'bogin'
+    }
+  /** 囲いの形: 選択肢 i は囲い castles[i]（説明なら castles[0] だけ）。答えの囲いの形だけが、図の自分の駒にある */
+  | { kind: 'castle'; castles: ('mino' | 'fune' | 'yagura' | 'anaguma')[] }
+  /** 「何枚？」: 選択肢 i は counts[i] 枚。答えが、マス square に利いている side の駒の数 */
+  | { kind: 'attackers'; square: string; side: Player; counts: number[] }
+  /** 「どちらに囲う？」: 答えが、自分の飛車と反対のほう（左のほう / 右のほう） */
+  | { kind: 'king-side' }
+  /** 「居飛車？振り飛車？」: 自分の飛車が２筋にいれば居飛車、ほかの筋なら振り飛車 */
+  | { kind: 'senkei' }
 
 /** 王手のかわし方（逃げる・取る・合駒） */
 export type Evasion = 'nige' | 'toru' | 'aigoma'

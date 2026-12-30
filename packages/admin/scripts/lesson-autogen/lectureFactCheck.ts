@@ -8,7 +8,15 @@
 import type { BoardDiagram } from '@komaneko/shared'
 import type { SequenceMove } from '../../../app/mocks/lessonData'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
-import { appApply, appExchange, appLegal, appMoveGain, asTurn } from './appCheck'
+import {
+  appApply,
+  appExchange,
+  appLegal,
+  appMoveGain,
+  asTurn,
+  findOwn,
+  openingBest,
+} from './appCheck'
 import {
   appGetDropPositions,
   appGetPossibleMoves,
@@ -242,6 +250,161 @@ const tone = (d: BoardDiagram, t: 'strong' | 'soft') =>
 
 const EMPTY = '9/9/9/9/9/9/9/9/9 b - 1'
 const EVASION_LABEL: Record<Evasion, string> = { nige: '逃げる', toru: '取る', aigoma: '合駒' }
+
+// ---- 第4章「序盤と作戦」で使う（序盤の手順・棒銀の棋譜・囲いの形） ----
+
+/** 平手の初期配置 */
+export const INITIAL = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
+
+/**
+ * 棒銀の棋譜（生成の patterns/jobanPatterns.ts とは別に、棋譜の形で書いたもの）。
+ * 相手は２筋を３二金で守る形。▲は先手、△は後手の手。相手のほかの手（ふつうの序盤の手）はこの間にはさまってよい
+ */
+export const BOGIN_KIFU = [
+  '▲２六歩',
+  '▲２五歩',
+  '▲３八銀',
+  '▲２七銀',
+  '▲２六銀',
+  '▲１五銀',
+  '▲２四歩',
+  '△同歩',
+  '▲同銀',
+  '△２三歩',
+  '▲同銀成',
+  '△同金',
+  '▲同飛成',
+]
+/** 棒銀の手順の間に、先手がはさんでよい手 */
+export const BOGIN_ALLOWED_EXTRAS = new Set(['▲７八金', '▲６八玉', '▲９六歩'])
+
+/** 局面 state で手 m を指したときの棋譜（「２六歩」。前の手と同じマスなら「同銀」。成るなら「成」） */
+export function kifuLabel(state: BoardState, m: SequenceMove, prevTo?: Position): string {
+  const piece = moverOf(state, m)
+  if (!piece) throw new Error('動かす駒がない')
+  const where =
+    prevTo && prevTo.row === m.to.row && prevTo.col === m.to.col ? '同' : name(key(m.to))
+  return `${where}${KIFU[piece]}${m.promote ? '成' : ''}`
+}
+
+/** 初期配置から手順を指す（先手・後手の交互）。指せない手があれば null。棋譜と、最後の局面（先手番）を返す */
+export function replayApp(
+  line: string[],
+): { state: BoardState; labels: string[]; lastTo?: Position } | null {
+  let s = appParseSfen(INITIAL)
+  const labels: string[] = []
+  let lastTo: Position | undefined
+  for (const [i, mv] of line.entries()) {
+    const player = i % 2 === 0 ? 'sente' : 'gote'
+    const m = parseMove(mv)
+    const turn = asTurn(s, player)
+    if (!appLegal(turn, player).some((l) => movesMatch(m, l))) return null
+    labels.push(`${player === 'sente' ? '▲' : '△'}${kifuLabel(turn, m, lastTo)}`)
+    s = appApply(turn, m, player)
+    lastTo = m.to
+  }
+  return { state: asTurn(s, 'sente'), labels, lastTo }
+}
+
+/**
+ * 手順 line のあとの先手の手 answer が、棒銀の棋譜（BOGIN_KIFU）の次の手か。ちがえば理由
+ * 先手の手は棋譜どおり（はさんでよい手は BOGIN_ALLOWED_EXTRAS だけ）、後手の手は棋譜の△の手か、はさまったふつうの手
+ */
+export function boginErrors(line: string[], answer: string): string[] {
+  const played = replayApp(line)
+  if (!played) return ['手順が指せない']
+  const ans = parseMove(answer)
+  if (!isLegalFor(played.state, ans)) return [`${answer} が指せない`]
+  const labels = [...played.labels, `▲${kifuLabel(played.state, ans, played.lastTo)}`]
+  let r = 0
+  for (const [i, label] of labels.entries()) {
+    if (r < BOGIN_KIFU.length && label === BOGIN_KIFU[r]) {
+      r++
+      continue
+    }
+    if (i === labels.length - 1)
+      return [`答えの ${label} が棒銀の棋譜の次の手（${BOGIN_KIFU[r]}）でない`]
+    if (label.startsWith('▲') && !BOGIN_ALLOWED_EXTRAS.has(label))
+      return [`${i + 1}手目の ${label} が棒銀の棋譜にない`]
+    if (BOGIN_KIFU[r]?.startsWith('△'))
+      return [`${i + 1}手目: 相手の手が棋譜の ${BOGIN_KIFU[r]} でない`]
+  }
+  return []
+}
+
+/** 囲いの形（生成の castleBuild.ts とは別に書いたもの）: [駒, 筋, 段] */
+export const CASTLE_SHAPES: Record<
+  string,
+  { name: string; pieces: [PieceType, number, number][] }
+> = {
+  mino: {
+    name: '美濃囲い',
+    pieces: [
+      ['ou', 2, 8],
+      ['gin', 3, 8],
+      ['kin', 4, 9],
+      ['kin', 5, 8],
+    ],
+  },
+  fune: {
+    name: '舟囲い',
+    pieces: [
+      ['ou', 7, 8],
+      ['kin', 6, 9],
+      ['kin', 5, 8],
+    ],
+  },
+  yagura: {
+    name: '矢倉囲い',
+    pieces: [
+      ['ou', 8, 8],
+      ['kin', 7, 8],
+      ['gin', 7, 7],
+      ['kin', 6, 7],
+    ],
+  },
+  anaguma: {
+    name: '穴熊囲い',
+    pieces: [
+      ['ou', 9, 9],
+      ['kyo', 9, 8],
+      ['gin', 8, 8],
+      ['kin', 7, 9],
+    ],
+  },
+}
+
+export function hasCastle(state: BoardState, castle: string): boolean {
+  return CASTLE_SHAPES[castle].pieces.every(([t, f, r]) => {
+    const p = state.board[r - 1][9 - f]
+    return p?.owner === 'sente' && p.type === t
+  })
+}
+
+/** マス square に利いている side の駒の数 */
+export function attackersOf(state: BoardState, square: string, side: 'sente' | 'gote'): number {
+  const t = pos(square)
+  let n = 0
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = state.board[row][col]
+      if (p && p.owner === side && coversApp(state, { row, col }, t)) n++
+    }
+  }
+  return n
+}
+
+const sameState = (a: BoardState, b: BoardState) => {
+  const hand = (h: Record<string, number | undefined>) =>
+    Object.entries(h)
+      .filter(([, n]) => n)
+      .sort()
+  return (
+    JSON.stringify(a.board) === JSON.stringify(b.board) &&
+    JSON.stringify(hand(a.capturedPieces.sente)) === JSON.stringify(hand(b.capturedPieces.sente)) &&
+    JSON.stringify(hand(a.capturedPieces.gote)) === JSON.stringify(hand(b.capturedPieces.gote))
+  )
+}
 
 /** 事実が正しければ空の配列、まちがいがあれば理由 */
 export function checkFact(step: FactStep, fact: LectureFact): string[] {
@@ -686,6 +849,108 @@ export function checkFact(step: FactStep, fact: LectureFact): string[] {
         need(appMoveGain(s, m) >= 0, `${fact.move} の駒が取られて損をする`)
       }
       need(moveMarked(d, fact.move), '手の矢印（行き先の光）がない')
+      break
+    }
+    case 'opening-line': {
+      const played = replayApp(fact.moves)
+      if (!played) return ['手順が指せない']
+      need(sameState(played.state, s), '図が、手順を指した局面と同じでない')
+      if (fact.next) {
+        const m = parseMove(fact.next)
+        need(isLegalFor(s, m), `${fact.next} が指せない`)
+        if (m.type === 'move' && m.from) {
+          const from = key(m.from)
+          const to = key(m.to)
+          need(
+            (d.arrows ?? []).some((a) => a.from === from && a.to === to),
+            '手の矢印がない',
+          )
+        }
+        if (isLegalFor(s, m)) {
+          const label = kifuLabel(s, m, played.lastTo)
+          if (isQuiz) need(choices[answer] === label, `答えが ${label} でない`)
+          else need(step.content.body.includes(`「${label}」`), `本文に「${label}」がない`)
+        }
+      }
+      break
+    }
+    case 'opening-choice': {
+      const played = replayApp(fact.line)
+      if (!played) return ['手順が指せない']
+      need(sameState(played.state, s), '図が、手順を指した局面と同じでない')
+      need(fact.moves.length === choices.length, '選択肢と手の数が合わない')
+      const best = fact.rule === 'bogin' ? [] : openingBest(s, fact.rule)
+      fact.moves.forEach((mv, i) => {
+        const m = parseMove(mv)
+        if (!isLegalFor(s, m)) {
+          errors.push(`選択肢${i + 1}の ${mv} が指せない`)
+          return
+        }
+        const label = kifuLabel(s, m, played.lastTo)
+        need(choices[i] === label, `選択肢${i + 1}が ${label} でない`)
+        if (fact.rule === 'bogin') {
+          const ok = boginErrors(fact.line, mv).length === 0
+          need(ok === (i === answer), `${label}: 棒銀の次の手かどうかが答えと合わない`)
+        } else {
+          const ok = best.some((b) => movesMatch(b, m))
+          need(ok === (i === answer), `${label}: 規則（${fact.rule}）に合うかが答えと合わない`)
+        }
+      })
+      break
+    }
+    case 'castle': {
+      const names = fact.castles.map((c) => CASTLE_SHAPES[c].name)
+      const king = findOwn(s, ['ou'])
+      for (const h of d.highlights ?? []) {
+        if (h.tone === 'strong')
+          need(!!king && key(king) === h.square, `濃く光った ${h.square} が玉のマスでない`)
+      }
+      if (isQuiz) {
+        fact.castles.forEach((c, i) => {
+          need(choices[i] === names[i], `選択肢${i + 1}が ${names[i]} でない`)
+          need(hasCastle(s, c) === (i === answer), `${names[i]}: 形があるかが答えと合わない`)
+        })
+      } else {
+        need(fact.castles.length === 1, '説明の囲いが1つでない')
+        need(hasCastle(s, fact.castles[0]), `図に${names[0]}の形がない`)
+        need(
+          step.content.title.includes(names[0].replace('囲い', '')) ||
+            step.content.body.includes(names[0]),
+          `本文に${names[0]}がない`,
+        )
+        for (const other of Object.keys(CASTLE_SHAPES).filter((c) => c !== fact.castles[0]))
+          need(!hasCastle(s, other), `図に${CASTLE_SHAPES[other].name}の形もある`)
+      }
+      break
+    }
+    case 'attackers': {
+      const n = attackersOf(s, fact.square, fact.side)
+      need(fact.counts[answer] === n, `答えが ${n}枚 でない`)
+      fact.counts.forEach((c, i) => {
+        need(choices[i] === `${c}枚`, `選択肢${i + 1}が ${c}枚 でない`)
+        if (i !== answer) need(c !== n, `選択肢${i + 1}も正しい`)
+      })
+      break
+    }
+    case 'king-side': {
+      const hi = findOwn(s, ['hi'])
+      if (!hi) return ['自分の飛車がない']
+      const file = 9 - hi.col
+      need(file !== 5, '飛車がまん中にいる')
+      const want = file < 5 ? '左' : '右'
+      need(choices[answer].includes(want), `答えが「${want}」のほうでない`)
+      need(choices.filter((c) => c.includes(want)).length === 1, `「${want}」の選択肢が1つでない`)
+      break
+    }
+    case 'senkei': {
+      const hi = findOwn(s, ['hi', 'ryu'])
+      if (!hi) return ['自分の飛車がない']
+      const want = 9 - hi.col === 2 ? '居飛車' : '振り飛車'
+      need(choices[answer] === want, `答えが ${want} でない`)
+      need(
+        choices.includes('居飛車') && choices.includes('振り飛車'),
+        '選択肢が居飛車・振り飛車でない',
+      )
       break
     }
     default:
