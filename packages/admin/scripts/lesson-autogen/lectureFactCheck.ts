@@ -9,12 +9,24 @@ import type { BoardDiagram } from '@komaneko/shared'
 import type { SequenceMove } from '../../../app/mocks/lessonData'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
 import {
+  type AppYoseKind,
   appApply,
   appAttackers,
   appCovers,
+  appDefends,
   appExchange,
+  appGivesCheck,
+  appHasMate1,
+  appIsHisshi,
+  appIsTsumero,
+  appKingEscapes,
   appLegal,
+  appMate3First,
+  appMatesBy,
   appMoveGain,
+  appPlay,
+  appThreatened,
+  appYoseKind,
   asTurn,
   findOwn,
   openingBest,
@@ -389,6 +401,21 @@ const sameState = (a: BoardState, b: BoardState) => {
     JSON.stringify(hand(a.capturedPieces.sente)) === JSON.stringify(hand(b.capturedPieces.sente)) &&
     JSON.stringify(hand(a.capturedPieces.gote)) === JSON.stringify(hand(b.capturedPieces.gote))
   )
+}
+
+/** 手の種類の名前（座学の言葉） */
+export const YOSE_LABEL: Record<AppYoseKind, string> = {
+  mate: '詰み',
+  check: '王手',
+  hisshi: '必至',
+  tsumero: '詰めろ',
+  none: 'どれでもない',
+}
+
+/** 図に手が描いてあるか（動かす手は矢印、打つ手は行き先が濃く光る） */
+function shows(d: BoardDiagram, m: SequenceMove): boolean {
+  if (m.type === 'drop') return tone(d, 'strong').includes(key(m.to))
+  return (d.arrows ?? []).some((a) => m.from && a.from === key(m.from) && a.to === key(m.to))
 }
 
 /** 事実が正しければ空の配列、まちがいがあれば理由 */
@@ -936,6 +963,102 @@ export function checkFact(step: FactStep, fact: LectureFact): string[] {
         choices.includes('居飛車') && choices.includes('振り飛車'),
         '選択肢が居飛車・振り飛車でない',
       )
+      break
+    }
+    // ---- 第6章「終盤の勝ち方」 ----
+    case 'yose-kind': {
+      const m = parseMove(fact.move)
+      if (!isLegalFor(s, m)) return [`${fact.move} が指せない`]
+      need(shows(d, m), '手の矢印（打つ手なら行き先の光）がない')
+      const want = YOSE_LABEL[appYoseKind(s, m)]
+      if (isQuiz) {
+        need(choices[answer] === want, `答えが ${want} でない`)
+        need(
+          choices.every((c) => Object.values(YOSE_LABEL).includes(c)),
+          '選択肢が手の種類の名前でない',
+        )
+        need(new Set(choices).size === choices.length, '選択肢が重なっている')
+      } else need(step.content.body.includes(want), `本文に「${want}」がない`)
+      break
+    }
+    case 'yose-choice': {
+      need(fact.moves.length === choices.length, '選択肢の数と手の数が合わない')
+      fact.moves.forEach((mv, i) => {
+        const m = parseMove(mv)
+        need(isLegalFor(s, m), `選択肢${i + 1}（${mv}）が指せない`)
+        if (!isLegalFor(s, m)) return
+        const ok =
+          fact.want === 'mate'
+            ? appMatesBy(s, m)
+            : fact.want === 'tsumero'
+              ? !appGivesCheck(s, m) && appIsTsumero(s, m)
+              : fact.want === 'hisshi'
+                ? !appGivesCheck(s, m) && appIsHisshi(s, m)
+                : appThreatened(s) && !appGivesCheck(s, m) && appDefends(s, m)
+        need(ok === (i === answer), `選択肢${i + 1}: ${fact.want} かどうかが答えと合わない`)
+        need(choices[i].includes(name(key(m.to))), `選択肢${i + 1}に ${name(key(m.to))} がない`)
+      })
+      break
+    }
+    case 'threat': {
+      const t = appThreatened(s)
+      need(t === fact.threatened, `自分の玉の詰めろが図と合わない（${t}）`)
+      if (isQuiz) {
+        need(
+          choices[answer] === (fact.threatened ? 'かかっている' : 'かかっていない'),
+          '答えが図と合わない',
+        )
+        need(
+          sorted(choices).join() === sorted(['かかっている', 'かかっていない']).join(),
+          '選択肢が「かかっている・かかっていない」でない',
+        )
+      }
+      break
+    }
+    case 'king-escapes': {
+      let at = s
+      if (fact.move) {
+        const m = parseMove(fact.move)
+        if (!isLegalFor(s, m)) return [`${fact.move} が指せない`]
+        need(shows(d, m), '手の矢印（打つ手なら行き先の光）がない')
+        at = appPlay(s, m)
+      }
+      const n = appKingEscapes(at)
+      need(fact.counts[answer] === n, `答えが ${n}マス でない`)
+      fact.counts.forEach((c, i) => {
+        need(choices[i] === `${c}マス`, `選択肢${i + 1}が ${c}マス でない`)
+        if (i !== answer) need(c !== n, `選択肢${i + 1}も正しい`)
+      })
+      break
+    }
+    case 'mate3-choice': {
+      need(fact.moves.length === choices.length, '選択肢の数と手の数が合わない')
+      need(!appHasMate1(s), '1手で詰む')
+      fact.moves.forEach((mv, i) => {
+        const m = parseMove(mv)
+        need(isLegalFor(s, m), `選択肢${i + 1}（${mv}）が指せない`)
+        if (!isLegalFor(s, m)) return
+        need(appGivesCheck(s, m), `選択肢${i + 1}が王手でない`)
+        need(
+          appMate3First(s, m) === (i === answer),
+          `選択肢${i + 1}: 3手で詰むかどうかが答えと合わない`,
+        )
+        need(choices[i].includes(name(key(m.to))), `選択肢${i + 1}に ${name(key(m.to))} がない`)
+      })
+      break
+    }
+    case 'mate3-line': {
+      const [a, b, c] = fact.moves.map(parseMove)
+      if (!isLegalFor(s, a)) return [`${fact.moves[0]} が指せない`]
+      need(!appHasMate1(s), '1手で詰む')
+      need(appMate3First(s, a), `${fact.moves[0]} のあと、どの応手にも詰むわけではない`)
+      need(shows(d, a), '1手目の矢印（打つ手なら行き先の光）がない')
+      const s1 = appPlay(s, a)
+      if (!appLegal(s1, 'gote').some((r) => movesMatch(r, b)))
+        return [`${fact.moves[1]} が指せない`]
+      const s2 = appPlay(s1, b, 'gote')
+      if (!isLegalFor(s2, c)) return [`${fact.moves[2]} が指せない`]
+      need(appMatesBy(s2, c), `${fact.moves[2]} で詰まない`)
       break
     }
     default:

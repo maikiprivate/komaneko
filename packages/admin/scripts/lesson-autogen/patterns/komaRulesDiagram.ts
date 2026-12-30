@@ -258,6 +258,25 @@ export type LectureFact =
   | { kind: 'king-side' }
   /** 「居飛車？振り飛車？」: 自分の飛車が２筋にいれば居飛車、ほかの筋なら振り飛車 */
   | { kind: 'senkei' }
+  // ---- ここから第6章「終盤の勝ち方」（shubanLecture.ts）で使う ----
+  /**
+   * 自分の手 move の種類（詰み・王手・必至・詰めろ・どれでもない。必至は詰めろより先に数える）。図に矢印がある。
+   * 説明なら本文に、クイズなら答えの選択肢に、その種類の名前がある（クイズの選択肢は種類の名前で、重ならない）
+   */
+  | { kind: 'yose-kind'; move: string }
+  /**
+   * 「どの手？」: 選択肢 i は手 moves[i]（指せる手）。答えの手だけが want に合う。選択肢に行き先のマスの名前がある。
+   * mate: 詰む / tsumero: 王手でない詰めろ（必至も入る） / hisshi: 王手でない必至 / uke: 王手でなく、自玉の詰めろを消す
+   */
+  | { kind: 'yose-choice'; moves: string[]; want: 'mate' | 'tsumero' | 'hisshi' | 'uke' }
+  /** 「自分の玉に詰めろがかかっている？」: 相手の番なら相手に1手詰めがあるかが threatened。クイズなら答えが「かかっている」「かかっていない」の正しいもの */
+  | { kind: 'threat'; threatened: boolean }
+  /** 「玉の逃げ道は何マス？」: 選択肢 i は counts[i] マス。答えが、相手の玉が動けるマスの数（move があれば、その手を指したあと） */
+  | { kind: 'king-escapes'; counts: number[]; move?: string }
+  /** 「3手で詰むのはどれ？」: 選択肢 i は手 moves[i]（指せる手）。答えの手だけが、王手で、相手のどの応手のあとにも1手で詰む */
+  | { kind: 'mate3-choice'; moves: string[] }
+  /** 3手詰めの手順 moves（自分・相手・自分）。どれも指せて、1手目は3手詰めの1手目（どの応手にも詰む）、3手目で詰む。図に1手目の矢印 */
+  | { kind: 'mate3-line'; moves: [string, string, string] }
 
 /** 王手のかわし方（逃げる・取る・合駒） */
 export type Evasion = 'nige' | 'toru' | 'aigoma'
