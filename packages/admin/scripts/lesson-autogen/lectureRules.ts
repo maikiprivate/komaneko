@@ -38,6 +38,9 @@ const PER_CHOICE: Partial<Record<LectureFact['kind'], string>> = {
   'opening-choice': 'moves',
   castle: 'castles',
   attackers: 'counts',
+  'yose-choice': 'moves',
+  'king-escapes': 'counts',
+  'mate3-choice': 'moves',
 }
 
 /** クイズの正解を target 番目に動かす（ほかの選択肢の順はそのまま。事実の配列も同じに並べ替える） */

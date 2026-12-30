@@ -406,6 +406,104 @@ export const BY_META: Record<
     const next = appApply(c.state, m)
     return appReachesCamp(next, major) && appExchange(next, 'gote') === 0
   },
+  // ---- 終盤の勝ち方（第6章。patterns/shubanPatterns.ts）。詰み・詰めろ・必至は、相手のすべての応手を指して確かめる ----
+  // 詰めろ: 王手でなく、相手が何もしなければ次に1手で詰む
+  tsumero: (m, c) => !givesCheck(m, c) && appIsTsumero(c.state, m),
+  // 必至: 王手でなく、相手がどう指しても次に1手で詰む
+  hisshi: (m, c) => !givesCheck(m, c) && appIsHisshi(c.state, m),
+  // 受け: 自玉に詰めろがかかっている局面で、王手でなく、指したあと相手に1手詰めがない
+  uke: (m, c) => appThreatened(c.state) && !givesCheck(m, c) && appDefends(c.state, m),
+}
+
+// --- 終盤の読み（第6章「終盤の勝ち方」。生成の patterns/yose.ts とは別に、アプリのルールで書いたもの） ---
+
+type Player = 'sente' | 'gote'
+const enemyOf = (p: Player): Player => (p === 'sente' ? 'gote' : 'sente')
+
+/** player が m を指した局面（手番は相手） */
+export function appPlay(s: BoardState, m: SequenceMove, player: Player = 'sente'): BoardState {
+  return asTurn(appApply(asTurn(s, player), m, player), enemyOf(player))
+}
+
+/** player の手 m で相手の玉が詰むか */
+export function appMatesBy(s: BoardState, m: SequenceMove, player: Player = 'sente'): boolean {
+  const next = appPlay(s, m, player)
+  const enemy = enemyOf(player)
+  return appIsCheck(next.board, enemy) && appIsCheckmate(next, enemy)
+}
+
+/** player の1手詰めの手すべて */
+export function appMateMoves(s: BoardState, player: Player = 'sente'): SequenceMove[] {
+  return appLegal(s, player).filter((m) => appMatesBy(s, m, player))
+}
+
+/** player に1手詰めがあるか */
+export function appHasMate1(s: BoardState, player: Player = 'sente'): boolean {
+  return appLegal(s, player).some((m) => appMatesBy(s, m, player))
+}
+
+/** 先手の手 m が王手か */
+export const appGivesCheck = (s: BoardState, m: SequenceMove) =>
+  appIsCheck(appApply(asTurn(s, 'sente'), m).board, 'gote')
+
+/** 詰めろ: 王手でなく、もう1手指せれば1手で詰む */
+export function appIsTsumero(s: BoardState, m: SequenceMove): boolean {
+  const next = appPlay(s, m)
+  return !appIsCheck(next.board, 'gote') && appHasMate1(next, 'sente')
+}
+
+/** 必至: 詰めろで、相手のどの手のあとにも1手で詰む */
+export function appIsHisshi(s: BoardState, m: SequenceMove): boolean {
+  if (!appIsTsumero(s, m)) return false
+  const next = appPlay(s, m)
+  const replies = appLegal(next, 'gote')
+  return replies.length > 0 && replies.every((r) => appHasMate1(appPlay(next, r, 'gote'), 'sente'))
+}
+
+/** 自分（先手）の玉に詰めろがかかっているか（相手の番なら、相手に1手詰めがある） */
+export function appThreatened(s: BoardState): boolean {
+  return findOwn(s, ['ou']) !== null && appHasMate1(s, 'gote')
+}
+
+/** 先手の手 m のあと、相手に1手詰めがない */
+export function appDefends(s: BoardState, m: SequenceMove): boolean {
+  return !appHasMate1(appPlay(s, m), 'gote')
+}
+
+/** 相手の玉が動けるマスの数（相手の番として） */
+export function appKingEscapes(s: BoardState): number {
+  const g = asTurn(s, 'gote')
+  let king: Position | null = null
+  for (let row = 0; row < 9; row++)
+    for (let col = 0; col < 9; col++) {
+      const p = g.board[row][col]
+      if (p?.type === 'ou' && p.owner === 'gote') king = { row, col }
+    }
+  if (!king) return 0
+  const k = king
+  const to = appLegal(g, 'gote')
+    .filter((m) => m.type === 'move' && m.from && samePos(m.from, k))
+    .map((m) => `${m.to.row},${m.to.col}`)
+  return new Set(to).size
+}
+
+/** 3手詰めの1手目か: 王手で、相手の応手があり、どの応手のあとにも1手で詰む */
+export function appMate3First(s: BoardState, m: SequenceMove): boolean {
+  if (!appGivesCheck(s, m)) return false
+  const s1 = appPlay(s, m)
+  const replies = appLegal(s1, 'gote')
+  return replies.length > 0 && replies.every((r) => appHasMate1(appPlay(s1, r, 'gote')))
+}
+
+/** 手の分類（座学の言葉） */
+export type AppYoseKind = 'mate' | 'check' | 'hisshi' | 'tsumero' | 'none'
+
+export function appYoseKind(s: BoardState, m: SequenceMove): AppYoseKind {
+  if (appMatesBy(s, m)) return 'mate'
+  if (appGivesCheck(s, m)) return 'check'
+  if (appIsHisshi(s, m)) return 'hisshi'
+  if (appIsTsumero(s, m)) return 'tsumero'
+  return 'none'
 }
 
 /** 先手の駒（盤上）のマス */
@@ -637,6 +735,9 @@ export function checkProblem(
   let expected: (m: SequenceMove) => boolean
   if (meta.kind === 'seq') {
     expected = (m) => isLegal(m) && seqFirstOk(meta as unknown as SeqMeta, state, m)
+  } else if (meta.kind === 'mate3') {
+    // 3手詰め: 王手で、相手のどの応手のあとにも1手で詰む手（王手の連続）
+    expected = (m) => isLegal(m) && appMate3First(state, m)
   } else if (typeof meta.kind === 'string') {
     const f = BY_META[meta.kind]
     if (!f) return [`${label}: meta ${meta.kind} の確かめ方がない`]
@@ -689,7 +790,12 @@ export function checkProblem(
     const active = matched(m1)
     let s = appApply(state, m1)
     if (appIsSequenceComplete(problem, active, 1)) {
-      if (meta.kind === 'seq') errors.push(`${label}: 2手の問題が1手で終わる`)
+      if (meta.kind === 'seq' || meta.kind === 'mate3')
+        errors.push(`${label}: 2手の問題が1手で終わる`)
+      continue
+    }
+    if (meta.kind === 'mate3') {
+      errors.push(...checkMate3Rest(label, problem, active, s, p.instruction))
       continue
     }
     if (meta.kind !== 'seq') {
@@ -750,6 +856,52 @@ export function checkProblem(
     if (text === p.instruction || !/にゃ/.test(text)) {
       errors.push(`${label}: 3手目の前の指示文が出ない（${text}）`)
     }
+  }
+  return errors
+}
+
+/**
+ * 3手詰めの2手目・3手目: アプリが指す相手の応手は合法手で、相手にいちばん良い手（3手目の詰ませ方がいちばん少ない）。
+ * 3手目は、詰む手だけがちょうど正解。3手で終わり、3手目の前に指示文が出る
+ */
+function checkMate3Rest(
+  label: string,
+  problem: SequenceProblem,
+  active: number[],
+  s1: BoardState,
+  instruction: string,
+): string[] {
+  const errors: string[] = []
+  const picked = appPickOpponentStep(problem, active, 1)
+  if (!picked) return [`${label}: 相手の手がない`]
+  const step = picked.step
+  if (step.type === 'pass') return [`${label}: 相手がパスする（相手は必ず指す）`]
+  const after = asTurn(s1, 'gote')
+  const replies = appLegal(after, 'gote')
+  if (!replies.some((r) => movesMatch(r, step)))
+    return [`${label}: 相手の手 ${JSON.stringify(step)} が合法手でない`]
+  const fewest = Math.min(...replies.map((r) => appMateMoves(appPlay(after, r, 'gote')).length))
+  const s2 = appPlay(after, step, 'gote')
+  const mates2 = appMateMoves(s2)
+  if (mates2.length !== fewest)
+    errors.push(`${label}: 相手の手 ${JSON.stringify(step)} が相手にいちばん良い手でない`)
+  const matched2 = (m: SequenceMove) => appMatchPlayerMove(problem, picked.activePathIndices, 2, m)
+  const ui2 = allUiMoves(s2)
+  judge(
+    errors,
+    `${label} 3手目`,
+    ui2,
+    (m) => matched2(m).length > 0,
+    (m) => mates2.some((x) => movesMatch(x, m)),
+  )
+  if (!ui2.some((m) => matched2(m).length > 0)) errors.push(`${label}: 3手目の正解がない`)
+  if (ui2.every((m) => matched2(m).length > 0)) errors.push(`${label}: 3手目に間違える手がない`)
+  for (const m2 of ui2.filter((m) => matched2(m).length > 0)) {
+    if (!appIsSequenceComplete(problem, matched2(m2), 3)) errors.push(`${label}: 3手で終わらない`)
+  }
+  const text = appGetStepInstruction(problem, picked.activePathIndices, 2)
+  if (text === instruction || !/にゃ/.test(text)) {
+    errors.push(`${label}: 3手目の前の指示文が出ない（${text}）`)
   }
   return errors
 }

@@ -26,6 +26,8 @@
  *   <out>/joban-sakusen-course.md
  *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。2ユニット・10レッスン＋おさらい1つ）
  *   <out>/chuban-course.md
+ *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
+ *   <out>/shuban-course.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -40,6 +42,7 @@ import { kinLesson } from './patterns/kin'
 import { komaRulesCourse } from './patterns/komaRules'
 import { minimumCourse } from './patterns/minimum'
 import { outeTsumiCourse } from './patterns/outeTsumi'
+import { shubanCourse } from './patterns/shuban'
 import { sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { winningCourse } from './patterns/winning'
 import { renderCourseReport, renderMixedCourseReport, renderReport } from './report'
@@ -73,6 +76,7 @@ const outeTsumi = generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT)
 const sonWoShinai = generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_AT)
 const jobanSakusen = generateCourse(jobanSakusenCourse, createRng(seed), EXPORTED_AT)
 const chuban = generateCourse(chubanCourse, createRng(seed), EXPORTED_AT)
+const shuban = generateCourse(shubanCourse, createRng(seed), EXPORTED_AT)
 
 const errors = [
   ...validateExport(data),
@@ -85,6 +89,7 @@ const errors = [
   ...validateExport(sonWoShinai.data, sonWoShinaiCourse),
   ...validateExport(jobanSakusen.data, jobanSakusenCourse),
   ...validateExport(chuban.data, chubanCourse),
+  ...validateExport(shuban.data, shubanCourse),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')
@@ -154,6 +159,11 @@ writeFileSync(
   join(outDir, 'chuban-course.md'),
   renderMixedCourseReport(chubanCourse, chuban.lessons, seed),
 )
+writeFileSync(join(outDir, 'shuban-course.json'), `${JSON.stringify(shuban.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'shuban-course.md'),
+  renderMixedCourseReport(shubanCourse, shuban.lessons, seed),
+)
 
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {
@@ -171,6 +181,7 @@ for (const lesson of [
   ...sonWoShinai.lessons,
   ...jobanSakusen.lessons,
   ...chuban.lessons,
+  ...shuban.lessons,
 ]) {
   for (const [i, p] of lesson.problems.entries()) {
     console.log(
