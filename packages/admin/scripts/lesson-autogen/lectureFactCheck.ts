@@ -232,7 +232,8 @@ const VALUE_TYPES = Object.fromEntries(Object.entries(LABEL).map(([t, l]) => [l,
 
 /** 手の図: 動かす手は矢印、打つ手は行き先が濃く光る */
 function moveMarked(d: BoardDiagram, move: string): boolean {
-  const to = move.slice(-2)
+  // 成る手（末尾の +）も、行き先は2文字目からの2文字
+  const to = move.replace(/\+$/, '').slice(-2)
   if (move[1] === '*')
     return (d.highlights ?? []).some((h) => h.square === to && h.tone === 'strong')
   return (d.arrows ?? []).some((a) => a.from === move.slice(0, 2) && a.to === to)

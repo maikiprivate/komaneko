@@ -1,0 +1,1880 @@
+{
+  "meta": {
+    "version": "1.0",
+    "exportedAt": "2026-01-01T00:00:00.000Z",
+    "type": "lesson",
+    "count": 1
+  },
+  "items": [
+    {
+      "order": 5,
+      "title": "中盤の戦い方",
+      "description": "形勢の見方（駒の損得・玉の堅さ・駒の働き・手番）、遊び駒と大駒を働かせること、相手の狙いを見て攻めるか守るかを決めることを学ぶ、入門の第5章",
+      "status": "draft",
+      "sections": [
+        {
+          "order": 1,
+          "title": "中盤の考え方",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "形勢の見方",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "中盤ってなに？",
+                    "body": "駒組みが終わって、駒と駒がぶつかり、戦いが始まるところが中盤にゃ。中盤では、いまどちらが良いか（形勢）を考えて、次の方針を決めるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "駒どうしがぶつかって、戦いが始まるのはどこかにゃ？",
+                    "choices": [
+                      "序盤",
+                      "中盤",
+                      "終盤"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "中盤にゃ。序盤は駒組み、終盤は玉を詰ますところにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「形勢」とは、何のことかにゃ？",
+                    "choices": [
+                      "いま何手目か",
+                      "どちらが先手か",
+                      "いまどちらが良いか"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "いまどちらが良いか、にゃ。形勢を考えると、攻めるか守るかの方針が決まるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "形勢の4つのものさし",
+                    "body": "形勢は、4つのものさしでくらべるにゃ。駒の損得、玉の堅さ、駒の働き、手番（次にどちらが指すか）にゃ。駒の損得は、駒の点数の目安で数えるにゃ（歩1・香3・桂4・銀5・金6・角8・飛車10）。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分は金を1枚取られて、相手の飛車を1枚取ったにゃ。駒の損得はどうなったかにゃ？",
+                    "choices": [
+                      "得をした",
+                      "損をした",
+                      "損得なし"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "得をしたにゃ。目安では金は6点、飛車は10点なので、4点の得にゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分は銀と桂を取られて、相手の角を1枚取ったにゃ。駒の損得はどうなったかにゃ？",
+                    "choices": [
+                      "得をした",
+                      "損をした",
+                      "損得なし"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "損をしたにゃ。銀5点と桂4点で9点、角は8点なので、1点の損にゃ。枚数ではなく、点数でくらべるにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "ほかのものさしが同じくらいのとき、有利なのはどちらかにゃ？",
+                    "choices": [
+                      "いま指したばかりのほう",
+                      "次に指す番のほう"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "次に指す番のほうにゃ。先に攻めたり守ったりできるので、ひと足早いにゃ。これが「手番」にゃ。"
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "3gk1s2/9/4p4/9/9/9/1PS6/1KG6/2G6 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "玉の堅さ",
+                    "body": "玉のすぐまわりに金や銀が多いほど、玉は堅いにゃ。堅い玉は少し攻められても大丈夫なので、思い切って攻められるにゃ。",
+                    "diagram": {
+                      "sfen": "3gk1s2/9/4p4/9/9/9/1PS6/1KG6/2G6 b - 1",
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5a",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "3gk1s2/9/4p4/9/9/9/1PS6/1KG6/2G6 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "どちらの玉が堅いかにゃ？",
+                    "choices": [
+                      "自分の玉",
+                      "相手の玉"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "自分の玉にゃ。自分の玉のまわりには金と銀が3枚、相手の玉のまわりには金が1枚だけにゃ。",
+                    "diagram": {
+                      "sfen": "3gk1s2/9/4p4/9/9/9/1PS6/1KG6/2G6 b - 1",
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "5a",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "3gk1s2/9/4p4/9/9/9/1PS6/1KG6/2G6 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "自分の玉のすぐまわりにいる金と銀は、何枚かにゃ？",
+                    "choices": [
+                      "2枚",
+                      "4枚",
+                      "3枚"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "７八と７九の金、７七の銀で3枚にゃ。８七の歩は数えないにゃ。",
+                    "diagram": {
+                      "sfen": "3gk1s2/9/4p4/9/9/9/1PS6/1KG6/2G6 b - 1",
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "遊び駒を働かせる",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "駒の働き",
+                    "body": "戦いに参加している駒は「働いている駒」にゃ。戦いから遠くて何もしていない駒は「遊び駒」にゃ。遊び駒が多いと、駒の数は同じでも、戦いの場所では数が足りなくなるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "9i",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "２四の歩のまわりで戦いが起きているにゃ。遊んでいる駒はどれかにゃ？",
+                    "choices": [
+                      "９九の銀",
+                      "３五の銀",
+                      "２六の金"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "９九の銀にゃ。戦いからいちばん遠くて、何もしていないにゃ。３五の銀と２六の金は、戦いのそばで働いているにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/2g6/1p7/1PS6/9/9/7G1/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "８四の歩のまわりで戦いが起きているにゃ。遊んでいる駒はどれかにゃ？",
+                    "choices": [
+                      "７五の銀",
+                      "２八の金",
+                      "８五の歩"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "２八の金にゃ。戦いと反対の右側にいて、何もしていないにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/2g6/1p7/1PS6/9/9/7G1/9 b - 1",
+                      "highlights": [
+                        {
+                          "square": "8d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "遊び駒を近づける",
+                    "body": "遊び駒は、1手ずつでも戦いに近づけるにゃ。近づいた駒は、次は攻めにも守りにも使えるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                      "highlights": [
+                        {
+                          "square": "8h",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "9i",
+                          "to": "8h"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "遊び駒は、どうするとよいかにゃ？",
+                    "choices": [
+                      "そのまま置いておく",
+                      "盤の端に動かす",
+                      "戦いに近づけて働かせる"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "戦いに近づけて働かせるにゃ。働く駒が多いほうが、戦いで数が勝つにゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "戦いのそばで働いている駒を、遠くへ動かすとどうなるかにゃ？",
+                    "choices": [
+                      "戦いが手うすになる",
+                      "攻めが強くなる",
+                      "玉が堅くなる"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "戦いが手うすになるにゃ。働いている駒はそのままにして、遊んでいる駒を動かすにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/7s1/8p/6SG1/9/9/N8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9i8g"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた桂が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/8s/8p/7G1/6G2/9/N8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9i8g"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた桂が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/8g/8p/7G1/3G2G2/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g5f"
+                    ],
+                    [
+                      "6g5g"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた金が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "大駒を働かせる",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "大駒の筋を通す",
+                    "body": "飛車や角は、遠くまで利くから強いにゃ。でも前を自分の駒がふさぐと、ほとんど動けない遊び駒になるにゃ。ふさいでいる駒をどかして、筋を通すにゃ。",
+                    "diagram": {
+                      "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "3g",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "2i",
+                          "tone": "soft"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2h",
+                          "to": "3g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、２九の飛車が動けるマスは何マスかにゃ？",
+                    "choices": [
+                      "1マス",
+                      "0マス",
+                      "2マス"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "0マスにゃ。前は銀、横は銀と香でふさがっていて、どこにも動けないにゃ。",
+                    "diagram": {
+                      "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2i",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "6g2/9/7p1/9/9/9/6S2/9/6SRL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀を３七にどけたあと、飛車が動けるマスは何マスかにゃ？",
+                    "choices": [
+                      "4マス",
+                      "8マス",
+                      "6マス"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "6マスにゃ。２八から２三まで進めて、２三の歩も取れるにゃ。筋が通ると、飛車が働き出すにゃ。",
+                    "diagram": {
+                      "sfen": "6g2/9/7p1/9/9/9/6S2/9/6SRL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2i",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀をまっすぐ２七に上がると、飛車の筋は通るかにゃ？",
+                    "choices": [
+                      "通る",
+                      "通らない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "通らないにゃ。銀が２筋にいるままなので、飛車の前はふさがったままにゃ。横にどくのが大事にゃ。",
+                    "diagram": {
+                      "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2g",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2h",
+                          "to": "2g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/6g2/5p3/9/9/7R1/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "成りこみをねらう",
+                    "body": "筋の通った大駒は、敵陣に成りこんで龍や馬になるのが目標にゃ。成りこむ前に、そのマスに相手の駒が利いていないかを見るにゃ。",
+                    "diagram": {
+                      "sfen": "9/6g2/5p3/9/9/7R1/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2f",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "2a",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/6g2/5p3/9/9/7R1/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "飛車を２三に成ると、駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "損をする",
+                      "得をする",
+                      "損得なし"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "損をするにゃ。２三には相手の金が利いていて、龍を取られてしまうにゃ。",
+                    "diagram": {
+                      "sfen": "9/6g2/5p3/9/9/7R1/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2c",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2f",
+                          "to": "2c"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/6g2/5p3/9/9/7R1/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "飛車を２一に成ると、駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "得をする",
+                      "損得なし",
+                      "損をする"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "損得なしにゃ。２一には相手の駒が利いていないので、龍を取られないにゃ。龍ができて、攻めのゴールにゃ。",
+                    "diagram": {
+                      "sfen": "9/6g2/5p3/9/9/7R1/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2a",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2f",
+                          "to": "2a"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "3s5/8s/9/9/9/9/9/1G7/SRN6 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h9g"
+                    ],
+                    [
+                      "8h7g"
+                    ],
+                    [
+                      "8h9h"
+                    ],
+                    [
+                      "8h7h"
+                    ]
+                  ],
+                  "instruction": "飛車の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、飛車の筋を通すにゃ！",
+                  "explanation": "ふさいでいた金がどいて、飛車が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、飛車の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/2p5g/9/9/9/9/3S5/2NRN4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h7g"
+                    ],
+                    [
+                      "6h5g"
+                    ]
+                  ],
+                  "instruction": "飛車の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、飛車の筋を通すにゃ！",
+                  "explanation": "ふさいでいた銀がどいて、飛車が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、飛車の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "1gg6/9/g8/9/9/6B2/9/9/1S7 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3f6c+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "ここまでのおさらい",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「中盤の考え方」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "形勢を見て、遊び駒と大駒を働かせる",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "形勢のものさし",
+                          "text": "駒の損得・玉の堅さ・働き・手番"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "遊び駒",
+                          "text": "戦いから遠い駒を、戦いに近づける"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "大駒の筋",
+                          "text": "ふさいでいる駒をどかして筋を通す"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "駒どうしがぶつかって、戦いが始まるのはどこかにゃ？",
+                    "choices": [
+                      "序盤",
+                      "中盤",
+                      "終盤"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "中盤にゃ。序盤は駒組み、終盤は玉を詰ますところにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/7s1/8p/7S1/7P1/9/1S7 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8i7h"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた銀が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "「形勢」とは、何のことかにゃ？",
+                    "choices": [
+                      "いま何手目か",
+                      "どちらが先手か",
+                      "いまどちらが良いか"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "いまどちらが良いか、にゃ。形勢を考えると、攻めるか守るかの方針が決まるにゃ。"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/2p5p/9/9/9/9/5S3/4NRN2 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4h5g"
+                    ],
+                    [
+                      "4h3g"
+                    ]
+                  ],
+                  "instruction": "飛車の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、飛車の筋を通すにゃ！",
+                  "explanation": "ふさいでいた銀がどいて、飛車が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、飛車の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "２四の歩のまわりで戦いが起きているにゃ。遊んでいる駒はどれかにゃ？",
+                    "choices": [
+                      "９九の銀",
+                      "３五の銀",
+                      "２六の金"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "９九の銀にゃ。戦いからいちばん遠くて、何もしていないにゃ。３五の銀と２六の金は、戦いのそばで働いているにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/6s2/7p1/6S2/7G1/9/9/S8 b - 1",
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/6p2/6g1g/9/3B5/9/9/4G4/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e8c+"
+                    ],
+                    [
+                      "6e9b+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/2g6/1p7/1PS6/9/9/7G1/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "８四の歩のまわりで戦いが起きているにゃ。遊んでいる駒はどれかにゃ？",
+                    "choices": [
+                      "７五の銀",
+                      "２八の金",
+                      "８五の歩"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "２八の金にゃ。戦いと反対の右側にいて、何もしていないにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/2g6/1p7/1PS6/9/9/7G1/9 b - 1",
+                      "highlights": [
+                        {
+                          "square": "8d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "いま、２九の飛車が動けるマスは何マスかにゃ？",
+                    "choices": [
+                      "1マス",
+                      "0マス",
+                      "2マス"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "0マスにゃ。前は銀、横は銀と香でふさがっていて、どこにも動けないにゃ。",
+                    "diagram": {
+                      "sfen": "6g2/9/7p1/9/9/9/9/7S1/6SRL b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 5,
+                        "rankMin": 1,
+                        "rankMax": 9
+                      },
+                      "highlights": [
+                        {
+                          "square": "2i",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "攻めるか守るか",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "相手の狙いを見る",
+                    "body": "指す前に、相手が次に何をしたいか（狙い）を見るにゃ。自分の駒がタダで取られそうなら、まず守るにゃ。歩を1枚取っても、銀を取られたら損にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5f",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "4d",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "取られて損をする自分の駒はどれかにゃ？",
+                    "choices": [
+                      "銀",
+                      "金"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "５六の銀にゃ。相手の桂がねらっていて、守っている駒がないにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      }
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "金で２四の歩を取ると、駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "得をする",
+                      "損得なし",
+                      "損をする"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "損をするにゃ。歩を1枚取っても、次に桂で銀を取られて、4点の損にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "1e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀を６七に引くと、駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "損得なし",
+                      "得をする",
+                      "損をする"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "損得なしにゃ。銀が桂の利きから逃げたので、取られないにゃ。狙いが本物なら、まず守るにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/5n1p1/8G/4S4/9/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "6g",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5f",
+                          "to": "6g"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/7n1/8S/3gS4/5G3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "見せかけの狙いなら攻める",
+                    "body": "ねらわれていても、守りの駒があって、取られても取り返せるなら、相手は得をしないにゃ。そんな見せかけの狙いなら、気にせず攻めて駒得するにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/7n1/8S/3gS4/5G3/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "5f",
+                          "tone": "strong"
+                        },
+                        {
+                          "square": "6f",
+                          "tone": "soft"
+                        },
+                        {
+                          "square": "4g",
+                          "tone": "soft"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/7n1/8S/3gS4/5G3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "銀で２四の桂を取ると、駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "損をする",
+                      "得をする",
+                      "損得なし"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "得をするにゃ。桂はタダなので4点の得にゃ。相手の金が５六の銀を取っても、４七の金で取り返せるにゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/7n1/8S/3gS4/5G3/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "1e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/7n1/8S/3gS4/5G3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "５六の銀を４五に上がると、駒の損得はどうなるかにゃ？",
+                    "choices": [
+                      "得をする",
+                      "損をする",
+                      "損得なし"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "損得なしにゃ。逃げても損はしないけど、得もしないにゃ。タダの桂を取るほうが得にゃ。",
+                    "diagram": {
+                      "sfen": "9/9/9/7n1/8S/3gS4/5G3/9/9 b - 1",
+                      "range": {
+                        "fileMin": 1,
+                        "fileMax": 7,
+                        "rankMin": 1,
+                        "rankMax": 7
+                      },
+                      "highlights": [
+                        {
+                          "square": "4e",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5f",
+                          "to": "4e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "9/9/9/9/p5n2/1G7/7S1/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2g3f"
+                    ],
+                    [
+                      "2g2f"
+                    ],
+                    [
+                      "2g1f"
+                    ],
+                    [
+                      "2g3h"
+                    ],
+                    [
+                      "2g1h"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、銀を取られて損をするにゃ。だから銀を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "9/9/9/9/3S3S1/3gS3p/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e1f"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "銀には守りがあるので、相手の金が取っても、取り返せば相手は得をしないにゃ。ねらいは見せかけにゃ。だからタダの歩を取って、1点の得にゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "9/9/9/2n3p2/5S3/1S7/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8f9e"
+                    ],
+                    [
+                      "8f8e"
+                    ],
+                    [
+                      "8f7e"
+                    ],
+                    [
+                      "8f9g"
+                    ],
+                    [
+                      "8f7g"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、銀を取られて損をするにゃ。だから銀を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 6,
+              "title": "中盤の考え方のまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "中盤の考え方のまとめ",
+                    "body": "中盤は、この3つを順に考えるにゃ。迷ったら、まず相手の狙いを見るにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "狙いを見て、駒を働かせる",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "形勢を見る",
+                          "text": "駒の損得・玉の堅さ・働き・手番"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "狙いを見る",
+                          "text": "本物なら守り、見せかけなら攻める"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "駒を働かせる",
+                          "text": "遊び駒を近づけ、大駒の筋を通す"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手の狙いが本物のとき、まずすることはどれかにゃ？",
+                    "choices": [
+                      "守る",
+                      "タダの歩を取る",
+                      "遊び駒を作る"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "守るにゃ。取られて損をする駒を、先に助けるにゃ。"
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "前を自分の駒がふさいでいる飛車は、どうするとよいかにゃ？",
+                    "choices": [
+                      "そのまま置いておく",
+                      "ふさいでいる駒をどかす",
+                      "飛車を盤の端に動かす"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "ふさいでいる駒をどかすにゃ。筋が通ると、飛車が遠くまで利いて働くにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/7s1/6p2/5S3/4G4/G8/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9h8g"
+                    ],
+                    [
+                      "9h8h"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた金が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/p8/5s3/9/9/9/9/7S1/7GB b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2h2g"
+                    ],
+                    [
+                      "2h1g"
+                    ],
+                    [
+                      "2h3i"
+                    ]
+                  ],
+                  "instruction": "角の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、角の筋を通すにゃ！",
+                  "explanation": "ふさいでいた銀がどいて、角が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、角の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/7Gp/2GSg4/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f1f"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "銀には守りがあるので、相手の金が取っても、取り返せば相手は得をしないにゃ。ねらいは見せかけにゃ。だからタダの歩を取って、1点の得にゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "9/9/9/3n5/1p7/G3G4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f6e"
+                    ],
+                    [
+                      "5f5e"
+                    ],
+                    [
+                      "5f4e"
+                    ],
+                    [
+                      "5f6f"
+                    ],
+                    [
+                      "5f4f"
+                    ],
+                    [
+                      "5f5g"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、金を取られて損をするにゃ。だから金を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "練習: 中盤の次の一手",
+          "lessons": [
+            {
+              "order": 1,
+              "title": "練習: 遊び駒を働かせる",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/6s2/7p1/6G2/5P3/G8/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9g8f"
+                    ],
+                    [
+                      "9g8g"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた金が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/8s/8p/7G1/6G2/9/1N7/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8h7f"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた桂が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/8g/1p7/9/9/9/9/3S5/2NRS4 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6h7g"
+                    ],
+                    [
+                      "6h5g"
+                    ]
+                  ],
+                  "instruction": "飛車の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、飛車の筋を通すにゃ！",
+                  "explanation": "ふさいでいた銀がどいて、飛車が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、飛車の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/2s6/3p5/1PS6/9/9/8G b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1i2h"
+                    ],
+                    [
+                      "1i2i"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた金が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/7gp/9/9/9/9/9/S8/RG7 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9h8g"
+                    ]
+                  ],
+                  "instruction": "飛車の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、飛車の筋を通すにゃ！",
+                  "explanation": "ふさいでいた銀がどいて、飛車が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、飛車の道はふさがったままにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 2,
+              "title": "練習: 大駒を働かせる",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "7g1/9/p8/9/9/9/9/6G1G/6GBL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h3g"
+                    ],
+                    [
+                      "3h2g"
+                    ],
+                    [
+                      "3h4h"
+                    ],
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "角の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、角の筋を通すにゃ！",
+                  "explanation": "ふさいでいた金がどいて、角が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、角の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "3g5/9/7g1/9/6B2/9/9/6S2/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e5c+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "4g4/9/6s2/9/9/9/9/8G/7GR b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1h2g"
+                    ],
+                    [
+                      "1h2h"
+                    ]
+                  ],
+                  "instruction": "飛車の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、飛車の筋を通すにゃ！",
+                  "explanation": "ふさいでいた金がどいて、飛車が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、飛車の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/s2s5/9/9/2R6/9/9/8G/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7e7b+"
+                    ]
+                  ],
+                  "instruction": "飛車を、相手に取られないマスに成りこむにゃ！龍を作るのが、攻めのゴールにゃ。",
+                  "explanation": "飛車が成って、龍になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "4g4/9/1p7/9/9/3R5/9/G8/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f6c+"
+                    ]
+                  ],
+                  "instruction": "飛車を、相手に取られないマスに成りこむにゃ！龍を作るのが、攻めのゴールにゃ。",
+                  "explanation": "飛車が成って、龍になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 3,
+              "title": "練習: 攻めるか守るか",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/8p/6nS1/9/5S3/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g5f"
+                    ],
+                    [
+                      "4g4f"
+                    ],
+                    [
+                      "4g3f"
+                    ],
+                    [
+                      "4g5h"
+                    ],
+                    [
+                      "4g3h"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、銀を取られて損をするにゃ。だから銀を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/2n6/3S5/9/4gS3/6S2/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e7d"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "銀には守りがあるので、相手の金が取っても、取り返せば相手は得をしないにゃ。ねらいは見せかけにゃ。だからタダの桂を取って、4点の得にゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/6n2/2p6/1G3S3/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4e5d"
+                    ],
+                    [
+                      "4e4d"
+                    ],
+                    [
+                      "4e3d"
+                    ],
+                    [
+                      "4e5f"
+                    ],
+                    [
+                      "4e3f"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、銀を取られて損をするにゃ。だから銀を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/1S5Gs/Sg7/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e1e"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "銀には守りがあるので、相手の金が取っても、取り返せば相手は得をしないにゃ。ねらいは見せかけにゃ。だからタダの銀を取って、5点の得にゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/6n2/p8/1S5G1/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2g3f"
+                    ],
+                    [
+                      "2g2f"
+                    ],
+                    [
+                      "2g1f"
+                    ],
+                    [
+                      "2g3g"
+                    ],
+                    [
+                      "2g1g"
+                    ],
+                    [
+                      "2g2h"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、金を取られて損をするにゃ。だから金を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/n8/1S7/9/7Sg/6G2/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8e9d"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "銀には守りがあるので、相手の金が取っても、取り返せば相手は得をしないにゃ。ねらいは見せかけにゃ。だからタダの桂を取って、4点の得にゃ。"
+                }
+              ]
+            },
+            {
+              "order": 4,
+              "title": "練習: 数の攻めと駒得",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/8s/1s5p1/1p4S2/2S6/N8/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7f8e"
+                    ],
+                    [
+                      "9g8e"
+                    ]
+                  ],
+                  "instruction": "相手の歩が2つ取れるにゃ。数の攻めにゃ。攻める駒の数が、守る駒より多いほうの歩を取るにゃ！",
+                  "explanation": "攻める駒が2枚、守る駒が1枚の歩を取ったにゃ。取り返されても、もう1枚で取り返せるにゃ。もう一方の歩は1枚と1枚なので、取ると銀を取られて損をするにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "9/9/9/4s4/2Gp5/9/9/5S3/3N5 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6i7g"
+                    ],
+                    [
+                      "6i5g"
+                    ]
+                  ],
+                  "instruction": "ねらっている相手の歩は、攻める駒1枚と守る駒1枚にゃ。いま取ると損にゃ。攻めの駒を1枚足して、数で勝つにゃ！",
+                  "explanation": "桂を足して、攻める駒が2枚、守る駒が1枚になったにゃ。次に歩を取れば、取り返されても、もう1枚で取り返せるにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/3p5/3B5/1s2N4/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f6d"
+                    ]
+                  ],
+                  "instruction": "相手の歩が、角をねらっているにゃ。逃げるより得な手があるにゃ。いちばん得な手を指すにゃ！",
+                  "explanation": "ねらってきた歩は、どの駒にも守られていない「浮き駒」にゃ。タダで取れば、守りながら1点の得にゃ。ねらわれたら、逃げる前に「取れないか」も見るにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/4p4/4g3g/6Rp1/3N5/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e5c"
+                    ]
+                  ],
+                  "instruction": "取れる駒が2つあるけど、どちらも取り返されそうにゃ。取って、取り返されても得をする方を選ぶにゃ！",
+                  "explanation": "桂で金を取ると、桂は取り返されるにゃ。でも金は6点、桂は4点だから、2点の得にゃ。高い駒で安い駒を取ると、損をするにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/4psp2/9/4PGP2/7N1/9/S8 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3f3e"
+                    ]
+                  ],
+                  "instruction": "歩をぶつけて、突破口を作るにゃ！取られても取り返せる歩を選んで、1つ前に突くにゃ。",
+                  "explanation": "この歩は、取られても金で取り返せるにゃ。歩を取り替えると、攻めの道が開くにゃ。ほかの歩は、相手の守りのほうが多くて、取られて損をするにゃ。"
+                }
+              ]
+            },
+            {
+              "order": 5,
+              "title": "練習: 中盤の次の一手のまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/7pg/6S2/5P3/9/9/7S1 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2i3h"
+                    ],
+                    [
+                      "2i2h"
+                    ],
+                    [
+                      "2i1h"
+                    ]
+                  ],
+                  "instruction": "戦いから遠くて、何もしていない駒（遊び駒）があるにゃ。その駒を、戦いに近づけて働かせるにゃ！",
+                  "explanation": "遠くにいた銀が遊び駒だったにゃ。戦いに近づけると、次は攻めにも守りにも使えるにゃ。戦いのそばの駒を動かすと、戦いが手うすになるにゃ。"
+                },
+                {
+                  "order": 2,
+                  "sfen": "8s/9/g8/9/9/9/9/6G1N/6NBG b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3h3g"
+                    ],
+                    [
+                      "3h2g"
+                    ],
+                    [
+                      "3h4h"
+                    ],
+                    [
+                      "3h2h"
+                    ]
+                  ],
+                  "instruction": "角の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、角の筋を通すにゃ！",
+                  "explanation": "ふさいでいた金がどいて、角が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、角の道はふさがったままにゃ。"
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/8p/7S1/1S7/2S6/2g6/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e1d"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "銀には守りがあるので、相手の金が取っても、取り返せば相手は得をしないにゃ。ねらいは見せかけにゃ。だからタダの歩を取って、1点の得にゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/6n2/9/5S3/pG7/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4e5d"
+                    ],
+                    [
+                      "4e4d"
+                    ],
+                    [
+                      "4e3d"
+                    ],
+                    [
+                      "4e5f"
+                    ],
+                    [
+                      "4e3f"
+                    ]
+                  ],
+                  "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+                  "explanation": "相手の桂のねらいは本物にゃ。歩を取ると、銀を取られて損をするにゃ。だから銀を逃がして守るのが正解にゃ。攻める前に、相手の狙いを見るにゃ。"
+                },
+                {
+                  "order": 5,
+                  "sfen": "5s3/4s4/9/9/9/1B7/9/3S5/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8f3a+"
+                    ]
+                  ],
+                  "instruction": "角を、相手に取られないマスに成りこむにゃ！馬を作るのが、攻めのゴールにゃ。",
+                  "explanation": "角が成って、馬になったにゃ。相手の駒が利いているマスに成ると、取られて大損にゃ。成りこむ前に、そのマスの利きを見るにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/3S5/3g5/5S3/8S/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g5f"
+                    ]
+                  ],
+                  "instruction": "自分の銀が、相手にねらわれているにゃ。逃げずに、ほかの駒で守りの駒を足すにゃ！",
+                  "explanation": "銀を動かして、ねらわれた銀に守りの駒を足したにゃ。取られても取り返せるので、相手は取りにくいにゃ。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
