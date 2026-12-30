@@ -14,10 +14,21 @@ import { learningRouter } from './modules/learning/learning.router.js'
 import { lessonRouter } from './modules/lesson/lesson.router.js'
 import { tsumeshogiRouter } from './modules/tsumeshogi/tsumeshogi.router.js'
 import { errorHandler } from './shared/errors/index.js'
+import { getClientIp, isBehindFlyProxy } from './shared/utils/clientIp.js'
 
 const isDev = process.env.NODE_ENV !== 'production'
 
-export async function buildApp() {
+export interface BuildAppOptions {
+  /**
+   * Fly-Client-IP ヘッダーを利用者の IP として信じるか。
+   * 既定は Fly の上で動いているとき（FLY_APP_NAME があるとき）だけ true
+   */
+  trustFlyClientIp?: boolean
+}
+
+export async function buildApp(options: BuildAppOptions = {}) {
+  const trustFlyClientIp = options.trustFlyClientIp ?? isBehindFlyProxy()
+
   const app = Fastify({
     logger: {
       level: isDev ? 'debug' : 'info',
@@ -32,10 +43,12 @@ export async function buildApp() {
     exposedHeaders: ['X-Min-App-Version'],
   })
 
-  // レート制限（1分間に100リクエストまで）
+  // レート制限（1分間に100リクエストまで）。利用者の IP ごとに数える
+  // （Fly の後ろでは Fly-Client-IP。詳しくは shared/utils/clientIp.ts）
   await app.register(rateLimit, {
     max: 100,
     timeWindow: '1 minute',
+    keyGenerator: (request) => getClientIp(request, trustFlyClientIp),
   })
 
   // エラーハンドラを登録

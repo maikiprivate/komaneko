@@ -258,6 +258,22 @@ export type LectureFact =
   | { kind: 'king-side' }
   /** 「居飛車？振り飛車？」: 自分の飛車が２筋にいれば居飛車、ほかの筋なら振り飛車 */
   | { kind: 'senkei' }
+  // ---- ここから第5章「中盤の戦い方」（chubanLecture.ts）で使う。確かめ方は chubanFactCheck.ts ----
+  /** 「どちらの玉が堅い？」: 答えが、すぐまわり（8マス）にいる金・銀の多いほうの玉（自分の玉 / 相手の玉） */
+  | { kind: 'king-safety' }
+  /** 「何枚？」: 答えが、side の玉のすぐまわりにいる金・銀の数（選択肢は「◯枚」） */
+  | { kind: 'guards'; side: Player }
+  /** 図: battle（戦いの場所）から遠い自分の駒（遊び駒）が square の1枚だけで、ほかの自分の駒は戦いのそば */
+  | { kind: 'idle'; battle: string; square: string }
+  /** 「遊んでいる駒はどれ？」: 選択肢は「９九の銀」の形。答えの駒だけが遊び駒 */
+  | { kind: 'idle-choice'; battle: string }
+  /** 図: 遊び駒を動かす手 move の矢印があり、その手で battle に近づく */
+  | { kind: 'activate'; battle: string; move: string }
+  /**
+   * 大駒の筋: major（飛車・角）はいま敵陣に利いていない。説明なら move で筋が通り（矢印つき）、
+   * クイズなら「通る・通らない」の答えが、move のあと major が敵陣に利くかと同じ
+   */
+  | { kind: 'line-open'; major: string; move: string }
   // ---- ここから第6章「終盤の勝ち方」（shubanLecture.ts）で使う ----
   /**
    * 自分の手 move の種類（詰み・王手・必至・詰めろ・どれでもない。必至は詰めろより先に数える）。図に矢印がある。

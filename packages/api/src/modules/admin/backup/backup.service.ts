@@ -13,7 +13,13 @@ import {
 import { Prisma } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
-import type { BackupRepository, CourseCreateInput } from './backup.repository.js'
+import { matchItems } from './backup.merge.js'
+import type {
+  BackupRepository,
+  CourseCreateInput,
+  CourseOverwriteInput,
+  CourseStructure,
+} from './backup.repository.js'
 import type {
   CourseExport,
   ImportOptions,
@@ -288,9 +294,13 @@ export class BackupService {
           if (options.duplicateAction === 'skip') {
             result.skipped++
           } else {
-            // overwrite: 削除して再作成
-            await txRepo.deleteCourseById(existingId)
-            await txRepo.createCourseWithNested(this.convertCourseExportToInput(course))
+            // overwrite: セクション・レッスンの ID を変えずに中身を入れ替える
+            // （消して作り直すと ID が変わり、利用者の学習記録・ロックの状態が消えるため）
+            const structure = await txRepo.findCourseStructure(existingId)
+            await txRepo.overwriteCourseInPlace(
+              existingId,
+              this.planCourseOverwrite(structure, this.convertCourseExportToInput(course)),
+            )
             result.updated++
           }
         } else {
@@ -302,6 +312,43 @@ export class BackupService {
 
       return result
     })
+  }
+
+  /**
+   * 上書きの計画を立てる: 取り込むセクション・レッスンを、いまの DB のものと対応づける
+   * （対応づけの決まりは backup.merge.ts）
+   */
+  planCourseOverwrite(structure: CourseStructure, input: CourseCreateInput): CourseOverwriteInput {
+    const sectionMatch = matchItems(structure.sections, input.sections)
+    const deleteLessonIds: string[] = []
+
+    const sections = input.sections.map((section, i) => {
+      const existingId = sectionMatch.matchedIds[i] ?? null
+      const existingLessons = structure.sections.find((s) => s.id === existingId)?.lessons ?? []
+      const lessonMatch = matchItems(existingLessons, section.lessons)
+      deleteLessonIds.push(...lessonMatch.unusedIds)
+      return {
+        existingId,
+        order: section.order,
+        title: section.title,
+        lessons: section.lessons.map((lesson, j) => ({
+          existingId: lessonMatch.matchedIds[j] ?? null,
+          order: lesson.order,
+          title: lesson.title,
+          kind: lesson.kind,
+          problems: lesson.problems,
+        })),
+      }
+    })
+
+    return {
+      title: input.title,
+      description: input.description,
+      status: input.status,
+      sections,
+      deleteSectionIds: sectionMatch.unusedIds,
+      deleteLessonIds,
+    }
   }
 
   /**

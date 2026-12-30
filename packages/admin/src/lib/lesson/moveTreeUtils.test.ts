@@ -8,7 +8,6 @@ import {
   countMoveNodes,
   createDefaultPath,
   createEmptyMoveTree,
-  createMoveNode,
   deleteBranchAtPath,
   deserializeMoveTree,
   dropToSfenMove,

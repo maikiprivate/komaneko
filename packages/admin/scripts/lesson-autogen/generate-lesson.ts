@@ -24,6 +24,8 @@
  *   <out>/son-wo-shinai-course.md
  *   <out>/joban-sakusen-course.json … コース「序盤と作戦」（入門 第4章。4ユニット・20レッスン＋おさらい3つ）
  *   <out>/joban-sakusen-course.md
+ *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。2ユニット・10レッスン＋おさらい1つ）
+ *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
  */
@@ -34,6 +36,7 @@ import { parseArgs } from 'node:util'
 import { generateCourse, generateLesson } from './generator'
 import { advancedCourse } from './patterns/advanced'
 import { castleCourse } from './patterns/castleCourse'
+import { chubanCourse } from './patterns/chuban'
 import { jobanSakusenCourse } from './patterns/jobanSakusen'
 import { kinLesson } from './patterns/kin'
 import { komaRulesCourse } from './patterns/komaRules'
@@ -72,6 +75,7 @@ const komaRules = generateCourse(komaRulesCourse, createRng(seed), EXPORTED_AT)
 const outeTsumi = generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT)
 const sonWoShinai = generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_AT)
 const jobanSakusen = generateCourse(jobanSakusenCourse, createRng(seed), EXPORTED_AT)
+const chuban = generateCourse(chubanCourse, createRng(seed), EXPORTED_AT)
 const shuban = generateCourse(shubanCourse, createRng(seed), EXPORTED_AT)
 
 const errors = [
@@ -84,6 +88,7 @@ const errors = [
   ...validateExport(outeTsumi.data, outeTsumiCourse),
   ...validateExport(sonWoShinai.data, sonWoShinaiCourse),
   ...validateExport(jobanSakusen.data, jobanSakusenCourse),
+  ...validateExport(chuban.data, chubanCourse),
   ...validateExport(shuban.data, shubanCourse),
 ]
 if (errors.length > 0) {
@@ -149,6 +154,11 @@ writeFileSync(
   join(outDir, 'joban-sakusen-course.md'),
   renderMixedCourseReport(jobanSakusenCourse, jobanSakusen.lessons, seed),
 )
+writeFileSync(join(outDir, 'chuban-course.json'), `${JSON.stringify(chuban.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'chuban-course.md'),
+  renderMixedCourseReport(chubanCourse, chuban.lessons, seed),
+)
 writeFileSync(join(outDir, 'shuban-course.json'), `${JSON.stringify(shuban.data, null, 2)}\n`)
 writeFileSync(
   join(outDir, 'shuban-course.md'),
@@ -170,6 +180,7 @@ for (const lesson of [
   ...outeTsumi.lessons,
   ...sonWoShinai.lessons,
   ...jobanSakusen.lessons,
+  ...chuban.lessons,
   ...shuban.lessons,
 ]) {
   for (const [i, p] of lesson.problems.entries()) {
