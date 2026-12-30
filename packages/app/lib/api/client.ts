@@ -30,6 +30,7 @@ export type ApiErrorCode =
   | 'FEEDBACK_NOT_FOUND'
   | 'FEEDBACK_RATE_LIMITED'
   | 'FEEDBACK_EDIT_EXPIRED'
+  | 'RATE_LIMITED'
   | 'INTERNAL_ERROR'
   | 'DATABASE_ERROR'
   | 'NETWORK_ERROR'
@@ -230,6 +231,7 @@ export function getErrorMessage(code: ApiErrorCode): string {
     FEEDBACK_NOT_FOUND: 'ご意見が見つかりません',
     FEEDBACK_RATE_LIMITED: 'しばらくしてからもう一度送ってください',
     FEEDBACK_EDIT_EXPIRED: 'このご意見はもう書き直せません',
+    RATE_LIMITED: 'リクエストが多すぎます。しばらくしてからもう一度お試しください',
     INTERNAL_ERROR: 'サーバーエラーが発生しました',
     DATABASE_ERROR: 'サーバーエラーが発生しました',
     NETWORK_ERROR: 'ネットワークに接続できません',
