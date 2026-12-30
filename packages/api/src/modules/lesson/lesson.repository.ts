@@ -37,6 +37,8 @@ export interface LessonReadRepository {
   findPublishedCourseById(id: string): Promise<CourseWithNested | null>
   findLessonById(id: string): Promise<LessonWithProblems | null>
   findCompletedLessonIds(userId: string): Promise<string[]>
+  /** 飛び級テストに合格して開いた章（コース）の ID */
+  findSkipUnlockedCourseIds(userId: string): Promise<string[]>
 }
 
 // =============================================================================
@@ -105,6 +107,14 @@ export function createLessonReadRepository(prisma: PrismaClient): LessonReadRepo
         distinct: ['lessonId'],
       })
       return records.map((r) => r.lessonId)
+    },
+
+    async findSkipUnlockedCourseIds(userId: string): Promise<string[]> {
+      const rows = await prisma.lessonSkipUnlock.findMany({
+        where: { userId },
+        select: { courseId: true },
+      })
+      return rows.map((r) => r.courseId)
     },
   }
 }

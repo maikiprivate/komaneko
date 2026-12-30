@@ -12,6 +12,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } 
 
 import { CourseBanner } from '@/components/lesson/CourseBanner'
 import { JukuPath } from '@/components/lesson/JukuPath'
+import { SkipTestEntry, SkipTestGuide } from '@/components/lesson/SkipTestEntry'
 import { PrimaryButton, ScreenHeader, StatusBadge, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
 import { spacing } from '@/constants/Theme'
@@ -22,10 +23,13 @@ import {
   getCourse,
   getCourses,
 } from '@/lib/api/lesson'
+import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
 import { readSelectedCourseId, storeSelectedCourseId } from '@/lib/lesson/selectedCourse'
+import { dismissSkipGuide, readExperience, readSkipGuideDismissed } from '@/lib/skipTest/experience'
 import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
+import { suggestsSkipTest } from '@komaneko/shared'
 
 export default function JukuScreen() {
   const { colors } = useTheme()
@@ -41,6 +45,10 @@ export default function JukuScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(params.courseId ?? null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  /** 飛び級テストの対象の章と自分の状態（古いサーバーや通信できないときは null。入口を出さない） */
+  const [skip, setSkip] = useState<SkipTestCourses | null>(null)
+  /** 経験者への飛び級の案内を出すか */
+  const [showSkipGuide, setShowSkipGuide] = useState(false)
   const requestRef = useRef(0)
   const selectedIdRef = useRef(selectedId)
   selectedIdRef.current = selectedId
@@ -50,9 +58,22 @@ export default function JukuScreen() {
     if (showSpinner) setIsLoading(true)
     setError(null)
     try {
-      const [list, storedId] = await Promise.all([getCourses(), readSelectedCourseId()])
+      const [list, storedId, skipData, experience, guideDismissed] = await Promise.all([
+        getCourses(),
+        readSelectedCourseId(),
+        getSkipTestCourses().catch(() => null),
+        readExperience(),
+        readSkipGuideDismissed(),
+      ])
       if (request !== requestRef.current) return
       setCourses(list)
+      setSkip(skipData)
+      setShowSkipGuide(
+        suggestsSkipTest(experience) &&
+          !guideDismissed &&
+          !!skipData &&
+          !skipData.courses.some((c) => c.unlocked),
+      )
       const target =
         list.find((c) => c.id === (preferredId ?? storedId)) ??
         pickCourseToContinue(list) ??
@@ -114,6 +135,16 @@ export default function JukuScreen() {
   )
 
   const courseSummary = course ? courses.find((c) => c.id === course.id) : undefined
+  const skipCourse = course ? skip?.courses.find((c) => c.courseId === course.id) : undefined
+
+  const openSkipTest = useCallback(
+    (courseId: string) => router.push(`/skip-test/${courseId}`),
+    [router],
+  )
+  const handleDismissGuide = useCallback(() => {
+    dismissSkipGuide()
+    setShowSkipGuide(false)
+  }, [])
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
@@ -148,7 +179,22 @@ export default function JukuScreen() {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
+          {showSkipGuide && skip && (
+            <SkipTestGuide
+              courses={skip.courses}
+              onSelect={openSkipTest}
+              onDismiss={handleDismissGuide}
+            />
+          )}
           <CourseBanner course={courseSummary} courses={courses} onSelect={handleSelectCourse} />
+          {skip && skipCourse && (
+            <SkipTestEntry
+              course={skipCourse}
+              rules={skip.rules}
+              hearts={hearts?.current ?? null}
+              onPress={() => openSkipTest(skipCourse.courseId)}
+            />
+          )}
           <View style={styles.path}>
             {course.sections.length === 0 ? (
               <Text style={[styles.messageText, { color: colors.text.secondary }]}>準備中</Text>

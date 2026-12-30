@@ -6,12 +6,14 @@ import { prisma } from './db/client.js'
 import { adminBackupRouter } from './modules/admin/backup/backup.router.js'
 import { adminFeedbackRouter } from './modules/admin/feedback/feedback.router.js'
 import { adminLessonRouter } from './modules/admin/lesson/lesson.router.js'
+import { adminSkipTestRouter } from './modules/admin/skip-test/skip-test.router.js'
 import { authRouter } from './modules/auth/auth.router.js'
 import { dailyRouter } from './modules/daily/daily.router.js'
 import { feedbackRouter } from './modules/feedback/feedback.router.js'
 import { heartsRouter } from './modules/hearts/hearts.router.js'
 import { learningRouter } from './modules/learning/learning.router.js'
 import { lessonRouter } from './modules/lesson/lesson.router.js'
+import { skipTestRouter } from './modules/skip-test/skip-test.router.js'
 import { tsumeshogiRouter } from './modules/tsumeshogi/tsumeshogi.router.js'
 import { errorHandler } from './shared/errors/index.js'
 import { getClientIp, isBehindFlyProxy } from './shared/utils/clientIp.js'
@@ -105,6 +107,9 @@ export async function buildApp(options: BuildAppOptions = {}) {
   // ご意見API
   await app.register(feedbackRouter, { prefix: '/api/feedback' })
 
+  // 飛び級テストAPI
+  await app.register(skipTestRouter, { prefix: '/api/skip-test' })
+
   // 管理者用レッスンAPI
   await app.register(adminLessonRouter, { prefix: '/api/admin/lesson' })
 
@@ -113,6 +118,9 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   // 管理者用ご意見API
   await app.register(adminFeedbackRouter, { prefix: '/api/admin/feedback' })
+
+  // 管理者用 飛び級テストAPI
+  await app.register(adminSkipTestRouter, { prefix: '/api/admin/skip-test' })
 
   return app
 }

@@ -140,6 +140,14 @@ function RootLayoutNav() {
             gestureEnabled: false,
           }}
         />
+        <Stack.Screen
+          name="skip-test/[courseId]"
+          options={{ ...stackHeaderOptions, headerShown: true, title: '飛び級テスト' }}
+        />
+        <Stack.Screen
+          name="onboarding/experience"
+          options={{ headerShown: false, gestureEnabled: false }}
+        />
         <Stack.Screen name="lesson/[courseId]/index" options={{ headerShown: false }} />
         <Stack.Screen
           name="lesson/[courseId]/[lessonId]"

@@ -47,6 +47,8 @@ export interface CourseData {
   title: string
   description: string
   progress: CourseProgress
+  /** 飛び級テストに合格して開いた章か（古いサーバーは返さない＝false） */
+  skipUnlocked?: boolean
   sections: SectionData[]
 }
 
@@ -57,6 +59,10 @@ export interface CourseDetailData {
   description: string
   sections: SectionData[]
   completedLessonIds: string[]
+  /** 飛び級テストに合格して開いた章か（古いサーバーは返さない） */
+  skipUnlocked?: boolean
+  /** 飛び級で開いているレッスン（まだ終えていないもの。完了の扱いではない。古いサーバーは返さない） */
+  skippedLessonIds?: string[]
 }
 
 /** 問題（レッスン詳細内のネスト） */

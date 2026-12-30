@@ -19,3 +19,6 @@ export * from './lesson/lessonStep.js'
 
 // ご意見（フィードバック）
 export * from './feedback/feedback.js'
+
+// 駒塾の飛び級テスト
+export * from './lesson/skipTest.js'

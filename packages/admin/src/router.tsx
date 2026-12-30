@@ -9,6 +9,7 @@ import { Backup } from './pages/Backup'
 import { Dashboard } from './pages/Dashboard'
 import { Feedback } from './pages/Feedback'
 import { Login } from './pages/Login'
+import { SkipTest } from './pages/SkipTest'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
@@ -104,6 +105,10 @@ export const router = createBrowserRouter([
       {
         path: 'feedback',
         element: <Feedback />,
+      },
+      {
+        path: 'skip-test',
+        element: <SkipTest />,
       },
     ],
   },

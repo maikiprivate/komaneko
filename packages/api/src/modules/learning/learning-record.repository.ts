@@ -61,6 +61,15 @@ export interface LearningRecordRepository {
   ): Promise<LearningRecord>
 
   /**
+   * 飛び級テストに合格した日の学習記録を作成（LearningRecord を作り、受験に結びつける）
+   */
+  createWithSkipTest(
+    userId: string,
+    data: { attemptId: string; completedDate: string },
+    tx?: PrismaClientOrTx,
+  ): Promise<LearningRecord>
+
+  /**
    * 完了日リスト取得（過去N日間、ストリーク・カレンダー用）
    * 重複排除済みのユニークな日付リストを返す
    */
@@ -167,6 +176,23 @@ export function createLearningRecordRepository(prisma: PrismaClient): LearningRe
               isCorrect: data.isCorrect,
             },
           },
+        },
+      })
+    },
+
+    async createWithSkipTest(
+      userId: string,
+      data: { attemptId: string; completedDate: string },
+      tx?: PrismaClientOrTx,
+    ): Promise<LearningRecord> {
+      const client = tx ?? prisma
+      return client.learningRecord.create({
+        data: {
+          userId,
+          contentType: 'skip_test',
+          isCompleted: true,
+          completedDate: data.completedDate,
+          skipTestAttempt: { connect: { id: data.attemptId } },
         },
       })
     },

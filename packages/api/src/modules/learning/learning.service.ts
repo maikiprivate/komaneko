@@ -9,7 +9,7 @@ import {
   getDateString,
   getYesterdayDateString,
 } from '@komaneko/shared/utils/date'
-import { prisma } from '../../db/client.js'
+import { type PrismaClientOrTx, type PrismaTransactionClient, prisma } from '../../db/client.js'
 import type { HeartsService } from '../hearts/hearts.service.js'
 import type { LearningRecordRepository } from './learning-record.repository.js'
 
@@ -53,7 +53,7 @@ import type { ProblemAttemptData } from './learning-record.repository.js'
 export interface RecordCompletionOptions {
   consumeHeart: boolean
   heartAmount?: number
-  contentType?: 'tsumeshogi' | 'lesson' | 'daily'
+  contentType?: 'tsumeshogi' | 'lesson' | 'daily' | 'skip_test'
   contentId?: string
   isCorrect?: boolean
   /** レッスン用: 問題ごとの詳細 */
@@ -74,12 +74,15 @@ export class LearningService {
    * 学習完了を記録（トランザクション）
    *
    * ハート消費 → 学習記録作成 → ストリーク計算
+   *
+   * @param tx 呼び出し側のトランザクションの中で記録するとき（飛び級テストの合格など）。省略時は新しいトランザクション
    */
   async recordCompletion(
     userId: string,
     options: RecordCompletionOptions,
+    tx?: PrismaTransactionClient,
   ): Promise<LearningCompletionResult> {
-    return prisma.$transaction(async (tx) => {
+    const run = async (tx: PrismaClientOrTx): Promise<LearningCompletionResult> => {
       const today = getDateString(new Date(), JST_OFFSET_HOURS)
       const isCorrect = options.isCorrect ?? true
 
@@ -126,6 +129,13 @@ export class LearningService {
           },
           tx,
         )
+      } else if (options.contentType === 'skip_test' && options.contentId) {
+        // 飛び級テストに合格した日（合格のときだけ呼ばれる。ストリークに数える）
+        await this.learningRecordRepository.createWithSkipTest(
+          userId,
+          { attemptId: options.contentId, completedDate: today },
+          tx,
+        )
       } else if (options.contentType === 'lesson' && options.contentId) {
         // レッスン完了（常にisCompleted=true、completedDate=today）
         if (!options.lessonData) {
@@ -170,7 +180,8 @@ export class LearningService {
         hearts: heartsResult,
         completedDates,
       }
-    })
+    }
+    return tx ? run(tx) : prisma.$transaction(run)
   }
 
   /**

@@ -22,10 +22,12 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  sessions        Session[]
-  hearts          Hearts?
-  learningRecords LearningRecord[]
-  feedbacks       Feedback[]
+  sessions         Session[]
+  hearts           Hearts?
+  learningRecords  LearningRecord[]
+  feedbacks        Feedback[]
+  skipTestAttempts SkipTestAttempt[]
+  lessonSkips      LessonSkipUnlock[]
 
   @@map("users")
 }
@@ -84,12 +86,12 @@ model Feedback {
 // ========== 学習記録 ==========
 
 model LearningRecord {
-  id            String    @id @default(uuid())
-  userId        String    @map("user_id")
-  contentType   String    @map("content_type")  // "tsumeshogi" | "lesson" | "joseki"
-  isCompleted   Boolean   @default(false) @map("is_completed")
-  completedDate String?   @map("completed_date")  // "YYYY-MM-DD" (JST) 完了時のみ
-  createdAt     DateTime  @default(now()) @map("created_at")
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  contentType   String   @map("content_type") // "tsumeshogi" | "lesson" | "daily" | "skip_test" | "joseki"
+  isCompleted   Boolean  @default(false) @map("is_completed")
+  completedDate String?  @map("completed_date") // "YYYY-MM-DD" (JST) 完了時のみ
+  createdAt     DateTime @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -97,6 +99,7 @@ model LearningRecord {
   tsumeshogiRecord   TsumeshogiRecord?
   lessonRecord       LessonRecord?
   dailyProblemRecord DailyProblemRecord?
+  skipTestAttempt    SkipTestAttempt? // 飛び級テストに合格した日（contentType = "skip_test"）
 
   @@index([userId, completedDate])
   @@index([userId, isCompleted])
@@ -104,10 +107,10 @@ model LearningRecord {
 }
 
 model TsumeshogiRecord {
-  id               String   @id @default(uuid())
-  learningRecordId String   @unique @map("learning_record_id")
-  tsumeshogiId     String   @map("tsumeshogi_id")
-  isCorrect        Boolean  @default(false) @map("is_correct")
+  id               String  @id @default(uuid())
+  learningRecordId String  @unique @map("learning_record_id")
+  tsumeshogiId     String  @map("tsumeshogi_id")
+  isCorrect        Boolean @default(false) @map("is_correct")
 
   learningRecord LearningRecord @relation(fields: [learningRecordId], references: [id], onDelete: Cascade)
 
@@ -196,15 +199,20 @@ model DailyProblem {
 // ========== レッスンコンテンツ ==========
 
 model Course {
-  id          String    @id @default(uuid())
-  order       Int       @unique // 表示順（重複不可）
-  title       String
-  description String    @default("")
-  status      String    @default("draft") // draft | published
-  createdAt   DateTime  @default(now()) @map("created_at")
-  updatedAt   DateTime  @updatedAt @map("updated_at")
+  id              String   @id @default(uuid())
+  order           Int      @unique // 表示順（重複不可）
+  title           String
+  description     String   @default("")
+  status          String   @default("draft") // draft | published
+  // 飛び級テストの対象か（管理画面の「飛び級」で切り替える。docs/designs/lesson-skip.md）
+  skipTestEnabled Boolean  @default(false) @map("skip_test_enabled")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
 
-  sections Section[]
+  sections         Section[]
+  skipTestProblems SkipTestProblem[]
+  skipTestAttempts SkipTestAttempt[]
+  lessonSkips      LessonSkipUnlock[]
 
   @@index([status])
   @@map("courses")
@@ -212,7 +220,7 @@ model Course {
 
 model Section {
   id        String   @id @default(uuid())
-  order     Int      // 表示順
+  order     Int // 表示順
   title     String
   courseId  String   @map("course_id")
   createdAt DateTime @default(now()) @map("created_at")
@@ -228,7 +236,7 @@ model Section {
 
 model Lesson {
   id        String   @id @default(uuid())
-  order     Int      // 表示順
+  order     Int // 表示順
   title     String
   kind      String   @default("normal") // normal（ふつう）| review（おさらい。ハートを使わない）
   sectionId String   @map("section_id")
@@ -245,10 +253,10 @@ model Lesson {
 
 model LessonProblem {
   id          String   @id @default(uuid())
-  order       Int      // 表示順
-  sfen        String   // 局面（SFEN形式）
+  order       Int // 表示順
+  sfen        String // 局面（SFEN形式）
   playerTurn  String   @default("black") @map("player_turn") // black | white
-  moveTree    Json     // SfenMove[][] 形式（正解手順ツリー）
+  moveTree    Json // SfenMove[][] 形式（正解手順ツリー）
   instruction String   @default("") // 指示文（例：「歩を前に進めてにゃ！」）
   explanation String   @default("") // 解説文（正解後に表示、空の場合は表示しない）
   type        String   @default("move") // move（指す問題）| slide（説明）| quiz（選択クイズ）
@@ -262,4 +270,70 @@ model LessonProblem {
   @@unique([lessonId, order]) // レッスン内で順序は重複不可
   @@index([lessonId])
   @@map("lesson_problems")
+}
+
+// ========== 飛び級テスト ==========
+// 経験者が、章（Course）のテストに合格して、その章までのレッスンを先に開く。docs/designs/lesson-skip.md
+
+// 飛び級テストの問題（章ごとの蓄え。レッスン自動生成で作り、管理画面の「飛び級」から取り込む）
+model SkipTestProblem {
+  id          String   @id @default(uuid())
+  courseId    String   @map("course_id")
+  order       Int // 取り込んだファイルでの順（出題の順ではない）
+  sfen        String
+  playerTurn  String   @default("black") @map("player_turn")
+  moveTree    Json     @map("move_tree") // 正解の手順（アプリには渡さない）
+  instruction String   @default("")
+  patternId   String   @default("") @map("pattern_id") // 型（同じ型ばかり出さないため）
+  difficulty  Int      @default(2) // 1〜3（出題の並びに使う）
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, sfen])
+  @@index([courseId])
+  @@map("skip_test_problems")
+}
+
+// 飛び級テストの受験（1人・1章・1日（JST）に1回）
+model SkipTestAttempt {
+  id               String    @id @default(uuid())
+  userId           String    @map("user_id")
+  courseId         String    @map("course_id")
+  date             String // "YYYY-MM-DD"（JST）。1日1回の区切り
+  status           String    @default("in_progress") // in_progress | passed | failed
+  problemIds       Json      @map("problem_ids") // 出した問題の ID（出した順）
+  answers          Json      @default("[]") // [{ problemId, isCorrect }]（答えた順）
+  answeredCount    Int       @default(0) @map("answered_count")
+  correctCount     Int       @default(0) @map("correct_count")
+  heartsConsumed   Int       @map("hearts_consumed")
+  startedAt        DateTime  @default(now()) @map("started_at")
+  finishedAt       DateTime? @map("finished_at")
+  learningRecordId String?   @unique @map("learning_record_id") // 合格した日の学習記録（ストリーク）
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course         Course          @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  learningRecord LearningRecord? @relation(fields: [learningRecordId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, courseId, date])
+  @@index([startedAt])
+  @@index([courseId, startedAt])
+  @@index([status, startedAt])
+  @@map("skip_test_attempts")
+}
+
+// 飛び級で開いた章（合格した章と、それより前の章）。レッスンは完了の扱いにしない
+model LessonSkipUnlock {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  courseId  String   @map("course_id")
+  attemptId String   @map("attempt_id") // 合格した受験
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@map("lesson_skip_unlocks")
 }
