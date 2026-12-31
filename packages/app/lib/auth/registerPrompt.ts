@@ -8,8 +8,8 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-/** 何回レッスンを終えたら勧めるか */
-export const REGISTER_PROMPT_AFTER_LESSONS = 3
+/** 何回レッスンを終えたら勧めるか（オーナーの決定 2027-01-01: 1回目のあと） */
+export const REGISTER_PROMPT_AFTER_LESSONS = 1
 
 const COMPLETED_KEY = '@komaneko/guest.lessonsCompleted'
 const SHOWN_KEY = '@komaneko/guest.registerPromptShown'
