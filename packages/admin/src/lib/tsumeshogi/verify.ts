@@ -8,7 +8,7 @@
  *   最後に詰んでいるか
  * - 余詰: 手順の攻め方の各手で、ほかにも残りの手数以内に詰ませられる手があるか
  *
- * ソルバー・盤・判定はアプリ（packages/app/lib）のものを使う。重いので Web Worker（verify.worker.ts）で動かす。
+ * 将棋エンジン（mateSolver）・盤・判定はアプリ（packages/app/lib）のものを使う。重いので Web Worker（verify.worker.ts）で動かす。
  */
 
 import {
@@ -35,6 +35,8 @@ export interface VerifyIssue {
   message: string
   /** 何手目の話か（1 始まり） */
   ply?: number
+  /** 警告の種類（一覧のバッジに使う）。alternative = 余詰、futile = 無駄合の疑い */
+  kind?: 'alternative' | 'futile'
 }
 
 export interface VerifyResult {
@@ -43,7 +45,7 @@ export interface VerifyResult {
   issues: VerifyIssue[]
   /** 最短で詰む手数（詰まない・読めないときは null） */
   mateLength: number | null
-  /** ソルバーの手順（攻め方はいちばん早く詰む手、玉方はいちばん長く粘る手）。詰まなければ空 */
+  /** 将棋エンジンの手順（攻め方はいちばん早く詰む手、玉方はいちばん長く粘る手）。詰まなければ空 */
   bookLine: LineMove[]
   /** 入力した正解手順を表記にしたもの（読めたところまで） */
   solutionLine: LineMove[]
@@ -225,10 +227,95 @@ function pushAlternatives(
   } else {
     issues.push({
       level: 'warning',
+      kind: 'alternative',
       ply,
       message: `${ply}手目 ${kif}: ほかの手でも詰みます（余詰: ${list}）`,
     })
   }
+}
+
+/**
+ * 玉方の手番（王手されている。残り plies 手、玉方の手を含む）で、合駒（玉が動かず、駒も取らない応手）を
+ * しないとしたら、2手以上短く詰むか。合駒以外の応手がなければ、その王手で詰んでいるので true
+ */
+function shorterWithoutBlocks(node: BoardState, plies: number, nodeLimit: number | undefined) {
+  const defender = node.turn
+  const solver = new MateSolver(node, { nodeLimit })
+  const buf = new Int32Array(700)
+  const n = solver.legalMoves(buf)
+  for (let k = 0; k < n; k++) {
+    const move = solver.pos.toMove(buf[k]!)
+    const moverPiece = move.type === 'move' ? node.board[move.from.row]![move.from.col] : null
+    const isKingMove = moverPiece?.type === 'ou'
+    const isCapture = !!node.board[move.to.row]![move.to.col]
+    if (!isKingMove && !isCapture) continue // 合駒
+    const after = applyMove(node, move)
+    if (plies - 3 < 1) return false
+    if (!new MateSolver({ ...after, turn: opponent(defender) }, { nodeLimit }).attack(plies - 3)) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
+ * 無駄合の疑い: 玉方が駒を打って合駒をし、攻め方がすぐその駒を取ったとき。
+ * 詰将棋のルールでは、取られるだけの合駒（無駄合）は手数に数えない。数えないと、もっと短い手数の問題に
+ * なっていることがある（本当に無駄合かは、取った駒が詰みに役立つかなどで人が判断する）
+ */
+function pushFutileInterposition(
+  issues: VerifyIssue[],
+  defenderPly: number,
+  defenderNode: BoardState | null,
+  moveCount: number,
+  defenderMove: Move | null,
+  defenderKif: string,
+  attackerMove: Move,
+  beforeCapture: BoardState,
+  remainingAfterCapture: number,
+  nodeLimit: number | undefined,
+) {
+  if (!defenderNode || !defenderMove || defenderMove.type !== 'drop') return
+  if (defenderMove.to.row !== attackerMove.to.row || defenderMove.to.col !== attackerMove.to.col) {
+    return
+  }
+  // 合駒をしなければ（玉が逃げる・王手の駒を取る応手だけなら）もっと短く詰むか
+  try {
+    if (!shorterWithoutBlocks(defenderNode, moveCount - defenderPly + 1, nodeLimit)) return
+  } catch (e) {
+    if (e instanceof SearchLimitError) return
+    throw e
+  }
+  // 取った駒を使わなくても、同じ手数で詰むか（使うなら、意味のある合駒）
+  const attacker = beforeCapture.turn
+  const defender = opponent(attacker)
+  const after = applyMove(beforeCapture, attackerMove)
+  const hand = { ...after.capturedPieces[attacker] }
+  const piece = defenderMove.piece
+  if ((hand[piece] ?? 0) > 0) hand[piece] = (hand[piece] ?? 0) - 1
+  if (!hand[piece]) delete hand[piece]
+  const withoutPiece: BoardState = {
+    ...after,
+    capturedPieces: { ...after.capturedPieces, [attacker]: hand },
+    turn: defender,
+  }
+  let stillMates: boolean
+  try {
+    stillMates =
+      remainingAfterCapture < 2
+        ? isCheckmate(withoutPiece, defender)
+        : new MateSolver(withoutPiece, { nodeLimit }).defend(remainingAfterCapture)
+  } catch (e) {
+    if (e instanceof SearchLimitError) return
+    throw e
+  }
+  if (!stillMates) return
+  issues.push({
+    level: 'warning',
+    kind: 'futile',
+    ply: defenderPly,
+    message: `${defenderPly}手目 ${defenderKif}: 取られるだけの合駒（無駄合）の疑いがあります（合駒をしなければもっと短く詰み、取った駒を使わなくても詰みます）。詰将棋のルールでは無駄合を手数に数えないので、表示より短い手数の問題になっている可能性があります`,
+  })
 }
 
 /**
@@ -257,8 +344,14 @@ function checkSolution(
     played: [],
     prevTo: null,
   }
+  let prevMove: Move | null = null
+  let prevNode: BoardState | null = null
   try {
     for (let i = 0; i < solution.length; i++) {
+      if (i > 0) {
+        prevNode = applyUsis(start, solution.slice(0, i - 1))
+        prevMove = parseUsi(solution[i - 1]!, prevNode)
+      }
       const ply = i + 1
       const remaining = moveCount - i
       const isAttacker = i % 2 === 0
@@ -281,6 +374,20 @@ function checkSolution(
       line.push({ usi: toUsi(move), kif })
 
       if (isAttacker) {
+        if (i > 0) {
+          pushFutileInterposition(
+            issues,
+            i,
+            prevNode,
+            moveCount,
+            prevMove,
+            line[i - 1]!.kif,
+            move,
+            w.state,
+            moveCount - i - 1,
+            nodeLimit,
+          )
+        }
         const after = applyMove(w.state, move)
         const judgement = judgePlayerMove(
           after,
@@ -359,7 +466,7 @@ function checkSolution(
   return line
 }
 
-/** ソルバーの手順に沿って余詰を調べる（正解手順を入力していないとき） */
+/** 将棋エンジンの手順に沿って余詰を調べる（正解手順を入力していないとき） */
 function checkBookLineAlternatives(
   sfen: string,
   moveCount: number,
@@ -374,11 +481,27 @@ function checkBookLineAlternatives(
     played: [],
     prevTo: null,
   }
+  let prevMove: Move | null = null
+  let prevNode: BoardState | null = null
   try {
     for (let i = 0; i < bookLine.length; i++) {
       const move = parseUsi(bookLine[i]!.usi, w.state)!
       const code = encodeMove(move)
       if (i % 2 === 0) {
+        if (i > 0) {
+          pushFutileInterposition(
+            issues,
+            i,
+            prevNode,
+            moveCount,
+            prevMove,
+            bookLine[i - 1]!.kif,
+            move,
+            w.state,
+            moveCount - i - 1,
+            nodeLimit,
+          )
+        }
         const remaining = moveCount - i
         pushAlternatives(
           issues,
@@ -388,7 +511,9 @@ function checkBookLineAlternatives(
           i === bookLine.length - 1,
         )
       }
+      prevNode = w.state
       play(w, move, code)
+      prevMove = move
     }
   } finally {
     undoAll(w)
@@ -404,7 +529,7 @@ function checkBookLineAlternatives(
  *
  * @param sfen 局面（攻め方の手番）
  * @param moveCount 手数
- * @param solution 正解手順（USI）。空なら、ソルバーの手順で余詰だけを見る
+ * @param solution 正解手順（USI）。空なら、将棋エンジンの手順で余詰だけを見る
  */
 export function verifyTsumeshogi(
   sfen: string,
@@ -476,7 +601,7 @@ export function verifyTsumeshogi(
       checkBookLineAlternatives(sfen, moveCount, bookLine, options.nodeLimit, issues)
       issues.push({
         level: 'info',
-        message: '正解手順が未入力です（余詰はソルバーの手順に沿って調べました）',
+        message: '正解手順が未入力です（余詰は将棋エンジンが読んだ手順に沿って調べました）',
       })
     }
   } catch (e) {
@@ -515,4 +640,15 @@ export function toKifLine(sfen: string, usis: string[]): string[] {
     prevTo = move.to
   }
   return out
+}
+
+/** はじめの局面から USI の手を順に指した局面（読めない手があればそこまで） */
+function applyUsis(start: BoardState, usis: string[]): BoardState {
+  let state = start
+  for (const usi of usis) {
+    const move = parseUsi(usi, state)
+    if (!move) break
+    state = applyMove(state, move)
+  }
+  return state
 }

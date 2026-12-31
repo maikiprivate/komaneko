@@ -2,9 +2,9 @@
  * 詰将棋の追加・編集ページ
  *
  * - 盤面: 駒を置く・動かす・消す、持ち駒（駒台をクリックで足す、持ち駒をクリックで減らす）、SFEN の貼り付け
- * - 正解手順: 盤で手を指して入れる（攻め方・玉方の手を交互に）。ソルバーの手順をそのまま入れることもできる
+ * - 正解手順: 盤で手を指して入れる（攻め方・玉方の手を交互に）。将棋エンジンの手順をそのまま入れることもできる
  * - 解説文、公開・下書き・アーカイブ、手数
- * - 変えるたびにアプリのソルバーで確かめる（詰むか・正解手順が正しいか・余詰）。保存の前にもう一度確かめ、
+ * - 変えるたびにアプリの将棋エンジン（mateSolver）で確かめる（詰むか・正解手順が正しいか・余詰）。保存の前にもう一度確かめ、
  *   だめなら理由を見せる（エラーがあると公開できない。下書きなら理由を見たうえで保存できる）
  */
 
@@ -576,7 +576,7 @@ export function TsumeshogiEdit() {
                   onClick={() => update({ solution: bookLine.map((m) => m.usi) })}
                   className="text-primary font-medium disabled:opacity-30"
                 >
-                  ソルバーの手順を入れる
+                  将棋エンジンの手順を入れる
                 </button>
                 <button
                   type="button"
@@ -604,7 +604,7 @@ export function TsumeshogiEdit() {
             </div>
             {draft.solution.length === 0 ? (
               <p className="text-xs text-slate-400">
-                未入力（入れなくても保存できます。いまのアプリは、入れた手順ではなくソルバーで読んだ手順を解答に見せます）
+                未入力（入れなくても保存できます。いまのアプリは、入れた手順ではなく将棋エンジンで読んだ手順を解答に見せます）
               </p>
             ) : (
               <ol className="flex flex-wrap gap-1.5" data-testid="solution-moves">
@@ -624,7 +624,7 @@ export function TsumeshogiEdit() {
 
           <section className="bg-white rounded-lg border border-slate-200 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-700">確かめた結果（アプリのソルバー）</h2>
+              <h2 className="text-sm font-bold text-slate-700">将棋エンジンで確かめた結果</h2>
               <span className="text-xs text-slate-400">
                 {verifying
                   ? '確かめています…'
@@ -643,7 +643,7 @@ export function TsumeshogiEdit() {
                 <IssueList issues={result.issues} />
                 {bookLine.length > 0 && (
                   <p className="text-xs text-slate-500">
-                    ソルバーの手順: {bookLine.map((m) => m.kif).join(' ')}
+                    将棋エンジンの手順: {bookLine.map((m) => m.kif).join(' ')}
                   </p>
                 )}
               </>

@@ -18,7 +18,15 @@ export function summarizeVerify(result: VerifyResult): VerifySummary {
   if (error) return { grade: 'error', label: 'エラー', detail: error.message }
   const warnings = result.issues.filter((i) => i.level === 'warning')
   if (warnings.length > 0) {
-    return { grade: 'warning', label: `余詰 ${warnings.length}`, detail: warnings[0]!.message }
+    const alternatives = warnings.filter((i) => i.kind === 'alternative').length
+    const futile = warnings.filter((i) => i.kind === 'futile').length
+    const others = warnings.length - alternatives - futile
+    const parts = [
+      alternatives > 0 ? `余詰 ${alternatives}` : '',
+      futile > 0 ? `無駄合? ${futile}` : '',
+      others > 0 ? `注意 ${others}` : '',
+    ].filter(Boolean)
+    return { grade: 'warning', label: parts.join('・'), detail: warnings[0]!.message }
   }
   return { grade: 'ok', label: 'OK' }
 }

@@ -49,7 +49,7 @@ describe('verifyTsumeshogi', () => {
     expect(r.solutionLine.map((m) => m.kif)).toEqual(['▲８五金打', '△６五玉', '▲５五金打'])
   })
 
-  it('正解手順が未入力なら、ソルバーの手順を返す', () => {
+  it('正解手順が未入力なら、将棋エンジンの手順を返す', () => {
     const r = verifyTsumeshogi(CLEAN_3, 3)
     expect(r.ok).toBe(true)
     expect(r.bookLine.map((m) => m.usi)).toEqual(CLEAN_3_SOLUTION)
@@ -82,6 +82,17 @@ describe('verifyTsumeshogi', () => {
     expect(warnings(r)).toHaveLength(1)
     expect(warnings(r)[0]).toContain('1手目 ▲４一龍')
     expect(warnings(r)[0]).toContain('▲５一龍')
+  })
+
+  it('取られるだけの合駒（無駄合）の疑いを警告する', () => {
+    // ▲５一龍 △４一飛打 ▲同龍 まで。合駒をしなければ ▲５一龍 で詰んでいる
+    const r = verifyTsumeshogi(
+      'l+R2s1knl/4S1g2/2pgpppPb/p2N5/4B1P1p/1+psP1P3/P3PSN1P/1p1K5/LNG2G2L b 2Prp',
+      3,
+    )
+    expect(r.bookLine.map((m) => m.kif)).toEqual(['▲５一龍', '△４一飛打', '▲同龍'])
+    expect(warnings(r)).toHaveLength(1)
+    expect(warnings(r)[0]).toContain('2手目 △４一飛打: 取られるだけの合駒（無駄合）の疑い')
   })
 
   it('局面の形がおかしければエラー（玉なし・二歩・行き所のない駒・はじめから王手）', () => {

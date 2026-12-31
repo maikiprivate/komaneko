@@ -3,7 +3,7 @@
  *
  * 手数ごとのタブで、問題を盤面の小さな図つきで並べる（アプリを動かさずに中身を見るため）。
  * 公開・下書きの切り替え、並べ替え（手数ごとの問題番号）、削除、取り込み・書き出し（バックアップと同じ JSON）。
- * 「この手数を確かめる」で、全問をアプリのソルバーで確かめて結果のバッジを出す。
+ * 「この手数を確かめる」で、全問をアプリの将棋エンジン（mateSolver）で確かめて結果のバッジを出す。
  */
 
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -370,7 +370,7 @@ export function TsumeshogiList() {
               disabled={group.length === 0}
               className="px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40"
             >
-              この手数を全部確かめる（詰み・余詰）
+              将棋エンジンで全部確かめる（詰み・余詰）
             </button>
           )}
         </div>
