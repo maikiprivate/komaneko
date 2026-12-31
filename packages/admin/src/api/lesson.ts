@@ -42,6 +42,8 @@ export interface ApiProblem {
 /** レッスン（API形式） */
 export interface ApiLesson {
   id: string
+  /** 変わらない目印（取り込みで照らし合わせる。古い API では無い） */
+  key?: string
   order: number
   title: string
   /** レッスンの種類（normal / review = おさらい。ハートを使わない） */
@@ -55,6 +57,7 @@ export interface ApiLesson {
 /** セクション（API形式） */
 export interface ApiSection {
   id: string
+  key?: string
   order: number
   title: string
   courseId: string
@@ -66,6 +69,7 @@ export interface ApiSection {
 /** コース（API形式） */
 export interface ApiCourse {
   id: string
+  key?: string
   order: number
   title: string
   description: string

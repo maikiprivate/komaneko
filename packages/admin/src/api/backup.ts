@@ -152,6 +152,19 @@ export async function downloadBackupFile(filename: string): Promise<void> {
   URL.revokeObjectURL(downloadUrl)
 }
 
+/**
+ * バックアップファイルの中身を JSON で読む（駒塾の中身の「くらべる相手」に使う）
+ */
+export async function readBackupFileJson(filename: string): Promise<unknown> {
+  const token = localStorage.getItem('token')
+  const url = `${API_BASE_URL}/api/admin/backup/files/${encodeURIComponent(filename)}/download`
+  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } })
+  if (!response.ok) {
+    throw new Error('バックアップファイルを読めませんでした')
+  }
+  return response.json()
+}
+
 // =============================================================================
 // 詰将棋
 // =============================================================================

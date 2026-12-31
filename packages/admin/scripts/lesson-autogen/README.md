@@ -47,3 +47,9 @@ export const course: CourseSpec = withReviewLessons(baseCourse, {
 - `review.ts` の `skip` で、おさらいを入れないユニットを選べます（4〜6レッスンの決まりを超えるユニットなど）
 
 例: 第2章 `patterns/outeTsumiApplied.ts`（1手詰めの応用はソルバーで「詰む手がちょうど1つ・いちばん自然な王手では詰まない」を確かめる。王手のかわし方の応用は、駒の損得を4手読んで正解が2番目より2点以上よいものだけ）。
+
+## 何が増えたかを見る（NEW の印）
+
+- 一覧: `npx tsx scripts/lesson-autogen/diff-course.ts scripts/lesson-autogen/output/<コース>.json`。origin/main の同じファイルとくらべて、新しいレッスン（セクション・番号・ハート）と、前からあるレッスンに足したステップ（何問目か・【応用】【実戦】）を Markdown の表で出す。`--base <前の.json か git の ref>` でくらべる相手を変えられる
+- 管理画面「駒塾の中身」: 上の「くらべる相手」で、取り込む前に書き出したバックアップか、前の JSON（例: `git show origin/main:packages/admin/scripts/lesson-autogen/output/<コース>.json`）を選ぶと、新しいレッスンと足したステップに NEW の印が付く（目次にも NEW と「+足した数」）
+- くらべ方はどちらも `src/lib/lesson/compare.ts`（レッスンは key、なければセクション名＋レッスン名で照らし合わせる。ステップは中身でくらべ、解説の文と順番は見ない）
