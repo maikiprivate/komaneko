@@ -10,7 +10,9 @@
  * - 1手詰め: 正解に打ち歩詰めの手がない（アプリのルールで確かめる）
  * - 座学: 中身の検査、駒猫の口調、盤の図の「事実」（王手・詰み・かわし方・打ち歩詰め・棋譜）を、
  *   生成とは別にアプリ側のルール（app/lib/shogi）で確かめ直す
- * - コースの形: 5ユニット、1ユニット4〜6レッスン、1レッスン5〜8ステップ、練習ユニットは指す問題だけ
+ * - コースの形: 6ユニット、1ユニット4〜6レッスン、1レッスン5〜10ステップ、練習ユニットは指す問題だけ（応用練習は最初に要点スライド1枚）
+ * - 応用・実戦（docs/plans/lesson-volume-up.md）: 足しても基本の問題は変わらない、難しさの確かめ、
+ *   1手詰めはソルバーで詰む手がちょうど1つで自然な王手は詰まない、かわし方は2番目より歩2枚分以上よい
  */
 
 import { readFileSync } from 'node:fs'
@@ -19,14 +21,22 @@ import { isSquareInRange, lessonUsesHearts, validateLessonStepContent } from '@k
 import { describe, expect, it } from 'vitest'
 import type { SequenceMove, SequenceStep } from '../../../app/mocks/lessonData'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
+import { parseSfen } from '../../src/lib/shogi/sfen'
+import { encodeUsi, moveKey } from '../content-audit/engine'
 import { type Ctx, appLegal, checkProblem, movesPiece, toAppProblem } from './appCheck'
 import { appGetPossibleMoves, appIsDropPawnMate, appParseSfen, movesMatch } from './appLogic'
+import type { Placement } from './board'
+import { difficultyIssues, measure, moveIdea } from './difficulty'
+import { buildContext } from './generator'
 import {
+  type CourseSpec,
   type GeneratedLesson,
   type GeneratedProblem,
   type LessonFullExport,
+  type Pattern,
   generateCourse,
   isLectureStep,
+  isLeveled,
   lessonSteps,
   stepMove,
 } from './generator'
@@ -43,11 +53,18 @@ import {
 } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
 import type { FactStep } from './patterns/komaRulesDiagram'
-import { outeTsumiCourse } from './patterns/outeTsumi'
+import { outeTsumiBaseCourse, outeTsumiCourse } from './patterns/outeTsumi'
+import {
+  type AppliedMateMeta,
+  type EvasionMeta,
+  KIFU_DOU_OPENINGS,
+  solverMates1,
+} from './patterns/outeTsumiApplied'
+import { play } from './patterns/outeTsumiPatterns'
 import { createRng } from './rng'
 import { withSoundness } from './soundness'
 import { withStableKeys } from './stableKeys'
-import { validateExport } from './validate'
+import { MAX_LESSON_STEPS, validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const generate = (seed: number) => generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT)
@@ -72,6 +89,7 @@ const UNITS: [string, 'L' | 'P'][] = [
   ['練習: 1手詰め①', 'P'],
   ['勝負の決まり方', 'L'],
   ['はじめての一局', 'L'],
+  ['応用練習とまとめテスト', 'P'],
 ]
 const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.sectionTitle)
 
@@ -97,8 +115,20 @@ const kifuIntended = (m: SequenceMove, c: Ctx) => {
   )
 }
 
+/** 棋譜の「同」の手か（「▲同銀」を生成とは別に読む。相手が直前に動いた８八で取る） */
+const kifuDouIntended = (m: SequenceMove, c: Ctx) => {
+  const hit = c.instruction.match(/▲同(歩|香|桂|銀|金|角|飛)/)
+  if (!hit || m.type !== 'move' || !m.from || m.promote) return false
+  const piece = c.state.board[m.from.row][m.from.col]
+  return m.to.row === 7 && m.to.col === 1 && piece !== null && KIFU[piece.type] === hit[1]
+}
+
 const OPTIONS = {
-  intended: { 'oute-escape-one': movesPiece('ou'), 'kifu-move': kifuIntended },
+  intended: {
+    'oute-escape-one': movesPiece('ou'),
+    'kifu-move': kifuIntended,
+    'ap-kifu-dou': kifuDouIntended,
+  },
 }
 
 const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
@@ -110,6 +140,45 @@ const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
 
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
 const isMateProblem = (p: GeneratedProblem) => (p.meta as { kind?: string })?.kind === 'mate'
+
+/** SFEN から、型の判定と同じ局面情報を作る */
+function ctxOf(sfen: string) {
+  const state = parseSfen(sfen)
+  const placements: Placement[] = []
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = state.board[row][col]
+      if (p) placements.push({ type: p.type, owner: p.owner, pos: { row, col } })
+    }
+  }
+  return buildContext(
+    placements,
+    { row: 0, col: 0 },
+    state.capturedPieces.sente,
+    state.capturedPieces.gote,
+  )
+}
+
+/** 応用・実戦の型と、新しく足したレッスン（応用練習・章末テスト）・おさらいを除いた定義（足す前のコース） */
+function basicOnly(spec: CourseSpec): CourseSpec {
+  return {
+    ...spec,
+    sections: spec.sections
+      .filter((s) => s.title !== '応用練習とまとめテスト')
+      .map((s) => ({
+        ...s,
+        lessons: s.lessons
+          .filter((l) => l.kind !== 'review')
+          .map((l) => ({
+            ...l,
+            steps: lessonSteps(l).filter((x) => isLectureStep(x) || !isLeveled(x as Pattern)),
+          })),
+      })),
+  }
+}
+
+const NEW_UNIT = '応用練習とまとめテスト'
+const REVIEWS = ['おさらい: かわし方', 'おさらい: 詰みと1手詰め', 'おさらい: 勝負の決まり方と棋譜']
 
 // =============================================================================
 // テスト
@@ -129,7 +198,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
   })
 
-  it('コースの形: order 2・draft、5ユニット（練習は新12）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
+  it('コースの形: order 2・draft、6ユニット（練習は新12と応用練習）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -150,16 +219,41 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    expect(lessons).toHaveLength(26)
+    // ふつう26 ＋ おさらい3 ＋ 応用練習3 ＋ 章末テスト1
+    expect(lessons).toHaveLength(33)
+    expect(lessons.filter((l) => l.kind === 'review').map((l) => l.lessonTitle)).toEqual(REVIEWS)
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
       if (kind === 'P') {
-        expect(l.lecture, l.lessonTitle).toHaveLength(0)
+        // 練習は指す問題だけ（応用練習は、最初に要点スライドが1枚）
+        if (l.sectionTitle === NEW_UNIT) {
+          expect(l.lecture.length, l.lessonTitle).toBeLessThanOrEqual(1)
+          expect(
+            l.problems.every((p) => isLeveled(p)),
+            l.lessonTitle,
+          ).toBe(true)
+        } else {
+          expect(l.lecture, l.lessonTitle).toHaveLength(0)
+          // 練習は 金・銀・頭金 の1手詰め（6問）に、応用2・実戦1
+          expect(l.problems.every(isMateProblem), l.lessonTitle).toBe(true)
+          expect(l.problems, l.lessonTitle).toHaveLength(9)
+        }
         expect(l.problems.length, l.lessonTitle).toBeGreaterThanOrEqual(5)
-        // 練習は 金・銀・頭金 の1手詰め
-        expect(l.problems.every(isMateProblem), l.lessonTitle).toBe(true)
       } else expect(l.lecture.length, l.lessonTitle).toBeGreaterThan(0)
     }
+  })
+
+  it('1レッスンが10ステップを超えたら、検証で落ちる', () => {
+    const { data } = generated(42)
+    expect(validateExport(data, outeTsumiCourse)).toEqual([])
+    const lesson = data.items[0].sections[0].lessons[0]
+    const extra = { ...lesson.problems[0], order: MAX_LESSON_STEPS + 1 }
+    const broken = structuredClone(data)
+    broken.items[0].sections[0].lessons[0].problems = [
+      ...lesson.problems.slice(0, MAX_LESSON_STEPS),
+      extra,
+    ]
+    expect(validateExport(broken, outeTsumiCourse).join('\n')).toMatch(/10ステップまで/)
   })
 
   it('出力の並びが、定義の並び（説明・クイズ・指す問題を混ぜた順）と同じ', () => {
@@ -175,25 +269,33 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     }
   })
 
-  it('ハート: 指す問題のないレッスンだけハートを使わない', () => {
+  it('ハート: 指す問題のないレッスンと、おさらいはハートを使わない。章末テスト・応用練習は使う', () => {
     const { data } = generated(42)
     const noHearts: string[] = []
     for (const s of data.items[0].sections) {
       for (const l of s.lessons) {
-        const uses = lessonUsesHearts(l.problems)
-        expect(uses, l.title).toBe(l.problems.some((p) => (p.type ?? 'move') === 'move'))
+        const uses = lessonUsesHearts(l.problems, l.kind)
+        expect(uses, l.title).toBe(
+          l.kind !== 'review' && l.problems.some((p) => (p.type ?? 'move') === 'move'),
+        )
         if (!uses) noHearts.push(l.title)
       }
     }
     expect(noHearts).toEqual([
+      'おさらい: かわし方',
+      'おさらい: 詰みと1手詰め',
       '千日手',
       '入玉と持将棋',
       '投了と「負けました」',
       '対局の流れ',
       '棋譜の読み方',
+      'おさらい: 勝負の決まり方と棋譜',
       '対局の心得',
       '駒猫と対局してみよう',
     ])
+    const test = data.items[0].sections.at(-1)?.lessons.at(-1)
+    expect(test?.title).toBe('第2章のまとめテスト')
+    expect(lessonUsesHearts(test?.problems ?? [], test?.kind)).toBe(true)
   })
 
   it('座学の決まり: 新しいことの説明の直後にクイズが2〜3問（同じクイズをくり返さない）', () => {
@@ -233,7 +335,10 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
   })
 
   it('並び: かわし方（ユニット1）は詰み（ユニット2）より前、打ち歩詰めは詰みの後', () => {
-    const { lessons } = generated(42)
+    // おさらい・応用練習・章末テストは前のユニットから出すので除く
+    const lessons = generated(42).lessons.filter(
+      (l) => l.kind !== 'review' && l.sectionTitle !== NEW_UNIT,
+    )
     const firstMate = lessons.findIndex((l) => l.problems.some(isMateProblem))
     const lastEvasion = lessons
       .map((l) => l.problems.some((p) => p.patternId.startsWith('oute-')))
@@ -243,10 +348,12 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
       l.lecture.some((s) => JSON.stringify(s.content).includes('打ち歩詰め')),
     )
     expect(uchifu).toBeGreaterThan(firstMate)
-    // 最後のレッスンで CPU 対局（駒猫と対局）へ誘う
+    // 「はじめての一局」の最後のレッスンで CPU 対局（駒猫と対局）へ誘う
     const last = lessons[lessons.length - 1]
     expect(last.lessonTitle).toBe('駒猫と対局してみよう')
     expect(JSON.stringify(last.lecture.at(-1)?.content)).toMatch(/駒猫と対局してみる/)
+    // 章末テストは章の最後
+    expect(generated(42).lessons.at(-1)?.lessonTitle).toBe('第2章のまとめテスト')
   })
 
   it('1手詰め: 正解は「指して詰む合法手」全部（アプリのルール）で、打ち歩詰めの手は正解にない', () => {
@@ -333,6 +440,8 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
             expect(p.instruction).toMatch(
               /「▲[１-９][一二三四五六七八九](歩|香|桂|銀|金|角|飛|玉)」/,
             )
+          } else if (p.patternId === 'ap-kifu-dou') {
+            expect(p.instruction).toMatch(/「△８八角成」.*「▲同(銀|飛|金)」/)
           } else {
             expect(p.instruction).not.toMatch(COORD)
           }
@@ -493,6 +602,146 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     const es = steps.find((x) => x.fact?.kind === 'evasion-set')
     if (!es?.fact) throw new Error('evasion-set がない')
     expect(checkFact(es, { kind: 'evasion-set', available: ['nige', 'aigoma'] })).not.toEqual([])
+  })
+
+  it('応用・実戦を足しても、いままでの問題（基本）は1問も変わらない', { timeout: 300_000 }, () => {
+    const base = generateCourse(basicOnly(outeTsumiCourse), createRng(42), EXPORTED_AT)
+    const full = generated(42)
+    const basicOf = (ls: GeneratedLesson[]) =>
+      ls
+        .filter((l) => l.kind !== 'review' && l.sectionTitle !== NEW_UNIT)
+        .map((l) => ({
+          lesson: `${l.sectionTitle}/${l.lessonTitle}`,
+          problems: l.problems
+            .filter((p) => !isLeveled(p))
+            .map((p) => [p.sfen, p.moveTree, p.instruction]),
+        }))
+    expect(basicOf(full.lessons)).toEqual(basicOf(base.lessons))
+    // 足す前の定義（outeTsumiBaseCourse から応用・実戦を除いたもの）とも同じ
+    expect(basicOnly(outeTsumiBaseCourse).sections.map((s) => s.title)).toEqual(
+      UNITS.slice(0, 5).map(([t]) => t),
+    )
+  })
+
+  it('段階の数: 解説に応用10、練習に応用10・実戦5、応用練習3つ（応用15・実戦9）、章末テスト（応用6・実戦4）', () => {
+    const { lessons } = generated(42)
+    const count = (ls: GeneratedLesson[], level: 'applied' | 'real') =>
+      ls.reduce((n, l) => n + l.problems.filter((p) => p.level === level).length, 0)
+    const normal = lessons.filter((l) => l.kind !== 'review')
+    const lecture = normal.filter((l) => UNITS[unitIndex(l)][1] === 'L')
+    const practice = normal.filter((l) => l.sectionTitle === '練習: 1手詰め①')
+    const applied = normal.filter((l) => l.lessonTitle.startsWith('練習（応用）'))
+    const test = normal.filter((l) => l.lessonTitle === '第2章のまとめテスト')
+    expect([count(lecture, 'applied'), count(lecture, 'real')]).toEqual([10, 0])
+    expect([count(practice, 'applied'), count(practice, 'real')]).toEqual([10, 5])
+    expect(applied).toHaveLength(3)
+    for (const l of applied) {
+      expect(l.order.length, l.lessonTitle).toBe(9)
+      expect(l.order[0].kind, l.lessonTitle).toBe('lecture')
+    }
+    expect([count(applied, 'applied'), count(applied, 'real')]).toEqual([15, 9])
+    expect(test[0].problems).toHaveLength(10)
+    expect(test[0].lecture).toHaveLength(0)
+    expect([count(test, 'applied'), count(test, 'real')]).toEqual([6, 4])
+    // 応用・実戦の局面は、コースの中で重ならない
+    const sfens = lessons.flatMap((l) => l.problems.filter((p) => isLeveled(p)).map((p) => p.sfen))
+    expect(new Set(sfens).size).toBe(sfens.length)
+  })
+
+  it('応用・実戦: 難しさの確かめ（候補12以上・まぎれあり・取れば正解でない・指示文が手を言わない）に通る', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => isLeveled(x))) {
+          const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
+          const ctx = ctxOf(p.sfen)
+          expect(difficultyIssues(ctx, p.moveTree, p.instruction), label).toEqual([])
+          const m = measure(ctx, p.moveTree, p.instruction)
+          expect(m.candidates, label).toBeGreaterThanOrEqual(12)
+          expect(m.decoys, label).toBeGreaterThanOrEqual(1)
+          expect(p.difficulty, label).toBe(3)
+        }
+      }
+    }
+    // 確かめ方は、ひと目でわかる問題を見落とさない（基本の頭金の問題: 候補が少ないか、まぎれがない）
+    const basic = generated(42).lessons[0].problems[0]
+    expect(
+      difficultyIssues(ctxOf(basic.sfen), basic.moveTree, '銀を、まっすぐ前に進めるにゃ'),
+    ).toContain('指示文が手を言っている')
+  })
+
+  it('応用・実戦の1手詰め: ソルバーでも詰む手はちょうど1つ、王手は6つ以上、いちばん自然な王手は詰まない', () => {
+    let n = 0
+    for (const seed of [42, 1, 2, 3]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => isLeveled(x) && isMateProblem(x))) {
+          n++
+          const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
+          const solved = solverMates1(p.sfen)
+          expect(solved?.size, label).toBe(1)
+          const keys = new Set(p.moveTree.map((seq) => moveKey(encodeUsi(stepMove(seq[0])))))
+          expect([...keys], label).toEqual([...(solved ?? [])])
+          const state = appParseSfen(p.sfen)
+          const legal = appLegal(state, 'sente')
+          const ctx = ctxOf(p.sfen)
+          expect(measure(ctx, p.moveTree, p.instruction).checks, label).toBeGreaterThanOrEqual(6)
+          // まぎれ（自然な王手）: アプリのルールで王手だが詰まない
+          const meta = p.meta as AppliedMateMeta
+          expect(meta.traps.length, label).toBeGreaterThan(0)
+          for (const t of meta.traps) {
+            const m = parse(t)
+            expect(isLegalFor(state, m), `${label} ${t}`).toBe(true)
+            expect(matesApp(state, m), `${label} ${t}: まぎれの王手で詰む`).toBe(false)
+          }
+          void legal
+        }
+      }
+    }
+    expect(n).toBeGreaterThanOrEqual(4 * 30)
+  })
+
+  it('応用・実戦のかわし方: 王手されていて、正解は2番目の手より歩2枚分以上よく、型の種類どおり', () => {
+    let n = 0
+    for (const seed of [42, 1, 2]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => (x.meta as EvasionMeta)?.kind === 'evasion')) {
+          n++
+          const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
+          const meta = p.meta as EvasionMeta
+          expect(meta.best - meta.second, label).toBeGreaterThanOrEqual(2)
+          const ctx = ctxOf(p.sfen)
+          expect(ctx.legal.length, label).toBeGreaterThan(0)
+          const ideas = new Set(
+            ctx.legal.filter((m) => p.moveTree.some((s) => s[0] === m.sfen)).map(moveIdea),
+          )
+          expect(ideas.size, label).toBeLessThanOrEqual(2)
+          if (p.patternId === 'ap-evade-aigoma') {
+            expect(
+              p.moveTree.every((s) => stepMove(s[0]).includes('*')),
+              label,
+            ).toBe(true)
+          }
+          if (p.patternId === 'ap-evade-escape') {
+            const king = ctx.state.board
+              .flat()
+              .findIndex((x) => x?.type === 'ou' && x.owner === 'sente')
+            const from = `${9 - (king % 9)}${'abcdefghi'[Math.floor(king / 9)]}`
+            expect(
+              p.moveTree.every((s) => stepMove(s[0]).startsWith(from)),
+              label,
+            ).toBe(true)
+          }
+        }
+      }
+    }
+    expect(n).toBeGreaterThanOrEqual(3 * 15)
+  })
+
+  it('棋譜の「同」: 直前の相手の手（△８八角成）のあとの局面で、８八を取れる駒が2種類ある', () => {
+    for (const o of KIFU_DOU_OPENINGS) {
+      const state = play(o.moves)
+      expect(state.board[7][1]?.type).toBe('uma')
+      expect(state.board[7][1]?.owner).toBe('gote')
+    }
   })
 
   it('seed=42: アプリの判定で、指示文どおりの手だけが正解になる', () => {

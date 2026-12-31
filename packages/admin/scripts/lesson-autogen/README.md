@@ -35,3 +35,15 @@ export const course: CourseSpec = withReviewLessons(baseCourse, {
 - おさらいは、ほかのレッスンをすべて作ってから作るので、足してもほかのレッスンの問題は変わりません
 
 決まりとデータの形: [docs/designs/lesson-review.md](../../../../docs/designs/lesson-review.md)。例: `patterns/komaRules.ts`（第1章）・`patterns/sonWoShinai.ts`（第3章）・`patterns/jobanSakusen.ts`（第4章）・`patterns/chuban.ts`（第5章）・`patterns/shuban.ts`（第6章）・`patterns/senpo.ts`（第7章）と、`komaRules.test.ts`・`sonWoShinai.test.ts`・`jobanSakusen.test.ts`・`chuban.test.ts`・`shuban.test.ts`・`senpo.test.ts` の「おさらい（復習）レッスン」のテスト。
+
+## 難しさの段階（基本・応用・実戦）
+
+計画書 [docs/plans/lesson-volume-up.md](../../../../docs/plans/lesson-volume-up.md) の4。型（Pattern）に `level: 'applied' | 'real'` を付けると、その型は「応用」「実戦」の問題になります（付けなければ基本）。
+
+- 段階つきの型は、コースの乱数とは別の乱数（コースのシードとレッスン名・ステップの番号から決まる）で作ります。段階つきの問題を足しても、基本の問題は1問も変わりません
+- できた問題は「難しさの確かめ」（`difficulty.ts`）に通るものだけを採ります: 候補の手が12以上・まぎれの手（取る手か王手）がある・いちばん高い駒を取れば正解、にならない・指示文が手を言っていない
+- 報告（`output/*.md`）の見出しに【応用】【実戦】と書き、最初に段階ごとの数を出します
+- 1レッスンは10ステップまで（`validate.ts` の `MAX_LESSON_STEPS`。超えると検証に落ちる）
+- `review.ts` の `skip` で、おさらいを入れないユニットを選べます（4〜6レッスンの決まりを超えるユニットなど）
+
+例: 第2章 `patterns/outeTsumiApplied.ts`（1手詰めの応用はソルバーで「詰む手がちょうど1つ・いちばん自然な王手では詰まない」を確かめる。王手のかわし方の応用は、駒の損得を4手読んで正解が2番目より2点以上よいものだけ）。

@@ -39,6 +39,8 @@ export type SoundCheck =
   | 'mate'
   | 'engine'
   | 'engineKing'
+  /** 正解と同じ得の手がほかにない（P2-equal）。型が soundness で選んだときだけ見る */
+  | 'equal'
 
 const FLAG_CHECK: Record<string, SoundCheck> = {
   'P1-loss': 'loss',
@@ -53,6 +55,7 @@ const FLAG_CHECK: Record<string, SoundCheck> = {
   'P4-mate-exists': 'mate',
   'P2-engine': 'engine',
   'P2-engine-king': 'engineKing',
+  'P2-equal': 'equal',
 }
 
 const BY_GOAL: Record<ReturnType<typeof goalOf>, SoundCheck[]> = {
