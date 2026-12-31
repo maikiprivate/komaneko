@@ -242,6 +242,11 @@ export interface Analysis {
   metrics?: Metrics
   /** アプリの玉方が読んだ量 */
   defenseStats?: DefenseStats
+  /**
+   * 詰将棋のルールどおり（無駄合を数えない）に確かめたときの問題（ruleSolver.ts の analyzeRule。select.ts が入れる）
+   * 空なら問題なし。undefined はまだ確かめていない
+   */
+  ruleIssues?: string[]
 }
 
 /** アプリの玉方（chooseDefense）が読んだ量 */

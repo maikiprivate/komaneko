@@ -23,7 +23,7 @@ export function summarizeVerify(result: VerifyResult): VerifySummary {
     const others = warnings.length - alternatives - futile
     const parts = [
       alternatives > 0 ? `余詰 ${alternatives}` : '',
-      futile > 0 ? `無駄合? ${futile}` : '',
+      futile > 0 ? `無駄合 ${futile}` : '',
       others > 0 ? `注意 ${others}` : '',
     ].filter(Boolean)
     return { grade: 'warning', label: parts.join('・'), detail: warnings[0]!.message }

@@ -12,7 +12,8 @@
       "maxAttackerHand": 4,
       "maxDefenderHand": 8
     },
-    "refreshedAt": "2026-12-28T03:59:45.375Z"
+    "refreshedAt": "2026-12-28T03:59:45.375Z",
+    "replacedAt": "2026-12-31"
   },
   "items": [
     {
@@ -1004,97 +1005,109 @@
     },
     {
       "rank": 22,
-      "sfen": "lr1+P+B2nl/7g1/p3p1spp/5pk2/2pS2N1P/P2sPG3/1PNp1PP2/2GS+b1pR1/L1K4NL b g3p",
+      "sfen": "l8/2g2+R3/2s3GP1/p2p2p1p/1SkNpp3/1PpP1L1bP/P2SPPP1N/3BGKS2/LN1r1G2L b Pn2p",
       "moveCount": 3,
-      "sourceLine": 851683,
-      "sourceSfen": "ln4k1l/1rP1+Bsg2/2pp1Pnp1/3gpS2p/p1n2sP2/2KP5/PPS1P3P/1G7/LN2+b+p1RL w G3P",
-      "score": 4.3,
+      "sourceLine": 254177,
+      "sourceSfen": "l2g1R1nl/2skgb3/n1ppps2p/pB1l1pPp1/3PPnKs1/P1P2P2P/1pg3S2/3+r2G2/8L w N2Pp",
+      "score": 5,
       "metrics": {
         "boardPieces": 36,
-        "attackerHand": 0,
-        "defenderHand": 4,
-        "nearKing": 10,
-        "rootChecks": 5,
-        "nodes": 4
-      },
-      "lastMoveAlternatives": 1,
-      "bookLine": [
-        {
-          "usi": "5a5b",
-          "kif": "▲５二馬",
-          "alternatives": 1
-        },
-        {
-          "usi": "G*4c",
-          "kif": "△４三金打"
-        },
-        {
-          "usi": "5b4c",
-          "kif": "▲同馬",
-          "alternatives": 1
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "5a5b",
-          "kif": "▲５二馬"
-        },
-        {
-          "usi": "G*4c",
-          "kif": "△４三金打"
-        },
-        {
-          "usi": "5b4c",
-          "kif": "▲同馬"
-        }
-      ]
-    },
-    {
-      "rank": 23,
-      "sfen": "l+R2s1knl/4S1g2/2pgpppPb/p2N5/4B1P1p/1+psP1P3/P3PSN1P/1p1K5/LNG2G2L b 2Prp",
-      "moveCount": 3,
-      "sourceLine": 972791,
-      "sourceSfen": "l2g2gnl/5k1P1/p1nsp3p/3p1pS+P1/P1p1b4/5n2P/BpPPPGP2/2G1s4/LNK1S2+rL w RP2p",
-      "score": 4.3,
-      "metrics": {
-        "boardPieces": 36,
-        "attackerHand": 2,
-        "defenderHand": 2,
-        "nearKing": 10,
+        "attackerHand": 1,
+        "defenderHand": 3,
+        "nearKing": 12,
         "rootChecks": 3,
-        "nodes": 4
+        "nodes": 8
       },
       "lastMoveAlternatives": 2,
       "bookLine": [
         {
-          "usi": "8a5a",
-          "kif": "▲５一龍",
+          "usi": "6g7f",
+          "kif": "▲７六銀",
           "alternatives": 1
         },
         {
-          "usi": "R*4a",
-          "kif": "△４一飛打"
+          "usi": "7e6f",
+          "kif": "△６六玉"
         },
         {
-          "usi": "5a4a",
-          "kif": "▲同龍",
+          "usi": "6h7g",
+          "kif": "▲７七角",
           "alternatives": 2
         }
       ],
       "appLine": [
         {
-          "usi": "8a5a",
-          "kif": "▲５一龍"
+          "usi": "6g7f",
+          "kif": "▲７六銀"
         },
         {
-          "usi": "R*4a",
-          "kif": "△４一飛打"
+          "usi": "7e6f",
+          "kif": "△６六玉"
         },
         {
-          "usi": "5a4a",
-          "kif": "▲同龍"
+          "usi": "6h7g",
+          "kif": "▲７七角"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "lr1+P+B2nl/7g1/p3p1spp/5pk2/2pS2N1P/P2sPG3/1PNp1PP2/2GS+b1pR1/L1K4NL b g3p",
+        "score": 4.3,
+        "reason": "無駄合を数えないと1手で詰む（▲５二馬）",
+        "date": "2026-12-31"
+      }
+    },
+    {
+      "rank": 23,
+      "sfen": "l7l/1+P4g2/1Slp2+N2/2p1p+Bppp/p2P5/1p2PSP1P/2NN5/1GRGR4/k2K2b1L b Ng2s5p",
+      "moveCount": 3,
+      "sourceLine": 434543,
+      "sourceSfen": "l7l/1+P4g2/1Slp2+N2/2p1p+Bppp/p2P5/1p2PSP1P/2NN5/1GRGR4/k2K2b1L b Ng2s5p",
+      "score": 5,
+      "metrics": {
+        "boardPieces": 31,
+        "attackerHand": 1,
+        "defenderHand": 8,
+        "nearKing": 3,
+        "rootChecks": 3,
+        "nodes": 4
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "8h9h",
+          "kif": "▲９八金",
+          "alternatives": 1
+        },
+        {
+          "usi": "9i8i",
+          "kif": "△８九玉"
+        },
+        {
+          "usi": "7h8h",
+          "kif": "▲８八飛",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "8h9h",
+          "kif": "▲９八金"
+        },
+        {
+          "usi": "9i8i",
+          "kif": "△８九玉"
+        },
+        {
+          "usi": "7h8h",
+          "kif": "▲８八飛"
+        }
+      ],
+      "replaced": {
+        "sfen": "l+R2s1knl/4S1g2/2pgpppPb/p2N5/4B1P1p/1+psP1P3/P3PSN1P/1p1K5/LNG2G2L b 2Prp",
+        "score": 4.3,
+        "reason": "無駄合を数えないと1手で詰む（▲５一龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 24,
@@ -1145,50 +1158,56 @@
     },
     {
       "rank": 25,
-      "sfen": "l6nl/2+R1p1kb1/p2pSN1p1/5pp1s/1p2GN1P1/P1p1G1P1p/1P2S1S2/2g1KG1R1/LN6L b b5p",
+      "sfen": "ln6l/4l+P3/1S2p+B2p/pP+Rp1pb2/3N2pk1/P3P2NP/2PGKPP2/2gS2S2/3+r1G1NL b Gs4p",
       "moveCount": 3,
-      "sourceLine": 56925,
-      "sourceSfen": "l6nl/2+R1p1kb1/p2pSN1p1/5pp1s/1p2GN1P1/P1p1G1P1p/1P2S1S2/2g1KG1R1/LN6L b b5p",
-      "score": 4.4,
+      "sourceLine": 462557,
+      "sourceSfen": "ln1g1+R3/2s2sG2/2ppkgp2/pn2p3p/1KP2n3/2BP1P+rpP/P2+bP2s1/3+pL4/L6NL w S4Pg",
+      "score": 5,
       "metrics": {
         "boardPieces": 34,
-        "attackerHand": 0,
-        "defenderHand": 6,
-        "nearKing": 10,
-        "rootChecks": 4,
+        "attackerHand": 1,
+        "defenderHand": 5,
+        "nearKing": 9,
+        "rootChecks": 5,
         "nodes": 4
       },
-      "lastMoveAlternatives": 2,
+      "lastMoveAlternatives": 5,
       "bookLine": [
         {
-          "usi": "7b5b",
-          "kif": "▲５二龍",
+          "usi": "4c3d",
+          "kif": "▲３四馬",
           "alternatives": 1
         },
         {
-          "usi": "B*4b",
-          "kif": "△４二角打"
+          "usi": "2e2f",
+          "kif": "△２六玉"
         },
         {
-          "usi": "5b4b",
-          "kif": "▲同龍",
-          "alternatives": 2
+          "usi": "G*2e",
+          "kif": "▲２五金打",
+          "alternatives": 5
         }
       ],
       "appLine": [
         {
-          "usi": "7b5b",
-          "kif": "▲５二龍"
+          "usi": "4c3d",
+          "kif": "▲３四馬"
         },
         {
-          "usi": "B*4b",
-          "kif": "△４二角打"
+          "usi": "2e2f",
+          "kif": "△２六玉"
         },
         {
-          "usi": "5b4b",
-          "kif": "▲同龍"
+          "usi": "G*2e",
+          "kif": "▲２五金打"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "l6nl/2+R1p1kb1/p2pSN1p1/5pp1s/1p2GN1P1/P1p1G1P1p/1P2S1S2/2g1KG1R1/LN6L b b5p",
+        "score": 4.4,
+        "reason": "無駄合を数えないと1手で詰む（▲５二龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 26,
@@ -1474,50 +1493,56 @@
     },
     {
       "rank": 32,
-      "sfen": "l4+RSnl/2g2Sp1k/2nppp1pp/p1p6/6bgP/P8/1+pPPP1P2/1p1S5/LNB1KG1NL b Prgsp",
+      "sfen": "l2gkg1Rl/4p1p2/2sp1p2p/p1N1N2+P1/1ppSbl1n1/9/1PSPPPP1P/3GKS1r1/1+b2G2NL b 3P",
       "moveCount": 3,
-      "sourceLine": 192550,
-      "sourceSfen": "ln1gk1bnl/5s1P1/2p1ppp+P1/8p/pGB6/6P1P/PP1PPPN2/K1Ps2G2/LNs+r4L w RGSPp",
-      "score": 4.48,
+      "sourceLine": 504107,
+      "sourceSfen": "ln2g2+B1/1R1skg3/p1ppppsp1/9/1N1LBsPP1/1+p2n1n1P/P2P1PS2/2P1P4/Lr1GKG2L w 3p",
+      "score": 5,
       "metrics": {
-        "boardPieces": 35,
-        "attackerHand": 1,
-        "defenderHand": 4,
-        "nearKing": 6,
-        "rootChecks": 2,
-        "nodes": 6
+        "boardPieces": 37,
+        "attackerHand": 3,
+        "defenderHand": 0,
+        "nearKing": 7,
+        "rootChecks": 5,
+        "nodes": 4
       },
-      "lastMoveAlternatives": 2,
+      "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "4a3b",
-          "kif": "▲３二龍",
+          "usi": "2a4a+",
+          "kif": "▲４一飛成",
           "alternatives": 1
         },
         {
-          "usi": "R*2b",
-          "kif": "△２二飛打"
+          "usi": "5a4a",
+          "kif": "△同玉"
         },
         {
-          "usi": "3a2b+",
-          "kif": "▲同銀成",
-          "alternatives": 2
+          "usi": "G*4b",
+          "kif": "▲４二金打",
+          "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "4a3b",
-          "kif": "▲３二龍"
+          "usi": "2a4a+",
+          "kif": "▲４一飛成"
         },
         {
-          "usi": "R*2b",
-          "kif": "△２二飛打"
+          "usi": "5a4a",
+          "kif": "△同玉"
         },
         {
-          "usi": "3a2b+",
-          "kif": "▲同銀成"
+          "usi": "G*4b",
+          "kif": "▲４二金打"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "l4+RSnl/2g2Sp1k/2nppp1pp/p1p6/6bgP/P8/1+pPPP1P2/1p1S5/LNB1KG1NL b Prgsp",
+        "score": 4.48,
+        "reason": "無駄合を数えないと1手で詰む（▲３二龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 33,
@@ -1662,50 +1687,56 @@
     },
     {
       "rank": 36,
-      "sfen": "ln1+B3nl/4+Rs1k1/2sp1G1gp/prp1p4/5pS2/9/P+pPP1PP1P/1BGS3G1/LN1K3NL b P4p",
+      "sfen": "l2g4+P/1rs1k1s+R1/2npspB1p/p1p1N1p2/4pPg1P/PP3n3/2PSP1P2/1BG1G4/LN2K2+pL b L2P",
       "moveCount": 3,
-      "sourceLine": 242163,
-      "sourceSfen": "ln1+B3nl/4+Rs1k1/2sp1G1gp/prp1p4/5pS2/9/P+pPP1PP1P/1BGS3G1/LN1K3NL b P4p",
-      "score": 4.5,
+      "sourceLine": 553717,
+      "sourceSfen": "l+P2k2nl/4g1gb1/2p1psp2/3N3pp/p1GpP4/2P1n1P1P/P1bPSPN2/1+rS1K1SR1/+p4G2L w l2p",
+      "score": 5,
       "metrics": {
-        "boardPieces": 35,
-        "attackerHand": 1,
-        "defenderHand": 4,
-        "nearKing": 6,
-        "rootChecks": 4,
+        "boardPieces": 37,
+        "attackerHand": 3,
+        "defenderHand": 0,
+        "nearKing": 11,
+        "rootChecks": 5,
         "nodes": 4
       },
-      "lastMoveAlternatives": 1,
+      "lastMoveAlternatives": 2,
       "bookLine": [
         {
-          "usi": "5b4b",
-          "kif": "▲４二龍",
+          "usi": "2b3b",
+          "kif": "▲３二龍",
           "alternatives": 1
         },
         {
-          "usi": "P*3b",
-          "kif": "△３二歩打"
+          "usi": "5c4b",
+          "kif": "△４二銀"
         },
         {
-          "usi": "4b3b",
+          "usi": "3b4b",
           "kif": "▲同龍",
-          "alternatives": 1
+          "alternatives": 2
         }
       ],
       "appLine": [
         {
-          "usi": "5b4b",
-          "kif": "▲４二龍"
+          "usi": "2b3b",
+          "kif": "▲３二龍"
         },
         {
-          "usi": "P*3b",
-          "kif": "△３二歩打"
+          "usi": "5c4b",
+          "kif": "△４二銀"
         },
         {
-          "usi": "4b3b",
+          "usi": "3b4b",
           "kif": "▲同龍"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "ln1+B3nl/4+Rs1k1/2sp1G1gp/prp1p4/5pS2/9/P+pPP1PP1P/1BGS3G1/LN1K3NL b P4p",
+        "score": 4.5,
+        "reason": "無駄合を数えないと1手で詰む（▲４二龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 37,
@@ -1944,50 +1975,56 @@
     },
     {
       "rank": 42,
-      "sfen": "l2+Rs1knl/2B1S1gb1/2p1p1pp1/p4g2p/1n7/2P4nP/P2PPPP2/3S1KSr1/L1G2G1NL b 3P2p",
+      "sfen": "1nk2gB+P1/1pg6/pLppG2+N1/bP1N1ppp1/4S3p/8P/1+l1PPPNl1/P5S2/r1P2SKPL b Prgs",
       "moveCount": 3,
-      "sourceLine": 576796,
-      "sourceSfen": "l2+Rs1knl/2B1S1gb1/2p1p1pp1/p4g2p/1n7/2P4nP/P2PPPP2/3S1KSr1/L1G2G1NL b 3P2p",
-      "score": 4.5,
+      "sourceLine": 565092,
+      "sourceSfen": "lpks2p1R/2s5p/1Lnppp1+L1/p8/P3s4/1PPP1n1pB/1+n2gPPlP/6GP1/1+pbG2KN1 w RGSp",
+      "score": 5,
       "metrics": {
-        "boardPieces": 35,
-        "attackerHand": 3,
-        "defenderHand": 2,
-        "nearKing": 9,
-        "rootChecks": 2,
-        "nodes": 4
+        "boardPieces": 36,
+        "attackerHand": 1,
+        "defenderHand": 3,
+        "nearKing": 8,
+        "rootChecks": 3,
+        "nodes": 8
       },
-      "lastMoveAlternatives": 2,
+      "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "6a5a",
-          "kif": "▲５一龍",
+          "usi": "6d7b+",
+          "kif": "▲７二桂成",
           "alternatives": 1
         },
         {
-          "usi": "P*4a",
-          "kif": "△４一歩打"
+          "usi": "7a7b",
+          "kif": "△同玉"
         },
         {
-          "usi": "5a4a",
-          "kif": "▲同龍",
-          "alternatives": 2
+          "usi": "G*6b",
+          "kif": "▲６二金打",
+          "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "6a5a",
-          "kif": "▲５一龍"
+          "usi": "6d7b+",
+          "kif": "▲７二桂成"
         },
         {
-          "usi": "P*4a",
-          "kif": "△４一歩打"
+          "usi": "7a7b",
+          "kif": "△同玉"
         },
         {
-          "usi": "5a4a",
-          "kif": "▲同龍"
+          "usi": "G*6b",
+          "kif": "▲６二金打"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "l2+Rs1knl/2B1S1gb1/2p1p1pp1/p4g2p/1n7/2P4nP/P2PPPP2/3S1KSr1/L1G2G1NL b 3P2p",
+        "score": 4.5,
+        "reason": "無駄合を数えないと1手で詰む（▲５一龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 43,
@@ -3213,50 +3250,56 @@
     },
     {
       "rank": 69,
-      "sfen": "l1p2+B1Sl/5+S3/p3ppgpk/1p1p2N1p/2g3pP1/1P2bN3/PKNP+n3P/2S1G2+r1/L2G4L b Prs3p",
+      "sfen": "ln1g5/4ss3/1+Lp4+L1/pG1ppB3/2Nk1pp2/2PB4p/PP1PPPP2/L1GS1S3/1N1KG2r1 b R3Pnp",
       "moveCount": 3,
-      "sourceLine": 528748,
-      "sourceSfen": "l4g2l/1+R2g1s2/p3+Npnkp/3nB2p1/1pP3G2/P1n2P1P1/KPGPP3P/3+s5/Ls1+b2P1L w RS3Pp",
-      "score": 4.72,
+      "sourceLine": 766538,
+      "sourceSfen": "ln1g5/4ss3/1+Lp4+L1/pG1ppB3/2Nk1pp2/2PB4p/PP1PPPP2/L1GS1S3/1N1KG2r1 b R3Pnp",
+      "score": 5,
       "metrics": {
         "boardPieces": 34,
-        "attackerHand": 1,
-        "defenderHand": 5,
-        "nearKing": 8,
-        "rootChecks": 3,
-        "nodes": 5
+        "attackerHand": 4,
+        "defenderHand": 2,
+        "nearKing": 14,
+        "rootChecks": 2,
+        "nodes": 4
       },
       "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "4a3a",
-          "kif": "▲３一馬",
+          "usi": "8i7g",
+          "kif": "▲７七桂",
           "alternatives": 1
         },
         {
-          "usi": "R*2b",
-          "kif": "△２二飛打"
+          "usi": "6e7f",
+          "kif": "△７六玉"
         },
         {
-          "usi": "3a2b",
-          "kif": "▲同馬",
+          "usi": "R*8f",
+          "kif": "▲８六飛打",
           "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "4a3a",
-          "kif": "▲３一馬"
+          "usi": "8i7g",
+          "kif": "▲７七桂"
         },
         {
-          "usi": "R*2b",
-          "kif": "△２二飛打"
+          "usi": "6e7f",
+          "kif": "△７六玉"
         },
         {
-          "usi": "3a2b",
-          "kif": "▲同馬"
+          "usi": "R*8f",
+          "kif": "▲８六飛打"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "l1p2+B1Sl/5+S3/p3ppgpk/1p1p2N1p/2g3pP1/1P2bN3/PKNP+n3P/2S1G2+r1/L2G4L b Prs3p",
+        "score": 4.72,
+        "reason": "無駄合を数えないと1手で詰む（▲３一馬）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 70,
@@ -3589,97 +3632,109 @@
     },
     {
       "rank": 77,
-      "sfen": "2l2B1Gl/+P+R4p2/1Pnpbg1kp/S1p1p1sp1/5pS2/1p1PR1P1P/NGP2P1P1/2K1G1+p2/L1S4NL b Np",
+      "sfen": "l1+Rn1k1nl/3+N1sgb1/p1+BppppG1/7p1/7rp/1pP6/PP1PPPP1P/3S2S2/L2GKG1NL b SPp",
       "moveCount": 3,
-      "sourceLine": 328560,
-      "sourceSfen": "2l2B1Gl/+P+R4p2/1Pnpbg1kp/S1p1p1sp1/5pS2/1p1PR1P1P/NGP2P1P1/2K1G1+p2/L1S4NL b Np",
-      "score": 4.8,
+      "sourceLine": 801729,
+      "sourceSfen": "l1+Rn1k1nl/3+N1sgb1/p1+BppppG1/7p1/7rp/1pP6/PP1PPPP1P/3S2S2/L2GKG1NL b SPp",
+      "score": 5,
       "metrics": {
-        "boardPieces": 38,
-        "attackerHand": 1,
+        "boardPieces": 37,
+        "attackerHand": 2,
         "defenderHand": 1,
-        "nearKing": 10,
-        "rootChecks": 7,
+        "nearKing": 11,
+        "rootChecks": 6,
         "nodes": 4
       },
-      "lastMoveAlternatives": 2,
+      "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "4a3b+",
-          "kif": "▲３二角成",
+          "usi": "7a6a",
+          "kif": "▲６一龍",
           "alternatives": 1
         },
         {
-          "usi": "2c1b",
-          "kif": "△１二玉"
+          "usi": "4b5a",
+          "kif": "△５一銀"
         },
         {
-          "usi": "2a2b",
-          "kif": "▲２二金",
-          "alternatives": 2
+          "usi": "6a5a",
+          "kif": "▲同龍",
+          "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "4a3b+",
-          "kif": "▲３二角成"
+          "usi": "7a6a",
+          "kif": "▲６一龍"
         },
         {
-          "usi": "2c1b",
-          "kif": "△１二玉"
+          "usi": "4b5a",
+          "kif": "△５一銀"
         },
         {
-          "usi": "2a2b",
-          "kif": "▲２二金"
+          "usi": "6a5a",
+          "kif": "▲同龍"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "2l2B1Gl/+P+R4p2/1Pnpbg1kp/S1p1p1sp1/5pS2/1p1PR1P1P/NGP2P1P1/2K1G1+p2/L1S4NL b Np",
+        "score": 4.8,
+        "reason": "1手目に余詰（▲３二龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 78,
-      "sfen": "3gk1s+Rl/3bn4/2+B1pL2p/p4pg2/1PPsP1pPP/P2n1Pnp1/1Sp1G2S1/6K1R/L3G3L b 2Pn2p",
+      "sfen": "l1+B3g1l/1R1s5/2n3bpp/2pGpkp2/Pp1pnp3/p1P5P/1P1GSP3/2GK5/LN3r1NL b 2S4p",
       "moveCount": 3,
-      "sourceLine": 151435,
-      "sourceSfen": "l3g3l/r1k6/1s2g1Ps1/1PNp1N2p/ppP1pSpp1/2GP4P/P2lP1+b2/4NB3/L+rS1KG3 w N2P2p",
-      "score": 4.8,
+      "sourceLine": 837892,
+      "sourceSfen": "ln1R3nl/5kg2/3psg1p1/p5p1P/3PNP1Pp/2PKPgP2/PPB3N2/5S1r1/L1G3+b1L w 4P2s",
+      "score": 5,
       "metrics": {
-        "boardPieces": 35,
+        "boardPieces": 34,
         "attackerHand": 2,
-        "defenderHand": 3,
-        "nearKing": 7,
+        "defenderHand": 4,
+        "nearKing": 9,
         "rootChecks": 4,
         "nodes": 4
       },
-      "lastMoveAlternatives": 5,
+      "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "2a3a",
-          "kif": "▲３一龍",
+          "usi": "7a6b",
+          "kif": "▲６二馬",
           "alternatives": 1
         },
         {
-          "usi": "N*4a",
-          "kif": "△４一桂打"
+          "usi": "4d4c",
+          "kif": "△４三玉"
         },
         {
-          "usi": "3a4a",
-          "kif": "▲同龍",
-          "alternatives": 5
+          "usi": "6b5c",
+          "kif": "▲５三馬",
+          "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "2a3a",
-          "kif": "▲３一龍"
+          "usi": "7a6b",
+          "kif": "▲６二馬"
         },
         {
-          "usi": "N*4a",
-          "kif": "△４一桂打"
+          "usi": "4d4c",
+          "kif": "△４三玉"
         },
         {
-          "usi": "3a4a",
-          "kif": "▲同龍"
+          "usi": "6b5c",
+          "kif": "▲５三馬"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "3gk1s+Rl/3bn4/2+B1pL2p/p4pg2/1PPsP1pPP/P2n1Pnp1/1Sp1G2S1/6K1R/L3G3L b 2Pn2p",
+        "score": 4.8,
+        "reason": "無駄合を数えないと1手で詰む（▲３一龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 79,
@@ -3777,50 +3832,56 @@
     },
     {
       "rank": 81,
-      "sfen": "lnRb1k1nl/1g2L1g2/3pSpspp/p1p1p1p2/3NG4/PpP3PP1/3P2N1P/3S3R1/g3K3L b bs3p",
+      "sfen": "l+R1gS1snl/2P1k1gb1/2pppppp1/p7p/1pr6/9/PPNPPPP1P/2GS2S2/L3KG1NL b NPb",
       "moveCount": 3,
-      "sourceLine": 466591,
-      "sourceSfen": "l3k3G/1r3s3/p1n2p3/1pp3pPp/4gn3/2P1P1P1P/PPSPsP3/2G1l2G1/LN1K1BrNL w BS3P",
-      "score": 4.82,
+      "sourceLine": 683197,
+      "sourceSfen": "ln1gk3l/2s2sg2/p1ppppnpp/9/6RP1/P7P/1PPPPPP2/1BG1K1p2/LNS1sG1+rL w Bnp",
+      "score": 5.02,
       "metrics": {
-        "boardPieces": 35,
-        "attackerHand": 0,
-        "defenderHand": 5,
-        "nearKing": 9,
+        "boardPieces": 37,
+        "attackerHand": 2,
+        "defenderHand": 1,
+        "nearKing": 10,
         "rootChecks": 5,
         "nodes": 5
       },
       "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "7a6a+",
-          "kif": "▲６一飛成",
+          "usi": "8a6a",
+          "kif": "▲６一龍",
           "alternatives": 1
         },
         {
-          "usi": "B*5a",
-          "kif": "△５一角打"
+          "usi": "5b6a",
+          "kif": "△同玉"
         },
         {
-          "usi": "6a5a",
-          "kif": "▲同龍",
+          "usi": "G*6b",
+          "kif": "▲６二金打",
           "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "7a6a+",
-          "kif": "▲６一飛成"
+          "usi": "8a6a",
+          "kif": "▲６一龍"
         },
         {
-          "usi": "B*5a",
-          "kif": "△５一角打"
+          "usi": "5b6a",
+          "kif": "△同玉"
         },
         {
-          "usi": "6a5a",
-          "kif": "▲同龍"
+          "usi": "G*6b",
+          "kif": "▲６二金打"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "lnRb1k1nl/1g2L1g2/3pSpspp/p1p1p1p2/3NG4/PpP3PP1/3P2N1P/3S3R1/g3K3L b bs3p",
+        "score": 4.82,
+        "reason": "無駄合を数えないと1手で詰む（▲６一飛成）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 82,
@@ -4576,50 +4637,56 @@
     },
     {
       "rank": 98,
-      "sfen": "l2+Rp1knl/4G1gb1/p1ppsp1p1/8p/4S1p2/1+s7/P2PPP2P/1B+rS5/LN2KG1NL b Pgn4p",
+      "sfen": "l1R4nl/4gs2k/p3pp1P1/2pp2Ppp/3s3n1/1PPN1PS1P/P2PP4/+b1S2K3/1N1G3RL b Gbgl2p",
       "moveCount": 3,
-      "sourceLine": 872990,
-      "sourceSfen": "ln1gk2nl/5s+Rb1/p2ppp2p/7+S1/2P1s4/P8/1P1PSPP1P/1BG1g4/LNK1P+r2L w GN4Pp",
-      "score": 4.92,
+      "sourceLine": 716471,
+      "sourceSfen": "lr3g1n1/3k2s1+B/4pp2p/p1sp1npp1/1N3S3/PPp2PP2/1p1PP3P/K2SG4/LN4r1L w BGL2Pg",
+      "score": 5.02,
       "metrics": {
-        "boardPieces": 33,
+        "boardPieces": 34,
         "attackerHand": 1,
-        "defenderHand": 6,
-        "nearKing": 9,
-        "rootChecks": 3,
+        "defenderHand": 5,
+        "nearKing": 6,
+        "rootChecks": 4,
         "nodes": 5
       },
-      "lastMoveAlternatives": 2,
+      "lastMoveAlternatives": 1,
       "bookLine": [
         {
-          "usi": "6a5a",
-          "kif": "▲５一龍",
+          "usi": "7a2a+",
+          "kif": "▲２一飛成",
           "alternatives": 1
         },
         {
-          "usi": "G*4a",
-          "kif": "△４一金打"
+          "usi": "1b2a",
+          "kif": "△同玉"
         },
         {
-          "usi": "5a4a",
-          "kif": "▲同龍",
-          "alternatives": 2
+          "usi": "G*2b",
+          "kif": "▲２二金打",
+          "alternatives": 1
         }
       ],
       "appLine": [
         {
-          "usi": "6a5a",
-          "kif": "▲５一龍"
+          "usi": "7a2a+",
+          "kif": "▲２一飛成"
         },
         {
-          "usi": "G*4a",
-          "kif": "△４一金打"
+          "usi": "1b2a",
+          "kif": "△同玉"
         },
         {
-          "usi": "5a4a",
-          "kif": "▲同龍"
+          "usi": "G*2b",
+          "kif": "▲２二金打"
         }
-      ]
+      ],
+      "replaced": {
+        "sfen": "l2+Rp1knl/4G1gb1/p1ppsp1p1/8p/4S1p2/1+s7/P2PPP2P/1B+rS5/LN2KG1NL b Pgn4p",
+        "score": 4.92,
+        "reason": "無駄合を数えないと1手で詰む（▲５一龍）",
+        "date": "2026-12-31"
+      }
     },
     {
       "rank": 99,

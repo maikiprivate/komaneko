@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0",
-    "exportedAt": "2026-12-28T03:25:34.165Z",
+    "exportedAt": "2026-12-31T00:00:00.000Z",
     "type": "tsumeshogi",
     "count": 300
   },
@@ -133,16 +133,26 @@
       "status": "published"
     },
     {
-      "sfen": "lr1+P+B2nl/7g1/p3p1spp/5pk2/2pS2N1P/P2sPG3/1PNp1PP2/2GS+b1pR1/L1K4NL b g3p",
+      "sfen": "l8/2g2+R3/2s3GP1/p2p2p1p/1SkNpp3/1PpP1L1bP/P2SPPP1N/3BGKS2/LN1r1G2L b Pn2p",
       "moveCount": 3,
       "problemNumber": 32,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "6g7f",
+        "7e6f",
+        "6h7g"
+      ]
     },
     {
-      "sfen": "l+R2s1knl/4S1g2/2pgpppPb/p2N5/4B1P1p/1+psP1P3/P3PSN1P/1p1K5/LNG2G2L b 2Prp",
+      "sfen": "l7l/1+P4g2/1Slp2+N2/2p1p+Bppp/p2P5/1p2PSP1P/2NN5/1GRGR4/k2K2b1L b Ng2s5p",
       "moveCount": 3,
       "problemNumber": 33,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "8h9h",
+        "9i8i",
+        "7h8h"
+      ]
     },
     {
       "sfen": "l3GGSnl/2S+R2g1k/4ppspp/p1p3p2/1nn1B2P1/P1b1P1P2/1P1psP2P/2G2R3/L2K3NL b 2Pp",
@@ -151,10 +161,15 @@
       "status": "published"
     },
     {
-      "sfen": "l6nl/2+R1p1kb1/p2pSN1p1/5pp1s/1p2GN1P1/P1p1G1P1p/1P2S1S2/2g1KG1R1/LN6L b b5p",
+      "sfen": "ln6l/4l+P3/1S2p+B2p/pP+Rp1pb2/3N2pk1/P3P2NP/2PGKPP2/2gS2S2/3+r1G1NL b Gs4p",
       "moveCount": 3,
       "problemNumber": 35,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "4c3d",
+        "2e2f",
+        "G*2e"
+      ]
     },
     {
       "sfen": "l3+R3+P/1R1g5/p+S1p1pg2/3k3p1/2nsp3p/1PKP2P2/P3PL1+n1/1BGS1+p3/LN6L b Bgsn5p",
@@ -193,10 +208,15 @@
       "status": "published"
     },
     {
-      "sfen": "l4+RSnl/2g2Sp1k/2nppp1pp/p1p6/6bgP/P8/1+pPPP1P2/1p1S5/LNB1KG1NL b Prgsp",
+      "sfen": "l2gkg1Rl/4p1p2/2sp1p2p/p1N1N2+P1/1ppSbl1n1/9/1PSPPPP1P/3GKS1r1/1+b2G2NL b 3P",
       "moveCount": 3,
       "problemNumber": 42,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "2a4a+",
+        "5a4a",
+        "G*4b"
+      ]
     },
     {
       "sfen": "l2+R2Gnl/2Sp2+P2/pSs1p4/2pk2pp1/1p1n+bP2p/PnPNP1P2/4S3+b/1KG2G3/+l1G3r2 b l4p",
@@ -217,10 +237,15 @@
       "status": "published"
     },
     {
-      "sfen": "ln1+B3nl/4+Rs1k1/2sp1G1gp/prp1p4/5pS2/9/P+pPP1PP1P/1BGS3G1/LN1K3NL b P4p",
+      "sfen": "l2g4+P/1rs1k1s+R1/2npspB1p/p1p1N1p2/4pPg1P/PP3n3/2PSP1P2/1BG1G4/LN2K2+pL b L2P",
       "moveCount": 3,
       "problemNumber": 46,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "2b3b",
+        "5c4b",
+        "3b4b"
+      ]
     },
     {
       "sfen": "ln2g1+B1+N/k1S1lp3/pgp6/1p1p1Gpp1/2P2B3/P2S2PP1/KP1P5/1g1+s1P1+p1/L+r7 b rs2nl3p",
@@ -253,10 +278,15 @@
       "status": "published"
     },
     {
-      "sfen": "l2+Rs1knl/2B1S1gb1/2p1p1pp1/p4g2p/1n7/2P4nP/P2PPPP2/3S1KSr1/L1G2G1NL b 3P2p",
+      "sfen": "1nk2gB+P1/1pg6/pLppG2+N1/bP1N1ppp1/4S3p/8P/1+l1PPPNl1/P5S2/r1P2SKPL b Prgs",
       "moveCount": 3,
       "problemNumber": 52,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "6d7b+",
+        "7a7b",
+        "G*6b"
+      ]
     },
     {
       "sfen": "l4Rlsk/4g2sB/p2pppgSn/3l3p1/6p2/PpB2P3/2+nPPs3/1P2G4/L2K3NR b gn6p",
@@ -415,10 +445,15 @@
       "status": "published"
     },
     {
-      "sfen": "l1p2+B1Sl/5+S3/p3ppgpk/1p1p2N1p/2g3pP1/1P2bN3/PKNP+n3P/2S1G2+r1/L2G4L b Prs3p",
+      "sfen": "ln1g5/4ss3/1+Lp4+L1/pG1ppB3/2Nk1pp2/2PB4p/PP1PPPP2/L1GS1S3/1N1KG2r1 b R3Pnp",
       "moveCount": 3,
       "problemNumber": 79,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "8i7g",
+        "6e7f",
+        "R*8f"
+      ]
     },
     {
       "sfen": "ln6l/1Ss1kpGR1/2ppp3P/p2b1n3/P5p2/2P1PP2p/1PNPSGG2/3G2S2/L+p2K3L b N2Prbp",
@@ -463,16 +498,26 @@
       "status": "published"
     },
     {
-      "sfen": "2l2B1Gl/+P+R4p2/1Pnpbg1kp/S1p1p1sp1/5pS2/1p1PR1P1P/NGP2P1P1/2K1G1+p2/L1S4NL b Np",
+      "sfen": "l1+Rn1k1nl/3+N1sgb1/p1+BppppG1/7p1/7rp/1pP6/PP1PPPP1P/3S2S2/L2GKG1NL b SPp",
       "moveCount": 3,
       "problemNumber": 87,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7a6a",
+        "4b5a",
+        "6a5a"
+      ]
     },
     {
-      "sfen": "3gk1s+Rl/3bn4/2+B1pL2p/p4pg2/1PPsP1pPP/P2n1Pnp1/1Sp1G2S1/6K1R/L3G3L b 2Pn2p",
+      "sfen": "l1+B3g1l/1R1s5/2n3bpp/2pGpkp2/Pp1pnp3/p1P5P/1P1GSP3/2GK5/LN3r1NL b 2S4p",
       "moveCount": 3,
       "problemNumber": 88,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7a6b",
+        "4d4c",
+        "6b5c"
+      ]
     },
     {
       "sfen": "l3+B3l/6+Pb1/p2p2pkn/2ps1P1Np/1p2g1Pp1/P1P3R1P/1PNPpSN2/2GS1G3/L2K4L b RGs2p",
@@ -487,10 +532,15 @@
       "status": "published"
     },
     {
-      "sfen": "lnRb1k1nl/1g2L1g2/3pSpspp/p1p1p1p2/3NG4/PpP3PP1/3P2N1P/3S3R1/g3K3L b bs3p",
+      "sfen": "l+R1gS1snl/2P1k1gb1/2pppppp1/p7p/1pr6/9/PPNPPPP1P/2GS2S2/L3KG1NL b NPb",
       "moveCount": 3,
       "problemNumber": 91,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "8a6a",
+        "5b6a",
+        "G*6b"
+      ]
     },
     {
       "sfen": "l2g3l1/9/2np2+N1K/p1pkpGp1b/5S1P1/PR2PsP2/1PSP2+r1P/4+s4/+bN4GLL b Pgn5p",
@@ -589,10 +639,15 @@
       "status": "published"
     },
     {
-      "sfen": "l2+Rp1knl/4G1gb1/p1ppsp1p1/8p/4S1p2/1+s7/P2PPP2P/1B+rS5/LN2KG1NL b Pgn4p",
+      "sfen": "l1R4nl/4gs2k/p3pp1P1/2pp2Ppp/3s3n1/1PPN1PS1P/P2PP4/+b1S2K3/1N1G3RL b Gbgl2p",
       "moveCount": 3,
       "problemNumber": 108,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7a2a+",
+        "1b2a",
+        "G*2b"
+      ]
     },
     {
       "sfen": "lr6+B/4g2S1/n2p1sg2/1Pp1p1pkp/7n1/PpP3P1P/1gSPPPN2/5RG2/LN1K4L b 2Pbsl2p",
@@ -667,10 +722,17 @@
       "status": "published"
     },
     {
-      "sfen": "l+R1g1k1nl/3n2g2/2pp+N2ps/p1s1pPP1p/6SP1/2P1PSp1P/PgNP5/1B3R3/L2K1G2L b 3Pb",
+      "sfen": "ln2k1+SRl/2ggbp+R2/3pp1p2/p1p4pp/3Ps2n1/1BP3P1P/PPS1P1S2/1KG6/LN2g2NL b 3P",
       "moveCount": 5,
       "problemNumber": 21,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "3a4a",
+        "5a6a",
+        "4a4b",
+        "5b4a",
+        "2a4a+"
+      ]
     },
     {
       "sfen": "ln1+NB1+S1l/r2SG4/p2p2S1k/4Ppppp/7K1/2pP1bP1P/PP5S1/1G1+n+p4/LN3G2L b RG4p",
@@ -727,10 +789,17 @@
       "status": "published"
     },
     {
-      "sfen": "lnR+Rs1knl/5sg2/p3pp1PP/2B3GpS/8p/6PN1/PP1PPG3/1+b1p2s2/L2GK2NL b 3P2p",
+      "sfen": "l8/7GR/2+N+Bg1k2/2pp1sppp/p4ss2/1PP1pp2P/P1NPl1G2/1KSb5/LGN1+r3L b Pn4p",
       "moveCount": 5,
       "problemNumber": 31,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "2b3b",
+        "3c4c",
+        "3b4b",
+        "4c3c",
+        "1b3b+"
+      ]
     },
     {
       "sfen": "3R1gknl/+P3Psg2/3+Bp1pP1/4np1pp/1P5g1/LNP1S1P2/2G2PS1P/+r1LKS4/6+bNL b 3P2p",
@@ -739,10 +808,17 @@
       "status": "published"
     },
     {
-      "sfen": "6p1l/l4sg2/2G1p1npp/kp1p1nS2/pn3p3/1P2P2P1/2PP1P1+BP/2GS4L/LN1KG1+b1r b Sr3p",
+      "sfen": "1nG1Rp1+Pl/1k1g5/lp2ps1+P1/3S2pBp/p1p6/3P1P3/+bP2PKP1P/2+r2S1+p1/7NL b 2gs2nl2p",
       "moveCount": 5,
       "problemNumber": 33,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7a8a",
+        "8b9b",
+        "8a9a",
+        "9b8b",
+        "5a8a+"
+      ]
     },
     {
       "sfen": "+BR1g3nl/2r1ksg2/3Ppp1p1/p2L5/3n3Pp/Ps1pPSp2/5P2P/3+p1K3/LN2G2NL b Pbgs3p",
@@ -889,10 +965,17 @@
       "status": "published"
     },
     {
-      "sfen": "ln1+B5/1r1s1+P3/p3p1G1k/2p1gbppl/1p5np/2PpP1P2/PP3G3/3S3R1/LN2K1SNL b S2Pg2p",
+      "sfen": "ln1g1G1+L1/6+R2/1PpBppp2/p2p5/kSN4Rg/3+s2P2/P3PP1K1/3+p1bS2/LN3g1N1 b sl6p",
       "moveCount": 5,
       "problemNumber": 58,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "8e9f",
+        "9e8d",
+        "6c8e+",
+        "8d9c",
+        "3b8b"
+      ]
     },
     {
       "sfen": "l4+BG2/r4sp1l/p2p1Nnpk/4ppS1p/2PP3P1/PG1S2P1+b/1n2PG3/2K4+n1/L6r1 b GL2Ps3p",
@@ -907,16 +990,30 @@
       "status": "published"
     },
     {
-      "sfen": "l2gk3l/3p2nR1/p1+B1ppGpp/n1S1n1p2/2P2G3/PPS3N1P/6R2/KGs2+l3/2+b2s2L b 7p",
+      "sfen": "ln6l/2SR1+PG2/1P1B2np1/p3gkp1p/2pNp2s1/Pp1P1p2P/1g1S1Ns2/3BG3R/L2K4L b 4Pp",
       "moveCount": 5,
       "problemNumber": 61,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "4b4c",
+        "4d4e",
+        "6c5d+",
+        "4e5d",
+        "G*4d"
+      ]
     },
     {
-      "sfen": "l5p2/2G1g4/2lpppPpp/S1ps5/9/k1P1P4/bPNP+rP2P/R1G1N4/2NKL3+p b Pbg2snl2p",
+      "sfen": "lngr1kbnl/2+R1Psgp1/3+P2p2/p3pp2p/1p3P3/P1p3P1P/1P1+ss1N2/1B3GS2/LN3K2L b G3p",
       "moveCount": 5,
       "problemNumber": 62,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "5b5a+",
+        "6a5a",
+        "G*5b",
+        "5a5b",
+        "7b5b"
+      ]
     },
     {
       "sfen": "1l5p1/3ggs3/9/4ppn1p/P2P2p2/1Pl1PP1lP/2N3B1g/1SKG1bS+n1/L3N1Rsk b Pr6p",
@@ -925,10 +1022,17 @@
       "status": "published"
     },
     {
-      "sfen": "ln1g1G2l/5B3/p2ps3p/1Pp1p2p1/SN1N2S2/kB2P3P/r1PP1P+n2/1R7/L1S2K2L b 2P2g4p",
+      "sfen": "lG2+R3l/1s2+P4/kp1pp3p/p1p2+Rs2/1s7/P1P1PpP2/2N5P/3G1P1p1/+s1b1KG1NL b GNLPbn2p",
       "moveCount": 5,
       "problemNumber": 64,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7g8e",
+        "9c9b",
+        "8a9a",
+        "8b9a",
+        "G*9c"
+      ]
     },
     {
       "sfen": "lnk3nnl/2r2bg2/3G+N1pp1/1Ppp1S3/p1S5p/1p3PP2/P2Ppp1RP/2S2G3/L2G1K2L b bs3p",
@@ -973,10 +1077,17 @@
       "status": "published"
     },
     {
-      "sfen": "lnG4+R1/k4+NS2/prpps4/5pp2/G1Nn5/1pP6/P1lPs1P2/SPG1G4/LK7 b L2P2b5p",
+      "sfen": "l1+P1+B2nl/6G2/p2Sp2pk/3pn3p/5pL2/2P3P1P/P2PPS+b2/3SK4/L+p1G1G2+r b S2Prg2n2p",
       "moveCount": 5,
       "problemNumber": 72,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "S*2b",
+        "1c1b",
+        "2b2a",
+        "1b1c",
+        "N*2e"
+      ]
     },
     {
       "sfen": "ln3+RSBl/4s1SP1/2ppngnG1/p3pkp1p/1P2Pp1p1/P1Pg2R2/2SP2P1P/3K5/L+p5NL b GPb",
@@ -1015,22 +1126,43 @@
       "status": "published"
     },
     {
-      "sfen": "l3pk3/1P+S1l1+r2/p1n5+P/2R+B2gN1/4Spbp1/2PLP1pP1/P1NP1PP2/1pSpKS3/L2G1G1N1 b Pgp",
+      "sfen": "l1+B4nl/3R2g2/3sSP1p1/2p1kps1p/P2g2NP1/2PpP1R1P/L3pgN2/1PG3PbL/5K3 b NPs3p",
       "moveCount": 5,
       "problemNumber": 79,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "6b6c+",
+        "5d6c",
+        "7a6b",
+        "6c5d",
+        "S*6c"
+      ]
     },
     {
-      "sfen": "ln1g1rR1l/1+P2k1Gp1/p1pppp2p/3s2S2/4b2n1/P8/1pPP1PP1P/3S1K3/LNgb1G1NL b 2Psp",
+      "sfen": "l2g3+Rl/1+N1kg4/1pnpp1s1p/p3b2p1/2p3p1P/P1P2R3/1PNPP1P2/2G6/L1S1K2NL b 2Pbg2sp",
       "moveCount": 5,
       "problemNumber": 80,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "2a6a",
+        "6b6a",
+        "4f4a+",
+        "6a6b",
+        "4a7a"
+      ]
     },
     {
-      "sfen": "l4+R1nl/2P2s1g1/p2pp2p1/2N1kpG1p/2p3RN1/P5P1P/1P1SPP1+s1/2GK5/LN5sB b LPbg3p",
+      "sfen": "l4g2l/1+R1Sgks2/n1+Sp1pnpp/p3p4/2p6/PBP2S2P/1PNP2N2/2G1KG+b2/L5r1L b 6p",
       "moveCount": 5,
       "problemNumber": 81,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "8f7e",
+        "6c6d",
+        "7e6d",
+        "5b5c",
+        "6d5c+"
+      ]
     },
     {
       "sfen": "ln3S1nl/5+S3/4pps1k/p5ppp/1r1P3P1/3+bBPP2/PP2P1N1P/4GKSR1/8L b 2GPgnl3p",
@@ -1147,10 +1279,17 @@
       "status": "published"
     },
     {
-      "sfen": "lnS5l/3+B3g1/1rp1p2p1/p1s2P2p/2kp5/P1N1P3P/1PNPS1N2/1bG3S2/LrP1KG2L b G5p",
+      "sfen": "1+R2Gs1nl/4nk3/4pps2/p1pp5/6pBp/2+b2SPL1/PP2SPG2/L+p1PP1G2/5K1+n+r b L2Pgn2p",
       "moveCount": 5,
       "problemNumber": 101,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "5a4a",
+        "4b3b",
+        "2e1d",
+        "1a1d",
+        "S*2c"
+      ]
     },
     {
       "sfen": "lnS+B4+P/k4g3/p+r1pP4/4sP1pp/2SPpNpn1/5GP1P/P2G1Sb2/5pK2/LN5RL b Gl4p",
@@ -1333,10 +1472,19 @@
       "status": "published"
     },
     {
-      "sfen": "l5knl/2pGG1gb1/p+Rn1p1pp1/2Np1PP1p/5S3/3PP2RP/P1+p2pN2/2b1G4/L3K3L b 3s3p",
+      "sfen": "ln1s+B3l/2s3gk1/prpp+S1npp/5GR2/1p2bp1P1/P1P6/1P1PPP2P/2GK5/LNS2G1NL b 3p",
       "moveCount": 7,
       "problemNumber": 32,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "3d3c+",
+        "2b2a",
+        "3c3b",
+        "2a3b",
+        "5a3c",
+        "3b2a",
+        "G*2b"
+      ]
     },
     {
       "sfen": "l2+P1k1nl/5gsb1/2+N+Spp1Ng/p2p2pPp/7R1/P1p1n1P1P/1+r3P3/3GGS3/L4K2L b Sb5p",
@@ -1363,10 +1511,19 @@
       "status": "published"
     },
     {
-      "sfen": "l3B4/2rg3Pk/3pp1G1l/p2s1ps2/1pLnP1p2/P1G2B3/1P1P1P+n2/2PKG4/L+r2S4 b N2Psn3p",
+      "sfen": "l+R2g2nl/2S3+P2/p1p1kp1r1/3pp1p1p/1p7/2P3S2/PP1PPPP1P/1SG1K1S2/LN3G1+pL b 2bg2n",
       "moveCount": 7,
       "problemNumber": 37,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "8a5a",
+        "G*5b",
+        "5a5b",
+        "5c5b",
+        "G*6c",
+        "5b5a",
+        "G*6a"
+      ]
     },
     {
       "sfen": "lnkg1+P+Pnl/1s2l2R1/pPpppp2p/5s3/1g2+b1p2/2P+R+B1P2/P2P4P/1GKs1+n3/LN2s4 b GP2p",
@@ -1441,10 +1598,19 @@
       "status": "published"
     },
     {
-      "sfen": "l4ksnl/4gsgb1/2+B+N1p1p1/p1p1P1p1p/1+r3P1P1/2P1n1P1P/P2P1K3/3S3R1/L1G2G1NL b Ps3p",
+      "sfen": "l2p1SBnl/4+N2gk/p5pp1/1P2p1s1p/2B6/4P1P2/P1NP1PN1P/2+sgG1S2/L4K1RL b 4Prgp",
       "moveCount": 7,
       "problemNumber": 50,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "3a2b+",
+        "1b2b",
+        "7e3a+",
+        "2b1b",
+        "G*2b",
+        "1b1c",
+        "2b2c"
+      ]
     },
     {
       "sfen": "1+R1gs2+Pl/l1S2k3/3Nppgpp/+P1pp2p2/4nP3/3S5/2S3P1P/1p2GRg2/LN1K3+bL b BNP4p",
@@ -1489,16 +1655,34 @@
       "status": "published"
     },
     {
-      "sfen": "l3r1Snl/1Psg2PG1/3p1B1pk/2p2p2p/P2PN2P1/L1P1pP2P/N2S2Nb1/2G1G4/3K4L b SPr3p",
+      "sfen": "ln3SGnl/3+Rp1Bn1/p+S3p1pk/2P2lpl1/3SS3P/4P4/PPG4R1/1p2G4/1N1K4+b b G2P5p",
       "moveCount": 7,
       "problemNumber": 58,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "3b2c+",
+        "1c2c",
+        "4a3b",
+        "2c3c",
+        "G*2c",
+        "3c4b",
+        "3a4a"
+      ]
     },
     {
-      "sfen": "rn1SG1knl/2+R3gb1/p2ppp1p1/6p1p/9/P1PP2P2/1P2PP2P/2GS2S2/LN2KG1N+b b S2P2lp",
+      "sfen": "S6G1/3+R2g1l/3B1sn1k/2pplpppl/4p2Pp/2PP1PPN1/+pP1S1GN2/3KP1G1+r/8L b BSN3p",
       "moveCount": 7,
       "problemNumber": 59,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "B*2b",
+        "1c2c",
+        "6b3b",
+        "2c3b",
+        "2b3a+",
+        "3b2c",
+        "3a2b"
+      ]
     },
     {
       "sfen": "ln2sk1+Pl/1r1sgg3/p2p1pp+Sn/4p3p/1p7/6P1P/PPBPPPG2/2GS3R1/LN2K3L b BPn2p",
@@ -1537,10 +1721,19 @@
       "status": "published"
     },
     {
-      "sfen": "lnGR1S1nl/kr1S1+B1+B1/p1pp1p3/1P2p1p1p/2G6/9/PS1PPPP+pP/1G3G3/LN2K2NL b S2Pp",
+      "sfen": "1n5kl/2P1+P1g1P/4Spn1+P/3Gp1pn1/1s3+b1p1/3G4L/2p1PPPPL/4+r1SK1/2r2G1N1 b 3Pbsl2p",
       "moveCount": 7,
       "problemNumber": 66,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "1b1a+",
+        "2a3a",
+        "1c2b",
+        "3a2b",
+        "1f1b+",
+        "2b2c",
+        "1b1c"
+      ]
     },
     {
       "sfen": "1n+N+B2kp+R/4gg2r/3pp2B1/2p1LPpL1/1ps2p2p/1PP2nP1P/1GSPP1S2/+l2K1G3/1N6L b 2Psp",
@@ -1597,10 +1790,19 @@
       "status": "published"
     },
     {
-      "sfen": "+R1+L1gg1nl/3rks3/2+Nppp2p/pBps2Sp1/9/P1P1l1P2/1P1P1P2P/3S5/+b2K1G1NL b NPg3p",
+      "sfen": "ln+BGs2nl/2Rpk1gb1/4pp1p1/p1p3p1p/9/1ps1P1P2/PP1P1PN1P/2GSKS3/LN3G2L b 2Pr",
       "moveCount": 7,
       "problemNumber": 76,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7a6b",
+        "5b4b",
+        "6b5a",
+        "4b3a",
+        "S*4b",
+        "3b4b",
+        "5a4b"
+      ]
     },
     {
       "sfen": "ln6l/2G1+R4/1klp2npp/pps6/7P1/P1P+sp3P/1PS2P3/1KG6/LN1rPG1N1 b GP2bs4p",
@@ -1633,10 +1835,19 @@
       "status": "published"
     },
     {
-      "sfen": "ln1g1S2l/1r4+P2/p2p1p3/2ps2B1p/3NkS3/1NP1p1Pp1/PPNPP3P/1B1S5/LG2KG1+RL b 2Pgp",
+      "sfen": "ln1kB3l/2s1g+R3/3pp1+N1p/p1p3p2/9/L7P/1GPGPPP2/1K2g4/1NSb3+rL b 2P2sn5p",
       "moveCount": 7,
       "problemNumber": 82,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "4b5b",
+        "6a7a",
+        "5a6b+",
+        "7a8b",
+        "6b7b",
+        "8b9c",
+        "7b9d"
+      ]
     },
     {
       "sfen": "ln3k1nl/5ggb1/p3Sppp1/3B2P1p/2p2N3/4P1r1P/PP1+p1P1P1/2+s2GS2/LN1rSK2L b Pg3p",
@@ -1699,16 +1910,34 @@
       "status": "published"
     },
     {
-      "sfen": "ln1+B1k2l/4R4/p2p3p1/2p2gs1p/4ps3/1PPP4P/P2S2pP1/1pGB1+p3/LN1KS+r2L b 2g2n3p",
+      "sfen": "ln2k1+P+Rl/2G2g3/3p1s3/pr1sp1P1p/4PNn2/PBpNlP2P/1P1P1sp2/2SK5/+b2G1G2L b 2P2p",
       "moveCount": 7,
       "problemNumber": 93,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "3a3b",
+        "P*4a",
+        "3b4b",
+        "5a4b",
+        "3d3c+",
+        "4b5b",
+        "G*6b"
+      ]
     },
     {
-      "sfen": "l+B2k3l/4g1+P2/1sprpgp2/p2p4p/1pN3B2/2P3P1P/PPKPPP1+p1/2G1S+s3/LNS4+rL b Pg2n",
+      "sfen": "ln7/1B4+R2/p1gp+N+Np2/2p2B1p1/5p1kL/1PP1PPPg1/P2PK1S2/2GS1S+s2/L+p7 b NLPrg3p",
       "moveCount": 7,
       "problemNumber": 94,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "3g2f",
+        "2e3f",
+        "2f3g",
+        "3f2e",
+        "G*2f",
+        "2e3d",
+        "3b3c"
+      ]
     },
     {
       "sfen": "l+R1g4+P/3skg3/p1+BN1snp1/4ppp1p/1P1l5/P1P3P1P/2SPPPN2/2G3S2/LN2KG2+b b 3Prl",
@@ -1735,10 +1964,19 @@
       "status": "published"
     },
     {
-      "sfen": "l3k2nl/1RGs2gs1/p1nppp2p/2p1b1P2/4b1S2/PpPP5/1P2PP2P/1KGS5/LN3G1+pL b Prnp",
+      "sfen": "4+R3l/l2+B1gs2/p3p2g1/3p1k1pp/1Nbs1p3/2pNP1p1P/PP1P1P3/2S2KP2/L2G3RL b Pgs2n2p",
       "moveCount": 7,
       "problemNumber": 99,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "5a4b",
+        "N*4c",
+        "6b5c",
+        "4d3d",
+        "G*3e",
+        "4c3e",
+        "4b4d"
+      ]
     },
     {
       "sfen": "l2+R3Gl/5g2k/p1np1pnp1/1nP1psp1p/1p1P5/B3PSP1P/P1+pS1P3/7R1/L3KG2L b SPbgnp",
@@ -1765,10 +2003,19 @@
       "status": "published"
     },
     {
-      "sfen": "ln3+Rpgk/3+N2G1p/p3pP1pP/5bN1s/1PpG2PP1/3LP1b2/P1PPSp3/G2K1S2r/L7+l b 2Psn",
+      "sfen": "lnB1k2+Pl/2Sg1g3/2pp1snG1/pr2ppp1p/2NP5/P1PS4P/1P1SP1+b+p1/2G1R4/LNK5L b 2Pp",
       "moveCount": 7,
       "problemNumber": 104,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "7a6b+",
+        "5a6b",
+        "7e6c+",
+        "6b5a",
+        "7b6a+",
+        "5a6a",
+        "G*6b"
+      ]
     },
     {
       "sfen": "1nS4nl/lpG3g2/k1pp2pp1/ps2NP2p/4p4/2s1G1+b1P/P8/1RG6/LN2KS2L b R3Pb4p",
@@ -1795,16 +2042,34 @@
       "status": "published"
     },
     {
-      "sfen": "+PR3lknl/1R2S1g2/2n1pp1pp/+P1p3p2/3pP2P1/2P2P2P/1p2g1P2/2G3+s2/LNS1KGsNL b BPbp",
+      "sfen": "lS1+Rrk1nl/4gg3/p+P1N3G1/3pp1Spp/5pbg1/P1s3p1P/2NPPP1P1/1P2K2+b1/L1S4NL b 2Pp",
       "moveCount": 7,
       "problemNumber": 109,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "6c5a+",
+        "5b5a",
+        "R*3a",
+        "4a3a",
+        "6a5a",
+        "4b4a",
+        "G*4b"
+      ]
     },
     {
-      "sfen": "6+N1+L/5+R2S/1Sp4+bk/1pn3g1p/pn1p1p+s2/2P1P1L1P/PP1PS1P1L/+r+n1KpB3/2G6 b P2gl3p",
+      "sfen": "ln1g2+R1l/5Bg2/p2Pp3+P/4Pkpp1/3bs4/1sp2P3/P2G1SP2/2G2s3/LKP+r4L b P3n5p",
       "moveCount": 7,
       "problemNumber": 110,
-      "status": "published"
+      "status": "published",
+      "solution": [
+        "4b5c+",
+        "4d3c",
+        "3a3b",
+        "3c3b",
+        "G*4b",
+        "3b3c",
+        "4b4c"
+      ]
     }
   ]
 }

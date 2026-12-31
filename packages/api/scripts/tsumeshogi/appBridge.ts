@@ -49,6 +49,8 @@ export const encodeMove = position.encodeMove
 export const isDrop = position.isDrop
 export const dropType = position.dropType
 export const FU = position.FU
+export const moveTo = position.moveTo
+export const moveFrom = position.moveFrom
 
 /** アプリが問題の SFEN を読むときのパーサー */
 export const appParseSfen = sfen.parseSfen

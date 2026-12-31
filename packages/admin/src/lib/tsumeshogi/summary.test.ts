@@ -39,7 +39,7 @@ describe('summarizeVerify', () => {
           { level: 'warning', message: 'c' },
         ]),
       ).label,
-    ).toBe('余詰 1・無駄合? 1・注意 1')
+    ).toBe('余詰 1・無駄合 1・注意 1')
     expect(summarizeVerify(result([{ level: 'info', message: 'x' }])).grade).toBe('ok')
   })
 })
