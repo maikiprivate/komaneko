@@ -17,7 +17,7 @@
 | 項目 | 結果 |
 |---|---|
 | `app.json` | version 1.0.0、`ios.buildNumber` "1"・`android.versionCode` 1、`supportsTablet: false`、`ITSAppUsesNonExemptEncryption: false`、EAS のプロジェクト（`extra.eas.projectId`・`owner: maikishinbo`）。アイコンは透明の情報を抜いた（もともと全部不透明なので見た目は同じ） |
-| `eas.json` | `development`（開発用クライアント）・`local-api`（手元の API `http://10.0.2.2:3000` につなぐ確認用 APK。HTTP を許すのはこれだけ）・`preview`（APK、本番の API）・`production`（ストア用、HTTPS）。バージョンは EAS が持つ（`appVersionSource: remote`、production は `autoIncrement`） |
+| `eas.json` | `development`（開発用クライアント）・`local-api`（手元の API につなぐ確認用 APK。端末の `http://localhost:3000` を `adb reverse` で Mac の API につなぐ。HTTP を許すのはこれだけ）・`preview`（APK、本番の API）・`production`（ストア用、HTTPS）。バージョンは EAS が持つ（`appVersionSource: remote`、production は `autoIncrement`） |
 | `app.config.ts` | `APP_VARIANT=local`（`local-api`）のときだけ、名前を「駒猫（確認用）」、パッケージ名を `com.komaneko.app.local` にし、Android の HTTP を許す |
 | EAS Build | `eas-build-post-install` で `@komaneko/shared` をビルドする（`dist/` はリポジトリにないため。1回目のビルドはここで落ちた） |
 | ログイン・登録の回数制限 | ログイン1分10回・登録1分5回（IP ごと。`AUTH_RATE_LIMITED`）。テストは `packages/api/src/app.rateLimit.test.ts` |
@@ -42,7 +42,9 @@
 
 ### エミュレーターで試すのに要るもの
 
-Android Studio（または Homebrew の `android-commandlinetools`）と、エミュレーター・system image 1つ（Android 15 前後）で、**合わせて約8〜10GB**〔推〕。入れたら、手元の API を `0.0.0.0:3000` で立て、`local-api` の APK をエミュレーターに入れて `review@komaneko.local` でログインして試す。
+入れたもの（2027-01-01）: Homebrew の `openjdk@21`（`/opt/homebrew/opt/openjdk@21`）と `android-commandlinetools`（SDK は `/opt/homebrew/share/android-commandlinetools`。`platform-tools`・`emulator`・`system-images;android-35;google_apis;arm64-v8a`、合わせて約5.2GB）。エミュレーターは `komaneko_pixel`（Pixel 7、Android 15）。
+
+試し方: `$SDK/emulator/emulator -avd komaneko_pixel` で起動 → `adb install <local-api の APK>` → `adb reverse tcp:3000 tcp:<Mac の API のポート>` → 「駒猫（確認用）」を開いて `review@komaneko.local` でログイン。
 
 ## 印の意味
 
