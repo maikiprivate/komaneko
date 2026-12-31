@@ -133,6 +133,9 @@ importers:
       prisma:
         specifier: ^6.1.0
         version: 6.19.0(typescript@5.9.3)
+      tsshogi:
+        specifier: ^2.3.4
+        version: 2.3.4
       tsx:
         specifier: ^4.19.2
         version: 4.20.6
@@ -4936,6 +4939,9 @@ packages:
 
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
+  tsshogi@2.3.4:
+    resolution: {integrity: sha512-+nl6SWiMJfxmNCMG4KsnDE+ozZZsovZaBZGvSM52DJQiShU05HdgwbxalvkiZVQBzcTib75CeFzfZiEPuS5haQ==}
 
   tsx@4.20.6:
     resolution: {integrity: sha512-ytQKuwgmrrkDTFP4LjR0ToE2nqgy886GpvRSpU0JAnrdBYppuY5rLkRUYPU1yCryb24SsKBTL/hlDQAEFVwtZg==}
@@ -10668,6 +10674,8 @@ snapshots:
   ts-interface-checker@0.1.13: {}
 
   tslib@2.9.1: {}
+
+  tsshogi@2.3.4: {}
 
   tsx@4.20.6:
     dependencies:

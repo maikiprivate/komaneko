@@ -7,14 +7,18 @@
     "dev": "tsx watch src/index.ts | pino-pretty",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "vitest",
+    "test": "prisma generate --config prisma/kifu/prisma.config.ts > /dev/null && vitest",
     "test:coverage": "vitest --coverage",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
     "import:tsumeshogi": "tsx scripts/import-tsumeshogi.ts",
-    "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts"
+    "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts",
+    "kifu:generate": "prisma generate --config prisma/kifu/prisma.config.ts",
+    "kifu:migrate": "prisma migrate dev --config prisma/kifu/prisma.config.ts",
+    "kifu:import-floodgate": "tsx scripts/kifu/import-floodgate.ts",
+    "typecheck": "prisma generate --config prisma/kifu/prisma.config.ts > /dev/null && tsc --noEmit && tsc --noEmit -p tsconfig.kifu.json"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1199.0",
@@ -36,6 +40,7 @@
     "aws-sdk-client-mock": "^4.1.0",
     "pino-pretty": "^13.1.2",
     "prisma": "^6.1.0",
+    "tsshogi": "^2.3.4",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"

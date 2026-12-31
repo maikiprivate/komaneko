@@ -276,6 +276,8 @@ users ─────┬──── sessions（匿名対応）
 - **おさらい（復習）レッスン**（`feature/review-lessons`）: レッスンに種類 `kind`（normal / review）。解説ユニットの3レッスン目のあとに全員共通のおさらいを1つ入れ、ハートを使わない。最初に要点スライド「ここまでのおさらい」を1枚、そのあと問題8問（クイズと盤の問題がだいたい半々）。出どころは約6割が1つ前のユニット、約3割が2〜3つ前、約1割がそれより前。盤の問題は同じ型で局面を作り直す。生成は `packages/admin/scripts/lesson-autogen/review.ts` の `withReviewLessons`（使い方は同じフォルダの README）。第1章「駒とルール」に7つ。詳細 `docs/designs/lesson-review.md`
 - **管理画面のユーザー画面とダッシュボード**（`feature/admin-users`）: ユーザーの一覧・検索・1人の中身（見るだけ）と、ホームの数字。`GET /api/admin/users`、`GET /api/admin/users/:userId`、`GET /api/admin/dashboard`。「最後に使った時刻」を `users.last_active_at` に記録（認証ミドルウェアが5分に1回まで書く）。詳細 `docs/designs/admin-users.md`
 
+- **参考棋譜**（`maikiprivate/feature-admin-kifu-collection`、段階1）: 管理画面「参考棋譜」で、Floodgate の 2025 年の棋譜（127,778 局）を戦型・囲い・手数・対局日・勝敗で絞り込み、盤で再生する。1局の貼り付け・ファイル取り込みも。**手元だけ**: 別の DB（`KIFU_DATABASE_URL`、スキーマは `packages/api/prisma/kifu/`）に置き、本番では API もメニューも出さない（本番の DB にテーブルも作らない）。棋譜を読むのは tsshogi。取り込みは `pnpm --filter @komaneko/api kifu:import-floodgate`。詳細 `docs/designs/kifu-collection.md`
+
 - **管理画面の安全装置**（`feature/admin-safety`）: コースのアーカイブ（API に `archived`。アプリでは下書きと同じく出さない）、削除の確認に影響（`GET /api/admin/lesson/{courses|sections|lessons}/:id/impact`）、接続先の帯（本番なら赤。戻せない操作は「本番」と打って確認）、取り込みの差分（バックアップ・飛び級の取り込みに dry run）、取り込み直しで記録を戻す（コース・セクション・レッスンに変わらない `key`。消したレッスンは `lesson_tombstones` に ID を控え、同じ key で取り込むと同じ ID で作り直す）、アプリで消えたレッスンを案内（「このレッスンはなくなりました」→ 一覧へ）。詳細 `docs/designs/admin-safety.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能
