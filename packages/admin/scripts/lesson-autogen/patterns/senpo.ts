@@ -241,7 +241,7 @@ const SENPO_SUMMARIES: Record<number, UnitSummary> = {
       {
         icon: 'shield',
         title: '片美濃囲い',
-        text: '玉は右へ。飛車が５八なので５八に金は来ない',
+        text: '玉は右へ。飛車が５八なので片美濃が多い',
         lesson: 2,
       },
       { icon: 'check', title: '数の攻め', text: '銀を５筋に出して、攻めの数を足す', lesson: 3 },

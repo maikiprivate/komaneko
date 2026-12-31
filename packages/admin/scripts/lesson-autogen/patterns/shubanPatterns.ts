@@ -626,7 +626,7 @@ export function mateCastle(castle: 'mino' | 'fune'): Pattern {
     explanation: (ctx, _p, correct) => {
       const weak =
         castle === 'mino'
-          ? '美濃囲いは横からの攻めに強いけど、端と玉の頭が弱点にゃ。'
+          ? '美濃囲いは、端と玉の頭が弱点にゃ。'
           : '舟囲いは早く組めるけど、上（玉の頭）が薄いにゃ。'
       return `${how(ctx.state, correct[0])}と詰みにゃ！${weak}囲いの駒がいない所や、守りの駒が届かない所をねらうにゃ。`
     },
