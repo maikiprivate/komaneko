@@ -3,7 +3,8 @@
  */
 
 import { compareVersions, isValidVersion } from '@komaneko/shared'
-import Constants from 'expo-constants'
+import * as Application from 'expo-application'
+import Constants, { ExecutionEnvironment } from 'expo-constants'
 import { Platform } from 'react-native'
 
 import { formatAppVersionLabel } from './appVersionLabel'
@@ -22,7 +23,12 @@ export function getAppVersion(): string {
  * 設定画面に出すバージョン（「1.0.0（ビルド 1）」）
  */
 export function getAppVersionLabel(): string {
-  return formatAppVersionLabel(Constants.expoConfig, Platform.OS)
+  // Expo Go（storeClient）では nativeBuildVersion が Expo Go 自身の番号になるので使わない
+  const nativeBuild =
+    Constants.executionEnvironment === ExecutionEnvironment.StoreClient
+      ? null
+      : Application.nativeBuildVersion
+  return formatAppVersionLabel(Constants.expoConfig, Platform.OS, nativeBuild)
 }
 
 /**

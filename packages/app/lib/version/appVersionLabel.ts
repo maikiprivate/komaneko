@@ -1,8 +1,10 @@
 /**
  * 設定画面に出すアプリのバージョン（app.json の version とビルド番号）
  *
- * ビルド番号は iOS が ios.buildNumber、Android が android.versionCode。
- * 純粋な関数だけにして、expo-constants から読むのは getAppVersionLabel（versionUtils）で行う。
+ * ビルド番号は、ビルドに入った本当の番号（expo-application の nativeBuildVersion。EAS が数える）を使う。
+ * 取れないとき（Expo Go では Expo Go 自身の番号になるので使わない）は、app.json の
+ * ios.buildNumber / android.versionCode に戻す。
+ * 純粋な関数だけにして、expo-constants・expo-application から読むのは getAppVersionLabel（versionUtils）で行う。
  */
 
 export interface AppVersionSource {
@@ -15,10 +17,13 @@ export interface AppVersionSource {
 export function formatAppVersionLabel(
   config: AppVersionSource | null | undefined,
   platform: string,
+  /** ビルドに入った本当のビルド番号（取れなければ null・省略） */
+  nativeBuildVersion?: string | null,
 ): string {
   const version = config?.version || '0.0.0'
-  const build =
-    platform === 'ios'
+  const build = nativeBuildVersion
+    ? nativeBuildVersion
+    : platform === 'ios'
       ? config?.ios?.buildNumber
       : platform === 'android'
         ? config?.android?.versionCode
