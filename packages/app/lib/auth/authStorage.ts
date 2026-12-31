@@ -19,6 +19,8 @@ export interface AuthState {
   username?: string
   /** メールアドレス */
   email?: string
+  /** ゲスト（ログインせずに始めた人。メール・ユーザー名なし） */
+  isGuest?: boolean
 }
 
 const DEFAULT_STATE: AuthState = {
@@ -39,6 +41,7 @@ export async function getAuthState(): Promise<AuthState> {
       userId: parsed.userId,
       username: parsed.username,
       email: parsed.email,
+      isGuest: parsed.isGuest === true,
     }
   } catch (error) {
     console.error('[authStorage] Failed to get auth state:', error)

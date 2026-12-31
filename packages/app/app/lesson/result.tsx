@@ -11,6 +11,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { RegisterPromptModal } from '@/components/auth/RegisterPromptModal'
 import { LessonFeedbackCard } from '@/components/feedback/LessonFeedbackCard'
 import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
 import { PrimaryButton, ProgressBar, SecondaryButton, Text } from '@/components/ui'
@@ -103,6 +104,8 @@ export default function LessonResultScreen() {
           headerShown: false,
         }}
       />
+      {/* ゲストには、何回か終えたあとに1回だけ登録を勧める */}
+      <RegisterPromptModal />
       <View style={[styles.background, { backgroundColor: palette.cream }]}>
         <View style={styles.confettiContainer}>
           <Image

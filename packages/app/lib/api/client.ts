@@ -19,6 +19,7 @@ export type ApiErrorCode =
   | 'INVALID_CREDENTIALS'
   | 'EMAIL_ALREADY_EXISTS'
   | 'USERNAME_ALREADY_EXISTS'
+  | 'ALREADY_REGISTERED'
   | 'INVALID_INPUT'
   | 'MISSING_REQUIRED_FIELD'
   | 'USER_NOT_FOUND'
@@ -227,6 +228,7 @@ export function getErrorMessage(code: ApiErrorCode): string {
     INVALID_CREDENTIALS: 'メールアドレスまたはパスワードが正しくありません',
     EMAIL_ALREADY_EXISTS: 'このメールアドレスは既に使用されています',
     USERNAME_ALREADY_EXISTS: 'このユーザー名は既に使用されています',
+    ALREADY_REGISTERED: 'このアカウントはもう登録してあります',
     INVALID_INPUT: '入力内容を確認してください',
     MISSING_REQUIRED_FIELD: '必須項目が入力されていません',
     USER_NOT_FOUND: 'ユーザーが見つかりません',

@@ -244,10 +244,10 @@ users ─────┬──── sessions（匿名対応）
   - `feature/fly-deploy`（`fly.toml`、ルートの `.dockerignore`、`.github/workflows/fly-deploy.yml`、アプリの本番 URL）。2026-12-28 にアプリ `komaneko-api`（`https://komaneko-api.fly.dev`）と MPG `komaneko-db` を作り、初回デプロイ済み。残り: GitHub の `FLY_API_TOKEN`、管理者アカウント、データの取り込み
   - 残り: バックアップファイルの保存先（マシンの中なのでデプロイで消える）
 - [ ] 詰将棋の問題数を増やす（`feature/tsumeshogi-import`。ソルバーで確かめて簡単な順に選ぶ。ローカルに3・5・7手を100問ずつ追加済み 2026-12-28。本番はオーナーが中身を見てから）
+- [x] ログインなしで始める（`feature/guest-account`。Apple 5.1.1(v) のため、リリース後から前に移した 2026-12-31）: はじめの画面の「ログインせずに始める」でサーバーにゲスト（`users.is_anonymous`）を作る。あとで登録すると同じアカウントのまま本物になる（`POST /api/auth/upgrade`）。`POST /api/auth/guest` は IP ごと1時間10回。ゲストのままログインすると、確かめてからゲストを消して切りかえる。使われないゲストは180日で消す（`pnpm --filter @komaneko/api guests:cleanup`、既定は数えるだけ）。管理画面のユーザー一覧に「ゲスト」の印と絞り込み。詳細 `docs/designs/guest-account.md`
 - [ ] レッスンのハート消費: ハートを消費するレッスンと消費しないレッスンを、管理画面でレッスンごとに設定できるようにする（Lesson に設定項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）
 
 **リリース後:**
-- ログインなしで始める（匿名ユーザー）
 - パスワードリセット
 - 詰将棋の解答表示
 - 標準コース（約22レッスン）、クイズ型の問題、後手番のレッスン

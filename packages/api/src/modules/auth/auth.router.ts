@@ -15,7 +15,16 @@ import { AuthService } from './auth.service.js'
 // Fastifyの型拡張は src/types/fastify.d.ts で定義
 
 /** 認証不要なルート（明示的に除外） */
-const PUBLIC_ROUTES = ['/register', '/login']
+const PUBLIC_ROUTES = ['/register', '/login', '/guest']
+
+/**
+ * ゲストを作る回数の上限（接続元の IP ごと・1時間）。
+ * 携帯の回線は IP を何人かで分けることがあるので、厳しすぎない数にする
+ */
+export const GUEST_CREATE_PER_HOUR = 10
+
+/** ゲストを登録する（upgrade）回数の上限（接続元の IP ごと・1分） */
+export const GUEST_UPGRADE_PER_MINUTE = 10
 
 export async function authRouter(app: FastifyInstance) {
   // 依存関係の初期化
@@ -54,6 +63,47 @@ export async function authRouter(app: FastifyInstance) {
       meta: { timestamp: new Date().toISOString() },
     })
   })
+
+  /**
+   * POST /api/auth/guest - ゲストを作る（ログインせずに始める）
+   */
+  app.post(
+    '/guest',
+    { config: { rateLimit: { max: GUEST_CREATE_PER_HOUR, timeWindow: '1 hour' } } },
+    async (_request, reply) => {
+      const result = await authService.createGuest()
+
+      return reply.status(201).send({
+        data: result,
+        meta: { timestamp: new Date().toISOString() },
+      })
+    },
+  )
+
+  /**
+   * POST /api/auth/upgrade - ゲストを本物のアカウントにする（同じユーザーのまま）
+   * 認証必須（preHandlerで自動認証）
+   */
+  app.post(
+    '/upgrade',
+    { config: { rateLimit: { max: GUEST_UPGRADE_PER_MINUTE, timeWindow: '1 minute' } } },
+    async (request, reply) => {
+      const userId = getAuthenticatedUserId(request)
+      const parseResult = registerSchema.safeParse(request.body)
+      if (!parseResult.success) {
+        throw new AppError('INVALID_INPUT', {
+          errors: parseResult.error.flatten().fieldErrors,
+        })
+      }
+
+      const result = await authService.upgradeGuest(userId, parseResult.data)
+
+      return reply.send({
+        data: result,
+        meta: { timestamp: new Date().toISOString() },
+      })
+    },
+  )
 
   /**
    * POST /api/auth/login - ログイン
@@ -96,9 +146,11 @@ export async function authRouter(app: FastifyInstance) {
   app.get('/me', async (request, reply) => {
     const userId = getAuthenticatedUserId(request)
     const user = await authService.getCurrentUser(userId)
+    // ゲストのセッションが切れそうなら延ばす（新しいトークンを返す）
+    const renewedAccessToken = await authService.renewGuestSessionIfNeeded(user)
 
     return reply.send({
-      data: { user },
+      data: renewedAccessToken ? { user, renewedAccessToken } : { user },
       meta: { timestamp: new Date().toISOString() },
     })
   })

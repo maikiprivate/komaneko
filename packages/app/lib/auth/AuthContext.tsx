@@ -14,11 +14,14 @@ import {
 
 import { ApiError } from '../api/client'
 import {
+  createGuestApi,
   deleteAccountApi,
+  deleteAccountWithTokenApi,
   getMeApi,
   loginApi,
   logoutApi,
   registerApi,
+  upgradeGuestApi,
 } from '../api/auth'
 import { clearDailyCache } from '../daily/dailyCache'
 import { markExperienceQuestionPending } from '../skipTest/experience'
@@ -26,15 +29,19 @@ import { clearLocalData } from '../storage/localData'
 import { resetStreakData } from '../streak/streakStorage'
 import { clearToken, getToken, saveToken } from './tokenStorage'
 import {
+  getAuthState,
   setAuthState,
   clearAuthState,
   type AuthState,
   type SignupParams,
 } from './authStorage'
+import { isInvalidSessionError, toAuthState } from './session'
 
 export interface AuthContextType {
-  /** 認証済みかどうか */
+  /** 認証済みかどうか（ゲストも true） */
   isAuthenticated: boolean
+  /** ゲスト（ログインせずに始めた人）かどうか */
+  isGuest: boolean
   /** 認証状態の読み込み中かどうか */
   isLoading: boolean
   /** ユーザー情報 */
@@ -43,10 +50,18 @@ export interface AuthContextType {
     username?: string
     email?: string
   } | null
-  /** ログイン（エラー時はApiErrorをthrow） */
+  /**
+   * ログイン（エラー時はApiErrorをthrow）。
+   * ゲストのときは、ログインできたら前のゲストの記録を消して切りかえる
+   */
   login: (email: string, password: string) => Promise<void>
-  /** 新規登録（エラー時はApiErrorをthrow） */
+  /**
+   * 新規登録（エラー時はApiErrorをthrow）。
+   * ゲストのときは、同じアカウントのまま登録する（進み具合は残る）
+   */
   signup: (params: SignupParams) => Promise<void>
+  /** ログインせずに始める（ゲストを作る。エラー時はApiErrorをthrow） */
+  startAsGuest: () => Promise<void>
   /** ログアウト */
   logout: () => Promise<void>
   /** 退会（アカウント削除） */
@@ -78,21 +93,27 @@ export function AuthProvider({ children }: AuthProviderProps) {
         }
 
         // トークンがあればAPIでユーザー情報を取得
-        const user = await getMeApi()
-        const newState: AuthState = {
-          isAuthenticated: true,
-          userId: user.id,
-          username: user.username,
-          email: user.email,
+        const me = await getMeApi()
+        // ゲストのセッションを延ばしたときは、新しいトークンにする
+        if (me.renewedAccessToken) {
+          await saveToken(me.renewedAccessToken)
         }
+        const newState = toAuthState(me.user)
         setAuthStateLocal(newState)
         await setAuthState(newState)
       } catch (error) {
         console.error('[AuthContext] Failed to load auth state:', error)
-        // トークンが無効な場合はクリアして未認証状態に
-        await clearToken()
-        await clearAuthState()
-        setAuthStateLocal({ isAuthenticated: false })
+        if (isInvalidSessionError(error)) {
+          // トークンが無効な場合はクリアして未認証状態に
+          await clearToken()
+          await clearAuthState()
+          setAuthStateLocal({ isAuthenticated: false })
+        } else {
+          // ネットにつながらないなどのときは、トークンを消さず、端末に残した状態で開く
+          // （ゲストはトークンを消すと記録がたどれなくなる）
+          const cached = await getAuthState()
+          setAuthStateLocal(cached.isAuthenticated ? cached : { isAuthenticated: false })
+        }
       } finally {
         setIsLoading(false)
       }
@@ -101,7 +122,23 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, [])
 
   const login = async (email: string, password: string): Promise<void> => {
+    const wasGuest = authState.isAuthenticated && authState.isGuest === true
+    const guestToken = wasGuest ? await getToken() : null
+
     const result = await loginApi(email, password)
+
+    if (wasGuest) {
+      // ゲストの記録は捨てる（確かめはログインの画面で済ませている）。
+      // 端末に残るゲストのデータ（選んだコース・送信待ちの記録など）を消す。
+      // Expo Go ではトークンも AsyncStorage にあるので、新しいトークンを保存する前に消す
+      await clearLocalData()
+      // サーバーのゲストも消す。消せなくても進める（残ったゲストは、使われないまま180日で掃除される）
+      if (guestToken) {
+        deleteAccountWithTokenApi(guestToken).catch((error) => {
+          console.error('[AuthContext] Failed to delete guest:', error)
+        })
+      }
+    }
 
     // トークンを保存（前の人の今日の1問の結果と連続記録を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
@@ -109,17 +146,22 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await resetStreakData()
 
     // 認証状態を更新
-    const newState: AuthState = {
-      isAuthenticated: true,
-      userId: result.user.id,
-      username: result.user.username,
-      email: result.user.email,
-    }
+    const newState = toAuthState(result.user)
     await setAuthState(newState)
     setAuthStateLocal(newState)
   }
 
   const signup = async (params: SignupParams): Promise<void> => {
+    if (authState.isAuthenticated && authState.isGuest) {
+      // ゲストは同じアカウントのまま登録する（進み具合・連続記録・端末のデータはそのまま）
+      const result = await upgradeGuestApi(params.email, params.password, params.username)
+      await saveToken(result.accessToken)
+      const newState = toAuthState(result.user)
+      await setAuthState(newState)
+      setAuthStateLocal(newState)
+      return
+    }
+
     const result = await registerApi(params.email, params.password, params.username)
 
     // トークンを保存（前の人の今日の1問の結果と連続記録を出さないよう、キャッシュも消す）
@@ -130,12 +172,24 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await markExperienceQuestionPending()
 
     // 認証状態を更新
-    const newState: AuthState = {
-      isAuthenticated: true,
-      userId: result.user.id,
-      username: result.user.username,
-      email: result.user.email,
-    }
+    const newState = toAuthState(result.user)
+    await setAuthState(newState)
+    setAuthStateLocal(newState)
+  }
+
+  const startAsGuest = async (): Promise<void> => {
+    const result = await createGuestApi()
+
+    // 前の人のデータが端末に残っていれば消してから始める
+    // （Expo Go ではトークンも AsyncStorage にあるので、保存する前に消す）
+    await clearLocalData()
+    await saveToken(result.accessToken)
+    clearDailyCache()
+    await resetStreakData()
+    // 最初に「将棋はどのくらい知ってる？」を聞く（(tabs)/_layout が開く）
+    await markExperienceQuestionPending()
+
+    const newState = toAuthState(result.user)
     await setAuthState(newState)
     setAuthStateLocal(newState)
   }
@@ -169,6 +223,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const value: AuthContextType = {
     isAuthenticated: authState.isAuthenticated,
+    isGuest: authState.isAuthenticated && authState.isGuest === true,
     isLoading,
     user: authState.isAuthenticated
       ? {
@@ -179,6 +234,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       : null,
     login,
     signup,
+    startAsGuest,
     logout,
     deleteAccount,
   }

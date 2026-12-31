@@ -146,14 +146,18 @@ function toOrderBy(query: ListUsersQuery): Prisma.UserOrderByWithRelationInput[]
 export function createAdminUsersRepository(prisma: PrismaClient): AdminUsersRepository {
   return {
     async findUsers(query) {
-      const where: Prisma.UserWhereInput = query.q
-        ? {
-            OR: [
-              { username: { contains: query.q, mode: 'insensitive' } },
-              { email: { contains: query.q, mode: 'insensitive' } },
-            ],
-          }
-        : {}
+      const where: Prisma.UserWhereInput = {
+        ...(query.q
+          ? {
+              OR: [
+                { username: { contains: query.q, mode: 'insensitive' } },
+                { email: { contains: query.q, mode: 'insensitive' } },
+              ],
+            }
+          : {}),
+        ...(query.kind === 'guest' ? { isAnonymous: true } : {}),
+        ...(query.kind === 'registered' ? { isAnonymous: false } : {}),
+      }
       const [items, total] = await prisma.$transaction([
         prisma.user.findMany({
           where,
