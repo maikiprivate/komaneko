@@ -58,6 +58,12 @@ export const ErrorCodes = {
     message: '取り込むファイルの目印（key）が、ほかのコースのものとぶつかっています',
   },
 
+  // ========== 認証の回数制限 ==========
+  AUTH_RATE_LIMITED: {
+    status: 429,
+    message: 'ログイン・登録が続いています。しばらくしてからもう一度お試しください',
+  },
+
   // ========== 今日の1問 ==========
   DAILY_PROBLEM_EXPIRED: { status: 400, message: 'この問題の受付は終わりました' },
 

@@ -10,6 +10,7 @@ import type { FastifyInstance } from 'fastify'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { buildApp } from './app.js'
+import { LOGIN_PER_MINUTE_LIMIT, REGISTER_PER_MINUTE_LIMIT } from './modules/auth/auth.router.js'
 
 const GLOBAL_LIMIT = 100
 const PROXY_IP = '172.16.0.2'
@@ -96,5 +97,49 @@ describe('利用回数の制限（Fly の外）', () => {
     }
     const over = await get(app, { 'fly-client-ip': '198.51.100.1' })
     expect(over.statusCode).toBe(429)
+  })
+})
+
+describe('ログイン・登録の回数制限', () => {
+  // 入力が不正なら DB に行く前に 400 になる。制限はその前に数える
+  const post = (target: FastifyInstance, url: string, ip: string) =>
+    target.inject({
+      method: 'POST',
+      url,
+      remoteAddress: PROXY_IP,
+      headers: { 'fly-client-ip': ip },
+      payload: { email: 'not-an-email', password: 'x' },
+    })
+
+  it.each([
+    ['/api/auth/login', LOGIN_PER_MINUTE_LIMIT],
+    ['/api/auth/register', REGISTER_PER_MINUTE_LIMIT],
+  ])('%s は1分に %i 回をこえると 429（AUTH_RATE_LIMITED）', async (url, limit) => {
+    app = await buildApp({ trustFlyClientIp: true })
+
+    for (let i = 0; i < limit; i++) {
+      expect((await post(app, url, '203.0.113.1')).statusCode).toBe(400)
+    }
+    const over = await post(app, url, '203.0.113.1')
+    expect(over.statusCode).toBe(429)
+    expect(over.json().error.code).toBe('AUTH_RATE_LIMITED')
+
+    // 別の利用者はまだ使える
+    expect((await post(app, url, '203.0.113.2')).statusCode).toBe(400)
+  })
+
+  it('全体の上限より厳しい', () => {
+    expect(LOGIN_PER_MINUTE_LIMIT).toBeLessThan(GLOBAL_LIMIT)
+    expect(REGISTER_PER_MINUTE_LIMIT).toBeLessThan(GLOBAL_LIMIT)
+  })
+
+  it('ログインと登録は別々に数える', async () => {
+    app = await buildApp({ trustFlyClientIp: true })
+
+    for (let i = 0; i < LOGIN_PER_MINUTE_LIMIT; i++) {
+      await post(app, '/api/auth/login', '203.0.113.1')
+    }
+    expect((await post(app, '/api/auth/login', '203.0.113.1')).statusCode).toBe(429)
+    expect((await post(app, '/api/auth/register', '203.0.113.1')).statusCode).toBe(400)
   })
 })

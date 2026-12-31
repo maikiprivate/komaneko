@@ -4,7 +4,7 @@ import {
   ZenMaruGothic_900Black,
 } from '@expo-google-fonts/zen-maru-gothic'
 import { useFonts } from 'expo-font'
-import { Stack } from 'expo-router'
+import { type ErrorBoundaryProps, ErrorBoundary as RouterErrorBoundary, Stack } from 'expo-router'
 import { DefaultTheme, ThemeProvider } from 'expo-router/react-navigation'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect, useState } from 'react'
@@ -16,6 +16,7 @@ import Colors from '@/constants/Colors'
 import { fontFamily } from '@/constants/Theme'
 import { getStreak } from '@/lib/api/learning'
 import { AuthProvider, useAuth } from '@/lib/auth/AuthContext'
+import { initErrorReporting, reportError } from '@/lib/monitoring/errorReporting'
 import { preloadPieceImages } from '@/lib/shogi/preloadPieceImages'
 import { saveStreakData } from '@/lib/streak/streakStorage'
 
@@ -32,10 +33,16 @@ const navigationTheme = {
   },
 }
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router'
+// 落ちたときのエラーを Sentry に送る（EXPO_PUBLIC_SENTRY_DSN がないときは何もしない）
+initErrorReporting()
+
+/** 画面で落ちたエラーを Sentry に送ってから、expo-router のエラー画面を出す */
+export function ErrorBoundary(props: ErrorBoundaryProps) {
+  useEffect(() => {
+    reportError(props.error)
+  }, [props.error])
+  return <RouterErrorBoundary {...props} />
+}
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync()
