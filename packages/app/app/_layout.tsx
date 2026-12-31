@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font'
 import { Stack } from 'expo-router'
 import { DefaultTheme, ThemeProvider } from 'expo-router/react-navigation'
 import * as SplashScreen from 'expo-splash-screen'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import 'react-native-reanimated'
 
 import { ForceUpdateModal } from '@/components/ForceUpdateModal'
@@ -16,6 +16,7 @@ import Colors from '@/constants/Colors'
 import { fontFamily } from '@/constants/Theme'
 import { getStreak } from '@/lib/api/learning'
 import { AuthProvider, useAuth } from '@/lib/auth/AuthContext'
+import { preloadPieceImages } from '@/lib/shogi/preloadPieceImages'
 import { saveStreakData } from '@/lib/streak/streakStorage'
 
 /** ナビゲーションの背景もクリームにそろえる（画面遷移中に白が見えないように） */
@@ -46,13 +47,18 @@ export default function RootLayout() {
     ZenMaruGothic_700Bold,
     ZenMaruGothic_900Black,
   })
+  // 駒の画像もスプラッシュのあいだに読んでおく（Expo Go で駒が遅れて出ないように）
+  const [piecesReady, setPiecesReady] = useState(false)
+  useEffect(() => {
+    preloadPieceImages().then(() => setPiecesReady(true))
+  }, [])
 
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error
   }, [error])
 
-  if (!loaded) {
+  if (!loaded || !piecesReady) {
     return null
   }
 

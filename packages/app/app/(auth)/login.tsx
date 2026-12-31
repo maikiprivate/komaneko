@@ -24,50 +24,31 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Colors from '@/constants/Colors'
 import { ApiError, getErrorMessage } from '@/lib/api/client'
 import { useAuth } from '@/lib/auth/AuthContext'
+import { normalizeEmail, validateLoginForm } from '@/lib/auth/authForm'
 import { authFormStyles as styles } from '@/lib/auth/authFormStyles'
-import {
-  validateEmail as validateEmailFormat,
-  validatePassword as validatePasswordFormat,
-} from '@/lib/auth/validation'
+import { useAuthForm } from '@/lib/auth/useAuthForm'
 
 const { palette } = Colors
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets()
   const { login } = useAuth()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const form = useAuthForm({ email: '', password: '' }, validateLoginForm)
+  const { email, password } = form.values
   const [isLoading, setIsLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [loginError, setLoginError] = useState<string | null>(null)
-  const [emailError, setEmailError] = useState<string | null>(null)
-  const [passwordError, setPasswordError] = useState<string | null>(null)
-
-  const validateEmail = (): boolean => {
-    const error = validateEmailFormat(email)
-    setEmailError(error)
-    return error === null
-  }
-
-  const validatePassword = (): boolean => {
-    const error = validatePasswordFormat(password)
-    setPasswordError(error)
-    return error === null
-  }
+  const { email: emailError, password: passwordError } = form.errors
 
   const handleLogin = async () => {
     if (isLoading) return
 
-    const isEmailValid = validateEmail()
-    const isPasswordValid = validatePassword()
-    if (!isEmailValid || !isPasswordValid) {
-      return
-    }
+    if (!form.trySubmit()) return
 
     setLoginError(null)
     setIsLoading(true)
     try {
-      await login(email, password)
+      await login(normalizeEmail(email), password)
       // 成功時は AuthContext の状態更新により自動的にホーム画面に切り替わる
     } catch (error) {
       if (error instanceof ApiError) {
@@ -88,8 +69,8 @@ export default function LoginScreen() {
     router.push('/(auth)/signup')
   }
 
-  const hasValidationError = emailError !== null || passwordError !== null
-  const isButtonDisabled = isLoading || !email.trim() || !password.trim() || hasValidationError
+  const isButtonDisabled =
+    isLoading || !normalizeEmail(email) || !password.trim() || form.hasShownError
 
   return (
     <KeyboardAvoidingView
@@ -114,16 +95,12 @@ export default function LoginScreen() {
             <Text style={styles.label}>メールアドレス</Text>
             <TextInput
               style={[styles.input, emailError && styles.inputError]}
-              value={email}
-              onChangeText={(text) => {
-                setEmail(text)
-                if (emailError) setEmailError(null)
-              }}
-              onBlur={validateEmail}
+              {...form.fieldProps('email')}
               placeholder="例）komaneko@shogi.com"
               placeholderTextColor={palette.inkFaint}
               keyboardType="email-address"
-              textContentType="emailAddress"
+              textContentType="username"
+              autoComplete="email"
               autoCapitalize="none"
               autoCorrect={false}
               accessibilityLabel="メールアドレス入力"
@@ -138,15 +115,11 @@ export default function LoginScreen() {
             >
               <TextInput
                 style={styles.passwordInput}
-                value={password}
-                onChangeText={(text) => {
-                  setPassword(text)
-                  if (passwordError) setPasswordError(null)
-                }}
-                onBlur={validatePassword}
+                {...form.fieldProps('password')}
                 placeholder="パスワードを入力"
                 placeholderTextColor={palette.inkFaint}
-                textContentType="oneTimeCode"
+                textContentType="password"
+                autoComplete="current-password"
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoCorrect={false}
