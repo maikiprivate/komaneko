@@ -4,9 +4,11 @@ import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
 import { prisma } from './db/client.js'
 import { adminBackupRouter } from './modules/admin/backup/backup.router.js'
+import { adminDashboardRouter } from './modules/admin/dashboard/dashboard.router.js'
 import { adminFeedbackRouter } from './modules/admin/feedback/feedback.router.js'
 import { adminLessonRouter } from './modules/admin/lesson/lesson.router.js'
 import { adminSkipTestRouter } from './modules/admin/skip-test/skip-test.router.js'
+import { adminUsersRouter } from './modules/admin/users/users.router.js'
 import { authRouter } from './modules/auth/auth.router.js'
 import { dailyRouter } from './modules/daily/daily.router.js'
 import { feedbackRouter } from './modules/feedback/feedback.router.js'
@@ -121,6 +123,12 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   // 管理者用 飛び級テストAPI
   await app.register(adminSkipTestRouter, { prefix: '/api/admin/skip-test' })
+
+  // 管理者用 ユーザーAPI（見るだけ）
+  await app.register(adminUsersRouter, { prefix: '/api/admin/users' })
+
+  // 管理者用 ダッシュボードAPI
+  await app.register(adminDashboardRouter, { prefix: '/api/admin/dashboard' })
 
   return app
 }

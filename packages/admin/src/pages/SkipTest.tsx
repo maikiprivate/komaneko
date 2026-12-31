@@ -13,7 +13,7 @@ import {
   isCourseStatus,
 } from '@komaneko/shared'
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import {
   type SkipTestAttemptItem,
@@ -493,7 +493,15 @@ export function SkipTest() {
                   <td className="px-5 py-3 text-slate-500 whitespace-nowrap tabular-nums">
                     {formatFeedbackDate(item.startedAt)}
                   </td>
-                  <td className="px-3 py-3 text-slate-700 break-all">{userLabel(item.user)}</td>
+                  <td className="px-3 py-3 text-slate-700 break-all">
+                    <Link
+                      to={`/users/${item.user.id}`}
+                      className="hover:text-sky-700 hover:underline"
+                      title="このユーザーの中身を見る"
+                    >
+                      {userLabel(item.user)}
+                    </Link>
+                  </td>
                   <td className="px-3 py-3 text-slate-700">
                     <button
                       type="button"
