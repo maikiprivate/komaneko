@@ -18,6 +18,39 @@ export interface AuthenticatedUser {
 /** ミドルウェアで使用するリポジトリ */
 export interface AuthMiddlewareRepository {
   findActiveSessionByUserId(userId: string): Promise<Session | null>
+  /**
+   * 「最後に使った時刻」を now にする（staleBefore より古いか、まだないときだけ）。
+   * 省略したリポジトリでは記録しない
+   */
+  touchLastActive?(userId: string, now: Date, staleBefore: Date): Promise<void>
+}
+
+/** 「最後に使った時刻」を書く間隔（毎リクエストは書かない） */
+export const LAST_ACTIVE_INTERVAL_MS = 5 * 60 * 1000
+
+/** 書きすぎないための覚え（ユーザーID → 最後に書いた時刻）。サーバーのプロセスごと */
+const lastTouchedAt = new Map<string, number>()
+const LAST_TOUCHED_MAX_ENTRIES = 10_000
+
+/** テスト用: 覚えを消す */
+export function resetLastActiveCache(): void {
+  lastTouchedAt.clear()
+}
+
+/**
+ * 「最後に使った時刻」を記録する（失敗しても認証は止めない・待たない）
+ */
+function recordLastActive(repository: AuthMiddlewareRepository, userId: string, now: Date): void {
+  if (!repository.touchLastActive) return
+  const last = lastTouchedAt.get(userId)
+  if (last !== undefined && now.getTime() - last < LAST_ACTIVE_INTERVAL_MS) return
+  if (lastTouchedAt.size >= LAST_TOUCHED_MAX_ENTRIES) lastTouchedAt.clear()
+  lastTouchedAt.set(userId, now.getTime())
+  const staleBefore = new Date(now.getTime() - LAST_ACTIVE_INTERVAL_MS)
+  repository.touchLastActive(userId, now, staleBefore).catch(() => {
+    // 書けなかったら次のリクエストでまた試す
+    lastTouchedAt.delete(userId)
+  })
 }
 
 /**
@@ -61,6 +94,9 @@ export function createAuthMiddleware(repository: AuthMiddlewareRepository) {
       if (session.expiresAt < new Date()) {
         throw new AppError('SESSION_EXPIRED')
       }
+
+      // 7. 最後に使った時刻（管理画面の「最後に使った日」・ダッシュボード）
+      recordLastActive(repository, payload.userId, new Date())
 
       return { userId: payload.userId }
     },

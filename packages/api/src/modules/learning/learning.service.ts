@@ -216,7 +216,7 @@ export class LearningService {
  * 今日または昨日から遡って連続している日数をカウント。
  * 今日も昨日も学習していない場合は0。
  */
-function calculateCurrentStreak(completedDates: string[], today: string): number {
+export function calculateCurrentStreak(completedDates: string[], today: string): number {
   const yesterday = getYesterdayDateString(new Date(), JST_OFFSET_HOURS)
 
   // 今日も昨日も学習していない → 0
@@ -241,7 +241,7 @@ function calculateCurrentStreak(completedDates: string[], today: string): number
  *
  * 全日付をソートして最長連続を計算。
  */
-function calculateLongestStreak(allDates: string[]): number {
+export function calculateLongestStreak(allDates: string[]): number {
   if (allDates.length === 0) return 0
 
   const sortedDates = [...allDates].sort()

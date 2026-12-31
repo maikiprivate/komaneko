@@ -13,6 +13,8 @@ import { SkipTest } from './pages/SkipTest'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
+import { UserDetail } from './pages/users/UserDetail'
+import { UserList } from './pages/users/UserList'
 
 /**
  * 認証必須ルートのラッパー
@@ -109,6 +111,14 @@ export const router = createBrowserRouter([
       {
         path: 'skip-test',
         element: <SkipTest />,
+      },
+      {
+        path: 'users',
+        element: <UserList />,
+      },
+      {
+        path: 'users/:userId',
+        element: <UserDetail />,
       },
     ],
   },

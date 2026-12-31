@@ -13,14 +13,16 @@ datasource db {
 // ========== ユーザー・認証 ==========
 
 model User {
-  id           String   @id @default(uuid())
-  email        String?  @unique
-  username     String?  @unique
-  passwordHash String?  @map("password_hash")
-  isAnonymous  Boolean  @default(true) @map("is_anonymous")
-  role         String   @default("user") // "user" | "admin"
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id           String    @id @default(uuid())
+  email        String?   @unique
+  username     String?   @unique
+  passwordHash String?   @map("password_hash")
+  isAnonymous  Boolean   @default(true) @map("is_anonymous")
+  role         String    @default("user") // "user" | "admin"
+  // 最後に使った時刻（認証つきの API を呼んだとき。数分おきにしか書かない。管理画面のユーザー一覧・ダッシュボード）
+  lastActiveAt DateTime? @map("last_active_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
 
   sessions         Session[]
   hearts           Hearts?
@@ -29,6 +31,8 @@ model User {
   skipTestAttempts SkipTestAttempt[]
   lessonSkips      LessonSkipUnlock[]
 
+  @@index([createdAt])
+  @@index([lastActiveAt])
   @@map("users")
 }
 
@@ -103,6 +107,7 @@ model LearningRecord {
 
   @@index([userId, completedDate])
   @@index([userId, isCompleted])
+  @@index([contentType, completedDate]) // 管理画面のダッシュボード（今日のレッスンの完了数）
   @@map("learning_records")
 }
 

@@ -15,6 +15,8 @@ export interface AuthRepository {
   }): Promise<User>
   deleteUser(userId: string): Promise<void>
   findActiveSessionByUserId(userId: string): Promise<Session | null>
+  /** 最後に使った時刻を now にする（staleBefore より古いか、まだないときだけ） */
+  touchLastActive(userId: string, now: Date, staleBefore: Date): Promise<void>
   createSession(data: {
     userId: string
     token: string
@@ -60,6 +62,16 @@ export function createAuthRepository(prisma: PrismaClient): AuthRepository {
       return prisma.session.findFirst({
         where: { userId },
         orderBy: { createdAt: 'desc' },
+      })
+    },
+
+    async touchLastActive(userId: string, now: Date, staleBefore: Date): Promise<void> {
+      await prisma.user.updateMany({
+        where: {
+          id: userId,
+          OR: [{ lastActiveAt: null }, { lastActiveAt: { lt: staleBefore } }],
+        },
+        data: { lastActiveAt: now },
       })
     },
 
