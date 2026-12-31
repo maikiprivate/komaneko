@@ -15,7 +15,7 @@
  *   - 四間飛車: 角道を止めて守り、相手が攻めてきたら大駒をさばく。美濃囲いは片美濃から高美濃まで続けて教える。
  *     棒銀の受け方（ねらわれたマスの守りの数）を入れる。美濃の弱点は端と玉の頭
  *   - 中飛車: 先手中飛車（５筋の位を取る）。ゴキゲン中飛車は名前だけ。銀を５筋に出して中央から戦う。角交換の心得。囲いは美濃
- *   - 居飛車で振り飛車と戦う: 舟囲い＋急戦。居飛車穴熊は紹介だけ。美濃の端や、相手の飛車がいない筋を攻める。舟囲いは薄いので早く攻める
+ *   - 居飛車で振り飛車と戦う: 舟囲い＋急戦。居飛車穴熊は紹介だけ。飛車先の２筋から相手の角の頭をねらい、美濃の端も攻める。舟囲いは少ない手数で組めるので早く攻める
  * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。
  * 座学の決まり（lectureRules.ts）: 新しいことの説明の直後にクイズを2〜3問。1レッスンは5〜10ステップ。
  * 指す問題のないレッスンはハートを使わない（@komaneko/shared の lessonUsesHearts。この章では、おさらいだけ）。
@@ -228,7 +228,7 @@ const SENPO_SUMMARIES: Record<number, UnitSummary> = {
       {
         icon: 'star',
         title: 'さばく',
-        text: '来たら６五歩で角道を開け、大駒を働かせる',
+        text: '棒銀には６七銀で角の頭を守り、大駒を働かせる',
         lesson: 4,
       },
     ],
@@ -238,14 +238,19 @@ const SENPO_SUMMARIES: Record<number, UnitSummary> = {
     items: [
       { icon: 'bolt', title: '中飛車', text: '飛車をまん中の５筋へ振る', lesson: 0 },
       { icon: 'star', title: '５筋の位', text: '５五歩で位を取り、飛車と角で守る', lesson: 1 },
-      { icon: 'shield', title: '片美濃囲い', text: '玉は右へ。飛車が５八なので片美濃', lesson: 2 },
+      {
+        icon: 'shield',
+        title: '片美濃囲い',
+        text: '玉は右へ。飛車が５八なので５八に金は来ない',
+        lesson: 2,
+      },
       { icon: 'check', title: '数の攻め', text: '銀を５筋に出して、攻めの数を足す', lesson: 3 },
     ],
   },
   2: {
-    headline: '相手の飛車がいない筋を、舟囲いで早く攻める',
+    headline: '相手の角の頭を、舟囲いで早く攻める',
     items: [
-      { icon: 'check', title: 'うすい所', text: '相手の飛車がいない２筋をねらう', lesson: 0 },
+      { icon: 'check', title: 'うすい所', text: '飛車先の２筋から角の頭をねらう', lesson: 0 },
       { icon: 'shield', title: '舟囲い', text: '玉７八・金６九・金５八。早く組める', lesson: 1 },
       { icon: 'bolt', title: '攻めの数', text: '守りが多ければ、銀を出して数を足す', lesson: 2 },
       { icon: 'clock', title: '美濃の弱点', text: '端と玉の頭がうすい', lesson: 3 },
