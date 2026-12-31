@@ -23,7 +23,16 @@ import type { SequenceMove, SequenceStep } from '../../../app/mocks/lessonData'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import { encodeUsi, moveKey } from '../content-audit/engine'
-import { type Ctx, appLegal, checkProblem, movesPiece, toAppProblem } from './appCheck'
+import {
+  type Ctx,
+  appHasMate1,
+  appLegal,
+  appMate3First,
+  checkProblem,
+  movesPiece,
+  toAppProblem,
+  usiOf,
+} from './appCheck'
 import { appGetPossibleMoves, appIsDropPawnMate, appParseSfen, movesMatch } from './appLogic'
 import type { Placement } from './board'
 import { difficultyIssues, measure, moveIdea } from './difficulty'
@@ -58,6 +67,7 @@ import {
   type AppliedMateMeta,
   type EvasionMeta,
   KIFU_DOU_OPENINGS,
+  type RealMate3Meta,
   solverMates1,
 } from './patterns/outeTsumiApplied'
 import { play } from './patterns/outeTsumiPatterns'
@@ -234,8 +244,11 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
           ).toBe(true)
         } else {
           expect(l.lecture, l.lessonTitle).toHaveLength(0)
-          // 練習は 金・銀・頭金 の1手詰め（6問）に、応用2・実戦1
-          expect(l.problems.every(isMateProblem), l.lessonTitle).toBe(true)
+          // 練習は 金・銀・頭金 の1手詰め（6問）に、応用2（1手詰め）・実戦1（3手詰め）
+          expect(
+            l.problems.every((p) => isMateProblem(p) || p.patternId === 'real-mate3-castle'),
+            l.lessonTitle,
+          ).toBe(true)
           expect(l.problems, l.lessonTitle).toHaveLength(9)
         }
         expect(l.problems.length, l.lessonTitle).toBeGreaterThanOrEqual(5)
@@ -696,7 +709,77 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
         }
       }
     }
-    expect(n).toBeGreaterThanOrEqual(4 * 30)
+    expect(n).toBeGreaterThanOrEqual(4 * 20)
+  })
+
+  it('実戦の詰み: 3手詰め（1手では詰まない）。1手目はソルバーとアプリのルールで同じ1つ、相手のどの応手にも詰む', () => {
+    let n = 0
+    for (const seed of [42, 1, 2]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => x.patternId === 'real-mate3-castle')) {
+          n++
+          const label = `seed=${seed} ${l.lessonTitle} ${p.sfen}`
+          expect((p.meta as RealMate3Meta).kind, label).toBe('mate3')
+          for (const path of p.moveTree) expect(path, label).toHaveLength(3)
+          const state = appParseSfen(p.sfen)
+          // 1手では詰まない（アプリのルール・ソルバー）
+          expect(appHasMate1(state), label).toBe(false)
+          expect(solverMates1(p.sfen)?.size, label).toBe(0)
+          // 3手詰めの1手目（王手で、相手のどの応手にも1手で詰む）は、正解の1手目とぴったり同じ
+          const firsts = appLegal(state, 'sente').filter((m) => appMate3First(state, m))
+          const answer = new Set(p.moveTree.map((path) => stepMove(path[0])))
+          expect(new Set(firsts.map(usiOf)), label).toEqual(answer)
+          expect(new Set(firsts.map((m) => moveKey(encodeUsi(usiOf(m))))).size, label).toBe(1)
+          // 盤の駒が多い（実戦に近い）・両方の玉がいる
+          const board = state.board.flat().filter(Boolean)
+          expect(board.length, label).toBeGreaterThanOrEqual(18)
+          expect(board.filter((x) => x?.type === 'ou')).toHaveLength(2)
+        }
+      }
+    }
+    expect(n).toBeGreaterThanOrEqual(3 * 8)
+  })
+
+  it('応用・実戦のヒント: 考え方を言い、答えの駒（動かす駒・打つ駒の名前）と答えの升を言わない', () => {
+    const PIECE = /[金銀飛角桂香歩龍馬]/
+    for (const seed of [42, 1]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => isLeveled(x))) {
+          const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
+          expect(p.hint, label).toBeDefined()
+          const hint = p.hint as NonNullable<typeof p.hint>
+          expect(validateLessonStepContent('move', { hint }), label).toEqual([])
+          expect(hint.text, label).toMatch(/にゃ/)
+          expect(hint.text, label).not.toMatch(COORD)
+          expect(hint.text, label).not.toMatch(NOT_KOMANEKO)
+          const squares = hint.squares ?? []
+          for (const path of p.moveTree) {
+            const m = stepMove(path[0])
+            // 動かす駒（から）を光らせない
+            if (!m.includes('*')) expect(squares, `${label} ${m}`).not.toContain(m.slice(0, 2))
+            // 打つ駒の名前を言わない
+            else expect(hint.text, `${label} ${m}`).not.toMatch(PIECE)
+            // 答えの升（へ）を光らせない（棋譜の「同」は、指示文がそのマスを言っている）
+            const to = m.slice(2, 4)
+            if (p.patternId !== 'ap-kifu-dou') expect(squares, `${label} ${m}`).not.toContain(to)
+          }
+          if (p.patternId === 'ap-kifu-dou') continue
+          expect(hint.text, label).not.toMatch(PIECE)
+        }
+      }
+    }
+  })
+
+  it('応用・実戦の局面: 盤の駒が多い（詰み・かわし方は10枚以上、実戦の3手詰めは18枚以上）', () => {
+    for (const seed of [42, 1]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => isLeveled(x))) {
+          const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
+          const count = appParseSfen(p.sfen).board.flat().filter(Boolean).length
+          expect(count, label).toBeGreaterThanOrEqual(p.patternId === 'real-mate3-castle' ? 18 : 10)
+        }
+      }
+    }
   })
 
   it('応用・実戦のかわし方: 王手されていて、正解は2番目の手より歩2枚分以上よく、型の種類どおり', () => {

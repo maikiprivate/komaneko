@@ -14,24 +14,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { lessonUsesHearts } from '@komaneko/shared'
 import { type CompareProblem, compareCourse, readLessonExport } from '../../src/lib/lesson/compare'
+import { levelsFromReport } from './reportLevels'
 
 const TYPE_LABEL: Record<string, string> = { slide: '説明', quiz: 'クイズ', move: '指す問題' }
-
-/** 報告（.md）から、セクション/レッスン/ステップ番号 → 【応用】【実戦】 */
-export function levelsFromReport(md: string): Map<string, string> {
-  const out = new Map<string, string>()
-  let section = ''
-  let lesson = ''
-  for (const line of md.split('\n')) {
-    const s = /^## (.+)$/.exec(line)
-    if (s) section = s[1].trim()
-    const l = /^### (.+?)（\d+ステップ）/.exec(line)
-    if (l) lesson = l[1].trim()
-    const p = /^#### (\d+)\. .*?(【応用】|【実戦】)/.exec(line)
-    if (p) out.set(`${section}/${lesson}/${p[1]}`, p[2])
-  }
-  return out
-}
 
 function describeStep(p: CompareProblem): string {
   const type = p.type ?? 'move'

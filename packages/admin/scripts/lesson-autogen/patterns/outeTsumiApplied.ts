@@ -17,6 +17,7 @@
  * 実戦（real）は、両方の玉がある局面（相手の玉は囲いの中、自分の玉も囲いの中）。CPU の点検（engine）も通る。
  */
 
+import type { MoveHint } from '@komaneko/shared'
 import * as positionNs from '../../../../app/lib/cpu/engine/position'
 import * as solverNs from '../../../../app/lib/tsumeshogi/mateSolver'
 import { applyMove } from '../../../src/lib/shogi/moveGenerator'
@@ -38,6 +39,7 @@ import { play } from './outeTsumiPatterns'
 import { attacks, cell } from './pieceMoves'
 import { DIRS, PIECE_LABEL, add, isDrop, ray, rulePattern, sq } from './rule'
 import { withinSet } from './winningPatterns'
+import { escapeCount, hasMate1, mate3Lines, play as playOn } from './yose'
 
 const S = 'sente' as const
 const G = 'gote' as const
@@ -301,6 +303,34 @@ function senteSafe(ctx: PatternContext): boolean {
 }
 
 // =============================================================================
+// ヒント（答えの駒・升を言わず、見る場所と考え方だけ）
+// =============================================================================
+
+/** 盤の位置を SFEN のマス（"5a"）に */
+export function sfenSquare(p: Position): string {
+  return `${9 - p.col}${'abcdefghi'[p.row]}`
+}
+
+/**
+ * 詰みのヒント: 相手の玉だけを光らせて、考え方を言う。
+ * 玉のまわりのマスを光らせると、隅の玉では空いたマスが答えの升だけになることがある（答えを言ってしまう）
+ */
+function mateHint(ctx: PatternContext, text: string): MoveHint {
+  const king = findKing(ctx, G)
+  return { text, ...(king && { squares: [sfenSquare(king)] }) }
+}
+
+/** 相手の玉の逃げ道（相手の番として、玉が動けるマスの数） */
+function goteEscapes(ctx: PatternContext): number {
+  return escapeCount(ctx.state)
+}
+
+/** 盤の上の駒の数（両方の玉を含む） */
+function pieceCount(ctx: PatternContext): number {
+  return ctx.state.board.flat().filter(Boolean).length
+}
+
+// =============================================================================
 // 1手詰め
 // =============================================================================
 
@@ -352,6 +382,18 @@ interface AppliedMateSpec {
   trapLabel: string
   /** 王手の数の下限（既定 6） */
   minChecks?: number
+  /** 盤の駒の数の下限（既定 10。駒が少ないと迷わない） */
+  minPieces?: number
+  /** はじめの局面での、相手の玉の逃げ道の数の下限（既定 2。もとから逃げ道がないと詰みが見えやすい） */
+  minEscapes?: number
+  /** 詰まない「玉のとなりへの王手」の数の下限（既定 2。迷う候補） */
+  minNearTraps?: number
+  /** ヒントの文（答えの駒・升は言わない。既定は逃げ道を数える考え方） */
+  hint?: string
+  /** 答えと同じ駒の、詰まない王手が要るか（既定 true。迷う候補） */
+  samePieceTrap?: boolean
+  /** 局面を作り直す回数の上限（既定 60000） */
+  maxAttempts?: number
   /** 型ごとの追加の条件 */
   extra?(ctx: PatternContext, king: Position): string | null
   instruction(ctx: PatternContext): string
@@ -398,6 +440,22 @@ function appliedMate(spec: AppliedMateSpec): Pattern {
       if (trapsOf(ctx).length === 0) return `${spec.trapLabel}がない`
       const extra = spec.extra?.(ctx, king)
       if (extra) return extra
+      // 迷う形: 駒が多い・玉にもともと逃げ道がある・詰まない「玉のとなりへの王手」が複数・
+      // 答えと同じ駒の詰まない王手がある・駒を打つ答えなら持ち駒が2種類以上
+      if (pieceCount(ctx) < (spec.minPieces ?? 10)) return '盤の駒が少ない'
+      if (goteEscapes(ctx) < (spec.minEscapes ?? 2)) return '玉の逃げ道がもともと少ない'
+      const allTraps = checkMoves(ctx).filter((m) => !mates(ctx, m))
+      const nearTraps = new Set(allTraps.filter((m) => isAdjacent(m, king)).map(moveIdea))
+      if (nearTraps.size < (spec.minNearTraps ?? 2)) return '詰まない「玉のとなりへの王手」が少ない'
+      const answer = correct[0]
+      const samePiece = allTraps.some(
+        (m) => pieceOf(ctx, m) === pieceOf(ctx, answer) && isDrop(m) === isDrop(answer),
+      )
+      if (!samePiece && spec.samePieceTrap !== false) return '答えと同じ駒の、詰まない王手がない'
+      if (isDrop(answer)) {
+        const kinds = Object.values(ctx.state.capturedPieces.sente).filter((n) => (n ?? 0) > 0)
+        if (kinds.length < 2) return '持ち駒が1種類だけ（打てば詰む）'
+      }
       const solved = solverMates1(ctx.sfen)
       if (!solved) return 'ソルバーで読み切れない'
       const keys = new Set(correct.map((m) => moveKey(encodeUsi(m.sfen))))
@@ -427,7 +485,17 @@ function appliedMate(spec: AppliedMateSpec): Pattern {
       return `${moveText(ctx, correct[0])}と詰みにゃ！${trapText}${spec.lesson}`
     },
   })
-  return { ...withinSet(base), level: spec.level, difficulty: 3, maxAttempts: 30_000 }
+  return {
+    ...withinSet(base),
+    level: spec.level,
+    difficulty: 3,
+    maxAttempts: spec.maxAttempts ?? 60_000,
+    hint: (ctx) =>
+      mateHint(
+        ctx,
+        spec.hint ?? '玉が逃げられるマスを全部数えて、それを全部ふさげる王手をさがすにゃ。',
+      ),
+  }
 }
 
 /** 相手の玉のまわりの守りの駒（玉のとなり） */
@@ -445,6 +513,21 @@ const GUARDS: Extra = {
   count: [1, 2],
 }
 
+/** 少し離れた所の相手の駒（盤をにぎやかにする） */
+const CLUTTER_GOTE: Extra = {
+  types: ['fu', 'fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi'],
+  rows: [0, 3],
+  cols: [-4, 4],
+  count: [1, 3],
+}
+/** 少し離れた所の自分の駒 */
+const CLUTTER_SENTE: Extra = {
+  types: ['fu', 'fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi'],
+  rows: [2, 6],
+  cols: [-4, 4],
+  count: [1, 3],
+}
+
 /** 1段目か2段目の玉と、まわりの駒（持ち駒は hands から1つ選ぶ） */
 function mateSample(
   hands: CapturedPieces[],
@@ -458,6 +541,9 @@ function mateSample(
     addAround(rng, king, opts.defenders ?? DEFENDERS, G, placements)
     addAround(rng, king, opts.guards ?? GUARDS, G, placements)
     addAround(rng, king, own, S, placements)
+    // 迷わせる駒（少し離れた所の、両方の駒）
+    addAround(rng, king, CLUTTER_GOTE, G, placements)
+    addAround(rng, king, CLUTTER_SENTE, S, placements)
     return { placements, subject: king, hand: { ...rng.pick(hands) } }
   }
 }
@@ -519,6 +605,8 @@ export const apMateGin = appliedMate({
   intended: (m, ctx) => pieceOf(ctx, m) === 'gin',
   trap: (m, _ctx, k) => isHead(m, k),
   trapLabel: '詰まない「玉の頭への王手」',
+  minEscapes: 1,
+  maxAttempts: 200_000,
   instruction: MATE_INSTRUCTION,
   lesson:
     '銀は横と真後ろに動けないけれど、ななめ後ろに利くにゃ。その利きで、玉の逃げ道をふさぐにゃ。',
@@ -539,6 +627,7 @@ export const apMateBoard = appliedMate({
   intended: (m) => !isDrop(m),
   trap: (m, ctx, k) => isHead(m, k) || capturesPiece(ctx, m),
   trapLabel: '詰まない「駒を取る王手か、玉の頭への王手」',
+  hint: '駒を取る王手にすぐ決めないで、取り返されないか・玉が逃げられないかを確かめるにゃ。',
   instruction: MATE_INSTRUCTION,
   lesson:
     '駒を取る王手は気持ちいいけれど、取り返されたら終わりにゃ。王手を全部ならべて、玉の逃げ道を1つずつ確かめるにゃ。',
@@ -600,6 +689,9 @@ export const apMateUchifu = appliedMate({
   intended: (m, ctx) => !(isDrop(m) && pieceOf(ctx, m) === 'fu'),
   trap: (m, _ctx, k) => isAdjacent(m, k),
   trapLabel: '詰まない「玉のとなりへの王手」',
+  // 玉のまわりをふさいだ形なので、逃げ道はもともと少ない
+  minEscapes: 0,
+  hint: 'いちばん先に思いつく詰ませ方が、反則になっていないかを確かめるにゃ。玉のまわりで、守りの駒が利いていないマスを見るにゃ。',
   extra: (ctx, k) =>
     !ctx.state.board[k.row + 1][k.col] && isDropPawnMate(ctx.state, headOf(k), S)
       ? null
@@ -638,6 +730,8 @@ export const apMateTsukiFu = appliedMate({
       S,
       placements,
     )
+    addAround(rng, king, CLUTTER_GOTE, G, placements)
+    addAround(rng, king, { ...CLUTTER_SENTE, rows: [4, 7] }, S, placements)
     // 持ち駒は、玉の頭に打っても王手にならない駒（打てば詰む手を作らない）
     const hand = rng.pick<CapturedPieces>([
       { kei: 1, kaku: 1 },
@@ -650,74 +744,204 @@ export const apMateTsukiFu = appliedMate({
   intended: (m, ctx, k) => !isDrop(m) && pieceOf(ctx, m) === 'fu' && isHead(m, k),
   trap: () => true,
   trapLabel: '詰まない王手',
+  minEscapes: 0,
+  minNearTraps: 1,
+  samePieceTrap: false,
+  maxAttempts: 200_000,
+  hint: '持ち駒を打つ王手だけでなく、盤の上の駒を動かす王手も考えるにゃ。玉のまわりを見るにゃ。',
   instruction: () =>
     '1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。でも、反則には気をつけるにゃ。',
   lesson:
     '盤の上の歩を突いて詰ませるのは、反則ではないにゃ。反則になるのは、持ち駒の歩を打って詰ませるときだけにゃ。',
 })
 
-/** 実戦: 相手の囲い（守りの駒がいくつかはがれた）を、1手で詰ます。両方の玉がある */
-export const realMate = appliedMate({
-  id: 'real-mate-castle',
+/** 実戦の囲いの局面（両方の玉が囲いの中。相手の囲いは守りの駒がいくつかはがれた形） */
+const realMateSample = (rng: Rng): Sampled => {
+  const placements: Placement[] = []
+  const castle = rng.pick(GOTE_CASTLES)
+  const king = placeCastle(rng, castle, G, placements)
+  placeCastle(rng, rng.pick(SENTE_CASTLES), S, placements)
+  // 攻めの駒（玉の近く）
+  addAround(
+    rng,
+    king,
+    {
+      types: ['to', 'to', 'fu', 'kei', 'gin', 'kin', 'ryu', 'uma', 'kyo'],
+      rows: [1, 3],
+      cols: [-3, 3],
+      count: [2, 3],
+    },
+    S,
+    placements,
+  )
+  // 遠くからの大駒（ないこともある）
+  addAround(
+    rng,
+    king,
+    { types: ['ryu', 'hi', 'kaku', 'uma'], rows: [0, 5], cols: [-6, 6], count: [0, 1] },
+    S,
+    placements,
+  )
+  // 相手の攻めの駒（自分の玉の近く。王手にはならない所）
+  addAround(
+    rng,
+    at(5, 7),
+    { types: ['to', 'gin', 'kei', 'hi', 'kaku'], rows: [-2, 0], cols: [-3, 3], count: [1, 2] },
+    G,
+    placements,
+  )
+  const hand = rng.pick<CapturedPieces>([
+    { kin: 1 },
+    { gin: 1 },
+    { kin: 1, gin: 1 },
+    { kin: 1, kei: 1 },
+    { gin: 1, kei: 1 },
+    { hi: 1 },
+    { kaku: 1, gin: 1 },
+    { kin: 1, fu: 1 },
+  ])
+  const goteHand = rng.pick<CapturedPieces>([{}, { fu: 1 }, { fu: 2 }, { fu: 1, gin: 1 }])
+  return { placements, subject: king, hand: { ...hand }, goteHand: { ...goteHand } }
+}
+
+/** 実戦の3手詰めの形: 捨て駒（相手が1手目の駒を取る）か、追いこみ（玉が逃げた先で詰む）か */
+export type RealMate3Shape = 'sute' | 'nige' | 'aigoma'
+
+/** 実戦の3手詰めの問題の意図（テスト用） */
+export interface RealMate3Meta {
+  kind: 'mate3'
+  shape: RealMate3Shape
+}
+
+const mate3Cache = new Map<string, ReturnType<typeof mate3Lines>>()
+function linesOf(ctx: PatternContext) {
+  let lines = mate3Cache.get(ctx.sfen)
+  if (!lines) {
+    lines = mate3Lines(ctx.state)
+    mate3Cache.set(ctx.sfen, lines)
+  }
+  return lines
+}
+
+/** アプリが指す応手の形 */
+function shapeOf(ctx: PatternContext, line: ReturnType<typeof mate3Lines>[number]): RealMate3Shape {
+  if (samePos(line.pick.reply.move.to, line.first.move.to)) return 'sute'
+  const s1 = playOn(ctx.state, line.first)
+  const r = line.pick.reply.move
+  if (r.type === 'move' && s1.board[r.from.row][r.from.col]?.type === 'ou') return 'nige'
+  return 'aigoma'
+}
+
+/** ソルバーで読んだ、n 手以内に詰む手（成る・成らないを同じに見る手のかぎ）。読み切れなければ null */
+function solverMates(sfen: string, depth: number): Set<string> | null {
+  try {
+    const sv = new solver.MateSolver(
+      { ...parseAppSfen(sfen), turn: 'sente' },
+      { nodeLimit: 2_000_000 },
+    )
+    return new Set(sv.matingMoves(depth).map(moveKey))
+  } catch {
+    return null
+  }
+}
+
+const REAL_MATE3_TEXT: Record<'capture' | 'escape' | 'aigoma', string> = {
+  capture: '駒を取られたにゃ。でも、これで詰ませられるにゃ！',
+  escape: '玉が逃げたにゃ。逃げた先で詰ませるにゃ！',
+  aigoma: '間に駒を打たれたにゃ。それでも詰ませられるにゃ！',
+}
+
+/**
+ * 実戦: 相手の囲いを3手で詰ます（1手では詰まない）。1手目は捨て駒か、玉を逃げ道の少ない所へ追いこむ王手。
+ * 相手のどの応手にも詰ませ方があり（相手の最善の応手まで読む）、1手目はちょうど1つ。両方の玉がある
+ */
+export const realMate: Pattern = withinSet({
+  id: 'real-mate3-castle',
   description:
-    '【実戦】相手の囲い（美濃・矢倉・舟・穴熊。守りの駒がいくつかはがれた形）を1手で詰ます。自分の玉も囲いの中にいる',
+    '【実戦】相手の囲い（美濃・矢倉・舟・穴熊。守りの駒がいくつかはがれた形）を3手で詰ます。1手では詰まない。1手目は捨て駒か、逃げ道を先に消す王手。相手のどの応手にも詰ませ方がある',
   level: 'real',
-  sample: (rng) => {
-    const placements: Placement[] = []
-    const castle = rng.pick(GOTE_CASTLES)
-    const king = placeCastle(rng, castle, G, placements)
-    placeCastle(rng, rng.pick(SENTE_CASTLES), S, placements)
-    // 攻めの駒（玉の近く）
-    addAround(
-      rng,
-      king,
-      {
-        types: ['to', 'to', 'fu', 'kei', 'gin', 'kin', 'ryu', 'uma', 'kyo'],
-        rows: [1, 3],
-        cols: [-3, 3],
-        count: [2, 3],
-      },
-      S,
-      placements,
-    )
-    // 遠くからの大駒（ないこともある）
-    addAround(
-      rng,
-      king,
-      { types: ['ryu', 'hi', 'kaku', 'uma'], rows: [0, 5], cols: [-6, 6], count: [0, 1] },
-      S,
-      placements,
-    )
-    // 相手の攻めの駒（自分の玉の近く。王手にはならない所）
-    addAround(
-      rng,
-      at(5, 7),
-      { types: ['to', 'gin', 'kei', 'hi', 'kaku'], rows: [-2, 0], cols: [-3, 3], count: [1, 2] },
-      G,
-      placements,
-    )
-    const hand = rng.pick<CapturedPieces>([
-      { kin: 1 },
-      { gin: 1 },
-      { kin: 1, gin: 1 },
-      { kin: 1, kei: 1 },
-      { gin: 1, kei: 1 },
-      { hi: 1 },
-      { kaku: 1, gin: 1 },
-      { kin: 1, fu: 1 },
-    ])
-    const goteHand = rng.pick<CapturedPieces>([{}, { fu: 1 }, { fu: 2 }, { fu: 1, gin: 1 }])
-    return { placements, subject: king, hand: { ...hand }, goteHand: { ...goteHand } }
+  difficulty: 3,
+  maxAttempts: 60_000,
+  sample: realMateSample,
+  reject: (ctx) => {
+    if (!senteSafe(ctx)) return '自分の玉が王手されている'
+    if (pieceCount(ctx) < 18) return '盤の駒が少ない'
+    if (hasMate1(ctx.state)) return '1手で詰む'
+    if (new Set(checkMoves(ctx).map(moveIdea)).size < 6) return '王手が少ない'
+    const lines = linesOf(ctx)
+    if (lines.length === 0) return '3手で詰まない'
+    if (new Set(lines.map((l) => moveIdea(l.first))).size !== 1) return '1手目が1つに決まらない'
+    let paths = 0
+    for (const line of lines) {
+      if (line.pick.mates.length > 2) return '3手目の詰ませ方が多すぎる'
+      paths += line.pick.mates.length
+    }
+    if (paths > 4) return '詰ませ方が多すぎる'
+    // 1手目が王手しかない形は出さない（王手が6つ以上あるので、まぎれは多い）
+    const s1 = solverMates(ctx.sfen, 1)
+    const s3 = solverMates(ctx.sfen, 3)
+    if (!s1 || !s3) return 'ソルバーで読み切れない'
+    if (s1.size > 0) return 'ソルバーでは1手で詰む'
+    const firsts = new Set(lines.map((l) => moveKey(encodeUsi(l.first.sfen))))
+    if (s3.size !== firsts.size || [...s3].some((k) => !firsts.has(k))) {
+      return 'ソルバーの3手詰めの1手目と合わない'
+    }
+    return null
   },
-  intended: () => true,
-  trap: (m, ctx, k) => isHead(m, k) || capturesPiece(ctx, m) || isAdjacent(m, k),
-  trapLabel: '詰まない「玉のとなりへの王手か、駒を取る王手」',
+  solve: (ctx) => {
+    const paths: Step[][] = []
+    for (const line of linesOf(ctx)) {
+      const s1 = playOn(ctx.state, line.first)
+      const r = line.pick.reply.move
+      const kind =
+        s1.board[r.to.row][r.to.col] !== null
+          ? 'capture'
+          : r.type === 'move' && s1.board[r.from.row][r.from.col]?.type === 'ou'
+            ? 'escape'
+            : 'aigoma'
+      for (const m3 of [...line.pick.mates].sort((a, b) => a.sfen.localeCompare(b.sfen))) {
+        paths.push([
+          line.first.sfen,
+          line.pick.reply.sfen,
+          { move: m3.sfen, instruction: REAL_MATE3_TEXT[kind] },
+        ])
+      }
+    }
+    return paths
+  },
   instruction: (ctx) =>
     hasHand(ctx)
-      ? '実戦の形にゃ。1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。'
-      : '実戦の形にゃ。1手で相手の玉を詰ませるにゃ！',
-  lesson:
-    '囲いの守りがはがれた所が、玉のいちばん弱い所にゃ。王手を全部ならべて、取られない・逃げられない手を見つけるにゃ。',
+      ? '実戦の形にゃ。3手で相手の玉を詰ませるにゃ！王手 → 相手の応手 → 詰み、の順にゃ。持ち駒も使えるにゃ。'
+      : '実戦の形にゃ。3手で相手の玉を詰ませるにゃ！王手 → 相手の応手 → 詰み、の順にゃ。',
+  explanation: (ctx) => {
+    const line = linesOf(ctx)[0]
+    const s2 = playOn(playOn(ctx.state, line.first), line.pick.reply, 'gote')
+    const m3 = line.pick.mates[0]
+    const first = moveText(ctx, line.first)
+    const last = moveText({ ...ctx, state: s2 }, m3)
+    const shape = shapeOf(ctx, line)
+    if (shape === 'sute') {
+      return `最初に${first}のが、駒を捨てる手にゃ。取らせると玉の逃げ道がなくなって、${last}と詰みにゃ。1手で詰まないときは、駒を捨てて玉を呼びこむ手を考えるにゃ。`
+    }
+    if (shape === 'nige') {
+      return `最初に${first}と王手して、玉を逃げ道の少ない所へ追いこむにゃ。逃げたら${last}と詰みにゃ。逃げ道を先に消す王手を考えるにゃ。`
+    }
+    return `最初に${first}と王手するにゃ。間に駒を打たれても、${last}と詰みにゃ。相手の応手を全部読むにゃ。`
+  },
+  hint: (ctx) =>
+    mateHint(
+      ctx,
+      '1手では詰まないにゃ。1手目は、玉の逃げ道を先にふさぐ手か、駒を捨てて玉を呼びこむ手を考えるにゃ。',
+    ),
+  meta: (ctx): RealMate3Meta => ({ kind: 'mate3', shape: shapeOf(ctx, linesOf(ctx)[0]) }),
+  marks: (ctx) => {
+    const lines = linesOf(ctx)
+    return {
+      from: lines.flatMap((l) => (l.first.move.type === 'move' ? [l.first.move.from] : [])),
+      to: lines.map((l) => l.first.move.to),
+      targets: [],
+    }
+  },
 })
 
 // =============================================================================
@@ -867,13 +1091,14 @@ function evasion(spec: EvasionSpec): Pattern {
     description: spec.description,
     level: spec.level,
     difficulty: 3,
-    maxAttempts: 30_000,
+    maxAttempts: 300_000,
     // 守りの問題の確かめに、「同じだけよいかわし方がほかにない」（深さ5の読み）を足す
     soundness: ['loss', 'mated', 'coop', 'better', 'mate', 'engine', 'equal'],
     sample: spec.sample,
     reject: (ctx) => {
       if (!isCheck(ctx.state.board, S)) return '王手されていない'
       if (new Set(ctx.legal.map(moveIdea)).size < 12) return '候補の手が12より少ない'
+      if (pieceCount(ctx) < 10) return '盤の駒が少ない'
       if (!ctx.legal.some((m) => capturesPiece(ctx, m) || givesCheck(ctx, m))) {
         return 'まぎれの手（取る手・王手）がない'
       }
@@ -895,6 +1120,10 @@ function evasion(spec: EvasionSpec): Pattern {
     },
     solve: (ctx) => evasionAnswer(ctx).correct.map((m) => [m.sfen] as Step[]),
     instruction: () => spec.instruction,
+    // ヒント: 考え方だけ言う。盤は光らせない（玉を光らせると「逃げる」、王手している駒を光らせると「取る」の答えを言ってしまう）
+    hint: () => ({
+      text: '逃げる・取る・合駒を全部ならべて、そのあと相手にどの駒を取られるかまで読むにゃ。',
+    }),
     explanation: (ctx, _p, moveTree) => {
       const first = new Set(moveTree.map((seq) => seq[0] as string))
       const correct = ctx.legal.filter((m) => first.has(m.sfen))
@@ -1003,14 +1232,23 @@ function evasionSample(near: number, helpCapture = false) {
         )
       }
     }
+    // 玉の近くの相手の駒は少しだけ（多いと、どうかわしても負けの局面になる）。盤の駒の数は、
+    // 相手の陣の守りの駒でふやす（やねうら王で確かめると、攻めの駒が多い局面は「もう負け」が多かった）
+    addAround(
+      rng,
+      king,
+      { types: ['kin', 'gin', 'kei', 'fu', 'to'], rows: [-3, 1], cols: [-3, 3], count: [1, 2] },
+      G,
+      placements,
+    )
     addAround(
       rng,
       king,
       {
-        types: ['kin', 'gin', 'kei', 'fu', 'kaku', 'hi', 'to'],
-        rows: [-4, 1],
-        cols: [-3, 3],
-        count: [1, 3],
+        types: ['fu', 'fu', 'kyo', 'kei', 'gin', 'kin'],
+        rows: [-8, -5],
+        cols: [-4, 4],
+        count: [2, 3],
       },
       G,
       placements,
@@ -1019,10 +1257,10 @@ function evasionSample(near: number, helpCapture = false) {
       rng,
       king,
       {
-        types: ['kin', 'gin', 'fu', 'kei', 'kaku', 'hi'],
+        types: ['kin', 'gin', 'fu', 'kei', 'kaku', 'hi', 'fu', 'kyo'],
         rows: [-3, 1],
-        cols: [-3, 3],
-        count: [1, 3],
+        cols: [-4, 4],
+        count: [2, 4],
       },
       S,
       placements,
@@ -1105,7 +1343,7 @@ export const realEvade = evasion({
     addAround(
       rng,
       king,
-      { types: ['to', 'gin', 'kei', 'kaku', 'hi'], rows: [-3, 0], cols: [-3, 3], count: [1, 2] },
+      { types: ['to', 'gin', 'kei'], rows: [-3, 0], cols: [-3, 3], count: [0, 1] },
       G,
       placements,
     )
@@ -1194,7 +1432,16 @@ export const apKifuDou = rulePattern<{ opening: number; piece: number }>({
 })
 
 /** 棋譜の「同」の型（段階つき） */
-export const kifuDou: Pattern = { ...apKifuDou, level: 'applied', difficulty: 3 }
+export const kifuDou: Pattern = {
+  ...apKifuDou,
+  level: 'applied',
+  difficulty: 3,
+  // ヒント: 直前に相手が動いたマスだけ光らせる（どの駒で取るかは言わない）
+  hint: () => ({
+    text: '「同」は、直前に相手が動いたマスで取る手にゃ。そのマスに利いている自分の駒を全部さがすにゃ。',
+    squares: ['8h'],
+  }),
+}
 
 /** テスト用: 棋譜の「同」の局面 */
 export const KIFU_DOU_OPENINGS = KIFU_DOU

@@ -11,7 +11,13 @@
  * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
  */
 
-import type { MoveTreeStep, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+import type {
+  MoveHint,
+  MoveStepContent,
+  MoveTreeStep,
+  QuizStepContent,
+  SlideStepContent,
+} from '@komaneko/shared'
 import { applyMove } from '../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../src/lib/shogi/rules'
 import type {
@@ -105,6 +111,11 @@ export interface Pattern {
   solve(ctx: PatternContext, params: Record<string, unknown>): Step[][]
   instruction(ctx: PatternContext, params: Record<string, unknown>): string
   explanation(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): string
+  /**
+   * ヒント（応用・実戦の型で書く）。答えの駒・升は言わず、見る場所と考え方だけ。
+   * 書くと、アプリはヒントのボタンで答えの駒を光らせず、これを出す（lessonFullExport の content.hint）
+   */
+  hint?(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): MoveHint
   /** 局面を作り直す回数の上限（省略時 3000。条件のきびしい応用・実戦の型で増やす） */
   maxAttempts?: number
   /** 盤面図で色を付けるマス（省略時は正解手の移動元・移動先から作る） */
@@ -176,6 +187,8 @@ export interface GeneratedProblem {
   moveTree: Step[][]
   instruction: string
   explanation: string
+  /** ヒント（Pattern.hint。応用・実戦） */
+  hint?: MoveHint
   /** 難しさ（レポート・viewer 用） */
   difficulty?: Difficulty
   /** 段階（applied・real のときだけ。レポートの【応用】【実戦】） */
@@ -407,6 +420,7 @@ function generateProblemWith(
       moveTree,
       instruction: pattern.instruction(ctx, params),
       explanation: pattern.explanation(ctx, params, moveTree),
+      ...(pattern.hint && { hint: pattern.hint(ctx, params, moveTree) }),
       difficulty: pattern.difficulty,
       ...(isLeveled(pattern) && { level: pattern.level }),
       meta: pattern.meta?.(ctx, params),
@@ -471,7 +485,8 @@ export interface LessonFullExport {
           explanation: string
           /** 説明・クイズのときだけ書く（指す問題は省略 = move） */
           type?: 'slide' | 'quiz'
-          content?: SlideStepContent | QuizStepContent
+          /** 説明・クイズの中身。指す問題はヒント（応用・実戦）だけ */
+          content?: SlideStepContent | QuizStepContent | MoveStepContent
         }[]
       }[]
     }[]
@@ -733,6 +748,7 @@ export function generateCourse(
             moveTree: p.moveTree,
             instruction: p.instruction,
             explanation: p.explanation,
+            ...(p.hint && { content: { hint: p.hint } }),
           }
         }),
       }

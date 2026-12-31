@@ -16,7 +16,7 @@
  * - 応用・実戦の問題（patterns/outeTsumiApplied.ts。Pattern.level が applied / real）を足す。いままでの問題（基本）は変えない
  *   （応用・実戦はコースの乱数を進めない。generator.ts の generateCourse）
  * - 解説レッスン（まとめを除く。10ステップ未満）の最後の指す問題のあとに、応用を1問
- * - 練習ユニットのレッスンは 6問 → 9問（応用2・実戦1を足す）
+ * - 練習ユニットのレッスンは 6問 → 9問（応用2・実戦1を足す。実戦は囲いの3手詰め）
  * - 新しいユニット「応用練習とまとめテスト」: 応用練習3つ（要点スライド1枚＋盤の問題8問。応用5・実戦3）と、
  *   章末テスト「第2章のまとめテスト」（盤の問題10問。応用6・実戦4。ハートを使う）
  * - おさらい（ハートを使わない）を、解説ユニットに入れる（review.ts の withReviewLessons）。
@@ -321,15 +321,19 @@ export const outeTsumiBaseCourse: CourseSpec = balanceAnswers({
           apMateGin,
           apMateBoard,
         ]),
-        lesson('練習（応用）: 1手詰めのまとめ', [
-          appliedIntro('1手詰めのまとめ', '王手を全部ならべて、1つずつ確かめる', [
+        lesson('練習（応用）: 詰みのまとめ', [
+          appliedIntro('詰みのまとめ', '王手を全部ならべて、1つずつ確かめる', [
             {
               icon: 'check',
-              title: '取られない？',
-              text: '王手した駒を、玉や守りの駒が取れないか',
+              title: '取られない？逃げられない？',
+              text: '王手した駒を取られないか、玉の逃げ道が全部ふさがっているか',
             },
-            { icon: 'bolt', title: '逃げられない？', text: '玉の逃げ道が全部ふさがっているか' },
             { icon: 'shield', title: '反則でない？', text: '打ち歩詰めにならないか' },
+            {
+              icon: 'bolt',
+              title: '1手で詰まないときは',
+              text: '駒を捨てる・逃げ道を先に消す王手で、3手で詰ませる',
+            },
           ]),
           apMateAtamaKin,
           realMate,
