@@ -22,6 +22,19 @@ import { calculateHearts, DEFAULT_MAX_HEARTS, type HeartsCalculation } from './h
  */
 let globalCachedData: HeartsResponse | null = null
 
+/** キャッシュの世代。ログイン・ログアウトなどで上がる（画面に残った前の人のハートを使わない） */
+let cacheGeneration = 0
+
+/**
+ * ハートのキャッシュを捨てる（ログイン・新規登録・ゲストで始める・ログアウト・アカウント削除のとき）
+ *
+ * 捨てないと、前の人（前のトークン）のハートが残って出る。次に画面が開いたとき API から読み直す
+ */
+export function clearHeartsCache(): void {
+  globalCachedData = null
+  cacheGeneration++
+}
+
 /** フックの戻り値 */
 export interface UseHeartsResult {
   hearts: HeartsCalculation | null
@@ -45,6 +58,9 @@ export function useHearts(): UseHeartsResult {
 
   // APIレスポンスをキャッシュ（再計算用）
   const cachedDataRef = useRef<HeartsResponse | null>(null)
+
+  // このフックが読んだときのキャッシュの世代
+  const generationRef = useRef(cacheGeneration)
 
   // 画面がフォーカスされているかどうか
   const isFocusedRef = useRef(false)
@@ -105,7 +121,11 @@ export function useHearts(): UseHeartsResult {
       if (!cachedDataRef.current) {
         setIsLoading(true)
       }
+      const generation = cacheGeneration
       const data = await getHearts()
+      // 読んでいるあいだにログインし直した（前のトークンの答え）なら使わない
+      if (generation !== cacheGeneration) return
+      generationRef.current = generation
       // グローバルキャッシュとローカルキャッシュ両方に保存
       globalCachedData = data
       cachedDataRef.current = data
@@ -175,6 +195,18 @@ export function useHearts(): UseHeartsResult {
   useFocusEffect(
     useCallback(() => {
       isFocusedRef.current = true
+
+      // ログインし直したあとは、この画面に残ったハートも捨てて読み直す
+      if (generationRef.current !== cacheGeneration) {
+        generationRef.current = cacheGeneration
+        cachedDataRef.current = null
+        setHearts(null)
+        fetchHearts()
+        return () => {
+          isFocusedRef.current = false
+          clearMinuteTimer()
+        }
+      }
 
       // グローバルキャッシュがあれば常に最新データで再計算（他画面での消費を反映）
       if (globalCachedData) {

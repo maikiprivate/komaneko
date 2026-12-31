@@ -24,6 +24,7 @@ import {
   upgradeGuestApi,
 } from '../api/auth'
 import { clearDailyCache } from '../daily/dailyCache'
+import { clearHeartsCache } from '../hearts/useHearts'
 import { markExperienceQuestionPending } from '../skipTest/experience'
 import { clearLocalData } from '../storage/localData'
 import { resetStreakData } from '../streak/streakStorage'
@@ -143,6 +144,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     // トークンを保存（前の人の今日の1問の結果と連続記録を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
     clearDailyCache()
+    clearHeartsCache()
     await resetStreakData()
 
     // 認証状態を更新
@@ -167,6 +169,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     // トークンを保存（前の人の今日の1問の結果と連続記録を出さないよう、キャッシュも消す）
     await saveToken(result.accessToken)
     clearDailyCache()
+    clearHeartsCache()
     await resetStreakData()
     // 最初に「将棋はどのくらい知ってる？」を聞く（(tabs)/_layout が開く）
     await markExperienceQuestionPending()
@@ -185,6 +188,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await clearLocalData()
     await saveToken(result.accessToken)
     clearDailyCache()
+    clearHeartsCache()
     await resetStreakData()
     // 最初に「将棋はどのくらい知ってる？」を聞く（(tabs)/_layout が開く）
     await markExperienceQuestionPending()
@@ -204,6 +208,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     // トークンと認証状態をクリア（今日の1問と連続記録のキャッシュも消す）
     clearDailyCache()
+    clearHeartsCache()
     await resetStreakData()
     await clearToken()
     await clearAuthState()
@@ -218,6 +223,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await clearAuthState()
     await clearLocalData()
     clearDailyCache()
+    clearHeartsCache()
     setAuthStateLocal({ isAuthenticated: false })
   }
 
