@@ -14,7 +14,7 @@ import { BookIcon, CloseIcon, HeartIcon, ReviewIcon } from '@/components/icons/A
 import { SegmentedProgress, Text } from '@/components/ui'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Alert, StyleSheet, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { ExplanationOverlay } from '@/components/ExplanationOverlay'
@@ -36,6 +36,12 @@ import { getDialogueMessage } from '@/lib/dialogue'
 import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { convertApiProblemToSequenceProblem } from '@/lib/lesson/convertProblem'
+import {
+  LESSON_GONE_MESSAGE,
+  LESSON_GONE_TITLE,
+  isLessonGoneError,
+  lessonListPath,
+} from '@/lib/lesson/lessonGone'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Perspective } from '@/lib/shogi/types'
 import { getTodayDateString, saveStreakFromApi } from '@/lib/streak/streakStorage'
@@ -96,7 +102,22 @@ export default function LessonPlayScreen() {
   const [lessonData, setLessonData] = useState<LessonData | null>(null)
   const [isLoadingLesson, setIsLoadingLesson] = useState(true)
   const [lessonError, setLessonError] = useState<string | null>(null)
+  // レッスンがなくなった（開くとき・記録のときに 404）。止まって見せずに案内して一覧に戻す
+  const [lessonGone, setLessonGone] = useState(false)
   const cancelledRef = useRef(false)
+
+  /** 駒塾の一覧に戻る */
+  const goToLessonList = useCallback(() => {
+    router.replace(lessonListPath(courseId) as never)
+  }, [router, courseId])
+
+  /** 「このレッスンはなくなりました」を出す（OK で一覧へ） */
+  const showLessonGone = useCallback(() => {
+    setLessonGone(true)
+    Alert.alert(LESSON_GONE_TITLE, LESSON_GONE_MESSAGE, [
+      { text: '一覧にもどる', onPress: goToLessonList },
+    ])
+  }, [goToLessonList])
 
   // 初回チェック済みフラグ
   const hasCheckedRef = useRef(false)
@@ -119,7 +140,12 @@ export default function LessonPlayScreen() {
         setLessonData(data)
       })
       .catch((err) => {
-        if (!cancelledRef.current) setLessonError(err.message || 'データの取得に失敗しました')
+        if (cancelledRef.current) return
+        if (isLessonGoneError(err)) {
+          showLessonGone()
+          return
+        }
+        setLessonError(err.message || 'データの取得に失敗しました')
       })
       .finally(() => {
         if (!cancelledRef.current) setIsLoadingLesson(false)
@@ -128,7 +154,7 @@ export default function LessonPlayScreen() {
     return () => {
       cancelledRef.current = true
     }
-  }, [lessonId])
+  }, [lessonId, showLessonGone])
 
   // APIデータをuseLessonGameが期待する形式に変換（メモ化）
   // 復習モードの場合は復習対象の問題のみにフィルタリング
@@ -255,11 +281,16 @@ export default function LessonPlayScreen() {
 
         return true
       } catch (err) {
+        // 遊んでいるあいだにレッスンが消された（管理画面・取り込み直し）。想定内なのでエラーにしない
+        if (isLessonGoneError(err)) {
+          showLessonGone()
+          return false
+        }
         console.error('Failed to record lesson completion:', err)
         return false
       }
     },
-    [lessonId, courseId, isReviewMode, updateFromConsumeResponse],
+    [lessonId, courseId, isReviewMode, updateFromConsumeResponse, showLessonGone],
   )
 
   /**
@@ -277,6 +308,28 @@ export default function LessonPlayScreen() {
     return (
       <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
         <Text style={[styles.loadingText, { color: colors.text.secondary }]}>読み込み中...</Text>
+      </View>
+    )
+  }
+
+  // レッスンがなくなった（開くとき・遊んでいる最中に消された）
+  if (lessonGone) {
+    return (
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
+        <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+          <TouchableOpacity style={styles.closeButton} onPress={goToLessonList}>
+            <CloseIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={styles.errorContainer} testID="lesson-gone">
+          <Text style={[styles.goneTitle, { color: colors.text.primary }]}>{LESSON_GONE_TITLE}</Text>
+          <Text style={[styles.goneMessage, { color: colors.text.secondary }]}>
+            {LESSON_GONE_MESSAGE}
+          </Text>
+          <TouchableOpacity style={styles.goneButton} onPress={goToLessonList}>
+            <Text style={styles.goneButtonText}>レッスンの一覧にもどる</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     )
   }
@@ -567,6 +620,28 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
+  },
+  goneTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    marginBottom: 8,
+  },
+  goneMessage: {
+    fontSize: 14,
+    textAlign: 'center',
+    paddingHorizontal: 32,
+    marginBottom: 24,
+  },
+  goneButton: {
+    backgroundColor: Colors.palette.orange,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 999,
+  },
+  goneButtonText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '700',
   },
   centerContent: {
     justifyContent: 'center',

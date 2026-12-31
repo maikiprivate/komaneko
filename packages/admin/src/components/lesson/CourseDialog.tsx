@@ -129,6 +129,13 @@ export function CourseDialog({ initialValues, onSubmit, onCancel }: CourseDialog
                   <span className="text-sm text-slate-600">アーカイブ</span>
                 </label>
               </div>
+              <p className="mt-2 text-xs text-slate-500" data-testid="course-status-help">
+                {status === 'published'
+                  ? 'アプリに出します。'
+                  : status === 'draft'
+                    ? '作りかけ。アプリに出しません。'
+                    : 'もう使わないコース。アプリに出さず、飛び級の対象にもしません。学習記録は残ります。'}
+              </p>
             </div>
           </div>
           <div className="px-6 py-4 bg-slate-50 rounded-b-xl flex justify-end gap-3">

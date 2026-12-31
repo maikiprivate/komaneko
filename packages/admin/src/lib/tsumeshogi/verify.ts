@@ -161,6 +161,13 @@ function checkPosition(state: BoardState): VerifyIssue[] {
       message: 'はじめの局面で、もう玉方に王手がかかっています（攻め方の手番で王手はありえません）',
     })
   }
+  if (attackerKings === 1 && isCheck(state.board, attacker)) {
+    issues.push({
+      level: 'error',
+      message:
+        'はじめの局面で、攻め方の玉に王手がかかっています（詰将棋としてありえない形です。攻め方の玉を動かすか、王手している駒を除いてください）',
+    })
+  }
   return issues
 }
 

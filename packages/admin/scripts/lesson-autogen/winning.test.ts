@@ -30,6 +30,7 @@ import {
 import { winningCourse } from './patterns/winning'
 import { overSet } from './patterns/winningPatterns'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -84,7 +85,7 @@ describe('応用コース「勝ち方の基本」の自動生成', () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'winning-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    expect(withStableKeys(generated(42).data)).toEqual(committed)
   })
 
   it(`コースの構成: order 2、6レッスン・${TOTAL}問`, () => {

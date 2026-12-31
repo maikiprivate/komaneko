@@ -26,6 +26,7 @@ import { EditorPanel, PromotionDialog } from '../../components/lesson'
 import { ShogiBoardWithStands } from '../../components/shogi/ShogiBoardWithStands'
 import { dropToSfenMove, positionToSfenMove } from '../../lib/lesson/moveTreeUtils'
 import type { EditorMode } from '../../lib/lesson/types'
+import { confirmDanger } from '../../lib/safety/confirmDanger'
 import {
   canPromote,
   getDropPositions,
@@ -364,7 +365,8 @@ export function TsumeshogiEdit() {
 
   const handleDelete = async () => {
     if (!original) return
-    if (!confirm(`${original.moveCount}手詰 第${original.problemNumber}問を削除しますか？`)) return
+    const label = `${original.moveCount}手詰 第${original.problemNumber}問`
+    if (!confirmDanger(`${label}を削除しますか？（もとに戻せません）`, `${label}を削除`)) return
     try {
       await deleteTsumeshogi(original.id)
       navigate(`/tsumeshogi?moveCount=${original.moveCount}`)

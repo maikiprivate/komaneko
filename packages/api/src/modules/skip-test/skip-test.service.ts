@@ -12,6 +12,7 @@
  */
 
 import {
+  isCourseVisibleToUsers,
   SKIP_TEST_HEART_COST,
   SKIP_TEST_PASS_COUNT,
   SKIP_TEST_QUESTION_COUNT,
@@ -133,8 +134,46 @@ export type SkipTestAnswerResult =
 export interface SkipTestImportResult {
   courseTitle: string
   courseId: string | null
+  /** 入れた問題の数（dry run のときは、入る数） */
   imported: number
   error: string | null
+  /** いまの問題とのちがい（章が見つからないときは null） */
+  diff: SkipTestImportDiff | null
+}
+
+/** 飛び級の問題の取り込みの差分（章ごとに全部入れ替える。局面 sfen でくらべる） */
+export interface SkipTestImportDiff {
+  /** いまの問題の数 */
+  before: number
+  /** 取り込んだあとの問題の数 */
+  after: number
+  /** 新しく足される問題の数 */
+  added: number
+  /** 消える問題の数 */
+  removed: number
+  /** 同じ局面で残る問題の数（中身は入れ替わる） */
+  kept: number
+  /** 受験中の数（出題が変わる） */
+  inProgressAttempts: number
+}
+
+/** いまの局面と取り込む局面から差分を出す */
+export function diffSkipTestProblems(
+  currentSfens: string[],
+  incomingSfens: string[],
+  inProgressAttempts: number,
+): SkipTestImportDiff {
+  const current = new Set(currentSfens)
+  const incoming = new Set(incomingSfens)
+  const kept = [...incoming].filter((s) => current.has(s)).length
+  return {
+    before: current.size,
+    after: incoming.size,
+    added: incoming.size - kept,
+    removed: current.size - kept,
+    kept,
+    inProgressAttempts,
+  }
 }
 
 function isUniqueViolation(error: unknown): boolean {
@@ -206,7 +245,8 @@ export class SkipTestService {
 
   private async findTestCourse(courseId: string): Promise<SkipTestCourse> {
     const course = await this.repository.findCourse(courseId)
-    if (!course || course.status !== 'published' || !course.skipTestEnabled) {
+    // 下書き・アーカイブの章は、対象にしていても受けられない
+    if (!course || !isCourseVisibleToUsers(course.status) || !course.skipTestEnabled) {
       throw new AppError('SKIP_TEST_NOT_AVAILABLE')
     }
     return course
@@ -422,7 +462,14 @@ export class SkipTestService {
   /**
    * 問題を取り込む（章ごとに入れ替える）。章はコースの名前で探す（同じ名前が2つ以上あれば取り込まない）
    */
-  async importProblems(data: SkipTestExport): Promise<SkipTestImportResult[]> {
+  /**
+   * 問題を取り込む（章を名前で探し、章ごとに全部入れ替える）
+   * dryRun のときは書き込まず、入る数と差分だけを返す
+   */
+  async importProblems(
+    data: SkipTestExport,
+    { dryRun = false }: { dryRun?: boolean } = {},
+  ): Promise<SkipTestImportResult[]> {
     const results: SkipTestImportResult[] = []
     for (const item of data.items) {
       const courses = await this.repository.findCoursesByTitle(item.courseTitle)
@@ -435,23 +482,35 @@ export class SkipTestService {
             courses.length === 0
               ? 'この名前の章（コース）がありません'
               : 'この名前の章（コース）が2つ以上あります',
+          diff: null,
         })
         continue
       }
       const course = courses[0] as SkipTestCourse
-      const imported = await this.repository.replaceProblems(
-        course.id,
-        item.problems.map((p) => ({
-          order: p.order,
-          sfen: p.sfen,
-          playerTurn: p.playerTurn,
-          moveTree: p.moveTree as unknown as Prisma.InputJsonValue,
-          instruction: p.instruction,
-          patternId: p.patternId,
-          difficulty: p.difficulty,
-        })),
+      const [currentSfens, inProgressAttempts] = await Promise.all([
+        this.repository.findProblemSfens(course.id),
+        this.repository.countInProgressAttempts(course.id),
+      ])
+      const diff = diffSkipTestProblems(
+        currentSfens,
+        item.problems.map((p) => p.sfen),
+        inProgressAttempts,
       )
-      results.push({ courseTitle: item.courseTitle, courseId: course.id, imported, error: null })
+      const imported = dryRun
+        ? diff.after
+        : await this.repository.replaceProblems(
+            course.id,
+            item.problems.map((p) => ({
+              order: p.order,
+              sfen: p.sfen,
+              playerTurn: p.playerTurn,
+              moveTree: p.moveTree as unknown as Prisma.InputJsonValue,
+              instruction: p.instruction,
+              patternId: p.patternId,
+              difficulty: p.difficulty,
+            })),
+          )
+      results.push({ courseTitle: item.courseTitle, courseId: course.id, imported, error: null, diff })
     }
     return results
   }

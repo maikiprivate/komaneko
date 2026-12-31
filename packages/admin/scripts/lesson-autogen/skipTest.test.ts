@@ -43,6 +43,7 @@ import {
   skipTestSources,
   toSkipTestExport,
 } from './skipTest'
+import { withSoundness } from './soundness'
 import { validateSkipTestExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -122,9 +123,11 @@ describe('飛び級テストの問題（第1〜3章）', () => {
     for (const spec of SKIP_TEST_SPECS) expect(spec.course.courseTitle).toBe(spec.courseTitle)
   })
 
-  it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', () => {
+  it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', { timeout: 600_000 }, () => {
     const file = readFileSync(join(__dirname, 'output', 'skip-test.json'), 'utf8')
-    expect(JSON.parse(file)).toEqual(toSkipTestExport(pools(42), EXPORTED_AT))
+    // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
+    const sound = withSoundness(() => buildSkipTestPools(42))
+    expect(JSON.parse(file)).toEqual(toSkipTestExport(sound, EXPORTED_AT))
   })
 
   it('同じシードなら同じ結果、違うシードなら違う結果になる', () => {

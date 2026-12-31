@@ -19,6 +19,7 @@ describe('AuthService', () => {
       findUserByUsername: vi.fn(),
       findUserById: vi.fn(),
       findActiveSessionByUserId: vi.fn(),
+      touchLastActive: vi.fn(),
       createUser: vi.fn(),
       deleteUser: vi.fn(),
       createSession: vi.fn(),
@@ -43,6 +44,7 @@ describe('AuthService', () => {
         passwordHash: 'hashed-password',
         isAnonymous: false,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -77,6 +79,7 @@ describe('AuthService', () => {
         passwordHash: 'hash',
         isAnonymous: false,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       })
@@ -97,6 +100,7 @@ describe('AuthService', () => {
         passwordHash: 'hash',
         isAnonymous: false,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       })
@@ -125,6 +129,7 @@ describe('AuthService', () => {
         passwordHash: hashedPassword,
         isAnonymous: false,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -166,6 +171,7 @@ describe('AuthService', () => {
         passwordHash: '$2a$12$differenthash',
         isAnonymous: false,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -186,6 +192,7 @@ describe('AuthService', () => {
         passwordHash: null,
         isAnonymous: true,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -261,6 +268,7 @@ describe('AuthService', () => {
         passwordHash: 'hashed-password',
         isAnonymous: false,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -295,6 +303,7 @@ describe('AuthService', () => {
         passwordHash: null,
         isAnonymous: true,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }
@@ -315,6 +324,7 @@ describe('AuthService', () => {
         passwordHash: null,
         isAnonymous: true,
         role: 'user',
+        lastActiveAt: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       }

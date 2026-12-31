@@ -11,6 +11,8 @@
  *    - 本手順の攻め方の手が、最後の1手を除いてすべて1通り（初手の別解なし）
  *    - アプリの詰将棋画面と同じ進め方（玉方はアプリの応手）で、ちょうどその手数で詰む
  *      （アプリの玉方が弱くて早く詰んでしまう問題は外す）
+ *    - はじめの局面で、攻め方の玉に王手がかかっていない（実戦の終盤から取った局面には、攻め方の玉が
+ *      王手されたままのものがある。詰将棋としてはありえない形）
  *    - 詰将棋のルールどおり（無駄合を数えない。ruleSolver.ts）でも、ちょうどその手数で詰み、
  *      途中の攻め方の手が1通り（無駄合のせいで短くなる問題・無駄合を除くと余詰がある問題は外す）
  * 4. 「簡単さの目安」（difficultyScore）の小さい順に並べ、先頭から --count 問を取る
@@ -25,7 +27,7 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 
 import { type Analysis, type LineMove, type Metrics, analyzeLine, toSenteToMove } from './analyze'
-import { appParseSfen } from './appBridge'
+import { appIsCheck, appParseSfen } from './appBridge'
 import { analyzeRule } from './ruleSolver'
 import { DEFAULT_SOURCE_DIR, createRng, loadLines, sampleIndices, sourceFile } from './source'
 
@@ -119,9 +121,20 @@ export function withRuleCheck(a: Analysis, nodeLimit: number): Analysis {
   }
 }
 
+/** はじめの局面で、攻め方（先手）の玉に王手がかかっているか */
+export function attackerInCheck(sfen: string): boolean {
+  try {
+    return appIsCheck(appParseSfen(sfen).board, 'sente')
+  } catch {
+    // 読めない SFEN（テストの仮の値など）は、王手なしとして扱う
+    return false
+  }
+}
+
 /** 調べた結果が、問題として合格か */
 export function isAcceptable(a: Analysis, criteria: SelectCriteria): boolean {
   if (!a.ok || !a.metrics || !a.appLine || !a.bookLine) return false
+  if (attackerInCheck(a.sfen)) return false
   if (a.ruleIssues && a.ruleIssues.length > 0) return false
   if (a.mateLength !== a.moveCount) return false
   if (a.appLine.length !== a.moveCount) return false

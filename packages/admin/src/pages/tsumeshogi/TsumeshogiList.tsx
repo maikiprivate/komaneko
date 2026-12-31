@@ -9,7 +9,13 @@
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
-import { downloadBackupFile, exportTsumeshogi, importTsumeshogiFromUpload } from '../../api/backup'
+import {
+  type DuplicateAction,
+  type TsumeshogiImportResult,
+  downloadBackupFile,
+  exportTsumeshogi,
+  importTsumeshogiFromUpload,
+} from '../../api/backup'
 import { ApiClientError } from '../../api/client'
 import {
   type ApiTsumeshogi,
@@ -20,7 +26,11 @@ import {
   updateTsumeshogi,
 } from '../../api/tsumeshogi'
 import { OrderButtons, StatusBadge } from '../../components/common'
+import { ImportDiffPanel } from '../../components/common/ImportDiffPanel'
 import { PreviewBoard } from '../../components/lesson/overview/PreviewBoard'
+import { isProductionApi } from '../../lib/safety/apiEnv'
+import { confirmDanger, confirmProduction } from '../../lib/safety/confirmDanger'
+import { type DiffGroup, isEmptyDiff, tsumeshogiDiffGroups } from '../../lib/safety/importDiff'
 import { parseSfen } from '../../lib/shogi/sfen'
 import {
   type VerifySummary,
@@ -43,6 +53,15 @@ const GRADE_STYLES: Record<VerifySummary['grade'], string> = {
   ok: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   warning: 'bg-amber-50 text-amber-700 border-amber-200',
   error: 'bg-red-50 text-red-700 border-red-200',
+}
+
+/** 試しに取り込んだ結果（まだ書き込んでいない） */
+interface ImportPreview {
+  data: unknown
+  filename: string
+  duplicateAction: DuplicateAction
+  groups: DiffGroup[]
+  result: TsumeshogiImportResult
 }
 
 function errorMessage(e: unknown): string {
@@ -69,6 +88,7 @@ export function TsumeshogiList() {
   const [verifyProgress, setVerifyProgress] = useState<{ done: number; total: number } | null>(null)
   const cancelVerify = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
+  const [importPreview, setImportPreview] = useState<ImportPreview | null>(null)
 
   const moveCount = Number(searchParams.get('moveCount') ?? 3)
   const statusFilter = (searchParams.get('status') ?? 'all') as StatusFilter
@@ -160,9 +180,8 @@ export function TsumeshogiList() {
     })
 
   const handleDelete = (p: ApiTsumeshogi) => {
-    if (!confirm(`${p.moveCount}手詰 第${p.problemNumber}問を削除しますか？（もとに戻せません）`)) {
-      return
-    }
+    const label = `${p.moveCount}手詰 第${p.problemNumber}問`
+    if (!confirmDanger(`${label}を削除しますか？（もとに戻せません）`, `${label}を削除`)) return
     return run(async () => {
       await deleteTsumeshogi(p.id)
       await load()
@@ -195,6 +214,7 @@ export function TsumeshogiList() {
       setNotice(`${result.count}問を書き出しました（${result.filename}）`)
     })
 
+  // 1. ファイルを選んだら、試しに取り込む（書き込まずに差分だけを見せる）
   const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     event.target.value = ''
@@ -206,11 +226,43 @@ export function TsumeshogiList() {
       alert('JSON を読めません')
       return
     }
-    const overwrite = confirm(
-      '同じ局面（または同じ手数・問題番号）の問題があったら上書きしますか？\nOK = 上書き / キャンセル = その問題は飛ばす',
+    const duplicateAction: DuplicateAction = confirm(
+      '同じ局面（または同じ手数・問題番号）の問題があったら上書きしますか？\nOK = 上書き / キャンセル = その問題は飛ばす\n\n（まず試しに取り込み、変わるものを見せます。まだ書き込みません）',
     )
+      ? 'overwrite'
+      : 'skip'
+    setImportPreview(null)
     await run(async () => {
-      const result = await importTsumeshogiFromUpload(data, overwrite ? 'overwrite' : 'skip')
+      const result = await importTsumeshogiFromUpload(data, duplicateAction, { dryRun: true })
+      setImportPreview({
+        data,
+        filename: file.name,
+        duplicateAction,
+        groups: tsumeshogiDiffGroups(result.diff),
+        result,
+      })
+    })
+  }
+
+  // 2. 確かめた内容で取り込む（上書きは戻せないので確認。本番なら「本番」と打ってもらう）
+  const handleImportConfirm = async () => {
+    if (!importPreview) return
+    const { data, duplicateAction } = importPreview
+    if (duplicateAction === 'overwrite') {
+      if (
+        !confirmDanger(
+          '詰将棋を上書きで取り込みます。変わる問題は、遊んだ記録を残したまま局面・正解手順が入れ替わります。続けますか？',
+          '詰将棋を上書きで取り込む',
+        )
+      ) {
+        return
+      }
+    } else if (!confirmProduction('詰将棋を取り込む')) {
+      return
+    }
+    await run(async () => {
+      const result = await importTsumeshogiFromUpload(data, duplicateAction)
+      setImportPreview(null)
       setNotice(
         `取り込み: ${result.total}問中 追加 ${result.created}・上書き ${result.updated}・飛ばした ${result.skipped}`,
       )
@@ -297,6 +349,47 @@ export function TsumeshogiList() {
           <button type="button" onClick={() => setNotice(null)} className="text-emerald-600">
             ×
           </button>
+        </div>
+      )}
+
+      {importPreview && (
+        <div className="mb-5">
+          <ImportDiffPanel
+            groups={importPreview.groups}
+            heading={
+              <p>
+                <span className="font-semibold">{importPreview.filename}</span> を
+                {importPreview.duplicateAction === 'overwrite' ? '上書き' : 'スキップ'}
+                で取り込むと、こうなります（まだ書き込んでいません）。
+              </p>
+            }
+          >
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleImportConfirm}
+                disabled={busy || isEmptyDiff(importPreview.groups)}
+                className={`px-4 py-2 text-sm font-medium text-white rounded-lg disabled:opacity-50 ${
+                  importPreview.duplicateAction === 'overwrite' || isProductionApi()
+                    ? 'bg-red-600 hover:bg-red-700'
+                    : 'bg-primary hover:bg-primary-dark'
+                }`}
+              >
+                {isProductionApi() ? 'この内容で本番に取り込む' : 'この内容で取り込む'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setImportPreview(null)}
+                disabled={busy}
+                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800"
+              >
+                やめる
+              </button>
+              {isEmptyDiff(importPreview.groups) && (
+                <span className="text-xs text-slate-500">変わるものがありません</span>
+              )}
+            </div>
+          </ImportDiffPanel>
         </div>
       )}
 

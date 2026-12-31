@@ -136,6 +136,15 @@ describe('verifyTsumeshogi', () => {
     expect(errors(verifyTsumeshogi('4k4/9/9/9/9/4P4/4P4/9/9 b G', 1))[0]).toContain('二歩')
     expect(errors(verifyTsumeshogi('P3k4/9/9/9/9/9/9/9/9 b G', 1))[0]).toContain('行き所のない駒')
     expect(errors(verifyTsumeshogi('4k4/4G4/9/9/9/9/9/9/9 b G', 1))[0]).toContain('王手がかかって')
+    // 攻め方の玉に王手がかかっている（実戦の終盤から取った局面にあった）
+    expect(
+      errors(
+        verifyTsumeshogi(
+          'l3+R3+P/1R1g5/p+S1p1pg2/3k3p1/2nsp3p/1PKP2P2/P3PL1+n1/1BGS1+p3/LN6L b Bgsn5p',
+          3,
+        ),
+      )[0],
+    ).toContain('攻め方の玉に王手')
   })
 
   it('SFEN が読めなければエラー', () => {

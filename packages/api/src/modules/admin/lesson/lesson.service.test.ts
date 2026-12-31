@@ -16,6 +16,7 @@ const mockDate = new Date('2024-01-01')
 
 const createMockCourse = (overrides: Partial<Course> = {}): Course => ({
   id: 'course-1',
+  key: 'course-key-1',
   order: 1,
   title: 'テストコース',
   description: '',
@@ -28,6 +29,7 @@ const createMockCourse = (overrides: Partial<Course> = {}): Course => ({
 
 const createMockSection = (overrides: Partial<Section> = {}): Section => ({
   id: 'section-1',
+  key: 'section-key-1',
   order: 1,
   title: 'テストセクション',
   courseId: 'course-1',
@@ -38,6 +40,7 @@ const createMockSection = (overrides: Partial<Section> = {}): Section => ({
 
 const createMockLesson = (overrides: Partial<Lesson> = {}): Lesson => ({
   id: 'lesson-1',
+  key: 'lesson-key-1',
   order: 1,
   title: 'テストレッスン',
   kind: 'normal',
@@ -102,6 +105,12 @@ describe('LessonService', () => {
       deleteProblem: vi.fn(),
       getMaxProblemOrder: vi.fn(),
       reorderProblems: vi.fn(),
+      // 削除の影響
+      findLessonRecordUsers: vi.fn().mockResolvedValue([]),
+      countFeedbackForLessons: vi.fn().mockResolvedValue(0),
+      countSkipTestForCourse: vi
+        .fn()
+        .mockResolvedValue({ problemCount: 0, attemptCount: 0, unlockCount: 0 }),
     }
     service = new LessonService(mockRepository)
   })
@@ -698,6 +707,131 @@ describe('LessonService', () => {
         await expect(
           service.reorderProblems('lesson-1', ['problem-1', 'invalid-id']),
         ).rejects.toMatchObject({ code: 'PROBLEM_NOT_FOUND' })
+      })
+    })
+  })
+
+  // ===========================================================================
+  // 削除の影響
+  // ===========================================================================
+
+  describe('削除の影響', () => {
+    const courseWithTwoLessons = (): CourseWithNested => ({
+      ...createMockCourse({ title: '駒の動き' }),
+      sections: [
+        {
+          ...createMockSection(),
+          lessons: [
+            { ...createMockLesson({ id: 'lesson-1' }), problems: [createMockProblem()] },
+            {
+              ...createMockLesson({ id: 'lesson-2', order: 2 }),
+              problems: [createMockProblem({ id: 'p2' }), createMockProblem({ id: 'p3' })],
+            },
+          ],
+        },
+      ],
+    })
+
+    it('コース: レッスン・問題・進めている人・終えた人・飛び級・ご意見を数える', async () => {
+      vi.mocked(mockRepository.findCourseById).mockResolvedValue(courseWithTwoLessons())
+      vi.mocked(mockRepository.findLessonRecordUsers).mockResolvedValue([
+        { lessonId: 'lesson-1', userId: 'u1' },
+        { lessonId: 'lesson-2', userId: 'u1' },
+        { lessonId: 'lesson-1', userId: 'u1' }, // 同じレッスンをもう一度
+        { lessonId: 'lesson-1', userId: 'u2' },
+      ])
+      vi.mocked(mockRepository.countSkipTestForCourse).mockResolvedValue({
+        problemCount: 36,
+        attemptCount: 3,
+        unlockCount: 1,
+      })
+      vi.mocked(mockRepository.countFeedbackForLessons).mockResolvedValue(2)
+
+      const impact = await service.getCourseDeleteImpact('course-1')
+
+      expect(mockRepository.findLessonRecordUsers).toHaveBeenCalledWith(['lesson-1', 'lesson-2'])
+      expect(impact).toEqual({
+        target: 'course',
+        id: 'course-1',
+        title: '駒の動き',
+        sectionCount: 1,
+        lessonCount: 2,
+        problemCount: 3,
+        lessonRecordCount: 4,
+        learnersStarted: 2,
+        learnersCompleted: 1,
+        skipTest: { problemCount: 36, attemptCount: 3, unlockCount: 1 },
+        feedbackCount: 2,
+        hasUserImpact: true,
+      })
+    })
+
+    it('コース: だれも使っていなければ hasUserImpact は false（飛び級の問題だけなら影響なし）', async () => {
+      vi.mocked(mockRepository.findCourseById).mockResolvedValue(courseWithTwoLessons())
+      vi.mocked(mockRepository.countSkipTestForCourse).mockResolvedValue({
+        problemCount: 10,
+        attemptCount: 0,
+        unlockCount: 0,
+      })
+      const impact = await service.getCourseDeleteImpact('course-1')
+      expect(impact.hasUserImpact).toBe(false)
+      expect(impact.learnersStarted).toBe(0)
+    })
+
+    it('コースがなければ COURSE_NOT_FOUND', async () => {
+      vi.mocked(mockRepository.findCourseById).mockResolvedValue(null)
+      await expect(service.getCourseDeleteImpact('x')).rejects.toMatchObject({
+        code: 'COURSE_NOT_FOUND',
+      })
+    })
+
+    it('セクション: 飛び級は数えない（コースは残る）', async () => {
+      const section = courseWithTwoLessons().sections[0]
+      vi.mocked(mockRepository.findSectionById).mockResolvedValue(section ?? null)
+      vi.mocked(mockRepository.findLessonRecordUsers).mockResolvedValue([
+        { lessonId: 'lesson-2', userId: 'u3' },
+      ])
+      const impact = await service.getSectionDeleteImpact('section-1')
+      expect(mockRepository.countSkipTestForCourse).not.toHaveBeenCalled()
+      expect(impact).toMatchObject({
+        target: 'section',
+        sectionCount: 1,
+        lessonCount: 2,
+        problemCount: 3,
+        learnersStarted: 1,
+        learnersCompleted: 0,
+        skipTest: { problemCount: 0, attemptCount: 0, unlockCount: 0 },
+        hasUserImpact: true,
+      })
+    })
+
+    it('レッスン: 終えた人とご意見を数える', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue({
+        ...createMockLesson(),
+        problems: [createMockProblem()],
+      })
+      vi.mocked(mockRepository.findLessonRecordUsers).mockResolvedValue([
+        { lessonId: 'lesson-1', userId: 'u1' },
+        { lessonId: 'lesson-1', userId: 'u2' },
+      ])
+      vi.mocked(mockRepository.countFeedbackForLessons).mockResolvedValue(1)
+      const impact = await service.getLessonDeleteImpact('lesson-1')
+      expect(impact).toMatchObject({
+        target: 'lesson',
+        sectionCount: 0,
+        lessonCount: 1,
+        problemCount: 1,
+        learnersStarted: 2,
+        learnersCompleted: 2,
+        feedbackCount: 1,
+        hasUserImpact: true,
+      })
+    })
+
+    it('レッスンがなければ LESSON_NOT_FOUND', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(null)
+      await expect(service.getLessonDeleteImpact('x')).rejects.toMatchObject({
+        code: 'LESSON_NOT_FOUND',
       })
     })
   })

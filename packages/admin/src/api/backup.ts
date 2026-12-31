@@ -2,7 +2,7 @@
  * バックアップ管理APIクライアント
  */
 
-import { apiRequest } from './client'
+import { API_BASE_URL, apiRequest } from './client'
 
 // =============================================================================
 // 型定義
@@ -33,6 +33,71 @@ export interface ImportResult {
 /** インポートオプション */
 export type DuplicateAction = 'skip' | 'overwrite'
 
+/** 差分の1件（レッスン） */
+export interface LessonDiffEntry {
+  course: string
+  section?: string
+  title: string
+}
+
+/** レッスンの取り込みの差分（足す・変わる・消える） */
+export interface LessonImportDiff {
+  courses: {
+    added: LessonDiffEntry[]
+    updated: LessonDiffEntry[]
+    unchanged: LessonDiffEntry[]
+    skipped: LessonDiffEntry[]
+  }
+  sections: {
+    added: LessonDiffEntry[]
+    updated: LessonDiffEntry[]
+    deleted: LessonDiffEntry[]
+    unchangedCount: number
+  }
+  lessons: {
+    /** restored: 消したレッスンを、もとの ID で作り直す（記録が戻る） */
+    added: (LessonDiffEntry & { restored?: boolean; restoredLearnerCount?: number })[]
+    updated: LessonDiffEntry[]
+    deleted: (LessonDiffEntry & { learnerCount: number })[]
+    unchangedCount: number
+  }
+  /** 消えるレッスンのどれかに学習記録を持つ人の数 */
+  deletedLessonLearnerCount: number
+}
+
+/** 差分の1件（詰将棋） */
+export interface TsumeshogiDiffItem {
+  label: string
+  moveCount: number
+  problemNumber: number
+}
+
+/** 詰将棋の取り込みの差分 */
+export interface TsumeshogiImportDiff {
+  added: TsumeshogiDiffItem[]
+  updated: (TsumeshogiDiffItem & { changes: string[] })[]
+  deleted: TsumeshogiDiffItem[]
+  unchangedCount: number
+  skipped: TsumeshogiDiffItem[]
+}
+
+/** 取り込みの結果（dryRun なら書き込んでいない） */
+export interface LessonImportResult extends ImportResult {
+  dryRun: boolean
+  diff: LessonImportDiff
+}
+
+export interface TsumeshogiImportResult extends ImportResult {
+  dryRun: boolean
+  diff: TsumeshogiImportDiff
+}
+
+/** 取り込みの実行のしかた */
+export interface ImportRunOptions {
+  /** true なら書き込まず、結果と差分だけを返す（試しに取り込む） */
+  dryRun?: boolean
+}
+
 // =============================================================================
 // ファイル管理
 // =============================================================================
@@ -61,8 +126,7 @@ export async function deleteBackupFile(filename: string): Promise<void> {
  */
 export async function downloadBackupFile(filename: string): Promise<void> {
   const token = localStorage.getItem('token')
-  const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000'
-  const url = `${baseUrl}/api/admin/backup/files/${encodeURIComponent(filename)}/download`
+  const url = `${API_BASE_URL}/api/admin/backup/files/${encodeURIComponent(filename)}/download`
 
   const response = await fetch(url, {
     headers: {
@@ -107,13 +171,15 @@ export async function exportTsumeshogi(): Promise<ExportResult> {
  */
 export async function importTsumeshogiFromFile(
   filename: string,
-  duplicateAction: DuplicateAction = 'skip'
-): Promise<ImportResult> {
-  return apiRequest<ImportResult>('/api/admin/backup/tsumeshogi/import', {
+  duplicateAction: DuplicateAction = 'skip',
+  { dryRun = false }: ImportRunOptions = {},
+): Promise<TsumeshogiImportResult> {
+  return apiRequest<TsumeshogiImportResult>('/api/admin/backup/tsumeshogi/import', {
     method: 'POST',
     body: JSON.stringify({
       filename,
       options: { duplicateAction },
+      dryRun,
     }),
   })
 }
@@ -123,14 +189,15 @@ export async function importTsumeshogiFromFile(
  */
 export async function importTsumeshogiFromUpload(
   data: unknown,
-  duplicateAction: DuplicateAction = 'skip'
-): Promise<ImportResult> {
-  return apiRequest<ImportResult>(
-    `/api/admin/backup/tsumeshogi/import/upload?duplicateAction=${duplicateAction}`,
+  duplicateAction: DuplicateAction = 'skip',
+  { dryRun = false }: ImportRunOptions = {},
+): Promise<TsumeshogiImportResult> {
+  return apiRequest<TsumeshogiImportResult>(
+    `/api/admin/backup/tsumeshogi/import/upload?duplicateAction=${duplicateAction}&dryRun=${dryRun}`,
     {
       method: 'POST',
       body: JSON.stringify(data),
-    }
+    },
   )
 }
 
@@ -153,13 +220,15 @@ export async function exportLesson(): Promise<ExportResult> {
  */
 export async function importLessonFromFile(
   filename: string,
-  duplicateAction: DuplicateAction = 'skip'
-): Promise<ImportResult> {
-  return apiRequest<ImportResult>('/api/admin/backup/lesson/import', {
+  duplicateAction: DuplicateAction = 'skip',
+  { dryRun = false }: ImportRunOptions = {},
+): Promise<LessonImportResult> {
+  return apiRequest<LessonImportResult>('/api/admin/backup/lesson/import', {
     method: 'POST',
     body: JSON.stringify({
       filename,
       options: { duplicateAction },
+      dryRun,
     }),
   })
 }
@@ -169,13 +238,14 @@ export async function importLessonFromFile(
  */
 export async function importLessonFromUpload(
   data: unknown,
-  duplicateAction: DuplicateAction = 'skip'
-): Promise<ImportResult> {
-  return apiRequest<ImportResult>(
-    `/api/admin/backup/lesson/import/upload?duplicateAction=${duplicateAction}`,
+  duplicateAction: DuplicateAction = 'skip',
+  { dryRun = false }: ImportRunOptions = {},
+): Promise<LessonImportResult> {
+  return apiRequest<LessonImportResult>(
+    `/api/admin/backup/lesson/import/upload?duplicateAction=${duplicateAction}&dryRun=${dryRun}`,
     {
       method: 'POST',
       body: JSON.stringify(data),
-    }
+    },
   )
 }

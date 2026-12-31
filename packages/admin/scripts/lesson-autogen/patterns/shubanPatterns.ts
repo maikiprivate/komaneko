@@ -479,12 +479,30 @@ export const tsumero = rulePattern<{ king: Position }>({
     if (overSet(ctx.state)) return '駒1組より多い駒がある'
     return null
   },
+  // 自分の玉がない局面なので、駒の損得ではなく、玉を置いた CPU の読みで確かめる（王手の連続で詰まないことも）
+  soundness: ['mated', 'coop', 'mate', 'engineKing'],
   meta: (): TsumeroMeta => ({ kind: 'tsumero' }),
   instruction: () =>
     '王手をしても、玉に逃げられてしまうにゃ。王手をしないで、玉の逃げ道をふさいで、詰めろをかけるにゃ！',
   explanation: (ctx, _p, correct) =>
     `${howAll(ctx.state, correct, 'その手を指す')}と、玉の逃げ道がふさがって詰めろになったにゃ。相手が受けなければ、次に詰ませられるにゃ。王手で追いかけるより、逃げ道をふさぐほうが強いにゃ。`,
 })
+
+/**
+ * 「必至をかける」レッスンに入れる詰めろの問題: 正解の詰めろがどれも必至にもなっている局面だけを使う
+ * （詰めろの問題でも、レッスンの名前どおり、受けのない形にする。問題の確かめのときだけ確かめる）
+ */
+export const tsumeroHisshi: Pattern = {
+  ...tsumero,
+  soundCheck: (ctx, params, moveTree) => {
+    const base = tsumero.soundCheck?.(ctx, params, moveTree) ?? null
+    if (base) return base
+    const correct = ctx.legal.filter((m) => moveTree.some((seq) => seq[0] === m.sfen))
+    return correct.every((m) => isHisshi(ctx.state, m)) ? null : '正解の詰めろが必至になっていない'
+  },
+  explanation: (ctx, params, moveTree) =>
+    `${tsumero.explanation(ctx, params, moveTree)}しかもこの形は、相手がどう受けても次に詰む「必至」にゃ。`,
+}
 
 // =============================================================================
 // 必至
@@ -539,6 +557,7 @@ export const uke = rulePattern<{ king: Position }>({
     if (overSet(ctx.state)) return '駒1組より多い駒がある'
     return null
   },
+  soundness: ['mated', 'coop', 'mate', 'engine'],
   meta: (): UkeMeta => ({ kind: 'uke' }),
   instruction: () =>
     '自分の玉に詰めろがかかっているにゃ。相手の玉はすぐには詰まないにゃ。王手をしないで、まず自分の玉を受けるにゃ！',

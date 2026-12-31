@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { createProblemSchema, moveTreeSchema, updateProblemSchema } from './lesson.schema.js'
+import {
+  createCourseSchema,
+  createProblemSchema,
+  moveTreeSchema,
+  updateCourseSchema,
+  updateProblemSchema,
+} from './lesson.schema.js'
 
 const LESSON_ID = '00000000-0000-4000-8000-000000000000'
 const SFEN = '9/9/9/9/9/9/9/9/9 b - 1'
@@ -111,5 +117,24 @@ describe('createProblemSchema のステップの種類', () => {
     expect(
       createProblemSchema.safeParse({ sfen: SFEN, lessonId: LESSON_ID, type: 'video' }).success,
     ).toBe(false)
+  })
+})
+
+describe('コースの公開状態（createCourseSchema / updateCourseSchema）', () => {
+  it('アーカイブを受け付ける（管理画面・バックアップの形式とそろえる）', () => {
+    expect(updateCourseSchema.parse({ status: 'archived' })).toEqual({ status: 'archived' })
+    expect(createCourseSchema.parse({ title: 'A', status: 'archived' }).status).toBe('archived')
+  })
+
+  it('省略すると下書き', () => {
+    expect(createCourseSchema.parse({ title: 'A' }).status).toBe('draft')
+  })
+
+  it('知らない値は、どの項目が悪いかわかるエラーにする', () => {
+    const result = updateCourseSchema.safeParse({ status: 'deleted' })
+    expect(result.success).toBe(false)
+    expect(result.error?.flatten().fieldErrors.status).toEqual([
+      '公開状態は draft・published・archived のどれかにしてください',
+    ])
   })
 })

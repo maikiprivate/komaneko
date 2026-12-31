@@ -34,7 +34,8 @@ import {
 import { checkSingle } from './material'
 import { isAllowedPiece, piecesIn, withPieces } from './pieces'
 import type { ReviewInfo, ReviewSource } from './review'
-import type { Rng } from './rng'
+import { type Rng, createRng } from './rng'
+import { type SoundCheck, soundIssues, soundnessEnabled } from './soundness'
 
 /** moveTree の1手（SFEN の文字列か { move, instruction }。相手の手番には "pass" も書ける） */
 export type Step = MoveTreeStep
@@ -114,6 +115,22 @@ export interface Pattern {
    * reject() が null を返した後に呼ばれる
    */
   signature?(ctx: PatternContext, params: Record<string, unknown>): string
+  /**
+   * 問題の確かめ（soundness.ts。相手の最善の応手まで読んで、正解が損をしないか・ほかに良い手がないか）で見る項目。
+   * 省略時は指示文のねらいから決める。false なら確かめない
+   */
+  soundness?: SoundCheck[] | false
+  /**
+   * 確かめに落ちた問題を作り直すときに使う、駒の置き方（省略時は sample）。
+   * 相手の駒が逃げられないように駒を足すなど、確かめに通りやすい置き方にする
+   */
+  soundSample?(rng: Rng): Sampled
+  /** 問題の確かめに足す、型ごとの条件（落ちたら理由を返す）。確かめが有効なときだけ呼ぶ */
+  soundCheck?(
+    ctx: PatternContext,
+    params: Record<string, unknown>,
+    moveTree: Step[][],
+  ): string | null
 }
 
 /** 盤面図で色を付けるマス */
@@ -160,6 +177,12 @@ export interface GeneratedProblem {
   signature: string
   /** 駒の損得が関わる型か（テスト用） */
   material?: 'single' | 'seq'
+  /**
+   * 問題の確かめ（soundness.ts）に落ちて作り直したとき、元の局面（同じ局面を後で出さないために覚えておく）
+   */
+  replaced?: { sfen: string; signature: string; issues: string[] }
+  /** 型ごとの確かめ（Pattern.soundCheck）に落ちた理由 */
+  soundExtra?: string
 }
 
 const MAX_ATTEMPTS = 3000
@@ -180,12 +203,64 @@ export function buildContext(
   return { placements, hand, subject, state, sfen: toSfen(state), legal, subjectMoves }
 }
 
-/** 型から1問を作る。条件に合う局面が見つからなければ例外 */
+/**
+ * 型から1問を作る。条件に合う局面が見つからなければ例外
+ *
+ * 問題の確かめ（soundness.ts）が有効なとき（withSoundness の中）は、できた問題を確かめ、落ちたら
+ * 別の乱数（型と局面から決める）で、確かめに通る問題を作り直す。元の乱数の進み方は変えないので、
+ * ほかの問題は変わらない。
+ */
 export function generateProblem(
   pattern: Pattern,
   rng: Rng,
   /** 同じレッスンですでに使った局面・形（重ならないようにする） */
   used: Set<string> = new Set(),
+): GeneratedProblem {
+  const p = generateProblemWith(pattern, rng, used, false)
+  if (!soundnessEnabled() || pattern.soundness === false) return p
+  const issues = soundIssues(pattern, p)
+  if (issues.length === 0) return p
+  return replaceUnsound(pattern, p, issues, used)
+}
+
+/** 型から1問を作る（問題の確かめはしない。飛び級テストは、候補を集めてから確かめるのでこちらを使う） */
+export function generatePlainProblem(
+  pattern: Pattern,
+  rng: Rng,
+  used: Set<string> = new Set(),
+): GeneratedProblem {
+  return generateProblemWith(pattern, rng, used, false)
+}
+
+/** 確かめに落ちた問題 p を、確かめに通る問題に作り直す */
+export function replaceUnsound(
+  pattern: Pattern,
+  p: GeneratedProblem,
+  issues: string[],
+  used: Set<string>,
+): GeneratedProblem {
+  const side = createRng(hashString(`${pattern.id}|${p.sfen}`))
+  const avoid = new Set([...used, p.sfen, p.signature])
+  const q = generateProblemWith(pattern, side, avoid, true)
+  return { ...q, replaced: { sfen: p.sfen, signature: p.signature, issues } }
+}
+
+/** 文字列から乱数の種を作る（FNV-1a） */
+function hashString(text: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h
+}
+
+/** 型から1問を作る。sound なら問題の確かめ（soundness.ts）に通るものだけを採る */
+function generateProblemWith(
+  pattern: Pattern,
+  rng: Rng,
+  used: Set<string>,
+  sound: boolean,
 ): GeneratedProblem {
   const rejections: Record<string, number> = {}
   let rejectedExample: RejectedExample | undefined
@@ -194,7 +269,8 @@ export function generateProblem(
   }
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const { placements, subject, hand = {}, goteHand = {}, params = {} } = pattern.sample(rng)
+    const sample = sound && pattern.soundSample ? pattern.soundSample : pattern.sample
+    const { placements, subject, hand = {}, goteHand = {}, params = {} } = sample(rng)
 
     // 共通チェック
     if (placements.some((p) => !inBoard(p.pos))) {
@@ -292,7 +368,7 @@ export function generateProblem(
       targets: targets.filter((p) => state.board[p.row][p.col]?.owner === 'gote'),
     }
 
-    return {
+    const problem: GeneratedProblem = {
       patternId: pattern.id,
       sfen: ctx.sfen,
       playerTurn: 'black',
@@ -309,6 +385,18 @@ export function generateProblem(
       signature,
       ...(pattern.material && { material: pattern.material }),
     }
+    if (pattern.soundCheck && soundnessEnabled()) {
+      const extra = pattern.soundCheck(ctx, params, moveTree)
+      if (extra) problem.soundExtra = extra
+    }
+    if (sound) {
+      const issues = soundIssues(pattern, problem)
+      if (issues.length > 0) {
+        reject(`問題の確かめに落ちた（${issues[0]}）`)
+        continue
+      }
+    }
+    return problem
   }
 
   const top = Object.entries(rejections)
@@ -325,14 +413,18 @@ export function generateProblem(
 export interface LessonFullExport {
   meta: { version: string; exportedAt: string; type: 'lesson'; count: number }
   items: {
+    /** 変わらない目印（stableKeys.ts の withStableKeys が付ける） */
+    key?: string
     order: number
     title: string
     description: string
     status: 'draft'
     sections: {
+      key?: string
       order: number
       title: string
       lessons: {
+        key?: string
         order: number
         title: string
         /** おさらいのレッスンだけ書く（省略 = normal） */
@@ -537,9 +629,18 @@ export function generateCourse(
       const p = withPieces(pieces, () => generateProblem(step, rng, used))
       used.add(p.sfen)
       used.add(p.signature)
+      if (p.replaced) {
+        used.add(p.replaced.sfen)
+        used.add(p.replaced.signature)
+      }
       problems.push(p)
     }
-    if (!isReview) for (const p of problems) courseSfens.add(p.sfen)
+    if (!isReview) {
+      for (const p of problems) {
+        courseSfens.add(p.sfen)
+        if (p.replaced) courseSfens.add(p.replaced.sfen)
+      }
+    }
     // 並び（座学の何番目か・指す問題の何番目か）
     let nl = 0
     let np = 0

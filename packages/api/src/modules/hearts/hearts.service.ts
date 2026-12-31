@@ -7,13 +7,13 @@ import { AppError } from '../../shared/errors/AppError.js'
 import type { HeartsRepository } from './hearts.repository.js'
 
 /** 回復間隔（ミリ秒）: 1時間 */
-const RECOVERY_INTERVAL_MS = 60 * 60 * 1000
+export const RECOVERY_INTERVAL_MS = 60 * 60 * 1000
 
 /** デフォルトハート数 */
-const DEFAULT_HEARTS = 10
+export const DEFAULT_HEARTS = 10
 
 /** デフォルト最大ハート数 */
-const DEFAULT_MAX_HEARTS = 10
+export const DEFAULT_MAX_HEARTS = 10
 
 interface HeartsData {
   count: number

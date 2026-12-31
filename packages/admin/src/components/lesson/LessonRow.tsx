@@ -56,11 +56,8 @@ export function LessonRow({
         </ActionButton>
         <ActionButton
           variant="danger"
-          onClick={() => {
-            if (window.confirm(`「${lesson.title}」を削除しますか？`)) {
-              onDelete(lesson.id)
-            }
-          }}
+          // 確認は一覧の削除ダイアログ（影響を出す）で行う
+          onClick={() => onDelete(lesson.id)}
         >
           削除
         </ActionButton>

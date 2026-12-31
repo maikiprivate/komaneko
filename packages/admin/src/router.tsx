@@ -15,6 +15,8 @@ import { LessonOverview } from './pages/lesson/LessonOverview'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
 import { TsumeshogiEdit } from './pages/tsumeshogi/TsumeshogiEdit'
 import { TsumeshogiList } from './pages/tsumeshogi/TsumeshogiList'
+import { UserDetail } from './pages/users/UserDetail'
+import { UserList } from './pages/users/UserList'
 
 /**
  * 認証必須ルートのラッパー
@@ -114,6 +116,14 @@ export const router = createBrowserRouter([
       {
         path: 'skip-test',
         element: <SkipTest />,
+      },
+      {
+        path: 'users',
+        element: <UserList />,
+      },
+      {
+        path: 'users/:userId',
+        element: <UserDetail />,
       },
     ],
   },

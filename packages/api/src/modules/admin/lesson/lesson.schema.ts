@@ -3,6 +3,7 @@
  */
 
 import {
+  COURSE_STATUSES,
   LESSON_KINDS,
   LESSON_STEP_TYPES,
   type LessonStepContent,
@@ -23,13 +24,21 @@ const MAX_TITLE_LENGTH = 100
 // Course
 // =============================================================================
 
+/**
+ * コースの公開状態（draft: 下書き / published: 公開中 / archived: アーカイブ）
+ * アプリに出すのは published だけ（アーカイブは下書きと同じく出さない。@komaneko/shared の course.ts）
+ */
+export const courseStatusSchema = z.enum(COURSE_STATUSES, {
+  errorMap: () => ({ message: '公開状態は draft・published・archived のどれかにしてください' }),
+})
+
 export const createCourseSchema = z.object({
   title: z
     .string()
     .min(1, 'タイトルは必須です')
     .max(MAX_TITLE_LENGTH, `タイトルは${MAX_TITLE_LENGTH}文字以内で入力してください`),
   description: z.string().default(''),
-  status: z.enum(['draft', 'published']).default('draft'),
+  status: courseStatusSchema.default('draft'),
 })
 
 export type CreateCourseInput = z.infer<typeof createCourseSchema>
@@ -41,7 +50,7 @@ export const updateCourseSchema = z.object({
     .max(MAX_TITLE_LENGTH, `タイトルは${MAX_TITLE_LENGTH}文字以内で入力してください`)
     .optional(),
   description: z.string().optional(),
-  status: z.enum(['draft', 'published']).optional(),
+  status: courseStatusSchema.optional(),
 })
 
 export type UpdateCourseInput = z.infer<typeof updateCourseSchema>

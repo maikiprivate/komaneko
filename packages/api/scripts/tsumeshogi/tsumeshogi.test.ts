@@ -4,6 +4,8 @@
 
 import { describe, expect, it } from 'vitest'
 
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { type Analysis, analyzeLine, stripMoveNumber, toSenteToMove } from './analyze'
 import { appIsCheckmate, appMakeDrop, appParseSfen } from './appBridge'
 import { planImport } from './importPlan'
@@ -11,6 +13,7 @@ import { pickForViewer } from './render-viewer'
 import { analyzeRule, codeFromUsi, codeToUsi } from './ruleSolver'
 import {
   DEFAULT_CRITERIA,
+  attackerInCheck,
   difficultyScore,
   isAcceptable,
   passesPrefilter,
@@ -168,6 +171,24 @@ describe('選び方', () => {
   it('詰将棋のルール（無駄合を数えない）で問題がある問題は外す', () => {
     expect(isAcceptable(base({ ruleIssues: ['shorter'] }), DEFAULT_CRITERIA)).toBe(false)
     expect(isAcceptable(base({ ruleIssues: [] }), DEFAULT_CRITERIA)).toBe(true)
+  })
+
+  it('攻め方の玉に王手がかかっている局面は外す（実戦の終盤から取った局面にある）', () => {
+    // 見直しで毎日の1問から外した3問（攻め方の玉が王手されたまま）
+    const inCheck = [
+      'l3+R3+P/1R1g5/p+S1p1pg2/3k3p1/2nsp3p/1PKP2P2/P3PL1+n1/1BGS1+p3/LN6L b Bgsn5p',
+      'l3B2gl/6+P1g/p2+PK1rS1/1N+B1s2kS/2P1pp1n1/PP2n1pp1/1pG2PN1p/1+s4R2/L4G3 b L2P3p',
+      'ln1g5/5p3/1B1pBs+R1p/p1n2lp2/1p1kP4/P3rPP1P/1P2KS3/1S1G5/L4G2L b GPs2n5p',
+    ]
+    for (const sfen of inCheck) {
+      expect(attackerInCheck(sfen)).toBe(true)
+      expect(isAcceptable(base({ sfen }), DEFAULT_CRITERIA)).toBe(false)
+    }
+    // 選んだ3手詰め（毎日の1問に出る）には、攻め方の玉に王手がかかった局面がない
+    const file = path.join(__dirname, 'output', 'selected', 'mate3.json')
+    const selected = JSON.parse(readFileSync(file, 'utf8')) as { items: { sfen: string }[] }
+    expect(selected.items.length).toBe(100)
+    expect(selected.items.filter((x) => attackerInCheck(x.sfen))).toEqual([])
   })
 
   it('途中に別解がある問題・持ち駒が多い問題は外す', () => {

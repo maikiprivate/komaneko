@@ -48,6 +48,15 @@ export const ErrorCodes = {
 
   // ========== バックアップ ==========
   INVALID_BACKUP_FILE: { status: 400, message: 'バックアップファイルの形式が不正です' },
+  TSUMESHOGI_IMPORT_CONFLICT: {
+    status: 409,
+    message:
+      'ファイルどおりに取り込むと、同じ手数・問題番号（または同じ局面）の詰将棋が2つになります',
+  },
+  IMPORT_KEY_CONFLICT: {
+    status: 409,
+    message: '取り込むファイルの目印（key）が、ほかのコースのものとぶつかっています',
+  },
 
   // ========== 今日の1問 ==========
   DAILY_PROBLEM_EXPIRED: { status: 400, message: 'この問題の受付は終わりました' },
