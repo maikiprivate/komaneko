@@ -65,6 +65,8 @@ export const course: CourseSpec = withReviewLessons(baseCourse, {
 - 応用の1手詰め: 盤の駒が10枚以上・玉の逃げ道がもともと2つ以上・詰まない「玉のとなりへの王手」が2つ以上・答えと同じ駒で詰まない王手がある・持ち駒が1種類だけ（打てば詰む）にしない
 - 実戦の詰み（`real-mate3-castle`）は3手詰め: 両方の囲いがある20枚くらいの局面で、1手では詰まず、1手目（捨て駒か、逃げ道を先に消す王手）はちょうど1つ。相手のどの応手にも詰ませ方があり、moveTree は相手のいちばん粘る応手で進む
 - ヒント（`Pattern.hint`）: 応用・実戦は、答えの駒・升を言わず、見る場所（相手の玉）と考え方だけを出す。アプリはヒントがあれば答えの駒を光らせない（lessonFullExport の指す問題の `content.hint`）
+- 王手のかわし方: いちばん良いかわし方はひとつだけ（同じくらいの手が2つある局面は出さない）。盤の駒は10枚以上で、玉の近くの攻めの駒は少なめ
+- 確かめ: 自作の読み（型の条件・詰みのソルバー・soundness の5手読み）と、やねうら王（`pnpm audit:yaneuraou`。[docs/designs/lesson-yaneuraou-check.md](../../../../docs/designs/lesson-yaneuraou-check.md)）の両方。直すべき0・要確認0になるまで生成し直す
 
 ## 何が増えたかを見る（NEW の印）
 

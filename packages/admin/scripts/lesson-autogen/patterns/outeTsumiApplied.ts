@@ -1105,7 +1105,8 @@ function evasion(spec: EvasionSpec): Pattern {
       const { correct, best, second } = evasionAnswer(ctx)
       if (best <= -900) return 'どうかわしても詰まされる'
       if (best >= 900) return 'かわしたあとに詰ませられる'
-      if (new Set(correct.map(moveIdea)).size > 2) return 'いちばん良いかわし方が多すぎる'
+      // 正解はひとつ（同じくらいの手が2つあると、やねうら王で読むとどちらかが悪いことが多い）
+      if (new Set(correct.map(moveIdea)).size > 1) return 'いちばん良いかわし方が2つ以上ある'
       if (best - second < EVASION_MARGIN) return 'いちばん良いかわし方と、ほかの手の差が小さい'
       const kinds = new Set(correct.map((m) => evasionKindOf(ctx, m)))
       if (spec.kind !== 'any' && (kinds.size !== 1 || !kinds.has(spec.kind))) {
