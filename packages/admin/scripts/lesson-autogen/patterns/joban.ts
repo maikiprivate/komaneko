@@ -254,6 +254,25 @@ interface Params {
   answers?: string[]
 }
 
+/**
+ * 先手がただで取れる相手の駒があるか（取っても取り返されないか、取り合いで歩1枚分以上得をする）。
+ * 序盤の局面で相手の駒がただで取れると、経験者は定跡の手よりその駒を取る（例: 後手が３四歩より先に４四歩を突くと、
+ * ２二の角が４四を守れず、▲４四角で歩がただで取れる）。正解の手（answers）と、正解の手が取る駒を取る手は数えない
+ */
+export function freeCaptureIssue(state: BoardState, answers: readonly string[]): string | null {
+  const s = { ...state, turn: 'sente' as const }
+  const moves = legalMoves(s, 'sente')
+  // 正解の手が取る駒（棒銀の ▲同銀 など）は、ほかの駒で取っても同じなので数えない
+  const answerTo = moves.filter((m) => answers.includes(m.sfen)).map((m) => m.move.to)
+  for (const m of moves) {
+    if (answers.includes(m.sfen)) continue
+    if (answerTo.some((t) => t.row === m.move.to.row && t.col === m.move.to.col)) continue
+    if (s.board[m.move.to.row][m.move.to.col]?.owner !== 'gote') continue
+    if (moveGain(s, m) >= 1) return `ただで取れる相手の駒がある（${m.sfen}）`
+  }
+  return null
+}
+
 export function openingPattern(spec: OpeningSpec): Pattern {
   const minGain = spec.minGain ?? 0
   const nexts = typeof spec.next === 'string' ? [spec.next] : spec.next
@@ -274,6 +293,8 @@ export function openingPattern(spec: OpeningSpec): Pattern {
       return null
     },
     solve: (_ctx, raw): Step[][] => answersOf(raw).map((m) => [m]),
+    // 問題の確かめ: ただで取れる相手の駒がない局面だけを使う
+    soundCheck: (ctx, raw) => freeCaptureIssue(ctx.state, answersOf(raw)),
     instruction: () => spec.instruction,
     explanation: () => spec.explanation,
     meta: (_ctx, raw): OpeningMeta => ({
@@ -302,6 +323,10 @@ export function oneOf(patterns: Pattern[]): Pattern {
       return { ...s, params: { ...(s.params ?? {}), variant } }
     },
     reject: (ctx, raw) => pick(raw).reject(ctx, raw),
+    ...(first.soundCheck && {
+      soundCheck: (ctx: PatternContext, raw: Raw, tree: Step[][]) =>
+        pick(raw).soundCheck?.(ctx, raw, tree) ?? null,
+    }),
     solve: (ctx, raw) => pick(raw).solve(ctx, raw),
     instruction: (ctx, raw) => pick(raw).instruction(ctx, raw),
     explanation: (ctx, raw, tree) => pick(raw).explanation(ctx, raw, tree),

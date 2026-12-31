@@ -50,6 +50,7 @@ import { winningCourse } from './patterns/winning'
 import { renderCourseReport, renderMixedCourseReport, renderReport } from './report'
 import { createRng } from './rng'
 import { buildSkipTestPools, renderSkipTestReport, toSkipTestExport } from './skipTest'
+import { withSoundness } from './soundness'
 import { validateExport, validateSkipTestExport } from './validate'
 
 const { values } = parseArgs({
@@ -68,18 +69,23 @@ if (!Number.isInteger(seed)) {
 }
 
 // exportedAt も固定し、同じシードなら出力ファイルが完全に一致するようにする
+// 入門 第1〜6章と飛び級テストは、問題の確かめ（soundness.ts）に通る問題だけを出す
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
 const advanced = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
 const minimum = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
 const winning = generateCourse(winningCourse, createRng(seed), EXPORTED_AT)
 const castle = generateCourse(castleCourse, createRng(seed), EXPORTED_AT)
-const komaRules = generateCourse(komaRulesCourse, createRng(seed), EXPORTED_AT)
-const outeTsumi = generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT)
-const sonWoShinai = generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_AT)
-const jobanSakusen = generateCourse(jobanSakusenCourse, createRng(seed), EXPORTED_AT)
-const chuban = generateCourse(chubanCourse, createRng(seed), EXPORTED_AT)
-const shuban = generateCourse(shubanCourse, createRng(seed), EXPORTED_AT)
+const komaRules = withSoundness(() => generateCourse(komaRulesCourse, createRng(seed), EXPORTED_AT))
+const outeTsumi = withSoundness(() => generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT))
+const sonWoShinai = withSoundness(() =>
+  generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_AT),
+)
+const jobanSakusen = withSoundness(() =>
+  generateCourse(jobanSakusenCourse, createRng(seed), EXPORTED_AT),
+)
+const chuban = withSoundness(() => generateCourse(chubanCourse, createRng(seed), EXPORTED_AT))
+const shuban = withSoundness(() => generateCourse(shubanCourse, createRng(seed), EXPORTED_AT))
 
 // 飛び級テスト: 章のコースと同じシードで作ったレッスンの局面を避ける
 const courseBySpec = new Map([
@@ -87,7 +93,9 @@ const courseBySpec = new Map([
   [outeTsumiCourse, outeTsumi],
   [sonWoShinaiCourse, sonWoShinai],
 ])
-const skipPools = buildSkipTestPools(seed, (spec) => courseBySpec.get(spec.course))
+const skipPools = withSoundness(() =>
+  buildSkipTestPools(seed, (spec) => courseBySpec.get(spec.course)),
+)
 const skipExport = toSkipTestExport(skipPools, EXPORTED_AT)
 
 const errors = [
@@ -203,5 +211,8 @@ for (const lesson of [
     console.log(
       `  ${lesson.lessonTitle} 問${i + 1} [${p.patternId}] 試行${p.attempts}回 / 正解${p.moveTree.length}通り / ${p.sfen}`,
     )
+    if (p.replaced) {
+      console.log(`    作り直した: ${p.replaced.sfen}（${p.replaced.issues.join(' ')}）`)
+    }
   }
 }

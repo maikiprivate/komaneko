@@ -7,7 +7,7 @@
 import { applyMove } from '../../../src/lib/shogi/moveGenerator'
 import { isCheck, isCheckmate, isDropPawnMate } from '../../../src/lib/shogi/rules'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, legalMoves, samePos } from '../board'
+import { type Placement, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, PatternContext } from '../generator'
 import { PIECE_VALUES } from '../tactics'
 import { attacks, cell, reach } from './pieceMoves'
@@ -16,6 +16,8 @@ import {
   ENEMY_TYPES,
   PIECE_LABEL,
   add,
+  crowd,
+  crowdNote,
   isCapture,
   isDrop,
   isPromotion,
@@ -261,11 +263,23 @@ export const utsuFu = rulePattern<{ e: PieceType }>({
       params: { e },
     }
   },
+  // 作り直すとき: まわりに相手の駒を置いて逃げにくくし、打つ歩にひもを付ける
+  soundSample: (rng) => {
+    const pos = cell(rng, [2, 6], [1, 7])
+    const e = rng.pick(ENEMY_TYPES)
+    const base = {
+      placements: [{ type: e, owner: G, pos }],
+      subject: pos,
+      hand: { fu: 1 },
+      params: { e },
+    }
+    return crowd(rng, base, pos, { blockers: [2, 5], support: add(pos, 1, 0) })
+  },
   correct: (m, ctx) => isDrop(m, 'fu') && movesTo(m, add(ctx.subject, 1, 0)),
   maxCorrect: 1,
   instruction: (_ctx, p) => `持ち駒の歩を打って、相手の${label(p.e)}を取れるようにするにゃ！`,
   explanation: (_ctx, p) =>
-    `歩は前に1マス進めるから、${label(p.e)}のすぐ下に打てば、次に${label(p.e)}を取れるにゃ。`,
+    `歩は前に1マス進めるから、${label(p.e)}のすぐ下に打てば、次に${label(p.e)}を取れるにゃ。${crowdNote(p)}`,
 })
 
 export const utsuKei = rulePattern<{ e: PieceType }>({
@@ -281,13 +295,24 @@ export const utsuKei = rulePattern<{ e: PieceType }>({
       params: { e },
     }
   },
+  soundSample: (rng) => {
+    const pos = cell(rng, [0, 5], [1, 7])
+    const e = rng.pick(ENEMY_TYPES)
+    const base = {
+      placements: [{ type: e, owner: G, pos }],
+      subject: pos,
+      hand: { kei: 1 },
+      params: { e },
+    }
+    return crowd(rng, base, pos, { blockers: [2, 5], support: add(pos, 2, rng.pick([-1, 1])) })
+  },
   correct: (m, ctx) =>
     isDrop(m, 'kei') &&
     m.move.to.row === ctx.subject.row + 2 &&
     Math.abs(m.move.to.col - ctx.subject.col) === 1,
   instruction: (_ctx, p) => `持ち駒の桂を打って、相手の${label(p.e)}を取れるようにするにゃ！`,
   explanation: (_ctx, p) =>
-    `桂は2つ前の右か左にとぶから、${label(p.e)}の2つ下の、右か左に打てばいいにゃ。`,
+    `桂は2つ前の右か左にとぶから、${label(p.e)}の2つ下の、右か左に打てばいいにゃ。${crowdNote(p)}`,
 })
 
 // =============================================================================
@@ -310,6 +335,29 @@ export const outeGive = rulePattern({
       ],
       subject: king,
     }
+  },
+  // 王手をかけるだけの問題なので、駒得は見ない。王手した駒をただで取られる局面は使わない
+  soundness: ['loss', 'mated', 'coop', 'mate'],
+  // 作り直すとき: 大駒1枚と金か銀を離して置き、玉のまわりに相手の駒を置く（玉で取り返しにくくする）
+  soundSample: (rng) => {
+    const king = cell(rng, [0, 2], [1, 7])
+    const base = {
+      placements: [
+        { type: 'ou' as const, owner: G, pos: king },
+        {
+          type: rng.pick(['hi', 'kaku'] as const),
+          owner: S,
+          pos: add(king, rng.int(3, 6), rng.int(-3, 3)),
+        },
+        {
+          type: rng.pick(['kin', 'gin'] as const),
+          owner: S,
+          pos: add(king, rng.int(2, 4), rng.int(-2, 2)),
+        },
+      ],
+      subject: king,
+    }
+    return crowd(rng, base, king, { blockers: [2, 4], blockerTypes: ['fu', 'kin', 'gin'] })
   },
   correct: (m, ctx) => givesCheck(ctx, m),
   instruction: () =>
@@ -418,6 +466,25 @@ export const outeAigoma = rulePattern<{ checker: PieceType }>({
       params: { checker },
     }
   },
+  // 作り直すとき: 飛車を玉の2つ前に置き（間は1マス）、玉のまわりに自分の駒を置いて逃げ道を減らす。
+  // 打った金には玉のひもが付く（飛車で取ると玉で取り返せる）
+  soundSample: (rng) => {
+    const king = cell(rng, [6, 8], [1, 7])
+    const base = {
+      placements: [
+        { type: 'ou' as const, owner: S, pos: king },
+        { type: 'hi' as const, owner: G, pos: add(king, -2, 0) },
+      ],
+      subject: king,
+      hand: { kin: 1 },
+      params: { checker: 'hi' as PieceType },
+    }
+    return crowd(rng, base, king, {
+      blockers: [3, 6],
+      blockerOwner: 'sente',
+      blockerTypes: ['fu', 'kin', 'gin'],
+    })
+  },
   correct: (m) => isDrop(m),
   check: (ctx) => (isCheck(ctx.state.board, S) ? null : '王手されていない'),
   instruction: (_ctx, p) =>
@@ -465,6 +532,21 @@ export const nifuTarget = rulePattern<{ blocked: Position }>({
       params: { blocked: a },
     }
   },
+  soundSample: (rng) => {
+    const a = cell(rng, [2, 4], [0, 8])
+    const b = cell(rng, [2, 5], [0, 8])
+    const base = {
+      placements: [
+        { type: rng.pick(ENEMY_TYPES), owner: G, pos: a },
+        { type: rng.pick(ENEMY_TYPES), owner: G, pos: b },
+        { type: 'fu' as const, owner: S, pos: sq(rng.int(a.row + 2, 7), a.col) },
+      ],
+      subject: b,
+      hand: { fu: 1 },
+      params: { blocked: a },
+    }
+    return crowd(rng, base, b, { blockers: [2, 5], support: add(b, 1, 0) })
+  },
   correct: (m, ctx) => isDrop(m, 'fu') && movesTo(m, add(ctx.subject, 1, 0)),
   maxCorrect: 1,
   check: (ctx, p) => {
@@ -473,8 +555,12 @@ export const nifuTarget = rulePattern<{ blocked: Position }>({
     return null
   },
   instruction: () => '持ち駒の歩を打って、相手の駒を取れるようにするにゃ！二歩に気をつけるにゃ。',
-  explanation: (ctx, p) =>
-    `${label(typeAt(ctx, p.blocked))}の下の列には、もう自分の歩がいるにゃ。そこに打つと二歩の反則になるにゃ。`,
+  explanation: (ctx, p) => {
+    // 2つの駒が同じ種類のときは、マスの名前で言い分ける
+    const t = typeAt(ctx, p.blocked)
+    const name = t === typeAt(ctx, ctx.subject) ? `${squareName(p.blocked)}の${label(t)}` : label(t)
+    return `${name}の下の列には、もう自分の歩がいるにゃ。そこに打つと二歩の反則になるにゃ。${crowdNote(p)}`
+  },
 })
 
 export const uchifuzume = rulePattern<{ front: Position }>({

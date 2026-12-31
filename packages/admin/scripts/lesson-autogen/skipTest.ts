@@ -31,9 +31,10 @@ import {
   type Pattern,
   type Step,
   generateCourse,
-  generateProblem,
+  generatePlainProblem,
   isLectureStep,
   lessonSteps,
+  replaceUnsound,
   stepMove,
 } from './generator'
 import { moveGain, seqGain } from './material'
@@ -43,6 +44,7 @@ import { SON_WO_SHINAI_UNITS, sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { allowedTypes, withPieces } from './pieces'
 import type { UnitKind } from './review'
 import { type Rng, createRng } from './rng'
+import { soundIssues, soundnessEnabled } from './soundness'
 import { PIECE_VALUES } from './tactics'
 
 /** 1章の問題の数 */
@@ -317,28 +319,80 @@ export function generateSkipTestPool(
     const variants =
       source.kind === 'mate' ? [source.pattern] : [withTrapPieces(source.pattern), source.pattern]
     const found: SkipTestProblem[] = []
+    const patternOf = new Map<SkipTestProblem, Pattern>()
     for (let tries = 0; tries < TRIES_PER_PROBLEM && found.length < CANDIDATES; tries++) {
       const pattern = variants[tries % variants.length]
       let p: GeneratedProblem
       try {
-        p = withPieces(source.pieces, () => generateProblem(pattern, rng, used))
+        p = withPieces(source.pieces, () => generatePlainProblem(pattern, rng, used))
       } catch {
         // この形ではもう新しい局面が作れない
         continue
       }
       used.add(p.sfen)
       const q = qualifySkipTestProblem(p, source.kind)
-      if (q.ok) found.push({ ...p, source, decoys: q.decoys, traps: q.traps })
+      if (q.ok) {
+        const c = { ...p, source, decoys: q.decoys, traps: q.traps }
+        found.push(c)
+        patternOf.set(c, pattern)
+      }
     }
     if (found.length === 0) {
       misses.set(source, (misses.get(source) ?? 0) + 1)
       continue
     }
-    const best = found.reduce((a, b) => (confusion(b) > confusion(a) ? b : a))
+    let best = found.reduce((a, b) => (confusion(b) > confusion(a) ? b : a))
+    if (soundnessEnabled()) {
+      best = soundBest(found, best, patternOf, source, used) ?? best
+    }
     used.add(best.signature)
     problems.push(best)
   }
   return problems
+}
+
+/**
+ * 問題の確かめ（soundness.ts）: いちばんまぎらわしい候補が確かめに落ちたら、確かめに通る候補を選ぶ。
+ * どの候補も落ちたら、別の乱数で確かめに通る問題を作り直す（元の乱数の進み方は変えない）
+ */
+function soundBest(
+  found: SkipTestProblem[],
+  best: SkipTestProblem,
+  patternOf: Map<SkipTestProblem, Pattern>,
+  source: SkipTestSource,
+  used: Set<string>,
+): SkipTestProblem | null {
+  const issuesOf = (c: SkipTestProblem) => soundIssues(patternOf.get(c) as Pattern, c)
+  const issues = issuesOf(best)
+  if (issues.length === 0) return null
+  const ranked = [...found].sort((a, b) => confusion(b) - confusion(a))
+  const ok = ranked.find((c) => issuesOf(c).length === 0)
+  if (ok) return { ...ok, replaced: { sfen: best.sfen, signature: best.signature, issues } }
+  for (const c of ranked) {
+    const pattern = patternOf.get(c) as Pattern
+    for (let k = 0; k < 4; k++) {
+      let p: GeneratedProblem
+      try {
+        p = withPieces(source.pieces, () =>
+          replaceUnsound(pattern, { ...c, sfen: `${c.sfen}#${k}` }, issues, used),
+        )
+      } catch {
+        continue
+      }
+      const q = qualifySkipTestProblem(p, source.kind)
+      if (q.ok) {
+        return {
+          ...p,
+          source,
+          decoys: q.decoys,
+          traps: q.traps,
+          replaced: { sfen: best.sfen, signature: best.signature, issues },
+        }
+      }
+      used.add(p.sfen)
+    }
+  }
+  throw new Error(`${source.lessonTitle}: 確かめに通る飛び級の問題を作れなかった`)
 }
 
 /**
@@ -357,7 +411,12 @@ export function buildSkipTestPools(
   return specs.map((spec) => {
     const course =
       generated(spec) ?? generateCourse(spec.course, createRng(seed), '2026-01-01T00:00:00.000Z')
-    const avoid = new Set(course.lessons.flatMap((l) => l.problems.map((p) => p.sfen)))
+    // 問題の確かめで作り直した問題は、元の局面も避ける（作り直す前と同じ問題を選ぶため）
+    const avoid = new Set(
+      course.lessons.flatMap((l) =>
+        l.problems.flatMap((p) => (p.replaced ? [p.sfen, p.replaced.sfen] : [p.sfen])),
+      ),
+    )
     // 章ごとに別の乱数（章の番号で変える）
     const problems = generateSkipTestPool(spec, createRng(seed * 1000 + spec.chapter), avoid)
     return { spec, problems }

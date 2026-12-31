@@ -46,6 +46,7 @@ import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './le
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { sonWoShinaiBaseCourse, sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { createRng } from './rng'
+import { withSoundness } from './soundness'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -116,11 +117,12 @@ describe('コース「損をしない」（入門 第3章）の自動生成', ()
     expect(JSON.stringify(generated(42).data)).not.toBe(JSON.stringify(generated(7).data))
   })
 
-  it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', () => {
+  it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', { timeout: 600_000 }, () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'son-wo-shinai-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
+    expect(withSoundness(() => generate(42)).data).toEqual(committed)
   })
 
   it('コースの形: order 3・draft、5ユニット（練習は新17・新19）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {

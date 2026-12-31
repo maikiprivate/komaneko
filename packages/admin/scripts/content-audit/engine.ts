@@ -40,6 +40,8 @@ export function encodeUsi(usi: string): number {
           type: 'move',
           from: m.from as { row: number; col: number },
           to: m.to,
+          // encodeMove は駒の種類を見ない（盤のマスから読む）
+          piece: 'fu',
           promote: !!m.promote,
         }
   return position.encodeMove(move)
