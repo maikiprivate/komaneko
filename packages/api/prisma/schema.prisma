@@ -267,6 +267,7 @@ model Lesson {
   order     Int // 表示順
   title     String
   kind      String   @default("normal") // normal（ふつう）| review（おさらい。ハートを使わない）
+  heartCost Int?     @map("heart_cost") // 完了で使うハートの数（0〜10）。null は自動（座学・おさらいは0、ほかは1）
   sectionId String   @map("section_id")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")

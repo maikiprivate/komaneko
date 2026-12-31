@@ -93,6 +93,8 @@ export interface CourseWithNested {
       order: number
       title: string
       kind: string
+      /** 完了で使うハートの数。null は自動 */
+      heartCost: number | null
       problems: {
         order: number
         sfen: string
@@ -126,6 +128,8 @@ export interface CourseCreateInput {
       order: number
       title: string
       kind: string
+      /** 完了で使うハートの数。null は自動 */
+      heartCost: number | null
       problems: {
         order: number
         sfen: string
@@ -177,6 +181,8 @@ export interface CourseOverwriteInput {
       order: number
       title: string
       kind: string
+      /** 完了で使うハートの数。null は自動 */
+      heartCost: number | null
       problems: ProblemCreateInput[]
     }[]
   }[]
@@ -353,6 +359,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
                   order: true,
                   title: true,
                   kind: true,
+                  heartCost: true,
                   problems: {
                     orderBy: { order: 'asc' },
                     select: {
@@ -453,6 +460,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
             order: lesson.order,
             title: lesson.title,
             kind: lesson.kind,
+            heartCost: lesson.heartCost,
             problems: lesson.problems.map((problem) => ({
               order: problem.order,
               sfen: problem.sfen,
@@ -501,6 +509,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
                   order: lesson.order,
                   title: lesson.title,
                   kind: lesson.kind,
+                  heartCost: lesson.heartCost,
                   problems: {
                     create: lesson.problems.map((problem) => ({
                       order: problem.order,
@@ -614,6 +623,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
                 order: lesson.order,
                 title: lesson.title,
                 kind: lesson.kind,
+                heartCost: lesson.heartCost,
                 ...(lesson.key && { key: lesson.key }),
               },
             })
@@ -633,6 +643,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
                 order: lesson.order,
                 title: lesson.title,
                 kind: lesson.kind,
+                heartCost: lesson.heartCost,
                 problems: { create: lesson.problems },
               },
             })
