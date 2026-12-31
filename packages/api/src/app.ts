@@ -7,6 +7,7 @@ import { adminBackupRouter } from './modules/admin/backup/backup.router.js'
 import { adminFeedbackRouter } from './modules/admin/feedback/feedback.router.js'
 import { adminLessonRouter } from './modules/admin/lesson/lesson.router.js'
 import { adminSkipTestRouter } from './modules/admin/skip-test/skip-test.router.js'
+import { adminTsumeshogiRouter } from './modules/admin/tsumeshogi/tsumeshogi.router.js'
 import { authRouter } from './modules/auth/auth.router.js'
 import { dailyRouter } from './modules/daily/daily.router.js'
 import { feedbackRouter } from './modules/feedback/feedback.router.js'
@@ -121,6 +122,9 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   // 管理者用 飛び級テストAPI
   await app.register(adminSkipTestRouter, { prefix: '/api/admin/skip-test' })
+
+  // 詰将棋管理API（管理者専用）
+  await app.register(adminTsumeshogiRouter, { prefix: '/api/admin/tsumeshogi' })
 
   return app
 }

@@ -40,6 +40,10 @@ export const tsumeshogiExportItemSchema = z.object({
   moveCount: z.number(),
   problemNumber: z.number(),
   status: z.enum(['draft', 'published', 'archived']),
+  /** 正解手順（USI）。今までのファイルにはない。ないときは上書きでも変えない */
+  solution: z.array(z.string()).optional(),
+  /** 解説文。今までのファイルにはない。ないときは上書きでも変えない */
+  explanation: z.string().optional(),
 })
 
 /** 詰将棋エクスポートデータ */

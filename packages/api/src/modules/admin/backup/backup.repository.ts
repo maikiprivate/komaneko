@@ -146,6 +146,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           moveCount: true,
           problemNumber: true,
           status: true,
+          solution: true,
+          explanation: true,
         },
       })
       return items.map((item) => ({
@@ -153,6 +155,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
         moveCount: item.moveCount,
         problemNumber: item.problemNumber,
         status: item.status as 'draft' | 'published' | 'archived',
+        solution: item.solution,
+        explanation: item.explanation,
       }))
     },
 
@@ -202,6 +206,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
             moveCount: data.moveCount,
             problemNumber: data.problemNumber,
             status: data.status,
+            ...(data.solution !== undefined && { solution: data.solution }),
+            ...(data.explanation !== undefined && { explanation: data.explanation }),
           },
           select: { id: true },
         })
@@ -213,6 +219,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
             moveCount: data.moveCount,
             problemNumber: data.problemNumber,
             status: data.status,
+            solution: data.solution ?? [],
+            explanation: data.explanation ?? '',
           },
           select: { id: true },
         })

@@ -171,6 +171,8 @@ model Tsumeshogi {
   moveCount     Int      @map("move_count") // 手数（3, 5, 7 など）
   problemNumber Int      @map("problem_number") // 問題番号（手数ごとに1から連番）
   status        String   @default("draft") // draft, published, archived
+  solution      String[] @default([]) // 正解手順（USI。攻め方・玉方の手を交互に）。空なら未入力（アプリはソルバーで読む）
+  explanation   String   @default("") // 解説文
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 

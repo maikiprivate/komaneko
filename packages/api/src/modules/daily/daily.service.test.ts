@@ -24,6 +24,8 @@ function makeProblem(date: string, tsumeshogiId: string): DailyProblemWithConten
       moveCount: 3,
       problemNumber: 1,
       status: 'published',
+      solution: [],
+      explanation: '',
       createdAt: new Date(),
       updatedAt: new Date(),
     },

@@ -74,6 +74,14 @@ export const ErrorCodes = {
   },
   SKIP_TEST_ANSWER_OUT_OF_ORDER: { status: 409, message: '答える問題の順番がちがいます' },
 
+  // ========== 詰将棋（管理） ==========
+  TSUMESHOGI_DUPLICATE_SFEN: { status: 409, message: '同じ局面の詰将棋がもうあります' },
+  TSUMESHOGI_IN_USE: {
+    status: 409,
+    message:
+      'この問題は遊んだ記録があるので削除できません。かわりに非公開（アーカイブ）にしてください',
+  },
+
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },
 
