@@ -3,7 +3,18 @@
  * セクション・レッスンの追加・編集で共通利用
  */
 
+import { LESSON_HEART_COST_MAX, defaultLessonHeartCost } from '@komaneko/shared'
 import { useEffect, useState } from 'react'
+
+/** 送信の中身（review・heartCost はレッスンのときだけ） */
+export interface ItemDialogResult {
+  title: string
+  review?: boolean
+  /** 完了で使うハートの数。null は自動 */
+  heartCost?: number | null
+}
+
+const HEART_COST_CHOICES = Array.from({ length: LESSON_HEART_COST_MAX + 1 }, (_, i) => i)
 
 interface ItemDialogProps {
   /** 追加モード時のタイトル */
@@ -23,8 +34,13 @@ interface ItemDialogProps {
    * 送信時は review に結果が入る
    */
   reviewOption?: { initial: boolean }
+  /**
+   * 「ハートの数」を出す（レッスンのときだけ渡す）。initial は今の値（null は自動）、
+   * steps は自動のときの数を出すためのステップの種類。送信時は heartCost に結果が入る
+   */
+  heartOption?: { initial: number | null; steps: ReadonlyArray<{ type?: unknown }> }
   /** 送信時のコールバック */
-  onSubmit: (data: { title: string; review?: boolean }) => void
+  onSubmit: (data: ItemDialogResult) => void
   /** キャンセル時のコールバック */
   onCancel: () => void
 }
@@ -37,6 +53,7 @@ export function ItemDialog({
   placeholder,
   initialValue,
   reviewOption,
+  heartOption,
   onSubmit,
   onCancel,
 }: ItemDialogProps) {
@@ -44,6 +61,11 @@ export function ItemDialog({
   const [inputValue, setInputValue] = useState(initialValue ?? '')
   const [review, setReview] = useState(reviewOption?.initial ?? false)
   const [touched, setTouched] = useState(false)
+  const [heartCost, setHeartCost] = useState<number | null>(heartOption?.initial ?? null)
+  // 自動のときの数（おさらいのチェックで変わる）
+  const autoHeartCost = heartOption
+    ? defaultLessonHeartCost(heartOption.steps, review ? 'review' : 'normal')
+    : 0
 
   // ESCキーでダイアログを閉じる
   useEffect(() => {
@@ -59,7 +81,11 @@ export function ItemDialog({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!inputValue.trim()) return
-    onSubmit({ title: inputValue.trim(), ...(reviewOption && { review }) })
+    onSubmit({
+      title: inputValue.trim(),
+      ...(reviewOption && { review }),
+      ...(heartOption && { heartCost }),
+    })
   }
 
   const showError = touched && !inputValue.trim()
@@ -115,10 +141,39 @@ export function ItemDialog({
                 <span>
                   おさらいのレッスン
                   <span className="block text-xs text-slate-400">
-                    前に習ったユニットの復習。ハートを使わず、アプリの道のりでは「おさらい」の丸になります
+                    前に習ったユニットの復習。アプリの道のりでは「おさらい」の丸になります（ハートの数が自動なら0）
                   </span>
                 </span>
               </label>
+            )}
+            {heartOption && (
+              <div className="mt-4">
+                <label
+                  htmlFor="item-dialog-heart-cost"
+                  className="block text-sm font-medium text-slate-700 mb-1.5"
+                >
+                  使うハートの数
+                </label>
+                <select
+                  id="item-dialog-heart-cost"
+                  value={heartCost === null ? 'auto' : String(heartCost)}
+                  onChange={(e) =>
+                    setHeartCost(e.target.value === 'auto' ? null : Number(e.target.value))
+                  }
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                >
+                  <option value="auto">自動（いまは {autoHeartCost}）</option>
+                  {HEART_COST_CHOICES.map((n) => (
+                    <option key={n} value={String(n)}>
+                      {n === 0 ? '0（ハートを使わない）' : String(n)}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1.5 text-xs text-slate-400">
+                  レッスンを終えたときに使う数。0
+                  ならアプリはハートを見ずに始めます。自動は、指す問題のない座学とおさらいは0、ほかは1
+                </p>
+              </div>
             )}
           </div>
           <div className="px-6 py-4 bg-slate-50 rounded-b-xl flex justify-end gap-3">

@@ -78,7 +78,8 @@ function StatusPill({ status }: { status: CourseStatus }) {
   )
 }
 
-function HeartPill({ usesHearts }: { usesHearts: boolean }) {
+function HeartPill({ heartCost }: { heartCost: number }) {
+  const usesHearts = heartCost > 0
   return (
     <span
       className="inline-flex items-center gap-1 rounded-full px-2 py-[1px] text-[10.5px] font-bold"
@@ -95,7 +96,7 @@ function HeartPill({ usesHearts }: { usesHearts: boolean }) {
           strokeWidth="2"
         />
       </svg>
-      {usesHearts ? 'ハートを使う' : 'ハートなし'}
+      {usesHearts ? `ハート ${heartCost}` : 'ハートなし'}
     </span>
   )
 }
@@ -388,7 +389,7 @@ export function LessonOverview() {
                 )}
                 <div className="space-y-6">
                   {section.lessons.map((lesson, li) => {
-                    const summary = summarizeLesson(lesson.problems, lesson.kind)
+                    const summary = summarizeLesson(lesson.problems, lesson.kind, lesson.heartCost)
                     return (
                       <div
                         key={lesson.id}
@@ -428,7 +429,7 @@ export function LessonOverview() {
                           </span>
                           <TypeDots counts={summary.counts} />
                           <span className="flex items-center gap-1.5">
-                            <HeartPill usesHearts={summary.usesHearts} />
+                            <HeartPill heartCost={summary.heartCost} />
                             <StatusPill status={course.status} />
                           </span>
                           <Link

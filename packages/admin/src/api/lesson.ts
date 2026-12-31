@@ -46,6 +46,8 @@ export interface ApiLesson {
   title: string
   /** レッスンの種類（normal / review = おさらい。ハートを使わない） */
   kind: LessonKind
+  /** 完了で使うハートの数（0〜10）。null は自動（座学・おさらいは0、ほかは1）。古いサーバーは返さない */
+  heartCost?: number | null
   sectionId: string
   problems: ApiProblem[]
   createdAt: string
@@ -103,12 +105,16 @@ export interface UpdateSectionInput {
 export interface CreateLessonInput {
   title: string
   kind?: LessonKind
+  /** 省略・null は自動 */
+  heartCost?: number | null
   sectionId: string
 }
 
 export interface UpdateLessonInput {
   title?: string
   kind?: LessonKind
+  /** null で自動に戻す */
+  heartCost?: number | null
 }
 
 export interface CreateProblemInput {
