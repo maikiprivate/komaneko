@@ -248,7 +248,13 @@ export function UserDetail() {
                       {c.title}
                       {c.status !== 'published' && (
                         <span className="ml-1 text-xs text-slate-400">
-                          （{c.status === 'draft' ? '下書き' : c.status}）
+                          （
+                          {c.status === 'draft'
+                            ? '下書き'
+                            : c.status === 'archived'
+                              ? 'アーカイブ'
+                              : c.status}
+                          ）
                         </span>
                       )}
                     </td>
