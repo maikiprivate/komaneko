@@ -237,7 +237,7 @@ users ─────┬──── sessions（匿名対応）
   - 取り込み時の moveTree・sfen の検証を強化
 - [x] 入門向けのAI対局（`feature/ai-game`、端末内。合法手＋簡単な評価＋重み付きの乱択。強さ3〜5段階。手番・投了・千日手）
   - CPU の強化（`feature/cpu-strength` → main にマージ済み 2026-12-28）: `lib/cpu/engine/` に αβ探索（反復深化・静止探索・置換表）。7段階（はじめて・やさしい・ふつう・ちょっとつよい・つよい・とてもつよい・ほんき）。隣の段どうしは上の段が7〜8割勝つように合わせた。読む深さ・局面の数・評価のゆらぎに加え、ほんき以外は「見落とし」（ときどき相手の駒打ちと遠くからの飛び駒の利きを読まない）で弱くする。1手は最大2秒（Expo Go のシミュレータで約4万局面/秒）。勝率の表は `STRENGTH_GAMES=20 npx vitest run lib/cpu/strength.test.ts`。弱い段の乱択は「人間が考えそうな手」に絞る（`engine/natural.ts`）。駒猫と対局の終局演出（紙吹雪・駒猫の反応）も同じブランチで追加
-- [ ] レッスン結果画面の「次のレッスンへ」
+- [x] レッスン結果画面の「次のレッスンへ」（`feature/release-finish`。同じコースの次のレッスン、ユニットをまたぐ。最後のレッスンは「終了する」だけ。`lib/lesson/nextLesson.ts`）
 - [ ] プライバシーポリシー・利用規約と、設定からのリンク
 - [ ] ストア提出準備（eas.json、buildNumber/versionCode、supportsTablet の見直し、Bundle ID の確認、強制アップデートのストアURL差し替え）
 - [ ] 本番環境を Fly.io（東京）に移す（決定 2026-12-28。Railway は停止中、データは作り直し）。手順書 `docs/designs/deployment-fly.md`
@@ -245,7 +245,7 @@ users ─────┬──── sessions（匿名対応）
   - 残り: バックアップファイルの保存先（マシンの中なのでデプロイで消える）
 - [ ] 詰将棋の問題数を増やす（`feature/tsumeshogi-import`。ソルバーで確かめて簡単な順に選ぶ。ローカルに3・5・7手を100問ずつ追加済み 2026-12-28。本番はオーナーが中身を見てから）
 - [x] ログインなしで始める（`feature/guest-account`。Apple 5.1.1(v) のため、リリース後から前に移した 2026-12-31）: はじめの画面の「ログインせずに始める」でサーバーにゲスト（`users.is_anonymous`）を作る。あとで登録すると同じアカウントのまま本物になる（`POST /api/auth/upgrade`）。`POST /api/auth/guest` は IP ごと1時間10回。ゲストのままログインすると、確かめてからゲストを消して切りかえる。使われないゲストは180日で消す（`pnpm --filter @komaneko/api guests:cleanup`、既定は数えるだけ）。管理画面のユーザー一覧に「ゲスト」の印と絞り込み。詳細 `docs/designs/guest-account.md`
-- [ ] レッスンのハート消費: 1レッスンで使うハートの数を、管理画面でレッスンごとに決められるようにする（Lesson に設定項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）
+- [x] レッスンのハート消費（`feature/release-finish`）: `lessons.heart_cost`（0〜10、NULL は自動＝座学・おさらいは0、ほかは1）。管理画面のレッスンの「編集」で決める。API は `heartCost`（と古いアプリ向けの `usesHearts`）を返し、完了の記録でその数を使う。アプリは数だけハートを見て、0 なら見ない。バックアップは決めたときだけ `heartCost` を書く（今までのファイル・自動生成のファイルは自動）。詳細 `docs/designs/lesson-heart-cost.md`
 
 **リリース後:**
 - パスワードリセット
