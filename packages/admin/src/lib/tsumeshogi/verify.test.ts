@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { parseSfen } from '../../../../app/lib/shogi/sfen'
-import { parseUsi, verifyTsumeshogi } from './verify'
+import { parseUsi, toKifLine, verifyTsumeshogi } from './verify'
 
 /** 3手詰め（余詰なし）: ▲８五金打 △６五玉 ▲５五金打 */
 const CLEAN_3 = 'l1+R5l/2pS5/p2pp+P1pp/2k3p2/2N4P1/PP2R1P1P/2+pPP1N2/2GSG1bs1/LN1K4L b 2GSNPbp'
@@ -93,5 +93,12 @@ describe('verifyTsumeshogi', () => {
 
   it('SFEN が読めなければエラー', () => {
     expect(verifyTsumeshogi('xyz', 1).ok).toBe(false)
+  })
+})
+
+describe('toKifLine', () => {
+  it('日本語の表記にする（同じマスは「同」）。読めない手からあとは USI のまま', () => {
+    expect(toKifLine(CLEAN_3, CLEAN_3_SOLUTION)).toEqual(['▲８五金打', '△６五玉', '▲５五金打'])
+    expect(toKifLine(CLEAN_3, ['G*8e', '5e5d', 'G*5e'])).toEqual(['▲８五金打', '5e5d', 'G*5e'])
   })
 })

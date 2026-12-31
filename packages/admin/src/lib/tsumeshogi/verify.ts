@@ -476,7 +476,7 @@ export function verifyTsumeshogi(
       checkBookLineAlternatives(sfen, moveCount, bookLine, options.nodeLimit, issues)
       issues.push({
         level: 'info',
-        message: '正解手順が未入力です（アプリはソルバーの手順を解答として見せます）',
+        message: '正解手順が未入力です（余詰はソルバーの手順に沿って調べました）',
       })
     }
   } catch (e) {
@@ -492,4 +492,27 @@ export function verifyTsumeshogi(
     solutionLine,
     nodes,
   }
+}
+
+/**
+ * USI の手順を日本語の表記にする（読めない手・動かす駒のない手からあとは USI のまま）
+ */
+export function toKifLine(sfen: string, usis: string[]): string[] {
+  let state: BoardState
+  try {
+    state = parseSfen(sfen)
+  } catch {
+    return usis
+  }
+  const attacker = state.turn
+  let prevTo: { row: number; col: number } | null = null
+  const out: string[] = []
+  for (let i = 0; i < usis.length; i++) {
+    const move = parseUsi(usis[i]!, state)
+    if (!move) return [...out, ...usis.slice(i)]
+    out.push(toKif(move, i % 2 === 0 ? attacker : opponent(attacker), prevTo, state))
+    state = applyMove(state, move)
+    prevTo = move.to
+  }
+  return out
 }

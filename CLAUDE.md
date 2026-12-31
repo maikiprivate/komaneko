@@ -272,6 +272,7 @@ users ─────┬──── sessions（匿名対応）
 - **レッスンの復習モード**: 間違えた問題だけを解き直す（API記録はスキップ）
 - **今日の1問**（`feature/daily-problem`）: ホームの週間カード（連続記録）の一番下の段から、日本時間の0時に入れ替わる詰将棋（1・3手）を1日1回解く。ハートなし、正解ならストリークに数える。`GET /api/daily/today`、`POST /api/daily/record`。詳細 `docs/designs/daily-problem.md`
 - **ご意見**（`feature/user-feedback`）: 設定画面の「ご意見・ご要望を送る」と、レッスンの終わりの「よかった・わかりにくかった」（ワンタップ。ひとことは任意）。`POST /api/feedback`、`PATCH /api/feedback/:id`、管理者用 `GET /api/admin/feedback`。管理画面の「ご意見」で種類・評価・レッスンで絞り込んで読む。詳細 `docs/designs/user-feedback.md`
+- **詰将棋の管理画面**（`feature/tsume-admin`）: 管理画面の「詰将棋」で、手数ごとに盤面の図つきで一覧、追加・編集（盤・SFEN・正解手順・解説）、公開・下書き、並べ替え、削除（遊んだ記録があれば不可）、取り込み・書き出し。保存の前にアプリのソルバーで詰み・正解手順・余詰を確かめる。`tsumeshogis` に `solution`・`explanation` を追加。`/api/admin/tsumeshogi`。詳細 `docs/designs/tsumeshogi-admin.md`
 - **おさらい（復習）レッスン**（`feature/review-lessons`）: レッスンに種類 `kind`（normal / review）。解説ユニットの3レッスン目のあとに全員共通のおさらいを1つ入れ、ハートを使わない。最初に要点スライド「ここまでのおさらい」を1枚、そのあと問題8問（クイズと盤の問題がだいたい半々）。出どころは約6割が1つ前のユニット、約3割が2〜3つ前、約1割がそれより前。盤の問題は同じ型で局面を作り直す。生成は `packages/admin/scripts/lesson-autogen/review.ts` の `withReviewLessons`（使い方は同じフォルダの README）。第1章「駒とルール」に7つ。詳細 `docs/designs/lesson-review.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能

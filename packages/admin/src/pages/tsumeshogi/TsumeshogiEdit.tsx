@@ -47,6 +47,7 @@ import {
   type VerifyIssue,
   type VerifyResult,
   parseUsi,
+  toKifLine,
   verifyTsumeshogi,
 } from '../../lib/tsumeshogi/verify'
 
@@ -377,7 +378,7 @@ export function TsumeshogiEdit() {
   if (loadError) return <div className="p-8 text-red-600">{loadError}</div>
   if (!draft) return <div className="p-8 text-slate-500">読み込み中...</div>
 
-  const solutionKifs = draft.solution.map((usi, i) => result?.solutionLine[i]?.kif ?? usi)
+  const solutionKifs = toKifLine(draft.sfen, draft.solution)
   const bookLine = result?.bookLine ?? []
   const backTo = `/tsumeshogi?moveCount=${original?.moveCount ?? draft.moveCount}`
 
@@ -603,7 +604,7 @@ export function TsumeshogiEdit() {
             </div>
             {draft.solution.length === 0 ? (
               <p className="text-xs text-slate-400">
-                未入力（入れなくても保存できます。アプリはソルバーの手順を解答として見せます）
+                未入力（入れなくても保存できます。いまのアプリは、入れた手順ではなくソルバーで読んだ手順を解答に見せます）
               </p>
             ) : (
               <ol className="flex flex-wrap gap-1.5" data-testid="solution-moves">
