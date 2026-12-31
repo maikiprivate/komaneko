@@ -293,6 +293,17 @@ export type LectureFact =
   | { kind: 'mate3-choice'; moves: string[] }
   /** 3手詰めの手順 moves（自分・相手・自分）。どれも指せて、1手目は3手詰めの1手目（どの応手にも詰む）、3手目で詰む。図に1手目の矢印 */
   | { kind: 'mate3-line'; moves: [string, string, string] }
+  // ---- ここから第7章「戦法」（senpoLecture.ts）で使う。確かめ方は senpoFactCheck.ts ----
+  /** 「どの手？」: 図は初期配置から line を指した局面。選択肢 i は手 moves[i] の棋譜。答えの手だけが、戦法 senpo の棋譜の次の手 */
+  | { kind: 'senpo-choice'; senpo: 'shiken' | 'naka' | 'kyusen'; line: string[]; moves: string[] }
+  /** 「何筋？」: 選択肢 i は files[i] 筋。答えが side の飛車のいる筋 */
+  | { kind: 'rook-file'; side: Player; files: number[] }
+  /** 囲いの名前: 選択肢 i は囲い castles[i]（説明なら castles[0] だけ）。答えの囲いの形だけが、図の side の駒にある */
+  | {
+      kind: 'castle-shape'
+      side: Player
+      castles: ('kata-mino' | 'hon-mino' | 'taka-mino' | 'fune')[]
+    }
 
 /** 王手のかわし方（逃げる・取る・合駒） */
 export type Evasion = 'nige' | 'toru' | 'aigoma'

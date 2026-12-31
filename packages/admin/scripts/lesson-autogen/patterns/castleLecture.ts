@@ -241,8 +241,8 @@ export const minoLecture: LectureStep[] = [
   {
     type: 'slide',
     content: {
-      title: '美濃囲いの強いところ',
-      body: '金と銀がななめにつながっていて、横からの攻めに強いにゃ。少ない手数で組めるのもいいところにゃ。',
+      title: '美濃囲いのいいところ',
+      body: '金と銀がななめにつながって、玉を守っているにゃ。少ない手数で組めるのが、いちばんのいいところにゃ。',
       diagram: castleDiagram(MINO, RIGHT),
     },
   },
@@ -267,11 +267,12 @@ export const minoLecture: LectureStep[] = [
   {
     type: 'quiz',
     content: {
-      question: '美濃囲いが強いのは、どこからの攻めかにゃ？',
+      question: '美濃囲いが弱いのは、どこからの攻めかにゃ？',
       diagram: castleDiagram(MINO, RIGHT),
-      choices: ['端からの攻め', '横からの攻め'],
-      answerIndex: 1,
-      explanation: '美濃囲いは横からの攻めに強いにゃ。端からの攻めには弱めだから気をつけるにゃ。',
+      choices: ['端からの攻め', 'まん中からの攻め'],
+      answerIndex: 0,
+      explanation:
+        '端からの攻めにゃ。端は、美濃囲いのいちばんの弱点といわれるにゃ。気をつけるにゃ。',
     },
   },
 ]
@@ -470,9 +471,9 @@ export const compareCastles: LectureStep[] = [
       body: '囲いによって、強い向きがちがうにゃ。弱い向きから攻められないよう、気をつけるにゃ。',
       layout: 'points',
       points: {
-        headline: '囲いごとに、強い向きがある',
+        headline: '囲いごとに、強い向き・弱い向きがある',
         items: [
-          { icon: 'shield', title: '美濃囲い', text: '横からの攻めに強い' },
+          { icon: 'shield', title: '美濃囲い', text: '端と玉の頭からの攻めに弱い' },
           { icon: 'shield', title: '矢倉囲い', text: '正面（上）からの攻めに強い' },
         ],
       },
