@@ -41,3 +41,9 @@ backups/
 
 # GitHub Pages の公開用（site/build.mjs が作る）
 _site/
+
+# 参考棋譜の DB 用に生成した Prisma クライアント（packages/api/generated）
+packages/api/generated/
+
+# やねうら王の調べもの（check.ts・analyze.ts の読み。大きいのでコミットしない）
+packages/admin/scripts/content-audit/output/yaneuraou/

@@ -1,0 +1,61 @@
+{
+  "strategy": "aigakari",
+  "strategyLabel": "相掛かり（浮き飛車）",
+  "seed": 19,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の16手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 114,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 18.6,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 14
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 63,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 99,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "bougin",
+    "goteAttack": "hayakuri"
+  },
+  "problems": [],
+  "usi": "2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d P*2c 2d2f 8e8f 8g8f 8b8f P*8g 8f8d 3i3h 5a4b 3g3f 7a7b 5i6h 9c9d 1g1f 7c7d 9g9f 1c1d 3h3g 7b7c 3f3e 7d7e 6h5h 7c6d 7g7f 8a7c 7f7e 6d7e P*7f 7e6d 4i4h 8d7d 8g8f P*7e 3g3f 7e7f 3f2e 6d7e P*2d 2c2d 2e2d P*2e 2f2e 2a1c 2d1c 2b1c 2i3g 7c6e 8h5e 7e6d P*7e 7d7a 5e8h S*3f 2e2a+ 3f3g+ 4h3g N*4e S*4f 4e3g+ 4f3g 3a2b N*8c 7a8a N*2e 3b3a 2a3a 2b3a 8h3c+ 4b5b 2e1c+ R*2i 7i6h 8a8c 6g6f 1a1c 6f6e 3a4b 3c8h 6d7e N*6d 6c6d B*7d 8c6c G*6f P*8g 8h8g N*6b 7d8e P*8d 8e6c+ 5b6c R*6i 2i6i+ 5h6i 7e6f 6e6d 6c5b 8g7f G*7e 6d6c+ 5b6c P*6d 6c5b 6d6c+ 5b6c",
+  "openingScore": 43
+}

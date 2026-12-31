@@ -1,0 +1,66 @@
+{
+  "strategy": "naka-vs-ibisha",
+  "strategyLabel": "先手中飛車（片美濃）vs 居飛車（舟囲い）",
+  "seed": 9,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の3手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 114,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 28.3,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 11,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 3,
+      "rookBroken": 55,
+      "castleAchieved": 21,
+      "castleBroken": 27,
+      "castlesSeen": [
+        "kata_mino",
+        "gin_kanmuri"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 61,
+      "castleAchieved": 20,
+      "castleBroken": 30,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "naka",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "gin_kanmuri",
+    "goteCastle": "fune",
+    "senteCastlePly": 31,
+    "goteCastlePly": 20,
+    "senteAttack": null,
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "5g5f 8c8d 2h5h 8d8e 7i6h 1c1d 5f5e 7a6b 7g7f 5a4b 8h7g 7c7d 5i4h 6a5b 4h3h 6c6d 6h5g 3c3d 3h2h 4b3b 3i3h 8a7c 5g4f 4c4d 2g2f 6b6c 3h2g 1d1e 3g3f 5b4c 4i3h 8e8f 7g8f 3a4b 1g1f 1e1f 2i3g 2a3c 1i1f P*1d 5h5i 4a3a 8f9e 8b8c 6i7h 5c5d 5e5d 6c5d P*5e 5d4e 3g4e 4d4e 4f3g P*5g 5i1i 5g5h+ P*1c 1a1c S*8d 9c9d 8d8c+ 9d9e 8c7c N*2e 2f2e 3c2e 2g2f 2e3g+ 2f3g 2b5e P*5f 5e9i+ 8i7g L*2d N*2f S*2e 3h2g B*4d N*3h 1d1e 1f1e 1c1e 1i1e P*1d 1e2e 2d2e N*5e 4d5e 5f5e N*1e R*1b L*2b 1b1d+ 1e2g S*5b P*1f 1d1f R*1i 2h2g 1i1f+ 2g1f P*1e 1f2g G*1f 2g2h R*2g 2h3i 2g3g+ 5b4c+ 4b4c N*4d 4c4d B*5d N*4c",
+  "openingScore": -22
+}

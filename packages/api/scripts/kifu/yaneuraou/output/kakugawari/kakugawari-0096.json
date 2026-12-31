@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 96,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 161,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 38.7,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 58,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 82,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 3a2b 3i4h 7a6b 4g4f 7c7d 3g3f 2b3c 2i3g 5a4b 4h4g 6c6d 5i6h 6b6c 4g5f 6c5d 2f2e 8a7c 4i5h 4b3a 6h7i 6a6b 3g4e 3c4b 2e2d 2c2d B*6f B*4d 2h2d P*2b 2d3d 6b6c 5h6h 8e8f 8g8f 4d6f 7g6f 4c4d 3d4d B*3g 6f5e 5d4c 4d2d 3g1i+ 9g9f 2b2c 5e6d 2c2d 6d6c+ 1i4f 4e5c+ L*8d 5c4c 4b4c B*7a 8b8a 7a5c+ 3a2b 6c7c 8d8f P*2c 2b2c P*8b R*2i S*6i N*7e 7f7e P*8h 7h8h P*8g 8h9h 8a5a N*3e 2c1d 5c4c 3b4c G*1f 4f3e 3f3e 1d2c S*7g 1c1d 7c6b 5a3a B*6e P*5d 7g8f 1d1e P*4d 4c3c P*2b 1e1f 2b2a+ 3a3b 6e5d 3b6b 4d4c+ 2c1d 1g1f 1d2e 4c3c 2e2f 2a1a G*2h 9h8g 2f1g 8b8a+ 6b6d 5d4c+ 6d6c 4c4d 2i4i+ 4d5e 7d7e 8f7e 6c5c L*5d 5c8c L*8d N*6c 8d8c+ 6c5e R*4b 4i4b 3c4b R*3i R*4c S*5i 7i8h 5i6h 6i6h G*5h S*7i B*6i N*7h 5h6h 7i6h S*5i G*4i 5i6h 4i3i B*7i 8h9h 2h3i R*1i G*1h 1i3i P*3h N*2i 1g2h 3i6i",
+  "openingScore": 17
+}

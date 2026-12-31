@@ -1,0 +1,65 @@
+{
+  "strategy": "yagura",
+  "strategyLabel": "相矢倉（金矢倉）",
+  "seed": 11,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 145,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 26.4,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 16
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 43,
+      "castleAchieved": 31,
+      "castleBroken": 51,
+      "castlesSeen": [
+        "yagura"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 128,
+      "castleAchieved": 32,
+      "castleBroken": 74,
+      "castlesSeen": [
+        "yagura"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": "yagura",
+    "goteCastle": "yagura",
+    "senteCastlePly": 31,
+    "goteCastlePly": 32,
+    "senteAttack": "hayakuri",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 7i6h 3c3d 6g6f 7a6b 5g5f 6a5b 6i7h 3a4b 4i5h 4a3b 5i6i 5a4a 3g3f 7c7d 3i4h 5c5d 5h6g 2b3a 8h7i 4c4d 6h7g 4b3c 7i6h 5b4c 6i7i 3a6d 4h3g 4a3a 7i8h 3a2b 1g1f 8d8e 3g4f 6b7c 2g2f 7d7e 7f7e 6d7e 5f5e 5d5e 2h5h 7c7d P*7f 7e4b 2i3g 8a7c 5h5e 8e8f 7g8f 6c6d 3f3e P*5d 5e5i 6d6e 3g2e 3d3e P*5c 4b5c P*5e 6e6f 6g6f 5c3a 5e5d 7d6e 4f5e P*5f 6h4f 4d4e 4f3g 3e3f 3g2h 3c3d 9g9f 3a8f 8g8f P*8e 5d5c+ 8e8f P*8g 8f8g+ 7h8g P*8f 8g8f 4c5c P*8e S*6h 5i3i 3d2e 6f6e 3f3g+ 2h3g 2e3f 3g2h 3f2g P*3c 2a3c P*3d P*3h 3d3c+ 3b3c N*2e 3h3i+ 2e3c+ 2b3c 5e4d 5c4d 2h7c+ S*7i 8h9g R*6g G*8g 8b3b 6e5e N*4c B*5a 3c3d S*2e 3d3e 5e4d 3e4d G*3d 4d5d P*6i 6h6i 8g7g 6g6h+ N*6f 5d5c 8f8g N*9d 7c9a G*6c L*4d 5c5b 5a8d+ P*8f 4d4c+ 5b6a 8d9d 9c9d 9g8f 6i7h 4c3b",
+  "openingScore": -40
+}

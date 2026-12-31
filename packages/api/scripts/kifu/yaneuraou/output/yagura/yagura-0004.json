@@ -1,0 +1,65 @@
+{
+  "strategy": "yagura",
+  "strategyLabel": "相矢倉（金矢倉）",
+  "seed": 4,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 106,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 19.3,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 16
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 37,
+      "castleAchieved": 31,
+      "castleBroken": 43,
+      "castlesSeen": [
+        "yagura"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 81,
+      "castleAchieved": 32,
+      "castleBroken": 66,
+      "castlesSeen": [
+        "yagura"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": "yagura",
+    "goteCastle": "yagura",
+    "senteCastlePly": 31,
+    "goteCastlePly": 32,
+    "senteAttack": "hayakuri",
+    "goteAttack": "bougin"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 7i6h 3c3d 6g6f 7a6b 5g5f 3a4b 3g3f 7c7d 3i4h 6a5b 4i5h 5c5d 5h6g 4a3b 8h7i 5a4a 6h7g 4c4d 6i7h 4b3c 4h3g 2b3a 5i6i 5b4c 7i6h 3a6d 6i7i 4a3a 7i8h 3a2b 3g4f 6b7c 2i3g 8d8e 2h5h 7d7e 7f7e 7c8d 5f5e 8e8f 7g8f 8d7e 8f7e 6d7e 5h5f P*8f 8g8f 7e8f 6h8f 8b8f P*8g 8f8b 5e5d P*5b 6f6e B*3h 5f7f 3h4g+ 6g5g 4g6i 7f7a+ 8b8c P*7f 4c5d 3g2e S*7i 8h7g 7i6h+ 2e3c+ 2b3c B*5a 3c2b 7h8h N*7c 7a7b 7c6e 7g6f 6e5g+ 7b8c 5d6e 6f7g P*8d 8c8d 6i5h S*8e P*7e 4f5g 7e7f 7g8f G*7e 8f9f 9c9d S*4a 3b3a N*2f 9d9e 8d9e 7e8e 9f8e S*9d 9e9d 7f7g+ P*6g 5h6g",
+  "openingScore": 37
+}

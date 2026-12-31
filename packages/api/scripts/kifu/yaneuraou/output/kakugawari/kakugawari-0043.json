@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 43,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 132,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 27.5,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 123,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 71,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 6c6d 2f2e 3a2b 3g3f 7a6b 5i6h 2b3c 3i4h 6b6c 4g4f 5a4b 2i3g 6c5d 4h4g 7c7d 4g5f 8a7c 6h7i 4b3a 4i5h 6a6b 3g4e 3c4d 5h4g 3a4b 9g9f 8b8a 6g6f 6d6e 6f6e 7c6e 5f6e 5d6e P*6c 6b7b N*6d 7b7c 6c6b+ 7c6d B*5a 4b3a 6b5b 3a2b 5a7c+ 6d5d 5b5c S*3i 2h1h 5d5c 4e5c+ 8e8f 8g8f B*2i G*4b 2i4g+ 7c6c 4d5c 4b3b 2b3b 6c8a N*6f 7g6f P*8g 7h8g 6e6f R*5a S*4b 5a6a+ 4g5g G*6h 5g4f 6a6f G*5f N*5h 5f6f 5h4f R*4i 7i8h N*6d 2e2d 6d7f 8h9h 4i4f+ 6h7h N*7e P*6g 7e8g+ 7h8g P*8h 2d2c+ 3b2c 6g6f 8h8i+ N*1e 2c3c B*2b 3c3b S*2c 3b4a 8a6c P*5b G*3b 4a5a 6c7c 5a6a 7c4f N*7e 6f6e 4c4d 4f5e G*8h 1h8h 8i8h 8g8h 7f8h+ 5e8h G*8g 8h8g R*6h P*7h 7e8g+",
+  "openingScore": 68
+}

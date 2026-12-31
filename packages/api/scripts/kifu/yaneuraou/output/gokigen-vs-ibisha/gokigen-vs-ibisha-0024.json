@@ -1,0 +1,150 @@
+{
+  "strategy": "gokigen-vs-ibisha",
+  "strategyLabel": "居飛車（超速）vs ゴキゲン中飛車（後手・美濃）",
+  "seed": 24,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると先手150点・後手40点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 78,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 16,
+  "deviations": [
+    {
+      "ply": 18,
+      "side": "gote",
+      "move": "5e5f",
+      "diff": 114
+    },
+    {
+      "ply": 19,
+      "side": "sente",
+      "move": "8h3c+",
+      "diff": 1019
+    },
+    {
+      "ply": 20,
+      "side": "gote",
+      "move": "2a3c",
+      "diff": 2055
+    },
+    {
+      "ply": 21,
+      "side": "sente",
+      "move": "5g5f",
+      "diff": 968
+    },
+    {
+      "ply": 22,
+      "side": "gote",
+      "move": "5b5f",
+      "diff": 150
+    },
+    {
+      "ply": 24,
+      "side": "gote",
+      "move": "B*3i",
+      "diff": 80
+    },
+    {
+      "ply": 26,
+      "side": "gote",
+      "move": "3i8d+",
+      "diff": 1662
+    },
+    {
+      "ply": 28,
+      "side": "gote",
+      "move": "3c4e",
+      "diff": 62
+    },
+    {
+      "ply": 30,
+      "side": "gote",
+      "move": "5f7f",
+      "diff": 2279
+    },
+    {
+      "ply": 32,
+      "side": "gote",
+      "move": "7f2f",
+      "diff": 2317
+    },
+    {
+      "ply": 34,
+      "side": "gote",
+      "move": "8d7e",
+      "diff": 134
+    },
+    {
+      "ply": 36,
+      "side": "gote",
+      "move": "7e6d",
+      "diff": 188
+    },
+    {
+      "ply": 38,
+      "side": "gote",
+      "move": "3a3b",
+      "diff": 80
+    },
+    {
+      "ply": 40,
+      "side": "gote",
+      "move": "3b3c",
+      "diff": 939
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 8
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 41,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 30,
+      "castleAchieved": 44,
+      "castleBroken": 68,
+      "castlesSeen": [
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "naka",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "kata_mino",
+    "senteCastlePly": 15,
+    "goteCastlePly": 44,
+    "senteAttack": "hayakuri",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 5c5d 2f2e 8b5b 5i6h 5d5e 4i5h 2b3c 3i4h 5a6b 3g3f 6b7b 6h7h 7b8b 4h3g 5e5f 8h3c+ 2a3c 5g5f 5b5f 3g4f B*3i 2h3h 3i8d+ 3f3e 3c4e 4f4e 5f7f P*7g 7f2f B*1h 8d7e 3e3d 7e6d N*4f 3a3b 3d3c+ 3b3c 3h3c+ 2f2h+ 3c2b 7a7b 4e5d P*5g 5h6h 2h1i 5d6c+ 1i1h 6c6d P*6b B*5d 1h2i S*5c 4a5a 2b1a L*6c P*5b B*5h 6i5h 5g5h+ 6h5h P*5g 1a5a 5g5h+ P*3i 6a5a 5b5a+ G*7a 5c6b+ 7a6b 5a6a 6b6a 6d6c 7b6c B*9e S*6i",
+  "openingScore": 554
+}

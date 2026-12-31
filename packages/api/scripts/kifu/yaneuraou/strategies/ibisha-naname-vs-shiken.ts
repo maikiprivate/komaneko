@@ -1,0 +1,77 @@
+import { MINO_CASTLES, defineStrategy } from '../strategy.js'
+
+/** 初級「急戦と受け」の斜め棒銀（▲４八銀 → ▲５七銀 → ▲４六銀 → ▲３五銀） */
+export default defineStrategy({
+  key: 'ibisha-naname-vs-shiken',
+  label: '居飛車の斜め棒銀（舟囲い）vs 四間飛車（美濃）',
+  group: 'taikou',
+  tags: ['初級 急戦と受け', '斜め棒銀'],
+  sente: {
+    label: '居飛車・舟囲い・斜め棒銀',
+    lines: [
+      [
+        '7六歩',
+        '2六歩',
+        '4八銀',
+        '6八玉',
+        '7八玉',
+        '5六歩',
+        '5八金右',
+        '2五歩',
+        '5七銀',
+        '3六歩',
+        '4六銀',
+      ],
+      [
+        '7六歩',
+        '2六歩',
+        '4八銀',
+        '6八玉',
+        '7八玉',
+        '5六歩',
+        '5八金右',
+        '5七銀',
+        '2五歩',
+        '4六銀',
+        '3六歩',
+      ],
+    ],
+  },
+  gote: {
+    label: '四間飛車・美濃',
+    lines: [
+      [
+        '3四歩',
+        '4四歩',
+        '4二飛',
+        '6二玉',
+        '7二玉',
+        '8二玉',
+        '7二銀',
+        '3三角',
+        '5二金左',
+        '9四歩',
+        '1四歩',
+      ],
+      [
+        '3四歩',
+        '4四歩',
+        '4二飛',
+        '6二玉',
+        '7二玉',
+        '8二玉',
+        '7二銀',
+        '5二金左',
+        '3三角',
+        '1四歩',
+        '9四歩',
+      ],
+    ],
+  },
+  fixedPlies: 6,
+  restrictUntilPly: 40,
+  expect: {
+    sente: { style: 'ibisha', castles: ['fune'], attack: 'naname_bougin' },
+    gote: { style: 'shiken', castles: MINO_CASTLES },
+  },
+})

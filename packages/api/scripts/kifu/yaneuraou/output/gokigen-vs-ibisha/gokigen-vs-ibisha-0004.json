@@ -1,0 +1,65 @@
+{
+  "strategy": "gokigen-vs-ibisha",
+  "strategyLabel": "居飛車（超速）vs ゴキゲン中飛車（後手・美濃）",
+  "seed": 4,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると先手150点・後手40点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 169,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 30.3,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 34,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 28,
+      "castleAchieved": 20,
+      "castleBroken": 76,
+      "castlesSeen": [
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "naka",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "kata_mino",
+    "senteCastlePly": 19,
+    "goteCastlePly": 20,
+    "senteAttack": "hayakuri",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 5c5d 2f2e 8b5b 3i4h 5d5e 5i6h 2b3c 6h7h 5a6b 3g3f 3a4b 4h3g 6b7b 3g4f 7b8b 4i5h 7a7b 7i6h 5e5f 5g5f 5b5f 2e2d 2c2d P*2b 5f7f 6h7g 7f7e 2b2a+ 7e2e 2h2e 2d2e 2a1a R*2f 2i3g 2f2i+ R*2a 4a3a 2a2e+ 2i1i 5h6h 1i4i P*7d 7c7d L*5i 4i4g 3g4e 3c7g+ 8h7g L*7f 4f5g 7f7g+ 8i7g B*3g 2e2g 3g4f+ B*5e S*7c 2g4g 4f4g N*8f 6c6d 5g5f 4g6i 6h6i G*7e B*3g R*3h R*5h 3h5h+ 5i5h P*5g 5h5g 8b9b P*5d R*3h L*5h 3h3i+ 5d5c+ 4c4d 5c4b 3a4b R*2b 4b5b S*4h 3i3g 5e3g 4d4e 5f4e 7e7f 5g5b+ B*3c G*6f 7f6f 6g6f 3c2b 5b6a N*7e G*6h G*7f G*8h 7b6a R*2a L*6g 2a2b+ R*6b 2b2h 6g6h+ 7h6h 7e6g+ 6h5i P*4g 5h5c+ P*2g 2h2g P*2f 2g2f P*2e 2f2h 4g4h+ 5i4h 7f6f 5c6b 6a6b 8f7d 6f5g 4h3i L*2f P*2g 7c7d R*7b N*8b 7b6b+ S*4h 3g4h 5g4h 2h4h P*4g 4h4g B*8d P*4h 8d6b S*7b P*7a 7b8a 9b8a 4g6g R*1i G*2i 2f2g+ 6g2g 2e2f 2g2h 1i2i+ 2h2i G*3g N*8e 8c8d B*5d S*7b N*7c 8a9b S*8a 7b8a 5d8a+ 9b8c S*7b",
+  "openingScore": 295
+}

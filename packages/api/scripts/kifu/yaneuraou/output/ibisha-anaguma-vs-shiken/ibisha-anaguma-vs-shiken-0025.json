@@ -1,0 +1,122 @@
+{
+  "strategy": "ibisha-anaguma-vs-shiken",
+  "strategyLabel": "居飛車穴熊 vs 四間飛車（美濃）",
+  "seed": 25,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、50手目まで戦法の手にしぼる（しぼると先手150点・後手40点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 142,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 36.4,
+  "deviations": [
+    {
+      "ply": 10,
+      "side": "gote",
+      "move": "9d9e",
+      "diff": 68
+    },
+    {
+      "ply": 20,
+      "side": "gote",
+      "move": "4c5d",
+      "diff": 55
+    },
+    {
+      "ply": 22,
+      "side": "gote",
+      "move": "5d6e",
+      "diff": 110
+    },
+    {
+      "ply": 32,
+      "side": "gote",
+      "move": "6e7f",
+      "diff": 115
+    },
+    {
+      "ply": 34,
+      "side": "gote",
+      "move": "6c6d",
+      "diff": 86
+    },
+    {
+      "ply": 36,
+      "side": "gote",
+      "move": "4d4e",
+      "diff": 226
+    },
+    {
+      "ply": 38,
+      "side": "gote",
+      "move": "2b3c",
+      "diff": 484
+    },
+    {
+      "ply": 40,
+      "side": "gote",
+      "move": "3c4d",
+      "diff": 120
+    },
+    {
+      "ply": 42,
+      "side": "gote",
+      "move": "4d3c",
+      "diff": 152
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 13,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 71,
+      "castleAchieved": 23,
+      "castleBroken": 121,
+      "castlesSeen": [
+        "fune",
+        "anaguma"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 62,
+      "castleAchieved": 28,
+      "castleBroken": 52,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "anaguma",
+    "goteCastle": "taka_mino",
+    "senteCastlePly": 23,
+    "goteCastlePly": 48,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5g5f 9c9d 4i5h 9d9e 5i6h 4a5b 6h7h 5a6b 9i9h 3a3b 8h7g 3b4c 7h8h 4c5d 8h9i 5d6e 7i8h 6b7b 6i7i 7b8b 4h5g 7a7b 5h6h 1c1d 6h7h 6e7f 7g6h 6c6d 3g3f 4d4e 2f2e 2b3c 2h3h 3c4d 3h2h 4d3c 5g6f 5c5d 2e2d 2c2d 2i3g 5b6c 2h2g 1d1e 5f5e 6d6e 6f7g 7f7g 6h7g 4e4f 5e5d 4f4g+ 7g3c+ 2a3c B*7e 4b5b 2g2d S*7d S*4c 7d7e 4c5b+ 6a5b P*4c P*5a 2d2a+ B*6d 4c4b+ 6d4b 2a1a S*6b R*3b 4g3g P*4c 4b6d L*5c 6b5c 5d5c+ 6d5c 3b5b+ 5a5b 4c4b+ N*7f 4b5b 5c4d P*7g R*5i 7g7f 5i5b+ 7f7e P*5a 1a1d L*7f S*7g 7f7g 8i7g B*5g 1d3d S*4c L*5f 5b4b 3d4d 4c4d S*5d 6c5d 5f5d 4b6b G*4c 6e6f 6g6f R*4i B*8e P*6g 8e6g 4i7i+ 8h7i 6b6f R*4b S*6i G*8i 6i7h 7i7h G*7i S*7f 9e9f 9g9f P*9g 9h9g P*9e 7e7d 9e9f 7d7c+ 8b7c 7g6e 7c6d N*5f 6f5f",
+  "openingScore": 247
+}

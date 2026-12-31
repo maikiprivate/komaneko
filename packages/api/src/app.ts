@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import cors from '@fastify/cors'
 import rateLimit from '@fastify/rate-limit'
-import Fastify from 'fastify'
+import Fastify, { type FastifyPluginAsync } from 'fastify'
 import { prisma } from './db/client.js'
 import { adminBackupRouter } from './modules/admin/backup/backup.router.js'
 import { adminDashboardRouter } from './modules/admin/dashboard/dashboard.router.js'
 import { adminFeedbackRouter } from './modules/admin/feedback/feedback.router.js'
+import { isKifuEnabled } from './modules/admin/kifu/kifu.enabled.js'
 import { adminLessonRouter } from './modules/admin/lesson/lesson.router.js'
 import { adminSkipTestRouter } from './modules/admin/skip-test/skip-test.router.js'
 import { adminTsumeshogiRouter } from './modules/admin/tsumeshogi/tsumeshogi.router.js'
@@ -133,6 +134,16 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   // 管理者用 ダッシュボードAPI
   await app.register(adminDashboardRouter, { prefix: '/api/admin/dashboard' })
+
+  // 参考棋譜（管理者専用・手元だけ）。KIFU_DATABASE_URL があり本番でないときだけ出す。
+  // 本番のビルド（tsc）には入れないので、文字列の変数で読み込む（tsconfig.json の exclude）
+  if (isKifuEnabled()) {
+    const kifuRouterPath = './modules/admin/kifu/kifu.router.js'
+    const { adminKifuRouter } = (await import(kifuRouterPath)) as {
+      adminKifuRouter: FastifyPluginAsync
+    }
+    await app.register(adminKifuRouter, { prefix: '/api/admin/kifu' })
+  }
 
   return app
 }

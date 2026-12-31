@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 8,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 96,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 16.8,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 50,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": null,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 3a2b 3i4h 2b3c 3g3f 7a6b 4g4f 6c6d 5i6h 6b6c 2i3g 6c5d 4h4g 7c7d 4g5f 8a7c 6h7i 5a4b 4i5h 4b3a 2f2e 1c1d 1g1f 6a6b 3g4e 3c4b 2e2d 2c2d B*6f B*2b 6f2b+ 3a2b 2h2d P*2c 2d3d 4c4d 3d4d 4b4c B*6f 4c4d 6f4d 2b1b 4e5c+ R*2i S*6i 5d6e 5c6b 6e5f 5g5f S*3c 4d5c+ 7c6e P*2d 2c2d S*4c 3b4c 5c4c 8b8c 4c5d 2i1i+ P*2b 3c2b G*3b P*4c P*2c 2b2c G*2b 1b1c 3b2a 2c3d N*2f 8e8f 7g8f L*5g 2a1a 1c2b 2f3d 2b2c 5h6h S*5h L*2h B*3c 8f7g 5h6i+ 6h6i 1i6i",
+  "openingScore": 53
+}

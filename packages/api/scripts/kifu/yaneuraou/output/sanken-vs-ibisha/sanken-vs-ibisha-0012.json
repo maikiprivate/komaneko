@@ -1,0 +1,66 @@
+{
+  "strategy": "sanken-vs-ibisha",
+  "strategyLabel": "三間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 12,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 128,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 29.3,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 31,
+      "castleAchieved": 23,
+      "castleBroken": 29,
+      "castlesSeen": [
+        "hon_mino",
+        "kimura_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 84,
+      "castleAchieved": 18,
+      "castleBroken": 68,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "sankan",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "hon_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 23,
+    "goteCastlePly": 18,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h7h 8d8e 8h7g 6a5b 7i6h 7a6b 6i5h 6c6d 6h6g 5a4b 5i4h 7c7d 4h3h 4b3b 4g4f 5c5d 3h2h 9c9d 3i3h 6b5c 1g1f 1c1d 9g9f 8b8c 3h4g 6d6e 7h6h 8e8f 7g8f 5c4b 8i7g 8a7c 6g7h 9d9e 6f6e 9e9f P*9h 7c8e 6e6d 8e7g+ 8f7g 2b7g+ 7h7g P*6g 6h8h B*2b N*6f N*6e 5h6g 6e7g+ 6g7g S*5e N*5h 5e6d B*7b 8c8d 8g8f P*6e 8f8e 8d8b 7b5d+ 6e6f 7g6f 5b5c 5d4e 6d6e P*6g 6e7f 8h8i 7f7g 4i3h 5c6d 1f1e P*6e 6f7f 7g7h+ 8i4i 7d7e 7f8f 8b5b 1e1d 5b5g+ 1d1c+ 2b1c 1i1c 1a1c P*1d 1c1d P*1e 1d1e P*1f 1e1f 3h4h 5g6h B*8b P*1g 2h3h P*5f 4e5f L*5b P*5c 4b5c 5f3d P*5f 3d5f 1g1h+ 8b9a+ N*1g L*2e 3a2b 4f4e 1g2i+ 4g4f 1h2h 3h4g 2h3i 4i8i 7h8i 4e4d 5c4d 9a6d 3i3h 4h3h 5b5f",
+  "openingScore": -101
+}

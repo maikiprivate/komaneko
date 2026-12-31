@@ -1,0 +1,67 @@
+// 参考棋譜（管理画面の「参考棋譜」）のスキーマ
+//
+// 本番の DB とは別の、手元だけの DB（KIFU_DATABASE_URL）に置く。本番には作らない。
+// 詳しくは docs/designs/kifu-collection.md
+//
+// 移行:   pnpm --filter @komaneko/api kifu:migrate
+// 生成:   pnpm --filter @komaneko/api kifu:generate（packages/api/generated/kifu-client に出る。コミットしない）
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/kifu-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("KIFU_DATABASE_URL")
+}
+
+// 1局の棋譜
+model Kifu {
+  id             String    @id @default(uuid())
+  source         String // floodgate（Floodgate の年ごとの棋譜）| manual（管理画面で貼り付け・ファイル）| yaneuraou（やねうら王どうしで作った棋譜。scripts/kifu/yaneuraou）
+  sourceRef      String?   @unique @map("source_ref") // 出どころの目印（Floodgate はファイル名から .csa を除いたもの）。同じ棋譜を二度入れない
+  sourceNote     String    @default("") @map("source_note") // 出典のメモ（手で入れたとき）
+  startSfen      String    @map("start_sfen") // はじめの局面
+  moves          String[] // 指し手（USI）
+  moveCount      Int       @map("move_count")
+  result         String // sente（先手勝ち）| gote（後手勝ち）| draw（千日手・持将棋など）| unknown
+  endReason      String    @default("") @map("end_reason") // resign | sennichite | time_up | illegal | max_moves | jishogi | abort | ...
+  senteName      String    @default("") @map("sente_name")
+  goteName       String    @default("") @map("gote_name")
+  senteRate      Int?      @map("sente_rate") // Floodgate のレーティング
+  goteRate       Int?      @map("gote_rate")
+  playedAt       DateTime? @map("played_at") // 対局の開始時刻
+  // 自動で決めたもの（docs/designs/kifu-collection.md「戦型・囲いの決め方」）
+  senteStyle     String?   @map("sente_style") // ibisha | naka | shiken | sankan | mukai | furi_other。決められないときは null
+  goteStyle      String?   @map("gote_style")
+  matchup        String? // aiibisha（相居飛車）| taikou（対抗形）| aifuri（相振り飛車）
+  senteCastle    String?   @map("sente_castle") // kata_mino | hon_mino | taka_mino | gin_kanmuri | kimura_mino | kin_musou | fune | yagura | anaguma
+  goteCastle     String?   @map("gote_castle")
+  senteCastlePly Int?      @map("sente_castle_ply") // その囲いに初めてなった手数
+  goteCastlePly  Int?      @map("gote_castle_ply")
+  senteAttack    String?   @map("sente_attack") // 攻め方（居飛車の側だけ）: bougin | naname_bougin | hayakuri | hayashikake | koshikake
+  goteAttack     String?   @map("gote_attack")
+  // やねうら王で作った棋譜（source = yaneuraou）だけ
+  strategy       String? // 戦法の key（scripts/kifu/yaneuraou/strategies の key。例: shiken-vs-bougin）
+  strategyLabel  String    @default("") @map("strategy_label") // 戦法の名前（例: 四間飛車（美濃）vs 棒銀）
+  genMethod      String    @default("") @map("gen_method") // 作り方（例: 最初の5手を決め、30手目まで戦法の手にしぼる）
+  genNodes       Int?      @map("gen_nodes") // 1手に読んだ局面の数
+  genEval        String    @default("") @map("gen_eval") // エンジンと評価ファイル（例: やねうら王 532a60f / 水匠5 768068f0）
+  genSeed        Int?      @map("gen_seed") // 乱数の種（同じ種なら同じ棋譜になる）
+  tags           String[]  @default([])
+  note           String    @default("")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@index([playedAt])
+  @@index([moveCount])
+  @@index([senteStyle, goteStyle])
+  @@index([senteCastle])
+  @@index([goteCastle])
+  @@index([result])
+  @@index([strategy])
+  @@index([senteAttack])
+  @@index([goteAttack])
+  @@map("kifus")
+}

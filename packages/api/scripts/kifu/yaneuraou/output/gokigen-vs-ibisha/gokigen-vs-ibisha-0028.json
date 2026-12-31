@@ -1,0 +1,115 @@
+{
+  "strategy": "gokigen-vs-ibisha",
+  "strategyLabel": "居飛車（超速）vs ゴキゲン中飛車（後手・美濃）",
+  "seed": 28,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると先手150点・後手40点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 122,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 21.8,
+  "deviations": [
+    {
+      "ply": 18,
+      "side": "gote",
+      "move": "5e5f",
+      "diff": 122
+    },
+    {
+      "ply": 19,
+      "side": "sente",
+      "move": "5g5f",
+      "diff": 1303
+    },
+    {
+      "ply": 20,
+      "side": "gote",
+      "move": "5b5f",
+      "diff": 275
+    },
+    {
+      "ply": 21,
+      "side": "sente",
+      "move": "7i6h",
+      "diff": 176
+    },
+    {
+      "ply": 22,
+      "side": "gote",
+      "move": "5f7f",
+      "diff": 89
+    },
+    {
+      "ply": 24,
+      "side": "gote",
+      "move": "7f7d",
+      "diff": 1446
+    },
+    {
+      "ply": 26,
+      "side": "gote",
+      "move": "4b5c",
+      "diff": 42
+    },
+    {
+      "ply": 30,
+      "side": "gote",
+      "move": "3d3e",
+      "diff": 41
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": null,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 22,
+      "castleAchieved": 32,
+      "castleBroken": 60,
+      "castlesSeen": [
+        "kata_mino",
+        "hon_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "naka",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "hon_mino",
+    "senteCastlePly": 13,
+    "goteCastlePly": 36,
+    "senteAttack": "hayakuri",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 5c5d 2f2e 8b5b 3i4h 5d5e 4i5h 2b3c 5i6h 3a4b 6h7h 5a6b 3g3f 6b7b 4h3g 5e5f 5g5f 5b5f 7i6h 5f7f 6h7g 7f7d 3g4f 4b5c 4f5g 7b8b 8h7i 3d3e 3f3e 7a7b 5g6f 7d4d 9g9f 4a5b 2h3h 5c5d 4g4f 6c6d 3h3f P*5f 3e3d 3c4b 7g7f 6d6e 7f6e 5d6e 6f6e S*5g S*4e 5g5h 6i5h G*5g 5h5g 5f5g+ 7i5g 4d8d G*5h 5b6c P*7f 6c6d 6e6d 8d6d G*6h 9c9d P*5d G*6e S*5f 6e5f 4e5f 6d5d P*5e 5d7d G*7e 4b7e 7f7e 7d8d B*6e P*5d 7e7d 8d7d 6e7d 7c7d R*2b 5d5e 5f6e S*5f P*7c 8a7c 6e7d B*5d 4f4e P*7g 6h7g P*7f 7g7f 5d7f 3f5f 5e5f S*6b G*5b 6b6a 7b6a G*6c P*7b 7d7c 7b7c 5g3e P*6b 6c5b S*5g 5h5g S*6i 7h6i 7f8g+ 6i5h R*3h 5h4g 3h3e+ S*7a 8b9b",
+  "openingScore": 151
+}

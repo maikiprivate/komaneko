@@ -1,0 +1,67 @@
+{
+  "strategy": "ibisha-naname-vs-shiken",
+  "strategyLabel": "居飛車の斜め棒銀（舟囲い）vs 四間飛車（美濃）",
+  "seed": 4,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 122,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 28.5,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 11,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 62,
+      "castleAchieved": 17,
+      "castleBroken": 33,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 36,
+      "castleAchieved": 22,
+      "castleBroken": 32,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino",
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "taka_mino",
+    "senteCastlePly": 17,
+    "goteCastlePly": 30,
+    "senteAttack": "naname_bougin",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5i6h 5a6b 5g5f 4a5b 2f2e 2b3c 4h5g 9c9d 6h7h 1c1d 4i5h 6b7b 3g3f 7b8b 5g4f 7a7b 9g9f 3a3b 1g1f 3b4c 5f5e 6c6d 8g8f 5b6c 3f3e 6d6e 7h8g 3d3e 4f3e 4b3b 7i7h 5c5d P*3d 3c4b 5e5d 6c5d 2e2d 2c2d 2h2f 8c8d 8h7g 8d8e 8f8e P*8f 8g8h 8a9c 8e8d P*5g 5h5i 9c8e 7g6h 6e6f 6g6f 4c3d 2f2d 4b2d 3e2d 3d4c B*4a 5g5h+ 6i5h P*5g 6h5g 3b5b P*3d 6a5a 4a5b+ 4c5b R*3a 5a6a 3a2a+ B*5e N*7g 8e7g+ 8i7g P*5f 5g6h N*7d 8d8c+ 7b8c P*8d 8c7b 8d8c+ 7b8c P*8d 8c8d P*5c 5d5c P*8c 8b9c 6h4f 5e4f 4g4f 7d6f B*8b 9c8c 8b9a+ 6f7h+ 8h7h 8f8g+ 7h8g R*8i 8g7h 8i9i+ L*8i 9i9h 7h6g 9h8i 5i6h P*6f 6g6f P*6e 7g6e 5c6d N*6g L*5d",
+  "openingScore": -14
+}

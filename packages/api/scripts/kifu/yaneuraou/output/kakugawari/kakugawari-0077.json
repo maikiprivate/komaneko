@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 77,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 256,
+  "result": "draw",
+  "endReason": "max_moves",
+  "seconds": 59.5,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 53,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 78,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 6c6d 2f2e 3a2b 5i6h 2b3c 3i4h 7a6b 3g3f 7c7d 2i3g 5a4b 4i5h 6b6c 6h7i 6c5d 4g4f 8a7c 4h4g 4b3a 4g5f 6a6b 9g9f 1c1d 3g4e 3c4b B*6f B*4d 2e2d 2c2d 2h2d P*2b 2d3d 8e8f 8g8f 4d6f 6g6f B*3g 7f7e 3g4f+ P*4g 5d4e 3d3b+ 3a3b 4g4f R*2i G*6i 4e5f B*3h 2i1i+ 3h5f L*5d 5f7d P*7f B*4a 3b3c 7g6h 8b8f P*8g 8f8a P*2i P*3d 3f3e 3d3e 4a6c+ 6b6c 7d6c+ 8a3a G*4a 1i2i 4a3a 4b3a R*7a S*4b 7a7c+ P*8h 7h8h 6d6e 7c6d 3c2d 6d6e B*3f N*5i N*5e 6e7f G*4g P*2e 2d2e S*4e 4g5h 4e3f 3e3f 6i5h 3f3g+ 5g5f 5e4g+ 5h4g 3g4g 8h7h 2e2f 7i8h P*3f 5f5e 3f3g+ 5e5d 5c5d 5i4g 3g4g 6c5d P*3f B*8c G*3g 7f6g N*3e 8c6e+ 2f1g 7e7d 1g2h 7d7c+ G*8e 8i7g S*7f 7g8e 7f6g+ 6h6g P*8d 8h7g 2i9i 7g8f L*6a L*6d 6a6d 5d6d 4g5g 6g7f 3e4g+ 8f7e 8d8e 7e7d R*5h P*7i 4g3h P*3i 2h3i 7d8c 5g6h S*8h 9i8i G*9i 6h7h 9i8i 7h8i 8c8b 4b5c 6d9g 8i8h 8b9a S*6d 6e7d 8h9h 9g6d 5c6d 7d6d B*5d 6d5d 5h5d+ L*8c 1d1e R*6a 3a3b B*6c 5d6d 6a6b+ 6d6f S*6g 6f6c 7c6c 3b2c R*5i 3h4i 5i5a+ 1e1f 6c7c B*4d 6b6d 4d9i+ 5a2a 1a1e 2a1a 1f1g+ 1a1e B*4b 1e7e 4b6d 7e6d 9i8i N*7g 8i7i 7g8e 7i4f 6d5c 4f6h 8e9c+ G*7g G*5h 6h3e 5c5e 3e4d B*6f P*5g 5e5g R*6a 8c8a+ 6a6f 5g6f 4d6f 6g6f 7g7f B*6e L*5f 6e5f 3g3h 6f5g 3f3g+ 5f6e R*7i 6e4c+ 9h8h 4c4d S*8d 4d8h 7i6i+ 5h6h 6i5i S*8b P*6f L*7h 7f6g 9c8c 8d8e 6h6g 6f6g+ 8h2b G*1b 2b4d 3i2h",
+  "openingScore": 3
+}

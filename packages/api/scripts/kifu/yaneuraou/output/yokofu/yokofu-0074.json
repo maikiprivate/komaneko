@@ -1,0 +1,61 @@
+{
+  "strategy": "yokofu",
+  "strategyLabel": "横歩取り（△８四飛）",
+  "seed": 74,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の17手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 131,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 25.2,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 69,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 50,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d 2b3c 3d3f 5a5b 3f2f 3a2b 5i5h 8f8d P*8g 2b2c 3i3h 7a6b 3g3f 8d7d 1g1f 1c1d 2i3g P*2d 3f3e 3c8h+ 7i8h 2d2e 2f2e 1d1e 1f1e P*3f 3g4e 7d7f 8h7g 7f7d 2e2f 6a5a B*6f P*2b 5h6i 7d5d 1e1d 2c2d 6i7i 6c6d 7g7f 2d3e 2f2e 3e4d 4g4f 3f3g+ 3h3g 6d6e 7f6e B*4g 2e1e 4g6e+ 4e5c+ 4d5c 1e6e N*7d 6f7e S*6d 7e6d 5d6d 6e6d 5c6d B*3f R*2i P*3i B*2g R*8b 2g3f+ 3g3f 2i1i+ B*4e B*1g S*6c 5b4a 8b8a+ P*6a 6c7b+ 2a3c N*6c 5a5b 7b6a 4a4b 6a6b 1g6b+ S*5a 5b5a 6c5a+ 3c4e 3f4e 1i1d N*5d 1d5d 4e5d 4b3c 5d4e B*2e G*3f 2e1f 5a5b L*7e P*7g 6b5b 8a1a N*6f L*3e P*3d 1a1f 3c4b 3e3d 6f7h+ 7i7h N*6f 7h6h 7e7g+ 8i7g G*7h 6h5i",
+  "openingScore": 356
+}

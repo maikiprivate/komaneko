@@ -1,0 +1,65 @@
+{
+  "strategy": "yagura",
+  "strategyLabel": "相矢倉（金矢倉）",
+  "seed": 9,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 120,
+  "result": "draw",
+  "endReason": "sennichite",
+  "seconds": 20.9,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 16
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": null,
+      "castleAchieved": 31,
+      "castleBroken": 63,
+      "castlesSeen": [
+        "yagura"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 80,
+      "castleAchieved": 32,
+      "castleBroken": 58,
+      "castlesSeen": [
+        "yagura"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": "yagura",
+    "goteCastle": "yagura",
+    "senteCastlePly": 31,
+    "goteCastlePly": 32,
+    "senteAttack": null,
+    "goteAttack": "bougin"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 7i6h 3c3d 6g6f 7a6b 5g5f 4a3b 4i5h 5a4a 6i7h 3a4b 3g3f 5c5d 3i4h 7c7d 5i6i 4b3c 6h7g 4c4d 5h6g 2b3a 8h7i 3a6d 4h3g 4a3a 7i6h 3a2b 6i7i 6a5b 7i8h 5b4c 1g1f 6b7c 3f3e 3d3e 6h3e 8d8e 3e4f 7c8d 2g2f 9c9d 2f2e 7d7e 7f7e 8d7e P*7f 7e8d 4f6d 6c6d B*6c B*4i 3g4f P*3h 4f3e 3h3i+ P*3d 3c3d 3e3d 4c3d 6c5d+ 8e8f 7g8f S*6i 2e2d 2c2d 6g6h 6i7h+ 6h7h 3i3h S*4a 3b3c 2h2g G*4b P*2c 3c2c S*3b 4b3b 4a3b+ 8b3b 5d3b 2b3b R*8b S*4b G*5c S*4a 5c4b 4a4b S*5c G*4a 5c4b+ 4a4b S*5c S*3c 5c4b+ 3c4b G*5c S*3a 5c4b 3a4b S*5c G*3a 5c4b+ 3a4b S*5c S*4a 5c4b+ 4a4b G*5b S*3a 5b4b 3a4b S*5c G*4c 5c4b+ 4c4b S*5c S*3a 5c4b+ 3a4b",
+  "openingScore": 62
+}

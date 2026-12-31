@@ -91,6 +91,11 @@ export const ErrorCodes = {
       'この問題は遊んだ記録があるので削除できません。かわりに非公開（アーカイブ）にしてください',
   },
 
+  // ========== 参考棋譜（管理・手元だけ） ==========
+  KIFU_NOT_FOUND: { status: 404, message: '棋譜が見つかりません' },
+  KIFU_PARSE_ERROR: { status: 400, message: '棋譜が読めません' },
+  KIFU_DUPLICATE: { status: 409, message: '同じ棋譜がもうあります' },
+
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },
 

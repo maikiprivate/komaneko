@@ -1,0 +1,105 @@
+{
+  "strategy": "sanken-vs-ibisha",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.2
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.9
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.7
+    },
+    "4": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 33.7
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 36.5
+    },
+    "7": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 33.5
+    },
+    "8": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 38.4
+    },
+    "9": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.9
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.9
+    },
+    "11": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.9
+    },
+    "12": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.3
+    },
+    "13": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.3
+    },
+    "14": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.4
+    },
+    "15": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 34.8
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.8
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.3
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.9
+    },
+    "19": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.5
+    },
+    "20": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.6
+    }
+  }
+}

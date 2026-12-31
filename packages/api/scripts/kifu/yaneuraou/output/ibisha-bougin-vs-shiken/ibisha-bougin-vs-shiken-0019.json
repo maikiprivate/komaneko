@@ -1,0 +1,79 @@
+{
+  "strategy": "ibisha-bougin-vs-shiken",
+  "strategyLabel": "居飛車の棒銀（舟囲い）vs 四間飛車（美濃）",
+  "seed": 19,
+  "branch": {
+    "sente": 2,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると250点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 224,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 53.5,
+  "deviations": [
+    {
+      "ply": 20,
+      "side": "gote",
+      "move": "4d4e",
+      "diff": 277
+    },
+    {
+      "ply": 22,
+      "side": "gote",
+      "move": "2a3c",
+      "diff": 2810
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 77,
+      "castleAchieved": 13,
+      "castleBroken": 39,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 40,
+      "castleAchieved": 18,
+      "castleBroken": 96,
+      "castlesSeen": [
+        "kata_mino",
+        "hon_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "hon_mino",
+    "senteCastlePly": 13,
+    "goteCastlePly": 24,
+    "senteAttack": "bougin",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i3h 8b4b 4i5h 5a6b 5i6h 9c9d 2f2e 2b3c 6h7h 6b7b 5g5f 7b8b 3h2g 7a7b 2g2f 4d4e 8h3c+ 2a3c B*5g 4a5b 9g9f B*6d 2f1e 4e4f 4g4f 1c1d 2e2d 6d4f 5g6f 1d1e 2d2c+ P*2g 2h2g 4f7i+ 7h7i 4b4i+ 6f3c+ S*4g 5h5i 4i3h 2g2f S*5h 3c7g 5h5i 6i5i G*5h 5i5h 4g5h+ B*6f 6c6d 2f2e 3h4i 7i8h G*6h 6f1a+ 5h5g 1a6f 4i7i 8h9h 6h7h G*8h 7h7g 8h7g 7i5i G*7h 5g6h S*8h B*4g 3g3f 4g3f+ 2e2h 3f4f 2h6h 4f6h 7h6h 5i6h B*1c 6h5i L*7i 5i2i 1c3a+ 2i1i 7g7h 9d9e S*8e G*8d 8e8d 8c8d 9f9e L*9f N*9g 8b7a P*4c 1i4i 4c4b+ 5b4b G*4h 4i4h 6f4h 4b5b R*4a 9f9g+ 8h9g N*8e 4h8d G*7d 8d7d 7c7d L*8f 8e9g+ 8i9g P*8c 8f8c+ 7b8c G*8b 7a8b 4a6a+ G*7b N*9d 9a9d 9e9d P*9f S*9c 8a9c 9d9c+ 8b9c G*9e 9f9g+ 9h9g N*8e 9e8e P*9f 9g9f L*9d 9f8f B*5i N*7g S*8d 9i9d 9c8b 9d9b+ 8b7c 6a7b 7c7b G*8b 7b6c 8b8c R*9d S*7b 6c5d L*9g 8d8e 8f8e 9d9g+ S*4c 5b4c L*4f S*4e 8e7d 4e4f 7d7c 5d4e 3a3b 4c5d 7c8b 4e3f 7g8e 5i4h+ 8b9a 9g9e 8e7c+ 9e2e 2c3c L*3a 3b4b 3a3c 7c6c 5d6e 7f7e 6e5f 7e7d L*7e 7d7c+ 7e7h+ 7i7h 5f6g 7h7d S*2h 6c6d 3d3e 7c6c 3f2g 4b5b 3c3d N*4e G*2c 4e5c+ R*7i 7d7c+ 2g1g P*4d 4f4g+ 4d4c+ G*7h P*3c 3e3f 3c3b+ 3f3g+ 3b3c 2c2d 4c4d 3d3f 5b2e 2d2e 8g8f N*8g 8f8e S*5h R*8f B*9h",
+  "openingScore": -7
+}

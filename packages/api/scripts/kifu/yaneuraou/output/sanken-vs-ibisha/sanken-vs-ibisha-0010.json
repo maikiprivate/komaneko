@@ -1,0 +1,66 @@
+{
+  "strategy": "sanken-vs-ibisha",
+  "strategyLabel": "三間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 10,
+  "branch": {
+    "sente": 1,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 124,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 28.9,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 33,
+      "castleAchieved": 23,
+      "castleBroken": 52,
+      "castlesSeen": [
+        "hon_mino",
+        "kata_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 61,
+      "castleAchieved": 18,
+      "castleBroken": 30,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "sankan",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "hon_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 23,
+    "goteCastlePly": 18,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h7h 6c6d 6i5h 8d8e 5i4h 7a6b 8h7g 5a4b 7i6h 7c7d 4h3h 4b3b 1g1f 6a5b 6h6g 5c5d 3h2h 9c9d 3i3h 1c1d 6g5f 2c2d 5f4e 8e8f 8g8f 3b2c 4e3f 6d6e 7h6h 8a7c 7f7e 7d7e 6f6e 2b7g+ 8i7g 7e7f 6h6f 7f7g+ P*7d B*7e 6f4f 7c6e P*6c 6e5g+ B*3i 5g5h 3i7e 5h4i 3h4i 3a3b 6c6b+ 8b6b N*6d 5b5c 7d7c+ 6b6d 7e6d 5c6d R*6a N*4d B*8e P*6c 7c6c P*8d 6c5b B*7e P*6f 8d8e 5b4a N*5g G*3i 5g4i+ 3i4i B*6g 4i3i S*5b 6a9a+ 5b4a L*6i 6g5f+ 3f4e 5f4f 4g4f R*8h N*3h 6d5e 9a7a 7g7f B*6c G*3a 6c7d+ P*6c S*5b G*3c 8f8e 8h7h+ 1f1e 7h6i 7d4g 6i6g 5b4a 3a4a 4g1d 1a1d 1e1d P*1b 4e4d 3c4d N*1e 2c3c S*2c S*3a L*4h 6g6i 2c3b+ 4a3b S*4a 3b4b P*5i 6i5i",
+  "openingScore": -283
+}

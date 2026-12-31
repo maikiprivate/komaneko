@@ -1,0 +1,67 @@
+{
+  "strategy": "sanken-vs-ibisha",
+  "strategyLabel": "三間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 16,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 116,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 25.8,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 33,
+      "castleAchieved": 23,
+      "castleBroken": 35,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino",
+        "gin_kanmuri"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 66,
+      "castleAchieved": 18,
+      "castleBroken": 26,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "sankan",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "gin_kanmuri",
+    "goteCastle": "fune",
+    "senteCastlePly": 37,
+    "goteCastlePly": 18,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h7h 6c6d 5i4h 7a6b 7i6h 6a5b 6i5h 8d8e 8h7g 5c5d 6h6g 5a4b 4h3h 4b3b 4g4f 7c7d 3h2h 9c9d 3i3h 2c2d 5h4g 3b2c 5g5f 8a7c 1g1f 1c1d 2g2f 3a3b 7h8h 2c1b 3h2g 9d9e 4i3h 3b2c 3g3f 4a3b 2i3g 5b4b 4f4e 8b8a 6g5h 6b5c 8h6h 4c4d 4e4d 8e8f 8g8f 5c4d 6h6i 4d3c 1i1h P*8h 7g6h 5d5e 8i7g 8a8f 1f1e 1d1e P*1c 2b1c 7g6e 8f8g+ 6e7c+ 8g7h 4g4h 1b2b 6h4f P*4g 3h4g 2d2e 4f1c+ 2a1c 6i1i P*4f 4g4f 2e2f 2g2f B*6g B*6i 7h6h 3f3e 3d3e P*1d 2c1d 1h1e P*2g 2h3h 1d1e 1i1e L*2c N*1d 2b3a S*5g 6h5i 3h4g 2c2f 3g4e 6g7f+ 4e3c+ 4b3c P*3d 3c3d 4f3e S*2e S*2b 3a4a 3e3d 2e3d 4h4i N*3e 1e3e 3d3e",
+  "openingScore": -1
+}

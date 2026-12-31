@@ -607,7 +607,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/4ppp1p/p1pp3p1/1p7/2PP5/PPB1PPPPP/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "l2g1gsnl/1r1s1k1b1/2npppppp/p1p6/1p7/2PP4P/PPB1PPPP1/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -706,7 +706,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsg1gsnl/1r3k1b1/pp1pppp2/2p4pp/9/P1PP4P/1P2PPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "l1sgkgsnl/1r5b1/ppnpppppp/2p6/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1564,7 +1564,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lnsg1gsnl/1r3k1b1/p2pppp2/2p4pp/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/3pppppp/p1p6/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1758,7 +1758,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "l1s1kgsnl/1r2g2b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/2p1pppp1/p2p4p/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1957,7 +1957,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lnsgkgsnl/1r5b1/p2pppp1p/2p4p1/1p7/P1P1P4/1PBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppp1p/7p1/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2270,7 +2270,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/P1P1P4/1PBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3791,7 +3791,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "lnsg1gsnl/1r3k1b1/4ppp2/p1pp3pp/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/2p1pppp1/p2p4p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [

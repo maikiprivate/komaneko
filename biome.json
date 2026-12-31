@@ -35,7 +35,9 @@
       "coverage",
       ".git",
       "*.min.js",
-      "packages/admin/scripts/lesson-autogen/output"
+      "packages/admin/scripts/lesson-autogen/output",
+      "packages/api/generated",
+      "packages/api/scripts/kifu/yaneuraou/output"
     ]
   }
 }

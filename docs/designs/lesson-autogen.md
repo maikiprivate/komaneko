@@ -9,6 +9,7 @@
 - 生成物（seed=42）: `packages/admin/scripts/lesson-autogen/output/kin-lesson.json`（取り込み用）、`kin-lesson.md`（盤面図）、
   `advanced-lesson.json` / `advanced-lesson.md`（手筋と囲い）
 - アプリなしで全問題を見る: `output/viewer/index.html`（1枚の HTML）、`output/viewer/png/*.png`（問題ごとの盤面図）
+- やねうら王の点検: 作ったら `pnpm audit:yaneuraou`。直すべき問題は次の生成で差し替わる（`soundness.ts` が判定のキャッシュを読む）。[lesson-yaneuraou-check.md](lesson-yaneuraou-check.md)
 - ブランチ: `feature/lesson-autogen-poc`（main へは未マージ）
 
 ## 最小コース「駒の動かし方」

@@ -1,0 +1,252 @@
+{
+  "strategy": "ibisha-anaguma-vs-shiken",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.2
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.1
+    },
+    "4": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 20.9
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.5
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.8
+    },
+    "7": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 39.1
+    },
+    "8": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 20.3
+    },
+    "9": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 23.1
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 46.7
+    },
+    "11": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 45.1
+    },
+    "12": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 41.9
+    },
+    "13": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 27.2
+    },
+    "14": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 53.9
+    },
+    "15": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 30.8
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 62.2
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 35.5
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 63.2
+    },
+    "19": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 43
+    },
+    "20": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 44.4
+    },
+    "21": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 33.3
+    },
+    "22": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 43.8
+    },
+    "23": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 38.6
+    },
+    "24": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 38.6
+    },
+    "25": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 36.4
+    },
+    "26": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 30.8
+    },
+    "27": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 34.7
+    },
+    "28": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 46
+    },
+    "29": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.5
+    },
+    "30": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.4
+    },
+    "31": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.2
+    },
+    "32": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 25
+    },
+    "33": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 17.1
+    },
+    "34": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.7
+    },
+    "35": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.4
+    },
+    "36": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 32.3
+    },
+    "37": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 30.3
+    },
+    "38": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 24.7
+    },
+    "39": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.7
+    },
+    "40": {
+      "accepted": false,
+      "problems": [
+        "後手の囲いができない"
+      ],
+      "seconds": 28.7
+    },
+    "41": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.9
+    }
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "matchup": "naka-vs-ibisha",
+  "method": "B",
+  "nodes": 300000,
+  "diverge": [
+    2,
+    3,
+    2,
+    2,
+    2,
+    3,
+    8,
+    2,
+    2,
+    3
+  ],
+  "games": [
+    {
+      "file": "naka-vs-ibisha/B-01.kif",
+      "matchup": "naka-vs-ibisha",
+      "method": "B",
+      "seed": 1000,
+      "plies": 103,
+      "result": "先手の勝ち（投了）",
+      "seconds": 22.3,
+      "planMovesPlayed": {
+        "sente": 10,
+        "gote": 10
+      },
+      "deviations": [],
+      "openingEndPly": 21,
+      "shape": {
+        "sente": {
+          "rookAchieved": 11,
+          "rookBroken": 47,
+          "castleAchieved": 19,
+          "castleBroken": 77,
+          "lastCastle": "kata_mino",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 62,
+          "castleAchieved": 14,
+          "castleBroken": 36,
+          "lastCastle": "fune",
+          "bouginAchieved": null
+        }
+      },
+      "classification": {
+        "senteStyle": "naka",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "kata_mino",
+        "goteCastle": "fune",
+        "senteCastlePly": 19,
+        "goteCastlePly": 14
+      },
+      "usi": "7g7f 1c1d 7i6h 3c3d 8h7g 7c7d 5g5f 7a6b 5f5e 5a4b 2h5h 6a5b 5i4h 4b3b 4h3h 8c8d 3h2h 8d8e 3i3h 6c6d 1g1f 3a4b 6i7h 8b7b 4g4f 6b6c 6h5g 4b3c 5g5f 7d7e 7f7e 7b7e 6g6f 7e7b 7h6g 5b4b P*7f 6c7d 6f6e 7b6b 6e6d 6b6d 7g6f 8a7c 8i7g 7c6e 5h6h 6e7g 6f7g 7d6e 5f4e 6d7d 7g9e 1d1e 1f1e P*1g 2g2f 6e7f 6g7f 7d7f 6h6a+ 7f7h+ 5e5d 5c5d P*5h 7h7f N*1d 2b1c 9e6b+ 7f6e 6b6c P*6b 6a6b 6e6c 6b6c N*1f 2h2g B*2h 1i1g 2h1i+ 1g1f G*2h 2g3f 2h3h 4i3h 1i2i G*2h P*6b 6c6b 2i3h 2h3h G*3e 3f2g 3e2f 2g2h 1c3e N*4d 3c4d B*2b 2f1g 2h3i N*2g 3i4h"
+    },
+    {
+      "file": "naka-vs-ibisha/B-02.kif",
+      "matchup": "naka-vs-ibisha",
+      "method": "B",
+      "seed": 1001,
+      "plies": 85,
+      "result": "先手の勝ち（投了）",
+      "seconds": 18,
+      "planMovesPlayed": {
+        "sente": 5,
+        "gote": 10
+      },
+      "deviations": [
+        {
+          "ply": 7,
+          "side": "sente",
+          "free": "2g2f",
+          "diff": 179
+        },
+        {
+          "ply": 13,
+          "side": "sente",
+          "free": "6i7h",
+          "diff": 158
+        },
+        {
+          "ply": 15,
+          "side": "sente",
+          "free": "4i5h",
+          "diff": 173
+        }
+      ],
+      "openingEndPly": 21,
+      "shape": {
+        "sente": {
+          "rookAchieved": null,
+          "rookBroken": null,
+          "castleAchieved": null,
+          "castleBroken": null,
+          "lastCastle": null,
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 61,
+          "castleAchieved": 20,
+          "castleBroken": 66,
+          "lastCastle": "fune",
+          "bouginAchieved": null
+        }
+      },
+      "classification": {
+        "senteStyle": "ibisha",
+        "goteStyle": "ibisha",
+        "matchup": "aiibisha",
+        "senteCastle": null,
+        "goteCastle": "fune",
+        "senteCastlePly": null,
+        "goteCastlePly": 20
+      },
+      "usi": "7g7f 8c8d 7i6h 7c7d 8h7g 3c3d 2g2f 8d8e 5g5f 6c6d 5f5e 6a5b 6i7h 7a6b 4i5h 5a4b 2f2e 1c1d 3i4h 4b3b 2e2d 2c2d 2h2d 2b3c 2d2h 3a2b 6h5g 7d7e 7f7e 5c5d P*2d 8e8f 8g8f P*2c 2d2c+ 2b2c 3g3f P*2d P*2e 2d2e 5g4f P*7f 7g8h 8b8f P*8g 8f8e 3f3e 8e7e 3e3d 2c3d 2i3g P*3f 3g2e 3c4d 8h6f P*2g 2h3h 3d2e P*2f 4d2f 6f7e N*3d P*2b 3d4f 4g4f 3b4b 7e6d 6b5c 6d5c+ 4b5c 2b2a+ S*3g 5e5d 5c4d N*5f 4d3d S*4e 3d3e N*4g 3e4f 4e3d 3g4h 3h4h S*3h S*3e"
+    },
+    {
+      "file": "naka-vs-ibisha/B-03.kif",
+      "matchup": "naka-vs-ibisha",
+      "method": "B",
+      "seed": 1002,
+      "plies": 151,
+      "result": "先手の勝ち（投了）",
+      "seconds": 30.4,
+      "planMovesPlayed": {
+        "sente": 10,
+        "gote": 10
+      },
+      "deviations": [],
+      "openingEndPly": 21,
+      "shape": {
+        "sente": {
+          "rookAchieved": 11,
+          "rookBroken": 39,
+          "castleAchieved": 19,
+          "castleBroken": 71,
+          "lastCastle": "kata_mino",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 143,
+          "castleAchieved": 16,
+          "castleBroken": 94,
+          "lastCastle": "fune",
+          "bouginAchieved": null
+        }
+      },
+      "classification": {
+        "senteStyle": "naka",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "hon_mino",
+        "goteCastle": "fune",
+        "senteCastlePly": 37,
+        "goteCastlePly": 16
+      },
+      "usi": "7g7f 1c1d 8h7g 3c3d 7i6h 7c7d 5g5f 8c8d 5f5e 5a4b 2h5h 4b3b 5i4h 7a6b 4h3h 6a5b 3h2h 8d8e 3i3h 6c6d 1g1f 8a7c 6g6f 6d6e 5h5f 8e8f 8g8f 2b4d 6h5g 6e6f 5g6f 3a4b 9g9f 6b6c 8i9g 9c9d 6i5h 9d9e 5f3f 1d1e 1f1e P*1h 1i1h 9e9f 1e1d P*1g 1h1g 4b3c 9g8e 7c8e 8f8e N*2d 3f4f 8b8e P*8f 8e9e 1d1c+ 2a1c 1g1c 1a1c N*2e 3c2b N*2f 1c1e P*1d P*1b 1d1c+ 1b1c P*1g 9f9g+ 2h3i P*9h P*9f 9g9f 9i9h P*9g P*6d 6c6d 2f3d 2b3a 4f4d 4c4d P*6e 6d7c 5e5d 5c5d 6f5e 5d5e 7g5e R*3e 5e7c+ 3e2e P*5c 5b5c 6e6d P*5g 5h5g L*5d P*5f 9e9c 7c7d S*5b B*7a 3b3c 5g4f 9g9h+ S*3e P*6b 7a6b+ P*6a 6b7a N*6b 7d8d 9c9e 8f8e 3c4c 6d6c+ 5c6c 8d6f 6c5c P*6c L*6d 6c6b+ 6d6f 6b5b 4a5b 3i2h 9e8e S*2f 2e3e 2f3e 5d5f N*5e 4c5d 4f5f S*6e R*7c 6a6b 3e2d 6e5f 7c7d+ G*6d 7d8e P*7e 7a8a 5d5e 8a9a 1e1g+ 2h1g N*2e 1g2f"
+    },
+    {
+      "file": "naka-vs-ibisha/B-04.kif",
+      "matchup": "naka-vs-ibisha",
+      "method": "B",
+      "seed": 1003,
+      "plies": 107,
+      "result": "先手の勝ち（投了）",
+      "seconds": 24.3,
+      "planMovesPlayed": {
+        "sente": 5,
+        "gote": 9
+      },
+      "deviations": [
+        {
+          "ply": 7,
+          "side": "sente",
+          "free": "3i3h",
+          "diff": 174
+        },
+        {
+          "ply": 9,
+          "side": "sente",
+          "free": "1g1f",
+          "diff": 160
+        },
+        {
+          "ply": 11,
+          "side": "sente",
+          "free": "2g2f",
+          "diff": 183
+        },
+        {
+          "ply": 13,
+          "side": "sente",
+          "free": "2f2e",
+          "diff": 199
+        },
+        {
+          "ply": 15,
+          "side": "sente",
+          "free": "2e2d",
+          "diff": 221
+        },
+        {
+          "ply": 16,
+          "side": "gote",
+          "free": "2c2d",
+          "diff": 2155
+        },
+        {
+          "ply": 17,
+          "side": "sente",
+          "free": "2h2d",
+          "diff": 330
+        },
+        {
+          "ply": 18,
+          "side": "gote",
+          "free": "4a3b",
+          "diff": 248
+        },
+        {
+          "ply": 19,
+          "side": "sente",
+          "free": "6i7h",
+          "diff": 338
+        },
+        {
+          "ply": 21,
+          "side": "sente",
+          "free": "2d3d",
+          "diff": 223
+        },
+        {
+          "ply": 23,
+          "side": "sente",
+          "free": "3d6d",
+          "diff": 310
+        },
+        {
+          "ply": 25,
+          "side": "sente",
+          "free": "6d2d",
+          "diff": 2169
+        },
+        {
+          "ply": 27,
+          "side": "sente",
+          "free": "2d2h",
+          "diff": 1826
+        },
+        {
+          "ply": 31,
+          "side": "sente",
+          "free": "7f7e",
+          "diff": 344
+        }
+      ],
+      "openingEndPly": 34,
+      "shape": {
+        "sente": {
+          "rookAchieved": 75,
+          "rookBroken": 77,
+          "castleAchieved": null,
+          "castleBroken": null,
+          "lastCastle": null,
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 70,
+          "castleAchieved": null,
+          "castleBroken": null,
+          "lastCastle": null,
+          "bouginAchieved": null
+        }
+      },
+      "classification": {
+        "senteStyle": "ibisha",
+        "goteStyle": "ibisha",
+        "matchup": "aiibisha",
+        "senteCastle": null,
+        "goteCastle": null,
+        "senteCastlePly": null,
+        "goteCastlePly": null
+      },
+      "usi": "7g7f 8c8d 8h7g 7a6b 7i6h 3c3d 3i3h 6c6d 1g1f 5a4b 2g2f 6a5b 2f2e 8d8e 2e2d 2c2d 2h2d 4a3b 6i7h 1c1d 2d3d 7c7d 3d6d 6b6c 6d2d P*2c 2d2h 9c9d 5g5f 7d7e 7f7e 9d9e 5f5e 6c6d P*2d 2c2d 2h2d 5b6c 5i4h 6d7e 6h5g P*7f 7g8h 3b3c 2d2f 8e8f 8g8f P*2d 8h6f 2d2e 2f3f 7e6d 6f8h 6d7e 2i1g 3c2d 5e5d 8b8f P*8g 8f8d 5d5c+ 6c5c 8h2b+ 3a2b B*6b 8d8b 6b7a+ 8b8c 7a5c 8c5c G*3b 4b5b 3b2b P*3e 3f5f P*5e 5f4f 2d3d 2b2a 4c4d 2a1a 4d4e 4f6f 7e6f 5g6f 5b4c S*6d 5c5a P*5d 5a5d 6f5e 5d5a P*5d B*8d P*7e 5a1a 5d5c+ 4c3c L*2i 1a2a 5c5d R*6i 1g2e 3d2e 5d4d 3c4b 2i2e"
+    },
+    {
+      "file": "naka-vs-ibisha/B-05.kif",
+      "matchup": "naka-vs-ibisha",
+      "method": "B",
+      "seed": 1004,
+      "plies": 71,
+      "result": "先手の勝ち（投了）",
+      "seconds": 19.2,
+      "planMovesPlayed": {
+        "sente": 4,
+        "gote": 7
+      },
+      "deviations": [
+        {
+          "ply": 7,
+          "side": "sente",
+          "free": "2g2f",
+          "diff": 179
+        },
+        {
+          "ply": 9,
+          "side": "sente",
+          "free": "2f2e",
+          "diff": 163
+        },
+        {
+          "ply": 13,
+          "side": "sente",
+          "free": "2e2d",
+          "diff": 251
+        },
+        {
+          "ply": 14,
+          "side": "gote",
+          "free": "2c2d",
+          "diff": 2165
+        },
+        {
+          "ply": 15,
+          "side": "sente",
+          "free": "2h2d",
+          "diff": 642
+        },
+        {
+          "ply": 16,
+          "side": "gote",
+          "free": "4a3b",
+          "diff": 240
+        },
+        {
+          "ply": 17,
+          "side": "sente",
+          "free": "7g2b+",
+          "diff": 243
+        },
+        {
+          "ply": 18,
+          "side": "gote",
+          "free": "3b2b",
+          "diff": 2679
+        },
+        {
+          "ply": 19,
+          "side": "sente",
+          "free": "B*5e",
+          "diff": 1013
+        },
+        {
+          "ply": 20,
+          "side": "gote",
+          "free": "B*3c",
+          "diff": 1614
+        },
+        {
+          "ply": 22,
+          "side": "gote",
+          "free": "7a8b",
+          "diff": 2079
+        },
+        {
+          "ply": 24,
+          "side": "gote",
+          "free": "8e8f",
+          "diff": 260
+        },
+        {
+          "ply": 26,
+          "side": "gote",
+          "free": "5b6b",
+          "diff": 189
+        },
+        {
+          "ply": 28,
+          "side": "gote",
+          "free": "B*8h",
+          "diff": 241
+        },
+        {
+          "ply": 30,
+          "side": "gote",
+          "free": "8h4d+",
+          "diff": 706
+        },
+        {
+          "ply": 32,
+          "side": "gote",
+          "free": "3c4d",
+          "diff": 2673
+        },
+        {
+          "ply": 36,
+          "side": "gote",
+          "free": "R*8c",
+          "diff": 827
+        },
+        {
+          "ply": 38,
+          "side": "gote",
+          "free": "4d5c",
+          "diff": 2667
+        },
+        {
+          "ply": 40,
+          "side": "gote",
+          "free": "8c5c",
+          "diff": 3326
+        },
+        {
+          "ply": 42,
+          "side": "gote",
+          "free": "B*7c",
+          "diff": 1073
+        },
+        {
+          "ply": 44,
+          "side": "gote",
+          "free": "6b5c",
+          "diff": 3000
+        },
+        {
+          "ply": 46,
+          "side": "gote",
+          "free": "B*6c",
+          "diff": 806
+        },
+        {
+          "ply": 48,
+          "side": "gote",
+          "free": "7d7e",
+          "diff": 162
+        },
+        {
+          "ply": 50,
+          "side": "gote",
+          "free": "P*5a",
+          "diff": 489
+        }
+      ],
+      "openingEndPly": 51,
+      "shape": {
+        "sente": {
+          "rookAchieved": null,
+          "rookBroken": null,
+          "castleAchieved": null,
+          "castleBroken": null,
+          "lastCastle": null,
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 21,
+          "castleAchieved": null,
+          "castleBroken": null,
+          "lastCastle": null,
+          "bouginAchieved": null
+        }
+      },
+      "classification": {
+        "senteStyle": "ibisha",
+        "goteStyle": "ibisha",
+        "matchup": "aiibisha",
+        "senteCastle": null,
+        "goteCastle": null,
+        "senteCastlePly": null,
+        "goteCastlePly": null
+      },
+      "usi": "7g7f 8c8d 7i6h 7c7d 8h7g 3c3d 2g2f 5a4b 2f2e 8d8e 5g5f 6a5b 2e2d 2c2d 2h2d 4a3b 7g2b+ 3b2b B*5e B*3c 5e8b+ 7a8b 2d3d 8e8f 8g8f 5b6b 8i7g B*8h 7g6e 8h4d+ 3d4d 3c4d B*4f 6c6d 4f6d R*8c 6e5c+ 4d5c 6d5c+ 8c5c B*6d B*7c 6d5c+ 6b5c R*6a B*6c 7f7e 7d7e P*7b P*5a 6a8a+ 5c5b N*6e 7c6d R*8d N*7d P*2c 2b2c 8a8b 6d8b S*5c 5b5c 6e5c+ 4b5c 8d8b+ 5c4b 8b9a R*2d B*1e N*3e 3i3h"
+    }
+  ]
+}

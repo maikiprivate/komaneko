@@ -1,0 +1,67 @@
+{
+  "strategy": "aifuri-sanken",
+  "strategyLabel": "相振り飛車（相三間飛車・美濃）",
+  "seed": 14,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 155,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 28,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 31,
+      "castleAchieved": 19,
+      "castleBroken": 49,
+      "castlesSeen": [
+        "hon_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 40,
+      "castleAchieved": 20,
+      "castleBroken": 60,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino",
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "sankan",
+    "goteStyle": "sankan",
+    "matchup": "aifuri",
+    "senteCastle": "hon_mino",
+    "goteCastle": "taka_mino",
+    "senteCastlePly": 19,
+    "goteCastlePly": 32,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 4c4d 2h7h 8b3b 6i5h 3a4b 5i4h 5a6b 4h3h 6b7b 7i6h 4a5b 1g1f 9c9d 3h2h 7b8b 3i3h 7a7b 8h7g 2c2d 4g4f 2d2e 8g8f 4b4c 6h6g 4c5d 8f8e 6c6d 7h8h 5b6c 6g5f 6c7d 6f6e 2e2f 2g2f 4d4e 7g2b+ 3b2b B*4d B*3c 4d3c+ 2a3c B*4d B*4b 6e6d 4e4f 3h2g 5d4c 4d7g P*2e 2f2e 5c5d P*4d 4c3b 5f4e 4b6d P*6b 6a7a 4d4c+ 2b2e 4e3d P*2f 2g3h P*3f 4c3b 3f3g+ 2i3g 2e3e 7g3c+ P*3f N*3i 3f3g+ 3h3g N*2e P*3f 4f4g+ 5h4g 2e3g+ 4g3g 3e3f P*4f 6d4f S*3h 4f3g+ 3h3g G*2i 2h2i 3f3g+ P*2h 2f2g+ 2h2g P*2f 4i3h 2f2g+ 3h2g 3g5g G*4g 5g5i 2i2h P*4f 4g4h P*6h P*4i 4f4g+ 4h4g 5i4i 8h6h S*5h 4g3g 5h5i B*3h 4i3i 2h3i 5i6h 3c4d P*2f 4d2f R*6f R*2a 6f2f 2g2f 7a6b 3i2h P*6a R*4a 6h5g 2h2g B*7h 2f3e 7h8i+ N*4i 5g5h 2g2f 8i9i P*4d P*4h 2a1a+ 9i5e L*6h 6b5b P*5f 5h4i 5f5e 4i3h+ 3g3h B*5g 2f2e S*1d 2e2d 5g6h+ P*2c L*6b P*3f",
+  "openingScore": 206
+}
