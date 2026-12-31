@@ -29,7 +29,11 @@ describe('parseUsi', () => {
       promote: false,
     })
     expect(parseUsi('8h2b+', initial)).toMatchObject({ piece: 'kaku', promote: true })
-    expect(parseUsi('G*5e', initial)).toEqual({ type: 'drop', piece: 'kin', to: { row: 4, col: 4 } })
+    expect(parseUsi('G*5e', initial)).toEqual({
+      type: 'drop',
+      piece: 'kin',
+      to: { row: 4, col: 4 },
+    })
     expect(parseUsi('K*5e', initial)).toBeNull()
     expect(parseUsi('5e5d', initial)).toBeNull()
   })
@@ -65,7 +69,9 @@ describe('verifyTsumeshogi', () => {
   })
 
   it('指せない手・読めない手・長さちがいはエラー', () => {
-    expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['9a9b', '7d6e', 'G*5e']))[0]).toContain('指せない手')
+    expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['9a9b', '7d6e', 'G*5e']))[0]).toContain(
+      '指せない手',
+    )
     expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['xx', '7d6e', 'G*5e']))[0]).toContain('読めないか')
     expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['G*8e']))[0]).toContain('正解手順が1手')
   })

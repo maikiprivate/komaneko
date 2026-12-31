@@ -11,7 +11,12 @@
  * ソルバー・盤・判定はアプリ（packages/app/lib）のものを使う。重いので Web Worker（verify.worker.ts）で動かす。
  */
 
-import { analyzeLine, type LineMove, toKif, toUsi } from '../../../../api/scripts/tsumeshogi/analyze'
+import {
+  type LineMove,
+  analyzeLine,
+  toKif,
+  toUsi,
+} from '../../../../api/scripts/tsumeshogi/analyze'
 import { encodeMove } from '../../../../app/lib/cpu/engine/position'
 import { applyMove } from '../../../../app/lib/shogi/moveGenerator'
 import { isCheck, isCheckmate } from '../../../../app/lib/shogi/rules'
@@ -72,7 +77,8 @@ function usiSquare(file: string, rank: string): { row: number; col: number } {
 /** USI の1手を盤の手にする。形がちがう・動かす駒がなければ null（合法かは見ない） */
 export function parseUsi(usi: string, state: BoardState): Move | null {
   const drop = /^([PLNSGBR])\*([1-9])([a-i])$/.exec(usi)
-  if (drop) return { type: 'drop', piece: USI_TO_PIECE[drop[1]!]!, to: usiSquare(drop[2]!, drop[3]!) }
+  if (drop)
+    return { type: 'drop', piece: USI_TO_PIECE[drop[1]!]!, to: usiSquare(drop[2]!, drop[3]!) }
   const move = /^([1-9])([a-i])([1-9])([a-i])(\+?)$/.exec(usi)
   if (!move) return null
   const from = usiSquare(move[1]!, move[2]!)
@@ -208,7 +214,8 @@ function pushAlternatives(
   isLast: boolean,
 ) {
   if (others.length === 0) return
-  const list = others.slice(0, 5).join('、') + (others.length > 5 ? ` ほか${others.length - 5}手` : '')
+  const list =
+    others.slice(0, 5).join('、') + (others.length > 5 ? ` ほか${others.length - 5}手` : '')
   if (isLast) {
     issues.push({
       level: 'info',
@@ -454,7 +461,8 @@ export function verifyTsumeshogi(
     case 'app_failed':
       issues.push({
         level: 'error',
-        message: 'アプリの詰将棋画面の玉方（読む量に上限があります）の応手だと、手数以内に詰ませられません',
+        message:
+          'アプリの詰将棋画面の玉方（読む量に上限があります）の応手だと、手数以内に詰ませられません',
       })
       break
   }

@@ -23,7 +23,14 @@ describe('summarizeVerify', () => {
     expect(s).toEqual({ grade: 'error', label: 'エラー', detail: '詰みません' })
   })
   it('警告は数を出す。info だけなら OK', () => {
-    expect(summarizeVerify(result([{ level: 'warning', message: 'a' }, { level: 'warning', message: 'b' }])).label).toBe('余詰 2')
+    expect(
+      summarizeVerify(
+        result([
+          { level: 'warning', message: 'a' },
+          { level: 'warning', message: 'b' },
+        ]),
+      ).label,
+    ).toBe('余詰 2')
     expect(summarizeVerify(result([{ level: 'info', message: 'x' }])).grade).toBe('ok')
   })
 })

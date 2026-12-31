@@ -13,6 +13,8 @@ import { SkipTest } from './pages/SkipTest'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
+import { TsumeshogiEdit } from './pages/tsumeshogi/TsumeshogiEdit'
+import { TsumeshogiList } from './pages/tsumeshogi/TsumeshogiList'
 
 /**
  * 認証必須ルートのラッパー
@@ -79,12 +81,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'tsumeshogi',
-        element: (
-          <div className="p-8">
-            <h1 className="text-2xl font-bold">詰将棋管理</h1>
-            <p className="text-gray-500 mt-2">Step 5で実装</p>
-          </div>
-        ),
+        element: <TsumeshogiList />,
+      },
+      {
+        path: 'tsumeshogi/new',
+        element: <TsumeshogiEdit />,
+      },
+      {
+        path: 'tsumeshogi/:id',
+        element: <TsumeshogiEdit />,
       },
       {
         path: 'lessons',

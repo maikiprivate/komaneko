@@ -9,11 +9,7 @@
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
-import {
-  downloadBackupFile,
-  exportTsumeshogi,
-  importTsumeshogiFromUpload,
-} from '../../api/backup'
+import { downloadBackupFile, exportTsumeshogi, importTsumeshogiFromUpload } from '../../api/backup'
 import { ApiClientError } from '../../api/client'
 import {
   type ApiTsumeshogi,
@@ -70,9 +66,7 @@ export function TsumeshogiList() {
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [verified, setVerified] = useState<Map<string, VerifySummary>>(new Map())
-  const [verifyProgress, setVerifyProgress] = useState<{ done: number; total: number } | null>(
-    null,
-  )
+  const [verifyProgress, setVerifyProgress] = useState<{ done: number; total: number } | null>(null)
   const cancelVerify = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -157,9 +151,7 @@ export function TsumeshogiList() {
     run(async () => {
       const next = moveItem(group, index, delta)
       if (!next) return
-      setProblems((all) =>
-        all ? [...all.filter((p) => p.moveCount !== moveCount), ...next] : all,
-      )
+      setProblems((all) => (all ? [...all.filter((p) => p.moveCount !== moveCount), ...next] : all))
       await reorderTsumeshogi(
         moveCount,
         next.map((p) => p.id),
