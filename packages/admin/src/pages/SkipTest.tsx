@@ -6,7 +6,12 @@
  * - 結果の一覧（誰が・どの章・何問正解・合否・日時。新しい順）。章と合否で絞り込める（URL のクエリに残す）
  */
 
-import { SKIP_TEST_QUESTION_COUNT, type SkipTestStatus } from '@komaneko/shared'
+import {
+  type CourseStatus,
+  SKIP_TEST_QUESTION_COUNT,
+  type SkipTestStatus,
+  isCourseStatus,
+} from '@komaneko/shared'
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
@@ -20,7 +25,11 @@ import {
   importSkipTestProblems,
   setSkipTestEnabled,
 } from '../api/skipTest'
+import { StatusBadge as CourseStatusBadge } from '../components/common/StatusBadge'
 import { formatFeedbackDate, userLabel } from '../lib/feedback/format'
+import { formatApiError } from '../lib/safety/apiError'
+import { isProductionApi } from '../lib/safety/apiEnv'
+import { confirmDanger } from '../lib/safety/confirmDanger'
 import {
   attemptStatusLabel,
   checkSkipTestFile,
@@ -53,6 +62,11 @@ function StatusBadge({ attempt }: { attempt: SkipTestAttemptItem }) {
   )
 }
 
+/** 公開状態をそろえる（知らない値は下書きとして出す） */
+function normalizeCourseStatus(status: string): CourseStatus {
+  return isCourseStatus(status) ? status : 'draft'
+}
+
 /** 章ごとの設定と問題の取り込み */
 function CourseSettings({ onImported }: { onImported: () => void }) {
   const [courses, setCourses] = useState<SkipTestCourseItem[]>([])
@@ -61,6 +75,12 @@ function CourseSettings({ onImported }: { onImported: () => void }) {
   const [savingId, setSavingId] = useState<string | null>(null)
   const [importing, setImporting] = useState(false)
   const [importResults, setImportResults] = useState<SkipTestImportResult[] | null>(null)
+  /** 試しに取り込んだ結果（確かめてから実行する） */
+  const [pending, setPending] = useState<{
+    data: unknown
+    filename: string
+    results: SkipTestImportResult[]
+  } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
 
   const load = useCallback(async () => {
@@ -95,22 +115,49 @@ function CourseSettings({ onImported }: { onImported: () => void }) {
     }
   }
 
+  // 1. ファイルを選ぶと、試しに取り込む（書き込まない）
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
     setImporting(true)
     setImportResults(null)
+    setPending(null)
     setError(null)
     try {
       const data: unknown = JSON.parse(await file.text())
       const problem = checkSkipTestFile(data)
       if (problem) throw new Error(problem)
-      setImportResults(await importSkipTestProblems(data))
+      const results = await importSkipTestProblems(data, { dryRun: true })
+      setPending({ data, filename: file.name, results })
+    } catch (err) {
+      setError(formatApiError(err, '取り込みに失敗しました'))
+    } finally {
+      setImporting(false)
+    }
+  }
+
+  // 2. 確かめた内容で取り込む（章ごとに全部入れ替える）
+  const handleImport = async () => {
+    if (!pending) return
+    const titles = pending.results.filter((r) => !r.error).map((r) => r.courseTitle)
+    if (
+      !confirmDanger(
+        `${titles.join('・')} の飛び級の問題を、ファイルの問題で全部入れ替えます。元に戻せません。続けますか？`,
+        '飛び級の問題を入れ替える',
+      )
+    ) {
+      return
+    }
+    setImporting(true)
+    setError(null)
+    try {
+      setImportResults(await importSkipTestProblems(pending.data))
+      setPending(null)
       await load()
       onImported()
     } catch (err) {
-      setError(err instanceof Error ? err.message : '取り込みに失敗しました')
+      setError(formatApiError(err, '取り込みに失敗しました'))
     } finally {
       setImporting(false)
     }
@@ -140,13 +187,86 @@ function CourseSettings({ onImported }: { onImported: () => void }) {
             disabled={importing}
             className="px-3 py-1.5 text-sm text-white bg-slate-800 rounded-lg hover:bg-slate-700 disabled:opacity-50 transition-colors"
           >
-            {importing ? '取り込み中…' : '問題を取り込む（JSON）'}
+            {importing ? '確かめています…' : '問題を取り込む（JSON）'}
           </button>
         </div>
       </div>
 
       {error && (
         <div className="px-5 py-3 text-sm text-red-600 border-b border-slate-100">{error}</div>
+      )}
+      {pending && (
+        <div
+          className="px-5 py-4 text-sm border-b border-slate-100 bg-sky-50/50"
+          data-testid="skip-test-import-diff"
+        >
+          <div className="font-medium text-slate-700 mb-2">
+            {pending.filename} を取り込むと、こうなります（まだ書き込んでいません）
+          </div>
+          <table className="w-full text-sm bg-white rounded-lg border border-slate-200">
+            <thead className="text-left text-xs text-slate-500 bg-slate-50">
+              <tr>
+                <th className="px-3 py-2">章（コース）</th>
+                <th className="px-3 py-2 w-24">いま</th>
+                <th className="px-3 py-2 w-24">あと</th>
+                <th className="px-3 py-2 w-20">足す</th>
+                <th className="px-3 py-2 w-20">消える</th>
+                <th className="px-3 py-2 w-20">残る</th>
+                <th className="px-3 py-2 w-28">受験中</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {pending.results.map((r) => (
+                <tr key={r.courseTitle}>
+                  <td className="px-3 py-2 text-slate-800">{r.courseTitle}</td>
+                  {r.diff ? (
+                    <>
+                      <td className="px-3 py-2 tabular-nums">{r.diff.before} 問</td>
+                      <td className="px-3 py-2 tabular-nums">{r.diff.after} 問</td>
+                      <td className="px-3 py-2 tabular-nums text-emerald-700">{r.diff.added}</td>
+                      <td
+                        className={`px-3 py-2 tabular-nums ${r.diff.removed > 0 ? 'text-red-600 font-semibold' : 'text-slate-400'}`}
+                      >
+                        {r.diff.removed}
+                      </td>
+                      <td className="px-3 py-2 tabular-nums text-slate-500">{r.diff.kept}</td>
+                      <td
+                        className={`px-3 py-2 tabular-nums ${r.diff.inProgressAttempts > 0 ? 'text-red-600 font-semibold' : 'text-slate-400'}`}
+                      >
+                        {r.diff.inProgressAttempts} 人
+                      </td>
+                    </>
+                  ) : (
+                    <td colSpan={6} className="px-3 py-2 text-red-600">
+                      {r.error}（取り込みません）
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-xs text-slate-500">
+            章ごとに全部入れ替えます。受験中の人がいると、出題中の問題が変わります。
+          </p>
+          <div className="mt-3 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleImport}
+              disabled={importing || pending.results.every((r) => r.error)}
+              className="px-3 py-1.5 text-sm text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50"
+            >
+              {importing ? '取り込み中…' : isProductionApi() ? 'この内容で本番に取り込む' : 'この内容で取り込む'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setPending(null)}
+              disabled={importing}
+              className="px-3 py-1.5 text-sm text-slate-600 hover:text-slate-800"
+            >
+              やめる
+            </button>
+          </div>
+        </div>
       )}
       {importResults && (
         <div className="px-5 py-3 text-sm border-b border-slate-100 bg-slate-50">
@@ -182,7 +302,10 @@ function CourseSettings({ onImported }: { onImported: () => void }) {
                   <td className="px-5 py-2.5 text-slate-400 tabular-nums">{course.order}</td>
                   <td className="px-3 py-2.5 text-slate-800">{course.title}</td>
                   <td className="px-3 py-2.5 text-slate-500">
-                    {course.status === 'published' ? '公開中' : '下書き'}
+                    <CourseStatusBadge status={normalizeCourseStatus(course.status)} />
+                    {course.status !== 'published' && course.skipTestEnabled && (
+                      <div className="mt-0.5 text-xs text-amber-600">公開中でないので出ない</div>
+                    )}
                   </td>
                   <td
                     className={`px-3 py-2.5 tabular-nums ${short && course.skipTestEnabled ? 'text-amber-600' : 'text-slate-600'}`}

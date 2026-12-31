@@ -220,10 +220,12 @@ model DailyProblem {
 
 model Course {
   id              String   @id @default(uuid())
+  // 変わらない目印（書き出し・取り込みで照らし合わせる。自動生成は決まった値、それ以外は作ったときの UUID）
+  key             String   @unique @default(uuid())
   order           Int      @unique // 表示順（重複不可）
   title           String
   description     String   @default("")
-  status          String   @default("draft") // draft | published
+  status          String   @default("draft") // draft | published | archived（アプリに出すのは published だけ）
   // 飛び級テストの対象か（管理画面の「飛び級」で切り替える。docs/designs/lesson-skip.md）
   skipTestEnabled Boolean  @default(false) @map("skip_test_enabled")
   createdAt       DateTime @default(now()) @map("created_at")
@@ -240,6 +242,7 @@ model Course {
 
 model Section {
   id        String   @id @default(uuid())
+  key       String   @unique @default(uuid()) // 変わらない目印（Course.key と同じ）
   order     Int // 表示順
   title     String
   courseId  String   @map("course_id")
@@ -256,6 +259,7 @@ model Section {
 
 model Lesson {
   id        String   @id @default(uuid())
+  key       String   @unique @default(uuid()) // 変わらない目印。消したあと同じ key で取り込むと同じ ID で作り直す（LessonTombstone）
   order     Int // 表示順
   title     String
   kind      String   @default("normal") // normal（ふつう）| review（おさらい。ハートを使わない）
@@ -290,6 +294,17 @@ model LessonProblem {
   @@unique([lessonId, order]) // レッスン内で順序は重複不可
   @@index([lessonId])
   @@map("lesson_problems")
+}
+
+// 消したレッスンの控え（ID と key）。同じ key のレッスンを取り込むと、この ID で作り直す。
+// 学習記録（lesson_records.lesson_id）・ご意見（feedbacks.lesson_id）は ID で持っているので、ID が戻れば記録も戻る
+// docs/designs/admin-safety.md の「取り込み直しで記録を戻す」
+model LessonTombstone {
+  lessonId  String   @id @map("lesson_id")
+  key       String   @unique
+  deletedAt DateTime @default(now()) @map("deleted_at")
+
+  @@map("lesson_tombstones")
 }
 
 // ========== 飛び級テスト ==========

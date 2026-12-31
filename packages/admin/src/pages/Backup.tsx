@@ -11,6 +11,8 @@ import {
   type BackupFileInfo,
   type DuplicateAction,
   type ImportResult,
+  type LessonImportResult,
+  type TsumeshogiImportResult,
   deleteBackupFile,
   downloadBackupFile,
   exportLesson,
@@ -21,6 +23,17 @@ import {
   importTsumeshogiFromFile,
   importTsumeshogiFromUpload,
 } from '../api/backup'
+import { ImportDiffPanel } from '../components/common/ImportDiffPanel'
+import { formatApiError } from '../lib/safety/apiError'
+import { isProductionApi } from '../lib/safety/apiEnv'
+import { confirmDanger, confirmProduction } from '../lib/safety/confirmDanger'
+import {
+  type DiffGroup,
+  hasDeletions,
+  isEmptyDiff,
+  lessonDiffGroups,
+  tsumeshogiDiffGroups,
+} from '../lib/safety/importDiff'
 
 // =============================================================================
 // アイコンコンポーネント
@@ -115,12 +128,7 @@ function CheckIcon({ className }: { className?: string }) {
 function XIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M6 18L18 6M6 6l12 12"
-      />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
     </svg>
   )
 }
@@ -256,7 +264,11 @@ type TabType = 'tsumeshogi' | 'lesson'
 /** タブ設定 */
 const TABS: { id: TabType; label: string; description: string }[] = [
   { id: 'tsumeshogi', label: '詰将棋', description: '全ての詰将棋データをJSONファイルとして保存' },
-  { id: 'lesson', label: 'レッスン', description: '全てのレッスンデータ（コース、セクション、問題）をJSONファイルとして保存' },
+  {
+    id: 'lesson',
+    label: 'レッスン',
+    description: '全てのレッスンデータ（コース、セクション、問題）をJSONファイルとして保存',
+  },
 ]
 
 export function Backup() {
@@ -276,6 +288,14 @@ export function Backup() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [uploadData, setUploadData] = useState<unknown>(null)
   const [uploadFilename, setUploadFilename] = useState<string>('')
+
+  // 試しに取り込んだ結果（確かめてから実行する）
+  const [preview, setPreview] = useState<{
+    groups: DiffGroup[]
+    result: ImportResult
+    source: string
+    deletedLessonLearnerCount: number
+  } | null>(null)
 
   // 結果メッセージ
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
@@ -300,7 +320,9 @@ export function Backup() {
 
   // ファイル削除
   const handleDeleteFile = async (filename: string) => {
-    if (!confirm(`${filename} を削除しますか？`)) return
+    if (!confirmDanger(`${filename} を削除しますか？`, `バックアップファイル ${filename} を削除`)) {
+      return
+    }
     try {
       await deleteBackupFile(filename)
       setMessage({ type: 'success', text: `${filename} を削除しました` })
@@ -308,7 +330,7 @@ export function Backup() {
     } catch (err) {
       setMessage({
         type: 'error',
-        text: err instanceof Error ? err.message : '削除に失敗しました',
+        text: formatApiError(err, '削除に失敗しました'),
       })
     }
   }
@@ -320,6 +342,7 @@ export function Backup() {
     setUploadData(null)
     setUploadFilename('')
     setDuplicateAction('skip')
+    setPreview(null)
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
@@ -328,9 +351,7 @@ export function Backup() {
     setExporting(true)
     setMessage(null)
     try {
-      const result = activeTab === 'tsumeshogi'
-        ? await exportTsumeshogi()
-        : await exportLesson()
+      const result = activeTab === 'tsumeshogi' ? await exportTsumeshogi() : await exportLesson()
       const label = activeTab === 'tsumeshogi' ? '詰将棋' : 'レッスン'
       const unit = activeTab === 'tsumeshogi' ? '件' : 'コース'
       setMessage({
@@ -341,45 +362,92 @@ export function Backup() {
     } catch (err) {
       setMessage({
         type: 'error',
-        text: err instanceof Error ? err.message : 'エクスポートに失敗しました',
+        text: formatApiError(err, 'エクスポートに失敗しました'),
       })
     } finally {
       setExporting(false)
     }
   }
 
-  // インポート
+  /** 取り込む（dryRun なら書き込まずに差分だけ） */
+  const runImport = async (
+    dryRun: boolean,
+  ): Promise<TsumeshogiImportResult | LessonImportResult> => {
+    const run = { dryRun }
+    if (uploadData) {
+      return activeTab === 'tsumeshogi'
+        ? importTsumeshogiFromUpload(uploadData, duplicateAction, run)
+        : importLessonFromUpload(uploadData, duplicateAction, run)
+    }
+    if (selectedFile) {
+      return activeTab === 'tsumeshogi'
+        ? importTsumeshogiFromFile(selectedFile, duplicateAction, run)
+        : importLessonFromFile(selectedFile, duplicateAction, run)
+    }
+    throw new Error('ファイルを選択してください')
+  }
+
+  const groupsOf = (result: TsumeshogiImportResult | LessonImportResult): DiffGroup[] =>
+    activeTab === 'tsumeshogi'
+      ? tsumeshogiDiffGroups((result as TsumeshogiImportResult).diff)
+      : lessonDiffGroups((result as LessonImportResult).diff)
+
+  // 1. 試しに取り込む（書き込まない）
+  const handlePreview = async () => {
+    setImporting(true)
+    setMessage(null)
+    setPreview(null)
+    try {
+      const result = await runImport(true)
+      setPreview({
+        groups: groupsOf(result),
+        result,
+        source: uploadFilename || selectedFile,
+        deletedLessonLearnerCount:
+          activeTab === 'lesson'
+            ? (result as LessonImportResult).diff.deletedLessonLearnerCount
+            : 0,
+      })
+    } catch (err) {
+      setMessage({ type: 'error', text: formatApiError(err, '試しに取り込むのに失敗しました') })
+    } finally {
+      setImporting(false)
+    }
+  }
+
+  // 2. 確かめた内容で取り込む
   const handleImport = async () => {
+    if (!preview) return
+    const label = activeTab === 'tsumeshogi' ? '詰将棋' : 'レッスン'
+    if (duplicateAction === 'overwrite') {
+      const deleted = hasDeletions(preview.groups)
+      const lines = [`${label}を上書きで取り込みます。`]
+      if (deleted) {
+        lines.push(
+          `消えるものがあります（学習記録を持つ人 ${preview.deletedLessonLearnerCount}人）。記録は残り、同じ内容を取り込めば戻ります。`,
+        )
+      }
+      lines.push('続けますか？')
+      if (!confirmDanger(lines.join('\n'), `${label}を上書きで取り込む`)) return
+    } else if (!confirmProduction(`${label}を取り込む`)) {
+      return
+    }
     setImporting(true)
     setMessage(null)
     try {
-      let result: ImportResult
-      if (uploadData) {
-        result = activeTab === 'tsumeshogi'
-          ? await importTsumeshogiFromUpload(uploadData, duplicateAction)
-          : await importLessonFromUpload(uploadData, duplicateAction)
-      } else if (selectedFile) {
-        result = activeTab === 'tsumeshogi'
-          ? await importTsumeshogiFromFile(selectedFile, duplicateAction)
-          : await importLessonFromFile(selectedFile, duplicateAction)
-      } else {
-        throw new Error('ファイルを選択してください')
-      }
-      const label = activeTab === 'tsumeshogi' ? '詰将棋' : 'レッスン'
+      const result = await runImport(false)
       setMessage({
         type: 'success',
         text: `${label}をインポートしました: ${formatImportResult(result)}`,
       })
       // リセット
+      setPreview(null)
       setUploadData(null)
       setUploadFilename('')
       setSelectedFile('')
       if (fileInputRef.current) fileInputRef.current.value = ''
     } catch (err) {
-      setMessage({
-        type: 'error',
-        text: err instanceof Error ? err.message : 'インポートに失敗しました',
-      })
+      setMessage({ type: 'error', text: formatApiError(err, 'インポートに失敗しました') })
     } finally {
       setImporting(false)
     }
@@ -395,6 +463,7 @@ export function Backup() {
       setUploadData(data)
       setUploadFilename(file.name)
       setSelectedFile('')
+      setPreview(null)
     } catch {
       setMessage({ type: 'error', text: 'ファイルの読み込みに失敗しました' })
     }
@@ -467,6 +536,7 @@ export function Backup() {
                 value={selectedFile}
                 onChange={(e) => {
                   setSelectedFile(e.target.value)
+                  setPreview(null)
                   setUploadData(null)
                   setUploadFilename('')
                   if (fileInputRef.current) fileInputRef.current.value = ''
@@ -501,24 +571,87 @@ export function Backup() {
               <label className="block text-sm text-slate-600 mb-1.5">重複時の動作</label>
               <select
                 value={duplicateAction}
-                onChange={(e) => setDuplicateAction(e.target.value as DuplicateAction)}
+                onChange={(e) => {
+                  setDuplicateAction(e.target.value as DuplicateAction)
+                  setPreview(null)
+                }}
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               >
                 <option value="skip">スキップ（安全）</option>
                 <option value="overwrite">
-                  {activeTab === 'lesson' ? '上書き（削除後再作成）' : '上書き'}
+                  {activeTab === 'lesson'
+                    ? '上書き（ファイルにないセクション・レッスンは消える）'
+                    : '上書き'}
                 </option>
               </select>
             </div>
 
-            <button
-              onClick={handleImport}
-              disabled={importing || (!selectedFile && !uploadData)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <ImportIcon className="w-4 h-4" />
-              {importing ? 'インポート中...' : 'インポート実行'}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={handlePreview}
+                disabled={importing || (!selectedFile && !uploadData)}
+                className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <ImportIcon className="w-4 h-4" />
+                {importing && !preview ? '確かめています...' : '試しに取り込む（書き込まない）'}
+              </button>
+              <span className="text-xs text-slate-500">
+                足す・変わる・消えるものを確かめてから、取り込みます
+              </span>
+            </div>
+
+            {preview && (
+              <div className="mt-5">
+                <ImportDiffPanel
+                  groups={preview.groups}
+                  heading={
+                    <>
+                      <p>
+                        <span className="font-semibold">{preview.source}</span> を
+                        {duplicateAction === 'overwrite' ? '上書き' : 'スキップ'}
+                        で取り込むと、こうなります（まだ書き込んでいません）。
+                      </p>
+                      {preview.deletedLessonLearnerCount > 0 && (
+                        <p className="mt-2 font-semibold text-red-600">
+                          消えるレッスンに、学習記録を持つ人が {preview.deletedLessonLearnerCount}{' '}
+                          人います。記録は消さずに残し、あとで同じ内容（同じ
+                          key）を取り込めば戻ります。取り込み直すまでは、その人には終えたレッスンが消えたように見えます。
+                        </p>
+                      )}
+                    </>
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      onClick={handleImport}
+                      disabled={importing || isEmptyDiff(preview.groups)}
+                      className={`flex items-center gap-2 px-4 py-2.5 text-white text-sm font-medium rounded-lg transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${
+                        duplicateAction === 'overwrite' || isProductionApi()
+                          ? 'bg-red-600 hover:bg-red-700'
+                          : 'bg-primary hover:bg-primary-dark'
+                      }`}
+                    >
+                      <ImportIcon className="w-4 h-4" />
+                      {importing
+                        ? 'インポート中...'
+                        : isProductionApi()
+                          ? 'この内容で本番に取り込む'
+                          : 'この内容で取り込む'}
+                    </button>
+                    <button
+                      onClick={() => setPreview(null)}
+                      disabled={importing}
+                      className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800"
+                    >
+                      やめる
+                    </button>
+                    {isEmptyDiff(preview.groups) && (
+                      <span className="text-xs text-slate-500">変わるものがありません</span>
+                    )}
+                  </div>
+                </ImportDiffPanel>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -603,7 +736,10 @@ export function Backup() {
                               } catch (err) {
                                 setMessage({
                                   type: 'error',
-                                  text: err instanceof Error ? err.message : 'ダウンロードに失敗しました',
+                                  text:
+                                    err instanceof Error
+                                      ? err.message
+                                      : 'ダウンロードに失敗しました',
                                 })
                               }
                             }}

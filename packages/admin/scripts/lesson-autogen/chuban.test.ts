@@ -48,6 +48,7 @@ import { chubanBaseCourse, chubanCourse } from './patterns/chuban'
 import type { ActivateMeta, OpenLineMeta } from './patterns/chubanPatterns'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -103,7 +104,7 @@ describe('コース「中盤の戦い方」（入門 第5章）の自動生成',
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'chuban-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    expect(withStableKeys(generated(42).data)).toEqual(committed)
   })
 
   it('コースの形: order 5・draft、2ユニット（解説・練習）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {

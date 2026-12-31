@@ -79,6 +79,8 @@ const repo = {
   setEnabled: vi.fn(),
   findCoursesByTitle: vi.fn(),
   replaceProblems: vi.fn(),
+  findProblemSfens: vi.fn(),
+  countInProgressAttempts: vi.fn(),
   listAttempts: vi.fn(),
 } satisfies Record<keyof SkipTestRepository, unknown>
 
@@ -445,6 +447,8 @@ describe('管理者用', () => {
       title === '王手と詰み' ? [course()] : title === '重複' ? [course(), course()] : [],
     )
     repo.replaceProblems.mockResolvedValue(1)
+    repo.findProblemSfens.mockResolvedValue([])
+    repo.countInProgressAttempts.mockResolvedValue(0)
     const p = {
       order: 1,
       sfen: problem('x').sfen,
@@ -469,6 +473,34 @@ describe('管理者用', () => {
       ['ない章', 0, true],
       ['重複', 0, true],
     ])
+  })
+
+  it('importProblems（dry run）: 書き込まず、章ごとの差分（足す・消える・残る）を返す', async () => {
+    repo.findCoursesByTitle.mockResolvedValue([course()])
+    repo.findProblemSfens.mockResolvedValue(['A', 'B', 'C'])
+    repo.countInProgressAttempts.mockResolvedValue(2)
+    const p = (sfen: string) => ({
+      order: 1,
+      sfen,
+      playerTurn: 'black' as const,
+      moveTree: [['5c5b']],
+      instruction: '',
+      patternId: 'a',
+      difficulty: 2,
+    })
+    const results = await serviceAt().importProblems(
+      {
+        meta: { version: '1.0', exportedAt: '', type: 'skipTest', count: 1 },
+        items: [{ courseTitle: '王手と詰み', problems: [p('B'), p('C'), p('D'), p('E')] }],
+      },
+      { dryRun: true },
+    )
+    expect(repo.replaceProblems).not.toHaveBeenCalled()
+    expect(results[0]).toMatchObject({
+      imported: 4,
+      error: null,
+      diff: { before: 3, after: 4, added: 2, removed: 1, kept: 2, inProgressAttempts: 2 },
+    })
   })
 
   it('listAttempts: 受験中で時間が過ぎたものは failed として返す', async () => {

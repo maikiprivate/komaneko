@@ -36,6 +36,7 @@ import { LEARN_ORDER, komaRulesBaseCourse, komaRulesCourse } from './patterns/ko
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { piecesIn } from './pieces'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -89,7 +90,7 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'koma-rules-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    expect(withStableKeys(generated(42).data)).toEqual(committed)
   })
 
   it('コースの形: order 1・draft、9ユニット（練習は新5・新9）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
