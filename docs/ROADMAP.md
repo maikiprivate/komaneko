@@ -1207,8 +1207,9 @@ packages/admin/src/
 
 **駒塾の最小コース**
 - 駒塾のコンテンツ全体の計画書: [docs/content-plan/](content-plan/content-plan.md)（他の学習コンテンツとの量の比較: [content-volume-research.md](content-plan/content-volume-research.md)）
-- [ ] 入門 6章・33ユニット（約165レッスン・約1,000問）。中身は docs/content-plan/content-plan.md
-- [ ] レッスン自動生成スクリプト
+- [x] 入門 7章・35ユニット（193レッスン・盤の問題 675問。第7章「戦法」も main に入った）。中身は docs/content-plan/content-plan.md
+- [ ] 入門 第1〜7章を少し難しく、数も多くする（盤の問題 675問 → 約1,200問。第2章は `feature/lesson-volume-ch2` で作業中）。計画は `docs/plans/lesson-volume-up.md`（同じブランチ）
+- [x] レッスン自動生成スクリプト（`packages/admin/scripts/lesson-autogen/`）
   - 型（テンプレート）から盤面を組み立てる
   - 正解は合法手の生成で計算する
   - `lessonFullExport` 形式の JSON を出力し、管理画面のバックアップ機能から取り込む
@@ -1229,20 +1230,23 @@ packages/admin/src/
 - [x] 飛び級（`feature/lesson-skip`）: 章のはじめの飛び級テスト（盤の問題10問、9問で合格、ハート5つ、1日1回）に合格すると、その章までのレッスンが「飛び級」で開く。対象の章は管理画面で切り替える。詳細 `docs/designs/lesson-skip.md`
 
 **毎日出題**
-- [ ] 毎日出題（ホームに1日1問）
+- [x] 毎日出題（ホームに1日1問）。今日の1問（`feature/daily-problem`）。詳細 `docs/designs/daily-problem.md`
 
 **規約まわり**
-- [ ] プライバシーポリシー・利用規約の作成
-- [ ] 設定画面からのリンク
+- [x] プライバシーポリシー・利用規約・アカウントの削除のページ（`site/`、GitHub Pages `https://maikiprivate.github.io/komaneko/`）
+- [x] 設定画面・ログイン前の画面からのリンク（`packages/app/lib/legal/links.ts`）
+- [x] ご意見・最後に使った日時・エラー収集（Sentry）を書き足す（`feature/release-prep`）
 
 **ストア提出の準備**
 - [x] Expo SDK を 58 に上げる（2026-12-26 追加）
   - SDK 54 → 55 → 56 → 57 → 58 と1世代ずつ更新（React Native 0.88、React 19.3）
   - iPhone の Expo Go（SDK 58 のみ対応）で動作確認できるようにするため
-- [ ] `eas.json` の作成
-- [ ] `buildNumber` / `versionCode` の設定
-- [ ] `supportsTablet` の見直し
-- [ ] Bundle ID（`com.komaneko.app` など）の確認
+- [x] `eas.json` の作成（`feature/release-prep`。development・local-api・preview・production）
+- [x] `buildNumber` / `versionCode` の設定（1。以後は EAS が管理する。`appVersionSource: remote`）
+- [x] `supportsTablet` の見直し（false。iPhone だけ。オーナーの決定 2026-12-31）
+- [x] Bundle ID の確認（`com.komaneko.app`。オーナーの決定 2026-12-31）
+- [x] `ITSAppUsesNonExemptEncryption: false`、アイコンの透明を抜く、version 1.0.0
+- [ ] 開発者アカウント（Apple・Google）、ストアの掲載物。計画は `docs/plans/release-readiness.md`
 - [ ] 強制アップデートのストア URL の差し替え（`ForceUpdateModal.tsx` の App Store URL が仮の値）
 
 **本番環境の Fly.io（東京）への移行**（決定 2026-12-28。Railway が止まっているため）
@@ -1251,17 +1255,19 @@ packages/admin/src/
 - [x] 設定とドキュメントの準備（`feature/fly-deploy`: `fly.toml`、ルートの `.dockerignore`、Dockerfile の修正、`.github/workflows/fly-deploy.yml`、アプリの本番 URL を `https://komaneko-api.fly.dev` に）
 - [x] オーナー: Fly.io のアカウント作成、flyctl の導入、ログイン
 - [x] アプリと DB の作成、secret の設定、初回デプロイ（2026-12-28。`komaneko-api`、`https://komaneko-api.fly.dev`、MPG `komaneko-db`。`/api/health` が 200、約 45ms）
-- [ ] GitHub の `FLY_API_TOKEN` を設定して自動デプロイを有効にする
+- [x] GitHub の `FLY_API_TOKEN` を設定して自動デプロイを有効にする（main への push で「Fly Deploy」が動いている）
 - [ ] 本番 DB の中身を作り直す（管理者、レッスン、詰将棋）
-- [ ] 管理画面のバックアップファイルの保存先（マシンの中なのでデプロイで消える。必要なら Fly Volume）
+- [x] 管理画面のバックアップファイルの保存先（Tigris。`BACKUP_STORAGE=s3`。DB は MPG が毎日まるごとバックアップ）
 - [x] `backups/` を `.gitignore` に追加
-- [ ] レート制限がプロキシの IP で数えられていないかの確認（`trustProxy`）
+- [x] レート制限がプロキシの IP で数えられていないかの確認（`Fly-Client-IP` で数える。`shared/utils/clientIp.ts`）
+- [x] ログイン・登録の回数制限（ログイン1分10回・登録1分5回。`feature/release-prep`）
+- [ ] 死活監視の通知、エラー収集の DSN（コードは `feature/release-prep`。Sentry のアカウントはオーナー）
 
 **詰将棋**
 - [ ] 問題数を増やす（既存のインポートスクリプトで）
 
 **レッスンのハート消費**（決定済み）
-- [ ] ハートを消費するレッスンと消費しないレッスンを、管理画面でレッスンごとに設定できるようにする（Lesson に設定項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）
+- [ ] 1レッスンで使うハートの数を、管理画面でレッスンごとに決められるようにする（Lesson に数の項目を足す。API・アプリ・管理画面・バックアップの取り込み形式にも対応させる）。いまはふつうのレッスンが1つ、おさらい（`kind = review`）が0
 
 #### リリース後
 
@@ -1279,7 +1285,7 @@ packages/admin/src/
 - 強いエンジン（やねうら王など）を使った対局
 - LLM による解説
 - BFF の views（画面用 API）
-- Redis、Sentry、プッシュ通知、ソーシャル機能
+- Redis、プッシュ通知、ソーシャル機能（Sentry は入れることにした。2026-12-31）
 - ソーシャルログイン、トークンリフレッシュ
 
 ---

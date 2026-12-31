@@ -2,6 +2,48 @@
 
 調べた日: 2026-12-31（main `5fb02d1`）。コードは変えず、読んで調べただけです。本番のデータには触っていません（flyctl は `status`・`secrets list`（名前だけ）・`releases`・`mpg list / plans / backup list` の読むだけ。本番 API は `/api/health` と、ログインなしで呼べる GET だけ）。
 
+## オーナーの決定（2026-12-31）
+
+- 計画の順番で進める。お金のかからない準備（段階0）から始める
+- Bundle ID・パッケージ名は **`com.komaneko.app`**
+- **iPhone だけ**（`supportsTablet: false`）
+- 駒・駒猫の絵と詰将棋の元データは**使ってよい**（自分で作ったか、許可を得ている）
+- エラー収集（Sentry の無料の枠）は**入れる**
+- 本番には触らない。エミュレーターでの確認は、手元の API につなぐ確認用のビルド（`local-api`）で行う。Android の SDK を入れるかは、オーナーに聞いてから
+- **まだ相談中**: 開発者の名義（個人か法人か）と、ログイン必須のまま審査に出すか。この2つに関わる作業はしない
+
+## 段階0でやったこと（`feature/release-prep`）
+
+| 項目 | 結果 |
+|---|---|
+| `app.json` | version 1.0.0、`ios.buildNumber` "1"・`android.versionCode` 1、`supportsTablet: false`、`ITSAppUsesNonExemptEncryption: false`、EAS のプロジェクト（`extra.eas.projectId`・`owner: maikishinbo`）。アイコンは透明の情報を抜いた（もともと全部不透明なので見た目は同じ） |
+| `eas.json` | `development`（開発用クライアント）・`local-api`（手元の API `http://10.0.2.2:3000` につなぐ確認用 APK。HTTP を許すのはこれだけ）・`preview`（APK、本番の API）・`production`（ストア用、HTTPS）。バージョンは EAS が持つ（`appVersionSource: remote`、production は `autoIncrement`） |
+| `app.config.ts` | `APP_VARIANT=local`（`local-api`）のときだけ、名前を「駒猫（確認用）」、パッケージ名を `com.komaneko.app.local` にし、Android の HTTP を許す |
+| EAS Build | `eas-build-post-install` で `@komaneko/shared` をビルドする（`dist/` はリポジトリにないため。1回目のビルドはここで落ちた） |
+| ログイン・登録の回数制限 | ログイン1分10回・登録1分5回（IP ごと。`AUTH_RATE_LIMITED`）。テストは `packages/api/src/app.rateLimit.test.ts` |
+| エラー収集 | アプリは `EXPO_PUBLIC_SENTRY_DSN`、API は `SENTRY_DSN` があるときだけ送る。ないときは何もしない。個人情報は送らない（`sendDefaultPii: false`、送る前に user・ヘッダー・本文を消す）。トレースは取らない。API は予期しないエラー（500）だけ |
+| `site/` | ポリシーに「ご意見」の中身・最後に使った日時・Sentry を足した。アカウント削除のページの「削除されるデータ」にも足した（main に入ると GitHub Pages に出る） |
+| ROADMAP・CLAUDE.md | 下の「8.」のずれを直した |
+
+### Sentry を使い始めるときにオーナーがすること
+
+1. https://sentry.io で無料のアカウントを作る（Developer プラン。データの置き場所は US か EU を選ぶ。ポリシーは「米国」と書いたので、EU にするならポリシーも直す）
+2. プロジェクトを2つ作る: **React Native**（例 `komaneko-app`）と **Node.js**（例 `komaneko-api`）。それぞれの DSN を控える
+3. API: `fly secrets set SENTRY_DSN=<API の DSN> -a komaneko-api`（secret を入れると再起動する）
+4. アプリ: EAS の環境変数に `EXPO_PUBLIC_SENTRY_DSN` を入れる（`eas env:create --name EXPO_PUBLIC_SENTRY_DSN --value <アプリの DSN> --environment production --environment preview --visibility plaintext`）。または `eas.json` の `production` の `env` に書く（DSN は送り先の住所で、秘密ではない）
+5. （あとで）スタックトレースを読めるようにするなら、Sentry の「Auth Token」を作り、EAS の secret `SENTRY_AUTH_TOKEN` と、`app.json` の `@sentry/react-native` のプラグインに `organization`・`project` を入れ、`eas.json` の `SENTRY_DISABLE_AUTO_UPLOAD` を消す
+6. Sentry の「Alerts」で、新しいエラーが出たらメールが来るようにする（既定で入っている）
+
+### 死活監視（提案）
+
+- 〔確〕Fly の health check: `GET /api/health` を30秒ごと（`fly.toml`）。DB に `SELECT 1` を投げ、つながらなければ 503。いまは passing。ただし **Fly は落ちても知らせない**（デプロイの切り替えと、壊れたマシンに通信を送らないために使うだけ）
+- **勧め: UptimeRobot の無料プラン**（アカウント作りはオーナー）。モニターを1つ: 種類「HTTP(s)」または「Keyword」、URL `https://komaneko-api.fly.dev/api/health`、キーワード `"connected"`、間隔5分。通知はメール（とスマホのアプリ）。クレジットカードは要らない〔推〕
+- 代わり: Sentry にも「Uptime Monitoring」がある〔推。無料の枠で使える数は Sentry の画面で確かめる〕。Sentry のアカウントを作るので、1か所にまとめたいならこちらでもよい
+
+### エミュレーターで試すのに要るもの
+
+Android Studio（または Homebrew の `android-commandlinetools`）と、エミュレーター・system image 1つ（Android 15 前後）で、**合わせて約8〜10GB**〔推〕。入れたら、手元の API を `0.0.0.0:3000` で立て、`local-api` の APK をエミュレーターに入れて `review@komaneko.local` でログインして試す。
+
 ## 印の意味
 
 - **状態**: ✅ 済み / 🟡 途中 / ⬜ 未着手
