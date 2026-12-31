@@ -52,6 +52,12 @@ export interface RuleSpec<P extends Params = Params> {
   meta?(ctx: PatternContext, params: P): unknown
   /** 駒の損得が関わる型（正解の手が、ほかのどの手より駒の損得で得な局面だけを使う。material.ts） */
   material?: boolean
+  /** 問題の確かめで見る項目（generator.ts の Pattern.soundness） */
+  soundness?: Pattern['soundness']
+  /** 問題の確かめに落ちた問題を作り直すときの置き方（generator.ts の Pattern.soundSample） */
+  soundSample?(rng: Rng): Sampled & { params?: P }
+  /** 問題の確かめに足す条件（generator.ts の Pattern.soundCheck） */
+  soundCheck?(ctx: PatternContext, params: P, correct: LegalMove[]): string | null
 }
 
 function correctMoves<P extends Params>(
@@ -69,6 +75,12 @@ export function rulePattern<P extends Params>(spec: RuleSpec<P>): Pattern {
     description: spec.description,
     sample: spec.sample,
     ...(spec.material && { material: 'single' as const }),
+    ...(spec.soundness !== undefined && { soundness: spec.soundness }),
+    ...(spec.soundSample && { soundSample: spec.soundSample }),
+    ...(spec.soundCheck && {
+      soundCheck: (ctx, params) =>
+        spec.soundCheck?.(ctx, asP(params), correctMoves(spec, ctx, asP(params))) ?? null,
+    }),
     reject: (ctx, params) => {
       const p = asP(params)
       if ((spec.promotion ?? 'forbid') === 'forbid' && ctx.legal.some(isPromotion)) {
@@ -194,4 +206,69 @@ export const PIECE_LABEL: Record<PieceType, string> = {
   narigin: '成銀',
   uma: '馬',
   ryu: '龍',
+}
+
+// =============================================================================
+// 問題の確かめに通りやすい置き方（generator.ts の soundSample）
+// =============================================================================
+
+const NEIGHBORS: [number, number][] = [
+  [-1, -1],
+  [-1, 0],
+  [-1, 1],
+  [0, -1],
+  [0, 1],
+  [1, -1],
+  [1, 0],
+  [1, 1],
+]
+
+/**
+ * 置き方 base に駒を足す。
+ * - target のまわりに、相手（後手）の駒を blockers 枚（ねらう駒が逃げにくくなる。blockerOwner で自分の駒にもできる）
+ * - support があれば、そのマスのとなりに自分（先手）の金か銀を1枚（打った駒・動いた駒にひもを付ける）
+ * 足した駒で問題の確かめに通るかは、生成が確かめる（通らなければ置き直す）。
+ */
+export function crowd<S extends Sampled>(
+  rng: Rng,
+  base: S,
+  target: Position,
+  opts: {
+    blockers: [number, number]
+    support?: Position
+    blockerTypes?: PieceType[]
+    /** 足す駒の持ち主（既定は相手） */
+    blockerOwner?: 'sente' | 'gote'
+  },
+): S {
+  const placements = [...base.placements]
+  const free = (p: Position) =>
+    inBoard(p) &&
+    !placements.some((x) => samePos(x.pos, p)) &&
+    !(opts.support && samePos(opts.support, p))
+  // ねらう駒と同じ種類の駒は足さない（「相手の銀」がどれか分からなくなるため）
+  const targetType = placements.find((x) => samePos(x.pos, target))?.type
+  const types = (opts.blockerTypes ?? ['fu', 'gin', 'kin', 'kei', 'kyo']).filter(
+    (t) => t !== targetType,
+  )
+  const n = rng.int(opts.blockers[0], opts.blockers[1])
+  for (let i = 0; i < n; i++) {
+    const [dr, dc] = rng.pick(NEIGHBORS)
+    const pos = add(target, dr, dc)
+    if (free(pos))
+      placements.push({ type: rng.pick(types), owner: opts.blockerOwner ?? 'gote', pos })
+  }
+  if (opts.support) {
+    const [dr, dc] = rng.pick(NEIGHBORS)
+    const pos = add(opts.support, dr, dc)
+    if (free(pos)) {
+      placements.push({ type: rng.pick(['kin', 'gin'] as PieceType[]), owner: 'sente', pos })
+    }
+  }
+  return { ...base, placements, params: { ...base.params, sound: true } }
+}
+
+/** 作り直した局面（crowd で駒を足した）の解説に足す文 */
+export function crowdNote(params: Record<string, unknown>): string {
+  return params.sound ? '相手の駒が逃げようとしても、次に取れる形になっているにゃ。' : ''
 }

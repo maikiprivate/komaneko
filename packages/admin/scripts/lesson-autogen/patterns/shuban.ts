@@ -44,6 +44,7 @@ import {
   mateCastle,
   shita,
   tsumero,
+  tsumeroHisshi,
   uke,
 } from './shubanPatterns'
 import { mateKinDrop, mateRyu, mateShiriKin, mateUma, withinSet } from './winningPatterns'
@@ -223,9 +224,9 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
         ]),
         lesson('練習: 必至をかける', [
           mid(hisshi),
-          mid(tsumero),
+          mid(tsumeroHisshi),
           mid(hisshi),
-          hard(tsumero),
+          hard(tsumeroHisshi),
           hard(hisshi),
         ]),
         lesson('練習: 受けるか攻めるか', [

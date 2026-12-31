@@ -20,6 +20,7 @@ const createMockCourse = (overrides: Partial<Course> = {}): Course => ({
   title: 'テストコース',
   description: '',
   status: 'draft',
+  skipTestEnabled: false,
   createdAt: mockDate,
   updatedAt: mockDate,
   ...overrides,

@@ -10,7 +10,8 @@
 
 import type { CourseDetailData } from '../api/lesson'
 
-export type PathNodeStatus = 'done' | 'current' | 'locked'
+/** done: 終えた / current: いまのレッスン / skipped: 飛び級で開いている（まだ終えていない） / locked: まだ */
+export type PathNodeStatus = 'done' | 'current' | 'skipped' | 'locked'
 
 export interface PathNodeInput {
   id: string
@@ -290,13 +291,15 @@ export function layoutPathSection(
 
 /**
  * コース詳細（completedLessonIds 付き）から、レッスンごとの状態を決める
- * 終えたレッスン = done、最初のレッスンか前のレッスンを終えたもの = current、それ以外 = locked
+ * 終えたレッスン = done、飛び級で開いているレッスン（skippedLessonIds）= skipped、
+ * 最初のレッスンか前のレッスンを終えた（または飛び級で開いた）もの = current、それ以外 = locked
  * （サーバーの進捗ロックと同じ決まり。前のレッスンはセクションをまたいで数える）
  */
 export function computeLessonStatuses(
-  course: Pick<CourseDetailData, 'sections' | 'completedLessonIds'>,
+  course: Pick<CourseDetailData, 'sections' | 'completedLessonIds' | 'skippedLessonIds'>,
 ): Map<string, PathNodeStatus> {
   const completed = new Set(course.completedLessonIds)
+  const skipped = new Set(course.skippedLessonIds ?? [])
   const statuses = new Map<string, PathNodeStatus>()
   let previousId: string | null = null
 
@@ -304,7 +307,9 @@ export function computeLessonStatuses(
     for (const lesson of section.lessons) {
       if (completed.has(lesson.id)) {
         statuses.set(lesson.id, 'done')
-      } else if (previousId === null || completed.has(previousId)) {
+      } else if (skipped.has(lesson.id)) {
+        statuses.set(lesson.id, 'skipped')
+      } else if (previousId === null || completed.has(previousId) || skipped.has(previousId)) {
         statuses.set(lesson.id, 'current')
       } else {
         statuses.set(lesson.id, 'locked')

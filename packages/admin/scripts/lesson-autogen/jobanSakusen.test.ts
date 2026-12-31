@@ -61,6 +61,7 @@ import type { OpeningMeta } from './patterns/joban'
 import { jobanSakusenBaseCourse, jobanSakusenCourse } from './patterns/jobanSakusen'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { createRng } from './rng'
+import { withSoundness } from './soundness'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -133,11 +134,12 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     expect(JSON.stringify(generated(42).data)).not.toBe(JSON.stringify(generated(7).data))
   })
 
-  it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', () => {
+  it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', { timeout: 600_000 }, () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'joban-sakusen-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
+    expect(withSoundness(() => generate(42)).data).toEqual(committed)
   })
 
   it('コースの形: order 4・draft、5ユニット（練習は新24）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {

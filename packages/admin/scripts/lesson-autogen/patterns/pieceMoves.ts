@@ -9,7 +9,7 @@ import { applyMove, getPossibleMoves } from '../../../src/lib/shogi/moveGenerato
 import { isCheck } from '../../../src/lib/shogi/rules'
 import { createEmptyBoard } from '../../../src/lib/shogi/sfen'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, inBoard, legalMoves, samePos } from '../board'
+import { type Placement, inBoard, legalMoves, samePos, squareName } from '../board'
 import type { Pattern, PatternContext } from '../generator'
 import { allowedTypes, isAllowedPiece } from '../pieces'
 import type { Rng } from '../rng'
@@ -414,8 +414,14 @@ export const ginCapture = rulePattern<{ e: PieceType; f: PieceType; dir: Dir }>(
   correct: (m, ctx) => movesFrom(m, ctx.subject) && isCapture(m, ctx),
   check: onlyOneCapture,
   instruction: () => '銀で相手の駒を取るにゃ！',
-  explanation: (_ctx, p) =>
-    `銀は横には動けないから、横の${label(p.f)}は取れないにゃ。${p.dir.label}の${label(p.e)}なら取れるにゃ。`,
+  explanation: (ctx, p, correct) => {
+    if (p.e !== p.f) {
+      return `銀は横には動けないから、横の${label(p.f)}は取れないにゃ。${p.dir.label}の${label(p.e)}なら取れるにゃ。`
+    }
+    // 同じ種類の駒が2つ並ぶときは、マスの名前で言い分ける
+    const [t, o] = twoTargets(ctx, correct[0].move.to)
+    return `銀は横には動けないから、横の${squareName(o)}の${label(p.f)}は取れないにゃ。${p.dir.label}の${squareName(t)}の${label(p.e)}なら取れるにゃ。`
+  },
 })
 
 // =============================================================================
@@ -458,6 +464,12 @@ export const kinTarget = rulePattern<{ target: Position; dir: Dir }>({
       : '金は横にも1マス動けるにゃ。銀は横に行けなかったけど、金なら行けるにゃ。',
 })
 
+/** 取れる駒のマスと、もう1つの相手の駒のマス（同じ種類の駒をマスの名前で言い分けるため） */
+function twoTargets(ctx: PatternContext, target: Position): [Position, Position] {
+  const other = ctx.placements.find((x) => x.owner === 'gote' && !samePos(x.pos, target))
+  return [target, other?.pos ?? target]
+}
+
 export const kinCapture = rulePattern<{ e: PieceType; f: PieceType }>({
   id: 'kin-capture',
   material: true,
@@ -480,8 +492,13 @@ export const kinCapture = rulePattern<{ e: PieceType; f: PieceType }>({
   correct: (m, ctx) => movesFrom(m, ctx.subject) && isCapture(m, ctx),
   check: onlyOneCapture,
   instruction: () => '金で相手の駒を取るにゃ！',
-  explanation: (_ctx, p) =>
-    `金は斜め後ろには行けないから、${label(p.f)}は取れないにゃ。${label(p.e)}なら取れるにゃ。`,
+  explanation: (ctx, p, correct) => {
+    if (p.e !== p.f) {
+      return `金は斜め後ろには行けないから、${label(p.f)}は取れないにゃ。${label(p.e)}なら取れるにゃ。`
+    }
+    const [t, o] = twoTargets(ctx, correct[0].move.to)
+    return `金は斜め後ろには行けないから、${squareName(o)}の${label(p.f)}は取れないにゃ。${squareName(t)}の${label(p.e)}なら取れるにゃ。`
+  },
 })
 
 export const kinVsGin = rulePattern<{ gin: Position }>({

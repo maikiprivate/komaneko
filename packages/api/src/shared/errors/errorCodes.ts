@@ -59,6 +59,21 @@ export const ErrorCodes = {
   },
   FEEDBACK_EDIT_EXPIRED: { status: 400, message: 'このご意見はもう書き直せません' },
 
+  // ========== 飛び級テスト ==========
+  SKIP_TEST_NOT_AVAILABLE: { status: 404, message: 'この章の飛び級テストはありません' },
+  SKIP_TEST_ALREADY_TAKEN: {
+    status: 409,
+    message: '今日はもうこの章の飛び級テストを受けました。また明日ためしてください',
+  },
+  SKIP_TEST_ALREADY_UNLOCKED: { status: 409, message: 'この章のレッスンはもう開いています' },
+  SKIP_TEST_ATTEMPT_NOT_FOUND: { status: 404, message: '飛び級テストが見つかりません' },
+  SKIP_TEST_ATTEMPT_FINISHED: { status: 409, message: 'この飛び級テストはもう終わっています' },
+  SKIP_TEST_ATTEMPT_EXPIRED: {
+    status: 409,
+    message: '時間が過ぎたので、この飛び級テストは終わりました',
+  },
+  SKIP_TEST_ANSWER_OUT_OF_ORDER: { status: 409, message: '答える問題の順番がちがいます' },
+
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },
 

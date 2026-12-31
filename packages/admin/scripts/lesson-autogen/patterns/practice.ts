@@ -19,7 +19,7 @@
 import { applyMove, getPossibleMoves } from '../../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../../src/lib/shogi/rules'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, buildState, inBoard, legalMoves, samePos } from '../board'
+import { type Placement, buildState, inBoard, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, Pattern, PatternContext } from '../generator'
 import { allowedTypes, isAllowedPiece } from '../pieces'
 import type { Rng } from '../rng'
@@ -324,7 +324,12 @@ export function freeCapture(t: Exclude<Own, 'ou'>): Pattern {
       const safe = typeAt(ctx, correct[0].move.to)
       if (!trap) return ''
       const guard = recapturer(ctx, trap)
-      return `${label(typeAt(ctx, trap.move.to))}を取ると、相手の${label(guard ?? 'kin')}に取り返されてしまうにゃ。${label(safe)}なら取り返されないから、タダで取れるにゃ。取る前に、取ったあとのことも考えるにゃ！`
+      const trapType = typeAt(ctx, trap.move.to)
+      // 同じ種類の駒が2つのときは、マスの名前で言い分ける
+      const same = trapType === safe
+      const trapName = same ? `${squareName(trap.move.to)}の${label(trapType)}` : label(trapType)
+      const safeName = same ? `${squareName(correct[0].move.to)}の${label(safe)}` : label(safe)
+      return `${trapName}を取ると、相手の${label(guard ?? 'kin')}に取り返されてしまうにゃ。${safeName}なら取り返されないから、タダで取れるにゃ。取る前に、取ったあとのことも考えるにゃ！`
     },
   })
 }

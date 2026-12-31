@@ -285,6 +285,8 @@ export const pawnBreak = rulePattern<{ good: Position; files: number[] }>({
   id: 'kangae-tsuki',
   description:
     '歩が2〜3本、相手の歩の2つ前にいる。どれも突くとぶつかる。取られても取り返せる（守りより攻めが多い）歩は1本だけ',
+  // 歩をぶつけて交換する問題なので、駒得は求めない（損をしないこと・ほかに駒得の手がないことは見る）
+  soundness: ['loss', 'mated', 'coop', 'better', 'mate', 'engine'],
   sample: (rng) => {
     const n = rng.int(2, 3)
     const files: number[] = []

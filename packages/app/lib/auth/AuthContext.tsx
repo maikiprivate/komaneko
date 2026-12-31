@@ -21,6 +21,7 @@ import {
   registerApi,
 } from '../api/auth'
 import { clearDailyCache } from '../daily/dailyCache'
+import { markExperienceQuestionPending } from '../skipTest/experience'
 import { clearLocalData } from '../storage/localData'
 import { resetStreakData } from '../streak/streakStorage'
 import { clearToken, getToken, saveToken } from './tokenStorage'
@@ -125,6 +126,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     await saveToken(result.accessToken)
     clearDailyCache()
     await resetStreakData()
+    // 最初に「将棋はどのくらい知ってる？」を聞く（(tabs)/_layout が開く）
+    await markExperienceQuestionPending()
 
     // 認証状態を更新
     const newState: AuthState = {

@@ -148,7 +148,10 @@ export const moveTreeSchema = z
   })
 
 /** SFEN局面のバリデーション */
-const sfenSchema = z.string().min(1, 'SFENは必須です').regex(SFEN_PATTERN, '無効なSFEN形式です')
+export const sfenSchema = z
+  .string()
+  .min(1, 'SFENは必須です')
+  .regex(SFEN_PATTERN, '無効なSFEN形式です')
 
 /** ステップの種類（move: 指す問題 / slide: 説明 / quiz: 選択クイズ） */
 export const lessonStepTypeSchema = z.enum(LESSON_STEP_TYPES)

@@ -202,7 +202,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln1gkgsnl/1r1s3b1/1p1pppppp/p1p6/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/pp1ppppp1/2p5p/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -387,7 +387,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppp1pp1/5p2p/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/2pppppp1/p7p/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -399,7 +399,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1g1gsnl/1r1s1k1b1/p2pp1ppp/2p2p3/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/3pppppp/p1p6/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -411,7 +411,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln2kgsnl/1r1sg2b1/p1p1p1ppp/3p1p3/1p7/P1PP5/1PB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+                  "sfen": "ln2kgsnl/1r1sg2b1/2p1ppppp/p2p5/1p7/P1PP5/1PB1PPPPP/3R1K3/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -602,7 +602,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/2p1p1p1p/p2p1p1p1/1p7/2PP5/PPB1PPPPP/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/4ppp1p/p1pp3p1/1p7/2PP5/PPB1PPPPP/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -614,7 +614,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1g1gsnl/1r1s2kb1/p1p1p1p1p/3p1p1p1/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s2kb1/2p1ppp1p/p2p3p1/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -626,7 +626,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln1g1gsnl/1r1s1k1b1/2p1p1p2/p2p1p1pp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sgk1b1/2p1ppp2/p2p3pp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -734,7 +734,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/p1ppp1ppp/5p3/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/2ppppppp/p8/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -774,7 +774,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p2pppppp/2p6/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppp1p/7p1/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -814,7 +814,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lns2gsnl/1r2g1kb1/2ppp1pp1/p4p2p/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "lns2gsnl/1r2g1kb1/2p1pppp1/p2p4p/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -980,7 +980,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "l2g1gsnl/1r1s2kb1/2n1ppp2/p1pp3pp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -992,7 +992,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "ln3gsnl/1r1sgk1b1/p3p1p2/2pp1p1pp/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sgk1b1/4ppp2/p1pp3pp/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1116,7 +1116,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lns1kgsnl/1r2g2b1/ppppp1ppp/5p3/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/ppp1ppppp/3p5/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1128,7 +1128,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "lnsgkgsnl/1r5b1/p2pppppp/2p6/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppp1p/7p1/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1140,7 +1140,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "l4gsnl/1r1sgk1b1/p1npp1pp1/2p2p2p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/2nppppp1/p1p5p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1152,7 +1152,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "ln3gsnl/1r1sg1kb1/p3p1p1p/2pp1p1p1/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/4ppp1p/p1pp3p1/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1356,7 +1356,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lnsgkgsnl/1r5b1/p1pppppp1/8p/1p7/P1P1P4/1P1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/P1P1P4/1P1P1PPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1529,7 +1529,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lns1kgsnl/1r2g2b1/2pppppp1/p7p/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1",
+                  "sfen": "ln2kgsnl/1r1sg2b1/p1pppppp1/8p/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1548,19 +1548,19 @@
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
                   "order": 9,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p2pppp2/2p4pp/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/p2pppp2/2p4pp/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 }
               ]
@@ -1734,7 +1734,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/3pppp2/p1p4pp/1p2P4/2P5P/PPBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "l1sg1gsnl/1r3k1b1/p1npppp2/2p4pp/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1746,7 +1746,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "l1sgkgsnl/1r5b1/2n1p1p2/p1pp1p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+                  "sfen": "l1s1kgsnl/1r2g2b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1758,7 +1758,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln1g1gsnl/1r1s1k1b1/p3p1p2/2pp1p1pp/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1",
+                  "sfen": "ln3gsnl/1r1sgk1b1/4ppp1p/p1pp3p1/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -1870,7 +1870,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "l2g1gsnl/1r1s2kb1/p1npp1p1p/2p2p1p1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
+                  "sfen": "l2g1gsnl/1r1s2kb1/2npppp1p/p1p4p1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2107,7 +2107,7 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "l1s2gsnl/1r2gk1b1/2n1p1ppp/p1pp1p3/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+                  "sfen": "l1s2gsnl/1r2gk1b1/2n1ppp1p/p1pp3p1/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2119,7 +2119,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "l4gsnl/1r1sgk1b1/2n1p1pp1/p1pp1p2p/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2131,7 +2131,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "l4gsnl/1r1sg1kb1/2npp1p1p/p1p2p1p1/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2279,19 +2279,19 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "ln2kgsnl/1r1sg2b1/p2pp1ppp/2p2p3/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "ln2kgsnl/1r1sg2b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
                   "order": 8,
-                  "sfen": "l3kgsnl/1r1sg2b1/2n1p1p2/p1pp1p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -2618,7 +2618,7 @@
                   "explanation": "",
                   "type": "quiz",
                   "content": {
-                    "question": "この囲いの名前はどれかにゃ？",
+                    "question": "自分（先手）の囲いの名前はどれかにゃ？",
                     "choices": [
                       "美濃囲い",
                       "舟囲い",
@@ -2980,14 +2980,14 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsg1gsnl/1r3k1b1/2p1p1ppp/p2p1p3/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/2p1pppp1/p2p4p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
@@ -3013,7 +3013,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p2pp1p2/2p2p1pp/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/4ppppp/p1pp5/1p2P4/P1P6/1PBP1PPPP/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3077,7 +3077,7 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln3gsnl/1r1sgk1b1/2ppp1p2/p4p1pp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1p1ppp1p/3p3p1/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3530,7 +3530,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p1p1p1p1p/3p1p1p1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/p3ppp1p/2pp3p1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3542,7 +3542,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "ln1g1gsnl/1r1s1k1b1/2ppp1p2/p4p1pp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/2p1ppp2/p2p3pp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3554,7 +3554,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "ln1g1gsnl/1r1s2kb1/4p1p1p/p1pp1p1p1/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s2kb1/4ppp2/p1pp3pp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3596,19 +3596,19 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lns1kgsnl/1r2g2b1/2ppp1pp1/p4p2p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/2p1pppp1/p2p4p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。",
+                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
                   "order": 4,
-                  "sfen": "lnsg1gsnl/1r4kb1/2ppp1p2/p4p1pp/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1",
+                  "sfen": "lns2gsnl/1r2g1kb1/2ppppp2/p6pp/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3620,7 +3620,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "l1sg1gsnl/1r4kb1/2n1p1p1p/p1pp1p1p1/1p2P4/P1P5P/1PBP1PPP1/4R2K1/LNSG1GSNL b - 1",
+                  "sfen": "l1sg1gsnl/1r4kb1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R2K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3632,7 +3632,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "l1s2gsnl/1r2g1kb1/2n1pppp1/p1pp4p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/2p1ppp2/p2p3pp/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3728,7 +3728,7 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsg1gsnl/1r3k1b1/2ppp1ppp/p4p3/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/2p1ppppp/p2p5/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3740,7 +3740,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "ln2kgsnl/1r1sg2b1/p3ppp2/2pp3pp/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "ln3gsnl/1r1sgk1b1/p3ppp1p/2pp3p1/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3752,7 +3752,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "l1s2gsnl/1r2gk1b1/2npp1p1p/p1p2p1p1/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+                  "sfen": "l1s2gsnl/1r2gk1b1/2npppp2/p1p4pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3764,7 +3764,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "lnsg1gsnl/1r3k1b1/3pp1p2/p1p2p1pp/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/4ppp2/p1pp3pp/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3788,7 +3788,7 @@
                 },
                 {
                   "order": 6,
-                  "sfen": "l3kgsnl/1r1sg2b1/2n1p1p2/p1pp1p1pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3806,7 +3806,7 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "ln1gkgsnl/1r1s3b1/ppppp1pp1/5p2p/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln2kgsnl/1r1sg2b1/ppp1ppppp/3p5/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3842,7 +3842,7 @@
                 },
                 {
                   "order": 4,
-                  "sfen": "l4gsnl/1r1sgk1b1/2npp1p2/p1p2p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
@@ -3854,7 +3854,7 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "ln3gsnl/1r1sg1kb1/2p1p1p2/p2p1p1pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [

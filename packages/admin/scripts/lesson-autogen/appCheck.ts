@@ -625,7 +625,7 @@ export function appReplyGain(s1: BoardState, r: SequenceMove): number {
 }
 
 /** 2手の問題の1手目の点: 取った駒の価値 − 相手のいちばん良い応手の点 */
-function appSeqGain(s: BoardState, m1: SequenceMove): number {
+export function appSeqGain(s: BoardState, m1: SequenceMove): number {
   const s1 = appApply(s, m1)
   const replies = appLegal(s1, 'gote')
   const worst = replies.length > 0 ? Math.max(...replies.map((r) => appReplyGain(s1, r))) : 0

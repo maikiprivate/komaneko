@@ -87,6 +87,7 @@ export const SENPO_LINES: Record<Senpo, PlanMove[]> = {
 
 /**
  * 振り飛車に対する、相手（居飛車）のふつうの手。角道は開けない（計画の中は順に指す）。
+ * ４四歩は入れない（３四歩がないと、４四の歩を ▲４四角 でただで取れる。駒塾の見直し REPORT.md の行 14）。
  * ８五歩は、先手の手順の決まった応手（▲６八飛・▲５六歩のあと）でだけ指す（先に８五歩を突かれると、▲７七角が間に合わない）
  */
 const GOTE_VS_FURI: string[][] = [
@@ -95,7 +96,6 @@ const GOTE_VS_FURI: string[][] = [
   ['6a5b'], // ５二金
   ['1c1d'], // １四歩
   ['9c9d'], // ９四歩
-  ['4c4d'], // ４四歩
   ['6c6d'], // ６四歩
   ['7c7d', '8a7c'], // ７四歩 → ７三桂
   ['2c2d'], // ２四歩
@@ -213,7 +213,7 @@ const TEXT: Record<Senpo, (StepText | null)[]> = {
         '５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。',
     },
     {
-      instruction: 'まん中の歩を、もう1つ前に進めるにゃ！５筋の位を取るにゃ。',
+      instruction: 'まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。',
       explanation:
         '５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。',
     },
@@ -299,7 +299,7 @@ export function senpoStep(senpo: Senpo, step: number): Pattern {
   const text = TEXT[senpo][step]
   const plan = SENPO_LINES[senpo][step]
   if (!text || !plan) throw new Error(`${senpo} の ${step} 手目の問題はない`)
-  return openingPattern({
+  const pattern = openingPattern({
     id: `senpo-${senpo}-${step + 1}`,
     description: `${SENPO_NAME[senpo]}の手順の${step + 1}手目（先手の手で数える）`,
     line: lineSpec(senpo, step),
@@ -309,6 +309,9 @@ export function senpoStep(senpo: Senpo, step: number): Pattern {
     explanation: text.explanation,
     step,
   })
+  // 戦法の手順の問題は駒得をねらう問題ではないので、指示文の言葉（goalOf）で項目を決めない。
+  // 駒の損得ではなく、CPU の読み（engine）でほかに良い手がないかを見る
+  return { ...pattern, soundness: ['mated', 'coop', 'mate', 'engine'] }
 }
 
 /** 問題にできる手（0 手目の ▲７六歩は第4章で学んだので出さない） */

@@ -902,7 +902,7 @@ export const kyusenFune: FactStep[] = [
     { strong: ['7h'], soft: ['6i', '5h'], range: LEFT },
   ),
   lineQuiz(
-    'この囲いの名前はどれかにゃ？',
+    '自分（先手）の囲いの名前はどれかにゃ？',
     K7,
     ['美濃囲い', '舟囲い', '矢倉囲い'],
     1,

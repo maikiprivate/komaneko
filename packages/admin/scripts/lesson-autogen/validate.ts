@@ -18,6 +18,7 @@ import {
 } from '@komaneko/shared'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { createProblemObjectSchema } from '../../../api/src/modules/admin/lesson/lesson.schema'
+import { skipTestExportSchema } from '../../../api/src/modules/skip-test/skip-test.schema'
 import { applyMoveFromSfen } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { BoardState, PieceType, Player } from '../../src/lib/shogi/types'
@@ -125,6 +126,29 @@ export function validateProblem(
       }
       state = next
       checkPieces(state, `手順${v + 1}の${i + 1}手目のあと`)
+    }
+  }
+  return errors
+}
+
+/**
+ * 飛び級テストの問題（skipTestExport）の検証
+ *
+ * 1. 取り込みのスキーマ（API の skipTestExportSchema）に通るか
+ * 2. 1問ずつ validateProblem と同じ確かめ方（SFEN・手の形・合法手・アプリが読めるか）
+ * 3. 章の中で同じ局面がない
+ */
+export function validateSkipTestExport(data: unknown): string[] {
+  const parsed = skipTestExportSchema.safeParse(data)
+  if (!parsed.success) return [`skipTestExportSchema: ${JSON.stringify(parsed.error.flatten())}`]
+  const errors: string[] = []
+  for (const item of parsed.data.items) {
+    const seen = new Set<string>()
+    for (const p of item.problems) {
+      const label = `飛び級 ${item.courseTitle} 問${p.order}`
+      if (seen.has(p.sfen)) errors.push(`${label}: 同じ局面がほかにもある`)
+      seen.add(p.sfen)
+      errors.push(...validateProblem(label, { ...p, explanation: '' }))
     }
   }
   return errors
