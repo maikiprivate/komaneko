@@ -32,6 +32,8 @@ interface PreviewBoardProps {
   diagram?: BoardDiagram
   perspective?: Player
   showHands?: boolean
+  /** 1マスの大きさ（省略で盤の範囲から決める） */
+  cellSize?: number
 }
 
 function HandRow({
@@ -75,6 +77,7 @@ export function PreviewBoard({
   diagram,
   perspective = 'sente',
   showHands = false,
+  cellSize,
 }: PreviewBoardProps) {
   let state: BoardState
   try {
@@ -84,7 +87,7 @@ export function PreviewBoard({
   }
   const grid = buildBoardGrid(diagram?.range, perspective)
   const longest = Math.max(grid.files.length, grid.ranks.length)
-  const cell = Math.min(MAX_CELL, Math.floor(TARGET / longest))
+  const cell = cellSize ?? Math.min(MAX_CELL, Math.floor(TARGET / longest))
   const width = cell * grid.files.length
   const height = cell * grid.ranks.length
 
