@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>棋譜を集める（モック）</title>
+<!-- 設計書 docs/designs/kifu-collection.md の画面の見本。数字はすべて見本（本物の集計ではない）。
+     #list / #import / #view で画面を切り替える。盤は下の USI の手順を初期配置から指し直して描く -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; color: #1e293b; background: #f3f4f6; font-size: 14px; }
+  .app { display: flex; height: 100vh; }
+  aside { width: 176px; background: #1e293b; color: #fff; flex-shrink: 0; display: flex; flex-direction: column; }
+  aside .logo { padding: 16px; border-bottom: 1px solid #334155; text-align: center; font-family: serif; font-size: 20px; letter-spacing: .3em; }
+  aside ul { list-style: none; margin: 0; padding: 12px 8px; }
+  aside li { padding: 8px 12px; border-radius: 8px; color: #94a3b8; font-size: 13px; margin-bottom: 4px; }
+  aside li.on { background: #334155; color: #fff; }
+  aside li .new { font-size: 10px; background: #FF8C42; color: #fff; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  main { flex: 1; overflow: hidden; }
+  .page { padding: 28px 32px; max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0; }
+  .sub { color: #64748b; font-size: 13px; margin-top: 4px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .between { display: flex; justify-content: space-between; align-items: flex-start; }
+  .btn { padding: 8px 14px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; background: #fff; color: #475569; }
+  .btn.primary { background: #FF8C42; color: #fff; border-color: #FF8C42; font-weight: 600; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06); border: 1px solid #e5e7eb; }
+  .chip { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px; border: 1px solid; margin-right: 4px; white-space: nowrap; }
+  .c-sky { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+  .c-vio { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+  .c-emr { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .c-amb { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+  .c-sl  { background: #f8fafc; color: #475569; border-color: #e2e8f0; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid #f1f5f9; }
+  .sel { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #334155; background: #fff; }
+  .sel b { color: #94a3b8; font-weight: 400; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: #64748b; font-size: 12px; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e5e7eb; }
+  td { padding: 10px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .muted { color: #94a3b8; }
+  .small { font-size: 12px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid #e5e7eb; margin-bottom: 14px; }
+  .tab { padding: 8px 14px; font-size: 13px; color: #64748b; border-bottom: 2px solid transparent; }
+  .tab.on { color: #c2410c; border-color: #FF8C42; font-weight: 600; }
+  textarea { width: 100%; height: 230px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-family: Menlo, monospace; font-size: 12px; color: #334155; resize: none; }
+  label.f { display: block; font-size: 12px; color: #64748b; margin: 12px 0 4px; }
+  .input { border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; font-size: 13px; background: #fff; }
+  .note { font-size: 12px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; }
+  .ok { color: #047857; }
+  /* 盤 */
+  .board-wrap { display: flex; gap: 10px; align-items: flex-start; }
+  .stand { width: 54px; min-height: 120px; background: #e8c983; border-radius: 6px; padding: 6px 4px; font-family: serif; font-size: 18px; text-align: center; }
+  .stand.gote { transform: rotate(180deg); align-self: flex-start; }
+  .stand.sente { align-self: flex-end; }
+  .board { display: grid; grid-template-columns: repeat(9, 40px); grid-template-rows: repeat(9, 44px); background: #DCB35C; border: 2px solid #5b4320; }
+  .sq { border: 1px solid #8a6a2f; display: flex; align-items: center; justify-content: center; font-family: "Hiragino Mincho ProN", serif; font-size: 22px; font-weight: 600; }
+  .sq.g span { transform: rotate(180deg); }
+  .sq.last { background: #FFE0B2; }
+  .sq.promo span { color: #b91c1c; }
+  .coords-top { display: grid; grid-template-columns: repeat(9, 40px); font-size: 11px; color: #64748b; text-align: center; margin-left: 2px; }
+  .coords-side { display: grid; grid-template-rows: repeat(9, 44px); font-size: 11px; color: #64748b; align-items: center; padding-left: 4px; }
+  .moves { height: 300px; overflow: hidden; font-size: 13px; }
+  .moves div { padding: 3px 8px; border-radius: 4px; }
+  .moves .cur { background: #ffedd5; color: #9a3412; font-weight: 600; }
+  .bar { height: 10px; border-radius: 5px; background: #FF8C42; display: inline-block; vertical-align: middle; }
+  .bar.b2 { background: #FFB074; } .bar.b3 { background: #fcd9bd; }
+  .stat td, .stat th { white-space: nowrap; padding: 8px 10px; }
+  .list td:first-child, .list td:nth-child(7), .list td:last-child { white-space: nowrap; }
+  .screen { display: none; }
+  .screen.on { display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">駒猫</div>
+    <ul>
+      <li>ホーム</li><li>詰将棋</li><li>レッスン</li><li>駒塾の中身</li>
+      <li class="on">棋譜<span class="new">新</span></li>
+      <li>飛び級</li><li>ご意見</li><li>ユーザー</li><li>バックアップ</li>
+    </ul>
+  </aside>
+  <main>
+
+  <!-- ===================== 1. 一覧 ===================== -->
+  <div class="screen" id="s-list"><div class="page">
+    <div class="between">
+      <div>
+        <h1>棋譜</h1>
+        <div class="sub">レッスン作りの裏づけに使う参考の棋譜です。アプリの利用者には見せません。</div>
+      </div>
+      <div class="row"><span class="btn">局面で探す</span><span class="btn primary">＋ 棋譜を取り込む</span></div>
+    </div>
+    <div class="row" style="margin:18px 0 12px; gap:12px">
+      <div class="card" style="padding:12px 16px; flex:1"><div class="muted small">ぜんぶ</div><div style="font-size:22px;font-weight:700">4,382 局</div></div>
+      <div class="card" style="padding:12px 16px; flex:1"><div class="muted small">人の対局（手で入れたもの）</div><div style="font-size:22px;font-weight:700">27 局</div></div>
+      <div class="card" style="padding:12px 16px; flex:1"><div class="muted small">Floodgate（コンピュータどうし）</div><div style="font-size:22px;font-weight:700">4,355 局</div></div>
+      <div class="card" style="padding:12px 16px; flex:1"><div class="muted small">レッスンにつないだ局面</div><div style="font-size:22px;font-weight:700">12 か所</div></div>
+    </div>
+    <div class="card">
+      <div class="filters">
+        <span class="sel"><b>出典</b>すべて ▾</span>
+        <span class="sel"><b>先手の戦型</b>四間飛車 ▾</span>
+        <span class="sel"><b>後手の戦型</b>すべて ▾</span>
+        <span class="sel"><b>囲い</b>美濃囲い（片美濃・本美濃・高美濃） ▾</span>
+        <span class="sel"><b>手数</b>40手以上 ▾</span>
+        <span class="sel"><b>タグ</b>棒銀 ✕</span>
+        <span class="sel" style="color:#94a3b8">対局者・メモで探す…</span>
+      </div>
+      <table class="list">
+        <thead><tr><th>日付</th><th>出典</th><th>先手</th><th>後手</th><th>戦型・囲い（自動）</th><th>タグ</th><th>手数</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td>2026-12-28</td><td><span class="chip c-emr">手で入力</span><div class="muted small">『初段になるための四間飛車』第1章の手順</div></td><td>（本の手順）</td><td>（本の手順）</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-vio">▲本美濃</span><span class="chip c-sky">△居飛車</span><span class="chip c-vio">△舟囲い</span></td><td><span class="chip c-amb">棒銀</span><span class="chip c-amb">６七銀</span></td><td>31</td><td class="muted">途中まで</td></tr>
+          <tr><td>2026-12-20</td><td><span class="chip c-emr">手で入力</span><div class="muted small">オーナーの対局（Lishogi）</div></td><td>オーナー</td><td>相手</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-vio">▲本美濃</span><span class="chip c-sky">△居飛車</span><span class="chip c-vio">△舟囲い</span></td><td><span class="chip c-amb">棒銀</span></td><td>96</td><td>先手勝ち</td></tr>
+          <tr><td>2025-11-03</td><td><span class="chip c-sl">Floodgate</span></td><td>Aメ…v3</td><td>kif…2</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-vio">▲高美濃</span><span class="chip c-sky">△居飛車</span><span class="chip c-vio">△舟囲い</span></td><td><span class="chip c-amb">棒銀</span></td><td>124</td><td>後手勝ち</td></tr>
+          <tr><td>2025-10-19</td><td><span class="chip c-sl">Floodgate</span></td><td>gps…l</td><td>Yan…_8</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-vio">▲片美濃</span><span class="chip c-sky">△居飛車</span><span class="chip c-vio">△舟囲い</span></td><td><span class="chip c-amb">棒銀</span></td><td>88</td><td>先手勝ち</td></tr>
+          <tr><td>2025-09-07</td><td><span class="chip c-sl">Floodgate</span></td><td>Sui…a</td><td>Gik…u</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-vio">▲片美濃</span><span class="chip c-sky">△居飛車</span><span class="chip c-vio">△舟囲い</span></td><td><span class="chip c-amb">棒銀</span></td><td>143</td><td>千日手</td></tr>
+          <tr><td>2025-06-21</td><td><span class="chip c-sl">Floodgate</span></td><td>nan…T</td><td>Soh…o</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-vio">▲本美濃</span><span class="chip c-sky">△居飛車</span><span class="chip c-vio">△舟囲い</span></td><td><span class="chip c-amb">棒銀</span></td><td>102</td><td>先手勝ち</td></tr>
+        </tbody>
+      </table>
+      <div class="between" style="padding:10px 16px"><span class="muted small">61 局が当てはまります（見本の数字）</span><span class="row"><span class="btn">前へ</span><span class="btn">次へ</span></span></div>
+    </div>
+  </div></div>
+
+  <!-- ===================== 2. 取り込み ===================== -->
+  <div class="screen" id="s-import"><div class="page">
+    <h1>棋譜を取り込む</h1>
+    <div class="sub">KIF・KI2（KIF2）・CSA・USI の形式が読めます。1つの欄やファイルに何局あってもかまいません。</div>
+    <div style="display:flex; gap:18px; margin-top:18px">
+      <div class="card" style="flex:1.2; padding:16px 18px">
+        <div class="tabs"><span class="tab on">貼り付け</span><span class="tab">ファイル（.kif .kifu .ki2 .csa、まとめて可）</span><span class="tab">Floodgate（年ごと）</span></div>
+<textarea>開始日時：2026/12/20 21:03
+手合割：平手
+先手：オーナー
+後手：相手
+手数----指手---------消費時間--
+   1 ７六歩(77)
+   2 ３四歩(33)
+   3 ６六歩(67)
+   4 ８四歩(83)
+   5 ６八飛(28)
+   6 ８五歩(84)
+   7 ７七角(88)
+   8 ７二銀(71)
+   9 ４八玉(59)
+  10 ５四歩(53)
+  11 ３八玉(48)
+  12 ４二玉(51)
+  …</textarea>
+        <label class="f">出典（必ず書く）</label>
+        <div class="row"><span class="sel"><b>種類</b>自分の対局 ▾</span><input class="input" style="flex:1" value="Lishogi の自分の対局（2026-12-20）"></div>
+        <label class="f">タグ（あとで足せます）</label>
+        <div class="row"><span class="chip c-amb">棒銀</span><span class="chip c-amb">第7章</span><span class="muted small">＋ タグを足す</span></div>
+        <label class="f">メモ</label>
+        <input class="input" style="width:100%" value="相手の棒銀に６七銀で受けた形。第7章「棒銀を受けて、さばく」の確かめ用">
+      </div>
+      <div style="flex:1">
+        <div class="card" style="padding:16px 18px">
+          <div style="font-weight:600; margin-bottom:8px">読み取った結果（保存の前に確かめる）</div>
+          <table>
+            <tr><td class="muted" style="padding-left:0">局の数</td><td>1 局</td></tr>
+            <tr><td class="muted" style="padding-left:0">手数</td><td>96 手（先手勝ち・投了）</td></tr>
+            <tr><td class="muted" style="padding-left:0">ルールの確かめ</td><td class="ok">全部の手が指せる手でした</td></tr>
+            <tr><td class="muted" style="padding-left:0">戦型（自動）</td><td><span class="chip c-sky">▲四間飛車</span><span class="chip c-sky">△居飛車</span><div class="muted small">飛車が5手目に６八へ行ったため</div></td></tr>
+            <tr><td class="muted" style="padding-left:0">囲い（自動）</td><td><span class="chip c-vio">▲本美濃（17手目）</span><span class="chip c-vio">△舟囲い（16手目）</span></td></tr>
+            <tr><td class="muted" style="padding-left:0">同じ棋譜</td><td>ありません</td></tr>
+          </table>
+        </div>
+        <div class="note" style="margin-top:12px">
+          将棋ウォーズ・プロの公式戦の棋譜は、規約やガイドラインで使い方が決められています。ここには、自分の対局・Floodgate・本を見て自分で並べた手順を入れてください。
+        </div>
+        <div class="row" style="justify-content:flex-end; margin-top:14px"><span class="btn">やめる</span><span class="btn primary">1 局を保存</span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- ===================== 3. 棋譜を見る ===================== -->
+  <div class="screen" id="s-view"><div class="page">
+    <div class="between">
+      <div>
+        <div class="muted small">棋譜 ／ 2026-12-20 オーナー vs 相手</div>
+        <h1>▲四間飛車・本美濃 vs △居飛車・舟囲い（棒銀）</h1>
+        <div class="row" style="margin-top:6px"><span class="chip c-emr">手で入力</span><span class="muted small">Lishogi の自分の対局</span><span class="chip c-amb">棒銀</span><span class="chip c-amb">第7章</span></div>
+      </div>
+      <div class="row"><span class="btn">KIF で書き出す</span><span class="btn">編集</span></div>
+    </div>
+    <div style="display:flex; gap:18px; margin-top:16px">
+      <div class="card" style="padding:16px">
+        <div class="board-wrap">
+          <div class="stand gote" id="hand-g"></div>
+          <div>
+            <div class="coords-top"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+            <div style="display:flex"><div class="board" id="board"></div><div class="coords-side"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>七</span><span>八</span><span>九</span></div></div>
+          </div>
+          <div class="stand sente" id="hand-s"></div>
+        </div>
+        <div class="row" style="justify-content:center; margin-top:12px"><span class="btn">⏮</span><span class="btn">◀</span><span class="small" style="width:90px;text-align:center">23 / 96 手</span><span class="btn">▶</span><span class="btn">⏭</span></div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; gap:14px">
+          <div class="card" style="padding:12px 14px; width:150px">
+            <div class="small" style="font-weight:600;margin-bottom:6px">指し手</div>
+            <div class="moves" id="moves"></div>
+          </div>
+          <div class="card" style="padding:14px 16px; flex:1">
+            <div style="font-weight:600">この局面は、ほかの棋譜で何局出てきたか</div>
+            <div class="muted small" style="margin:2px 0 10px">同じ駒の並び・持ち駒・手番の局面を数えます（手順がちがっても同じ局面なら数えます）。<b>数字は見本</b></div>
+            <div class="row small" style="gap:14px; margin-bottom:8px"><span>人の対局 <b>3 局</b></span><span>Floodgate <b>475 局</b></span><span class="muted">出典で分けて見る ▾</span></div>
+            <table class="small stat">
+              <thead><tr><th>次の手（△）</th><th>局数</th><th style="width:40%">割合</th><th>その後の先手の勝ち</th></tr></thead>
+              <tr><td>△８六歩</td><td>201</td><td><span class="bar" style="width:42%"></span> 42%</td><td>48%</td></tr>
+              <tr><td>△９四歩</td><td>96</td><td><span class="bar b2" style="width:20%"></span> 20%</td><td>51%</td></tr>
+              <tr><td>△７四歩</td><td>71</td><td><span class="bar b2" style="width:15%"></span> 15%</td><td>46%</td></tr>
+              <tr><td>そのほか（6 通り）</td><td>107</td><td><span class="bar b3" style="width:23%"></span> 23%</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="padding:14px 16px">
+          <div class="between"><div style="font-weight:600">この局面とつながっているレッスン</div><span class="btn">＋ レッスンの問題につなぐ</span></div>
+          <table class="small" style="margin-top:8px">
+            <tr><td style="padding-left:0">第7章 棒銀を受けて、さばく ／ 問題 4（説明）</td><td>「棒銀には６七銀で角の頭を守る」の裏づけ</td><td class="muted">事実確認表 K4</td></tr>
+            <tr><td style="padding-left:0">第7章 四間飛車のまとめ ／ 問題 2</td><td>局面の図に使った</td><td class="muted">—</td></tr>
+          </table>
+        </div>
+        <div class="card" style="padding:12px 16px">
+          <div style="font-weight:600; margin-bottom:4px">メモ</div>
+          <div class="small">相手の棒銀に６七銀で受けた形。第7章「棒銀を受けて、さばく」の確かめ用</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  </main>
+</div>
+<script>
+// 初期配置から USI の手を指し直す（見本用の簡単なもの。成り・駒打ちも扱う）
+const INITIAL = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL'
+// 先手四間飛車（片美濃 → 本美濃）vs 後手の居飛車舟囲い・棒銀。23手目 ▲６七銀 まで
+const MOVES = ['7g7f','3c3d','6g6f','8c8d','2h6h','8d8e','8h7g','7a7b','5i4h','5c5d','4h3h','5a4b','3h2h','4b3b','3i3h','6a5b','6i5h','1c1d','1g1f','7b8c','7i7h','8c8d','7h6g']
+const NAME = { p:'歩', l:'香', n:'桂', s:'銀', g:'金', b:'角', r:'飛', k:'玉', '+p':'と', '+l':'杏', '+n':'圭', '+s':'全', '+b':'馬', '+r':'竜' }
+const board = INITIAL.split('/').map(r => { const a = []; for (const c of r) { if (/\d/.test(c)) for (let i = 0; i < +c; i++) a.push(null); else a.push(c) } return a })
+const hands = { s: {}, g: {} }
+const at = (sq) => ({ col: 9 - +sq[0], row: sq.charCodeAt(1) - 97 })
+let last = null
+const labels = []
+const ZEN = '　１２３４５６７８９', KAN = '　一二三四五六七八九'
+MOVES.forEach((m, i) => {
+  const sente = i % 2 === 0
+  const to = at(m.slice(2, 4))
+  let piece
+  if (m[1] === '*') { piece = sente ? m[0] : m[0].toLowerCase() }
+  else { const f = at(m.slice(0, 2)); piece = board[f.row][f.col]; board[f.row][f.col] = null; if (m.endsWith('+')) piece = '+' + piece }
+  const cap = board[to.row][to.col]
+  if (cap) { const t = cap.replace('+', '').toLowerCase(); const h = sente ? hands.s : hands.g; h[t] = (h[t] || 0) + 1 }
+  board[to.row][to.col] = piece
+  last = to
+  labels.push((sente ? '▲' : '△') + ZEN[+m[2]] + KAN[m.charCodeAt(3) - 96] + NAME[piece.toLowerCase()])
+})
+const el = document.getElementById('board')
+board.forEach((row, r) => row.forEach((p, c) => {
+  const d = document.createElement('div'); d.className = 'sq'
+  if (p) { const gote = p === p.toLowerCase(); if (gote) d.classList.add('g'); if (p.startsWith('+')) d.classList.add('promo'); d.innerHTML = '<span>' + NAME[p.toLowerCase()] + '</span>' }
+  if (last && last.row === r && last.col === c) d.classList.add('last')
+  el.appendChild(d)
+}))
+const handText = (h) => Object.entries(h).map(([t, n]) => NAME[t] + (n > 1 ? n : '')).join('<br>') || '<span style="font-size:11px;color:#8a6a2f">なし</span>'
+document.getElementById('hand-s').innerHTML = '☗<br>' + handText(hands.s)
+document.getElementById('hand-g').innerHTML = '☖<br>' + handText(hands.g)
+document.getElementById('moves').innerHTML = labels.slice(-10).map((l, i, a) => `<div class="${i === a.length - 1 ? 'cur' : ''}">${labels.length - a.length + i + 1}　${l}</div>`).join('')
+const show = () => { const id = (location.hash || '#list').slice(1); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id)) }
+window.addEventListener('hashchange', show); show()
+</script>
+</body>
+</html>

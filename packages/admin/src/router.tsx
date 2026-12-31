@@ -5,11 +5,15 @@ import type { ReactNode } from 'react'
 import { Navigate, createBrowserRouter } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { useAuth } from './hooks/useAuth'
+import { isKifuMenuEnabled } from './lib/kifu/kifu'
 import { Backup } from './pages/Backup'
 import { Dashboard } from './pages/Dashboard'
 import { Feedback } from './pages/Feedback'
 import { Login } from './pages/Login'
 import { SkipTest } from './pages/SkipTest'
+import { KifuImport } from './pages/kifu/KifuImport'
+import { KifuList } from './pages/kifu/KifuList'
+import { KifuView } from './pages/kifu/KifuView'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
@@ -105,6 +109,14 @@ export const router = createBrowserRouter([
         path: 'lessons/problems/:lessonId',
         element: <ProblemEdit />,
       },
+      // 参考棋譜は手元だけ（本番の API につないでいるときは出さない）
+      ...(isKifuMenuEnabled()
+        ? [
+            { path: 'kifu', element: <KifuList /> },
+            { path: 'kifu/import', element: <KifuImport /> },
+            { path: 'kifu/:id', element: <KifuView /> },
+          ]
+        : []),
       {
         path: 'backup',
         element: <Backup />,

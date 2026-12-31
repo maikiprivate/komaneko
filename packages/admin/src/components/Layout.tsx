@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { isKifuMenuEnabled } from '../lib/kifu/kifu'
 import { ApiEnvBanner } from './common/ApiEnvBanner'
 
 const navItems = [
@@ -11,6 +12,8 @@ const navItems = [
   { path: '/tsumeshogi', label: '詰将棋', icon: 'puzzle' },
   { path: '/lessons', label: 'レッスン', icon: 'book' },
   { path: '/lessons/overview', label: '駒塾の中身', icon: 'document' },
+  // 参考棋譜は手元だけ（本番の API につないでいるときは出さない）
+  ...(isKifuMenuEnabled() ? [{ path: '/kifu', label: '参考棋譜', icon: 'kifu' }] : []),
   { path: '/skip-test', label: '飛び級', icon: 'rocket' },
   { path: '/feedback', label: 'ご意見', icon: 'chat' },
   { path: '/users', label: 'ユーザー', icon: 'users' },
@@ -97,6 +100,16 @@ function NavIcon({ name, className }: { name: string; className?: string }) {
           strokeLinejoin="round"
           strokeWidth={1.5}
           d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+        />
+      </svg>
+    ),
+    kifu: (
+      <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"
         />
       </svg>
     ),
