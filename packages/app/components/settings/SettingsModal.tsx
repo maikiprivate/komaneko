@@ -2,10 +2,12 @@
  * 設定画面モーダル
  * - 下からスライドインで全画面表示
  * - ログアウト、退会機能を提供
+ * - ゲストには「アカウントを登録」「ほかのアカウントでログイン」「アカウントを削除」を出す（ログアウトは出さない）
  * - プライバシーポリシー・利用規約へのリンク
  * - ご意見・ご要望のフォーム
  */
 
+import { router } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -36,7 +38,7 @@ interface SettingsModalProps {
 
 export function SettingsModal({ visible, onClose }: SettingsModalProps) {
   const insets = useSafeAreaInsets()
-  const { user, logout, deleteAccount } = useAuth()
+  const { user, isGuest, logout, deleteAccount } = useAuth()
   // ログアウト/退会時はアニメーションを無効にして白い画面が見えるのを防ぐ
   const [disableAnimation, setDisableAnimation] = useState(false)
   // ご意見・ご要望のフォーム
@@ -62,14 +64,22 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
     }
   }
 
+  // ゲスト: 登録・ログインの画面へ（設定を閉じてから開く）
+  const openAuthScreen = (path: '/(auth)/signup' | '/(auth)/login') => {
+    onClose()
+    router.push(path)
+  }
+
   const handleDeleteAccount = () => {
     Alert.alert(
-      '退会の確認',
-      '本当に退会しますか？\n\nアカウントと全てのデータが削除され、復元できません。',
+      isGuest ? 'アカウントの削除' : '退会の確認',
+      isGuest
+        ? 'ゲストのアカウントを削除しますか？\n\n進み具合・連続記録などの記録がすべて削除され、復元できません。'
+        : '本当に退会しますか？\n\nアカウントと全てのデータが削除され、復元できません。',
       [
         { text: 'キャンセル', style: 'cancel' },
         {
-          text: '退会する',
+          text: isGuest ? '削除する' : '退会する',
           style: 'destructive',
           onPress: async () => {
             setDisableAnimation(true)
@@ -139,17 +149,28 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
           {/* 会員情報 */}
           <Text style={styles.sectionTitle}>会員情報</Text>
           <Card contentStyle={styles.card}>
-            {user?.username && (
+            {isGuest ? (
               <View style={styles.listItem}>
-                <Text style={styles.listItemLabel}>ユーザー名</Text>
-                <Text style={styles.listItemValue}>{user.username}</Text>
+                <Text style={styles.listItemValue}>ゲスト（登録していません）</Text>
+                <Text style={styles.guestNote}>
+                  アプリを消すと、ゲストの記録はたどれなくなります。登録すると、機種を変えても続きから遊べます。
+                </Text>
               </View>
-            )}
-            {user?.email && (
-              <View style={[styles.listItem, user?.username ? styles.listItemDivider : null]}>
-                <Text style={styles.listItemLabel}>メールアドレス</Text>
-                <Text style={styles.listItemValue}>{user.email}</Text>
-              </View>
+            ) : (
+              <>
+                {user?.username && (
+                  <View style={styles.listItem}>
+                    <Text style={styles.listItemLabel}>ユーザー名</Text>
+                    <Text style={styles.listItemValue}>{user.username}</Text>
+                  </View>
+                )}
+                {user?.email && (
+                  <View style={[styles.listItem, user?.username ? styles.listItemDivider : null]}>
+                    <Text style={styles.listItemLabel}>メールアドレス</Text>
+                    <Text style={styles.listItemValue}>{user.email}</Text>
+                  </View>
+                )}
+              </>
             )}
           </Card>
 
@@ -174,8 +195,30 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
           {/* アカウント */}
           <Text style={styles.sectionTitle}>アカウント</Text>
           <Card contentStyle={styles.card}>
-            <SettingsRow label="ログアウト" onPress={handleLogout} />
-            <SettingsRow label="退会" onPress={handleDeleteAccount} subtle divider />
+            {isGuest ? (
+              <>
+                <SettingsRow
+                  label="アカウントを登録"
+                  onPress={() => openAuthScreen('/(auth)/signup')}
+                />
+                <SettingsRow
+                  label="ほかのアカウントでログイン"
+                  onPress={() => openAuthScreen('/(auth)/login')}
+                  divider
+                />
+                <SettingsRow
+                  label="アカウントを削除"
+                  onPress={handleDeleteAccount}
+                  subtle
+                  divider
+                />
+              </>
+            ) : (
+              <>
+                <SettingsRow label="ログアウト" onPress={handleLogout} />
+                <SettingsRow label="退会" onPress={handleDeleteAccount} subtle divider />
+              </>
+            )}
           </Card>
 
           {/* 開発用（DEVモードのみ） */}
@@ -304,6 +347,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: palette.ink,
+  },
+  guestNote: {
+    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 20,
+    fontWeight: '500',
+    color: palette.inkSub,
   },
   listItemText: {
     fontSize: 16,

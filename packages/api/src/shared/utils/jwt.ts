@@ -41,14 +41,15 @@ export interface JwtPayload {
 
 /**
  * アクセストークンを生成する
+ * @param options.expiresIn 期限（省略時は JWT_EXPIRES_IN。ゲストは長くする）
  */
-export function generateAccessToken(userId: string): string {
+export function generateAccessToken(userId: string, options: { expiresIn?: string } = {}): string {
   const payload: JwtPayload = {
     userId,
   }
 
   return jwt.sign(payload, getJwtSecret(), {
-    expiresIn: JWT_EXPIRES_IN,
+    expiresIn: options.expiresIn ?? JWT_EXPIRES_IN,
   } as SignOptions)
 }
 

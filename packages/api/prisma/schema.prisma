@@ -17,7 +17,8 @@ model User {
   email        String?   @unique
   username     String?   @unique
   passwordHash String?   @map("password_hash")
-  isAnonymous  Boolean   @default(true) @map("is_anonymous")
+  // ゲスト（ログインせずに始めた人）。メール・ユーザー名・パスワードがない。登録すると false（docs/designs/guest-account.md）
+  isAnonymous  Boolean   @default(false) @map("is_anonymous")
   role         String    @default("user") // "user" | "admin"
   // 最後に使った時刻（認証つきの API を呼んだとき。数分おきにしか書かない。管理画面のユーザー一覧・ダッシュボード）
   lastActiveAt DateTime? @map("last_active_at")
@@ -34,6 +35,7 @@ model User {
 
   @@index([createdAt])
   @@index([lastActiveAt])
+  @@index([isAnonymous, lastActiveAt])
   @@map("users")
 }
 

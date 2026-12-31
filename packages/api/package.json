@@ -14,6 +14,7 @@
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
     "import:tsumeshogi": "tsx scripts/import-tsumeshogi.ts",
+    "guests:cleanup": "tsx scripts/cleanup-guests.ts",
     "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts",
     "kifu:generate": "prisma generate --config prisma/kifu/prisma.config.ts",
     "kifu:migrate": "prisma migrate dev --config prisma/kifu/prisma.config.ts",

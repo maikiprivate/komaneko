@@ -219,6 +219,7 @@ describe('AdminUsersService.list', () => {
 
     expect(repo.findUsers).toHaveBeenCalledWith({
       q: 'taro',
+      kind: 'all',
       sort: 'createdAt',
       order: 'desc',
       page: 2,
@@ -229,6 +230,7 @@ describe('AdminUsersService.list', () => {
     expect(result.items[0]).toMatchObject({
       id: 'a',
       email: 'a@example.com',
+      isAnonymous: false,
       hearts: { current: 5, max: 10 },
       streak: { current: 2, longest: 2 },
       completedLessons: 2,
@@ -239,6 +241,12 @@ describe('AdminUsersService.list', () => {
       streak: { current: 0 },
       completedLessons: 1,
     })
+  })
+
+  it('ゲストだけ・登録した人だけに絞れる', async () => {
+    expect(listUsersQuerySchema.parse({ kind: 'guest' }).kind).toBe('guest')
+    expect(listUsersQuerySchema.parse({ kind: 'registered' }).kind).toBe('registered')
+    expect(listUsersQuerySchema.safeParse({ kind: 'nobody' }).success).toBe(false)
   })
 
   it('だれもいなければ1ページ（0件）', async () => {

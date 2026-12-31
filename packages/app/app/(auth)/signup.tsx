@@ -1,6 +1,7 @@
 /**
  * 新規登録画面
  * - メールアドレスとパスワードで新規登録
+ * - ゲストのときは「アカウントを登録」。同じアカウントのまま登録し、進み具合は残る
  */
 
 import { LegalLinks } from '@/components/auth/LegalLinks'
@@ -36,7 +37,7 @@ const { palette } = Colors
 
 export default function SignupScreen() {
   const insets = useSafeAreaInsets()
-  const { signup } = useAuth()
+  const { signup, isGuest } = useAuth()
   const form = useAuthForm(
     { username: '', email: '', password: '', confirmPassword: '' },
     validateSignupForm,
@@ -74,6 +75,12 @@ export default function SignupScreen() {
   }
 
   const handleBack = () => {
+    if (isGuest) {
+      // ゲストは設定などから来ている
+      if (router.canGoBack()) router.back()
+      else router.replace('/(tabs)')
+      return
+    }
     router.replace('/(auth)')
   }
 
@@ -104,7 +111,12 @@ export default function SignupScreen() {
             style={styles.character}
             resizeMode="contain"
           />
-          <Text style={styles.greeting}>駒猫へようこそにゃ！</Text>
+          <Text style={styles.greeting}>
+            {isGuest ? 'アカウントを登録するにゃ' : '駒猫へようこそにゃ！'}
+          </Text>
+          {isGuest && (
+            <Text style={styles.note}>いまの進み具合は、そのまま残ります</Text>
+          )}
         </View>
 
         <View style={styles.formContainer}>
@@ -215,10 +227,10 @@ export default function SignupScreen() {
           {apiError && <Text style={styles.errorText}>{apiError}</Text>}
 
           <PrimaryButton
-            label={isLoading ? '登録中...' : '新規登録'}
+            label={isLoading ? '登録中...' : isGuest ? '登録する' : '新規登録'}
             onPress={handleSignup}
             disabled={isButtonDisabled}
-            accessibilityLabel="新規登録"
+            accessibilityLabel={isGuest ? '登録する' : '新規登録'}
             style={styles.submitButton}
           />
 

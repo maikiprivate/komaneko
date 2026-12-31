@@ -78,7 +78,8 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const { palette } = useTheme()
-  const { isLoading, isAuthenticated } = useAuth()
+  const { isLoading, isAuthenticated, user } = useAuth()
+  const userId = user?.userId
 
   // 認証状態の読み込みが完了したらスプラッシュを非表示
   useEffect(() => {
@@ -87,7 +88,7 @@ function RootLayoutNav() {
     }
   }, [isLoading])
 
-  // アプリ起動時にサーバーと同期（認証時1回のみ）
+  // アプリ起動時にサーバーと同期（認証時と、ゲストからほかのアカウントに切りかえたとき）
   useEffect(() => {
     const syncStreak = async () => {
       try {
@@ -102,10 +103,10 @@ function RootLayoutNav() {
         // オフライン時は何もしない（キャッシュを使用）
       }
     }
-    if (isAuthenticated) {
+    if (isAuthenticated && userId) {
       syncStreak()
     }
-  }, [isAuthenticated])
+  }, [isAuthenticated, userId])
 
   // 認証状態の読み込み中は何も表示しない（スプラッシュを維持）
   if (isLoading) {
