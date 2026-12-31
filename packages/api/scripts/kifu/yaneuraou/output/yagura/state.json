@@ -1,0 +1,105 @@
+{
+  "strategy": "yagura",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.1
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.3
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22
+    },
+    "4": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.3
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.5
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31
+    },
+    "7": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.8
+    },
+    "8": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.2
+    },
+    "9": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.9
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.9
+    },
+    "11": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.4
+    },
+    "12": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.7
+    },
+    "13": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.2
+    },
+    "14": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 17.4
+    },
+    "15": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.2
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.4
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.8
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.9
+    },
+    "19": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.6
+    },
+    "20": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.2
+    }
+  }
+}

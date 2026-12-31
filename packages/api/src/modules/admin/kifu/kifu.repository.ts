@@ -26,6 +26,14 @@ export interface KifuRepository {
   createMany(data: CreateKifuData[]): Promise<number>
   delete(id: string): Promise<void>
   counts(): Promise<KifuCounts>
+  /** やねうら王で作った棋譜の戦法ごとの数（一覧の絞り込みの選択肢） */
+  strategies(): Promise<KifuStrategyCount[]>
+}
+
+export interface KifuStrategyCount {
+  strategy: string
+  strategyLabel: string
+  count: number
 }
 
 /** 日本時間の日付（YYYY-MM-DD）の 0 時 */
@@ -49,6 +57,13 @@ export function buildKifuWhere(filter: ListKifuQuery): Prisma.KifuWhereInput {
     else if (filter.castleSide === 'gote') and.push({ goteCastle: c })
     else and.push({ OR: [{ senteCastle: c }, { goteCastle: c }] })
   }
+  if (filter.attack) {
+    const a = filter.attack
+    if (filter.attackSide === 'sente') and.push({ senteAttack: a })
+    else if (filter.attackSide === 'gote') and.push({ goteAttack: a })
+    else and.push({ OR: [{ senteAttack: a }, { goteAttack: a }] })
+  }
+  if (filter.strategy) and.push({ strategy: filter.strategy })
   if (filter.minMoves !== undefined) and.push({ moveCount: { gte: filter.minMoves } })
   if (filter.maxMoves !== undefined) and.push({ moveCount: { lte: filter.maxMoves } })
   // レーティングは両者とも。レーティングのない側があると当てはまらない（gte・lte は null に当てはまらない）
@@ -110,6 +125,14 @@ const SUMMARY_SELECT = {
   goteCastle: true,
   senteCastlePly: true,
   goteCastlePly: true,
+  senteAttack: true,
+  goteAttack: true,
+  strategy: true,
+  strategyLabel: true,
+  genMethod: true,
+  genNodes: true,
+  genEval: true,
+  genSeed: true,
   tags: true,
   note: true,
   createdAt: true,
@@ -172,6 +195,20 @@ export function createKifuRepository(prisma: KifuPrismaClient): KifuRepository {
         total += g._count._all
       }
       return { total, bySource }
+    },
+
+    async strategies() {
+      const groups = await prisma.kifu.groupBy({
+        by: ['strategy', 'strategyLabel'],
+        where: { strategy: { not: null } },
+        _count: { _all: true },
+        orderBy: { strategy: 'asc' },
+      })
+      return groups.map((g) => ({
+        strategy: g.strategy ?? '',
+        strategyLabel: g.strategyLabel,
+        count: g._count._all,
+      }))
     },
   }
 }

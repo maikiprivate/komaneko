@@ -25,19 +25,9 @@ import {
   createKifuRepository,
 } from '../../src/modules/admin/kifu/kifu.repository.js'
 import { toKifuData } from '../../src/modules/admin/kifu/kifu.service.js'
+import { isLocalDatabaseUrl } from './local-db.js'
 
 const DEFAULT_DIR = process.env.FLOODGATE_DIR ?? path.join(os.homedir(), 'Downloads/floodgate/2025')
-
-/** 手元の DB か（localhost・127.0.0.1・::1） */
-export function isLocalDatabaseUrl(url: string | undefined): boolean {
-  if (!url) return false
-  try {
-    const host = new URL(url).hostname
-    return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1'
-  } catch {
-    return false
-  }
-}
 
 async function main() {
   const { values } = parseArgs({

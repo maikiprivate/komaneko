@@ -1,0 +1,73 @@
+{
+  "strategy": "shiken-vs-ibisha",
+  "strategyLabel": "四間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 10,
+  "branch": {
+    "sente": 1,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 93,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 23.9,
+  "deviations": [
+    {
+      "ply": 23,
+      "side": "sente",
+      "move": "7i7h",
+      "diff": 156
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 12
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 41,
+      "castleAchieved": 21,
+      "castleBroken": 37,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 57,
+      "castleAchieved": 16,
+      "castleBroken": 78,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "shiken",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "taka_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 25,
+    "goteCastlePly": 16,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h6h 6a5b 5i4h 8d8e 1g1f 5a4b 8h7g 1c1d 4g4f 7a6b 6i5h 4b3b 4h3h 5c5d 3h2h 7c7d 3i3h 6c6d 7i7h 9c9d 5h4g 8b7b 6f6e 2b7g+ 7h7g 6d6e 6h6e 8a7c 6e6f B*7h B*9h P*6g 4i5i 7b8b 7f7e 8b8d 6f7f 7d7e 7f7e 8d6d P*6i 6g6h+ 6i6h P*6g P*7d 6d6e 7e7f 6g6h+ 5i6h P*7e 7f6f 6e6f 7g6f R*7i 6h7h 7i7h+ 7d7c+ 6b7c 8g8f 7e7f R*7b 7c6b 7b7f+ 7h7f 9h7f R*6i B*6g G*3i 3g3f P*7e 7f8e 6b5a 6g3d 4a4b R*6a 4b3c 3d5f 5d5e 5f7d 1d1e 1f1e 6i8i+ N*6d 1a1e 1i1e P*3g 2h3g 3c2d 6d5b+",
+  "openingScore": 400
+}

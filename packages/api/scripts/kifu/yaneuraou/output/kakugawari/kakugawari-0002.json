@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 2,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 140,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 25.6,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 53,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 110,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 3a2b 5i6h 7c7d 3i4h 5a4b 3g3f 7a6b 2f2e 2b3c 4g4f 6c6d 4i5h 6b6c 2i3g 8a7c 4h4g 6c5d 6h7i 4b3a 4g5f 6a6b 1g1f 1c1d 3g4e 3c4b B*6f B*4d 2e2d 2c2d 2h2d P*2b 2d3d 8e8f 8g8f 4d6f 6g6f B*3g 7f7e 3g4f+ P*4g 5d4e 3d3b+ 3a3b 4g4f 4e5f 5g5f R*2i G*6i P*8h 7h8h 7d7e P*7d 7e7f 7g7f 7c6e 6f6e N*6f B*4g 2i1i+ 5h6h 1i1g S*5h 8b8f 6h7g 6f5h+ 4g5h 8f8b P*8c 8b8c P*8d 8c8b 8h7h 1g2h N*4i S*4h 6i6h 4h5i 6h6i 5i4h+ B*3g 2h3h 3g4h 3h4h S*7a 8b8d 7a6b+ S*4g G*5i 4h2h 6b5b 4g5h 6i5h 6d6e 7d7c+ 4b3a 7c6c P*3g P*8e 8d2d 6c5c 3b2c 5b4a P*7e 4a3a 7e7f 7g7f 2d2g+ P*2f 2g2f P*2i 2h2i S*3e 2f3f S*3d 2c1b N*4g L*7d 3a2a 7d7f N*2d 1b2a 3d4c S*2c 4c3b+ 2c3b P*7g 3b2c 5c4c P*4b",
+  "openingScore": 12
+}

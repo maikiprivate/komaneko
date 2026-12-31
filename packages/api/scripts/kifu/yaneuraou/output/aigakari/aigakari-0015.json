@@ -1,0 +1,61 @@
+{
+  "strategy": "aigakari",
+  "strategyLabel": "相掛かり（浮き飛車）",
+  "seed": 15,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の16手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 133,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 21.5,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 14
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 81,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 97,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "hayakuri",
+    "goteAttack": "hayakuri"
+  },
+  "problems": [],
+  "usi": "2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d P*2c 2d2f 8e8f 8g8f 8b8f P*8g 8f8d 3i3h 5a4b 1g1f 1c1d 3g3f 9c9d 3h3g 7a7b 5i6h 7c7d 9g9f 7b7c 6h5h 3c3d 4i4h 7c6d 7g7f 7d7e 3f3e 3d3e 7f7e 6d7e P*7f 7e6d 3g4f 3e3f 2f3f P*7e 7f7e 2b8h+ 7i8h B*2h P*3c 3b3c P*3d 3c3b B*3g 2h3i+ 2i1g 3a2b 4f3e P*3c 3d3c+ 2a3c P*3d 3c4e 3g4f P*3g 1g2e 4b5b 3e2f 6d5e 4f5e 3g3h+ 4h3h 4e5g+ 5h6i 3i4i 5e9a+ 5g5h 6i7i 4i3h 8h7g 3h4g 3f7f G*6e 7i8h 6e7f 7g7f R*6i S*7g 4g5g 3d3c+ 3b3c G*7i 6i4i+ 2e3c 2b3c G*7d 8d7d 7e7d P*7e 7f8e 5h6i P*3d 3c4b 7i6i 4i6i 9a8a 7e7f 8e7f N*8f 8g8f G*7i 8h9g 6i7h R*8h 7h8h 7g8h 7i8i N*5e R*6d 3d3c+ 4b3c R*3b G*4b 3b3a+ G*4a 3a1a P*8g 7d7c+ N*7a 5e6c+ 7a6c 8a6c 6d6c 7c6c",
+  "openingScore": 22
+}

@@ -1,0 +1,66 @@
+{
+  "strategy": "ibisha-naname-vs-shiken",
+  "strategyLabel": "居飛車の斜め棒銀（舟囲い）vs 四間飛車（美濃）",
+  "seed": 19,
+  "branch": {
+    "sente": 2,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 114,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 30.6,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 11,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 39,
+      "castleAchieved": 17,
+      "castleBroken": 71,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 36,
+      "castleAchieved": 20,
+      "castleBroken": 54,
+      "castlesSeen": [
+        "hon_mino",
+        "kin_musou"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "hon_mino",
+    "senteCastlePly": 17,
+    "goteCastlePly": 20,
+    "senteAttack": "naname_bougin",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5g5f 5a6b 2f2e 2b3c 4i5h 6b7b 4h5g 4a5b 5i6h 7b8b 6h7h 9c9d 3g3f 7a7b 5g4f 1c1d 9g9f 3a3b 8g8f 5c5d 1g1f 7c7d 2h3h 4d4e 4f5g 3b4c 3f3e 3d3e 3h3e 4b3b 8h3c+ 3b3c 3e3c+ 2a3c P*3d 4c3d R*3a 3d4c 3a3c+ B*4d B*3g 6c6d 3c4d 4c4d 3g6d 8a7c N*8e 6a6b 8i7g 5b6c 8e7c+ 7b7c 6d4b+ 7c6d 4b4c 4d5c N*6e 7d7e 6e5c+ 6d5c 7g8e 7e7f P*7d 7f7g+ 7h7g N*6e 7g8h N*7f 8h9h 6c7d 5g6f 7d8e 8f8e R*7g 6f7g 6e7g+ R*8g 7g8g 9h8g N*7d N*7h S*7e 8g9h 9d9e 9h8i R*4i 6i5i 4i2i+ G*8g P*7g 8g7g N*6e B*5e P*7c 7g8g 9e9f P*9d 9a9d 5e1a+ 9f9g+ 9i9g 9d9g+ 8g9g P*9f 9g9f P*9e 9f9e P*9g",
+  "openingScore": 67
+}

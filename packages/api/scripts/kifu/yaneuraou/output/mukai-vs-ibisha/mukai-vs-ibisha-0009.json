@@ -1,0 +1,66 @@
+{
+  "strategy": "mukai-vs-ibisha",
+  "strategyLabel": "向かい飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 9,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、40手目まで戦法の手にしぼる（しぼると先手40点・後手150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 123,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 22.8,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 7,
+      "rookBroken": 69,
+      "castleAchieved": 23,
+      "castleBroken": 65,
+      "castlesSeen": [
+        "hon_mino",
+        "kata_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 51,
+      "castleAchieved": 16,
+      "castleBroken": 40,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "mukai",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "hon_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 23,
+    "goteCastlePly": 16,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 8h7g 7a6b 2h8h 1c1d 7i6h 5a4b 6h6g 7c7d 5i4h 6a5b 6i5h 4b3b 1g1f 5c5d 4h3h 9c9d 3h2h 6c6d 3i3h 6b5c 6g5f 5c4d 4g4f 4d5e 5h6g 5e5f 5g5f 8b6b S*4e 8a7c 4e5d 7c8e 7g8f 6d6e 5d5c 5b5c 8f5c+ 6b6a 5f5e 6e6f 6g5f 3a4b 5c2f 6f6g+ G*6b 6a6b 2f6b P*5g 5f4e S*6i 4e3d S*3c 3d3c 2b3c 6b6c 4a3a 6c4e 5g5h+ 4e6g G*5g 4i5h 5g6g 5h6g 3c5e 8h9h B*7h P*5c P*5a 6g6h 7h8i+ R*3e 5e3c 6h6i G*3d 3e6e 3c9i+ 9h9i 8i9i B*7c N*2d G*2f 9a9b 7c8d+ 1d1e 1f1e 8e9g 8d7d P*1f 7d9b L*1g 2i1g 1f1g+ 1i1g 9i3c L*2e R*7b 9b9c 7b7f 2e2d 3d2d N*1f 2d1e 2f1e 1a1e L*3e P*3d 3e3d 3c3d 6e1e L*1c P*1d L*3e 1d1c+ 2a1c S*4e 3d4e 4f4e N*4f 1f2d",
+  "openingScore": -95
+}

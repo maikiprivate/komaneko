@@ -1,0 +1,112 @@
+{
+  "strategy": "kakugawari",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.9
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.6
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.2
+    },
+    "4": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.2
+    },
+    "7": {
+      "accepted": false,
+      "problems": [
+        "先手の攻め方がなし"
+      ],
+      "seconds": 23.4
+    },
+    "8": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.8
+    },
+    "9": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.7
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.1
+    },
+    "11": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.5
+    },
+    "12": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.6
+    },
+    "13": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.6
+    },
+    "14": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 14.7
+    },
+    "15": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.1
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.6
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.3
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.4
+    },
+    "19": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.2
+    },
+    "20": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.2
+    },
+    "21": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.5
+    }
+  }
+}

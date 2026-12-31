@@ -18,6 +18,11 @@
     "kifu:generate": "prisma generate --config prisma/kifu/prisma.config.ts",
     "kifu:migrate": "prisma migrate dev --config prisma/kifu/prisma.config.ts",
     "kifu:import-floodgate": "tsx scripts/kifu/import-floodgate.ts",
+    "kifu:yaneuraou:setup": "bash scripts/kifu/yaneuraou/setup.sh",
+    "kifu:yaneuraou:generate": "tsx scripts/kifu/yaneuraou/generate.ts",
+    "kifu:yaneuraou:opening-eval": "tsx scripts/kifu/yaneuraou/opening-eval.ts",
+    "kifu:yaneuraou:report": "tsx scripts/kifu/yaneuraou/report.ts",
+    "kifu:import-yaneuraou": "tsx scripts/kifu/yaneuraou/import.ts",
     "typecheck": "prisma generate --config prisma/kifu/prisma.config.ts > /dev/null && tsc --noEmit && tsc --noEmit -p tsconfig.kifu.json"
   },
   "dependencies": {

@@ -1,0 +1,103 @@
+{
+  "strategy": "ibisha-hayashikake-vs-shiken",
+  "strategyLabel": "居飛車の４五歩早仕掛け（舟囲い）vs 四間飛車（美濃）",
+  "seed": 1,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、50手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 122,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 36.8,
+  "deviations": [
+    {
+      "ply": 25,
+      "side": "sente",
+      "move": "9g9f",
+      "diff": 151
+    },
+    {
+      "ply": 29,
+      "side": "sente",
+      "move": "5f5e",
+      "diff": 188
+    },
+    {
+      "ply": 31,
+      "side": "sente",
+      "move": "5g6f",
+      "diff": 301
+    },
+    {
+      "ply": 33,
+      "side": "sente",
+      "move": "4h4g",
+      "diff": 281
+    },
+    {
+      "ply": 35,
+      "side": "sente",
+      "move": "1g1f",
+      "diff": 158
+    },
+    {
+      "ply": 37,
+      "side": "sente",
+      "move": "4g5f",
+      "diff": 164
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 57,
+      "castleAchieved": 13,
+      "castleBroken": 41,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 62,
+      "castleAchieved": 24,
+      "castleBroken": 66,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "taka_mino",
+    "senteCastlePly": 13,
+    "goteCastlePly": 36,
+    "senteAttack": "hayashikake",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5i6h 9c9d 2f2e 2b3c 6h7h 3a3b 4i5h 5a6b 5g5f 4a5b 3g3f 5c5d 2i3g 6b7b 7i6h 7b8b 4g4f 7a7b 9g9f 1c1d 6h5g 4b4a 5f5e 5d5e 5g6f 5e5f 4h4g 6c6d 1g1f 5b6c 4g5f 3b4c 4f4e 3d3e 5h4g 3e3f 4g3f 4d4e 3g4e 3c5a P*5b 4c5b 6f5e 7c7d 2e2d 5a2d 5e4f 2d4f 3f4f S*3g 2h2c+ 3g4f+ P*5c 5b4c P*4d 4a3a P*3c 4c5d 5c5b+ 6a5b 5f5e 5d5e 4d4c+ 5b4c 3c3b+ 3a5a 2c4c 5e5f G*5b 5a5b 4c5b G*6a 5b4b 4f5g 8h4d 5g6g 7h8h 5f4e R*2g S*6f 4d1a+ N*7g 6i7i P*2f 2g2h 7g8i+ 8h8i G*7g L*8h N*5f 8i9h P*3c 1a1b P*4d 1b4e 4d4e B*4c P*5b 4c5b+ 6a5b 4b5b P*5a 5b5f B*3e P*4f B*3g G*3f 3g2h+ 3f3e R*7h S*7a 8b7a 5f5a S*6a B*4d P*5c",
+  "openingScore": 37
+}

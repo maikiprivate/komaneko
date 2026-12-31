@@ -5,7 +5,7 @@
 import { Position } from 'tsshogi'
 import { describe, expect, it } from 'vitest'
 
-import { HIRATE_SFEN, castleOf, classifyKifu, matchupOf } from './kifu.classify.js'
+import { HIRATE_SFEN, attackOf, castleOf, classifyKifu, matchupOf } from './kifu.classify.js'
 
 /** 先手四間飛車（片美濃 → 本美濃）vs 後手の居飛車舟囲い・棒銀（23手目 ▲６七銀まで） */
 const SHIKEN_VS_FUNE = [
@@ -50,6 +50,8 @@ describe('classifyKifu', () => {
       goteCastle: 'fune',
       senteCastlePly: 17,
       goteCastlePly: 16,
+      senteAttack: null,
+      goteAttack: 'bougin',
     })
   })
 
@@ -232,5 +234,101 @@ describe('matchupOf', () => {
     expect(matchupOf('ibisha', 'naka')).toBe('taikou')
     expect(matchupOf('sankan', 'mukai')).toBe('aifuri')
     expect(matchupOf(null, 'ibisha')).toBeNull()
+  })
+})
+
+describe('攻め方（右の銀の使い方）', () => {
+  it('後手の棒銀（７二→８三→８四）。振り飛車の側は攻め方を決めない', () => {
+    const r = classifyKifu(HIRATE_SFEN, SHIKEN_VS_FUNE)
+    expect(r.goteAttack).toBe('bougin')
+    expect(r.senteAttack).toBeNull()
+  })
+
+  it('先手の斜め棒銀（４八→５七→４六）vs 後手四間飛車', () => {
+    const r = classifyKifu(HIRATE_SFEN, [
+      '7g7f',
+      '3c3d',
+      '2g2f',
+      '4c4d',
+      '3i4h',
+      '8b4b',
+      '5i6h',
+      '5a6b',
+      '6h7h',
+      '6b7b',
+      '4i5h',
+      '7b8b',
+      '5g5f',
+      '7a7b',
+      '4h5g',
+      '6a5b',
+      '5g4f',
+    ])
+    expect(r.senteStyle).toBe('ibisha')
+    expect(r.goteStyle).toBe('shiken')
+    expect(r.senteAttack).toBe('naname_bougin')
+  })
+
+  it('先手の４五歩早仕掛け（４五に歩）vs 後手四間飛車', () => {
+    const r = classifyKifu(HIRATE_SFEN, [
+      '7g7f',
+      '3c3d',
+      '2g2f',
+      '4c4d',
+      '5g5f',
+      '8b4b',
+      '3i4h',
+      '5a6b',
+      '4h5g',
+      '6b7b',
+      '4g4f',
+      '7b8b',
+      '4f4e',
+    ])
+    expect(r.senteAttack).toBe('hayashikake')
+  })
+
+  it('先手の早繰り銀（３八→３七→４六）と腰掛け銀（４七→５六）', () => {
+    const hayakuri = classifyKifu(HIRATE_SFEN, [
+      '2g2f',
+      '8c8d',
+      '3g3f',
+      '8d8e',
+      '3i3h',
+      '4a3b',
+      '3h3g',
+      '7a7b',
+      '3g4f',
+      '3c3d',
+      '7g7f',
+    ])
+    expect(hayakuri.senteAttack).toBe('hayakuri')
+    const koshikake = classifyKifu(HIRATE_SFEN, [
+      '2g2f',
+      '8c8d',
+      '4g4f',
+      '8d8e',
+      '3i4h',
+      '3c3d',
+      '4h4g',
+      '7a7b',
+      '4g5f',
+      '9c9d',
+    ])
+    expect(koshikake.senteAttack).toBe('koshikake')
+    expect(koshikake.goteAttack).toBeNull()
+  })
+
+  it('attackOf: 通ったマスから決める', () => {
+    const p = (...sq: [number, number][]) => sq.map(([file, rank]) => ({ file, rank }))
+    expect(attackOf(p([3, 8], [2, 7], [2, 6]), false, true)).toBe('bougin')
+    expect(attackOf(p([3, 8], [2, 7], [1, 6], [1, 5]), false, false)).toBe('bougin')
+    expect(attackOf(p([4, 8], [5, 7], [4, 6], [3, 5]), false, true)).toBe('naname_bougin')
+    expect(attackOf(p([3, 8], [3, 7], [4, 6]), false, false)).toBe('hayakuri')
+    expect(attackOf(p([4, 8], [5, 7]), true, true)).toBe('hayashikake')
+    expect(attackOf(p(), true, true)).toBe('hayashikake')
+    expect(attackOf(p([4, 8], [5, 7]), true, false)).toBeNull()
+    expect(attackOf(p([4, 8], [4, 7], [5, 6]), false, false)).toBe('koshikake')
+    expect(attackOf(p([3, 8]), false, false)).toBeNull()
   })
 })

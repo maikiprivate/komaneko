@@ -104,24 +104,59 @@ npx pnpm@9.14.2 --filter @komaneko/api kifu:import-floodgate
 
 片美濃・本美濃・高美濃は第7章の事実確認（`senpoFactCheck.ts`）と、舟囲い・矢倉・穴熊は囲いのレッスン（`castleBuild.ts`）と同じ形。
 
+- **攻め方**（居飛車の側だけ）: はじめから３九（後手は７一）にいた銀が、**50手目までに通ったマス**で決める（先手から見たマス）。
+
+| 攻め方 | 決め方 |
+|---|---|
+| 棒銀 | 銀が２筋の６段目より前、または１筋の５段目より前へ出た |
+| 斜め棒銀 | 銀が５七に出て、そのあと４六へ |
+| 早繰り銀 | 銀が３七に出て、そのあと４六へ |
+| ４五歩早仕掛け | 相手が振り飛車で、自分の歩が４五に立ったことがある（銀はどちらでもよい。早仕掛けは５七銀**左**なので右の銀では決めない） |
+| 腰掛け銀 | 銀が５六に出た |
+
+上から順に見て、最初に当たったものにする。どれでもなければ空。
+
 ### ファイル
 | 場所 | 中身 |
 |---|---|
 | `packages/api/prisma/kifu/` | 参考棋譜の DB のスキーマ・移行・Prisma の設定 |
 | `packages/api/src/modules/admin/kifu/` | API（router・service・repository・schema）、棋譜を読む `kifu.parse.ts`、戦型・囲いの `kifu.classify.ts`、再生の `kifu.replay.ts`、出すかどうかの `kifu.enabled.ts` |
 | `packages/api/scripts/kifu/import-floodgate.ts` | Floodgate の一括取り込み |
+| `packages/api/scripts/kifu/yaneuraou/` | やねうら王で戦法を決めた棋譜を作る（用意・戦法の定義・生成・結果の表・取り込み）。できた棋譜は `output/` |
 | `packages/admin/src/pages/kifu/` | 一覧 `KifuList`・再生 `KifuView`・取り込み `KifuImport` |
 | `packages/admin/src/lib/kifu/kifu.ts`・`src/api/kifu.ts` | 名前の表・URL の条件・メニューを出すか、API クライアント |
 
 ### API（管理者だけ・手元だけ）
 | メソッド | パス | 説明 |
 |---|---|---|
-| GET | /api/admin/kifu | 一覧（`style`・`styleSide`・`matchup`・`castle`・`castleSide`・`minMoves`・`maxMoves`・`minRate`・`maxRate`・`from`・`to`・`result`・`source`・`q`・`sort`・`page`・`perPage`）。ページ指定方式 |
+| GET | /api/admin/kifu | 一覧（`style`・`styleSide`・`matchup`・`castle`・`castleSide`・`attack`・`attackSide`・`strategy`・`minMoves`・`maxMoves`・`minRate`・`maxRate`・`from`・`to`・`result`・`source`・`q`・`sort`・`page`・`perPage`）。ページ指定方式 |
 | GET | /api/admin/kifu/counts | 件数（出典ごと） |
+| GET | /api/admin/kifu/strategies | やねうら王で作った棋譜の戦法と局数 |
 | GET | /api/admin/kifu/:id | 1局（手ごとの局面 `replay` つき） |
 | POST | /api/admin/kifu/preview | 棋譜を読むだけ（保存しない） |
 | POST | /api/admin/kifu | 1局を取り込む（出典は必須。同じ棋譜は 409） |
 | DELETE | /api/admin/kifu/:id | 消す（画面では手で入れた棋譜だけに出す） |
+
+### やねうら王で作った棋譜（`packages/api/scripts/kifu/yaneuraou/`）
+実戦の棋譜（Floodgate）とは別に、**戦法を決めて**やねうら王どうしで指させた棋譜を作り、出典「やねうら王（自作）」（`source = 'yaneuraou'`）として同じ DB に入れる。レッスンの見本にしたい戦法（第7章「戦法」・初級「急戦と受け」）の棋譜が、実戦からは選びにくいため。調べた経緯は `docs/research/yaneuraou-selfplay.md`、使い方・戦法の書き方は同じフォルダの `README.md`、作った結果の表は `docs/research/yaneuraou-strategies.md`。
+
+- **やり方**: 戦法ごとに1ファイル（`strategies/*.ts`）。両方の側の「指したい手」（枝分かれも書ける）を書く。はじめの数手は決めた手を指し、そのあと決めた手数まではやねうら王に「残りの指したい手のうち、いま指せる手」だけを読ませる。自由に読んだ手が大きく（既定 150 点。戦法ごと・側ごとに変えられる）よければ、その手で外れてよい。そこから先は自由。60手目までは、よい手の近くから重みつきで選ぶ。30手目までは飛車を振り直さない
+- **捨てる**: 指し終えた棋譜を上の決め方で分け、戦法ファイルの「期待」（戦型・囲い・攻め方）と違えば捨てる。捨てた数と理由は `state.json` と出力に出る
+- **続きから**: `state.json` に作った局と試した種を書く。同じコマンドで足りない分だけ作る
+- **棋譜に残すもの**: 戦法（`strategy`・`strategyLabel`）、作り方（`genMethod`）、エンジンと評価ファイル（`genEval`）、1手の読み（`genNodes`）、種（`genSeed`）。再生画面の「やねうら王で作った棋譜」の欄に出す
+- **やねうら王と評価ファイルはリポジトリに入れない**（`~/.komaneko/yaneuraou/`。`setup.sh` が決めたコミットで作り、水匠5 の nn.bin を落として sha256 を確かめる）。できた棋譜はエンジンの出力で、GPL は出力にはふつう及ばない（くわしくは `docs/research/yaneuraou-selfplay.md`）
+- 一覧で「出典」と「戦法（やねうら王）」で絞れる
+
+```sh
+# 用意（1回。Apple シリコンの Mac で数分）
+npx pnpm@9.14.2 --filter @komaneko/api kifu:yaneuraou:setup
+# 作る（戦法を1つ、カンマ区切り、または all）
+npx pnpm@9.14.2 --filter @komaneko/api kifu:yaneuraou:generate -- --strategy ibisha-bougin-vs-shiken --games 20 --parallel 2 --nodes 300000
+# 結果の表（output/REPORT.md）
+npx pnpm@9.14.2 --filter @komaneko/api kifu:yaneuraou:report
+# 手元の参考棋譜 DB に入れる（同じ棋譜は飛ばす）
+npx pnpm@9.14.2 --filter @komaneko/api kifu:import-yaneuraou
+```
 
 ### 段階1でやっていないこと
 - 局面の表（`KifuPosition`）・「この局面は何局・次の手」・レッスンとのつながり（段階2）
@@ -380,6 +415,16 @@ model KifuLessonLink {
 ![レーティング](images/kifu-collection/screen-rating.png)
 ![盤で再生](images/kifu-collection/screen-view.png)
 ![1局の取り込み](images/kifu-collection/screen-import.png)
+
+### やねうら王で作った棋譜の画面（手元の API。Floodgate 499 局と、やねうら王の棋譜を入れたところ）
+
+| 画面 | ファイル |
+|---|---|
+| 一覧（出典「やねうら王（自作）」・戦法「居飛車の棒銀 vs 四間飛車」で絞る → 20 局。行に戦法の名前と、居飛車の側の攻め方「棒銀」） | `docs/designs/images/kifu-collection/yaneuraou-list.png` |
+| 盤で再生（19手目 ▲２六銀。右に「やねうら王で作った棋譜」の欄: 戦法・作り方・1手の読み・エンジン・種） | `docs/designs/images/kifu-collection/yaneuraou-view.png` |
+
+![やねうら王の棋譜の一覧](images/kifu-collection/yaneuraou-list.png)
+![やねうら王の棋譜の再生](images/kifu-collection/yaneuraou-view.png)
 
 ### 設計のときの見本
 

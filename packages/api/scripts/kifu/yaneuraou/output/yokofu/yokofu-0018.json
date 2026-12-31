@@ -1,0 +1,61 @@
+{
+  "strategy": "yokofu",
+  "strategyLabel": "横歩取り（△８四飛）",
+  "seed": 18,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の17手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 91,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 14.1,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 46,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 45,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d 2b3c 3d3f 5a5b 3f2f 3a2b 5i5h 7a6b P*8g 8f8d 3i3h 2b2c 3g3f 6a5a 1g1f 7c7d P*2d 2c3d 2i3g 7d7e 7f7e P*8f 8g8f 8d8f 8h3c+ 2a3c P*8g 8f7f 7h7g P*2e 7g7f 2e2f R*8b 2f2g+ 3h2g B*7c 8b8a+ 7c3g+ N*7d 6b7c 2g3h 3g1i 3f3e 3d2e 2d2c+ 3b2c B*3b 2c2b 8a5a 5b5a 3b4c+ R*4b 4c4b 5a4b R*7b L*5b 7d6b+ 7c6b 7b6b+ N*4e G*5a 4e5g+ 5h6i B*4c 5a5b 4c5b L*4d P*4c S*5a 4b3a P*2c R*8h 2c2b+ 3a2b 6b5b 2b2c 5b3b",
+  "openingScore": 122
+}

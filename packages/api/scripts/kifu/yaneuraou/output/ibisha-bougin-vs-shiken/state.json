@@ -1,0 +1,105 @@
+{
+  "strategy": "ibisha-bougin-vs-shiken",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 34
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.2
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 34.8
+    },
+    "4": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.4
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.2
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32
+    },
+    "7": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.9
+    },
+    "8": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.1
+    },
+    "9": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.4
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.3
+    },
+    "11": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.8
+    },
+    "12": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.7
+    },
+    "13": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.9
+    },
+    "14": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 44.2
+    },
+    "15": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 34.6
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 40.5
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 41.8
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.3
+    },
+    "19": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 53.5
+    },
+    "20": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32
+    }
+  }
+}

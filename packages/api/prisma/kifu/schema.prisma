@@ -19,7 +19,7 @@ datasource db {
 // 1局の棋譜
 model Kifu {
   id             String    @id @default(uuid())
-  source         String // floodgate（Floodgate の年ごとの棋譜）| manual（管理画面で貼り付け・ファイル）
+  source         String // floodgate（Floodgate の年ごとの棋譜）| manual（管理画面で貼り付け・ファイル）| yaneuraou（やねうら王どうしで作った棋譜。scripts/kifu/yaneuraou）
   sourceRef      String?   @unique @map("source_ref") // 出どころの目印（Floodgate はファイル名から .csa を除いたもの）。同じ棋譜を二度入れない
   sourceNote     String    @default("") @map("source_note") // 出典のメモ（手で入れたとき）
   startSfen      String    @map("start_sfen") // はじめの局面
@@ -40,6 +40,15 @@ model Kifu {
   goteCastle     String?   @map("gote_castle")
   senteCastlePly Int?      @map("sente_castle_ply") // その囲いに初めてなった手数
   goteCastlePly  Int?      @map("gote_castle_ply")
+  senteAttack    String?   @map("sente_attack") // 攻め方（居飛車の側だけ）: bougin | naname_bougin | hayakuri | hayashikake | koshikake
+  goteAttack     String?   @map("gote_attack")
+  // やねうら王で作った棋譜（source = yaneuraou）だけ
+  strategy       String? // 戦法の key（scripts/kifu/yaneuraou/strategies の key。例: shiken-vs-bougin）
+  strategyLabel  String    @default("") @map("strategy_label") // 戦法の名前（例: 四間飛車（美濃）vs 棒銀）
+  genMethod      String    @default("") @map("gen_method") // 作り方（例: 最初の5手を決め、30手目まで戦法の手にしぼる）
+  genNodes       Int?      @map("gen_nodes") // 1手に読んだ局面の数
+  genEval        String    @default("") @map("gen_eval") // エンジンと評価ファイル（例: やねうら王 532a60f / 水匠5 768068f0）
+  genSeed        Int?      @map("gen_seed") // 乱数の種（同じ種なら同じ棋譜になる）
   tags           String[]  @default([])
   note           String    @default("")
   createdAt      DateTime  @default(now()) @map("created_at")
@@ -51,5 +60,8 @@ model Kifu {
   @@index([senteCastle])
   @@index([goteCastle])
   @@index([result])
+  @@index([strategy])
+  @@index([senteAttack])
+  @@index([goteAttack])
   @@map("kifus")
 }

@@ -3,7 +3,7 @@
  *
  * - 一覧（戦型・囲い・手数・対局日・勝敗などで絞り込み）・1局（盤で再生する局面つき）・件数
  * - 1局の取り込み（貼り付け・ファイル。KIF・KI2・CSA・USI・JKF）。読み取りだけの preview と、保存の create
- * - Floodgate の一括取り込みは scripts/kifu/import-floodgate.ts（toKifuData を使う）
+ * - Floodgate の一括取り込みは scripts/kifu/import-floodgate.ts、やねうら王で作った棋譜は scripts/kifu/yaneuraou/import.ts（どちらも toKifuData を使う）
  */
 
 import { createHash } from 'node:crypto'
@@ -13,7 +13,13 @@ import { type KifuClassification, classifyKifu } from './kifu.classify.js'
 import type { Kifu } from './kifu.db.js'
 import { type ParsedKifu, parseKifuText } from './kifu.parse.js'
 import { type KifuReplayStep, buildReplay } from './kifu.replay.js'
-import type { CreateKifuData, KifuCounts, KifuRepository, KifuSummary } from './kifu.repository.js'
+import type {
+  CreateKifuData,
+  KifuCounts,
+  KifuRepository,
+  KifuStrategyCount,
+  KifuSummary,
+} from './kifu.repository.js'
 import type { CreateKifuInput, ListKifuQuery, PreviewKifuInput } from './kifu.schema.js'
 
 export interface KifuDetail extends Kifu {
@@ -42,11 +48,29 @@ export function manualSourceRef(startSfen: string, moves: readonly string[]): st
   return `manual:${hash}`
 }
 
-/** 読んだ棋譜を DB の形にする（戦型・囲いも決める） */
+/** やねうら王で作った棋譜の、戦法と作り方（scripts/kifu/yaneuraou） */
+export interface KifuGeneration {
+  strategy: string
+  strategyLabel: string
+  genMethod: string
+  genNodes: number
+  genEval: string
+  genSeed: number
+}
+
+/** 読んだ棋譜を DB の形にする（戦型・囲い・攻め方も決める） */
 export function toKifuData(
   parsed: ParsedKifu,
-  extra: { source: string; sourceRef: string; sourceNote?: string; tags?: string[]; note?: string },
+  extra: {
+    source: string
+    sourceRef: string
+    sourceNote?: string
+    tags?: string[]
+    note?: string
+    generation?: KifuGeneration
+  },
 ): CreateKifuData {
+  const g = extra.generation
   return {
     source: extra.source,
     sourceRef: extra.sourceRef,
@@ -62,6 +86,12 @@ export function toKifuData(
     goteRate: parsed.goteRate,
     playedAt: parsed.playedAt,
     ...classifyKifu(parsed.startSfen, parsed.moves),
+    strategy: g?.strategy ?? null,
+    strategyLabel: g?.strategyLabel ?? '',
+    genMethod: g?.genMethod ?? '',
+    genNodes: g?.genNodes ?? null,
+    genEval: g?.genEval ?? '',
+    genSeed: g?.genSeed ?? null,
     tags: extra.tags ?? [],
     note: extra.note ?? '',
   }
@@ -76,6 +106,10 @@ export class KifuService {
 
   counts(): Promise<KifuCounts> {
     return this.repository.counts()
+  }
+
+  strategies(): Promise<KifuStrategyCount[]> {
+    return this.repository.strategies()
   }
 
   async get(id: string): Promise<KifuDetail> {

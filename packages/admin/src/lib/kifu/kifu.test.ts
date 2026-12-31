@@ -45,6 +45,28 @@ describe('parseKifuQuery', () => {
     const q = parseKifuQuery(new URLSearchParams('style=naka'))
     expect(kifuQueryString(q)).toBe('page=1&perPage=50&style=naka&sort=newest')
   })
+
+  it('やねうら王の棋譜: 出典・戦法・攻め方で絞る（戦法の key は英小文字・数字・ハイフンだけ）', () => {
+    const q = parseKifuQuery(
+      new URLSearchParams(
+        'source=yaneuraou&strategy=ibisha-bougin-vs-shiken&attack=bougin&attackSide=sente',
+      ),
+    )
+    expect(q).toMatchObject({
+      source: 'yaneuraou',
+      strategy: 'ibisha-bougin-vs-shiken',
+      attack: 'bougin',
+      attackSide: 'sente',
+    })
+    expect(hasKifuFilter(q)).toBe(true)
+    expect(kifuQueryString(q)).toBe(
+      'page=1&perPage=50&source=yaneuraou&attack=bougin&attackSide=sente&strategy=ibisha-bougin-vs-shiken&sort=newest',
+    )
+    expect(parseKifuQuery(new URLSearchParams('strategy=DROP%20TABLE&attack=nope'))).toMatchObject({
+      strategy: undefined,
+      attack: undefined,
+    })
+  })
 })
 
 describe('resultLabel', () => {

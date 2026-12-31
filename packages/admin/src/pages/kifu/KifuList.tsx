@@ -1,17 +1,25 @@
 /**
  * 参考棋譜の一覧（手元だけ）
  *
- * 戦型・囲い・手数・対局日・勝敗・出典・対局者で絞り込む。条件は URL のクエリに残す。
- * 戦型・囲いは取り込むときに自動で決めた目安（docs/designs/kifu-collection.md）。
+ * 戦型・囲い・攻め方・手数・対局日・勝敗・出典・戦法（やねうら王）・対局者で絞り込む。条件は URL のクエリに残す。
+ * 戦型・囲い・攻め方は取り込むときに自動で決めた目安（docs/designs/kifu-collection.md）。
  */
 
 import { type FormEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
 import { ApiClientError } from '../../api/client'
-import { type KifuCounts, type KifuSummary, getKifuCounts, getKifuList } from '../../api/kifu'
+import {
+  type KifuCounts,
+  type KifuStrategyCount,
+  type KifuSummary,
+  getKifuCounts,
+  getKifuList,
+  getKifuStrategies,
+} from '../../api/kifu'
 import type { PagePagination } from '../../api/users'
 import {
+  ATTACK_LABELS,
   CASTLE_LABELS,
   MATCHUP_LABELS,
   RESULT_LABELS,
@@ -19,6 +27,7 @@ import {
   SORT_LABELS,
   SOURCE_LABELS,
   STYLE_LABELS,
+  attackLabel,
   castleLabel,
   hasKifuFilter,
   parseKifuQuery,
@@ -51,13 +60,18 @@ function Options({ labels }: { labels: Record<string, string> }) {
   )
 }
 
-function Chip({ children, tone }: { children: ReactNode; tone: 'style' | 'castle' | 'muted' }) {
-  const cls =
-    tone === 'style'
-      ? 'bg-sky-50 text-sky-700 border-sky-200'
-      : tone === 'castle'
-        ? 'bg-violet-50 text-violet-700 border-violet-200'
-        : 'bg-slate-50 text-slate-500 border-slate-200'
+type ChipTone = 'style' | 'castle' | 'attack' | 'strategy' | 'muted'
+
+const CHIP_CLASS: Record<ChipTone, string> = {
+  style: 'bg-sky-50 text-sky-700 border-sky-200',
+  castle: 'bg-violet-50 text-violet-700 border-violet-200',
+  attack: 'bg-rose-50 text-rose-700 border-rose-200',
+  strategy: 'bg-amber-50 text-amber-800 border-amber-200',
+  muted: 'bg-slate-50 text-slate-500 border-slate-200',
+}
+
+function Chip({ children, tone }: { children: ReactNode; tone: ChipTone }) {
+  const cls = CHIP_CLASS[tone]
   return (
     <span
       className={`inline-block px-1.5 py-px rounded border text-[11px] whitespace-nowrap ${cls}`}
@@ -67,21 +81,24 @@ function Chip({ children, tone }: { children: ReactNode; tone: 'style' | 'castle
   )
 }
 
-/** 先手・後手の戦型と囲いを1行に */
+/** 先手・後手の戦型と囲い・攻め方を1行に */
 function SideCell({
   mark,
   style,
   castle,
+  attack,
 }: {
   mark: '▲' | '△'
   style: KifuSummary['senteStyle']
   castle: KifuSummary['senteCastle']
+  attack: KifuSummary['senteAttack']
 }) {
   return (
     <div className="flex items-center gap-1">
       <span className="text-slate-400 text-xs w-3">{mark}</span>
       <Chip tone={style ? 'style' : 'muted'}>{styleLabel(style)}</Chip>
       {castle && <Chip tone="castle">{castleLabel(castle)}</Chip>}
+      {attack && <Chip tone="attack">{attackLabel(attack)}</Chip>}
     </div>
   )
 }
@@ -93,6 +110,7 @@ export function KifuList() {
   const [items, setItems] = useState<KifuSummary[]>([])
   const [pagination, setPagination] = useState<PagePagination | null>(null)
   const [counts, setCounts] = useState<KifuCounts | null>(null)
+  const [strategies, setStrategies] = useState<KifuStrategyCount[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [unavailable, setUnavailable] = useState(false)
@@ -125,10 +143,15 @@ export function KifuList() {
     setLoading(true)
     setError(null)
     try {
-      const [list, c] = await Promise.all([getKifuList(query), getKifuCounts()])
+      const [list, c, st] = await Promise.all([
+        getKifuList(query),
+        getKifuCounts(),
+        getKifuStrategies(),
+      ])
       setItems(list.data)
       setPagination(list.pagination)
       setCounts(c)
+      setStrategies(st)
       setUnavailable(false)
     } catch (err) {
       if (err instanceof ApiClientError && err.statusCode === 404) setUnavailable(true)
@@ -195,10 +218,11 @@ export function KifuList() {
       </div>
 
       {counts && (
-        <div className="mb-4 grid grid-cols-3 gap-3">
+        <div className="mb-4 grid grid-cols-4 gap-3">
           {[
             ['ぜんぶ', counts.total],
             ['Floodgate（コンピュータどうし）', counts.bySource.floodgate ?? 0],
+            ['やねうら王（自作・戦法を決めて対局）', counts.bySource.yaneuraou ?? 0],
             ['手で入力', counts.bySource.manual ?? 0],
           ].map(([label, n]) => (
             <div key={label} className="bg-white rounded-xl border border-slate-200 px-4 py-3">
@@ -263,6 +287,27 @@ export function KifuList() {
             value={query.castleSide}
             onChange={(e) =>
               update({ castleSide: e.target.value === 'any' ? undefined : e.target.value })
+            }
+          >
+            <Options labels={SIDE_LABELS} />
+          </select>
+        </Field>
+        <Field label="攻め方">
+          <select
+            aria-label="攻め方"
+            className={selectClass}
+            value={query.attack ?? ''}
+            onChange={(e) => update({ attack: e.target.value || undefined })}
+          >
+            <option value="">すべて</option>
+            <Options labels={ATTACK_LABELS} />
+          </select>
+          <select
+            aria-label="攻め方の側"
+            className={selectClass}
+            value={query.attackSide}
+            onChange={(e) =>
+              update({ attackSide: e.target.value === 'any' ? undefined : e.target.value })
             }
           >
             <Options labels={SIDE_LABELS} />
@@ -351,6 +396,23 @@ export function KifuList() {
             <Options labels={SOURCE_LABELS} />
           </select>
         </Field>
+        {strategies.length > 0 && (
+          <Field label="戦法（やねうら王）">
+            <select
+              aria-label="戦法"
+              className={selectClass}
+              value={query.strategy ?? ''}
+              onChange={(e) => update({ strategy: e.target.value || undefined })}
+            >
+              <option value="">すべて</option>
+              {strategies.map((s) => (
+                <option key={s.strategy} value={s.strategy}>
+                  {s.strategyLabel || s.strategy}（{s.count}）
+                </option>
+              ))}
+            </select>
+          </Field>
+        )}
         <Field label="対局者">
           <input
             type="search"
@@ -421,10 +483,10 @@ export function KifuList() {
               <tr>
                 <th className="px-5 py-2.5 w-36">対局日</th>
                 <th className="px-3 py-2.5">対局者（▲先手 △後手）</th>
-                <th className="px-3 py-2.5">戦型・囲い（自動）</th>
+                <th className="px-3 py-2.5">戦型・囲い・攻め方（自動）</th>
                 <th className="px-3 py-2.5 w-16 text-right">手数</th>
                 <th className="px-3 py-2.5 w-40">結果</th>
-                <th className="px-5 py-2.5 w-24">出典</th>
+                <th className="px-5 py-2.5 w-32">出典</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -452,8 +514,19 @@ export function KifuList() {
                     </Link>
                   </td>
                   <td className="px-3 py-2.5 space-y-1">
-                    <SideCell mark="▲" style={k.senteStyle} castle={k.senteCastle} />
-                    <SideCell mark="△" style={k.goteStyle} castle={k.goteCastle} />
+                    {k.strategyLabel && <Chip tone="strategy">{k.strategyLabel}</Chip>}
+                    <SideCell
+                      mark="▲"
+                      style={k.senteStyle}
+                      castle={k.senteCastle}
+                      attack={k.senteAttack}
+                    />
+                    <SideCell
+                      mark="△"
+                      style={k.goteStyle}
+                      castle={k.goteCastle}
+                      attack={k.goteAttack}
+                    />
                   </td>
                   <td className="px-3 py-2.5 text-right tabular-nums text-slate-800">
                     {k.moveCount}

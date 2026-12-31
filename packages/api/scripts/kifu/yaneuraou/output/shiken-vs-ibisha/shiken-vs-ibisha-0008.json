@@ -1,0 +1,66 @@
+{
+  "strategy": "shiken-vs-ibisha",
+  "strategyLabel": "四間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 8,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 126,
+  "result": "draw",
+  "endReason": "sennichite",
+  "seconds": 27.1,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 12
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 69,
+      "castleAchieved": 21,
+      "castleBroken": null,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": null,
+      "castleAchieved": 20,
+      "castleBroken": 28,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "shiken",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "taka_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 51,
+    "goteCastlePly": 20,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h6h 5a4b 7i7h 7a6b 1g1f 8d8e 8h7g 1c1d 5i4h 4b3b 6i5h 5c5d 4h3h 7c7d 3h2h 6a5b 3i3h 9c9d 9g9f 6c6d 7h6g 2c2d 4g4f 3b2c 3g3f 6b5c 2g2f 2c1b 6g5f 8a7c 9f9e 9d9e 9i9e P*9d 1f1e 9d9e 1e1d 1b2c 7f7e 8b8d 6f6e 6d6e 3f3e 7d7e 3e3d 5c4d 5h4g P*1e 5f6e L*6a P*6d 8e8f P*7d 8f8g+ 7g4d 2b4d 6d6c+ 7c6e 6h6e 6a6c P*6d 6c6d 6e6d 8g7g 6d6a+ 4a5a 6a6e B*7f N*3e 2c3b L*3c 2a3c 3d3c+ 4d3c 6e7f 7g7f P*3d 3c9i+ N*4e S*2b 1i1e P*1b S*3c 3b4a P*8e 8d8c B*7b 8c9c 7b5d+ P*3b P*9d 9c8c 8e8d P*5c 3c2b 3a2b 5d4c 8c8d S*3c S*3a 3c2b+ 3a2b S*3c S*3a 3c2b 3a2b S*3c S*3a P*8e 8d7d 3c2b+ 3a2b S*3c S*3a 3c2b+ 3a2b S*3c S*3a 3c2b+ 3a2b S*3c S*3a",
+  "openingScore": 22
+}

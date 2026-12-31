@@ -1,0 +1,66 @@
+{
+  "strategy": "mukai-vs-ibisha",
+  "strategyLabel": "向かい飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 16,
+  "branch": {
+    "sente": 2,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、40手目まで戦法の手にしぼる（しぼると先手40点・後手150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 163,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 28.7,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 7,
+      "rookBroken": 31,
+      "castleAchieved": 23,
+      "castleBroken": 33,
+      "castlesSeen": [
+        "hon_mino",
+        "gin_kanmuri"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 61,
+      "castleAchieved": 18,
+      "castleBroken": 26,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "mukai",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "gin_kanmuri",
+    "goteCastle": "fune",
+    "senteCastlePly": 39,
+    "goteCastlePly": 18,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 8h7g 7a6b 2h8h 1c1d 1g1f 7c7d 6i5h 5a4b 7i6h 6a5b 5i4h 6c6d 4h3h 4b3b 3h2h 5c5d 9g9f 9c9d 3i3h 2c2d 5g5f 3b2c 6h5g 3a3b 2g2f 6b5c 8h6h 8b6b 3h2g 8a7c 3g3f 2c1b 5g4f 3b2c 4i3h 4a3b 2i3g 5b4b 5h4h 6b6a 6h6i 6d6e 6f6e 6a6e 7g2b+ 1b2b B*6f 2b1b 8i7g 6e6d 1f1e 1d1e P*1c 2a1c 6f1a+ 1b1a 6i6d 5c6d R*6a 1a2b 6a6d+ R*7i L*1h 7i9i+ 1h1e P*1d 1e1d 2c1d P*6i P*1e 3f3e 2d2e 3e3d 2e2f 2g2f L*2c P*2g B*4d 4f4e 4d7g+ S*3c 3b3c 3d3c+ 7g3c P*3d 3c2d 6d6b 2b1b G*3c S*5b 6b5a 4b3c 5a5b P*3b 3d3c+ 2d3c P*3d 9i6i G*4i 3c2b S*3c L*2a 3c3b+ 2b3b 5b3b G*2b 3b2b 2a2b 3d3c+ P*3b 3c3b P*2a 3b2b 2a2b G*3a R*1a 3a3b P*3a 3b3c 2c2f L*2d 2b2c 2g2f S*3b B*7g 3b3c 7g3c+ S*3b 3g2e 3b3c 2e3c+ 2c2d S*2b L*2a L*2c 1d2c 3c2c 1b2c S*3d 2c3b 2b1a+ 3b4b 4e5d N*1f 1i1f B*1g 2h1g 1e1f 1g1f P*1e 1f2g B*1f 2g2h 1f3d B*5c 4b3b S*1b L*4b 1a2a",
+  "openingScore": -2
+}

@@ -1,0 +1,66 @@
+{
+  "strategy": "ibisha-naname-vs-shiken",
+  "strategyLabel": "居飛車の斜め棒銀（舟囲い）vs 四間飛車（美濃）",
+  "seed": 14,
+  "branch": {
+    "sente": 1,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 111,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 28.2,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 11,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 109,
+      "castleAchieved": 17,
+      "castleBroken": 23,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 82,
+      "castleAchieved": 22,
+      "castleBroken": 38,
+      "castlesSeen": [
+        "hon_mino",
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "hon_mino",
+    "senteCastlePly": 17,
+    "goteCastlePly": 22,
+    "senteAttack": "naname_bougin",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5i6h 5a6b 3g3f 9c9d 2f2e 2b3c 5g5f 4a5b 6h7h 1c1d 4i5h 6b7b 4h5g 7b8b 5g4f 7a7b 6i6h 9d9e 2e2d 3c2d 3f3e 5b4c 3e3d 4c3d 8h6f 3a3b 9g9f 9e9f 2h3h P*3e 6f7e 6a5b P*9e 4d4e 4f5g 9a9e 7i8h 2d3c 7e8f 9f9g+ 8i9g P*9d 8f7e 3b4c 8g8f 4c5d 7e6f 3c6f 5g6f 6c6d 6f5g 4e4f 5g4f 5d6e 4f3e P*3g 3h3g P*3f 3g3f 3d4e 3f3h 6e7f P*9f B*4i 3h4h 4i5h+ 6h5h 4e5f B*9h 7f6g+ 5h6g G*5g 6g5g 5f5g 4h2h 4b4g+ P*6h P*3h G*7i 9e9f 9h2a+ 4g4h P*4i 4h5i P*9c 9f9g+ 9i9g P*4c 3e4f 5g4g 9c9b+ 8b9b B*3f 9b8b 3f4g 5i4i 2h2g 4i4g 2g4g N*6f 7h8i B*5f 4g6g 5f6g+ 6h6g",
+  "openingScore": 52
+}

@@ -1,0 +1,108 @@
+{
+  "strategy": "gokigen-vs-ibisha",
+  "strategyLabel": "居飛車（超速）vs ゴキゲン中飛車（後手・美濃）",
+  "seed": 8,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると先手150点・後手40点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 134,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 24.5,
+  "deviations": [
+    {
+      "ply": 18,
+      "side": "gote",
+      "move": "5e5f",
+      "diff": 146
+    },
+    {
+      "ply": 19,
+      "side": "sente",
+      "move": "5g5f",
+      "diff": 1287
+    },
+    {
+      "ply": 20,
+      "side": "gote",
+      "move": "5b5f",
+      "diff": 287
+    },
+    {
+      "ply": 21,
+      "side": "sente",
+      "move": "7i6h",
+      "diff": 165
+    },
+    {
+      "ply": 22,
+      "side": "gote",
+      "move": "5f7f",
+      "diff": 103
+    },
+    {
+      "ply": 24,
+      "side": "gote",
+      "move": "7f7d",
+      "diff": 1347
+    },
+    {
+      "ply": 28,
+      "side": "gote",
+      "move": "2c2d",
+      "diff": 1049
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 98,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 22,
+      "castleAchieved": 30,
+      "castleBroken": 80,
+      "castlesSeen": [
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "naka",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "kata_mino",
+    "senteCastlePly": 11,
+    "goteCastlePly": 30,
+    "senteAttack": "hayakuri",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 5c5d 2f2e 8b5b 5i6h 5d5e 4i5h 2b3c 6h7h 5a6b 3g3f 3a4b 3i4h 6b7b 4h3g 5e5f 5g5f 5b5f 7i6h 5f7f 6h7g 7f7d 3g4f 7b8b 2e2d 2c2d 9g9f 7a7b 2i3g 9c9d 5h5g 3d3e 4f3e 9d9e 9f9e P*9g 6i6h 9a9e P*7e 7d9d 9i9g P*9f 9g9f 9e9f P*9g L*5b 5g6f 9f9g+ 8h9g P*9h P*5c 5b5c P*9e 9d5d P*5f 9h9i+ L*5e P*9f 9g8f 5d8d 5e5c+ 9i8i 3g4e 8i7i 7h7i 3c6f 6g6f 9f9g+ 8f9g 8d8g+ 9g8f 8g9h B*7f N*8g 7f8g 9h8g N*9d 8b9b P*8b B*9f L*8i 8g9h 8b8a+ 7b8a 5c4b G*9i S*7h 9f7h+ 6h7h S*6g 7i6i P*5h 7h6g 5h5i+ 6i5i 9h2h S*4h P*5g 6g5g R*7i 5i5h 7i7h+ N*6h 2h1i 5g6g P*3g P*8b 8a7b 5h5g 3g3h+ 8b8a+ 7b8a B*9f 7h8i 9f6c+ 3h4h 4b4a 4h4g 5g4g S*7b 6c5d 8i4i P*4h 1i3i 4g4f L*5b 4f5e 3i3f G*2f 3f2f 3e2f G*4d",
+  "openingScore": -123
+}

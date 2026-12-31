@@ -1,0 +1,66 @@
+{
+  "strategy": "sanken-vs-ibisha",
+  "strategyLabel": "三間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 2,
+  "branch": {
+    "sente": 1,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 141,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 26.9,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 39,
+      "castleAchieved": 23,
+      "castleBroken": 100,
+      "castlesSeen": [
+        "hon_mino",
+        "kata_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 56,
+      "castleAchieved": 16,
+      "castleBroken": 28,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "sankan",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "hon_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 23,
+    "goteCastlePly": 16,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h7h 8d8e 8h7g 6a5b 1g1f 5a4b 5i4h 6c6d 6i5h 7a6b 7i6h 4b3b 4h3h 7c7d 6h6g 5c5d 3h2h 9c9d 3i3h 1c1d 6g5f 2c2d 5f4e 3b2c 4e5d 3a3b 6f6e 8e8f 7g2b+ 2c2b 6e6d B*3c 8g8f 3c9i+ 7h6h 9i4d B*7g L*6a 6d6c+ 6b6c 5d6c+ 5b6c 7g4d 4c4d B*7a 8b8f 7a4d+ S*3c 4d7a 6a6b P*6d 8f8i+ 6d6c+ P*6g 6h6g B*5e G*4f P*6f 6g6h 5e4f 4g4f 6b6c B*4e G*6g 4e6c+ 6g6h 5h6h 6f6g+ 6h6g R*6i G*3i 6i6g+ 6c4e P*5f 4e5f 6g5f 5g5f G*5g S*3f B*6g L*4e 4a3a R*6a 6g7f+ P*6i N*6f P*7g 7f7e 7a8a 8i6i 8a5d P*4d 4e4d P*4h N*4e 4h4i+ 4e3c+ 2a3c 3i4i N*4b 5d8g 6i8i 8g3b 3a3b S*2a 3c2e 6a4a+ B*9h P*8g 9h8g+ S*7f 7e7f 7g7f 8g7f 4a3b 7f3b 2a3b+ 2b3b B*9h 8i9h B*4c 3b2b 4c9h+ P*5d 4d4c+ R*3a 3f2e 2d2e 9h6e B*8d G*3b 3a3b 4c3b 2b3b R*8c S*3c N*4e",
+  "openingScore": 76
+}

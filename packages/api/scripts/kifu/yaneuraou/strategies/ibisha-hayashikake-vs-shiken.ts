@@ -1,0 +1,71 @@
+import { MINO_CASTLES, defineStrategy } from '../strategy.js'
+
+/** 初級「急戦と受け」の舟囲い急戦（４五歩早仕掛け）。銀は ▲５七銀左、桂を ▲３七桂 と跳ねて ▲４五歩 */
+export default defineStrategy({
+  key: 'ibisha-hayashikake-vs-shiken',
+  label: '居飛車の４五歩早仕掛け（舟囲い）vs 四間飛車（美濃）',
+  group: 'taikou',
+  tags: ['初級 急戦と受け', '４五歩早仕掛け'],
+  sente: {
+    label: '居飛車・舟囲い・４五歩早仕掛け',
+    lines: [
+      [
+        '7六歩',
+        '2六歩',
+        '4八銀',
+        '6八玉',
+        '7八玉',
+        '5六歩',
+        '5八金右',
+        '2五歩',
+        '6八銀',
+        '5七銀左',
+        '3六歩',
+        '3七桂',
+        '4六歩',
+        '4五歩',
+      ],
+    ],
+  },
+  gote: {
+    label: '四間飛車・美濃',
+    lines: [
+      [
+        '3四歩',
+        '4四歩',
+        '4二飛',
+        '6二玉',
+        '7二玉',
+        '8二玉',
+        '7二銀',
+        '3三角',
+        '5二金左',
+        '9四歩',
+        '1四歩',
+        '5四歩',
+        '3二銀',
+      ],
+      [
+        '3四歩',
+        '4四歩',
+        '4二飛',
+        '6二玉',
+        '7二玉',
+        '8二玉',
+        '7二銀',
+        '3三角',
+        '5二金左',
+        '1四歩',
+        '9四歩',
+        '6四歩',
+        '3二銀',
+      ],
+    ],
+  },
+  fixedPlies: 6,
+  restrictUntilPly: 50,
+  expect: {
+    sente: { style: 'ibisha', castles: ['fune'], attack: 'hayashikake' },
+    gote: { style: 'shiken', castles: MINO_CASTLES },
+  },
+})

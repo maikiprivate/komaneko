@@ -1,0 +1,61 @@
+{
+  "strategy": "yokofu",
+  "strategyLabel": "横歩取り（△８四飛）",
+  "seed": 5,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の17手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 131,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 21.8,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 60,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 58,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d 2b3c 3d3f 5a5b 5i5h 8f8d 3f2f 3a2b P*8g 2b2c 3i3h 7a6b 3g3f 8d7d 1g1f 1c1d 9g9f 6a5a 3f3e 2c2d 8h7g 7d8d 7i6h P*2b 2f3f 1d1e 7g3c+ 2d3c 3f2f B*5e B*6f 5e6f 6g6f 1e1f P*1b 1a1b P*1c 1b1c B*1b 3b3a 1b6g+ 1f1g+ 2i1g 8d2d 2f2d 3c2d P*1d 1c1d R*3d B*3c 3d8d P*3g 3h3g R*2g 3g4f 2g2h+ 5h6i 2h1i 8d8a+ 1d1g+ 8a9a P*3g 6i7i 3g3h+ N*8d L*7a L*7b P*8f 7b7a+ 8f8g+ 7a7b 3h4i 7h8g P*8f 8g8f P*8e 8f8e 5b4b 7i8h 1i2h 7b6b 5a6b 8h9g G*5a L*3d P*8c 3d3c 2d3c 3e3d 3c2d P*1c 8c8d 8e8d L*1a 9a8b 4b4a P*2c 4a3b 2c2b+ 3a2b 8d7c 6b5b 7c6c P*6b 6c5b 5a5b G*1d 2h2e 1d2d 2e2d S*3e 2d2h P*2c 2b1c 3d3c+ 2a3c P*3d",
+  "openingScore": -75
+}

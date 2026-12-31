@@ -1,0 +1,61 @@
+{
+  "strategy": "aigakari",
+  "strategyLabel": "相掛かり（浮き飛車）",
+  "seed": 7,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の16手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 141,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 24.2,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 14
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 53,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 62,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": null,
+    "goteAttack": "bougin"
+  },
+  "problems": [],
+  "usi": "2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d P*2c 2d2f 8e8f 8g8f 8b8f P*8g 8f8d 3i3h 7a7b 5i6h 7c7d 3g3f 7b7c 1g1f 1c1d 9g9f 9c9d 3h3g 5a4b 7g7f 7d7e 3f3e 7c6d 7f7e 6d7e P*7f P*8f 8g8f 7e8f 8h6f P*7e 7f7e 8f8g 7e7d 8g7h+ 7i7h 8d7d P*8b 8a9c 8b8a+ G*6e 8a9a 6e6f 2f6f 6a5b 6f8f P*8e 8f2f 3c3d L*7g P*7f 7g7f 7d4d 3g4f 8e8f P*7g 3d3e P*8h 3e3f S*3e 4d8d 9a9b 9c8e G*7e 8d5d 7e8e 2b1c 8e7e 3f3g+ 2i3g P*3f 3g2e 1c3e 4f3e S*3d 3e4f 2c2d P*3c 3b2c 7e6e 5d4d 6e5e 4d4f 4g4f 2d2e 2f3f B*2g 3f3i N*4g 3i2i S*2h 2i2h 2g4i+ R*8a G*5a B*8c 4i5i 6h7i 5i3g 2h2i 3g3h 2i6i 3h3g 6i2i 3g3h 2i6i 3h3g 8c5f+ 4g5i+ 6i6h 6c6d 8a8f+ 4b3c 8h8g 5c5d 5e5d P*3e N*4g 3c2d 8f7e 5a4b 7i8h 1d1e S*2h 3g3f 5d6d 1e1f 6h3h 3f2f P*2g 2f1e 7e3e",
+  "openingScore": 142
+}

@@ -1,0 +1,68 @@
+{
+  "strategy": "aifuri-sanken",
+  "strategyLabel": "相振り飛車（相三間飛車・美濃）",
+  "seed": 5,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 145,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 26.4,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 10,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 33,
+      "castleAchieved": 19,
+      "castleBroken": 83,
+      "castlesSeen": [
+        "hon_mino",
+        "kata_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 32,
+      "castleAchieved": 20,
+      "castleBroken": 52,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino",
+        "gin_kanmuri"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "sankan",
+    "goteStyle": "sankan",
+    "matchup": "aifuri",
+    "senteCastle": "hon_mino",
+    "goteCastle": "gin_kanmuri",
+    "senteCastlePly": 19,
+    "goteCastlePly": 64,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 4c4d 2h7h 8b3b 7i6h 5a6b 6i5h 4a5b 5i4h 3a4b 4h3h 6b7b 1g1f 9c9d 3h2h 7b8b 3i3h 7a7b 6f6e 4d4e 9g9f 4b4c 6h6g 1c1d 8g8f 4c5d 8f8e 5d6e 8h2b+ 3b2b 7h8h 6e5d B*7g B*3c 8e8d 8c8d 9f9e 9d9e 6g6f 7c7d 7f7e 6c6d 5h6g 1d1e 7e7d 5b6c 6f7e 1e1f P*1h 7b8c 7g3c+ 2a3c 9i9e B*4d B*7g 4d7g+ 6g7g 9a9e B*6f B*5a P*6b 6a7b 6b6a+ 6d6e 7e8d 8c8d 6f8d 5a8d 8h8d P*8c 8d8h B*7i 8h8g 4e4f 4g4f S*9f 8g8f 7i5g+ B*5a P*4h 4i3i L*8e P*5h 5g8d 5a8d+ 8c8d 8f7f 3c2e 2g2f 8e8i+ P*6d 6c6d S*7c 8a7c 7d7c+ 7b7c B*9a 8b9a 7f7c+ N*8a 7c6d B*5e 6d8d P*8c 8d9d P*9c 9d8c S*1g 1h1g 1f1g+ 1i1g 1a1g+ 2i1g 2e1g+ 2h1g P*1f 1g2h 1f1g+ 2h1g P*1f 1g2h 1f1g+ 2h1g N*2e 2f2e 5e7g+ 3h2g P*1f 2g1f G*8b G*7b 2b7b P*9b 8b9b 8c7b 7g4d S*2f G*8b 7b7a 4d2f 1g2f B*3e 2f2g",
+  "openingScore": 0
+}

@@ -4,9 +4,9 @@
 
 import { z } from 'zod'
 
-import { CASTLES, MATCHUPS, STYLES } from './kifu.classify.js'
+import { ATTACKS, CASTLES, MATCHUPS, STYLES } from './kifu.classify.js'
 
-export const KIFU_SOURCES = ['floodgate', 'manual'] as const
+export const KIFU_SOURCES = ['floodgate', 'manual', 'yaneuraou'] as const
 export const KIFU_RESULTS = ['sente', 'gote', 'draw', 'unknown'] as const
 export const KIFU_SORTS = ['newest', 'oldest', 'longest', 'shortest'] as const
 
@@ -27,6 +27,15 @@ export const listKifuQuerySchema = z.object({
   /** 囲いと、どちらの側か */
   castle: z.enum(CASTLES).optional(),
   castleSide: sideSchema,
+  /** 攻め方と、どちらの側か */
+  attack: z.enum(ATTACKS).optional(),
+  attackSide: sideSchema,
+  /** やねうら王で作った棋譜の戦法（key） */
+  strategy: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9-]{1,60}$/)
+    .optional(),
   minMoves: optionalInt(0, 10000),
   maxMoves: optionalInt(0, 10000),
   /** レーティング（両者とも。どちらかにレーティングがない対局は、指定すると出ない） */

@@ -1,0 +1,66 @@
+{
+  "strategy": "naka-vs-ibisha",
+  "strategyLabel": "先手中飛車（片美濃）vs 居飛車（舟囲い）",
+  "seed": 20,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の3手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 165,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 37.5,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 11,
+    "gote": 10
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 3,
+      "rookBroken": 41,
+      "castleAchieved": 21,
+      "castleBroken": 71,
+      "castlesSeen": [
+        "kata_mino",
+        "hon_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 84,
+      "castleAchieved": 14,
+      "castleBroken": 86,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "naka",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "hon_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 57,
+    "goteCastlePly": 14,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "5g5f 8c8d 2h5h 8d8e 7i6h 7a6b 7g7f 3c3d 8h7g 5a4b 5f5e 6a5b 1g1f 4b3b 5i4h 7c7d 4h3h 6c6d 3h2h 9c9d 3i3h 1c1d 5h5i 8a7c 6g6f 6d6e 6h6g 6b6c 5i5f 3a4b 6f6e 7c6e 7g6h 8e8f 8g8f P*8h 8i7g 6e7g 6h7g 8h8i+ 5f3f 8i9i P*6d 6c7b 6g5f N*2d 3f3d L*3c 5f4e 3c3d 4e3d R*3e N*4f 8b8a 2g2f 2b4d 6i5h 3e3d 4f3d 4b3c L*4e 3c3d 4e4d 4c4d B*2g 8a8b 5e5d N*3e 7g4d 3e2g+ 3h2g S*3c 4d5c+ B*7g N*4f L*4b 4f3d 3c3d S*2e 3d4c 5c7a 8b8f 5d5c+ 8f8i+ 4i3h 5b5c 7a5c 8i8h P*5i 8h8c 5c7a P*6a R*8b 8c8b 7a8b R*5b R*7a P*5g 5h6g 7g4d+ 8b7b 5b7b 7a7b+ N*3e S*1h 1d1e 1f1e B*4e 6d6c+ 4e6g+ 7b6a G*5a 6a9a 5g5h+ L*4f 3e4g+ 4f4d 4g3h 2g3h 5h4h B*6e 4h3h 2h3h G*4h 3h4h 6g6f G*5g 6f6e R*3e S*3c 3e6e 3c4d N*3d 4c3d 2e3d B*5d B*5f 4d3c P*4c 3c3d 4c4b+ 5a4b 6e6d S*4e 6d5d 4e5d 5f3d R*6h S*5h 6h6c+ P*4d L*5e B*8a 5e5g+ 5h5g P*4g 4h3h 4g4h+ 5g4h N*4f 3h4g 6c6d 8a5d+ 6d5d S*4c",
+  "openingScore": -95
+}

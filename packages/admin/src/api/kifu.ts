@@ -18,7 +18,8 @@ export type KifuCastle =
   | 'yagura'
   | 'anaguma'
 export type KifuResult = 'sente' | 'gote' | 'draw' | 'unknown'
-export type KifuSource = 'floodgate' | 'manual'
+export type KifuSource = 'floodgate' | 'manual' | 'yaneuraou'
+export type KifuAttack = 'bougin' | 'naname_bougin' | 'hayakuri' | 'hayashikake' | 'koshikake'
 export type KifuSide = 'any' | 'sente' | 'gote'
 export type KifuSort = 'newest' | 'oldest' | 'longest' | 'shortest'
 
@@ -42,6 +43,16 @@ export interface KifuSummary {
   goteCastle: KifuCastle | null
   senteCastlePly: number | null
   goteCastlePly: number | null
+  /** 攻め方（居飛車の側だけ。自動で決めた目安） */
+  senteAttack: KifuAttack | null
+  goteAttack: KifuAttack | null
+  /** やねうら王で作った棋譜（source = yaneuraou）だけ: 戦法と作り方 */
+  strategy: string | null
+  strategyLabel: string
+  genMethod: string
+  genNodes: number | null
+  genEval: string
+  genSeed: number | null
   tags: string[]
   note: string
   createdAt: string
@@ -69,6 +80,10 @@ export interface KifuListQuery {
   matchup?: KifuMatchup
   castle?: KifuCastle
   castleSide: KifuSide
+  attack?: KifuAttack
+  attackSide: KifuSide
+  /** やねうら王で作った棋譜の戦法（key） */
+  strategy?: string
   minMoves?: number
   maxMoves?: number
   /** レーティング（両者とも） */
@@ -104,6 +119,8 @@ export interface KifuPreview {
     | 'goteCastle'
     | 'senteCastlePly'
     | 'goteCastlePly'
+    | 'senteAttack'
+    | 'goteAttack'
   >
   duplicateId: string | null
 }
@@ -113,7 +130,7 @@ export function kifuQueryString(query: KifuListQuery): string {
   const params = new URLSearchParams()
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === '') continue
-    if (key === 'styleSide' || key === 'castleSide') {
+    if (key === 'styleSide' || key === 'castleSide' || key === 'attackSide') {
       if (value === 'any') continue
     }
     params.set(key, String(value))
@@ -129,6 +146,17 @@ export function getKifuList(query: KifuListQuery) {
 
 export function getKifuCounts() {
   return apiRequest<KifuCounts>('/api/admin/kifu/counts')
+}
+
+export interface KifuStrategyCount {
+  strategy: string
+  strategyLabel: string
+  count: number
+}
+
+/** やねうら王で作った棋譜の戦法ごとの数（一覧の絞り込みの選択肢） */
+export function getKifuStrategies() {
+  return apiRequest<KifuStrategyCount[]>('/api/admin/kifu/strategies')
 }
 
 export function getKifu(id: string) {

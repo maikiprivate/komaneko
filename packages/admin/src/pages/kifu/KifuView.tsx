@@ -11,6 +11,7 @@ import { type KifuDetail, deleteKifu, getKifu } from '../../api/kifu'
 import { ShogiBoardWithStands } from '../../components/shogi/ShogiBoardWithStands'
 import {
   SOURCE_LABELS,
+  attackLabel,
   castleLabel,
   lastMoveOf,
   resultLabel,
@@ -104,7 +105,8 @@ export function KifuView() {
     return <div className="p-8 text-sm text-slate-500">読み込み中…</div>
   }
 
-  const title = `▲${styleLabel(kifu.senteStyle)} vs △${styleLabel(kifu.goteStyle)}`
+  const title =
+    kifu.strategyLabel || `▲${styleLabel(kifu.senteStyle)} vs △${styleLabel(kifu.goteStyle)}`
 
   return (
     <div className="p-8 max-w-7xl mx-auto">
@@ -217,6 +219,7 @@ export function KifuView() {
             </div>
             <InfoRow label="先手">
               {styleLabel(kifu.senteStyle)}・{castleLabel(kifu.senteCastle)}
+              {kifu.senteAttack && `・${attackLabel(kifu.senteAttack)}`}
               {kifu.senteCastlePly !== null && (
                 <button
                   type="button"
@@ -229,6 +232,7 @@ export function KifuView() {
             </InfoRow>
             <InfoRow label="後手">
               {styleLabel(kifu.goteStyle)}・{castleLabel(kifu.goteCastle)}
+              {kifu.goteAttack && `・${attackLabel(kifu.goteAttack)}`}
               {kifu.goteCastlePly !== null && (
                 <button
                   type="button"
@@ -240,9 +244,33 @@ export function KifuView() {
               )}
             </InfoRow>
             <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-              戦型は30手目までに飛車が自陣の２段目のどの筋にいたか、囲いは80手目までにそろった形で決めています
+              戦型は30手目までに飛車が自陣の２段目のどの筋にいたか、囲いは80手目までにそろった形、攻め方は50手目までに右の銀が通ったマス（と４五の歩）で決めています
             </p>
           </div>
+          {kifu.source === 'yaneuraou' && (
+            <div className="bg-amber-50/60 rounded-xl border border-amber-200 px-4 py-3">
+              <div className="text-sm font-medium text-slate-700 mb-1">
+                やねうら王で作った棋譜（戦法を決めて対局）
+              </div>
+              <InfoRow label="戦法">
+                {kifu.strategyLabel || '—'}
+                {kifu.strategy && (
+                  <Link
+                    to={`/kifu?source=yaneuraou&strategy=${encodeURIComponent(kifu.strategy)}`}
+                    className="ml-2 text-xs text-sky-700 hover:underline"
+                  >
+                    同じ戦法の棋譜 →
+                  </Link>
+                )}
+              </InfoRow>
+              <InfoRow label="作り方">{kifu.genMethod || '—'}</InfoRow>
+              <InfoRow label="1手の読み">
+                {kifu.genNodes !== null ? `${kifu.genNodes.toLocaleString()} 局面` : '—'}
+              </InfoRow>
+              <InfoRow label="エンジン">{kifu.genEval || '—'}</InfoRow>
+              <InfoRow label="種">{kifu.genSeed ?? '—'}</InfoRow>
+            </div>
+          )}
           <div className="bg-white rounded-xl border border-slate-200 px-4 py-3">
             <div className="text-sm font-medium text-slate-700 mb-1">対局</div>
             <InfoRow label="先手">

@@ -6,6 +6,8 @@
  *   （先手は５八＝中飛車、６八＝四間飛車、７八＝三間飛車、８八＝向かい飛車、９八＝その他の振り飛車、１〜４筋＝居飛車。
  *   後手は盤を回して同じ）。途中で通っただけの筋（１八を通って６八へ など）は数えない
  * - 囲い: 80手目までに、決めたマスに決めた駒がそろった形のうち、いちばん進んだもの（と、初めてそうなった手数）
+ * - 攻め方（居飛車の側だけ）: はじめに３九（後手は７一）にいた銀が、50手目までにどのマスを通ったか（棒銀・斜め棒銀・早繰り銀・腰掛け銀）。
+ *   銀ではない「４五歩早仕掛け」は、相手が振り飛車で、50手目までに４五に歩を進めたとき（右の銀が上の形でないとき）
  *
  * 平手のはじめの局面からの棋譜だけを見る（駒落ちなどは決めない）。
  */
@@ -32,6 +34,13 @@ export const CASTLES = [
   'anaguma',
 ] as const
 export type KifuCastle = (typeof CASTLES)[number]
+
+/** 攻め方（居飛車の側の、右の銀の使い方など） */
+export const ATTACKS = ['bougin', 'naname_bougin', 'hayakuri', 'hayashikake', 'koshikake'] as const
+export type KifuAttack = (typeof ATTACKS)[number]
+
+/** 攻め方を見る手数 */
+export const ATTACK_SCAN_PLY = 50
 
 /** 戦型を決める手数（この手数までに飛車が振られなければ居飛車） */
 export const STYLE_DECIDE_PLY = 30
@@ -263,6 +272,8 @@ export interface KifuClassification {
   goteCastle: KifuCastle | null
   senteCastlePly: number | null
   goteCastlePly: number | null
+  senteAttack: KifuAttack | null
+  goteAttack: KifuAttack | null
 }
 
 const EMPTY: KifuClassification = {
@@ -273,6 +284,8 @@ const EMPTY: KifuClassification = {
   goteCastle: null,
   senteCastlePly: null,
   goteCastlePly: null,
+  senteAttack: null,
+  goteAttack: null,
 }
 
 const sameSquare = (a: Square | null, b: Square | null) =>
@@ -302,6 +315,14 @@ export function classifyKifu(startSfen: string, moves: readonly string[]): KifuC
   // 自陣の２段目で、飛車が最後にいた筋（はじめは２筋）
   const backFile: Record<Side, number> = { sente: 2, gote: 2 }
   const castle: Record<Side, { key: KifuCastle; ply: number } | null> = { sente: null, gote: null }
+  // はじめに３九（後手は７一）にいた銀と、それが通ったマス（その側から見た筋・段）
+  const silver: Record<Side, Square | null> = {
+    sente: squareFor('sente', 3, 9),
+    gote: squareFor('gote', 3, 9),
+  }
+  const silverPath: Record<Side, { file: number; rank: number }[]> = { sente: [], gote: [] }
+  // ４五に歩を進めたか（その側から見て）
+  const pawn45: Record<Side, boolean> = { sente: false, gote: false }
 
   const lookCastles = (ply: number) => {
     for (const side of ['sente', 'gote'] as const) {
@@ -322,6 +343,17 @@ export function classifyKifu(startSfen: string, moves: readonly string[]): KifuC
     const side: Side = move.color === Color.BLACK ? 'sente' : 'gote'
     const other: Side = side === 'sente' ? 'gote' : 'sente'
     trackRook(rook, side, other, move)
+    if (played <= ATTACK_SCAN_PLY) {
+      if (sameSquare(silver[other], move.to)) silver[other] = null
+      if (move.from instanceof Square && sameSquare(silver[side], move.from)) {
+        silver[side] = move.to
+        if (move.pieceType === PieceType.SILVER && !move.promote) {
+          silverPath[side].push(viewOf(side, move.to))
+        } else silver[side] = null
+      }
+      const p45 = position.board.at(squareFor(side, 4, 5))
+      if (p45 && p45.color === colorOf(side) && p45.type === PieceType.PAWN) pawn45[side] = true
+    }
     if (played <= STYLE_DECIDE_PLY) {
       const at = rook[side]
       if (at && position.board.at(at)?.type === PieceType.ROOK) {
@@ -339,6 +371,10 @@ export function classifyKifu(startSfen: string, moves: readonly string[]): KifuC
   }
   const senteStyle = decided('sente')
   const goteStyle = decided('gote')
+  const attack = (side: Side, own: KifuStyle | null, opp: KifuStyle | null) =>
+    own === 'ibisha'
+      ? attackOf(silverPath[side], pawn45[side], opp !== null && opp !== 'ibisha')
+      : null
   return {
     senteStyle,
     goteStyle,
@@ -347,7 +383,36 @@ export function classifyKifu(startSfen: string, moves: readonly string[]): KifuC
     goteCastle: castle.gote?.key ?? null,
     senteCastlePly: castle.sente?.ply ?? null,
     goteCastlePly: castle.gote?.ply ?? null,
+    senteAttack: attack('sente', senteStyle, goteStyle),
+    goteAttack: attack('gote', goteStyle, senteStyle),
   }
+}
+
+/**
+ * 右の銀が通ったマス（その側から見た筋・段、通った順）から、攻め方を決める
+ * - 棒銀: ２筋の６段目より前（２六・２五・２四）か、１五・１四へ出た
+ * - 斜め棒銀: ５七を通って４六へ出た
+ * - 早繰り銀: ３七を通って４六へ出た
+ * - ４五歩早仕掛け: 相手が振り飛車で、４五に歩を進めた（上の3つでないとき。舟囲い急戦では左の銀が５七へ出る）
+ * - 腰掛け銀: ５六へ出た（上のどれでもないとき）
+ */
+export function attackOf(
+  path: readonly { file: number; rank: number }[],
+  pawn45: boolean,
+  vsFuri: boolean,
+): KifuAttack | null {
+  const at = (file: number, rank: number) =>
+    path.findIndex((p) => p.file === file && p.rank === rank)
+  const after = (first: number, file: number, rank: number) =>
+    first >= 0 && path.some((p, i) => i > first && p.file === file && p.rank === rank)
+  if (path.some((p) => (p.file === 2 && p.rank <= 6) || (p.file === 1 && p.rank <= 5))) {
+    return 'bougin'
+  }
+  if (after(at(5, 7), 4, 6)) return 'naname_bougin'
+  if (after(at(3, 7), 4, 6)) return 'hayakuri'
+  if (vsFuri && pawn45) return 'hayashikake'
+  if (at(5, 6) >= 0) return 'koshikake'
+  return null
 }
 
 function trackRook(rook: Record<Side, Square | null>, side: Side, other: Side, move: Move) {

@@ -1,0 +1,144 @@
+{
+  "strategy": "ibisha-hayashikake-vs-shiken",
+  "strategyLabel": "居飛車の４五歩早仕掛け（舟囲い）vs 四間飛車（美濃）",
+  "seed": 9,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の6手を決め、50手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 108,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 30.6,
+  "deviations": [
+    {
+      "ply": 26,
+      "side": "gote",
+      "move": "9d9e",
+      "diff": 168
+    },
+    {
+      "ply": 28,
+      "side": "gote",
+      "move": "4d4e",
+      "diff": 260
+    },
+    {
+      "ply": 30,
+      "side": "gote",
+      "move": "3b3c",
+      "diff": 2496
+    },
+    {
+      "ply": 32,
+      "side": "gote",
+      "move": "4b4e",
+      "diff": 516
+    },
+    {
+      "ply": 34,
+      "side": "gote",
+      "move": "P*4g",
+      "diff": 446
+    },
+    {
+      "ply": 36,
+      "side": "gote",
+      "move": "B*3g",
+      "diff": 702
+    },
+    {
+      "ply": 38,
+      "side": "gote",
+      "move": "3g6d+",
+      "diff": 940
+    },
+    {
+      "ply": 40,
+      "side": "gote",
+      "move": "4e4g+",
+      "diff": 734
+    },
+    {
+      "ply": 42,
+      "side": "gote",
+      "move": "S*3h",
+      "diff": 872
+    },
+    {
+      "ply": 44,
+      "side": "gote",
+      "move": "3c4b",
+      "diff": 816
+    },
+    {
+      "ply": 46,
+      "side": "gote",
+      "move": "3h4g+",
+      "diff": 317
+    },
+    {
+      "ply": 48,
+      "side": "gote",
+      "move": "4g3h",
+      "diff": 382
+    },
+    {
+      "ply": 50,
+      "side": "gote",
+      "move": "6d1i",
+      "diff": 297
+    }
+  ],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 12
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 60,
+      "castleAchieved": 21,
+      "castleBroken": 41,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 40,
+      "castleAchieved": 24,
+      "castleBroken": 70,
+      "castlesSeen": [
+        "hon_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "hon_mino",
+    "senteCastlePly": 21,
+    "goteCastlePly": 24,
+    "senteAttack": "hayashikake",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5g5f 2b3c 5i6h 3a3b 3g3f 9c9d 2f2e 5a6b 2i3g 4a5b 4i5h 6b7b 4g4f 5c5d 6h7h 7b8b 7i6h 7a7b 6h5g 9d9e 4f4e 4d4e 8h3c+ 3b3c 3g4e 4b4e B*3b P*4g 4h4g B*3g 2h2i 3g6d+ 3b2a+ 4e4g+ 5h4g S*3h 2a1a 3c4b 9g9f 3h4g+ 5g6f 4g3h 2i2f 6d1i 9f9e 1i3g 2f1f L*1e P*4c 4b4c P*4d 4c3b 1a2b 1e1f N*9d 9a9d 9e9d R*4h R*6h 4h6h+ 6i6h N*8d 9d9c+ 8b7a 6f6e N*9f 2b3b 8a9c 4d4c+ 3g5i 7h7g R*7i L*7h 7i6i+ S*5g G*5h R*9a 7b8a 9a9c+ 6i6h 7g8f 6h7h N*7g 9f8h+ 4c5b 7h8g 8f9e 6a5b G*9b 8a9b 9c9b L*9c 9b9c G*8b 9c9a G*8a 9a8b 8a8b G*8f P*9d 9e8e 8d9f",
+  "openingScore": -457
+}

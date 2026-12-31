@@ -3,6 +3,7 @@
  */
 
 import type {
+  KifuAttack,
   KifuCastle,
   KifuListQuery,
   KifuMatchup,
@@ -45,6 +46,14 @@ export const CASTLE_LABELS: Record<KifuCastle, string> = {
   anaguma: '穴熊',
 }
 
+export const ATTACK_LABELS: Record<KifuAttack, string> = {
+  bougin: '棒銀',
+  naname_bougin: '斜め棒銀',
+  hayakuri: '早繰り銀',
+  hayashikake: '４五歩早仕掛け',
+  koshikake: '腰掛け銀',
+}
+
 export const RESULT_LABELS: Record<KifuResult, string> = {
   sente: '先手勝ち',
   gote: '後手勝ち',
@@ -67,6 +76,7 @@ export const END_REASON_LABELS: Record<string, string> = {
 export const SOURCE_LABELS: Record<KifuSource, string> = {
   floodgate: 'Floodgate',
   manual: '手で入力',
+  yaneuraou: 'やねうら王（自作）',
 }
 
 export const SIDE_LABELS: Record<KifuSide, string> = {
@@ -97,6 +107,10 @@ function intOf(value: string | null, min: number): number | undefined {
 const dateOf = (value: string | null) =>
   value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined
 
+/** 戦法の key（英小文字・数字・ハイフン）。それ以外は無視する */
+const strategyOf = (value: string | null) =>
+  value && /^[a-z0-9-]{1,60}$/.test(value) ? value : undefined
+
 /** URL のクエリから一覧の条件を読む（知らない値は無視する） */
 export function parseKifuQuery(params: URLSearchParams): KifuListQuery {
   const q = params.get('q')?.trim() || undefined
@@ -109,6 +123,9 @@ export function parseKifuQuery(params: URLSearchParams): KifuListQuery {
     matchup: pick(MATCHUP_LABELS, params.get('matchup')),
     castle: pick(CASTLE_LABELS, params.get('castle')),
     castleSide: pick(SIDE_LABELS, params.get('castleSide')) ?? 'any',
+    attack: pick(ATTACK_LABELS, params.get('attack')),
+    attackSide: pick(SIDE_LABELS, params.get('attackSide')) ?? 'any',
+    strategy: strategyOf(params.get('strategy')),
     minMoves: intOf(params.get('minMoves'), 0),
     maxMoves: intOf(params.get('maxMoves'), 0),
     minRate: intOf(params.get('minRate'), -10000),
@@ -128,6 +145,8 @@ export function hasKifuFilter(query: KifuListQuery): boolean {
       query.style ||
       query.matchup ||
       query.castle ||
+      query.attack ||
+      query.strategy ||
       query.minMoves !== undefined ||
       query.maxMoves !== undefined ||
       query.minRate !== undefined ||
@@ -142,6 +161,7 @@ export function hasKifuFilter(query: KifuListQuery): boolean {
 /** 戦型の表示（決まっていなければ「—」） */
 export const styleLabel = (s: KifuStyle | null) => (s ? STYLE_LABELS[s] : '—')
 export const castleLabel = (c: KifuCastle | null) => (c ? CASTLE_LABELS[c] : '—')
+export const attackLabel = (a: KifuAttack | null) => (a ? ATTACK_LABELS[a] : '—')
 
 /** 結果の表示（先手勝ち・投了 など） */
 export function resultLabel(k: Pick<KifuSummary, 'result' | 'endReason'>): string {

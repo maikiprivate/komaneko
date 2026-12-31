@@ -1,0 +1,65 @@
+{
+  "strategy": "yagura",
+  "strategyLabel": "相矢倉（金矢倉）",
+  "seed": 3,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 121,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 22,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 16
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 81,
+      "castleAchieved": 31,
+      "castleBroken": 57,
+      "castlesSeen": [
+        "yagura"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 87,
+      "castleAchieved": 32,
+      "castleBroken": 42,
+      "castlesSeen": [
+        "yagura"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": "yagura",
+    "goteCastle": "yagura",
+    "senteCastlePly": 31,
+    "goteCastlePly": 32,
+    "senteAttack": "hayakuri",
+    "goteAttack": "bougin"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 7i6h 3c3d 6g6f 7a6b 5g5f 4a3b 4i5h 5a4a 6i7h 3a4b 3i4h 6a5b 3g3f 7c7d 6h7g 5c5d 5h6g 4c4d 5i6i 4b3c 4h3g 2b3a 8h7i 5b4c 7i6h 3a6d 6i7i 4a3a 7i8h 3a2b 1g1f 8d8e 2g2f 6b7c 3g4f 9c9d 2i3g 7c8d 3g2e 3c2d 5f5e 5d5e 6f6e 6d4b 3f3e 3d3e 4f3e 2d3e 6h3e P*3d 3e5g 7d7e 1f1e 7e7f 6g7f P*7e 7f6f 8e8f 7g8f 4b2d P*3e 6c6d 6e6d P*6e 6f6g S*5f 6g5f 5e5f 5g4f G*4e S*4a 4e4f 4a3b 2b3b 4g4f S*6i 6d6c+ 6i7h 2h7h G*4b S*7a 8b9b G*8c 5f5g+ 8c9b 5g6g 7h1h 9a9b R*6a G*3a P*5c 7e7f P*7h 9d9e 5c5b+ B*6f 8h7i 6f5g+ P*6h 3b2b 5b4b 4c4b G*5c 4b3b S*4c P*5h G*6i 6e6f 6a6b+ 5g4f 7i8h 7f7g+ 7h7g 9e9f 9g9f 5h5i+ 4c3b+ 3a3b 5c4c",
+  "openingScore": 54
+}

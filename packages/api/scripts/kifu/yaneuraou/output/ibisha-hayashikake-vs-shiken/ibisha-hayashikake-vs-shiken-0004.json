@@ -1,0 +1,66 @@
+{
+  "strategy": "ibisha-hayashikake-vs-shiken",
+  "strategyLabel": "居飛車の４五歩早仕掛け（舟囲い）vs 四間飛車（美濃）",
+  "seed": 4,
+  "branch": {
+    "sente": 1,
+    "gote": 2
+  },
+  "genMethod": "最初の6手を決め、50手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 102,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 26.4,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 52,
+      "castleAchieved": 19,
+      "castleBroken": 49,
+      "castlesSeen": [
+        "fune"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 6,
+      "rookBroken": 65,
+      "castleAchieved": 26,
+      "castleBroken": 93,
+      "castlesSeen": [
+        "hon_mino",
+        "kata_mino"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "shiken",
+    "matchup": "taikou",
+    "senteCastle": "fune",
+    "goteCastle": "hon_mino",
+    "senteCastlePly": 19,
+    "goteCastlePly": 26,
+    "senteAttack": "hayashikake",
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 4c4d 3i4h 8b4b 5g5f 5a6b 2f2e 2b3c 3g3f 4a5b 4i5h 3a3b 2i3g 9c9d 5i6h 6c6d 6h7h 6b7b 7i6h 7b8b 4g4f 1c1d 6h5g 7a7b 4f4e 4d4e 5f5e 5c5d 5e5d 3d3e 8h3c+ 3b3c 2e2d 2c2d 2h2f 4e4f P*4e B*3h 3f3e P*3f 2f3f 3h2g+ 3f4f P*3f P*2h 2g2f 5h4g 2f3e 4g3f 3e4f 3f4f R*2i P*3d 3c3d B*3a P*3f 4f3f P*5f 5g5f 2i2h+ P*3h 3d4c 3a4b+ 5b4b B*3a B*3c 5d5c+ 4b4a 5c4c 3c9i+ 3a5c+ 2h1i S*5i L*8d 5c4d P*5e 5f4g 8d8g+ 7h8g 9i8i 8g7g L*6e L*7h N*5f 4g5f 5e5f N*5c 1i5i 4h5i 5f5g+ 5c6a+ 8i9i P*8h 6e6g+ 7g8g 7b6a 4c5b 4a5b R*3b S*8e",
+  "openingScore": -103
+}

@@ -1,0 +1,66 @@
+{
+  "strategy": "shiken-vs-ibisha",
+  "strategyLabel": "四間飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 4,
+  "branch": {
+    "sente": 2,
+    "gote": 2
+  },
+  "genMethod": "最初の5手を決め、40手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 201,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 47.4,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 12
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 5,
+      "rookBroken": 61,
+      "castleAchieved": 19,
+      "castleBroken": 33,
+      "castlesSeen": [
+        "kata_mino",
+        "hon_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 170,
+      "castleAchieved": 16,
+      "castleBroken": 30,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "shiken",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "hon_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 21,
+    "goteCastlePly": 16,
+    "senteAttack": null,
+    "goteAttack": "hayashikake"
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 2h6h 6a5b 7i7h 8d8e 8h7g 5a4b 5i4h 1c1d 1g1f 5c5d 4h3h 4b3b 3h2h 7a6b 3i3h 7c7d 6i5h 9c9d 9g9f 6c6d 5g5f 2c2d 3g3f 8a7c 6h6i 4a4b 4g4f 2b4d 3h4g 2a3c 4f4e 4d5c 4g4f 3b2a 4i3h 4b3b 5f5e 6b6c 5h4g 5d5e 4f5e P*5d 5e4f 3a2b 7h6g 6d6e 6f6e 7c6e 7g6f 2b2c 6g5f P*6d 8i7g 6e7g 6f7g 5b4b 6i5i 5c6b P*5e 6b8d P*6e 5d5e 5f5e 6d6e 4e4d 6c5b 2i3g 6e6f 7g6f 8d6f 5e6f 4c4d B*7a P*5h 5i5h 8b8c 7a4d+ B*4i 5h5i 4i6g+ 6f5e 6g6h 5i3i 5b4c 4d6b N*5d 4f5g P*4f 4g4h 6h5g 4h5g P*5f 5g5f S*4g 5f5g 4g3f P*4d 3f3g 3h3g N*4e 4d4c+ 4b4c N*4d 4e3g+ 3i3g 4c4d 6b4d N*4e 5e5d 4e3g+ 2h3g R*4i S*4a 3b3a S*3h 4i5i+ N*4i 3a4a B*7g S*4h 3g4f 4h5g 4i5g 5i4h N*4g 4a3b 3h3g G*3f 3g3f G*6g G*5f 6g7g S*3g 4h6h N*4e B*8i 4d5e 8i5f+ 5e5f G*6f 5f6f 6h6f G*5f 6f6g G*6f 6g6h P*4d 3c4e 5g4e N*6b 5d5c+ B*6d P*5e 6d5c P*3c 3b4b B*4c 4b4c 4d4c+ 6b5d 5e5d 5c6d G*5e 6d5e 4f5e 8c4c B*3b 2c3b 3c3b+ 2a1b S*2c 4c2c 4e3c+ S*6d 5e4e P*4d 4e3d 2c3c 3b3c N*4b 3d4d B*7a N*5c S*3a R*4c P*3b 3c2c 1b2a N*3d 4b3d P*3c N*5b 4d3e 3b3c P*3b 3a3b 2c3b",
+  "openingScore": 96
+}

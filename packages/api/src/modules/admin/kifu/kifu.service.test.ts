@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { AppError } from '../../../shared/errors/AppError.js'
 import { HIRATE_SFEN } from './kifu.classify.js'
 import type { Kifu } from './kifu.db.js'
-import { parseFloodgateCsa } from './kifu.parse.js'
+import { parseFloodgateCsa, parseKifuText } from './kifu.parse.js'
 import type { CreateKifuData, KifuRepository } from './kifu.repository.js'
 import { listKifuQuerySchema } from './kifu.schema.js'
 import { KifuService, manualSourceRef, toKifuData } from './kifu.service.js'
@@ -65,6 +65,9 @@ function fakeRepository(): KifuRepository & { rows: Kifu[] } {
     },
     async counts() {
       return { total: rows.length, bySource: {} }
+    },
+    async strategies() {
+      return []
     },
   }
 }
@@ -159,6 +162,34 @@ PI
       goteRate: null,
       senteName: 'a',
       tags: [],
+      strategy: null,
+      genNodes: null,
+    })
+  })
+
+  it('やねうら王で作った棋譜は、戦法と作り方を入れる', () => {
+    const parsed = parseKifuText(KIF)
+    if (parsed instanceof Error) throw parsed
+    const data = toKifuData(parsed, {
+      source: 'yaneuraou',
+      sourceRef: 'yaneuraou:shiken-vs-bougin:7',
+      sourceNote: 'やねうら王（自作）',
+      generation: {
+        strategy: 'shiken-vs-bougin',
+        strategyLabel: '四間飛車（美濃）vs 棒銀',
+        genMethod: '最初の5手を決め、30手目まで戦法の手にしぼる',
+        genNodes: 300000,
+        genEval: 'やねうら王 532a60f / 水匠5',
+        genSeed: 7,
+      },
+    })
+    expect(data).toMatchObject({
+      source: 'yaneuraou',
+      strategy: 'shiken-vs-bougin',
+      strategyLabel: '四間飛車（美濃）vs 棒銀',
+      genNodes: 300000,
+      genSeed: 7,
+      senteAttack: null,
     })
   })
 })
@@ -178,5 +209,18 @@ describe('listKifuQuerySchema', () => {
     })
     expect(listKifuQuerySchema.safeParse({ style: 'yagura' }).success).toBe(false)
     expect(listKifuQuerySchema.safeParse({ from: '2025/01/01' }).success).toBe(false)
+    expect(
+      listKifuQuerySchema.parse({
+        source: 'yaneuraou',
+        strategy: 'shiken-vs-bougin',
+        attack: 'bougin',
+      }),
+    ).toMatchObject({
+      source: 'yaneuraou',
+      strategy: 'shiken-vs-bougin',
+      attack: 'bougin',
+      attackSide: 'any',
+    })
+    expect(listKifuQuerySchema.safeParse({ strategy: 'DROP TABLE' }).success).toBe(false)
   })
 })

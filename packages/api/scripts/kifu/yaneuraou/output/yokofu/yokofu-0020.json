@@ -1,0 +1,61 @@
+{
+  "strategy": "yokofu",
+  "strategyLabel": "横歩取り（△８四飛）",
+  "seed": 20,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の17手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 137,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 22.6,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 99,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 54,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d 2b3c 3d3f 8f8d 5i5h 5a5b 3f2f 3a2b 3g3f 7a6b 3i3h 2b2c P*8g 8d7d 8h7g 7d7f 7i6h 7f7e 2i3g 6a5a 5h6i 7e7d 6i7i P*2b 4i4h 7d8d 4g4f 7c7d 2f2i 8a7c 3h4g 9c9d 5g5f 7d7e 7g3c+ 2a3c P*7d 8d7d B*8b 7d2d P*2e 3c2e 3g2e 2c1d 8b9a+ 1d2e L*2h P*8h 7h8h N*7f 2h2e 2d8d S*7g B*1e 4h5h 7f8h+ 7i8h 7c6e P*7c 6e7g+ 6h7g S*7f 7g7f 7e7f 7c7b+ S*7g 8i7g 8d7d 7b6b 5a6b S*6f 7f7g+ 6f7g N*6e S*6f 6e7g+ 6f7g P*7f 7g7f 7d7f P*7g 7f7e S*6f S*6i 2i6i 7e2e S*1f 2e2h+ 1f1e L*8d N*7i 1c1d P*2i 2h1i N*7d 6b6a N*5e 1d1e 9a7c P*8f 7c8d L*8a L*8b S*9e 8d9e 9d9e 5e6c+ 5b4a 8b8a+ 8f8g+ 8h8g P*8f 8g8f S*8c B*6d 8c7d 6c5c 6a5a S*5b 4a3a N*2d N*9d 8f8g",
+  "openingScore": 145
+}

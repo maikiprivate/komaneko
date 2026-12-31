@@ -45,6 +45,7 @@ describe('adminKifuRouter', () => {
   const routes: [string, string, unknown?][] = [
     ['GET', '/api/admin/kifu'],
     ['GET', '/api/admin/kifu/counts'],
+    ['GET', '/api/admin/kifu/strategies'],
     ['GET', '/api/admin/kifu/k1'],
     ['POST', '/api/admin/kifu/preview', { text: 'position startpos moves 7g7f' }],
     ['POST', '/api/admin/kifu', { text: 'position startpos moves 7g7f', sourceNote: 'x' }],

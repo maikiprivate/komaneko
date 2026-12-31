@@ -63,4 +63,24 @@ describe('buildKifuWhere', () => {
       ],
     })
   })
+
+  it('攻め方（どちらかの側・先手・後手）と、やねうら王の戦法で絞る', () => {
+    expect(where({ attack: 'bougin' })).toEqual({
+      AND: [{ OR: [{ senteAttack: 'bougin' }, { goteAttack: 'bougin' }] }],
+    })
+    expect(
+      where({
+        source: 'yaneuraou',
+        strategy: 'shiken-vs-bougin',
+        attack: 'naname_bougin',
+        attackSide: 'sente',
+      }),
+    ).toEqual({
+      AND: [
+        { source: 'yaneuraou' },
+        { senteAttack: 'naname_bougin' },
+        { strategy: 'shiken-vs-bougin' },
+      ],
+    })
+  })
 })

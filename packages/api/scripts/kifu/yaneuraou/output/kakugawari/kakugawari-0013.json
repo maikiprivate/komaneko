@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 13,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 125,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 21.6,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 56,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 97,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 6c6d 2f2e 3a2b 3g3f 7a6b 5i6h 2b3c 3i4h 6b6c 2i3g 5a4b 4g4f 6c5d 4h4g 7c7d 6h7i 8a7c 4g5f 4b3a 4i5h 6a6b 3g4e 3c4b B*6f B*2b 2e2d 2c2d 2h2d 2b6f 6g6f P*2c 2d3d 8b8a P*2d B*2e 3d3e 2c2d 7f7e 7d7e P*7d P*3d 7d7c+ 6b7c 3e2e 2d2e 5f6g R*3i 7i8h 3i1i+ B*6b 7c7b 6b5c+ 4b5c 4e5c+ L*7f 7g7f 7e7f P*2c 8e8f 8g8f B*6i P*7i 7b6c S*2b 3b2b 2c2b+ 3a2b L*2d S*2c 2d2c+ 2b2c N*1e 2c2d 5c6c 1i1g B*4b S*3c 4b6d+ 5d6c 6d6c N*7e G*8g 8a7a S*7b 7a7b 6c7b P*8e P*1f 7e8g+ 7h8g 8e8f 8g8f L*8d G*8g G*7e R*2c 2d1d 2c3c+ 6i8g+ 8f8g S*7g 8i7g 8d8g+ 8h8g G*8f 8g7h 8f7g 7h6i P*6h 6i5i 6h6i+ 5i4i N*3g 4i4h",
+  "openingScore": 254
+}

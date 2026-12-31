@@ -1,0 +1,105 @@
+{
+  "strategy": "yokofu",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 44.7
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.5
+    },
+    "4": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.4
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.8
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.6
+    },
+    "7": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.9
+    },
+    "8": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.4
+    },
+    "9": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.4
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.9
+    },
+    "11": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.1
+    },
+    "12": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 17.6
+    },
+    "13": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.6
+    },
+    "14": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.6
+    },
+    "15": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.7
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.8
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.3
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 14.1
+    },
+    "19": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 14.3
+    },
+    "20": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.6
+    }
+  }
+}

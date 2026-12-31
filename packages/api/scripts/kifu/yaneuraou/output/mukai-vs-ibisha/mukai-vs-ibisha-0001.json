@@ -1,0 +1,66 @@
+{
+  "strategy": "mukai-vs-ibisha",
+  "strategyLabel": "向かい飛車（美濃）vs 居飛車（舟囲い）",
+  "seed": 1,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の7手を決め、40手目まで戦法の手にしぼる（しぼると先手40点・後手150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 110,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 19.5,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 12,
+    "gote": 11
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 7,
+      "rookBroken": 31,
+      "castleAchieved": 23,
+      "castleBroken": 47,
+      "castlesSeen": [
+        "hon_mino",
+        "taka_mino"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 90,
+      "castleAchieved": 18,
+      "castleBroken": 28,
+      "castlesSeen": [
+        "fune"
+      ]
+    }
+  },
+  "classification": {
+    "senteStyle": "mukai",
+    "goteStyle": "ibisha",
+    "matchup": "taikou",
+    "senteCastle": "taka_mino",
+    "goteCastle": "fune",
+    "senteCastlePly": 29,
+    "goteCastlePly": 18,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 6g6f 8c8d 8h7g 7a6b 2h8h 1c1d 7i6h 6a5b 1g1f 7c7d 6i5h 6c6d 5i4h 5a4b 6h6g 4b3b 4h3h 9c9d 3h2h 5c5d 3i3h 6b6c 5g5f 8a7c 4g4f 5b4b 5h4g 6c5b 8h6h 8b8c 2g2f 2b4d 3g3f 8d8e 2i3g 4d2f 6f6e 3a2b 6e6d 8e8f 7g8f 1d1e 1f1e P*1f 3h2g 2f4d 5f5e 1a1e P*1h 4d5e 6g5f 5e9i+ 6d6c+ P*6g 8f4b+ 4a4b 6c5b 6g6h+ 5b4b 3b4b 3g4e 2c2d S*1b 9i4d P*5c 4b3b 5c5b+ 2b2c 5b4b 3b4b 1b2c+ L*2e S*5c 4d5c 4e5c+ 4b5c B*7a P*6b P*2f 6h5h G*6a R*6h 7a6b+ 6h6b+ 6a6b 5c6b 4i5h 8c8g+ R*3b N*5b P*6c 6b5c 2f2e 8g8i P*5i B*4d L*6h G*1g 1h1g 1f1g+ 1i1g 1e1g+ 2h3i N*6f 2g3h P*6g 5f6g 6f5h+",
+  "openingScore": 21
+}

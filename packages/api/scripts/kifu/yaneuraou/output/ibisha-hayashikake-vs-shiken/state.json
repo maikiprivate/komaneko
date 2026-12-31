@@ -1,0 +1,112 @@
+{
+  "strategy": "ibisha-hayashikake-vs-shiken",
+  "attempts": {
+    "1": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 36.8
+    },
+    "2": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.8
+    },
+    "3": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 35.2
+    },
+    "4": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.4
+    },
+    "5": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 47.7
+    },
+    "6": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.6
+    },
+    "7": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.4
+    },
+    "8": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 39.7
+    },
+    "9": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.6
+    },
+    "10": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.1
+    },
+    "11": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.3
+    },
+    "12": {
+      "accepted": false,
+      "problems": [
+        "先手の攻め方がなし"
+      ],
+      "seconds": 68.1
+    },
+    "13": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.8
+    },
+    "14": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.3
+    },
+    "15": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.7
+    },
+    "16": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.6
+    },
+    "17": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.8
+    },
+    "18": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.9
+    },
+    "19": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 50.3
+    },
+    "20": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.3
+    },
+    "21": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.4
+    }
+  }
+}

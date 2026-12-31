@@ -53,6 +53,11 @@ export async function adminKifuRouter(app: FastifyInstance) {
     return reply.send({ data: await service.counts(), meta: getMeta() })
   })
 
+  /** GET /strategies - やねうら王で作った棋譜の戦法ごとの数 */
+  app.get('/strategies', async (_request, reply) => {
+    return reply.send({ data: await service.strategies(), meta: getMeta() })
+  })
+
   /** POST /preview - 棋譜を読むだけ（保存しない） */
   app.post('/preview', async (request, reply) => {
     const input = parseOrThrow(previewKifuSchema, request.body)
