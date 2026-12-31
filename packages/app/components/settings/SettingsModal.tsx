@@ -23,6 +23,7 @@ import { useAuth } from '@/lib/auth/AuthContext'
 import { GENERAL_FEEDBACK_TEXT } from '@/lib/feedback/feedback'
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/lib/legal/links'
 import { openLegalPage } from '@/lib/legal/openLegalPage'
+import { getAppVersionLabel } from '@/lib/version/versionUtils'
 import {
   clearDemoToday,
   resetStreakData,
@@ -190,6 +191,15 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
               accessibilityRole="link"
               divider
             />
+            <View
+              style={[styles.listItem, styles.row, styles.listItemDivider]}
+              accessible
+              accessibilityLabel={`バージョン ${getAppVersionLabel()}`}
+              testID="app-version"
+            >
+              <Text style={styles.listItemText}>バージョン</Text>
+              <Text style={styles.versionText}>{getAppVersionLabel()}</Text>
+            </View>
           </Card>
 
           {/* アカウント */}
@@ -359,6 +369,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: palette.ink,
+  },
+  versionText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: palette.inkSub,
   },
   subtleText: {
     fontSize: 14,

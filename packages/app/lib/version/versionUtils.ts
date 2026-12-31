@@ -4,6 +4,9 @@
 
 import { compareVersions, isValidVersion } from '@komaneko/shared'
 import Constants from 'expo-constants'
+import { Platform } from 'react-native'
+
+import { formatAppVersionLabel } from './appVersionLabel'
 
 // 共有パッケージから再エクスポート
 export { compareVersions, isValidVersion }
@@ -13,6 +16,13 @@ export { compareVersions, isValidVersion }
  */
 export function getAppVersion(): string {
   return Constants.expoConfig?.version || '0.0.0'
+}
+
+/**
+ * 設定画面に出すバージョン（「1.0.0（ビルド 1）」）
+ */
+export function getAppVersionLabel(): string {
+  return formatAppVersionLabel(Constants.expoConfig, Platform.OS)
 }
 
 /**
