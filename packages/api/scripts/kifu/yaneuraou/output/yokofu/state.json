@@ -100,6 +100,406 @@
       "accepted": true,
       "problems": [],
       "seconds": 22.6
+    },
+    "21": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.3
+    },
+    "22": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 17.1
+    },
+    "23": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.5
+    },
+    "24": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.1
+    },
+    "25": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.5
+    },
+    "26": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.8
+    },
+    "27": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 14.7
+    },
+    "28": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.3
+    },
+    "29": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.4
+    },
+    "30": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.1
+    },
+    "31": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.7
+    },
+    "32": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.9
+    },
+    "33": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.7
+    },
+    "34": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.9
+    },
+    "35": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 33.9
+    },
+    "36": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.9
+    },
+    "37": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.6
+    },
+    "38": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.5
+    },
+    "39": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.2
+    },
+    "40": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.1
+    },
+    "41": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.2
+    },
+    "42": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.2
+    },
+    "43": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.5
+    },
+    "44": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.1
+    },
+    "45": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.5
+    },
+    "46": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 17.2
+    },
+    "47": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.5
+    },
+    "48": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.2
+    },
+    "49": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 34.3
+    },
+    "50": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.4
+    },
+    "51": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.7
+    },
+    "52": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.4
+    },
+    "53": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.1
+    },
+    "54": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.5
+    },
+    "55": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.1
+    },
+    "56": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26
+    },
+    "57": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.1
+    },
+    "58": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.8
+    },
+    "59": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 37
+    },
+    "60": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22
+    },
+    "61": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 10.4
+    },
+    "62": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 13.8
+    },
+    "63": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.6
+    },
+    "64": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 11.7
+    },
+    "65": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.6
+    },
+    "66": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.2
+    },
+    "67": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.8
+    },
+    "68": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.8
+    },
+    "69": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.9
+    },
+    "70": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.2
+    },
+    "71": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27
+    },
+    "72": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.4
+    },
+    "73": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 17.7
+    },
+    "74": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.2
+    },
+    "75": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 14.4
+    },
+    "76": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.9
+    },
+    "77": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.7
+    },
+    "78": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22
+    },
+    "79": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.1
+    },
+    "80": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.8
+    },
+    "81": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.3
+    },
+    "82": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.2
+    },
+    "83": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 33.2
+    },
+    "84": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.4
+    },
+    "85": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.3
+    },
+    "86": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.6
+    },
+    "87": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.9
+    },
+    "88": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 13.4
+    },
+    "89": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.5
+    },
+    "90": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.8
+    },
+    "91": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.4
+    },
+    "92": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.1
+    },
+    "93": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.7
+    },
+    "94": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 54.3
+    },
+    "95": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.1
+    },
+    "96": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.9
+    },
+    "97": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.3
+    },
+    "98": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.3
+    },
+    "99": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.4
+    },
+    "100": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.2
     }
   }
 }

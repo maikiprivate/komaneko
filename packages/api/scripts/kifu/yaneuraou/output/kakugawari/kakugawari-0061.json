@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 61,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 137,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 31.6,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 49,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 63,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 3a2b 5i6h 2b3c 3i4h 7a6b 4g4f 7c7d 4h4g 8a7c 4g5f 5a4b 3g3f 6c6d 2f2e 6b6c 4i5h 6c5d 2i3g 4b3a 6h7i 6a6b 3g4e 3c4b 2e2d 2c2d B*6f 8e8f 8g8f B*2b 6f2b+ 3a2b 2h2d P*2c 2d3d 4c4d 3d4d 4b4c 4d4c+ 5d4c S*7a R*3i 7i8h 8b7b 7a6b+ 7b6b 4e5c+ 3i1i+ 4f4e 2b1b G*7i 1i4i 5c6b 4i5h R*7a B*4h B*6f 4h5g+ 6f5g 5h5g 7a7c+ 5g5f 4e4d 4c3d B*4c 3b4c 4d4c+ B*5e G*6f 5e6f 6g6f B*4f N*6h P*8g 8h8g 4f6h+ 7i6h 5f5i 9g9f L*6g B*7i 6g6h+ 7g6h 5i5e B*6g G*5f L*5h S*8e 8f8e N*7e 7f7e G*8f 8g8h 5e6f 5h5f S*7f 6g7f 6f7f S*8g 8f8g 7h8g B*6f G*7g P*8f S*7h 8f8g+ 7h8g G*8f 8g7f 8f7f G*8g S*8f R*5b G*2b 8g8f 7f8f 8h7h G*4a 5b5c+ 6f7g+ 6h7g G*7f 7g7f 8f7f S*6g S*8g 7h6h",
+  "openingScore": 236
+}

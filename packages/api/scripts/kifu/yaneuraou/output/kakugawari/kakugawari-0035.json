@@ -1,0 +1,63 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 35,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 128,
+  "result": "gote",
+  "endReason": "resign",
+  "seconds": 25.8,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 72,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": [
+        "yagura"
+      ]
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 97,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": "yagura",
+    "goteCastle": null,
+    "senteCastlePly": 41,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 3a2b 3i4h 7a6b 4g4f 5a4b 5i6h 7c7d 4h4g 6c6d 3g3f 2b3c 4g5f 8a7c 4i5h 4b3a 2i3g 6b6c 6h7i 6c5d 2f2e 6a6b 9g9f 8b8a 9f9e 1c1d 7i8h 7d7e 6g6f 6d6e 5h6g B*6i B*1h 6e6f 7g6f 9c9d 6g6h 6i7h+ 8h7h 8e8f 8g8f P*8e P*6c 8e8f P*8h 6b7b 3f3e 9d9e 3e3d 3c3d 2e2d 2c2d 3g4e G*4b 6f7e 4c4d P*3c 3b4c 2h2d P*2c 2d3d 4c3d P*2d P*6g 5f6g 4d4e 2d2c+ 3a4a 6c6b+ 7b6b P*6c 6b7b S*8c 7b8c 6c6b+ 3d3c 2c3c 2a3c P*2d P*7g 8i7g R*3i 6g6f 8a8b G*7b 8b7b 6b7b S*8i 7h6g N*5e 6f5e 5d5e B*2c 4a5b R*6b 5b4c 1h2g S*7i P*6i 3i3g+ N*3e 3g3e 7b7c 3e4f 7g8e P*6f 6g7g N*9d 2g4e 4f4e N*3e 4e3e 2c8i+ 4b5b S*3d 4c5d 6b6a+ N*6e",
+  "openingScore": 18
+}

@@ -1,0 +1,61 @@
+{
+  "strategy": "kakugawari",
+  "strategyLabel": "角換わり腰掛け銀",
+  "seed": 76,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の11手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 131,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 26.4,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 16,
+    "gote": 15
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 49,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 130,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": "koshikake",
+    "goteAttack": "koshikake"
+  },
+  "problems": [],
+  "usi": "7g7f 8c8d 2g2f 4a3b 6i7h 8d8e 8h7g 3c3d 7i8h 2b7g+ 8h7g 6c6d 2f2e 3a2b 5i6h 2b3c 3g3f 7a6b 3i4h 6b6c 4g4f 5a4b 4h4g 6c5d 2i3g 7c7d 4g5f 8a7c 6h7i 4b3a 4i5h 6a6b 3g4e 3c4b B*6f B*4d 2e2d 2c2d 2h2d P*2b 2d3d 4d6f 6g6f B*2h 7f7e 2h4f+ P*4g 5d4e 3d3b+ 3a3b 4g4f 4e5f 5g5f 8b8d 7e7d 8d7d P*2c 2b2c P*2b R*3i S*6i P*7f 2b2a+ 7f7g+ 2a2b 3b4a 8i7g N*7f N*5i 3i3h+ G*6g S*8h 7h8h 7f8h+ 7i8h P*7f S*7h 8e8f P*7e 7d7e B*9f 4a5a 8g8f 7f7g+ 7h7g N*8d P*7f 8d9f 9g9f 7e7d 2b3b 7d8d N*5e P*8g 8h7h B*5d 3b4b 5a4b N*3e P*3d B*1f 3h2h 1f3d G*4d P*2i 8g8h+ 7g8h 2h3i 3e4c+ 5d4c S*3a 4b5a 5e4c 5a6a 4c5a+ 6a7a 3d5b+ 6b5b 5a5b 3i3h B*6c B*8a 5b6a 7a6a 6c8a+ 8d8a B*1f 6a6b 1f3h 8a3a 3h1f",
+  "openingScore": -2
+}

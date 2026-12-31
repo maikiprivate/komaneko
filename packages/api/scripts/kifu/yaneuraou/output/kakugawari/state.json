@@ -107,6 +107,427 @@
       "accepted": true,
       "problems": [],
       "seconds": 16.5
+    },
+    "22": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.5
+    },
+    "23": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.2
+    },
+    "24": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23
+    },
+    "25": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21
+    },
+    "26": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.1
+    },
+    "27": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.9
+    },
+    "28": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.1
+    },
+    "29": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.8
+    },
+    "30": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.9
+    },
+    "31": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.1
+    },
+    "32": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.3
+    },
+    "33": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.4
+    },
+    "34": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.3
+    },
+    "35": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.8
+    },
+    "36": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.4
+    },
+    "37": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 55.6
+    },
+    "38": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.6
+    },
+    "39": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.6
+    },
+    "40": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 40.3
+    },
+    "41": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.4
+    },
+    "42": {
+      "accepted": false,
+      "problems": [
+        "先手の攻め方がbougin"
+      ],
+      "seconds": 35.8
+    },
+    "43": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.5
+    },
+    "44": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 33.6
+    },
+    "45": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23.2
+    },
+    "46": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.2
+    },
+    "47": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.6
+    },
+    "48": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.2
+    },
+    "49": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.4
+    },
+    "50": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.6
+    },
+    "51": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.4
+    },
+    "52": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21
+    },
+    "53": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.2
+    },
+    "54": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 16.7
+    },
+    "55": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31
+    },
+    "56": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.1
+    },
+    "57": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.9
+    },
+    "58": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.4
+    },
+    "59": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.6
+    },
+    "60": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 33.2
+    },
+    "61": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 31.6
+    },
+    "62": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.9
+    },
+    "63": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 47.7
+    },
+    "64": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32
+    },
+    "65": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 23
+    },
+    "66": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.2
+    },
+    "67": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.2
+    },
+    "68": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 15.4
+    },
+    "69": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.7
+    },
+    "70": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 21.2
+    },
+    "71": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 36.8
+    },
+    "72": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.3
+    },
+    "73": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.4
+    },
+    "74": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.7
+    },
+    "75": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.6
+    },
+    "76": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.4
+    },
+    "77": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 59.5
+    },
+    "78": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.4
+    },
+    "79": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 25.7
+    },
+    "80": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 20.9
+    },
+    "81": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.4
+    },
+    "82": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 24.9
+    },
+    "83": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 28.8
+    },
+    "84": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 18.2
+    },
+    "85": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 26.1
+    },
+    "86": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19
+    },
+    "87": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.7
+    },
+    "88": {
+      "accepted": false,
+      "problems": [
+        "先手の攻め方がhayakuri"
+      ],
+      "seconds": 26.3
+    },
+    "89": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.4
+    },
+    "90": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 27.2
+    },
+    "91": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.4
+    },
+    "92": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 30.5
+    },
+    "93": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.8
+    },
+    "94": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 34.4
+    },
+    "95": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 62.7
+    },
+    "96": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 38.7
+    },
+    "97": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.4
+    },
+    "98": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.1
+    },
+    "99": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 14.5
+    },
+    "100": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 19.8
+    },
+    "101": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 29.6
+    },
+    "102": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 32.1
+    },
+    "103": {
+      "accepted": false,
+      "problems": [
+        "先手の攻め方がbougin"
+      ],
+      "seconds": 17
+    },
+    "104": {
+      "accepted": true,
+      "problems": [],
+      "seconds": 22.8
     }
   }
 }

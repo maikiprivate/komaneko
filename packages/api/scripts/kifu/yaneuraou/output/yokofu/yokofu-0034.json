@@ -1,0 +1,61 @@
+{
+  "strategy": "yokofu",
+  "strategyLabel": "横歩取り（△８四飛）",
+  "seed": 34,
+  "branch": {
+    "sente": 1,
+    "gote": 1
+  },
+  "genMethod": "最初の17手を決め、45手目まで戦法の手にしぼる（しぼると150点より悪くなる手はしぼらない）。60手目までは候補から40点以内を選ぶ。30手目までは飛車を振り直さない",
+  "genEval": "やねうら王 532a60ff / 水匠5（nn.bin 768068f0）",
+  "settings": {
+    "nodes": 300000,
+    "margin": 150,
+    "randomUntil": 60,
+    "window": 40,
+    "maxPly": 256
+  },
+  "engine": {
+    "commit": "532a60ff",
+    "evalSha256": "768068f0d534a0603a5d38bcd143de6bbca820d5f1c95a14d40863e5b7892d76"
+  },
+  "plies": 151,
+  "result": "sente",
+  "endReason": "resign",
+  "seconds": 28.9,
+  "deviations": [],
+  "planMovesPlayed": {
+    "sente": 14,
+    "gote": 13
+  },
+  "shape": {
+    "sente": {
+      "rookAchieved": 1,
+      "rookBroken": 47,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    },
+    "gote": {
+      "rookAchieved": 1,
+      "rookBroken": 46,
+      "castleAchieved": null,
+      "castleBroken": null,
+      "castlesSeen": []
+    }
+  },
+  "classification": {
+    "senteStyle": "ibisha",
+    "goteStyle": "ibisha",
+    "matchup": "aiibisha",
+    "senteCastle": null,
+    "goteCastle": null,
+    "senteCastlePly": null,
+    "goteCastlePly": null,
+    "senteAttack": null,
+    "goteAttack": null
+  },
+  "problems": [],
+  "usi": "7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 6i7h 4a3b 2e2d 2c2d 2h2d 8e8f 8g8f 8b8f 2d3d 2b3c 3d3f 5a5b 3f2f 3a2b 5i5h 8f8d P*8g 2b2c 3i3h 7a6b 3g3f 6a5a 2i3g 8d7d 2f2i 7d7f 8h3c+ 2a3c P*2d 2c1d B*2c 3b4b 2c1d+ 1c1d 2d2c+ B*4d 2c3c 4d3c P*7g 7f3f 2i2c+ 3c1e 2c2g B*5d S*5e 3f3g+ 2g3g 1e3g+ 3h3g 5d2g+ N*4d 5b6a B*8c N*7b R*8b R*7a 5e4f 4c4d 8c5f+ P*3f 3g4h N*5d 5f3d 4b5b 8b8f+ 7c7d 8f8b P*8c 8b9a 5d4f 4g4f 3f3g+ 4h3g 2g3g L*8b 3g3f 5h5i 3f4f 9a9b 8a7c 8b8a+ P*3c 3d3c 7c6e 7i6h S*9a 8a7a 6b7a 9b8c S*4b 3c3d 4b4c 3d2e 9a8b 8c8f 4f1i R*3a P*8h 7h8h L*5e P*4b 5b4b 2e2d 6a5b 3a1a+ P*2c 2d1c 1i3g 5i6i L*4e P*4f 6e5g+ 6h5g 5e5g+ 4f4e 5g4h 4e4d 4c4d P*4c 4b4a L*4b P*8e 8f8e P*8d 8e8f 4a3b N*5f 4d5e P*5d 3b4c P*4d 4c5d 4d4c+ 5b4c 1a5a 4h4i 8h7h 5d4e 6i7i 4c3d N*2i 3g1e 5a5c P*4c 5c5e",
+  "openingScore": 104
+}
