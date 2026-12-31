@@ -1,7 +1,7 @@
 /**
  * ウェルカム画面
  * - 未認証ユーザーに表示される最初の画面
- * - 「ログインせずに始める」（ゲスト）・新規登録・ログインへの導線を提供
+ * - 「新規登録してはじめる」を主に、「ログインせずに始める」（ゲスト）・ログインへの導線を提供
  * - ゲストはここに来ない（ホームへ戻す）
  */
 
@@ -61,13 +61,19 @@ export default function WelcomeScreen() {
     >
       <View style={[styles.buttonContainer, { paddingBottom: insets.bottom + 4 }]}>
         {error && <Text style={styles.error}>{error}</Text>}
+        {/* 新規登録してはじめるのが基本。ログインなしの道も、はっきり見える大きさで残す（Apple 5.1.1(v)） */}
         <PrimaryButton
+          label="新規登録してはじめる"
+          onPress={handleSignup}
+          disabled={isStarting}
+          accessibilityLabel="新規登録してはじめる"
+        />
+        <SecondaryButton
           label={isStarting ? 'じゅんび中...' : 'ログインせずに始める'}
           onPress={handleStart}
           disabled={isStarting}
           accessibilityLabel="ログインせずに始める"
         />
-        <SecondaryButton label="新規登録" onPress={handleSignup} disabled={isStarting} />
         <TextButton
           label="アカウントをお持ちの方は ログイン"
           onPress={handleLogin}

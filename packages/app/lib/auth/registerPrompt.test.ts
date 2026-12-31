@@ -11,6 +11,12 @@ describe('shouldShowRegisterPrompt', () => {
     expect(shouldShowRegisterPrompt(REGISTER_PROMPT_AFTER_LESSONS + 5, false)).toBe(true)
   })
 
+  it('はじめてレッスンを終えたあとに勧める', () => {
+    expect(REGISTER_PROMPT_AFTER_LESSONS).toBe(1)
+    expect(shouldShowRegisterPrompt(0, false)).toBe(false)
+    expect(shouldShowRegisterPrompt(1, false)).toBe(true)
+  })
+
   it('一度出したら、もう出さない', () => {
     expect(shouldShowRegisterPrompt(REGISTER_PROMPT_AFTER_LESSONS, true)).toBe(false)
     expect(shouldShowRegisterPrompt(100, true)).toBe(false)
