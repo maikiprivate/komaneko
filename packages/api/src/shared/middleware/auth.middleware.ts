@@ -19,7 +19,7 @@ export interface AuthenticatedUser {
 export interface AuthMiddlewareRepository {
   findActiveSessionByUserId(userId: string): Promise<Session | null>
   /**
-   * 「最後に使った時刻」を now にする（staleBefore より古いか、まだないときだけ）。
+   * 「最後に使った時刻」を now にし（staleBefore より古いか、まだないときだけ）、使った日（JST）を足す。
    * 省略したリポジトリでは記録しない
    */
   touchLastActive?(userId: string, now: Date, staleBefore: Date): Promise<void>
