@@ -1,0 +1,13 @@
+{
+  "name": "yaneuraou-selfplay",
+  "private": true,
+  "type": "module",
+  "description": "やねうら王どうしで、戦法を決めた棋譜を作る試作（調査用。pnpm のワークスペースには入れない）",
+  "scripts": {
+    "selfplay": "tsx selfplay.ts"
+  },
+  "dependencies": {
+    "tsshogi": "^2.3.4",
+    "tsx": "^4.19.0"
+  }
+}

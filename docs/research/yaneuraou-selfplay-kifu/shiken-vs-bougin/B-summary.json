@@ -1,0 +1,281 @@
+{
+  "matchup": "shiken-vs-bougin",
+  "method": "B",
+  "nodes": 300000,
+  "diverge": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    6,
+    2,
+    2,
+    3
+  ],
+  "games": [
+    {
+      "file": "shiken-vs-bougin/B-01.kif",
+      "matchup": "shiken-vs-bougin",
+      "method": "B",
+      "seed": 1000,
+      "plies": 107,
+      "result": "先手の勝ち（投了）",
+      "seconds": 23.4,
+      "planMovesPlayed": {
+        "sente": 11,
+        "gote": 11
+      },
+      "deviations": [
+        {
+          "ply": 22,
+          "side": "gote",
+          "free": "3a4b",
+          "diff": 235
+        }
+      ],
+      "openingEndPly": 25,
+      "shape": {
+        "sente": {
+          "rookAchieved": 11,
+          "rookBroken": 45,
+          "castleAchieved": 21,
+          "castleBroken": 37,
+          "lastCastle": "gin_kanmuri",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 97,
+          "castleAchieved": 14,
+          "castleBroken": 32,
+          "lastCastle": "fune",
+          "bouginAchieved": 24
+        }
+      },
+      "classification": {
+        "senteStyle": "shiken",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "gin_kanmuri",
+        "goteCastle": "fune",
+        "senteCastlePly": 41,
+        "goteCastlePly": 14
+      },
+      "usi": "7g7f 8c8d 7i7h 5a4b 8h7g 3c3d 1g1f 1c1d 6g6f 6a5b 2h6h 5c5d 6i5h 4b3b 5i4h 8d8e 4h3h 7a7b 3h2h 7b8c 3i3h 3a4b 5g5f 8c8d 4g4f 7c7d 5h4g 4b5c 6f6e 2b7g+ 7h7g 4a4b 3g3f 8d7c 2g2f 4c4d 3h2g 9c9d 9g9f 5b4c 4i3h 7c6b 2i3g 2a3c 6h7h 2c2d 1i1h 8a7c 7h6h 3b2b 6h6i B*5h 6i1i 7c6e 1f1e 1d1e 1h1e P*1d 1e1d 1a1d 1i1d L*1c B*3a 2b3a 1d1c+ 3a4a 1c1a 4a5b 4g4h 5h6i+ 1a9a 8b7b L*6f 2d2e 6f6e 2e2f 2g2f 6i3f L*6h 3f2f 2h3i B*1g 3i4i S*2i P*2g 2f3e 3h4g 1g2h+ 6e6c+ 6b6c P*6d 5c6d 6h6d 6c6d S*6a 5b5c 6a7b P*6b P*3f 3e2d R*8c L*6c 9a6a 4d4e 7b6c+ 5c4d 4f4e"
+    },
+    {
+      "file": "shiken-vs-bougin/B-02.kif",
+      "matchup": "shiken-vs-bougin",
+      "method": "B",
+      "seed": 1001,
+      "plies": 141,
+      "result": "先手の勝ち（投了）",
+      "seconds": 31.3,
+      "planMovesPlayed": {
+        "sente": 11,
+        "gote": 11
+      },
+      "deviations": [
+        {
+          "ply": 22,
+          "side": "gote",
+          "free": "3a4b",
+          "diff": 191
+        }
+      ],
+      "openingEndPly": 25,
+      "shape": {
+        "sente": {
+          "rookAchieved": 11,
+          "rookBroken": 57,
+          "castleAchieved": 21,
+          "castleBroken": 81,
+          "lastCastle": "kata_mino",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 68,
+          "castleAchieved": 14,
+          "castleBroken": 28,
+          "lastCastle": "fune",
+          "bouginAchieved": 24
+        }
+      },
+      "classification": {
+        "senteStyle": "shiken",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "taka_mino",
+        "goteCastle": "fune",
+        "senteCastlePly": 31,
+        "goteCastlePly": 14
+      },
+      "usi": "7g7f 3c3d 1g1f 8c8d 6g6f 5a4b 7i7h 7a7b 8h7g 6a5b 2h6h 1c1d 5i4h 4b3b 6i5h 5c5d 4h3h 8d8e 3h2h 7b8c 3i3h 3a4b 5g5f 8c8d 6f6e 4b5c 7g2b+ 3b2b 4g4f 4a3b 5h4g 4c4d 7h6g 7c7d 5f5e 5d5e 6g6f 8d7c 6f5e 5b4c 7f7e 7d7e P*7d 7c7d 6e6d 6c6d 5e6d 5c5d 6d7e P*6g 6h6g 7d6e 8i7g P*6f 6g6i B*7h 6i7i 7h6g+ B*6d 8b6b 7g6e 5d6e P*6c 6b7b 6d9a+ 6g6h 9a8a 7b4b 7e6f 6h7i 6f6e R*6i 6c6b+ 6i6e+ S*5a N*3e 4g4h S*5g 8a3f 5g4h+ 4i4h 7i6i 5a4b 4c4b 6b5b 4b5b P*6f 6i3f 3g3f 6e6f S*4a S*5g 4h4i B*6e 3f3e G*4h L*3i 4h4i 3h4i 6f6h N*3h G*4b 4a5b+ 4b5b 3e3d P*3g N*2e S*2d G*3c 2d3c 3d3c+ 2a3c 2e3c+ 3b3c N*2e N*2a G*4a G*3b 2e3c+ 2a3c P*3d 3g3h+ 3i3h 6e3h+ 4i3h N*3f 2h1g N*2e 1g2f 5g4f 3d3c+ 2b3c S*4g 4f3e 2f3e P*3d 3e3f 6h6f B*4f L*4e N*5h"
+    },
+    {
+      "file": "shiken-vs-bougin/B-03.kif",
+      "matchup": "shiken-vs-bougin",
+      "method": "B",
+      "seed": 1002,
+      "plies": 131,
+      "result": "先手の勝ち（投了）",
+      "seconds": 29.6,
+      "planMovesPlayed": {
+        "sente": 11,
+        "gote": 11
+      },
+      "deviations": [
+        {
+          "ply": 22,
+          "side": "gote",
+          "free": "3a4b",
+          "diff": 296
+        }
+      ],
+      "openingEndPly": 25,
+      "shape": {
+        "sente": {
+          "rookAchieved": 11,
+          "rookBroken": 67,
+          "castleAchieved": 21,
+          "castleBroken": 61,
+          "lastCastle": "hon_mino",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 54,
+          "castleAchieved": 16,
+          "castleBroken": 56,
+          "lastCastle": "fune",
+          "bouginAchieved": 24
+        }
+      },
+      "classification": {
+        "senteStyle": "shiken",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "hon_mino",
+        "goteCastle": "fune",
+        "senteCastlePly": 21,
+        "goteCastlePly": 16
+      },
+      "usi": "7g7f 1c1d 7i7h 3c3d 8h7g 8c8d 1g1f 7a7b 6g6f 5a4b 2h6h 6a5b 5i4h 8d8e 4h3h 4b3b 6i5h 5c5d 3h2h 7b8c 3i3h 3a4b 4g4f 8c8d 6f6e 2b7g+ 7h7g 4b5c 7g6f 7c7d 5g5f B*7i B*7g 2a3c 3g3f 8e8f 8g8f 8d9e 6f5g 9e8f 7g6f 8f8g 6h6i 7i8h+ 3f3e 8h6f 6i6f 8g7h+ 6e6d 6c6d 3e3d 3c2e 2g2f 8b8i+ 2f2e 4a4b N*4e 8i9i P*6i L*2f 2h3g 2f2i+ 3h2i 5c4d 6f6d P*6c 6d5d N*2a B*6a P*5a L*3f N*4a 6a5b+ 5a5b G*3c 2a3c 4e3c+ 4a3c 3d3c+ 4b3c P*3d P*3e 3f3e 4d3e 3d3c+ 3b3c G*3d 3c4b 3d3e B*6e 5d5e 9i6i N*3d 4b5a 4i5i B*7g 5i6i 7g5e+ 6i7h P*3f 3e3f 5e5d S*2g R*3i S*3h N*4d R*3a 5a6b N*6f 5d6d 3a8a+ 4d3f 2g3f G*8b 8a1a L*3a P*3e 3a3d 6f7d 6d7d N*6f 7d8e N*7g 3d3e 3f3e 3i2i+ 3h2i P*3f 3g2g 8e7f R*6a"
+    },
+    {
+      "file": "shiken-vs-bougin/B-04.kif",
+      "matchup": "shiken-vs-bougin",
+      "method": "B",
+      "seed": 1003,
+      "plies": 101,
+      "result": "千日手",
+      "seconds": 22.4,
+      "planMovesPlayed": {
+        "sente": 11,
+        "gote": 10
+      },
+      "deviations": [
+        {
+          "ply": 22,
+          "side": "gote",
+          "free": "7c7d",
+          "diff": 280
+        },
+        {
+          "ply": 24,
+          "side": "gote",
+          "free": "8c7b",
+          "diff": 325
+        }
+      ],
+      "openingEndPly": 25,
+      "shape": {
+        "sente": {
+          "rookAchieved": 9,
+          "rookBroken": 41,
+          "castleAchieved": 21,
+          "castleBroken": 87,
+          "lastCastle": "kata_mino",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 85,
+          "castleAchieved": 16,
+          "castleBroken": 40,
+          "lastCastle": "fune",
+          "bouginAchieved": null
+        }
+      },
+      "classification": {
+        "senteStyle": "shiken",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "hon_mino",
+        "goteCastle": "fune",
+        "senteCastlePly": 21,
+        "goteCastlePly": 16
+      },
+      "usi": "7g7f 3c3d 6g6f 5a4b 1g1f 1c1d 7i7h 7a7b 2h6h 8c8d 8h7g 5c5d 5i4h 6a5b 6i5h 4b3b 4h3h 8d8e 3h2h 7b8c 3i3h 7c7d 6f6e 8c7b 5h6g 7b7c 6g5f 7c6b 5f4e 2b7g+ 7h7g 6b5c 4e3d B*4e B*5f 4e5f 5g5f B*5g 6h6i 4a4b 6i5i 5g8d+ 5f5e 5d5e 5i5e 8d7c B*4f 3a2b P*5d 5c6b 5e5i 7c4f 4g4f B*6g B*4e 6g4e+ 4f4e B*6g 3d3e P*3d 3e3f 2b3c B*4f 8a7c 7f7e 8b8d 7g6f 6g7f+ 6e6d 7d7e 6f5e P*5h 5i6i 8d7d 4e4d 4c4d 6d6c+ 6b6c P*4c 4b4a 5e6d 6c6d 6i6d 7d6d 4f6d 5h5i+ 4i5i R*8h 5d5c+ S*4g S*3i 4g3h+ 3i3h S*4g S*3i 4g3h+ 3i3h S*4g S*3i 4g3h+ 3i3h"
+    },
+    {
+      "file": "shiken-vs-bougin/B-05.kif",
+      "matchup": "shiken-vs-bougin",
+      "method": "B",
+      "seed": 1004,
+      "plies": 179,
+      "result": "先手の勝ち（投了）",
+      "seconds": 37.7,
+      "planMovesPlayed": {
+        "sente": 11,
+        "gote": 11
+      },
+      "deviations": [
+        {
+          "ply": 22,
+          "side": "gote",
+          "free": "3a4b",
+          "diff": 273
+        },
+        {
+          "ply": 24,
+          "side": "gote",
+          "free": "4b5c",
+          "diff": 466
+        }
+      ],
+      "openingEndPly": 27,
+      "shape": {
+        "sente": {
+          "rookAchieved": 11,
+          "rookBroken": 41,
+          "castleAchieved": 19,
+          "castleBroken": 60,
+          "lastCastle": "kata_mino",
+          "bouginAchieved": null
+        },
+        "gote": {
+          "rookAchieved": 0,
+          "rookBroken": 55,
+          "castleAchieved": 18,
+          "castleBroken": 30,
+          "lastCastle": "fune",
+          "bouginAchieved": 26
+        }
+      },
+      "classification": {
+        "senteStyle": "shiken",
+        "goteStyle": "ibisha",
+        "matchup": "taikou",
+        "senteCastle": "taka_mino",
+        "goteCastle": "fune",
+        "senteCastlePly": 27,
+        "goteCastlePly": 18
+      },
+      "usi": "7g7f 3c3d 1g1f 8c8d 6g6f 7a7b 7i7h 6a5b 8h7g 1c1d 2h6h 5c5d 5i4h 5a4b 4h3h 8d8e 3h2h 4b3b 3i3h 7b8c 6i5h 3a4b 6f6e 4b5c 4g4f 8c8d 5h4g 2b7g+ 7h7g 4a4b 7g6f 8e8f 8g8f 8d9e B*5f 7c7d 4g3f 5c4d 6e6d 6c6d 6h8h 6d6e 5f6e B*6g 6f7g P*8g 8h6h 6g8i+ 6e7d 5b5a 6h6c+ 8i9i 7d8c+ 8b8c 6c8c B*9b 8c8b 9i7g 8b9a 9b3h+ 4i3h S*4i 9a8a 4i3h+ 2h3h 5a4a B*7d G*5a 4f4e 4d3c R*7b S*6a 7b8b+ 7g5e 8b9c 6a5b 7d9b+ 3d3e 3f3e 9e8f 8a8f L*3d N*4g 5e6d 7f7e 3d3e 4g3e 3c2d S*3f 4b3c L*4h P*3d 3e4c+ 5b4c L*4d N*5b 8f6f G*5h 4d4c+ 3c4c 9b4g 5h4h 3h4h L*4b S*4f 3d3e 3f3e 2d3e 4f3e N*5e 4g2e 3b3a 4h3i L*3c 4e4d 4c4d 3e4d 4b4d S*4c S*3b 4c3b+ 4a3b S*4c S*4a 4c3b 4a3b S*4c S*4a 4c5b+ 4a5b 6f6d 5e4g+ 3i2h S*3d 2e2f S*3e 9c9a P*6a 2f1g 3a2b N*5f 3d4c 9a9c 4g5g 5f4d 4c4d L*2f 5a4a B*7d N*6b 7d9b+ 3e2f 2g2f 4d5e 6d6i L*3e S*3h 5e4f G*2g 5b4c 6i6f 4f3g 3h3g 3e3g+ 2i3g P*3f 3g2e 3f3g+ 2g3g 3c3g+ 2h3g G*3e 3g2h P*3f L*3i S*3g 3i3g 3f3g+ 2h3g"
+    }
+  ]
+}
