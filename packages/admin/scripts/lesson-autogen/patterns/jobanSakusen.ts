@@ -273,7 +273,7 @@ const JOBAN_SAKUSEN_SUMMARIES: Record<number, UnitSummary> = {
       {
         icon: 'shield',
         title: '美濃囲い',
-        text: '玉２八・銀３八・金４九と５八。横に強い',
+        text: '玉２八・銀３八・金４九と５八。端と玉の頭が弱点',
         lesson: 0,
       },
       { icon: 'check', title: '美濃の弱点', text: '端と玉の頭（真上）', lesson: 0 },

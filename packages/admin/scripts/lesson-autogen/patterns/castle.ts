@@ -195,7 +195,7 @@ const MINO_UNDO: UndoOption[] = [
 const FILLERS = ['9c9d', '1c1d', '8c8d', '4c4d']
 
 const MINO_EXPLANATION =
-  '美濃囲いの完成にゃ！玉を２八まで動かして、銀と金2枚で守る形にゃ。振り飛車でよく使う囲いで、横からの攻めに強いにゃ。'
+  '美濃囲いの完成にゃ！玉を２八まで動かして、銀と金2枚で守る形にゃ。振り飛車でよく使う囲いで、少ない手数で組めるにゃ。'
 
 export const minoPatterns = [1, 2, 3].map((distance) =>
   castlePattern({

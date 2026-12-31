@@ -274,7 +274,7 @@ export const attackMinoDrop = attackPattern({
     Math.max(Math.abs(m.move.to.row - k.row), Math.abs(m.move.to.col - k.col)) === 1,
   hint: '美濃囲いは、銀や歩がはがれると玉のまわりが弱くなるにゃ。',
   explanation: (ctx, correct) =>
-    `${moveText(ctx, correct[0])}手で詰みにゃ！美濃囲いは横からの攻めには強いけれど、玉の頭や端の歩・銀がはがれると、玉のすぐそばに駒を打たれて詰んでしまうにゃ。`,
+    `${moveText(ctx, correct[0])}手で詰みにゃ！美濃囲いは、玉の頭や端の歩・銀がはがれると、玉のすぐそばに駒を打たれて詰んでしまうにゃ。`,
 })
 
 // =============================================================================

@@ -28,6 +28,8 @@
  *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
+ *   <out>/senpo-course.json … コース「戦法」（入門 第7章。4ユニット・20レッスン＋おさらい3つ）
+ *   <out>/senpo-course.md
  *   <out>/skip-test.json … 飛び級テストの問題（第1〜3章。1章36問）。管理画面の「飛び級」から取り込む skipTestExport
  *   <out>/skip-test.md
  */
@@ -44,6 +46,7 @@ import { kinLesson } from './patterns/kin'
 import { komaRulesCourse } from './patterns/komaRules'
 import { minimumCourse } from './patterns/minimum'
 import { outeTsumiCourse } from './patterns/outeTsumi'
+import { senpoCourse } from './patterns/senpo'
 import { shubanCourse } from './patterns/shuban'
 import { sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { winningCourse } from './patterns/winning'
@@ -87,6 +90,7 @@ const jobanSakusen = withSoundness(() =>
 )
 const chuban = withSoundness(() => generateCourse(chubanCourse, createRng(seed), EXPORTED_AT))
 const shuban = withSoundness(() => generateCourse(shubanCourse, createRng(seed), EXPORTED_AT))
+const senpo = withSoundness(() => generateCourse(senpoCourse, createRng(seed), EXPORTED_AT))
 
 // 飛び級テスト: 章のコースと同じシードで作ったレッスンの局面を避ける
 const courseBySpec = new Map([
@@ -111,6 +115,7 @@ const errors = [
   ...validateExport(jobanSakusen.data, jobanSakusenCourse),
   ...validateExport(chuban.data, chubanCourse),
   ...validateExport(shuban.data, shubanCourse),
+  ...validateExport(senpo.data, senpoCourse),
   ...validateSkipTestExport(skipExport),
 ]
 if (errors.length > 0) {
@@ -204,6 +209,14 @@ writeFileSync(
   join(outDir, 'shuban-course.md'),
   renderMixedCourseReport(shubanCourse, shuban.lessons, seed),
 )
+writeFileSync(
+  join(outDir, 'senpo-course.json'),
+  `${JSON.stringify(withStableKeys(senpo.data), null, 2)}\n`,
+)
+writeFileSync(
+  join(outDir, 'senpo-course.md'),
+  renderMixedCourseReport(senpoCourse, senpo.lessons, seed),
+)
 
 writeFileSync(join(outDir, 'skip-test.json'), `${JSON.stringify(skipExport, null, 2)}\n`)
 writeFileSync(join(outDir, 'skip-test.md'), renderSkipTestReport(skipPools, seed))
@@ -225,6 +238,7 @@ for (const lesson of [
   ...jobanSakusen.lessons,
   ...chuban.lessons,
   ...shuban.lessons,
+  ...senpo.lessons,
 ]) {
   for (const [i, p] of lesson.problems.entries()) {
     console.log(
