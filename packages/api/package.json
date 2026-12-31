@@ -14,7 +14,8 @@
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
     "import:tsumeshogi": "tsx scripts/import-tsumeshogi.ts",
-    "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts"
+    "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts",
+    "account:review": "tsx scripts/create-review-account.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1199.0",
