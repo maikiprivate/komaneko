@@ -2,7 +2,7 @@
  * 駒塾の問題の点検（content-audit）で読む問題データ
  *
  * - 入門 第1〜6章: このブランチの output/*.json（main と同じもの）
- * - 第7章「戦法」: まだ main にないので、ブランチ feature/course-senpo の JSON を git show で読む
+ * - 第7章「戦法」: output/senpo-course.json
  * - 飛び級テスト: このブランチ（feature/lesson-skip から作った）の output/skip-test.json
  *
  * 1問ごとに「どこにあるか」（章・ユニット・レッスン・ステップ）をつけて平らに並べる。
@@ -55,12 +55,7 @@ export const LESSON_SOURCES: Source[] = [
   { chapter: '第4章「序盤と作戦」', file: 'joban-sakusen-course.json' },
   { chapter: '第5章「中盤の戦い方」', file: 'chuban-course.json' },
   { chapter: '第6章「終盤の勝ち方」', file: 'shuban-course.json' },
-  {
-    chapter: '第7章「戦法」',
-    file: 'senpo-course.json',
-    gitRef:
-      'origin/feature/course-senpo:packages/admin/scripts/lesson-autogen/output/senpo-course.json',
-  },
+  { chapter: '第7章「戦法」', file: 'senpo-course.json' },
 ]
 
 function readSource(src: Source): unknown {

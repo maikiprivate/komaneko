@@ -24,10 +24,15 @@
  * - 守る・受ける（defend）: loss・mated・coop・better・mate・engine
  * - そのほか（詰ます・形を作る）: mated・coop・mate・engine
  *
+ * - yaneuraou: やねうら王の判定のキャッシュ（content-audit/yaneuraou/verdicts.json）で「直すべき」、または
+ *   decisions.json で「直す」と決めた問題。エンジンはここでは動かさない（pnpm audit:yaneuraou がキャッシュを作る）。
+ *   型の soundness の設定によらず、いつも見る
+ *
  * 確かめは withSoundness の中でだけ行う（入門 第1〜6章と飛び級テスト。ほかのコースは前のまま）。
  */
 
 import { type BoardResult, auditProblem, goalOf } from '../content-audit/auditCore'
+import { yaneuraouIssue } from '../content-audit/yaneuraou/cache'
 import type { Pattern, Step } from './generator'
 
 export type SoundCheck =
@@ -111,6 +116,9 @@ export function soundIssues(
   p: SoundProblem & { soundExtra?: string },
 ): string[] {
   if (p.soundExtra) return [p.soundExtra]
+  // やねうら王の判定（content-audit/yaneuraou の verdicts.json・decisions.json）で直すべきとなった問題
+  const engine = yaneuraouIssue(p)
+  if (engine) return [engine]
   const checks = new Set(checksOf(pattern, p.instruction))
   if (checks.size === 0) return []
   const r = auditOf(p, checks.has('engineKing'))

@@ -12,6 +12,18 @@ pnpm typecheck:scripts               # 型チェック
 
 出力のコース・セクション・レッスンには、タイトルから決まった `key`（`ag:<コース>/<セクション>/<レッスン>`）を付けます（`stableKeys.ts`）。取り込みは key で照らし合わせるので、作り直したファイルを取り込んでも同じレッスンは同じ ID のままで、利用者の記録は残ります。くわしくは [docs/designs/admin-safety.md](../../../../docs/designs/admin-safety.md) の5。
 
+## やねうら王の点検
+
+問題を作ったら、やねうら王でも点検します（実行ファイル・評価ファイルはリポジトリの外。ないときは入れ方を出して飛ばします）。
+
+```bash
+pnpm audit:yaneuraou   # 読んでいない問題を読み、直すべき・要確認を出す（一覧 scripts/content-audit/output/yaneuraou-audit.md）
+```
+
+- 直すべき問題は、次の `generate:lesson` で同じ型の別の局面に差し替わります（`soundness.ts` が判定のキャッシュ `content-audit/yaneuraou/verdicts.json` を読む）。差し替えた問題をもう一度 `audit:yaneuraou` で読み、直すべきが 0 になるまでくり返します
+- 要確認の問題は `content-audit/yaneuraou/decisions.json` に fix（直す）か keep（このままでよい）と理由を書きます
+- 仕組み・入れ方・判定の目安: [docs/designs/lesson-yaneuraou-check.md](../../../../docs/designs/lesson-yaneuraou-check.md)
+
 ## おさらい（復習）レッスンを入れる
 
 `review.ts` の `withReviewLessons` で、コースの定義を包みます。解説ユニット（L）の3レッスン目のあとに、おさらいのレッスン（`kind: 'review'`、ハートを使わない）が1つずつ入ります。
