@@ -22,19 +22,27 @@ import * as positionNs from '../../../../app/lib/cpu/engine/position'
 import * as solverNs from '../../../../app/lib/tsumeshogi/mateSolver'
 import { applyMove } from '../../../src/lib/shogi/moveGenerator'
 import { isCheck, isCheckmate, isDropPawnMate } from '../../../src/lib/shogi/rules'
-import type { CapturedPieces, PieceType, Position } from '../../../src/lib/shogi/types'
+import type { BoardState, CapturedPieces, PieceType, Position } from '../../../src/lib/shogi/types'
 import {
   encodeUsi,
   moveKey,
   parseSfen as parseAppSfen,
   toJapanese,
 } from '../../content-audit/engine'
-import { fromState, principalVariation, rootScores } from '../../content-audit/matSearch'
+import {
+  fromState,
+  principalVariation,
+  rootScores,
+  senteMaterial,
+} from '../../content-audit/matSearch'
+import { evasionEngineIssue } from '../../content-audit/yaneuraou/evasion'
+import { placeKings } from '../../content-audit/yaneuraou/kings'
 import { unwrap } from '../appLogic'
-import { type Placement, inBoard, legalMoves, samePos, squareName } from '../board'
+import { type Placement, inBoard, legalMoves, samePos, squareName, toSfen } from '../board'
 import { moveIdea } from '../difficulty'
 import type { LegalMove, Level, Pattern, PatternContext, Sampled, Step } from '../generator'
 import type { Rng } from '../rng'
+import { soundIssues, soundnessEnabled } from '../soundness'
 import { play } from './outeTsumiPatterns'
 import { attacks, cell } from './pieceMoves'
 import { DIRS, PIECE_LABEL, add, isDrop, ray, rulePattern, sq } from './rule'
@@ -110,24 +118,7 @@ export function moveText(ctx: PatternContext, m: LegalMove): string {
   return `${squareName(m.move.from)}の${name}を${to}へ動かす${m.move.promote ? '（成る）' : ''}`
 }
 
-/** 盤の上で、ある種類・持ち主の駒の数 */
-function countOn(ctx: PatternContext, type: PieceType, owner: 'sente' | 'gote'): number {
-  let n = 0
-  for (const row of ctx.state.board)
-    for (const p of row) if (p?.type === type && p.owner === owner) n++
-  return n
-}
-
 /** 相手の駒の言い方（同じ種類が2枚以上なら、マスの名前を付ける） */
-function goteName(ctx: PatternContext, pos: Position): string {
-  const p = ctx.state.board[pos.row][pos.col]
-  if (!p) return '駒'
-  if (p.type === 'ou') return '玉'
-  return countOn(ctx, p.type, G) > 1
-    ? `${squareName(pos)}の${PIECE_LABEL[p.type]}`
-    : PIECE_LABEL[p.type]
-}
-
 interface Extra {
   types: PieceType[]
   rows: [number, number]
@@ -353,20 +344,87 @@ export function checkMoves(ctx: PatternContext): LegalMove[] {
 }
 
 /** 王手 m が詰まないとき、相手のいちばん分かりやすい応手（取る → 玉が逃げる → 合駒） */
+/** 棋譜の言い方（「▲８八玉」「△７二金」）。player が state で sfenMove を指す */
+function kifuOf(state: BoardState, sfenMove: string, player: 'sente' | 'gote'): string {
+  const pos = fromState({ ...parseAppSfen(toSfen(state)), turn: player })
+  return `${player === S ? '▲' : '△'}${toJapanese(pos, encodeUsi(sfenMove))}`
+}
+
+/** 動いた（打った）あとの駒の名前 */
+function movedName(state: BoardState, to: Position): string {
+  const p = state.board[to.row][to.col]
+  return p ? PIECE_LABEL[p.type] : '駒'
+}
+
+/**
+ * 詰まない王手のあと、相手がどう防ぐか（相手の手を棋譜で言う）。
+ * 例: 「△７二玉と金を取られてしまう」「玉に△６二玉と逃げられてしまう」「△５二歩と間に打たれてしまう」
+ */
 function refuteCheck(ctx: PatternContext, m: LegalMove): string {
   const next = after(ctx, m)
   const replies = legalMoves({ ...next, turn: G }, G)
-  const take = replies.find((r) => samePos(r.move.to, m.move.to))
-  if (take && take.move.type === 'move') {
-    const from = take.move.from
-    const who = goteName(ctx, from)
-    return `${who}に取られてしまう`
-  }
+  const name = movedName(next, m.move.to)
+  const takes = replies.filter((r) => samePos(r.move.to, m.move.to))
+  // 玉で取れるなら玉、そうでなければほかの駒で取る
+  const take =
+    takes.find(
+      (r) => r.move.type === 'move' && next.board[r.move.from.row][r.move.from.col]?.type === 'ou',
+    ) ?? takes[0]
+  // 「△２二金とと金を」と「と」が続くと読めないので、読点を入れる
+  if (take)
+    return `${kifuOf(next, take.sfen, G)}と${name.startsWith('と') ? '、' : ''}${name}を取られてしまう`
   const king = findKing(ctx, G)
-  if (king && replies.some((r) => r.move.type === 'move' && samePos(r.move.from, king))) {
-    return '玉に逃げられてしまう'
+  const flee = king && replies.find((r) => r.move.type === 'move' && samePos(r.move.from, king))
+  if (flee) return `玉に${kifuOf(next, flee.sfen, G)}と逃げられてしまう`
+  const block = replies[0]
+  if (block) {
+    return block.move.type === 'drop'
+      ? `${kifuOf(next, block.sfen, G)}と間に駒を打たれてしまう`
+      : `${kifuOf(next, block.sfen, G)}と間に駒を入れられてしまう`
   }
-  return '間に駒を打たれて防がれてしまう'
+  return '防がれてしまう'
+}
+
+/**
+ * 1手詰めの正解が、なぜ詰みか（初心者向けに2つ: 王手した駒を取れない・玉の逃げるマスがない）。
+ * 例: 「８四の桂がささえているので、玉で金を取れないにゃ。はじめ玉が逃げられた６二・８二も、全部ふさがるにゃ。」
+ */
+function mateReason(ctx: PatternContext, m: LegalMove): string {
+  const next = after(ctx, m)
+  const nctx = { ...ctx, state: next }
+  const king = findKing(ctx, G)
+  if (!king) return ''
+  const name = movedName(next, m.move.to)
+  const supporters: string[] = []
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = next.board[row][col]
+      const at = sq(row, col)
+      if (p?.owner === S && !samePos(at, m.move.to) && attacks(nctx, at, m.move.to)) {
+        supporters.push(`${squareName(at)}の${PIECE_LABEL[p.type]}`)
+      }
+    }
+  }
+  const take =
+    chebyshev(m.move.to, king) === 1
+      ? supporters.length > 0
+        ? `${supporters[0]}がささえているので、玉で${name}を取れないにゃ。`
+        : `玉で${name}を取ることはできないにゃ。`
+      : `${name}を取れる駒もないにゃ。`
+  const escapes = [
+    ...new Set(
+      legalMoves({ ...ctx.state, turn: G }, G)
+        .filter((r) => r.move.type === 'move' && samePos(r.move.from, king))
+        .map((r) => squareName(r.move.to)),
+    ),
+  ]
+  const run =
+    escapes.length > 1
+      ? `はじめ玉が逃げられた${escapes.join('・')}も、全部ふさがるにゃ。`
+      : escapes.length === 1
+        ? `はじめ玉が逃げられた${escapes[0]}も、ふさがるにゃ。`
+        : '玉が逃げるマスもないにゃ。'
+  return `${take}${run}`
 }
 
 interface AppliedMateSpec {
@@ -396,9 +454,9 @@ interface AppliedMateSpec {
   maxAttempts?: number
   /** 型ごとの追加の条件 */
   extra?(ctx: PatternContext, king: Position): string | null
+  /** 解説に足す一言（反則にならない・なる理由など） */
+  note?(ctx: PatternContext, king: Position): string
   instruction(ctx: PatternContext): string
-  /** 解説の最後に足す一言（考え方） */
-  lesson: string
 }
 
 /** 応用・実戦の1手詰めの問題の意図（テスト用） */
@@ -482,7 +540,8 @@ function appliedMate(spec: AppliedMateSpec): Pattern {
       const trapText = trap
         ? `${moveText(ctx, trap)}のも王手だけど、${refuteCheck(ctx, trap)}にゃ。`
         : ''
-      return `${moveText(ctx, correct[0])}と詰みにゃ！${trapText}${spec.lesson}`
+      const note = spec.note?.(ctx, king) ?? ''
+      return `${moveText(ctx, correct[0])}と詰みにゃ！${mateReason(ctx, correct[0])}${note}${trapText}`
     },
   })
   return {
@@ -578,7 +637,6 @@ export const apMateAtamaKin = appliedMate({
   trap: (m, _ctx, k) => isAdjacent(m, k),
   trapLabel: '詰まない「玉のとなりへの王手」',
   instruction: MATE_INSTRUCTION,
-  lesson: '玉のとなりに打てる所がいくつあっても、ささえのある頭金が決め手にゃ。',
 })
 
 /** 応用: 頭金が取られる（逃げられる）。腹金・尻金・肩の金で詰む */
@@ -592,7 +650,6 @@ export const apMateKinSide = appliedMate({
   trap: (m, _ctx, k) => isHead(m, k),
   trapLabel: '詰まない頭金（玉の頭への王手）',
   instruction: MATE_INSTRUCTION,
-  lesson: 'いちばん先に思いつく頭金が効かないときは、玉の横やななめから金を打つ形をさがすにゃ。',
 })
 
 /** 応用: 銀で詰む。玉の頭への王手（頭銀・頭金）は詰まない */
@@ -608,8 +665,6 @@ export const apMateGin = appliedMate({
   minEscapes: 1,
   maxAttempts: 200_000,
   instruction: MATE_INSTRUCTION,
-  lesson:
-    '銀は横と真後ろに動けないけれど、ななめ後ろに利くにゃ。その利きで、玉の逃げ道をふさぐにゃ。',
 })
 
 /** 応用: 持ち駒なし（か歩だけ）。盤の駒を動かして詰む。駒を取る王手・玉の頭への王手は詰まない */
@@ -629,8 +684,6 @@ export const apMateBoard = appliedMate({
   trapLabel: '詰まない「駒を取る王手か、玉の頭への王手」',
   hint: '駒を取る王手にすぐ決めないで、取り返されないか・玉が逃げられないかを確かめるにゃ。',
   instruction: MATE_INSTRUCTION,
-  lesson:
-    '駒を取る王手は気持ちいいけれど、取り返されたら終わりにゃ。王手を全部ならべて、玉の逃げ道を1つずつ確かめるにゃ。',
 })
 
 /** 応用: 玉の前に歩を打つと打ち歩詰め（反則）。ほかの駒で詰む */
@@ -696,10 +749,9 @@ export const apMateUchifu = appliedMate({
     !ctx.state.board[k.row + 1][k.col] && isDropPawnMate(ctx.state, headOf(k), S)
       ? null
       : '玉の前に歩を打っても打ち歩詰めにならない',
+  note: (_ctx, k) => `${squareName(headOf(k))}に歩を打っても詰むけど、それは打ち歩詰めで反則にゃ。`,
   instruction: () =>
     '1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。でも、反則には気をつけるにゃ。',
-  lesson:
-    '玉の前に歩を打てば詰みに見えるけれど、それは打ち歩詰めの反則にゃ。ほかの駒で詰ませる形をさがすにゃ。',
 })
 
 /** 応用: 盤の歩を突いて詰む（突き歩詰めは反則ではない）。ほかの王手は詰まない */
@@ -749,10 +801,9 @@ export const apMateTsukiFu = appliedMate({
   samePieceTrap: false,
   maxAttempts: 200_000,
   hint: '持ち駒を打つ王手だけでなく、盤の上の駒を動かす王手も考えるにゃ。玉のまわりを見るにゃ。',
+  note: () => '打った歩で詰ますのは反則だけど、盤の歩を突いて詰ますのは反則じゃないにゃ。',
   instruction: () =>
     '1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。でも、反則には気をつけるにゃ。',
-  lesson:
-    '盤の上の歩を突いて詰ませるのは、反則ではないにゃ。反則になるのは、持ち駒の歩を打って詰ませるときだけにゃ。',
 })
 
 /** 実戦の囲いの局面（両方の玉が囲いの中。相手の囲いは守りの駒がいくつかはがれた形） */
@@ -845,10 +896,11 @@ function solverMates(sfen: string, depth: number): Set<string> | null {
   }
 }
 
-const REAL_MATE3_TEXT: Record<'capture' | 'escape' | 'aigoma', string> = {
+const REAL_MATE3_TEXT: Record<'capture' | 'escape' | 'aigoma' | 'aigomaMove', string> = {
   capture: '駒を取られたにゃ。でも、これで詰ませられるにゃ！',
   escape: '玉が逃げたにゃ。逃げた先で詰ませるにゃ！',
   aigoma: '間に駒を打たれたにゃ。それでも詰ませられるにゃ！',
+  aigomaMove: '盤の駒を間に動かされたにゃ（これも合駒にゃ）。それでも詰ませられるにゃ！',
 }
 
 /**
@@ -898,7 +950,9 @@ export const realMate: Pattern = withinSet({
           ? 'capture'
           : r.type === 'move' && s1.board[r.from.row][r.from.col]?.type === 'ou'
             ? 'escape'
-            : 'aigoma'
+            : r.type === 'drop'
+              ? 'aigoma'
+              : 'aigomaMove'
       for (const m3 of [...line.pick.mates].sort((a, b) => a.sfen.localeCompare(b.sfen))) {
         paths.push([
           line.first.sfen,
@@ -915,18 +969,29 @@ export const realMate: Pattern = withinSet({
       : '実戦の形にゃ。3手で相手の玉を詰ませるにゃ！王手 → 相手の応手 → 詰み、の順にゃ。',
   explanation: (ctx) => {
     const line = linesOf(ctx)[0]
-    const s2 = playOn(playOn(ctx.state, line.first), line.pick.reply, 'gote')
+    const s1 = playOn(ctx.state, line.first)
+    const s2 = playOn(s1, line.pick.reply, 'gote')
     const m3 = line.pick.mates[0]
     const first = moveText(ctx, line.first)
-    const last = moveText({ ...ctx, state: s2 }, m3)
+    const reply = kifuOf(s1, line.pick.reply.sfen, G)
+    const last = kifuOf(s2, m3.sfen, S)
     const shape = shapeOf(ctx, line)
-    if (shape === 'sute') {
-      return `最初に${first}のが、駒を捨てる手にゃ。取らせると玉の逃げ道がなくなって、${last}と詰みにゃ。1手で詰まないときは、駒を捨てて玉を呼びこむ手を考えるにゃ。`
-    }
-    if (shape === 'nige') {
-      return `最初に${first}と王手して、玉を逃げ道の少ない所へ追いこむにゃ。逃げたら${last}と詰みにゃ。逃げ道を先に消す王手を考えるにゃ。`
-    }
-    return `最初に${first}と王手するにゃ。間に駒を打たれても、${last}と詰みにゃ。相手の応手を全部読むにゃ。`
+    const opening =
+      shape === 'sute'
+        ? `最初に${first}のが正解にゃ。ただで取られる所に駒を捨てる王手にゃ。${reply}と取らせると、玉のまわりがふさがって、${last}で詰みにゃ。`
+        : shape === 'nige'
+          ? `最初に${first}手で王手するのが正解にゃ。玉は${reply}と逃げるしかなく、逃げた先で${last}と詰みにゃ。`
+          : `最初に${first}手で王手するのが正解にゃ。${reply}と間に駒を入れても、${last}で詰みにゃ。`
+    // いちばん思いつきやすい1手の王手（玉のとなりへの王手）が、なぜだめか
+    const king = findKing(ctx, G)
+    const firstIdea = moveIdea(line.first)
+    const natural = checkMoves(ctx).find(
+      (m) => moveIdea(m) !== firstIdea && king !== null && isAdjacent(m, king),
+    )
+    const why = natural
+      ? `いきなり${moveText(ctx, natural)}手で王手しても、${refuteCheck(ctx, natural)}にゃ。`
+      : ''
+    return `${opening}${why}`
   },
   hint: (ctx) =>
     mateHint(
@@ -961,9 +1026,9 @@ export interface EvasionMeta {
   second: number
 }
 
-/** 読む手数（根の手を含む）と、正解が2番目より良くないといけない差（駒の価値。歩 = 1） */
+/** 読む手数（根の手を含む）と、正解が2番目より良くないといけない差（駒の価値。歩 = 1。3 = 香1枚分） */
 const EVASION_DEPTH = 4
-const EVASION_MARGIN = 2
+const EVASION_MARGIN = 3
 
 const scoreCache = new Map<string, Map<string, number>>()
 
@@ -1043,30 +1108,75 @@ const ENGINE_PIECE = [
   '龍',
 ]
 
+/** 駒の種類（0〜14）の価値（駒の損得の読みと同じ。歩 = 1） */
+const ENGINE_VALUE = [0, 1, 3, 4, 5, 6, 8, 10, 0, 1, 3, 4, 5, 8, 10]
+
 /**
- * まぎれの手（正解でない手）を指したあと、どう損をするか（読み筋で、相手が最初に自分の駒を取る手）。
- * 例: 「△７六香と銀を取られて」。取られる手が読み筋になければ null
+ * まぎれの手（正解でない手）を指したあと、どう損をするか（読み筋のはじめの取り合いで、相手が取る自分の駒のうち、いちばん高い駒）。
+ * 例: 「△７六香と銀を取られて」。相手のすぐの手が駒を取る手でない・香より安い駒（歩）しか取られないなら null
  */
 function refuteEvasion(sfen: string, m: LegalMove): string | null {
   const pos = fromState({ ...parseAppSfen(sfen), turn: 'sente' })
   pos.doMove(encodeUsi(m.sfen))
   const line = principalVariation(pos, EVASION_DEPTH - 1)
   const done: number[] = []
-  let text: string | null = null
+  let best: { text: string; value: number } | null = null
   const said: string[] = []
   for (const [i, x] of line.entries()) {
     const captured = pos.board[moveToSq(x)]
+    // 取り合いだけを言う（駒を取らない手が来たら、そこで終わり。初心者に読み筋の途中の手は言わない）
+    if (!captured) break
     const ja = `${i % 2 === 0 ? '△' : '▲'}${toJapanese(pos, x)}`
-    if (i % 2 === 0 && captured && !(captured & 16)) {
-      text = `${[...said, ja].join(' ')}と${ENGINE_PIECE[captured & 15]}を取られて`
-      break
-    }
     said.push(ja)
+    if (i % 2 === 0 && !(captured & 16)) {
+      const value = ENGINE_VALUE[captured & 15]
+      if (!best || value > best.value) {
+        best = { text: `${said.join(' ')}と${ENGINE_PIECE[captured & 15]}を取られて`, value }
+      }
+    }
     pos.doMove(x)
     done.push(x)
   }
   for (let i = done.length - 1; i >= 0; i--) pos.undoMove(done[i])
-  return text
+  return best && best.value >= 3 ? best.text : null
+}
+
+/**
+ * 正解のかわし方のあと、相手に駒をただで取られないことを言う（読みで確かめる）。
+ * 取られても取り返せる → 「△５八と と取られても、▲同金と取り返せるにゃ」。
+ * 相手に駒を取る手がない → 「そのあと、相手に取られる駒がないにゃ」。
+ * ただで取られる駒が残るなら null（その局面は使わない）
+ */
+function evasionSafeText(sfen: string, m: LegalMove): string | null {
+  const pos = fromState({ ...parseAppSfen(sfen), turn: 'sente' })
+  const mv = encodeUsi(m.sfen)
+  pos.doMove(mv)
+  try {
+    // 相手の番。相手が2手（相手・自分）とその先の取り合いで、駒を得できないか
+    const base = -senteMaterial(pos)
+    const scores = rootScores(pos, 2)
+    if (scores.size === 0) return null
+    const goteBest = Math.max(...scores.values())
+    if (goteBest > base) return null
+    const line = principalVariation(pos, 2)
+    const [g, r] = line
+    if (g !== undefined && pos.board[moveToSq(g)] && !(pos.board[moveToSq(g)] & 16)) {
+      const gText = `△${toJapanese(pos, g)}`
+      pos.doMove(g)
+      const back = r !== undefined && moveToSq(r) === moveToSq(g) ? `▲${toJapanese(pos, r)}` : null
+      pos.undoMove(g)
+      if (back) return `${gText}と取られても、${back}と取り返せるにゃ。`
+    }
+    const anyCapture = [...scores.keys()].some((x) => {
+      const c = pos.board[moveToSq(x)]
+      return c !== 0 && c !== undefined && !(c & 16)
+    })
+    return anyCapture
+      ? 'そのあと、相手にただで取られる駒がないにゃ。'
+      : 'そのあと、相手に取られる駒がないにゃ。'
+  } finally {
+    pos.undoMove(mv)
+  }
 }
 
 const EVASION_TEXT: Record<'escape' | 'capture' | 'aigoma', string> = {
@@ -1085,6 +1195,30 @@ interface EvasionSpec {
   lesson: string
 }
 
+const correctKeys = (correct: LegalMove[]) => new Set(correct.map(keyOf))
+
+/** 駒を取る手か（相手の駒のあるマスへ動く） */
+function grabValue(ctx: PatternContext, m: LegalMove): number {
+  const t = ctx.state.board[m.move.to.row][m.move.to.col]
+  return t?.owner === G
+    ? 1 + (['fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi'].indexOf(t.type) + 1)
+    : 0
+}
+
+/** 解説で説明するまぎれ: いちばん高い駒を取る手 → 王手 → ほかの種類のかわし方 */
+function evasionDecoy(ctx: PatternContext, correct: LegalMove[]): LegalMove | undefined {
+  const ok = correctKeys(correct)
+  const wrong = ctx.legal.filter((m) => !ok.has(keyOf(m)))
+  const c = correct[0]
+  return (
+    [...wrong]
+      .filter((m) => grabValue(ctx, m) > 0)
+      .sort((a, b) => grabValue(ctx, b) - grabValue(ctx, a))[0] ??
+    wrong.find((m) => givesCheck(ctx, m)) ??
+    wrong.find((m) => evasionKindOf(ctx, m) !== evasionKindOf(ctx, c))
+  )
+}
+
 function evasion(spec: EvasionSpec): Pattern {
   const pattern: Pattern = {
     id: spec.id,
@@ -1097,6 +1231,7 @@ function evasion(spec: EvasionSpec): Pattern {
     sample: spec.sample,
     reject: (ctx) => {
       if (!isCheck(ctx.state.board, S)) return '王手されていない'
+      if (isCheck(ctx.state.board, G)) return '相手の玉に王手がかかっている'
       if (new Set(ctx.legal.map(moveIdea)).size < 12) return '候補の手が12より少ない'
       if (pieceCount(ctx) < 10) return '盤の駒が少ない'
       if (!ctx.legal.some((m) => capturesPiece(ctx, m) || givesCheck(ctx, m))) {
@@ -1117,6 +1252,37 @@ function evasion(spec: EvasionSpec): Pattern {
       // ほかの種類のかわし方もできる（逃げる・取る・合駒のどれか2つ以上）
       const all = new Set(ctx.legal.map((m) => evasionKindOf(ctx, m)))
       if (all.size < 2) return 'かわし方が1種類しかない'
+      // 解説に書けること: 正解のあとに駒をただで取られない・まぎれの手で何を取られるか（読み筋）
+      if (!evasionSafeText(ctx.sfen, correct[0])) return '正解のあと、駒をただで取られる'
+      const decoy = evasionDecoy(ctx, correct)
+      if (!decoy || !refuteEvasion(ctx.sfen, decoy)) return 'まぎれの手で何を損するかが読み筋にない'
+      // 駒を取るかわし方（いちばん迷う手）は、どれも取ったあとに香より高い駒を取られる
+      const grabs = ctx.legal.filter(
+        (m) => !correctKeys(correct).has(keyOf(m)) && capturesPiece(ctx, m),
+      )
+      if (grabs.some((m) => !refuteEvasion(ctx.sfen, m)))
+        return '駒を取るかわし方の損が読み筋にない'
+      // さいごに、やねうら王で: 正解がほかのどの手よりはっきりよい（自作の読みは駒の損得だけを見るので、
+      // 駒の働き・玉の危なさで正解が入れかわることがある）。結果は evasion.json に残す
+      // （やねうら王は1局面3秒ほどかかるので、ほかの確かめに通ったものだけ読む）
+      if (soundnessEnabled()) {
+        const moveTree = correct.map((m) => [m.sfen] as Step[])
+        const own = soundIssues(pattern, {
+          sfen: ctx.sfen,
+          instruction: spec.instruction,
+          moveTree,
+        })
+        if (own.length > 0) return `問題の確かめに落ちた（${own[0]}）`
+        const placed = placeKings(
+          ctx.sfen,
+          correct.map((m) => [m.sfen]),
+        )
+        const issue = evasionEngineIssue(
+          placed.sfen,
+          correct.map((m) => m.sfen),
+        )
+        if (issue) return 'やねうら王で読むと、正解がはっきり1つに決まらない'
+      }
       return null
     },
     solve: (ctx) => evasionAnswer(ctx).correct.map((m) => [m.sfen] as Step[]),
@@ -1129,33 +1295,18 @@ function evasion(spec: EvasionSpec): Pattern {
       const first = new Set(moveTree.map((seq) => seq[0] as string))
       const correct = ctx.legal.filter((m) => first.has(m.sfen))
       const c = correct[0]
-      // 正解が2つ（考え方が別）なら両方を言う
-      const other = correct.find((m) => moveIdea(m) !== moveIdea(c))
-      const kindText = (m: LegalMove) => EVASION_TEXT[evasionKindOf(ctx, m)]
-      const head = !other
-        ? `${moveText(ctx, c)}のが正解にゃ（${kindText(c)}かわし方）。`
-        : kindText(c) === kindText(other)
-          ? `${moveText(ctx, c)}か、${moveText(ctx, other)}のが正解にゃ（どちらも${kindText(c)}かわし方）。`
-          : `${moveText(ctx, c)}（${kindText(c)}）か、${moveText(ctx, other)}（${kindText(other)}）のが正解にゃ。`
-      // 説明するまぎれ: いちばん高い駒を取る手 → 王手 → ほかの種類のかわし方
-      const wrong = ctx.legal.filter((m) => !first.has(m.sfen))
-      const value = (m: LegalMove) => {
-        const t = ctx.state.board[m.move.to.row][m.move.to.col]
-        return t?.owner === G
-          ? 1 + (['fu', 'kyo', 'kei', 'gin', 'kin', 'kaku', 'hi'].indexOf(t.type) + 1)
-          : 0
-      }
-      const decoy =
-        [...wrong].filter((m) => value(m) > 0).sort((a, b) => value(b) - value(a))[0] ??
-        wrong.find((m) => givesCheck(ctx, m)) ??
-        wrong.find((m) => evasionKindOf(ctx, m) !== evasionKindOf(ctx, c))
+      const kind = EVASION_TEXT[evasionKindOf(ctx, c)]
+      const safe = evasionSafeText(ctx.sfen, c) ?? ''
+      const decoy = evasionDecoy(ctx, correct)
       const reply = decoy ? refuteEvasion(ctx.sfen, decoy) : null
-      const decoyText = decoy
-        ? reply
-          ? `${moveText(ctx, decoy)}と、${reply}損をするにゃ。`
-          : `${moveText(ctx, decoy)}と、正解よりも損になるにゃ。`
-        : ''
-      return `${head}${decoyText}${spec.lesson}`
+      const decoyText = decoy && reply ? `${moveText(ctx, decoy)}と、${reply}しまうにゃ。` : ''
+      // 玉が逃げた先の駒を取る手は「玉で桂を取る（逃げる）」と読みにくいので、逃げる手として書く
+      const grabbed = ctx.state.board[c.move.to.row][c.move.to.col]
+      const head =
+        evasionKindOf(ctx, c) === 'escape' && grabbed
+          ? `玉を${squareName(c.move.to)}へ逃げるのが正解にゃ（${kind}かわし方）。逃げた先の${PIECE_LABEL[grabbed.type]}も取れるにゃ。`
+          : `${moveText(ctx, c)}のが正解にゃ（${kind}かわし方）。`
+      return `${head}${safe}${decoyText}${spec.lesson}`
     },
     meta: (ctx): EvasionMeta => {
       const { best, second } = evasionAnswer(ctx)
@@ -1209,13 +1360,29 @@ const REAL_HANDS: CapturedPieces[] = [
   { fu: 1, kei: 1 },
 ]
 
-/** 応用のかわし方の局面: 玉のまわりに自分と相手の駒を少し、持ち駒あり。相手の玉はない */
+/**
+ * 相手の玉と守りの駒（金・銀・歩）。自分の玉から遠い筋の1段目。
+ * 玉がないと、やねうら王が「相手の玉を詰ませる手」を読んで、どのかわし方でも勝ちになってしまう
+ */
+function goteCamp(rng: Rng, king: Position): Placement[] {
+  const col = king.col <= 4 ? rng.int(6, 8) : rng.int(0, 2)
+  const inner = col <= 4 ? col + 1 : col - 1
+  return [
+    { type: 'ou', owner: G, pos: { row: 0, col } },
+    { type: 'kin', owner: G, pos: { row: 1, col: inner } },
+    { type: 'gin', owner: G, pos: { row: 1, col } },
+    { type: 'fu', owner: G, pos: { row: 2, col } },
+    { type: 'fu', owner: G, pos: { row: 2, col: inner } },
+  ]
+}
+
+/** 応用のかわし方の局面: 玉のまわりに自分と相手の駒を少し、持ち駒あり。相手の玉は遠くの隅で守られている */
 function evasionSample(near: number, helpCapture = false) {
   return (rng: Rng): Sampled => {
     const king = cell(rng, [5, 8], [1, 7])
-    const placements: Placement[] = [{ type: 'ou', owner: S, pos: king }]
+    const placements: Placement[] = [{ type: 'ou', owner: S, pos: king }, ...goteCamp(rng, king)]
     const checker = checkerAt(rng, king, rng.next() < near)
-    if (checker) {
+    if (checker && !placements.some((p) => samePos(p.pos, checker.pos))) {
       placements.push(checker)
       // 取る問題: 王手している駒のとなりに、自分の駒を1枚（取れる駒をふやす）
       if (helpCapture) {
@@ -1313,7 +1480,7 @@ export const apEvadeAigoma = evasion({
   instruction:
     '王手されているにゃ！持ち駒を間に打って防ぐにゃ。どの駒をどこに打てば、駒を損しないかな？',
   lesson:
-    '合駒は、打った駒を取られても、すぐ取り返せる所に打つのが基本にゃ。安い駒で防げるなら、それがいちばんにゃ。',
+    '合駒は、打った駒を取られても、すぐ取り返せる所に打つのが基本にゃ。どの駒をどこに打つかは、打ったあとに相手に何をされるかでくらべるにゃ。',
 })
 
 export const apEvadeAny = evasion({
@@ -1426,9 +1593,25 @@ export const apKifuDou = rulePattern<{ opening: number; piece: number }>({
   signature: (_ctx, p) => `kifu-dou-${p.opening}-${p.piece}`,
   instruction: (_ctx, p) =>
     `相手が「△${KIFU_DOU[p.opening].prev}」と指したにゃ。棋譜の「▲同${DOU_PIECES[p.piece].name}」のとおりに指すにゃ！`,
-  explanation: (_ctx, p) => {
+  explanation: (ctx, p) => {
     const name = DOU_PIECES[p.piece].name
-    return `「同${name}」は、相手が直前に動かした駒を、同じマス（８八）で${name === '飛' ? '飛車' : name}で取る手にゃ。８八の馬は、ほかの駒でも取れるけど、棋譜が言っているのは${name === '飛' ? '飛車' : name}にゃ。同じマスで取るときは、マスの名前のかわりに「同」と書くにゃ。`
+    const full = name === '飛' ? '飛車' : name
+    // ほかに８八で取れる駒（棋譜とちがう駒）を、場所つきで言う
+    const others = [
+      ...new Set(
+        ctx.legal
+          .filter((m) => samePos(m.move.to, at(8, 8)) && m.move.type === 'move')
+          .filter((m) => pieceOf(ctx, m) !== DOU_PIECES[p.piece].type)
+          .map((m) =>
+            m.move.type === 'move'
+              ? `${squareName(m.move.from)}の${PIECE_LABEL[pieceOf(ctx, m)]}`
+              : '',
+          ),
+      ),
+    ]
+    const other =
+      others.length > 0 ? `${others.join('や')}でも取れるけど、` : 'ほかの駒でも取れるけど、'
+    return `「同${name}」は、相手が直前に動かした駒を、同じマス（８八）で${full}で取る手にゃ。８八の馬は${other}棋譜が言っているのは${full}にゃ。同じマスで取るときは、マスの名前のかわりに「同」と書くにゃ。`
   },
 })
 

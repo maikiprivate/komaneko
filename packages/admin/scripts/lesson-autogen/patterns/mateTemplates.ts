@@ -286,8 +286,15 @@ export const mateGin = matePattern({
   },
   defenders: DEFENDERS,
   intended: (m, ctx) => pieceOf(ctx, m) === 'gin',
-  explanation: (ctx, correct) =>
-    `${how(ctx, correct[0])}と詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。`,
+  explanation: (ctx, correct) => {
+    const m = correct[0]
+    // 成らないと詰まない（成った銀は金と同じ動き）なら、そう書く
+    const mustPromote =
+      m.move.type === 'move' && correct.every((c) => c.move.type === 'move' && c.move.promote)
+    return mustPromote
+      ? `${how(ctx, m)}と、成って詰みにゃ！銀が成ると金と同じ動きになって、横やまっすぐうしろにも利くにゃ。成らないと、その利きがなくて詰まないにゃ。ささえる駒があるから、玉は成銀を取れないにゃ。`
+      : `${how(ctx, m)}と詰みにゃ！銀は前と斜めに利いて、玉の逃げ道をふさいでいるにゃ。ささえる駒があるから、玉は銀を取れないにゃ。`
+  },
 })
 
 export const mateKei = matePattern({

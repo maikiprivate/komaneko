@@ -407,7 +407,7 @@ export const outeEscape = rulePattern<{ checker: PieceType }>({
   },
   instruction: () => '王手されているにゃ！玉を、取られないマスへ逃がすにゃ！',
   explanation: (_ctx, p) =>
-    `${label(p.checker)}がまっすぐねらっている先へ逃げても、まだ王手のままにゃ。相手の駒が動けないマスへ逃げるにゃ。`,
+    `${label(p.checker)}が${p.checker === 'kaku' ? 'ななめに' : 'まっすぐ'}ねらっている線の上へ逃げても、まだ王手のままにゃ。相手の駒が利いていないマスへ逃げるにゃ。`,
 })
 
 export const outeCapture = rulePattern<{ checker: PieceType }>({

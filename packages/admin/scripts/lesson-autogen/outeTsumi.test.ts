@@ -12,7 +12,7 @@
  *   生成とは別にアプリ側のルール（app/lib/shogi）で確かめ直す
  * - コースの形: 6ユニット、1ユニット4〜6レッスン、1レッスン5〜10ステップ、練習ユニットは指す問題だけ（応用練習は最初に要点スライド1枚）
  * - 応用・実戦（docs/plans/lesson-volume-up.md）: 足しても基本の問題は変わらない、難しさの確かめ、
- *   1手詰めはソルバーで詰む手がちょうど1つで自然な王手は詰まない、かわし方は2番目より歩2枚分以上よい
+ *   1手詰めはソルバーで詰む手がちょうど1つで自然な王手は詰まない、かわし方は2番目より香1枚分（3）以上よい
  */
 
 import { readFileSync } from 'node:fs'
@@ -23,6 +23,8 @@ import type { SequenceMove, SequenceStep } from '../../../app/mocks/lessonData'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
 import { parseSfen } from '../../src/lib/shogi/sfen'
 import { encodeUsi, moveKey } from '../content-audit/engine'
+import { cachedEvasion, evasionReadIssue } from '../content-audit/yaneuraou/evasion'
+import { placeKings } from '../content-audit/yaneuraou/kings'
 import {
   type Ctx,
   appHasMate1,
@@ -205,7 +207,21 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
       readFileSync(join(__dirname, 'output', 'oute-tsumi-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    const g = withSoundness(() => generate(42))
+    expect(withStableKeys(g.data)).toEqual(committed)
+    // 王手のかわし方（応用・実戦）は、やねうら王で読んでも正解がはっきり1つ（読んだ結果が evasion.json にある）
+    let n = 0
+    for (const l of g.lessons) {
+      for (const p of l.problems.filter((x) => (x.meta as EvasionMeta)?.kind === 'evasion')) {
+        n++
+        const answers = [...new Set(p.moveTree.map((path) => stepMove(path[0])))]
+        const read = cachedEvasion(placeKings(p.sfen, p.moveTree).sfen, answers)
+        const label = `${l.lessonTitle} ${p.patternId} ${p.sfen}`
+        expect(read, label).not.toBeNull()
+        if (read) expect(evasionReadIssue(read), label).toBeNull()
+      }
+    }
+    expect(n).toBeGreaterThanOrEqual(15)
   })
 
   it('コースの形: order 2・draft、6ユニット（練習は新12と応用練習）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
@@ -770,6 +786,34 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     }
   })
 
+  it('応用・実戦の解説: 「損」「よくない」だけで終わらず、相手の次の手（△）と何が起きるかを書く', () => {
+    for (const seed of [42, 1]) {
+      for (const l of generated(seed).lessons) {
+        for (const p of l.problems.filter((x) => isLeveled(x))) {
+          const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}: ${p.explanation}`
+          expect(p.explanation, label).not.toMatch(/正解よりも損|損になるにゃ|よくないにゃ/)
+          // 読みにくい文: 「△２二金とと金を」、逃げ道が1つなのに「全部ふさがる」、「玉で桂を取る（逃げる）」
+          expect(p.explanation, label).not.toMatch(
+            /とと金|た[１-９][一二三四五六七八九]も、全部|^玉で.*（逃げる/,
+          )
+          if (p.patternId === 'ap-kifu-dou') continue
+          // 相手の手を棋譜で言う（取られる・逃げられる・取り返せる・詰む手順）
+          expect(p.explanation, label).toMatch(/[△▲][１-９][一二三四五六七八九]/)
+          if ((p.meta as EvasionMeta)?.kind === 'evasion') {
+            // 正解のよいわけ（取られない・取り返せる）と、まぎれで何を取られるか
+            expect(p.explanation, label).toMatch(/取られる駒がない|取り返せる/)
+            expect(p.explanation, label).toMatch(/を取られてしまうにゃ/)
+          }
+          if ((p.meta as { kind?: string })?.kind === 'mate') {
+            // 詰みのわけ（取れない・逃げるマスがない）
+            expect(p.explanation, label).toMatch(/取れない|取ることはできない|取れる駒もない/)
+            expect(p.explanation, label).toMatch(/ふさがる|逃げるマスもない/)
+          }
+        }
+      }
+    }
+  })
+
   it('応用・実戦の局面: 盤の駒が多い（詰み・かわし方は10枚以上、実戦の3手詰めは18枚以上）', () => {
     for (const seed of [42, 1]) {
       for (const l of generated(seed).lessons) {
@@ -782,7 +826,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     }
   })
 
-  it('応用・実戦のかわし方: 王手されていて、正解は2番目の手より歩2枚分以上よく、型の種類どおり', () => {
+  it('応用・実戦のかわし方: 王手されていて、正解は2番目の手より香1枚分（3）以上よく、型の種類どおり', () => {
     let n = 0
     for (const seed of [42, 1, 2]) {
       for (const l of generated(seed).lessons) {
@@ -790,7 +834,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
           n++
           const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
           const meta = p.meta as EvasionMeta
-          expect(meta.best - meta.second, label).toBeGreaterThanOrEqual(2)
+          expect(meta.best - meta.second, label).toBeGreaterThanOrEqual(3)
           const ctx = ctxOf(p.sfen)
           expect(ctx.legal.length, label).toBeGreaterThan(0)
           const ideas = new Set(
