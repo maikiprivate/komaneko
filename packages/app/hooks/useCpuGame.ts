@@ -3,12 +3,19 @@
  *
  * 1局の流れは lib/shogi/game.ts、CPU の手は lib/cpu/chooseMove.ts。
  * ここは盤のタップ（駒を選ぶ・動かす・打つ・成るか選ぶ）と、CPU の手番の進め方だけを扱う。
+ *
+ * サーバーの段（応用・上級・初段。lib/cpu/serverLevels.ts）は、CPU の手をサーバーに聞く。
+ * 通信できないときは serverError に理由を入れて止まる。「もう一度」（retryServer）か、
+ * 自作 CPU に切りかえる（switchToLocal。その対局の終わりまで）を選んでもらう。
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import { getServerCpuMove, serverCpuErrorMessage } from '@/lib/api/cpu'
 import { chooseMoveAsync } from '@/lib/cpu/chooseMove'
 import type { CpuLevelId } from '@/lib/cpu/levels'
+import { fromUsiMove, toUsiMove } from '@/lib/cpu/server/usi'
+import { type AnyCpuLevelId, getServerCpuLevel, isServerCpuLevelId } from '@/lib/cpu/serverLevels'
 import {
   type GameRecord,
   createGame,
@@ -45,6 +52,12 @@ export interface UseCpuGameReturn {
   pendingPromotion: PendingPromotion | null
   lastMove: { from?: Position; to: Position } | null
   canUndo: boolean
+  /** サーバーの段で、サーバーに聞けなかったときの理由（駒猫のセリフ） */
+  serverError: string | null
+  /** 自作 CPU に切りかえたときの段（サーバーの段で通信できなかったとき） */
+  localFallback: CpuLevelId | null
+  retryServer: () => void
+  switchToLocal: () => void
   handleCellPress: (row: number, col: number) => void
   handleCapturedPress: (pieceType: PieceType) => void
   handlePromotionSelect: (promote: boolean) => void
@@ -57,8 +70,13 @@ const samePos = (a: Position, b: Position) => a.row === b.row && a.col === b.col
 
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameReturn {
+export function useCpuGame(levelId: AnyCpuLevelId, playerSide: Player): UseCpuGameReturn {
   const cpuSide = opponentOf(playerSide)
+  const isServerLevel = isServerCpuLevelId(levelId)
+  const [serverError, setServerError] = useState<string | null>(null)
+  const [localFallback, setLocalFallback] = useState<CpuLevelId | null>(null)
+  // 「もう一度」でサーバーに聞き直すための合図
+  const [retryCount, setRetryCount] = useState(0)
   const [game, setGame] = useState<GameRecord>(() => createGame())
   const [selectedPosition, setSelectedPosition] = useState<Position | null>(null)
   const [selectedCaptured, setSelectedCaptured] = useState<PieceType | null>(null)
@@ -66,7 +84,7 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
 
   const boardState = currentState(game)
   const isPlayerTurn = !game.result && boardState.turn === playerSide
-  const isCpuThinking = !game.result && boardState.turn === cpuSide
+  const isCpuThinking = !game.result && boardState.turn === cpuSide && !serverError
   const isInCheck = isCheck(boardState.board, boardState.turn)
 
   // プレイヤーの合法手（禁じ手はここで除かれる）
@@ -105,24 +123,59 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
   )
 
   // CPU の手番: 考えて指す（UI を止めないよう chooseMoveAsync で少しずつ考える）
+  // サーバーの段はサーバーに聞く（切りかえたあとは自作 CPU）
+  const askServer = isServerLevel && !localFallback
+  // biome-ignore lint/correctness/useExhaustiveDependencies: retryCount は「もう一度」の合図
   useEffect(() => {
     if (game.result || currentState(game).turn !== cpuSide) return
     let cancelled = false
     const state = currentState(game)
+    const thinkLocal = (id: CpuLevelId) =>
+      chooseMoveAsync(state, id, { isCancelled: () => cancelled, game })
+    const thinkServer = async () => {
+      if (!isServerCpuLevelId(levelId)) return null
+      const reply = await getServerCpuMove({ level: levelId, moves: game.moves.map(toUsiMove) })
+      if (reply.move === 'resign') return 'resign' as const
+      const move = fromUsiMove(state, reply.move)
+      if (!move) throw new Error(`サーバーの手が指せない: ${reply.move}`)
+      return move
+    }
     const think = async () => {
-      const [move] = await Promise.all([
-        chooseMoveAsync(state, levelId, { isCancelled: () => cancelled, game }),
-        delay(CPU_MIN_DELAY_MS),
-      ])
-      if (cancelled || !move) return
-      // 考えている間に待った・投了などで局面が変わっていたら指さない
-      setGame((g) => (g === game ? playMoveUnchecked(g, move) : g))
+      setServerError(null)
+      try {
+        const [move] = await Promise.all([
+          askServer
+            ? thinkServer()
+            : thinkLocal(localFallback ?? (isServerCpuLevelId(levelId) ? 'honki' : levelId)),
+          delay(CPU_MIN_DELAY_MS),
+        ])
+        if (cancelled || !move) return
+        if (move === 'resign') {
+          setGame((g) => (g === game ? resignGame(g, cpuSide) : g))
+          return
+        }
+        // 考えている間に待った・投了などで局面が変わっていたら指さない
+        setGame((g) => (g === game ? playMoveUnchecked(g, move) : g))
+      } catch (error) {
+        if (!cancelled) setServerError(serverCpuErrorMessage(error))
+      }
     }
     think()
     return () => {
       cancelled = true
     }
-  }, [game, cpuSide, levelId])
+  }, [game, cpuSide, levelId, askServer, localFallback, retryCount])
+
+  const retryServer = useCallback(() => {
+    setServerError(null)
+    setRetryCount((n) => n + 1)
+  }, [])
+
+  const switchToLocal = useCallback(() => {
+    if (!isServerCpuLevelId(levelId)) return
+    setServerError(null)
+    setLocalFallback(getServerCpuLevel(levelId).fallback)
+  }, [levelId])
 
   const selectBoardPiece = useCallback((pos: Position) => {
     setSelectedCaptured(null)
@@ -248,6 +301,10 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
     pendingPromotion,
     lastMove,
     canUndo,
+    serverError,
+    localFallback,
+    retryServer,
+    switchToLocal,
     handleCellPress,
     handleCapturedPress,
     handlePromotionSelect,

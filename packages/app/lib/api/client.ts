@@ -37,7 +37,12 @@ export type ApiErrorCode =
   | 'SKIP_TEST_ATTEMPT_FINISHED'
   | 'SKIP_TEST_ATTEMPT_EXPIRED'
   | 'SKIP_TEST_ANSWER_OUT_OF_ORDER'
+  | 'CPU_ILLEGAL_POSITION'
+  | 'CPU_GAME_OVER'
+  | 'CPU_BUSY'
+  | 'CPU_ENGINE_UNAVAILABLE'
   | 'RATE_LIMITED'
+  | 'ROUTE_NOT_FOUND'
   | 'INTERNAL_ERROR'
   | 'DATABASE_ERROR'
   | 'NETWORK_ERROR'
@@ -245,7 +250,12 @@ export function getErrorMessage(code: ApiErrorCode): string {
     SKIP_TEST_ATTEMPT_FINISHED: 'この飛び級テストはもう終わっています',
     SKIP_TEST_ATTEMPT_EXPIRED: '時間が過ぎたので、この飛び級テストは終わりました',
     SKIP_TEST_ANSWER_OUT_OF_ORDER: '答える問題の順番がちがいます',
+    CPU_ILLEGAL_POSITION: '局面か指し手が正しくありません',
+    CPU_GAME_OVER: 'この局面ではもう指せる手がありません',
+    CPU_BUSY: 'サーバーが混みあっています。少し待ってからもう一度お試しください',
+    CPU_ENGINE_UNAVAILABLE: 'サーバーの CPU がいまお休み中です',
     RATE_LIMITED: 'リクエストが多すぎます。しばらくしてからもう一度お試しください',
+    ROUTE_NOT_FOUND: '指定された URL が見つかりません',
     INTERNAL_ERROR: 'サーバーエラーが発生しました',
     DATABASE_ERROR: 'サーバーエラーが発生しました',
     NETWORK_ERROR: 'ネットワークに接続できません',

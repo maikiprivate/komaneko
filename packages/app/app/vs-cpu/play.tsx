@@ -22,6 +22,7 @@ import { radius, spacing, typography } from '@/constants/Theme'
 import { useBoardLayout } from '@/hooks/useBoardLayout'
 import { useCpuGame } from '@/hooks/useCpuGame'
 import { getCpuLevel } from '@/lib/cpu/levels'
+import { getDisplayCpuLevel } from '@/lib/cpu/serverLevels'
 import {
   type AdvantageBand,
   type GameScene,
@@ -45,7 +46,7 @@ const LONG_THINK_MS = 1200
 export default function VsCpuPlayScreen() {
   const insets = useSafeAreaInsets()
   const params = useLocalSearchParams<{ level?: string; side?: string }>()
-  const level = getCpuLevel(params.level)
+  const level = getDisplayCpuLevel(params.level)
   const playerSide: Player = params.side === 'gote' ? 'gote' : 'sente'
 
   const g = useCpuGame(level.id, playerSide)
@@ -96,6 +97,11 @@ export default function VsCpuPlayScreen() {
     bandRef.current = moment.announcedBand
     setMessage(say(moment.scene, moment.piece))
   }, [game, playerSide, say])
+
+  // サーバーに聞けなかったときは、駒猫が理由を言う
+  useEffect(() => {
+    if (g.serverError) setMessage(g.serverError)
+  }, [g.serverError])
 
   // 長考: CPU がしばらく考えているときのひとこと
   useEffect(() => {
@@ -154,7 +160,13 @@ export default function VsCpuPlayScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: `駒猫と対局 ・ ${level.label}` }} />
+      <Stack.Screen
+        options={{
+          title: g.localFallback
+            ? `駒猫と対局 ・ ${getCpuLevel(g.localFallback).label}（代わり）`
+            : `駒猫と対局 ・ ${level.label}`,
+        }}
+      />
       <View style={styles.screen}>
         <View style={styles.commentArea}>
           <KomanekoComment message={message} />
@@ -166,6 +178,7 @@ export default function VsCpuPlayScreen() {
             isCpuThinking={g.isCpuThinking}
             isOver={!!game.result}
             isInCheck={g.isInCheck}
+            isStopped={!!g.serverError}
           />
           <Text style={styles.statusText} numberOfLines={1}>
             {game.result ? `${game.moves.length}手で終局` : `${moveNumber}手目`} ・ {lastMoveText}
@@ -222,6 +235,26 @@ export default function VsCpuPlayScreen() {
                 />
               </View>
             </Card>
+          ) : g.serverError ? (
+            <Card raised contentStyle={styles.resultCard}>
+              <Text style={styles.resultReason}>
+                サーバーの駒猫に聞けなかったにゃ。もう一度聞くか、アプリの駒猫（
+                {getCpuLevel('honki').label}）に代わって続けられるにゃ
+              </Text>
+              <View style={styles.resultButtons}>
+                <SecondaryButton
+                  label={`${getCpuLevel('honki').label}で続ける`}
+                  onPress={g.switchToLocal}
+                  style={styles.resultButton}
+                />
+                <PrimaryButton
+                  label="もう一度"
+                  size="small"
+                  onPress={g.retryServer}
+                  style={styles.resultButton}
+                />
+              </View>
+            </Card>
           ) : (
             <View style={styles.actions}>
               <SecondaryButton
@@ -258,16 +291,26 @@ function TurnBadge({
   isCpuThinking,
   isOver,
   isInCheck,
+  isStopped,
 }: {
   isPlayerTurn: boolean
   isCpuThinking: boolean
   isOver: boolean
   isInCheck: boolean
+  /** サーバーに聞けずに止まっている */
+  isStopped: boolean
 }) {
   if (isOver) {
     return (
       <View style={[styles.badge, styles.badgeOver]}>
         <Text style={[styles.badgeText, { color: palette.white }]}>終局</Text>
+      </View>
+    )
+  }
+  if (isStopped) {
+    return (
+      <View style={[styles.badge, styles.badgeCpu]}>
+        <Text style={[styles.badgeText, { color: palette.inkSub }]}>つながりません</Text>
       </View>
     )
   }

@@ -12,6 +12,9 @@ import { adminSkipTestRouter } from './modules/admin/skip-test/skip-test.router.
 import { adminTsumeshogiRouter } from './modules/admin/tsumeshogi/tsumeshogi.router.js'
 import { adminUsersRouter } from './modules/admin/users/users.router.js'
 import { authRouter } from './modules/auth/auth.router.js'
+import { checkCpuEngineFiles, readCpuEngineConfig } from './modules/cpu/cpu.enabled.js'
+import { cpuRouter } from './modules/cpu/cpu.router.js'
+import { type EnginePool, createYaneuraouPool } from './modules/cpu/engine-pool.js'
 import { dailyRouter } from './modules/daily/daily.router.js'
 import { feedbackRouter } from './modules/feedback/feedback.router.js'
 import { heartsRouter } from './modules/hearts/hearts.router.js'
@@ -30,6 +33,11 @@ export interface BuildAppOptions {
    * 既定は Fly の上で動いているとき（FLY_APP_NAME があるとき）だけ true
    */
   trustFlyClientIp?: boolean
+  /**
+   * サーバーの CPU（やねうら王）のプール。省略すると環境変数（YANEURAOU_BIN・YANEURAOU_EVAL_DIR）から作る。
+   * null なら CPU の API を出さない（テスト用）
+   */
+  cpuPool?: EnginePool | null
 }
 
 export async function buildApp(options: BuildAppOptions = {}) {
@@ -145,5 +153,36 @@ export async function buildApp(options: BuildAppOptions = {}) {
     await app.register(adminKifuRouter, { prefix: '/api/admin/kifu' })
   }
 
+  // サーバーの CPU（やねうら王）。設定があるときだけ出す（docs/designs/cpu-yaneuraou.md）
+  const cpuPool = options.cpuPool === undefined ? createCpuPoolFromEnv(app.log) : options.cpuPool
+  if (cpuPool) {
+    await app.register(cpuRouter, { prefix: '/api/cpu', pool: cpuPool })
+    app.addHook('onClose', async () => {
+      await cpuPool.close()
+    })
+  }
+
   return app
+}
+
+function createCpuPoolFromEnv(log: {
+  warn: (obj: unknown, msg?: string) => void
+  info: (obj: unknown, msg?: string) => void
+}) {
+  const config = readCpuEngineConfig()
+  if (!config) return null
+  for (const problem of checkCpuEngineFiles(config)) log.warn(problem)
+  const pool = createYaneuraouPool(
+    { bin: config.bin, evalDir: config.evalDir, fvScale: config.fvScale, hashMb: config.hashMb },
+    {
+      size: config.poolSize,
+      maxQueue: config.maxQueue,
+      queueTimeoutMs: config.queueTimeoutMs,
+      log,
+    },
+  )
+  // 最初の1手を待たせないよう、先に起こしておく
+  void pool.warmUp()
+  log.info({ poolSize: config.poolSize }, 'サーバーの CPU（やねうら王）を使う')
+  return pool
 }

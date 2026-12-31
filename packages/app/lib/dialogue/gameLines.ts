@@ -10,7 +10,7 @@
  */
 
 import { evaluate } from '../cpu/evaluate'
-import type { CpuLevelId } from '../cpu/levels'
+import type { AnyCpuLevelId } from '../cpu/serverLevels'
 import { type GameRecord, opponentOf } from '../shogi/game'
 import type { PieceType, Player } from '../shogi/types'
 
@@ -180,9 +180,10 @@ export const GAME_LINES: Record<GameScene, readonly GameLineEntry[]> = {
 }
 
 /** 強さの段 → 口調 */
-export function toneForLevel(levelId: CpuLevelId): GameTone {
+export function toneForLevel(levelId: AnyCpuLevelId): GameTone {
   if (levelId === 'hajimete' || levelId === 'yasashii') return 'gentle'
-  if (levelId === 'honki') return 'proud'
+  if (levelId === 'honki' || levelId === 'oyo' || levelId === 'jokyu' || levelId === 'shodan')
+    return 'proud'
   return 'normal'
 }
 

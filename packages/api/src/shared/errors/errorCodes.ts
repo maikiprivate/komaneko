@@ -96,6 +96,15 @@ export const ErrorCodes = {
   KIFU_PARSE_ERROR: { status: 400, message: '棋譜が読めません' },
   KIFU_DUPLICATE: { status: 409, message: '同じ棋譜がもうあります' },
 
+  // ========== サーバーの CPU（やねうら王） ==========
+  CPU_ILLEGAL_POSITION: { status: 400, message: '局面か指し手が正しくありません' },
+  CPU_GAME_OVER: { status: 400, message: 'この局面ではもう指せる手がありません' },
+  CPU_BUSY: {
+    status: 503,
+    message: 'いまサーバーの駒猫が混みあっています。少し待ってからもう一度お試しください',
+  },
+  CPU_ENGINE_UNAVAILABLE: { status: 503, message: 'サーバーの駒猫がいまお休み中です' },
+
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },
 

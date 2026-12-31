@@ -3,14 +3,22 @@
  */
 
 import { router, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { PrimaryButton, Raised, Segment, SpeechBubble, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { borderWidth, radius, spacing, step, typography } from '@/constants/Theme'
-import { CPU_LEVELS, type CpuLevel, DEFAULT_CPU_LEVEL, getCpuLevel } from '@/lib/cpu/levels'
+import { getServerCpuLevels, serverCpuErrorMessage } from '@/lib/api/cpu'
+import { CPU_LEVELS, DEFAULT_CPU_LEVEL } from '@/lib/cpu/levels'
+import {
+  type DisplayCpuLevel,
+  SERVER_CPU_LEVELS,
+  type ServerCpuLevelId,
+  getDisplayCpuLevel,
+  isServerCpuLevelId,
+} from '@/lib/cpu/serverLevels'
 import type { Player } from '@/lib/shogi/types'
 
 const { palette } = Colors
@@ -25,11 +33,35 @@ export default function VsCpuSetupScreen() {
   const insets = useSafeAreaInsets()
   // 前回の対局から戻ってきたときなどに、選んでいた強さを引きつぐ
   const params = useLocalSearchParams<{ level?: string; side?: string }>()
-  const [levelId, setLevelId] = useState(getCpuLevel(params.level ?? DEFAULT_CPU_LEVEL).id)
+  const [levelId, setLevelId] = useState(getDisplayCpuLevel(params.level ?? DEFAULT_CPU_LEVEL).id)
   const [side, setSide] = useState<Player>(params.side === 'gote' ? 'gote' : 'sente')
-  const level = getCpuLevel(levelId)
+  const level = getDisplayCpuLevel(levelId)
+
+  // サーバーの段が使えるか（サーバーに CPU の設定がなければ使えない）
+  const [server, setServer] = useState<
+    | { state: 'checking' }
+    | { state: 'ready'; levels: ServerCpuLevelId[] }
+    | { state: 'unavailable'; message: string }
+  >({ state: 'checking' })
+  useEffect(() => {
+    let cancelled = false
+    getServerCpuLevels()
+      .then((levels) => {
+        if (!cancelled) setServer({ state: 'ready', levels })
+      })
+      .catch((error) => {
+        if (!cancelled) setServer({ state: 'unavailable', message: serverCpuErrorMessage(error) })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  const serverLevelEnabled = (id: ServerCpuLevelId) =>
+    server.state === 'ready' && server.levels.includes(id)
+  const canStart = !isServerCpuLevelId(levelId) || serverLevelEnabled(levelId)
 
   const handleStart = () => {
+    if (!canStart) return
     router.push({ pathname: '/vs-cpu/play', params: { level: levelId, side } })
   }
 
@@ -51,8 +83,28 @@ export default function VsCpuSetupScreen() {
           {CPU_LEVELS.map((l) => (
             <LevelRow
               key={l.id}
+              level={{ ...l, server: false }}
+              selected={l.id === levelId}
+              onPress={() => setLevelId(l.id)}
+            />
+          ))}
+        </View>
+
+        <Text style={styles.sectionTitle}>もっと強い相手</Text>
+        <Text style={styles.serverNote}>
+          {server.state === 'unavailable'
+            ? server.message
+            : server.state === 'checking'
+              ? 'サーバーの駒猫に聞いているにゃ…'
+              : 'インターネットにつないで、サーバーの駒猫が考えるにゃ'}
+        </Text>
+        <View style={styles.levels}>
+          {SERVER_CPU_LEVELS.map((l) => (
+            <LevelRow
+              key={l.id}
               level={l}
               selected={l.id === levelId}
+              disabled={!serverLevelEnabled(l.id)}
               onPress={() => setLevelId(l.id)}
             />
           ))}
@@ -64,7 +116,12 @@ export default function VsCpuSetupScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
-        <PrimaryButton label="対局をはじめる" showChevron onPress={handleStart} />
+        <PrimaryButton
+          label="対局をはじめる"
+          showChevron
+          onPress={handleStart}
+          disabled={!canStart}
+        />
       </View>
     </View>
   )
@@ -73,17 +130,21 @@ export default function VsCpuSetupScreen() {
 function LevelRow({
   level,
   selected,
+  disabled = false,
   onPress,
 }: {
-  level: CpuLevel
+  level: DisplayCpuLevel
   selected: boolean
+  disabled?: boolean
   onPress: () => void
 }) {
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
+      style={disabled && styles.disabled}
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled }}
       accessibilityLabel={`${level.label} ${level.summary} 星${level.stars}`}
     >
       {({ pressed }) => (
@@ -98,17 +159,29 @@ function LevelRow({
             {selected && <View style={styles.radioDot} />}
           </View>
           <View style={styles.levelText}>
-            <Text style={styles.levelLabel}>{level.label}</Text>
+            <View style={styles.labelRow}>
+              <Text style={styles.levelLabel}>{level.label}</Text>
+              {level.server && (
+                <View style={styles.serverPill}>
+                  <Text style={styles.serverPillText}>通信</Text>
+                </View>
+              )}
+            </View>
             <Text style={styles.levelSummary}>{level.summary}</Text>
           </View>
-          <Stars count={level.stars} max={CPU_LEVELS.length} />
+          <Stars
+            count={Math.min(level.stars, CPU_LEVELS.length)}
+            max={CPU_LEVELS.length}
+            extra={Math.max(0, level.stars - CPU_LEVELS.length)}
+          />
         </Raised>
       )}
     </Pressable>
   )
 }
 
-function Stars({ count, max }: { count: number; max: number }) {
+/** extra: 星7つより強い段（サーバーの段）の「+1」など */
+function Stars({ count, max, extra = 0 }: { count: number; max: number; extra?: number }) {
   return (
     <View style={styles.stars} accessibilityElementsHidden>
       {Array.from({ length: max }, (_, i) => (
@@ -117,6 +190,7 @@ function Stars({ count, max }: { count: number; max: number }) {
           ★
         </Text>
       ))}
+      {extra > 0 && <Text style={[styles.star, styles.starExtra]}>+{extra}</Text>}
     </View>
   )
 }
@@ -208,6 +282,36 @@ const styles = StyleSheet.create({
   star: {
     fontSize: 13,
     fontWeight: '900',
+  },
+  starExtra: {
+    color: palette.orangeDeep,
+    marginLeft: 2,
+  },
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  serverPill: {
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: radius.pill,
+    backgroundColor: palette.track,
+  },
+  serverPillText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: palette.inkSub,
+  },
+  serverNote: {
+    ...typography.body,
+    fontSize: 13,
+    color: palette.inkSub,
+    marginTop: -4,
+    marginBottom: spacing.sm,
+  },
+  disabled: {
+    opacity: 0.45,
   },
   note: {
     ...typography.body,
