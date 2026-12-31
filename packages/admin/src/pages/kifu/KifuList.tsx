@@ -100,12 +100,16 @@ export function KifuList() {
   // 数を打つ欄は、打ち終わってから（Enter・欄を離れたとき）反映する
   const [minMoves, setMinMoves] = useState(query.minMoves?.toString() ?? '')
   const [maxMoves, setMaxMoves] = useState(query.maxMoves?.toString() ?? '')
+  const [minRate, setMinRate] = useState(query.minRate?.toString() ?? '')
+  const [maxRate, setMaxRate] = useState(query.maxRate?.toString() ?? '')
   const [searchText, setSearchText] = useState(query.q ?? '')
   useEffect(() => {
     setMinMoves(query.minMoves?.toString() ?? '')
     setMaxMoves(query.maxMoves?.toString() ?? '')
+    setMinRate(query.minRate?.toString() ?? '')
+    setMaxRate(query.maxRate?.toString() ?? '')
     setSearchText(query.q ?? '')
-  }, [query.minMoves, query.maxMoves, query.q])
+  }, [query.minMoves, query.maxMoves, query.minRate, query.maxRate, query.q])
 
   const update = (changes: Record<string, string | undefined>) => {
     const next = new URLSearchParams(searchParams)
@@ -143,6 +147,8 @@ export function KifuList() {
     update({
       minMoves: minMoves.trim() || undefined,
       maxMoves: maxMoves.trim() || undefined,
+      minRate: minRate.trim() || undefined,
+      maxRate: maxRate.trim() || undefined,
       q: searchText.trim() || undefined,
     })
   }
@@ -283,6 +289,29 @@ export function KifuList() {
             className="w-20 text-sm border border-slate-200 rounded-lg px-2 py-1.5"
           />
         </Field>
+        <Field label="レーティング（両者とも）">
+          <span className="text-xs text-slate-400">R</span>
+          <input
+            aria-label="レーティング（以上）"
+            inputMode="numeric"
+            value={minRate}
+            onChange={(e) => setMinRate(e.target.value)}
+            onBlur={() => applyNumbers()}
+            placeholder="下限なし"
+            className="w-20 text-sm border border-slate-200 rounded-lg px-2 py-1.5"
+          />
+          <span className="text-xs text-slate-400">以上 〜</span>
+          <input
+            aria-label="レーティング（以下）"
+            inputMode="numeric"
+            value={maxRate}
+            onChange={(e) => setMaxRate(e.target.value)}
+            onBlur={() => applyNumbers()}
+            placeholder="上限なし"
+            className="w-20 text-sm border border-slate-200 rounded-lg px-2 py-1.5"
+          />
+          <span className="text-xs text-slate-400">以下</span>
+        </Field>
         <Field label="対局日">
           <input
             type="date"
@@ -347,6 +376,13 @@ export function KifuList() {
             条件を消す
           </button>
         )}
+        <p className="w-full text-[11px] text-slate-400 leading-relaxed">
+          レーティングは先手・後手の両方がその範囲に入る対局だけを出します。どちらかにレーティングのない対局（Floodgate
+          の記録にないもの）は、レーティングを指定すると出ません
+          {(query.minRate !== undefined || query.maxRate !== undefined) && (
+            <span className="ml-1 text-amber-700">（いまレーティングで絞り込み中）</span>
+          )}
+        </p>
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">

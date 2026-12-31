@@ -18,10 +18,25 @@
 ### できること
 - **Floodgate の 2025 年の棋譜をまとめて取り込む**スクリプト（手元の DB へ。途中で止めても続きから。同じ棋譜は飛ばす）
 - 管理画面「参考棋譜」（手元だけ）
-  - **一覧と絞り込み**: 戦型（先手・後手・どちらか）、形（相居飛車・対抗形・相振り飛車）、囲い（先手・後手・どちらか）、手数（以上・以下）、対局日（日本時間）、勝敗、出典、対局者の名前。並びは新しい順・古い順・手数の多い順・少ない順。条件は URL に残る
+  - **一覧と絞り込み**: 戦型（先手・後手・どちらか）、形（相居飛車・対抗形・相振り飛車）、囲い（先手・後手・どちらか）、手数（以上・以下）、レーティング（両者とも R◯◯ 以上・以下）、対局日（日本時間）、勝敗、出典、対局者の名前。並びは新しい順・古い順・手数の多い順・少ない順。条件は URL に残る
   - **盤で再生**: 1手ずつ・最初・最後、← → キー、指し手の一覧から選ぶ、盤を回す。囲いが完成した手数へ飛べる。その局面の SFEN を出す
   - **1局の取り込み**（貼り付け・ファイル。KIF・KI2・CSA・USI・JKF。Shift_JIS のファイルも読む）。「読み取る」で中身（手数・結果・戦型・囲い・同じ棋譜があるか）を見てから保存。出典は必須。オーナーの答えで出典は Floodgate だけなので、今は使わなくてよい（作るのが軽かったので入れた）
 - 戦型・囲いの自動判定（下の「戦型・囲いの決め方」）
+
+### レーティングで絞る
+- 「両者とも R◯◯ 以上」「両者とも R◯◯ 以下」。先手・後手の**両方**がその範囲に入る対局だけを出す
+- **レーティングのない対局**（Floodgate の記録に `black_rate` / `white_rate` がないもの。片方でもない対局）は、レーティングを指定すると**出ない**。指定しなければ出る。画面の絞り込み欄の下にもそう書いた
+- 手元の DB の分布（127,778 局。**低いほうの R** で数えた）:
+
+| 低いほうの R | 局数 |
+|---|---|
+| 〜2000 | 30,917 |
+| 2000〜3000 | 13,518 |
+| 3000〜4000 | 44,600 |
+| 4000〜 | 15,628 |
+| 片方または両方なし | 23,115（先手なし 12,449・後手なし 12,418・両方なし 1,752） |
+
+  1人ずつで見ると R の最小は −796、最大は 4787
 
 ### 本番に出さない仕組み（どちらにしたか）
 **本番に影響しない形**にした。本番の DB にはテーブルも作らない。
@@ -101,7 +116,7 @@ npx pnpm@9.14.2 --filter @komaneko/api kifu:import-floodgate
 ### API（管理者だけ・手元だけ）
 | メソッド | パス | 説明 |
 |---|---|---|
-| GET | /api/admin/kifu | 一覧（`style`・`styleSide`・`matchup`・`castle`・`castleSide`・`minMoves`・`maxMoves`・`from`・`to`・`result`・`source`・`q`・`sort`・`page`・`perPage`）。ページ指定方式 |
+| GET | /api/admin/kifu | 一覧（`style`・`styleSide`・`matchup`・`castle`・`castleSide`・`minMoves`・`maxMoves`・`minRate`・`maxRate`・`from`・`to`・`result`・`source`・`q`・`sort`・`page`・`perPage`）。ページ指定方式 |
 | GET | /api/admin/kifu/counts | 件数（出典ごと） |
 | GET | /api/admin/kifu/:id | 1局（手ごとの局面 `replay` つき） |
 | POST | /api/admin/kifu/preview | 棋譜を読むだけ（保存しない） |
@@ -356,11 +371,13 @@ model KifuLessonLink {
 |---|---|
 | 一覧（何も絞り込まない。127,778 局） | `docs/designs/images/kifu-collection/screen-list.png` |
 | 絞り込み（先手の四間飛車・先手の本美濃・対抗形・80手以上・2025年7〜12月・先手勝ち → 119 局） | `docs/designs/images/kifu-collection/screen-filter.png` |
+| レーティング（四間飛車・両者とも R3000 以上 → 4,649 局） | `docs/designs/images/kifu-collection/screen-rating.png` |
 | 盤で再生（先手四間飛車・本美濃が 21 手目で完成した局面） | `docs/designs/images/kifu-collection/screen-view.png` |
 | 1局の取り込み（KIF を貼って「読み取る」を押したところ） | `docs/designs/images/kifu-collection/screen-import.png` |
 
 ![一覧](images/kifu-collection/screen-list.png)
 ![絞り込み](images/kifu-collection/screen-filter.png)
+![レーティング](images/kifu-collection/screen-rating.png)
 ![盤で再生](images/kifu-collection/screen-view.png)
 ![1局の取り込み](images/kifu-collection/screen-import.png)
 

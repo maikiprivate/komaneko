@@ -29,6 +29,9 @@ export const listKifuQuerySchema = z.object({
   castleSide: sideSchema,
   minMoves: optionalInt(0, 10000),
   maxMoves: optionalInt(0, 10000),
+  /** レーティング（両者とも。どちらかにレーティングがない対局は、指定すると出ない） */
+  minRate: optionalInt(-10000, 10000),
+  maxRate: optionalInt(-10000, 10000),
   /** 対局日（日本時間）。from 以上 to 以下 */
   from: dateSchema.optional(),
   to: dateSchema.optional(),

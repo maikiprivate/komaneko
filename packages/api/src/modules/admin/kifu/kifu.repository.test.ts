@@ -34,6 +34,17 @@ describe('buildKifuWhere', () => {
     })
   })
 
+  it('レーティングは両者とも（上限・下限）', () => {
+    expect(where({ minRate: '3000', maxRate: '4000' })).toEqual({
+      AND: [
+        { senteRate: { gte: 3000 } },
+        { goteRate: { gte: 3000 } },
+        { senteRate: { lte: 4000 } },
+        { goteRate: { lte: 4000 } },
+      ],
+    })
+  })
+
   it('手数・勝敗・出典・対局者', () => {
     expect(
       where({ minMoves: '40', maxMoves: '120', result: 'gote', source: 'floodgate', q: 'gikou' }),

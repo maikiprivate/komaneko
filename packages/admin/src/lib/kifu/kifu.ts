@@ -111,6 +111,8 @@ export function parseKifuQuery(params: URLSearchParams): KifuListQuery {
     castleSide: pick(SIDE_LABELS, params.get('castleSide')) ?? 'any',
     minMoves: intOf(params.get('minMoves'), 0),
     maxMoves: intOf(params.get('maxMoves'), 0),
+    minRate: intOf(params.get('minRate'), -10000),
+    maxRate: intOf(params.get('maxRate'), -10000),
     from: dateOf(params.get('from')),
     to: dateOf(params.get('to')),
     result: pick(RESULT_LABELS, params.get('result')),
@@ -128,6 +130,8 @@ export function hasKifuFilter(query: KifuListQuery): boolean {
       query.castle ||
       query.minMoves !== undefined ||
       query.maxMoves !== undefined ||
+      query.minRate !== undefined ||
+      query.maxRate !== undefined ||
       query.from ||
       query.to ||
       query.result ||

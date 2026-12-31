@@ -51,6 +51,13 @@ export function buildKifuWhere(filter: ListKifuQuery): Prisma.KifuWhereInput {
   }
   if (filter.minMoves !== undefined) and.push({ moveCount: { gte: filter.minMoves } })
   if (filter.maxMoves !== undefined) and.push({ moveCount: { lte: filter.maxMoves } })
+  // レーティングは両者とも。レーティングのない側があると当てはまらない（gte・lte は null に当てはまらない）
+  if (filter.minRate !== undefined) {
+    and.push({ senteRate: { gte: filter.minRate } }, { goteRate: { gte: filter.minRate } })
+  }
+  if (filter.maxRate !== undefined) {
+    and.push({ senteRate: { lte: filter.maxRate } }, { goteRate: { lte: filter.maxRate } })
+  }
   if (filter.from) and.push({ playedAt: { gte: jstStartOf(filter.from) } })
   if (filter.to) {
     const next = jstStartOf(filter.to)

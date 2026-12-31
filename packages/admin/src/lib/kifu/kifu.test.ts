@@ -20,7 +20,7 @@ describe('parseKifuQuery', () => {
   it('条件を読み、知らない値は無視する', () => {
     const q = parseKifuQuery(
       new URLSearchParams(
-        'style=shiken&styleSide=sente&castle=hon_mino&minMoves=40&maxMoves=x&from=2025-01-01&to=2025/2/1&result=gote&sort=longest&page=3&matchup=nope',
+        'style=shiken&styleSide=sente&castle=hon_mino&minMoves=40&maxMoves=x&minRate=3000&maxRate=abc&from=2025-01-01&to=2025/2/1&result=gote&sort=longest&page=3&matchup=nope',
       ),
     )
     expect(q).toMatchObject({
@@ -29,6 +29,8 @@ describe('parseKifuQuery', () => {
       castle: 'hon_mino',
       minMoves: 40,
       maxMoves: undefined,
+      minRate: 3000,
+      maxRate: undefined,
       from: '2025-01-01',
       to: undefined,
       result: 'gote',

@@ -71,6 +71,9 @@ export interface KifuListQuery {
   castleSide: KifuSide
   minMoves?: number
   maxMoves?: number
+  /** レーティング（両者とも） */
+  minRate?: number
+  maxRate?: number
   from?: string
   to?: string
   result?: KifuResult
