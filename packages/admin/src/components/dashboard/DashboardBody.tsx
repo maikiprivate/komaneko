@@ -1,5 +1,5 @@
 /**
- * ダッシュボード 案B: 「今日使った人」を大きく出し、30日の棒グラフを横に。
+ * ダッシュボードの中身: 「今日使った人」を大きく出し、30日の棒グラフを横に。
  * その下に登録・今日の1問・レッスンを小さなグラフと一言で、いちばん下にコンテンツの数を1行で
  */
 
@@ -21,7 +21,7 @@ function dailySentence(stats: DashboardStats): string {
   return today + yesterday
 }
 
-export function LayoutB({ stats }: { stats: DashboardStats }) {
+export function DashboardBody({ stats }: { stats: DashboardStats }) {
   const rateDiff = rateDeltaPoints(stats.daily.correctRate, stats.daily.yesterdayCorrectRate)
   const lessonDiff = stats.lessons.completionsToday - stats.lessons.completionsYesterday
 
