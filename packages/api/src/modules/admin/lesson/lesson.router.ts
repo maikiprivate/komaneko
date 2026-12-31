@@ -106,6 +106,14 @@ export async function adminLessonRouter(app: FastifyInstance) {
   })
 
   /**
+   * GET /courses/:id/impact - コースを消したときの影響（読み取りだけ。消す前の確認に使う）
+   */
+  app.get<{ Params: { id: string } }>('/courses/:id/impact', async (request, reply) => {
+    const impact = await lessonService.getCourseDeleteImpact(request.params.id)
+    return reply.send({ data: impact, meta: getMeta() })
+  })
+
+  /**
    * DELETE /courses/:id - コース削除（カスケード: Section, Lesson, Problem も削除）
    */
   app.delete<{ Params: { id: string } }>('/courses/:id', async (request, reply) => {
@@ -161,6 +169,14 @@ export async function adminLessonRouter(app: FastifyInstance) {
   })
 
   /**
+   * GET /sections/:id/impact - セクションを消したときの影響（読み取りだけ）
+   */
+  app.get<{ Params: { id: string } }>('/sections/:id/impact', async (request, reply) => {
+    const impact = await lessonService.getSectionDeleteImpact(request.params.id)
+    return reply.send({ data: impact, meta: getMeta() })
+  })
+
+  /**
    * DELETE /sections/:id - セクション削除（カスケード: Lesson, Problem も削除）
    */
   app.delete<{ Params: { id: string } }>('/sections/:id', async (request, reply) => {
@@ -213,6 +229,14 @@ export async function adminLessonRouter(app: FastifyInstance) {
     }
     const lesson = await lessonService.updateLesson(request.params.id, parseResult.data)
     return reply.send({ data: lesson, meta: getMeta() })
+  })
+
+  /**
+   * GET /lessons/:id/impact - レッスンを消したときの影響（読み取りだけ）
+   */
+  app.get<{ Params: { id: string } }>('/lessons/:id/impact', async (request, reply) => {
+    const impact = await lessonService.getLessonDeleteImpact(request.params.id)
+    return reply.send({ data: impact, meta: getMeta() })
   })
 
   /**

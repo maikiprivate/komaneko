@@ -2,7 +2,7 @@
  * レッスンサービス（ユーザー向け、読み取り専用）
  */
 
-import { lessonUsesHearts } from '@komaneko/shared'
+import { isCourseVisibleToUsers, lessonUsesHearts } from '@komaneko/shared'
 
 import { AppError } from '../../shared/errors/AppError.js'
 import type {
@@ -80,8 +80,8 @@ export class LessonService {
       throw new AppError('LESSON_NOT_FOUND')
     }
 
-    // 親コースが公開されていない場合もエラー
-    if (lesson.section.course.status !== 'published') {
+    // 親コースが公開されていない場合もエラー（下書き・アーカイブは出さない）
+    if (!isCourseVisibleToUsers(lesson.section.course.status)) {
       throw new AppError('LESSON_NOT_FOUND')
     }
 

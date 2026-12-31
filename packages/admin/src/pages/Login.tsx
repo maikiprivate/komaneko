@@ -3,6 +3,7 @@
  */
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ApiEnvBanner } from '../components/common/ApiEnvBanner'
 import { useAuth } from '../hooks/useAuth'
 
 export function Login() {
@@ -30,6 +31,10 @@ export function Login() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 py-12">
+      {/* 接続先（本番なら赤い帯） */}
+      <div className="fixed inset-x-0 top-0">
+        <ApiEnvBanner />
+      </div>
       {/* Logo */}
       <div className="text-center mb-8">
         <h1

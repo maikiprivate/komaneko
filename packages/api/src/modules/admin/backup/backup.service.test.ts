@@ -1,0 +1,299 @@
+/**
+ * バックアップの取り込み: 試しに取り込む（dry run）と差分
+ *
+ * リポジトリはモック。dry run で書き込みの関数が呼ばれないこと、差分（足す・変わる・消える）と
+ * 消えるレッスンの学習記録を持つ人の数を確かめる。
+ */
+
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { CourseForDiff } from './backup.diff.js'
+import type { BackupRepository } from './backup.repository.js'
+import type { CourseExport, TsumeshogiExportItem } from './backup.schema.js'
+import { BackupService } from './backup.service.js'
+
+const SFEN = '9/9/9/9/9/9/9/9/9 b - 1'
+
+function problem(order: number, instruction = '') {
+  return {
+    order,
+    sfen: SFEN,
+    playerTurn: 'black' as const,
+    moveTree: [['7g7f']],
+    instruction,
+    explanation: '',
+    type: 'move' as const,
+  }
+}
+
+function createRepository(overrides: Partial<BackupRepository> = {}): BackupRepository {
+  const repo: BackupRepository = {
+    findAllTsumeshogi: vi.fn(),
+    findTsumeshogiBySfen: vi.fn(),
+    findTsumeshogiBySfens: vi.fn().mockResolvedValue(new Map()),
+    findTsumeshogiByKeys: vi.fn().mockResolvedValue(new Map()),
+    upsertTsumeshogi: vi.fn().mockResolvedValue({ id: 'new' }),
+    findTsumeshogiByIds: vi.fn().mockResolvedValue(new Map()),
+    findAllCoursesWithNested: vi.fn(),
+    findCourseByOrder: vi.fn(),
+    findCoursesByOrders: vi.fn().mockResolvedValue(new Map()),
+    deleteCourseById: vi.fn(),
+    createCourseWithNested: vi.fn().mockResolvedValue({ id: 'c-new' }),
+    findCourseStructure: vi.fn(),
+    overwriteCourseInPlace: vi.fn(),
+    findCourseForDiff: vi.fn(),
+    findLessonLearners: vi.fn().mockResolvedValue(new Map()),
+    runInTransaction: vi.fn(),
+    ...overrides,
+  }
+  vi.mocked(repo.runInTransaction).mockImplementation(async (fn) => fn(repo))
+  return repo
+}
+
+// =============================================================================
+// 詰将棋
+// =============================================================================
+
+describe('詰将棋の取り込み（差分）', () => {
+  const items: TsumeshogiExportItem[] = [
+    { sfen: 'A', moveCount: 3, problemNumber: 1, status: 'published' },
+    { sfen: 'B', moveCount: 3, problemNumber: 2, status: 'published' },
+    { sfen: 'C', moveCount: 5, problemNumber: 1, status: 'draft' },
+  ]
+  let repo: BackupRepository
+
+  beforeEach(() => {
+    repo = createRepository({
+      findTsumeshogiBySfens: vi.fn().mockResolvedValue(
+        new Map([
+          ['A', 'id-a'],
+          ['B', 'id-b'],
+        ]),
+      ),
+      findTsumeshogiByIds: vi.fn().mockResolvedValue(
+        new Map([
+          ['id-a', { sfen: 'A', moveCount: 3, problemNumber: 1, status: 'published' }],
+          ['id-b', { sfen: 'B', moveCount: 3, problemNumber: 2, status: 'draft' }],
+        ]),
+      ),
+    })
+  })
+
+  it('dry run（上書き）: 書き込まず、足す・変わる・変わらないを返す', async () => {
+    const service = new BackupService(repo)
+    const result = await service.importTsumeshogiFromData(
+      items,
+      { duplicateAction: 'overwrite' },
+      { dryRun: true },
+    )
+
+    expect(repo.upsertTsumeshogi).not.toHaveBeenCalled()
+    expect(result).toMatchObject({ dryRun: true, total: 3, created: 1, updated: 2, skipped: 0 })
+    expect(result.diff.added.map((d) => d.label)).toEqual(['5手詰 第1問'])
+    expect(result.diff.updated).toEqual([
+      { label: '3手詰 第2問', moveCount: 3, problemNumber: 2, changes: ['公開状態'] },
+    ])
+    expect(result.diff.unchangedCount).toBe(1)
+    expect(result.diff.deleted).toEqual([])
+  })
+
+  it('スキップ: すでにあるものはスキップの一覧に出る。実際に取り込むと新しいものだけ書く', async () => {
+    const service = new BackupService(repo)
+    const result = await service.importTsumeshogiFromData(items, { duplicateAction: 'skip' })
+
+    expect(result.dryRun).toBe(false)
+    expect(result.diff.skipped.map((d) => d.label)).toEqual(['3手詰 第1問', '3手詰 第2問'])
+    expect(repo.upsertTsumeshogi).toHaveBeenCalledTimes(1)
+    expect(repo.findTsumeshogiByIds).not.toHaveBeenCalled()
+  })
+})
+
+// =============================================================================
+// レッスン
+// =============================================================================
+
+describe('レッスンの取り込み（差分）', () => {
+  /** DB にあるコース（order 1）: セクション2つ、レッスン3つ */
+  const existing: CourseForDiff = {
+    id: 'course-1',
+    title: '駒の動き',
+    description: '',
+    status: 'published',
+    sections: [
+      {
+        id: 's1',
+        order: 1,
+        title: '歩',
+        lessons: [
+          {
+            id: 'l1',
+            order: 1,
+            title: '歩の動き',
+            kind: 'normal',
+            problems: [{ ...problem(1), content: null }],
+          },
+          {
+            id: 'l2',
+            order: 2,
+            title: '歩の成り',
+            kind: 'normal',
+            problems: [{ ...problem(1), content: null }],
+          },
+        ],
+      },
+      {
+        id: 's2',
+        order: 2,
+        title: '香',
+        lessons: [
+          {
+            id: 'l3',
+            order: 1,
+            title: '香の動き',
+            kind: 'normal',
+            problems: [{ ...problem(1), content: null }],
+          },
+        ],
+      },
+    ],
+  }
+
+  /** 取り込むファイル: 「歩」は1つ目そのまま・2つ目なし・新しいレッスン、「香」はなし、新しい章も1つ */
+  const incoming: CourseExport[] = [
+    {
+      order: 1,
+      title: '駒の動き',
+      description: '',
+      status: 'published',
+      sections: [
+        {
+          order: 1,
+          title: '歩',
+          lessons: [
+            { order: 1, title: '歩の動き', kind: 'normal', problems: [problem(1)] },
+            { order: 2, title: '歩で取る', kind: 'normal', problems: [problem(1, 'とるにゃ')] },
+          ],
+        },
+      ],
+    },
+    {
+      order: 2,
+      title: '基本のルール',
+      description: '',
+      status: 'draft',
+      sections: [
+        {
+          order: 1,
+          title: '二歩',
+          lessons: [{ order: 1, title: '二歩はだめ', kind: 'normal', problems: [] }],
+        },
+      ],
+    },
+  ]
+
+  function overwriteRepository() {
+    return createRepository({
+      findCoursesByOrders: vi.fn().mockResolvedValue(new Map([[1, 'course-1']])),
+      findCourseStructure: vi.fn().mockResolvedValue({
+        sections: existing.sections.map((s) => ({
+          id: s.id,
+          order: s.order,
+          title: s.title,
+          lessons: s.lessons.map((l) => ({ id: l.id, order: l.order, title: l.title })),
+        })),
+      }),
+      findCourseForDiff: vi.fn().mockResolvedValue(existing),
+      findLessonLearners: vi.fn().mockResolvedValue(
+        new Map([
+          ['l1', new Set(['u1', 'u2'])],
+          ['l3', new Set(['u1', 'u3'])],
+        ]),
+      ),
+    })
+  }
+
+  it('dry run（上書き）: 書き込まず、足す・変わる・消えるの名前と、消えるレッスンの人数を返す', async () => {
+    const repo = overwriteRepository()
+    const service = new BackupService(repo)
+    const result = await service.importLessonFromData(
+      incoming,
+      { duplicateAction: 'overwrite' },
+      { dryRun: true },
+    )
+
+    expect(repo.runInTransaction).not.toHaveBeenCalled()
+    expect(repo.overwriteCourseInPlace).not.toHaveBeenCalled()
+    expect(repo.createCourseWithNested).not.toHaveBeenCalled()
+    expect(result).toMatchObject({ dryRun: true, total: 2, created: 1, updated: 1, skipped: 0 })
+
+    const { diff } = result
+    expect(diff.courses.added.map((c) => c.title)).toEqual(['基本のルール'])
+    expect(diff.courses.updated.map((c) => c.title)).toEqual(['駒の動き'])
+    expect(diff.sections.added.map((s) => s.title)).toEqual(['二歩'])
+    expect(diff.sections.deleted).toEqual([{ course: '駒の動き', title: '香' }])
+    expect(diff.sections.unchangedCount).toBe(1)
+    // 「歩の成り」は順番で「歩で取る」に対応づく（ID を残して中身を入れ替える）ので「変わる」
+    expect(diff.lessons.updated.map((l) => l.title)).toEqual(['歩で取る'])
+    expect(diff.lessons.added.map((l) => l.title)).toEqual(['二歩はだめ'])
+    expect(diff.lessons.deleted).toEqual([
+      { course: '駒の動き', section: '香', title: '香の動き', learnerCount: 2 },
+    ])
+    expect(diff.lessons.unchangedCount).toBe(1)
+    expect(diff.deletedLessonLearnerCount).toBe(2)
+  })
+
+  it('実際に取り込むと、トランザクションの中で同じ差分を返して書き込む', async () => {
+    const repo = overwriteRepository()
+    const service = new BackupService(repo)
+    const result = await service.importLessonFromData(incoming, { duplicateAction: 'overwrite' })
+
+    expect(repo.runInTransaction).toHaveBeenCalledTimes(1)
+    expect(repo.overwriteCourseInPlace).toHaveBeenCalledTimes(1)
+    expect(repo.createCourseWithNested).toHaveBeenCalledTimes(1)
+    expect(result.dryRun).toBe(false)
+    expect(result.diff.lessons.deleted.map((l) => l.title)).toEqual(['香の動き'])
+  })
+
+  it('同じ中身を上書きすると「変わらない」になる', async () => {
+    const same: CourseExport = {
+      order: 1,
+      title: '駒の動き',
+      description: '',
+      status: 'published',
+      sections: existing.sections.map((s) => ({
+        order: s.order,
+        title: s.title,
+        lessons: s.lessons.map((l) => ({
+          order: l.order,
+          title: l.title,
+          kind: 'normal' as const,
+          problems: [problem(1)],
+        })),
+      })),
+    }
+    const repo = overwriteRepository()
+    const result = await new BackupService(repo).importLessonFromData(
+      [same],
+      { duplicateAction: 'overwrite' },
+      { dryRun: true },
+    )
+    expect(result.diff.courses.unchanged.map((c) => c.title)).toEqual(['駒の動き'])
+    expect(result.diff.courses.updated).toEqual([])
+    expect(result.diff.lessons.updated).toEqual([])
+    expect(result.diff.lessons.deleted).toEqual([])
+    expect(result.diff.lessons.unchangedCount).toBe(3)
+  })
+
+  it('スキップ: すでにあるコースはスキップに出て、中身は読まない', async () => {
+    const repo = overwriteRepository()
+    const result = await new BackupService(repo).importLessonFromData(
+      incoming,
+      { duplicateAction: 'skip' },
+      { dryRun: true },
+    )
+    expect(repo.findCourseForDiff).not.toHaveBeenCalled()
+    expect(result.diff.courses.skipped.map((c) => c.title)).toEqual(['駒の動き'])
+    expect(result.diff.courses.added.map((c) => c.title)).toEqual(['基本のルール'])
+    expect(result.diff.lessons.deleted).toEqual([])
+  })
+})

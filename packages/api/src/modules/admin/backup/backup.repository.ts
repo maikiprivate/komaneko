@@ -7,6 +7,7 @@
 
 import type { Prisma, PrismaClient } from '@prisma/client'
 
+import type { CourseForDiff } from './backup.diff.js'
 import type { TsumeshogiExportItem } from './backup.schema.js'
 
 /** 詰将棋の重複チェック用キー */
@@ -22,6 +23,8 @@ export interface BackupRepository {
   findTsumeshogiBySfens(sfens: string[]): Promise<Map<string, string>>
   findTsumeshogiByKeys(keys: TsumeshogiKey[]): Promise<Map<string, string>>
   upsertTsumeshogi(data: TsumeshogiExportItem, existingId: string | null): Promise<{ id: string }>
+  /** 差分を出すために、いまの詰将棋の中身を ID で読む */
+  findTsumeshogiByIds(ids: string[]): Promise<Map<string, TsumeshogiExportItem>>
 
   // レッスン
   findAllCoursesWithNested(): Promise<CourseWithNested[]>
@@ -33,6 +36,10 @@ export interface BackupRepository {
   findCourseStructure(courseId: string): Promise<CourseStructure>
   /** セクション・レッスンの ID を変えずに、コースの中身を入れ替える */
   overwriteCourseInPlace(courseId: string, data: CourseOverwriteInput): Promise<void>
+  /** 差分を出すために、いまのコースの中身（ID つき）を読む */
+  findCourseForDiff(courseId: string): Promise<CourseForDiff | null>
+  /** レッスンごとの、学習記録を持つ人（userId の集合） */
+  findLessonLearners(lessonIds: string[]): Promise<Map<string, Set<string>>>
 
   // トランザクション
   runInTransaction<T>(fn: (repo: BackupRepository) => Promise<T>): Promise<T>
@@ -219,9 +226,85 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
       }
     },
 
+    async findTsumeshogiByIds(ids: string[]): Promise<Map<string, TsumeshogiExportItem>> {
+      if (ids.length === 0) return new Map()
+      const items = await prisma.tsumeshogi.findMany({
+        where: { id: { in: ids } },
+        select: { id: true, sfen: true, moveCount: true, problemNumber: true, status: true },
+      })
+      return new Map(
+        items.map((item) => [
+          item.id,
+          {
+            sfen: item.sfen,
+            moveCount: item.moveCount,
+            problemNumber: item.problemNumber,
+            status: item.status as TsumeshogiExportItem['status'],
+          },
+        ]),
+      )
+    },
+
     // =========================================================================
     // レッスン
     // =========================================================================
+
+    async findCourseForDiff(courseId: string): Promise<CourseForDiff | null> {
+      return prisma.course.findUnique({
+        where: { id: courseId },
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          status: true,
+          sections: {
+            orderBy: { order: 'asc' },
+            select: {
+              id: true,
+              order: true,
+              title: true,
+              lessons: {
+                orderBy: { order: 'asc' },
+                select: {
+                  id: true,
+                  order: true,
+                  title: true,
+                  kind: true,
+                  problems: {
+                    orderBy: { order: 'asc' },
+                    select: {
+                      order: true,
+                      sfen: true,
+                      playerTurn: true,
+                      moveTree: true,
+                      instruction: true,
+                      explanation: true,
+                      type: true,
+                      content: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      })
+    },
+
+    async findLessonLearners(lessonIds: string[]): Promise<Map<string, Set<string>>> {
+      const result = new Map<string, Set<string>>()
+      if (lessonIds.length === 0) return result
+      const rows = await prisma.lessonRecord.findMany({
+        where: { lessonId: { in: lessonIds } },
+        select: { lessonId: true, learningRecord: { select: { userId: true } } },
+      })
+      for (const row of rows) {
+        const users = result.get(row.lessonId) ?? new Set<string>()
+        users.add(row.learningRecord.userId)
+        result.set(row.lessonId, users)
+      }
+      return result
+    },
 
     async findAllCoursesWithNested(): Promise<CourseWithNested[]> {
       const courses = await prisma.course.findMany({

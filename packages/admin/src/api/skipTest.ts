@@ -47,8 +47,22 @@ export interface SkipTestAttemptFilter {
 export interface SkipTestImportResult {
   courseTitle: string
   courseId: string | null
+  /** 入れた問題の数（試しに取り込んだときは、入る数） */
   imported: number
   error: string | null
+  /** いまの問題とのちがい（章が見つからないときは null） */
+  diff: SkipTestImportDiff | null
+}
+
+/** 飛び級の問題の取り込みの差分（章ごとに全部入れ替える。局面でくらべる） */
+export interface SkipTestImportDiff {
+  before: number
+  after: number
+  added: number
+  removed: number
+  kept: number
+  /** 受験中の数（出題が変わる） */
+  inProgressAttempts: number
 }
 
 export async function getSkipTestCourses(): Promise<SkipTestCourseItem[]> {
@@ -62,10 +76,16 @@ export async function setSkipTestEnabled(courseId: string, enabled: boolean) {
   })
 }
 
-/** 問題を取り込む（skipTestExport の JSON をそのまま送る） */
-export async function importSkipTestProblems(data: unknown): Promise<SkipTestImportResult[]> {
+/**
+ * 問題を取り込む（skipTestExport の JSON をそのまま送る）
+ * dryRun なら書き込まず、章ごとの差分だけを返す
+ */
+export async function importSkipTestProblems(
+  data: unknown,
+  { dryRun = false }: { dryRun?: boolean } = {},
+): Promise<SkipTestImportResult[]> {
   const result = await apiRequest<{ results: SkipTestImportResult[] }>(
-    '/api/admin/skip-test/import',
+    `/api/admin/skip-test/import?dryRun=${dryRun}`,
     { method: 'POST', body: JSON.stringify(data) },
   )
   return result.results

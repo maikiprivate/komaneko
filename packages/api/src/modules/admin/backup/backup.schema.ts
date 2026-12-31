@@ -5,6 +5,7 @@
 import { z } from 'zod'
 
 import {
+  courseStatusSchema,
   lessonKindSchema,
   lessonStepContentSchema,
   lessonStepTypeSchema,
@@ -28,6 +29,18 @@ export const exportMetaSchema = z.object({
 export const importOptionsSchema = z.object({
   /** 重複時の動作: skip=スキップ, overwrite=上書き */
   duplicateAction: z.enum(['skip', 'overwrite']).default('skip'),
+})
+
+/**
+ * アップロードの取り込みのクエリ（?duplicateAction=overwrite&dryRun=true）
+ * 打ち間違いを黙って skip や「実際に書き込む」にしないよう、知らない値は 400 にする
+ */
+export const uploadImportQuerySchema = z.object({
+  duplicateAction: z.enum(['skip', 'overwrite']).default('skip'),
+  dryRun: z
+    .enum(['true', 'false', '1', '0'])
+    .optional()
+    .transform((v) => v === 'true' || v === '1'),
 })
 
 // =============================================================================
@@ -54,6 +67,8 @@ export const tsumeshogiImportRequestSchema = z.object({
   filename: z.string().optional(),
   /** インポートオプション */
   options: importOptionsSchema.optional(),
+  /** true なら書き込まず、結果と差分だけを返す（試しに取り込む） */
+  dryRun: z.boolean().optional(),
 })
 
 // =============================================================================
@@ -98,7 +113,8 @@ export const courseExportSchema = z.object({
   order: z.number(),
   title: z.string(),
   description: z.string(),
-  status: z.enum(['draft', 'published', 'archived']),
+  /** 公開状態（管理者 API と同じ3つ。archived はアプリでは下書きと同じく出さない） */
+  status: courseStatusSchema,
   sections: z.array(sectionExportSchema),
 })
 
@@ -114,6 +130,8 @@ export const lessonImportRequestSchema = z.object({
   filename: z.string().optional(),
   /** インポートオプション */
   options: importOptionsSchema.optional(),
+  /** true なら書き込まず、結果と差分だけを返す（試しに取り込む） */
+  dryRun: z.boolean().optional(),
 })
 
 // =============================================================================

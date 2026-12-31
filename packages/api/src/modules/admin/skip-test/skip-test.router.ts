@@ -18,6 +18,7 @@ import {
   listSkipTestAttemptsQuerySchema,
   setSkipTestEnabledSchema,
   skipTestExportSchema,
+  skipTestImportQuerySchema,
 } from '../../skip-test/skip-test.schema.js'
 
 /** 取り込みの本文の上限（3章 × 36問でも 1MB に届かない。余裕を見て 5MB） */
@@ -60,12 +61,14 @@ export async function adminSkipTestRouter(app: FastifyInstance) {
 
   /**
    * POST /api/admin/skip-test/import - 問題を取り込む（本文が skipTestExport の JSON。章ごとに入れ替える）
+   * ?dryRun=true なら書き込まず、章ごとの差分（足す・消える・残る）だけを返す
    */
   app.post('/import', { bodyLimit: IMPORT_BODY_LIMIT }, async (request, reply) => {
     const data = parseOrThrow(skipTestExportSchema, request.body)
-    const results = await skipTestService.importProblems(data)
+    const { dryRun } = parseOrThrow(skipTestImportQuerySchema, request.query ?? {})
+    const results = await skipTestService.importProblems(data, { dryRun })
     return reply.send({
-      data: { results },
+      data: { results, dryRun },
       meta: { timestamp: new Date().toISOString() },
     })
   })

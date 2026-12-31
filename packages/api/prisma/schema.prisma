@@ -203,7 +203,7 @@ model Course {
   order           Int      @unique // 表示順（重複不可）
   title           String
   description     String   @default("")
-  status          String   @default("draft") // draft | published
+  status          String   @default("draft") // draft | published | archived（アプリに出すのは published だけ）
   // 飛び級テストの対象か（管理画面の「飛び級」で切り替える。docs/designs/lesson-skip.md）
   skipTestEnabled Boolean  @default(false) @map("skip_test_enabled")
   createdAt       DateTime @default(now()) @map("created_at")

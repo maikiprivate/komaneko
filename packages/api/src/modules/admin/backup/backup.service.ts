@@ -13,6 +13,16 @@ import {
 import { Prisma } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
+import {
+  type LessonImportDiff,
+  type TsumeshogiImportDiff,
+  addCourseToDiff,
+  addOverwriteToDiff,
+  countDistinctLearners,
+  emptyLessonDiff,
+  tsumeshogiChanges,
+  tsumeshogiLabel,
+} from './backup.diff.js'
 import { matchItems } from './backup.merge.js'
 import type {
   BackupRepository,
@@ -44,6 +54,24 @@ export interface ImportResult {
   created: number
   updated: number
   skipped: number
+}
+
+/** 取り込みの実行のしかた */
+export interface ImportRunOptions {
+  /** true なら書き込まず、結果と差分だけを返す（試しに取り込む） */
+  dryRun?: boolean
+}
+
+/** 詰将棋の取り込み結果（差分つき） */
+export interface TsumeshogiImportResult extends ImportResult {
+  dryRun: boolean
+  diff: TsumeshogiImportDiff
+}
+
+/** レッスンの取り込み結果（差分つき） */
+export interface LessonImportResult extends ImportResult {
+  dryRun: boolean
+  diff: LessonImportDiff
 }
 
 export class BackupService {
@@ -107,7 +135,8 @@ export class BackupService {
   async importTsumeshogi(
     filename: string,
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
+    run: ImportRunOptions = {},
+  ): Promise<TsumeshogiImportResult> {
     // ファイル存在確認
     const exists = await backupFileExists(filename)
     if (!exists) {
@@ -124,23 +153,32 @@ export class BackupService {
     }
 
     const data = parseResult.data
-    return this.importTsumeshogiFromData(data.items, options)
+    return this.importTsumeshogiFromData(data.items, options, run)
   }
 
   /**
    * 詰将棋をデータからインポート（アップロードファイル用）
    * N+1対策: 事前に全SFENと(moveCount, problemNumber)を一括取得
    * 重複判定: sfenまたは(moveCount, problemNumber)のいずれかが一致すれば重複
+   * dryRun のときは書き込まず、結果と差分だけを返す
    */
   async importTsumeshogiFromData(
     items: TsumeshogiExportItem[],
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
+    { dryRun = false }: ImportRunOptions = {},
+  ): Promise<TsumeshogiImportResult> {
     const result: ImportResult = {
       total: items.length,
       created: 0,
       updated: 0,
       skipped: 0,
+    }
+    const diff: TsumeshogiImportDiff = {
+      added: [],
+      updated: [],
+      deleted: [],
+      unchangedCount: 0,
+      skipped: [],
     }
 
     // N+1対策: 全SFENと(moveCount, problemNumber)を一括取得
@@ -154,6 +192,12 @@ export class BackupService {
       this.repository.findTsumeshogiBySfens(sfens),
       this.repository.findTsumeshogiByKeys(keys),
     ])
+    const existingItems =
+      options.duplicateAction === 'overwrite'
+        ? await this.repository.findTsumeshogiByIds([
+            ...new Set([...existingBySfen.values(), ...existingByKey.values()]),
+          ])
+        : new Map<string, TsumeshogiExportItem>()
 
     for (const item of items) {
       // sfenまたは(moveCount, problemNumber)で既存レコードを検索
@@ -161,24 +205,38 @@ export class BackupService {
       const keyStr = `${item.moveCount}:${item.problemNumber}`
       const existingIdByKey = existingByKey.get(keyStr)
       const existingId = existingIdBySfen || existingIdByKey
+      const entry = {
+        label: tsumeshogiLabel(item),
+        moveCount: item.moveCount,
+        problemNumber: item.problemNumber,
+      }
 
       if (existingId) {
         // 重複あり
         if (options.duplicateAction === 'skip') {
           result.skipped++
+          diff.skipped.push(entry)
         } else {
           // overwrite: sfenも更新するためupdateを使用
-          await this.repository.upsertTsumeshogi(item, existingId)
+          const existing = existingItems.get(existingId)
+          const changes = existing ? tsumeshogiChanges(existing, item) : ['局面']
+          if (changes.length > 0) {
+            diff.updated.push({ ...entry, changes })
+          } else {
+            diff.unchangedCount++
+          }
+          if (!dryRun) await this.repository.upsertTsumeshogi(item, existingId)
           result.updated++
         }
       } else {
         // 新規
-        await this.repository.upsertTsumeshogi(item, null)
+        diff.added.push(entry)
+        if (!dryRun) await this.repository.upsertTsumeshogi(item, null)
         result.created++
       }
     }
 
-    return result
+    return { ...result, dryRun, diff }
   }
 
   // ===========================================================================
@@ -246,7 +304,8 @@ export class BackupService {
   async importLesson(
     filename: string,
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
+    run: ImportRunOptions = {},
+  ): Promise<LessonImportResult> {
     // ファイル存在確認
     const exists = await backupFileExists(filename)
     if (!exists) {
@@ -263,55 +322,72 @@ export class BackupService {
     }
 
     const data = parseResult.data
-    return this.importLessonFromData(data.items, options)
+    return this.importLessonFromData(data.items, options, run)
   }
 
   /**
    * レッスンをデータからインポート（アップロードファイル用）
    * トランザクション内で実行し、N+1対策済み
+   * dryRun のときは読むだけで書き込まず、結果と差分（足す・変わる・消える）だけを返す
    */
   async importLessonFromData(
     courses: CourseExport[],
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
-    return this.repository.runInTransaction(async (txRepo) => {
+    { dryRun = false }: ImportRunOptions = {},
+  ): Promise<LessonImportResult> {
+    const run = async (repo: BackupRepository): Promise<LessonImportResult> => {
       const result: ImportResult = {
         total: courses.length,
         created: 0,
         updated: 0,
         skipped: 0,
       }
+      const diff = emptyLessonDiff()
+      const deletedLessonIds: string[] = []
+      const allLearners = new Map<string, Set<string>>()
 
       // N+1対策: 全orderを一括取得
       const orders = courses.map((c) => c.order)
-      const existingMap = await txRepo.findCoursesByOrders(orders)
+      const existingMap = await repo.findCoursesByOrders(orders)
 
       for (const course of courses) {
         const existingId = existingMap.get(course.order)
+        const input = this.convertCourseExportToInput(course)
 
         if (existingId) {
           // 重複あり
           if (options.duplicateAction === 'skip') {
             result.skipped++
+            diff.courses.skipped.push({ course: course.title, title: course.title })
           } else {
             // overwrite: セクション・レッスンの ID を変えずに中身を入れ替える
             // （消して作り直すと ID が変わり、利用者の学習記録・ロックの状態が消えるため）
-            const structure = await txRepo.findCourseStructure(existingId)
-            await txRepo.overwriteCourseInPlace(
-              existingId,
-              this.planCourseOverwrite(structure, this.convertCourseExportToInput(course)),
-            )
+            const structure = await repo.findCourseStructure(existingId)
+            const plan = this.planCourseOverwrite(structure, input)
+            const existing = await repo.findCourseForDiff(existingId)
+            if (existing) {
+              const existingLessonIds = existing.sections.flatMap((s) => s.lessons.map((l) => l.id))
+              const learners = await repo.findLessonLearners(existingLessonIds)
+              deletedLessonIds.push(...addOverwriteToDiff(diff, existing, plan, learners))
+              for (const [lessonId, users] of learners) allLearners.set(lessonId, users)
+            }
+            if (!dryRun) await repo.overwriteCourseInPlace(existingId, plan)
             result.updated++
           }
         } else {
           // 新規
-          await txRepo.createCourseWithNested(this.convertCourseExportToInput(course))
+          addCourseToDiff(diff, input)
+          if (!dryRun) await repo.createCourseWithNested(input)
           result.created++
         }
       }
 
-      return result
-    })
+      diff.deletedLessonLearnerCount = countDistinctLearners(deletedLessonIds, allLearners)
+      return { ...result, dryRun, diff }
+    }
+
+    // 試しに取り込むときは書き込まないので、トランザクションも要らない
+    return dryRun ? run(this.repository) : this.repository.runInTransaction(run)
   }
 
   /**

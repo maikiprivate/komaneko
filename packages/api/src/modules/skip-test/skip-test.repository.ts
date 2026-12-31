@@ -111,6 +111,10 @@ export interface SkipTestRepository {
       difficulty: number
     }[],
   ): Promise<number>
+  /** 取り込みの差分を出すために、いまの問題の局面（sfen）を読む */
+  findProblemSfens(courseId: string): Promise<string[]>
+  /** 受験中の数（問題を入れ替えると、受験中の人の出題が変わる） */
+  countInProgressAttempts(courseId: string): Promise<number>
   listAttempts(
     filter: { courseId?: string; status?: string },
     page: { limit: number; offset: number },
@@ -256,6 +260,18 @@ export function createSkipTestRepository(prisma: PrismaClient): SkipTestReposito
         })
         return result.count
       })
+    },
+
+    async findProblemSfens(courseId) {
+      const rows = await prisma.skipTestProblem.findMany({
+        where: { courseId },
+        select: { sfen: true },
+      })
+      return rows.map((r) => r.sfen)
+    },
+
+    async countInProgressAttempts(courseId) {
+      return prisma.skipTestAttempt.count({ where: { courseId, status: 'in_progress' } })
     },
 
     async listAttempts(filter, page) {

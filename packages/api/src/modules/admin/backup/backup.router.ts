@@ -15,11 +15,11 @@ import { createAuthRepository } from '../../auth/auth.repository.js'
 import { createBackupRepository } from './backup.repository.js'
 import {
   type ImportOptions,
-  importOptionsSchema,
   lessonFullExportSchema,
   lessonImportRequestSchema,
   tsumeshogiExportSchema,
   tsumeshogiImportRequestSchema,
+  uploadImportQuerySchema,
 } from './backup.schema.js'
 import { BackupService } from './backup.service.js'
 import { backupFileExists, getDriver, readBackupFileContent } from './backup.storage.js'
@@ -32,19 +32,18 @@ import { backupFileExists, getDriver, readBackupFileContent } from './backup.sto
 const UPLOAD_BODY_LIMIT = 10 * 1024 * 1024
 
 /**
- * アップロードのオプション（クエリの duplicateAction）を読む。
+ * アップロードのオプション（クエリの duplicateAction・dryRun）を読む。
  * 打ち間違いを黙って skip にすると、上書きしたつもりで何も変わらないので 400 にする
  */
-function parseUploadOptions(query: unknown): ImportOptions {
-  const { duplicateAction } = (query ?? {}) as { duplicateAction?: string }
-  const result = importOptionsSchema.safeParse({ duplicateAction: duplicateAction ?? 'skip' })
+function parseUploadOptions(query: unknown): { options: ImportOptions; dryRun: boolean } {
+  const result = uploadImportQuerySchema.safeParse(query ?? {})
   if (!result.success) {
     throw new AppError('INVALID_INPUT', {
-      message: 'duplicateAction は skip か overwrite を指定してください',
+      message: 'duplicateAction は skip か overwrite、dryRun は true か false を指定してください',
       errors: result.error.flatten().fieldErrors,
     })
   }
-  return result.data
+  return { options: { duplicateAction: result.data.duplicateAction }, dryRun: result.data.dryRun }
 }
 
 /** レスポンス用のタイムスタンプを生成 */
@@ -138,12 +137,12 @@ export async function adminBackupRouter(app: FastifyInstance) {
       })
     }
 
-    const { filename, options } = parseResult.data
+    const { filename, options, dryRun } = parseResult.data
     const importOptions = options ?? { duplicateAction: 'skip' }
 
     if (filename) {
-      // サーバー上のファイルからインポート
-      const result = await backupService.importTsumeshogi(filename, importOptions)
+      // サーバー上のファイルからインポート（dryRun なら書き込まずに差分だけ）
+      const result = await backupService.importTsumeshogi(filename, importOptions, { dryRun })
       return reply.send({ data: result, meta: getMeta() })
     }
 
@@ -172,9 +171,11 @@ export async function adminBackupRouter(app: FastifyInstance) {
       }
 
       // オプションはクエリパラメータから取得
-      const options = parseUploadOptions(request.query)
+      const { options, dryRun } = parseUploadOptions(request.query)
 
-      const result = await backupService.importTsumeshogiFromData(parseResult.data.items, options)
+      const result = await backupService.importTsumeshogiFromData(parseResult.data.items, options, {
+        dryRun,
+      })
       return reply.send({ data: result, meta: getMeta() })
     },
   )
@@ -202,11 +203,11 @@ export async function adminBackupRouter(app: FastifyInstance) {
       })
     }
 
-    const { filename, options } = parseResult.data
+    const { filename, options, dryRun } = parseResult.data
     const importOptions = options ?? { duplicateAction: 'skip' }
 
     if (filename) {
-      const result = await backupService.importLesson(filename, importOptions)
+      const result = await backupService.importLesson(filename, importOptions, { dryRun })
       return reply.send({ data: result, meta: getMeta() })
     }
 
@@ -229,9 +230,11 @@ export async function adminBackupRouter(app: FastifyInstance) {
       })
     }
 
-    const options = parseUploadOptions(request.query)
+    const { options, dryRun } = parseUploadOptions(request.query)
 
-    const result = await backupService.importLessonFromData(parseResult.data.items, options)
+    const result = await backupService.importLessonFromData(parseResult.data.items, options, {
+      dryRun,
+    })
     return reply.send({ data: result, meta: getMeta() })
   })
 }

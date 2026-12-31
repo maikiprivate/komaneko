@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { ApiEnvBanner } from './common/ApiEnvBanner'
 
 const navItems = [
   { path: '/', label: 'ホーム', icon: 'home' },
@@ -169,6 +170,8 @@ export function Layout() {
 
       {/* メインコンテンツ */}
       <main className="flex-1 bg-gray-100 overflow-y-auto print:overflow-visible print:bg-white">
+        {/* 接続先（本番なら赤い帯） */}
+        <ApiEnvBanner />
         <Outlet />
       </main>
     </div>

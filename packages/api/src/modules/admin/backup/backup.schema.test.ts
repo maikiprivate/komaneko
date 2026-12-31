@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { lessonFullExportSchema } from './backup.schema.js'
+import {
+  courseExportSchema,
+  lessonFullExportSchema,
+  uploadImportQuerySchema,
+} from './backup.schema.js'
 
 function exportData(moveTree: unknown, extra: Record<string, unknown> = {}) {
   return {
@@ -137,5 +141,32 @@ describe('lessonFullExportSchema のレッスンの種類（kind）', () => {
 
   it('知らない種類は取り込まない', () => {
     expect(lessonFullExportSchema.safeParse(withKind('weak')).success).toBe(false)
+  })
+})
+
+describe('uploadImportQuerySchema（アップロードの取り込みのクエリ）', () => {
+  it('dryRun を省くと実際に取り込む（false）', () => {
+    expect(uploadImportQuerySchema.parse({})).toEqual({ duplicateAction: 'skip', dryRun: false })
+  })
+
+  it('dryRun=true / 1 で試しに取り込む', () => {
+    expect(uploadImportQuerySchema.parse({ dryRun: 'true' }).dryRun).toBe(true)
+    expect(uploadImportQuerySchema.parse({ dryRun: '1', duplicateAction: 'overwrite' })).toEqual({
+      duplicateAction: 'overwrite',
+      dryRun: true,
+    })
+  })
+
+  it('打ち間違いは受け付けない（黙って書き込まない）', () => {
+    expect(uploadImportQuerySchema.safeParse({ dryRun: 'yes' }).success).toBe(false)
+    expect(uploadImportQuerySchema.safeParse({ duplicateAction: 'overwrit' }).success).toBe(false)
+  })
+})
+
+describe('コースの公開状態（courseExportSchema）', () => {
+  it('アーカイブを受け付け、知らない値は受け付けない', () => {
+    const base = { order: 1, title: 'A', description: '', sections: [] }
+    expect(courseExportSchema.safeParse({ ...base, status: 'archived' }).success).toBe(true)
+    expect(courseExportSchema.safeParse({ ...base, status: 'hidden' }).success).toBe(false)
   })
 })

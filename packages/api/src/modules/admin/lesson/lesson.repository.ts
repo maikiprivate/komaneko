@@ -90,6 +90,27 @@ export interface LessonRepository {
   deleteProblem(id: string): Promise<void>
   getMaxProblemOrder(lessonId: string): Promise<number>
   reorderProblems(lessonId: string, orderedIds: string[]): Promise<void>
+
+  // 削除の影響（読み取りだけ）
+  /** レッスンの学習記録（だれがどのレッスンを終えたか）。同じ人・同じレッスンが何度も出ることがある */
+  findLessonRecordUsers(lessonIds: string[]): Promise<LessonRecordUser[]>
+  /** そのレッスンについてのご意見の数（Feedback.lessonId は外部キーでないので、消しても残る） */
+  countFeedbackForLessons(lessonIds: string[]): Promise<number>
+  /** コースと一緒に消える飛び級の問題・受けた記録・飛び級で開いた章の数 */
+  countSkipTestForCourse(courseId: string): Promise<SkipTestCounts>
+}
+
+/** 学習記録の1件（レッスンと、終えた人） */
+export interface LessonRecordUser {
+  lessonId: string
+  userId: string
+}
+
+/** コースに付いている飛び級のデータの数 */
+export interface SkipTestCounts {
+  problemCount: number
+  attemptCount: number
+  unlockCount: number
 }
 
 // =============================================================================
@@ -396,6 +417,33 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
           })
         }
       })
+    },
+
+    // =========================================================================
+    // 削除の影響
+    // =========================================================================
+
+    async findLessonRecordUsers(lessonIds: string[]): Promise<LessonRecordUser[]> {
+      if (lessonIds.length === 0) return []
+      const rows = await prisma.lessonRecord.findMany({
+        where: { lessonId: { in: lessonIds } },
+        select: { lessonId: true, learningRecord: { select: { userId: true } } },
+      })
+      return rows.map((r) => ({ lessonId: r.lessonId, userId: r.learningRecord.userId }))
+    },
+
+    async countFeedbackForLessons(lessonIds: string[]): Promise<number> {
+      if (lessonIds.length === 0) return 0
+      return prisma.feedback.count({ where: { lessonId: { in: lessonIds } } })
+    },
+
+    async countSkipTestForCourse(courseId: string): Promise<SkipTestCounts> {
+      const [problemCount, attemptCount, unlockCount] = await Promise.all([
+        prisma.skipTestProblem.count({ where: { courseId } }),
+        prisma.skipTestAttempt.count({ where: { courseId } }),
+        prisma.lessonSkipUnlock.count({ where: { courseId } }),
+      ])
+      return { problemCount, attemptCount, unlockCount }
     },
   }
 }
