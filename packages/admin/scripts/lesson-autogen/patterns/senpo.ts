@@ -13,9 +13,10 @@
  *   - 練習ユニットの「各戦法の開始局面から CPU 対局」は、今のアプリにその機能がないので作らない（問題だけ）
  * 講師役の意見（docs/content-plan/teacher-feedback.md）から:
  *   - 四間飛車: 角道を止めて守り、相手が攻めてきたら大駒をさばく。美濃囲いは片美濃から高美濃まで続けて教える。
- *     棒銀の受け方（ねらわれたマスの守りの数）を入れる。美濃の弱点は端と玉の頭
+ *     美濃の弱点は端と玉の頭。棒銀の受け方（▲７八銀・▲６七銀）とさばきは、入門の次の段の新しいコース「急戦と受け」へ移す
+ *     （オーナーの決定 2026-12-31、案B。座学は senpoLecture.ts の shikenUke・shikenSabaki に残してある）
  *   - 中飛車: 先手中飛車（５筋の位を取る）。ゴキゲン中飛車は名前だけ。銀を５筋に出して中央から戦う。角交換の心得。囲いは美濃
- *   - 居飛車で振り飛車と戦う: 舟囲い＋急戦。居飛車穴熊は紹介だけ。飛車先の２筋から相手の角の頭をねらい、美濃の端も攻める。舟囲いは少ない手数で組めるので早く攻める
+ *   - 居飛車で振り飛車と戦う: 舟囲い＋棒銀の急戦（銀の進め方は第4章の棒銀と同じ ▲３八銀 ▲２七銀 ▲２六銀）。居飛車穴熊は紹介だけ。飛車先の２筋から相手の角の頭をねらい、美濃の端も攻める。舟囲いは少ない手数で組めるので早く攻める
  * 各レッスンの指す問題は 易（★）→ 難（★★★）の順。
  * 座学の決まり（lectureRules.ts）: 新しいことの説明の直後にクイズを2〜3問。1レッスンは5〜10ステップ。
  * 指す問題のないレッスンはハートを使わない（@komaneko/shared の lessonUsesHearts。この章では、おさらいだけ）。
@@ -50,7 +51,7 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
   courseOrder: 7,
   courseTitle: '戦法',
   courseDescription:
-    '四間飛車（角道を止めて美濃囲い、来たらさばく）、中飛車（５筋の位を取って、まん中から戦う）、居飛車で振り飛車と戦う方法（舟囲い＋急戦）の狙いと手順を学ぶ、入門の第7章',
+    '四間飛車（角道を止めて美濃囲い、来たらさばく）、中飛車（５筋の位を取って、まん中から戦う）、居飛車で振り飛車と戦う方法（舟囲い＋棒銀の急戦）の狙いと手順を学ぶ、入門の第7章',
   sections: [
     {
       title: '四間飛車',
@@ -81,13 +82,14 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           mid(shiken(9)),
           hard(shiken(10)),
         ]),
-        lesson('棒銀を受けて、さばく', [
-          ...L.shikenUke,
-          ...L.shikenSabaki,
+        // 「棒銀を受けて、さばく」（L.shikenUke・L.shikenSabaki）は、入門の次の段の新しいコースへ移す（案B）
+        lesson('四間飛車のまとめ', [
+          ...L.shikenMatome,
           ...L.shikenReview,
           mid(shiken(2)),
           hard(shiken(3)),
           hard(shiken(8)),
+          hard(shiken(10)),
         ]),
       ],
     },
@@ -142,12 +144,12 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           mid(kyusen(4)),
           hard(kyusen(6)),
         ]),
-        lesson('２筋をねらう', [
+        lesson('棒銀で角の頭をねらう', [
           ...L.kyusenNijo,
-          ...L.kyusenKazu,
-          mid(kyusen(5)),
+          ...L.kyusenBogin,
           mid(kyusen(7)),
-          hard(kyusen(7)),
+          mid(kyusen(8)),
+          hard(kyusen(9)),
         ]),
         lesson('美濃囲いのうすい所', [
           ...L.kyusenMino,
@@ -157,12 +159,12 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(kyusen(7)),
         ]),
         lesson('振り飛車と戦うまとめ', [
+          ...L.kyusenKazu,
           ...L.anagumaIntro,
           ...L.kyusenReview,
           ...L.senpoFarewell,
-          mid(kyusen(2)),
-          hard(kyusen(5)),
-          hard(kyusen(7)),
+          mid(kyusen(8)),
+          hard(kyusen(9)),
         ]),
       ],
     },
@@ -188,10 +190,10 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
         lesson('練習: 居飛車の急戦', [
           mid(kyusen(1)),
           mid(kyusen(2)),
-          mid(kyusen(3)),
-          hard(kyusen(4)),
-          hard(kyusen(6)),
+          mid(kyusen(5)),
           hard(kyusen(7)),
+          hard(kyusen(8)),
+          hard(kyusen(9)),
         ]),
         lesson('練習: 戦法の囲い', [
           mid(shiken(4)),
@@ -228,7 +230,7 @@ const SENPO_SUMMARIES: Record<number, UnitSummary> = {
       {
         icon: 'star',
         title: 'さばく',
-        text: '棒銀には６七銀で角の頭を守り、大駒を働かせる',
+        text: '相手が攻めてきたら、大駒を働かせて反撃する',
         lesson: 4,
       },
     ],
@@ -252,7 +254,7 @@ const SENPO_SUMMARIES: Record<number, UnitSummary> = {
     items: [
       { icon: 'check', title: 'うすい所', text: '飛車先の２筋から角の頭をねらう', lesson: 0 },
       { icon: 'shield', title: '舟囲い', text: '玉７八・金６九・金５八。早く組める', lesson: 1 },
-      { icon: 'bolt', title: '攻めの数', text: '守りが多ければ、銀を出して数を足す', lesson: 2 },
+      { icon: 'bolt', title: '棒銀', text: '銀を２七・２六と出して、角の頭をねらう', lesson: 2 },
       { icon: 'clock', title: '美濃の弱点', text: '端と玉の頭がうすい', lesson: 3 },
     ],
   },
