@@ -23,7 +23,9 @@ export interface LessonSummary {
   problemCount: number
   /** 種類ごとの数（古いサーバーは返さない） */
   stepCounts?: Record<LessonStepType, number>
-  /** 指す問題を含むか。false なら「座学」でハートを使わない（古いサーバーは返さない＝使う） */
+  /** 完了で使うハートの数（管理画面で決める。古いサーバーは返さない＝usesHearts から決める） */
+  heartCost?: number
+  /** ハートを使うか（heartCost が1以上か。古いサーバーは返さない＝使う） */
   usesHearts?: boolean
 }
 
@@ -85,6 +87,8 @@ export interface LessonData {
   title: string
   /** レッスンの種類（古いサーバーは返さない＝normal） */
   kind?: LessonKind | string
+  /** 完了で使うハートの数（古いサーバーは返さない＝usesHearts・ステップと種類から決める） */
+  heartCost?: number
   /** ハートを使うか（古いサーバーは返さない＝ステップと種類から決める） */
   usesHearts?: boolean
   sectionId: string
