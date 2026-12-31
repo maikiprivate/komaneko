@@ -2,8 +2,9 @@
  * app.json に、ビルドの種類（APP_VARIANT）ごとの違いを足す
  *
  * - 何もなし（Expo Go・preview・production）: app.json のまま。本番の API（HTTPS）につながる
- * - APP_VARIANT=local（eas.json の local-api）: 手元の API（http://10.0.2.2:3000 = Android エミュレーターから見た Mac）
- *   につなぐ確認用のビルド。HTTP を許すのはこのビルドだけ。
+ * - APP_VARIANT=local（eas.json の local-api）: 手元の API につなぐ確認用のビルド。端末の http://localhost:3000 を見るので、
+ *   `adb reverse tcp:3000 tcp:<Mac の API のポート>` で Mac の API につなぐ（エミュレーターでも実機の USB でも同じ）。
+ *   HTTP を許すのはこのビルドだけ。
  *   本物と並べて入れられるように、名前とパッケージ名を変える
  */
 
