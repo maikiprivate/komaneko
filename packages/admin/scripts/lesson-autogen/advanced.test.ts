@@ -30,6 +30,7 @@ import { advancedCourse } from './patterns/advanced'
 import { findCompletions, missingCount, sq } from './patterns/castle'
 import { ginForkPattern, kakuOuteHishaPattern, keiForkPattern } from './patterns/tesuji'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { analyzeAll, material } from './tactics'
 import { validateExport } from './validate'
 
@@ -150,7 +151,7 @@ describe('手筋と囲いの自動生成', () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'advanced-lesson.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generate(42).data).toEqual(committed)
+    expect(withStableKeys(generate(42).data)).toEqual(committed)
   })
 
   it('コースの構成が仕様どおり（手筋3レッスン×3問、囲い2レッスン）', () => {

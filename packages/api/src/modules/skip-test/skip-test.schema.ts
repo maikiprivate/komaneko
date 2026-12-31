@@ -79,3 +79,11 @@ export const skipTestExportSchema = z.object({
     .max(50),
 })
 export type SkipTestExport = z.infer<typeof skipTestExportSchema>
+
+/** 取り込みのクエリ（?dryRun=true で書き込まずに差分だけ）。知らない値は 400 */
+export const skipTestImportQuerySchema = z.object({
+  dryRun: z
+    .enum(['true', 'false', '1', '0'])
+    .optional()
+    .transform((v) => v === 'true' || v === '1'),
+})

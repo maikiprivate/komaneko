@@ -13,10 +13,22 @@ import {
 import { Prisma } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
+import {
+  type LessonImportDiff,
+  type TsumeshogiImportDiff,
+  addCourseToDiff,
+  addOverwriteToDiff,
+  countDistinctLearners,
+  emptyLessonDiff,
+  tsumeshogiChanges,
+  tsumeshogiLabel,
+} from './backup.diff.js'
 import { matchItems } from './backup.merge.js'
 import type {
   BackupRepository,
+  CourseIndexEntry,
   CourseCreateInput,
+  KeyOwner,
   CourseOverwriteInput,
   CourseStructure,
 } from './backup.repository.js'
@@ -44,6 +56,79 @@ export interface ImportResult {
   created: number
   updated: number
   skipped: number
+}
+
+/** 取り込みの実行のしかた */
+export interface ImportRunOptions {
+  /** true なら書き込まず、結果と差分だけを返す（試しに取り込む） */
+  dryRun?: boolean
+}
+
+/** 詰将棋の取り込み結果（差分つき） */
+export interface TsumeshogiImportResult extends ImportResult {
+  dryRun: boolean
+  diff: TsumeshogiImportDiff
+}
+
+/** レッスンの取り込み結果（差分つき） */
+export interface LessonImportResult extends ImportResult {
+  dryRun: boolean
+  diff: LessonImportDiff
+}
+
+/** 取り込むファイルの key が、DB のどこにあるか */
+export interface KeyContext {
+  courseIndex: CourseIndexEntry[]
+  sectionOwners: Map<string, KeyOwner>
+  lessonOwners: Map<string, KeyOwner>
+  /** 消したレッスンの控え（key → もとの ID） */
+  tombstones: Map<string, string>
+  /** 取り込むファイルにあるセクション・レッスンの key */
+  sectionKeys: Set<string>
+  lessonKeys: Set<string>
+}
+
+function emptyKeyContext(): KeyContext & { courseId: string | null } {
+  return {
+    courseIndex: [],
+    sectionOwners: new Map(),
+    lessonOwners: new Map(),
+    tombstones: new Map(),
+    sectionKeys: new Set(),
+    lessonKeys: new Set(),
+    courseId: null,
+  }
+}
+
+/**
+ * 取り込むコースを、いまのコースと照らし合わせる
+ * 1. key が同じもの
+ * 2. 順番が同じもの（key がない今までのファイルのため）。ただし、ファイルのほかのコースが key で
+ *    使うコースと、DB に別の key のコースがある取り込む側は選ばない
+ */
+export function matchCourses(
+  index: CourseIndexEntry[],
+  courses: { key?: string; order: number }[],
+): (CourseIndexEntry | null)[] {
+  const byKey = new Map(index.map((c) => [c.key, c]))
+  const used = new Set<string>()
+  const claimed = new Set(courses.flatMap((c) => c.key ?? []))
+  const result = courses.map((course) => {
+    const found = course.key ? byKey.get(course.key) : undefined
+    if (found) used.add(found.id)
+    return found ?? null
+  })
+  return result.map((found, i) => {
+    if (found) return found
+    const course = courses[i] as { key?: string; order: number }
+    if (course.key && byKey.has(course.key)) return null
+    const byOrder = index.find(
+      (c) => c.order === course.order && !used.has(c.id) && !claimed.has(c.key),
+    )
+    if (!byOrder) return null
+    used.add(byOrder.id)
+    return byOrder
+  })
 }
 
 export class BackupService {
@@ -107,7 +192,8 @@ export class BackupService {
   async importTsumeshogi(
     filename: string,
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
+    run: ImportRunOptions = {},
+  ): Promise<TsumeshogiImportResult> {
     // ファイル存在確認
     const exists = await backupFileExists(filename)
     if (!exists) {
@@ -124,23 +210,32 @@ export class BackupService {
     }
 
     const data = parseResult.data
-    return this.importTsumeshogiFromData(data.items, options)
+    return this.importTsumeshogiFromData(data.items, options, run)
   }
 
   /**
    * 詰将棋をデータからインポート（アップロードファイル用）
    * N+1対策: 事前に全SFENと(moveCount, problemNumber)を一括取得
    * 重複判定: sfenまたは(moveCount, problemNumber)のいずれかが一致すれば重複
+   * dryRun のときは書き込まず、結果と差分だけを返す
    */
   async importTsumeshogiFromData(
     items: TsumeshogiExportItem[],
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
+    { dryRun = false }: ImportRunOptions = {},
+  ): Promise<TsumeshogiImportResult> {
     const result: ImportResult = {
       total: items.length,
       created: 0,
       updated: 0,
       skipped: 0,
+    }
+    const diff: TsumeshogiImportDiff = {
+      added: [],
+      updated: [],
+      deleted: [],
+      unchangedCount: 0,
+      skipped: [],
     }
 
     // N+1対策: 全SFENと(moveCount, problemNumber)を一括取得
@@ -154,6 +249,12 @@ export class BackupService {
       this.repository.findTsumeshogiBySfens(sfens),
       this.repository.findTsumeshogiByKeys(keys),
     ])
+    const existingItems =
+      options.duplicateAction === 'overwrite'
+        ? await this.repository.findTsumeshogiByIds([
+            ...new Set([...existingBySfen.values(), ...existingByKey.values()]),
+          ])
+        : new Map<string, TsumeshogiExportItem>()
 
     for (const item of items) {
       // sfenまたは(moveCount, problemNumber)で既存レコードを検索
@@ -161,24 +262,38 @@ export class BackupService {
       const keyStr = `${item.moveCount}:${item.problemNumber}`
       const existingIdByKey = existingByKey.get(keyStr)
       const existingId = existingIdBySfen || existingIdByKey
+      const entry = {
+        label: tsumeshogiLabel(item),
+        moveCount: item.moveCount,
+        problemNumber: item.problemNumber,
+      }
 
       if (existingId) {
         // 重複あり
         if (options.duplicateAction === 'skip') {
           result.skipped++
+          diff.skipped.push(entry)
         } else {
           // overwrite: sfenも更新するためupdateを使用
-          await this.repository.upsertTsumeshogi(item, existingId)
+          const existing = existingItems.get(existingId)
+          const changes = existing ? tsumeshogiChanges(existing, item) : ['局面']
+          if (changes.length > 0) {
+            diff.updated.push({ ...entry, changes })
+          } else {
+            diff.unchangedCount++
+          }
+          if (!dryRun) await this.repository.upsertTsumeshogi(item, existingId)
           result.updated++
         }
       } else {
         // 新規
-        await this.repository.upsertTsumeshogi(item, null)
+        diff.added.push(entry)
+        if (!dryRun) await this.repository.upsertTsumeshogi(item, null)
         result.created++
       }
     }
 
-    return result
+    return { ...result, dryRun, diff }
   }
 
   // ===========================================================================
@@ -200,14 +315,17 @@ export class BackupService {
         count: courses.length,
       },
       items: courses.map((course) => ({
+        key: course.key,
         order: course.order,
         title: course.title,
         description: course.description,
         status: course.status as 'draft' | 'published' | 'archived',
         sections: course.sections.map((section) => ({
+          key: section.key,
           order: section.order,
           title: section.title,
           lessons: section.lessons.map((lesson) => ({
+            key: lesson.key,
             order: lesson.order,
             title: lesson.title,
             kind: normalizeLessonKind(lesson.kind),
@@ -246,7 +364,8 @@ export class BackupService {
   async importLesson(
     filename: string,
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
+    run: ImportRunOptions = {},
+  ): Promise<LessonImportResult> {
     // ファイル存在確認
     const exists = await backupFileExists(filename)
     if (!exists) {
@@ -263,83 +382,209 @@ export class BackupService {
     }
 
     const data = parseResult.data
-    return this.importLessonFromData(data.items, options)
+    return this.importLessonFromData(data.items, options, run)
   }
 
   /**
    * レッスンをデータからインポート（アップロードファイル用）
    * トランザクション内で実行し、N+1対策済み
+   * dryRun のときは読むだけで書き込まず、結果と差分（足す・変わる・消える）だけを返す
    */
   async importLessonFromData(
     courses: CourseExport[],
     options: ImportOptions = { duplicateAction: 'skip' },
-  ): Promise<ImportResult> {
-    return this.repository.runInTransaction(async (txRepo) => {
+    { dryRun = false }: ImportRunOptions = {},
+  ): Promise<LessonImportResult> {
+    const run = async (repo: BackupRepository): Promise<LessonImportResult> => {
       const result: ImportResult = {
         total: courses.length,
         created: 0,
         updated: 0,
         skipped: 0,
       }
+      const diff = emptyLessonDiff()
+      const deletedLessonIds: string[] = []
+      const allLearners = new Map<string, Set<string>>()
 
-      // N+1対策: 全orderを一括取得
-      const orders = courses.map((c) => c.order)
-      const existingMap = await txRepo.findCoursesByOrders(orders)
+      const ctx = await this.loadKeyContext(repo, courses)
+      const courseMatches = matchCourses(ctx.courseIndex, courses)
+      // 順番は重複できない。key で照らし合わせて順番が変わるコースは、空いているときだけ動かす
+      const takenOrders = new Set(ctx.courseIndex.map((c) => c.order))
 
-      for (const course of courses) {
-        const existingId = existingMap.get(course.order)
+      for (const [i, course] of courses.entries()) {
+        const existing = courseMatches[i]
+        const input = this.convertCourseExportToInput(course)
 
-        if (existingId) {
+        if (existing) {
           // 重複あり
           if (options.duplicateAction === 'skip') {
             result.skipped++
-          } else {
-            // overwrite: セクション・レッスンの ID を変えずに中身を入れ替える
-            // （消して作り直すと ID が変わり、利用者の学習記録・ロックの状態が消えるため）
-            const structure = await txRepo.findCourseStructure(existingId)
-            await txRepo.overwriteCourseInPlace(
-              existingId,
-              this.planCourseOverwrite(structure, this.convertCourseExportToInput(course)),
-            )
-            result.updated++
+            diff.courses.skipped.push({ course: course.title, title: course.title })
+            continue
           }
+          // overwrite: セクション・レッスンの ID を変えずに中身を入れ替える
+          // （消して作り直すと ID が変わり、利用者の学習記録・ロックの状態が消えるため）
+          const structure = await repo.findCourseStructure(existing.id)
+          const plan = this.planCourseOverwrite(structure, input, { ...ctx, courseId: existing.id })
+          if (input.key && input.key !== existing.key) plan.key = input.key
+          if (existing.order !== course.order && !takenOrders.has(course.order)) {
+            plan.order = course.order
+            takenOrders.delete(existing.order)
+            takenOrders.add(course.order)
+          }
+          const current = await repo.findCourseForDiff(existing.id)
+          if (current) {
+            const existingLessonIds = current.sections.flatMap((s) => s.lessons.map((l) => l.id))
+            const learners = await repo.findLessonLearners([
+              ...existingLessonIds,
+              ...plan.restoreIds,
+            ])
+            deletedLessonIds.push(...addOverwriteToDiff(diff, current, plan, learners))
+            for (const [lessonId, users] of learners) allLearners.set(lessonId, users)
+          }
+          if (!dryRun) await repo.overwriteCourseInPlace(existing.id, plan)
+          result.updated++
         } else {
           // 新規
-          await txRepo.createCourseWithNested(this.convertCourseExportToInput(course))
+          if (takenOrders.has(course.order)) {
+            throw new AppError('IMPORT_KEY_CONFLICT', {
+              course: course.title,
+              reason: `順番 ${course.order} のコースが、別の key ですでにあります`,
+            })
+          }
+          takenOrders.add(course.order)
+          const restoreIds = this.applyRestoreIds(input, { ...ctx, courseId: null })
+          const learners = await repo.findLessonLearners(restoreIds)
+          addCourseToDiff(diff, input, learners)
+          if (!dryRun) await repo.createCourseWithNested(input)
           result.created++
         }
       }
 
-      return result
+      diff.deletedLessonLearnerCount = countDistinctLearners(deletedLessonIds, allLearners)
+      return { ...result, dryRun, diff }
+    }
+
+    // 試しに取り込むときは書き込まないので、トランザクションも要らない
+    return dryRun ? run(this.repository) : this.repository.runInTransaction(run)
+  }
+
+  /** 取り込むファイルの key が、DB のどこにあるか（コース・セクション・レッスン・消したレッスンの控え） */
+  private async loadKeyContext(
+    repo: BackupRepository,
+    courses: CourseExport[],
+  ): Promise<KeyContext> {
+    const sectionKeys = courses.flatMap((c) => c.sections.flatMap((s) => s.key ?? []))
+    const lessonKeys = courses.flatMap((c) =>
+      c.sections.flatMap((s) => s.lessons.flatMap((l) => l.key ?? [])),
+    )
+    const [courseIndex, sectionOwners, lessonOwners, tombstones] = await Promise.all([
+      repo.findCourseIndex(),
+      repo.findSectionKeyOwners(sectionKeys),
+      repo.findLessonKeyOwners(lessonKeys),
+      repo.findLessonTombstones(lessonKeys),
+    ])
+    return {
+      courseIndex,
+      sectionOwners,
+      lessonOwners,
+      tombstones,
+      sectionKeys: new Set(sectionKeys),
+      lessonKeys: new Set(lessonKeys),
+    }
+  }
+
+  /**
+   * 新しく作るレッスンに、もとの ID を付ける（消したレッスンの控え・同じコースの別の場所にあるレッスン）
+   * ほかのコースにある key は、どちらのものか決められないので取り込まない
+   * @returns 付けた ID
+   */
+  private applyRestoreIds(
+    input: { title: string; sections: CourseCreateInput['sections'] },
+    ctx: KeyContext & { courseId: string | null },
+    isNew: (
+      lesson: CourseCreateInput['sections'][number]['lessons'][number],
+      si: number,
+      li: number,
+    ) => boolean = () => true,
+  ): string[] {
+    const restoreIds: string[] = []
+    input.sections.forEach((section, si) => {
+      // ほかのコースにあるセクションの key は使わない（DB が新しく作る）
+      const sectionOwner = section.key ? ctx.sectionOwners.get(section.key) : undefined
+      if (sectionOwner && sectionOwner.courseId !== ctx.courseId) section.key = undefined
+
+      section.lessons.forEach((lesson, li) => {
+        if (!lesson.key || !isNew(lesson, si, li)) return
+        const owner = ctx.lessonOwners.get(lesson.key)
+        if (owner && owner.courseId !== ctx.courseId) {
+          throw new AppError('IMPORT_KEY_CONFLICT', {
+            course: input.title,
+            lesson: lesson.title,
+            reason: `key「${lesson.key}」のレッスンが、ほかのコースにあります`,
+          })
+        }
+        const restoreId = owner?.id ?? ctx.tombstones.get(lesson.key)
+        if (restoreId) {
+          lesson.restoreId = restoreId
+          restoreIds.push(restoreId)
+        }
+      })
     })
+    return restoreIds
   }
 
   /**
    * 上書きの計画を立てる: 取り込むセクション・レッスンを、いまの DB のものと対応づける
-   * （対応づけの決まりは backup.merge.ts）
+   * （対応づけの決まりは backup.merge.ts。key が同じものを先に、key がなければ名前・順番で）
    */
-  planCourseOverwrite(structure: CourseStructure, input: CourseCreateInput): CourseOverwriteInput {
-    const sectionMatch = matchItems(structure.sections, input.sections)
+  planCourseOverwrite(
+    structure: CourseStructure,
+    input: CourseCreateInput,
+    ctx: KeyContext & { courseId: string | null } = emptyKeyContext(),
+  ): CourseOverwriteInput {
+    const knownSectionKeys = new Set(ctx.sectionOwners.keys())
+    const knownLessonKeys = new Set([...ctx.lessonOwners.keys(), ...ctx.tombstones.keys()])
+    const sectionMatch = matchItems(structure.sections, input.sections, {
+      claimedKeys: ctx.sectionKeys,
+      knownKeys: knownSectionKeys,
+    })
     const deleteLessonIds: string[] = []
-
-    const sections = input.sections.map((section, i) => {
+    const lessonMatches = input.sections.map((section, i) => {
       const existingId = sectionMatch.matchedIds[i] ?? null
       const existingLessons = structure.sections.find((s) => s.id === existingId)?.lessons ?? []
-      const lessonMatch = matchItems(existingLessons, section.lessons)
-      deleteLessonIds.push(...lessonMatch.unusedIds)
-      return {
-        existingId,
-        order: section.order,
-        title: section.title,
-        lessons: section.lessons.map((lesson, j) => ({
-          existingId: lessonMatch.matchedIds[j] ?? null,
+      const match = matchItems(existingLessons, section.lessons, {
+        claimedKeys: ctx.lessonKeys,
+        knownKeys: knownLessonKeys,
+      })
+      deleteLessonIds.push(...match.unusedIds)
+      return match
+    })
+
+    const restoreIds = this.applyRestoreIds(
+      input,
+      ctx,
+      (_lesson, si, li) => (lessonMatches[si]?.matchedIds[li] ?? null) === null,
+    )
+
+    const sections = input.sections.map((section, i) => ({
+      existingId: sectionMatch.matchedIds[i] ?? null,
+      key: section.key,
+      order: section.order,
+      title: section.title,
+      lessons: section.lessons.map((lesson, j) => {
+        const existingId = lessonMatches[i]?.matchedIds[j] ?? null
+        return {
+          existingId,
+          key: lesson.key,
+          ...(existingId === null && lesson.restoreId && { restoreId: lesson.restoreId }),
           order: lesson.order,
           title: lesson.title,
           kind: lesson.kind,
           problems: lesson.problems,
-        })),
-      }
-    })
+        }
+      }),
+    }))
 
     return {
       title: input.title,
@@ -348,6 +593,7 @@ export class BackupService {
       sections,
       deleteSectionIds: sectionMatch.unusedIds,
       deleteLessonIds,
+      restoreIds,
     }
   }
 
@@ -356,14 +602,17 @@ export class BackupService {
    */
   private convertCourseExportToInput(course: CourseExport): CourseCreateInput {
     return {
+      key: course.key,
       order: course.order,
       title: course.title,
       description: course.description,
       status: course.status,
       sections: course.sections.map((section) => ({
+        key: section.key,
         order: section.order,
         title: section.title,
         lessons: section.lessons.map((lesson) => ({
+          key: lesson.key,
           order: lesson.order,
           title: lesson.title,
           kind: lesson.kind,

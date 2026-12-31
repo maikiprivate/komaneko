@@ -46,6 +46,7 @@ import type { FactStep } from './patterns/komaRulesDiagram'
 import { outeTsumiCourse } from './patterns/outeTsumi'
 import { createRng } from './rng'
 import { withSoundness } from './soundness'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -125,7 +126,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
       readFileSync(join(__dirname, 'output', 'oute-tsumi-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withSoundness(() => generate(42)).data).toEqual(committed)
+    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
   })
 
   it('コースの形: order 2・draft、5ユニット（練習は新12）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {

@@ -413,14 +413,18 @@ function generateProblemWith(
 export interface LessonFullExport {
   meta: { version: string; exportedAt: string; type: 'lesson'; count: number }
   items: {
+    /** 変わらない目印（stableKeys.ts の withStableKeys が付ける） */
+    key?: string
     order: number
     title: string
     description: string
     status: 'draft'
     sections: {
+      key?: string
       order: number
       title: string
       lessons: {
+        key?: string
         order: number
         title: string
         /** おさらいのレッスンだけ書く（省略 = normal） */

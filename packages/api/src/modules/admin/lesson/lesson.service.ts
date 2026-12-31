@@ -6,6 +6,7 @@ import { normalizeLessonStepType, validateLessonStepContent } from '@komaneko/sh
 import type { Course, Lesson, LessonProblem, Section } from '@prisma/client'
 
 import { AppError } from '../../../shared/errors/AppError.js'
+import { type DeleteImpact, NO_SKIP_TEST, buildDeleteImpact } from './lesson.impact.js'
 import type { CourseWithNested, LessonRepository } from './lesson.repository.js'
 import type {
   CreateCourseInput,
@@ -236,5 +237,82 @@ export class LessonService {
       }
     }
     await this.repository.reorderProblems(lessonId, orderedIds)
+  }
+
+  // ===========================================================================
+  // 削除の影響（読み取りだけ）
+  // ===========================================================================
+
+  /** コースを消したときの影響（セクション・レッスン・問題・学習記録・飛び級・ご意見） */
+  async getCourseDeleteImpact(id: string): Promise<DeleteImpact> {
+    const course = await this.repository.findCourseById(id)
+    if (!course) {
+      throw new AppError('COURSE_NOT_FOUND')
+    }
+    const lessons = course.sections.flatMap((s) => s.lessons)
+    const lessonIds = lessons.map((l) => l.id)
+    const [records, skipTest, feedbackCount] = await Promise.all([
+      this.repository.findLessonRecordUsers(lessonIds),
+      this.repository.countSkipTestForCourse(id),
+      this.repository.countFeedbackForLessons(lessonIds),
+    ])
+    return buildDeleteImpact({
+      target: 'course',
+      id,
+      title: course.title,
+      sectionCount: course.sections.length,
+      lessonIds,
+      problemCount: lessons.reduce((sum, l) => sum + l.problems.length, 0),
+      records,
+      skipTest,
+      feedbackCount,
+    })
+  }
+
+  /** セクションを消したときの影響 */
+  async getSectionDeleteImpact(id: string): Promise<DeleteImpact> {
+    const section = await this.repository.findSectionById(id)
+    if (!section) {
+      throw new AppError('SECTION_NOT_FOUND')
+    }
+    const lessonIds = section.lessons.map((l) => l.id)
+    const [records, feedbackCount] = await Promise.all([
+      this.repository.findLessonRecordUsers(lessonIds),
+      this.repository.countFeedbackForLessons(lessonIds),
+    ])
+    return buildDeleteImpact({
+      target: 'section',
+      id,
+      title: section.title,
+      sectionCount: 1,
+      lessonIds,
+      problemCount: section.lessons.reduce((sum, l) => sum + l.problems.length, 0),
+      records,
+      skipTest: NO_SKIP_TEST,
+      feedbackCount,
+    })
+  }
+
+  /** レッスンを消したときの影響 */
+  async getLessonDeleteImpact(id: string): Promise<DeleteImpact> {
+    const lesson = await this.repository.findLessonById(id)
+    if (!lesson) {
+      throw new AppError('LESSON_NOT_FOUND')
+    }
+    const [records, feedbackCount] = await Promise.all([
+      this.repository.findLessonRecordUsers([id]),
+      this.repository.countFeedbackForLessons([id]),
+    ])
+    return buildDeleteImpact({
+      target: 'lesson',
+      id,
+      title: lesson.title,
+      sectionCount: 0,
+      lessonIds: [id],
+      problemCount: lesson.problems.length,
+      records,
+      skipTest: NO_SKIP_TEST,
+      feedbackCount,
+    })
   }
 }

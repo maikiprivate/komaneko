@@ -20,6 +20,7 @@ describe('LessonService', () => {
 
   const createMockCourse = (overrides: Partial<CourseWithNested> = {}): CourseWithNested => ({
     id: 'course-1',
+    key: 'course-key-1',
     order: 1,
     title: '駒の動かし方',
     description: '基本的な駒の動き',
@@ -30,6 +31,7 @@ describe('LessonService', () => {
     sections: [
       {
         id: 'section-1',
+        key: 'section-key-1',
         order: 1,
         title: '歩の動かし方',
         courseId: 'course-1',
@@ -38,6 +40,7 @@ describe('LessonService', () => {
         lessons: [
           {
             id: 'lesson-1',
+            key: 'lesson-key-1',
             order: 1,
             title: '歩を前に進める',
             kind: 'normal',
@@ -69,6 +72,7 @@ describe('LessonService', () => {
 
   const createMockLesson = (overrides: Partial<LessonWithProblems> = {}): LessonWithProblems => ({
     id: 'lesson-1',
+    key: 'lesson-key-1',
     order: 1,
     title: '歩を前に進める',
     kind: 'normal',
@@ -93,6 +97,7 @@ describe('LessonService', () => {
     ],
     section: {
       id: 'section-1',
+      key: 'section-key-1',
       order: 1,
       title: '歩の動かし方',
       courseId: 'course-1',
@@ -100,6 +105,7 @@ describe('LessonService', () => {
       updatedAt: mockDate,
       course: {
         id: 'course-1',
+        key: 'course-key-1',
         order: 1,
         title: '駒の動かし方',
         description: '基本的な駒の動き',

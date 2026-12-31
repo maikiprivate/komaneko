@@ -101,12 +101,13 @@ printf 'JWT_SECRET=%s\n' "$(openssl rand -base64 48 | tr -d '\n')" | fly secrets
 ## 管理画面と CORS
 
 - 管理画面（`packages/admin`）はどこにもホストしておらず、手元の Vite（`http://localhost:5173`）から本番 API を叩く使い方。
-- 向け先はビルド時の `VITE_API_URL`（`src/api/client.ts`、`src/api/backup.ts`。未設定なら `http://localhost:3000`）。本番に向けるときは:
+- 向け先はビルド時の `VITE_API_URL`（`src/lib/safety/apiEnv.ts`。未設定なら `http://localhost:3000`）。本番に向けるときは:
   ```sh
   cd packages/admin
   VITE_API_URL=https://komaneko-api.fly.dev npx pnpm@9.14.2 dev
   ```
   毎回打つのが面倒なら `packages/admin/.env.production.local`（git に入らない）に `VITE_API_URL=...` を書いて `vite --mode production`。
+- 本番につないでいると、画面の上に赤い帯「本番につないでいます」が出て、消す・上書きの前にもう一度「本番」と打つよう聞かれる（`docs/designs/admin-safety.md`）。
 - API 側は `NODE_ENV=production` のとき `ALLOWED_ORIGINS` にあるオリジンしか CORS を通さない（未設定なら全部拒否）。管理画面は Bearer トークンなので Cookie の問題はない。
   - 今の使い方なら `ALLOWED_ORIGINS=http://localhost:5173`
   - 将来ホストする（例: Cloudflare Pages）なら、そのオリジンをカンマ区切りで足す

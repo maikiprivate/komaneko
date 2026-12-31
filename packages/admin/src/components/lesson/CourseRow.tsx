@@ -54,6 +54,7 @@ export function CourseRow({
   onMoveLessonDown,
 }: CourseRowProps) {
   const [expanded, setExpanded] = useState(index === 0)
+  const archived = course.status === 'archived'
   const sectionCount = course.sections.length
   const lessonCount = course.sections.reduce((sum, s) => sum + s.lessons.length, 0)
   const problemCount = course.sections.reduce(
@@ -62,7 +63,11 @@ export function CourseRow({
   )
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div
+      className={`rounded-xl shadow-sm border overflow-hidden ${
+        archived ? 'bg-slate-50 border-dashed border-slate-300' : 'bg-white border-slate-200'
+      }`}
+    >
       <div
         className="flex items-center py-5 px-6 cursor-pointer hover:bg-slate-50 transition-colors"
         onClick={() => setExpanded(!expanded)}
@@ -72,10 +77,19 @@ export function CourseRow({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3">
-            <h3 className="text-base font-semibold text-slate-800 leading-normal">
+            <h3
+              className={`text-base font-semibold leading-normal ${
+                archived ? 'text-slate-500' : 'text-slate-800'
+              }`}
+            >
               {course.title}
             </h3>
             <StatusBadge status={course.status} />
+            {course.status !== 'published' && (
+              <span className="text-xs text-slate-400">
+                {archived ? 'アプリに出さない・飛び級の対象にしない' : 'アプリに出さない（作りかけ）'}
+              </span>
+            )}
           </div>
           <p className="mt-1 text-sm text-slate-400">
             {sectionCount}セクション・{lessonCount}レッスン・{problemCount}問
