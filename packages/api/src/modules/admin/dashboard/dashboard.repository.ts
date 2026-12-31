@@ -11,10 +11,13 @@ import type { PrismaClient } from '@prisma/client'
 export type CountByDate = Map<string, number>
 
 export interface DashboardRepository {
-  /** 管理者を除いたユーザーの数（since があれば、その時刻より後に登録した人） */
-  countUsers(since?: Date): Promise<number>
-  /** since より後に登録した人（管理者を除く）の登録時刻 */
-  findSignupTimes(since: Date): Promise<Date[]>
+  /**
+   * 管理者を除いたユーザーの数（since があれば、その時刻より後に登録した人。
+   * guest が true ならゲストだけ、false なら登録した人だけ）
+   */
+  countUsers(since?: Date, guest?: boolean): Promise<number>
+  /** since より後に作られたユーザー（管理者を除く）の作られた時刻と、いまゲストか */
+  findSignupTimes(since: Date): Promise<{ createdAt: Date; isGuest: boolean }[]>
   /** from〜to（JST の日付、両端を含む）に使った人の数（重なりなし。管理者を除く） */
   countActiveUsers(from: string, to: string): Promise<number>
   /** from 以降の、日ごとの使った人の数（管理者を除く） */
@@ -37,18 +40,22 @@ const NOT_ADMIN = { role: { not: 'admin' } }
 
 export function createDashboardRepository(prisma: PrismaClient): DashboardRepository {
   return {
-    async countUsers(since) {
+    async countUsers(since, guest) {
       return prisma.user.count({
-        where: { ...NOT_ADMIN, ...(since && { createdAt: { gte: since } }) },
+        where: {
+          ...NOT_ADMIN,
+          ...(since && { createdAt: { gte: since } }),
+          ...(guest !== undefined && { isAnonymous: guest }),
+        },
       })
     },
 
     async findSignupTimes(since) {
       const rows = await prisma.user.findMany({
         where: { ...NOT_ADMIN, createdAt: { gte: since } },
-        select: { createdAt: true },
+        select: { createdAt: true, isAnonymous: true },
       })
-      return rows.map((r) => r.createdAt)
+      return rows.map((r) => ({ createdAt: r.createdAt, isGuest: r.isAnonymous }))
     },
 
     async countActiveUsers(from, to) {
