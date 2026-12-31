@@ -54,6 +54,7 @@ import { renderCourseReport, renderMixedCourseReport, renderReport } from './rep
 import { createRng } from './rng'
 import { buildSkipTestPools, renderSkipTestReport, toSkipTestExport } from './skipTest'
 import { withSoundness } from './soundness'
+import { withStableKeys } from './stableKeys'
 import { validateExport, validateSkipTestExport } from './validate'
 
 const { values } = parseArgs({
@@ -125,32 +126,44 @@ if (errors.length > 0) {
 
 const outDir = values.out as string
 mkdirSync(outDir, { recursive: true })
-writeFileSync(join(outDir, 'kin-lesson.json'), `${JSON.stringify(data, null, 2)}\n`)
+writeFileSync(join(outDir, 'kin-lesson.json'), `${JSON.stringify(withStableKeys(data), null, 2)}\n`)
 writeFileSync(join(outDir, 'kin-lesson.md'), renderReport(kinLesson, problems, seed))
-writeFileSync(join(outDir, 'advanced-lesson.json'), `${JSON.stringify(advanced.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'advanced-lesson.json'),
+  `${JSON.stringify(withStableKeys(advanced.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'advanced-lesson.md'),
   renderCourseReport(advancedCourse, advanced.lessons, seed),
 )
 
-writeFileSync(join(outDir, 'minimum-course.json'), `${JSON.stringify(minimum.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'minimum-course.json'),
+  `${JSON.stringify(withStableKeys(minimum.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'minimum-course.md'),
   renderCourseReport(minimumCourse, minimum.lessons, seed),
 )
-writeFileSync(join(outDir, 'winning-course.json'), `${JSON.stringify(winning.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'winning-course.json'),
+  `${JSON.stringify(withStableKeys(winning.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'winning-course.md'),
   renderCourseReport(winningCourse, winning.lessons, seed),
 )
-writeFileSync(join(outDir, 'castle-course.json'), `${JSON.stringify(castle.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'castle-course.json'),
+  `${JSON.stringify(withStableKeys(castle.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'castle-course.md'),
   renderCourseReport(castleCourse, castle.lessons, seed),
 )
 writeFileSync(
   join(outDir, 'koma-rules-course.json'),
-  `${JSON.stringify(komaRules.data, null, 2)}\n`,
+  `${JSON.stringify(withStableKeys(komaRules.data), null, 2)}\n`,
 )
 writeFileSync(
   join(outDir, 'koma-rules-course.md'),
@@ -158,7 +171,7 @@ writeFileSync(
 )
 writeFileSync(
   join(outDir, 'oute-tsumi-course.json'),
-  `${JSON.stringify(outeTsumi.data, null, 2)}\n`,
+  `${JSON.stringify(withStableKeys(outeTsumi.data), null, 2)}\n`,
 )
 writeFileSync(
   join(outDir, 'oute-tsumi-course.md'),
@@ -166,7 +179,7 @@ writeFileSync(
 )
 writeFileSync(
   join(outDir, 'son-wo-shinai-course.json'),
-  `${JSON.stringify(sonWoShinai.data, null, 2)}\n`,
+  `${JSON.stringify(withStableKeys(sonWoShinai.data), null, 2)}\n`,
 )
 writeFileSync(
   join(outDir, 'son-wo-shinai-course.md'),
@@ -174,23 +187,32 @@ writeFileSync(
 )
 writeFileSync(
   join(outDir, 'joban-sakusen-course.json'),
-  `${JSON.stringify(jobanSakusen.data, null, 2)}\n`,
+  `${JSON.stringify(withStableKeys(jobanSakusen.data), null, 2)}\n`,
 )
 writeFileSync(
   join(outDir, 'joban-sakusen-course.md'),
   renderMixedCourseReport(jobanSakusenCourse, jobanSakusen.lessons, seed),
 )
-writeFileSync(join(outDir, 'chuban-course.json'), `${JSON.stringify(chuban.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'chuban-course.json'),
+  `${JSON.stringify(withStableKeys(chuban.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'chuban-course.md'),
   renderMixedCourseReport(chubanCourse, chuban.lessons, seed),
 )
-writeFileSync(join(outDir, 'shuban-course.json'), `${JSON.stringify(shuban.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'shuban-course.json'),
+  `${JSON.stringify(withStableKeys(shuban.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'shuban-course.md'),
   renderMixedCourseReport(shubanCourse, shuban.lessons, seed),
 )
-writeFileSync(join(outDir, 'senpo-course.json'), `${JSON.stringify(senpo.data, null, 2)}\n`)
+writeFileSync(
+  join(outDir, 'senpo-course.json'),
+  `${JSON.stringify(withStableKeys(senpo.data), null, 2)}\n`,
+)
 writeFileSync(
   join(outDir, 'senpo-course.md'),
   renderMixedCourseReport(senpoCourse, senpo.lessons, seed),

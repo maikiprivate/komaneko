@@ -48,6 +48,15 @@ export const ErrorCodes = {
 
   // ========== バックアップ ==========
   INVALID_BACKUP_FILE: { status: 400, message: 'バックアップファイルの形式が不正です' },
+  TSUMESHOGI_IMPORT_CONFLICT: {
+    status: 409,
+    message:
+      'ファイルどおりに取り込むと、同じ手数・問題番号（または同じ局面）の詰将棋が2つになります',
+  },
+  IMPORT_KEY_CONFLICT: {
+    status: 409,
+    message: '取り込むファイルの目印（key）が、ほかのコースのものとぶつかっています',
+  },
 
   // ========== 今日の1問 ==========
   DAILY_PROBLEM_EXPIRED: { status: 400, message: 'この問題の受付は終わりました' },
@@ -73,6 +82,14 @@ export const ErrorCodes = {
     message: '時間が過ぎたので、この飛び級テストは終わりました',
   },
   SKIP_TEST_ANSWER_OUT_OF_ORDER: { status: 409, message: '答える問題の順番がちがいます' },
+
+  // ========== 詰将棋（管理） ==========
+  TSUMESHOGI_DUPLICATE_SFEN: { status: 409, message: '同じ局面の詰将棋がもうあります' },
+  TSUMESHOGI_IN_USE: {
+    status: 409,
+    message:
+      'この問題は遊んだ記録があるので削除できません。かわりに非公開（アーカイブ）にしてください',
+  },
 
   // ========== ゲーミフィケーション ==========
   NO_HEARTS_LEFT: { status: 400, message: 'ハートがありません' },

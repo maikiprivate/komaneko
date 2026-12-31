@@ -272,7 +272,11 @@ users ─────┬──── sessions（匿名対応）
 - **レッスンの復習モード**: 間違えた問題だけを解き直す（API記録はスキップ）
 - **今日の1問**（`feature/daily-problem`）: ホームの週間カード（連続記録）の一番下の段から、日本時間の0時に入れ替わる詰将棋（1・3手）を1日1回解く。ハートなし、正解ならストリークに数える。`GET /api/daily/today`、`POST /api/daily/record`。詳細 `docs/designs/daily-problem.md`
 - **ご意見**（`feature/user-feedback`）: 設定画面の「ご意見・ご要望を送る」と、レッスンの終わりの「よかった・わかりにくかった」（ワンタップ。ひとことは任意）。`POST /api/feedback`、`PATCH /api/feedback/:id`、管理者用 `GET /api/admin/feedback`。管理画面の「ご意見」で種類・評価・レッスンで絞り込んで読む。詳細 `docs/designs/user-feedback.md`
+- **詰将棋の管理画面**（`feature/tsume-admin`）: 管理画面の「詰将棋」で、手数ごとに盤面の図つきで一覧、追加・編集（盤・SFEN・正解手順・解説）、公開・下書き、並べ替え、削除（遊んだ記録があれば不可）、取り込み（差分を見てから。本番は「本番」と打つ）・書き出し。保存の前にアプリの将棋エンジンで詰み・正解手順・余詰を確かめ、詰将棋のルール（無駄合を数えない）でも確かめる。全問を2通り（将棋エンジンと総当たり）で確かめ直すスクリプト `packages/admin/scripts/tsumeshogi/recheck.cts`。2026-12-31 に余詰・無駄合の54問を直した（seed の17問は本番も直す必要あり。取り込みファイル `packages/api/scripts/tsumeshogi/output/fixes/seed-fixes-2026-12-31.json`）。`tsumeshogis` に `solution`・`explanation` を追加。`/api/admin/tsumeshogi`。詳細 `docs/designs/tsumeshogi-admin.md`
 - **おさらい（復習）レッスン**（`feature/review-lessons`）: レッスンに種類 `kind`（normal / review）。解説ユニットの3レッスン目のあとに全員共通のおさらいを1つ入れ、ハートを使わない。最初に要点スライド「ここまでのおさらい」を1枚、そのあと問題8問（クイズと盤の問題がだいたい半々）。出どころは約6割が1つ前のユニット、約3割が2〜3つ前、約1割がそれより前。盤の問題は同じ型で局面を作り直す。生成は `packages/admin/scripts/lesson-autogen/review.ts` の `withReviewLessons`（使い方は同じフォルダの README）。第1章「駒とルール」に7つ。詳細 `docs/designs/lesson-review.md`
+- **管理画面のユーザー画面とダッシュボード**（`feature/admin-users`）: ユーザーの一覧・検索・1人の中身（見るだけ）と、ホームの数字。`GET /api/admin/users`、`GET /api/admin/users/:userId`、`GET /api/admin/dashboard`。「最後に使った時刻」を `users.last_active_at` に記録（認証ミドルウェアが5分に1回まで書く）。詳細 `docs/designs/admin-users.md`
+
+- **管理画面の安全装置**（`feature/admin-safety`）: コースのアーカイブ（API に `archived`。アプリでは下書きと同じく出さない）、削除の確認に影響（`GET /api/admin/lesson/{courses|sections|lessons}/:id/impact`）、接続先の帯（本番なら赤。戻せない操作は「本番」と打って確認）、取り込みの差分（バックアップ・飛び級の取り込みに dry run）、取り込み直しで記録を戻す（コース・セクション・レッスンに変わらない `key`。消したレッスンは `lesson_tombstones` に ID を控え、同じ key で取り込むと同じ ID で作り直す）、アプリで消えたレッスンを案内（「このレッスンはなくなりました」→ 一覧へ）。詳細 `docs/designs/admin-safety.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能
 

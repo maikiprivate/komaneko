@@ -2,6 +2,7 @@
  * 認証リポジトリ（DB操作）
  */
 
+import { JST_OFFSET_HOURS, getDateString } from '@komaneko/shared/utils/date'
 import type { PrismaClient, Session, User } from '@prisma/client'
 
 export interface AuthRepository {
@@ -15,6 +16,8 @@ export interface AuthRepository {
   }): Promise<User>
   deleteUser(userId: string): Promise<void>
   findActiveSessionByUserId(userId: string): Promise<Session | null>
+  /** 最後に使った時刻を now にし（staleBefore より古いか、まだないときだけ）、使った日を足す */
+  touchLastActive(userId: string, now: Date, staleBefore: Date): Promise<void>
   createSession(data: {
     userId: string
     token: string
@@ -60,6 +63,21 @@ export function createAuthRepository(prisma: PrismaClient): AuthRepository {
       return prisma.session.findFirst({
         where: { userId },
         orderBy: { createdAt: 'desc' },
+      })
+    },
+
+    async touchLastActive(userId: string, now: Date, staleBefore: Date): Promise<void> {
+      await prisma.user.updateMany({
+        where: {
+          id: userId,
+          OR: [{ lastActiveAt: null }, { lastActiveAt: { lt: staleBefore } }],
+        },
+        data: { lastActiveAt: now },
+      })
+      // 使った日（JST）。同じ日は1行だけ
+      await prisma.userActiveDay.createMany({
+        data: [{ userId, date: getDateString(now, JST_OFFSET_HOURS) }],
+        skipDuplicates: true,
       })
     },
 

@@ -7,16 +7,19 @@
   },
   "items": [
     {
+      "key": "ag:駒の動かし方（試作）",
       "order": 900,
       "title": "駒の動かし方（試作）",
       "description": "型から自動生成したレッスンの試作です",
       "status": "draft",
       "sections": [
         {
+          "key": "ag:駒の動かし方（試作）/金",
           "order": 1,
           "title": "金",
           "lessons": [
             {
+              "key": "ag:駒の動かし方（試作）/金/金の動き",
               "order": 1,
               "title": "金の動き",
               "problems": [

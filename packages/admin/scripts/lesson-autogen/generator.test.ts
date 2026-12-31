@@ -11,6 +11,7 @@ import { appGetPossibleMoves, appGetPromotionOptions, movesMatch, parseSfenMove 
 import { type LessonFullExport, buildContext, generateLesson, stepMove } from './generator'
 import { kinLesson } from './patterns/kin'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -64,7 +65,7 @@ describe('レッスン自動生成', () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'kin-lesson.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generate(42).data).toEqual(committed)
+    expect(withStableKeys(generate(42).data)).toEqual(committed)
   })
 
   it('コース・セクション・レッスンの構成が仕様どおり', () => {

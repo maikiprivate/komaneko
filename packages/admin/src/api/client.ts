@@ -2,11 +2,15 @@
  * APIクライアント
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+import { API_BASE_URL } from '../lib/safety/apiEnv'
+
+export { API_BASE_URL }
 
 export interface ApiError {
   code: string
   message: string
+  /** どの項目が悪いかなど（{ errors: { 項目: [理由] } } など。lib/safety/apiError.ts で文にする） */
+  details?: unknown
 }
 
 export interface ApiResponse<T> {
@@ -17,12 +21,14 @@ export interface ApiResponse<T> {
 export class ApiClientError extends Error {
   code: string
   statusCode: number
+  details?: unknown
 
-  constructor(code: string, message: string, statusCode: number) {
+  constructor(code: string, message: string, statusCode: number, details?: unknown) {
     super(message)
     this.name = 'ApiClientError'
     this.code = code
     this.statusCode = statusCode
+    this.details = details
   }
 }
 
@@ -88,6 +94,7 @@ export async function apiRequestJson<T>(path: string, options: RequestInit = {})
       error?.code || 'UNKNOWN_ERROR',
       error?.message || 'Unknown error occurred',
       response.status,
+      error?.details,
     )
   }
 

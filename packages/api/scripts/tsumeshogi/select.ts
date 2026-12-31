@@ -13,6 +13,8 @@
  *      （アプリの玉方が弱くて早く詰んでしまう問題は外す）
  *    - はじめの局面で、攻め方の玉に王手がかかっていない（実戦の終盤から取った局面には、攻め方の玉が
  *      王手されたままのものがある。詰将棋としてはありえない形）
+ *    - 詰将棋のルールどおり（無駄合を数えない。ruleSolver.ts）でも、ちょうどその手数で詰み、
+ *      途中の攻め方の手が1通り（無駄合のせいで短くなる問題・無駄合を除くと余詰がある問題は外す）
  * 4. 「簡単さの目安」（difficultyScore）の小さい順に並べ、先頭から --count 問を取る
  *
  * 出力（--out、既定 scripts/tsumeshogi/output/selected/）:
@@ -26,6 +28,7 @@ import { parseArgs } from 'node:util'
 
 import { type Analysis, type LineMove, type Metrics, analyzeLine, toSenteToMove } from './analyze'
 import { appIsCheck, appParseSfen } from './appBridge'
+import { analyzeRule } from './ruleSolver'
 import { DEFAULT_SOURCE_DIR, createRng, loadLines, sampleIndices, sourceFile } from './source'
 
 export interface SelectCriteria {
@@ -54,6 +57,12 @@ export interface SelectedProblem {
   lastMoveAlternatives: number
   bookLine: LineMove[]
   appLine: LineMove[]
+  /**
+   * 選んだあとに差し替えた問題のとき、もとの問題（2026-12-31、余詰・無駄合の見直し）。
+   * 差し替えた問題は、元データからルールの確かめ（ruleSolver.ts）まで合格したもののうち、
+   * 選んでいないもので簡単さの目安がいちばん近いもの
+   */
+  replaced?: { sfen: string; score: number; reason: string; date: string }
 }
 
 /**
@@ -93,6 +102,25 @@ export function passesPrefilter(rawLine: string, criteria: SelectCriteria): bool
   )
 }
 
+/**
+ * 詰将棋のルールどおり（無駄合を数えない）に確かめて、a.ruleIssues に入れる（重いので、ほかの条件に合格したものだけ）
+ * 本手順の玉方の手が無駄合だったり、いちばん長く粘る手でなかったりしても問題とする
+ */
+export function withRuleCheck(a: Analysis, nodeLimit: number): Analysis {
+  if (!a.bookLine) return a
+  try {
+    const r = analyzeRule(
+      a.sfen,
+      a.moveCount,
+      a.bookLine.map((m) => m.usi),
+      { nodeLimit },
+    )
+    return { ...a, ruleIssues: r.issues.map((i) => (i.ply ? `${i.kind}@${i.ply}` : i.kind)) }
+  } catch {
+    return { ...a, ruleIssues: ['node_limit'] }
+  }
+}
+
 /** はじめの局面で、攻め方（先手）の玉に王手がかかっているか */
 export function attackerInCheck(sfen: string): boolean {
   try {
@@ -107,6 +135,7 @@ export function attackerInCheck(sfen: string): boolean {
 export function isAcceptable(a: Analysis, criteria: SelectCriteria): boolean {
   if (!a.ok || !a.metrics || !a.appLine || !a.bookLine) return false
   if (attackerInCheck(a.sfen)) return false
+  if (a.ruleIssues && a.ruleIssues.length > 0) return false
   if (a.mateLength !== a.moveCount) return false
   if (a.appLine.length !== a.moveCount) return false
   if (!a.uniqueExceptLast) return false
@@ -161,6 +190,8 @@ export interface SelectionFile {
     criteria: SelectCriteria
     /** --refresh で調べ直した日時 */
     refreshedAt?: string
+    /** 一部の問題を差し替えた日（items の replaced を見る） */
+    replacedAt?: string
   }
   items: SelectedProblem[]
 }
@@ -247,7 +278,8 @@ async function main() {
     const pre = idx.filter((i) => passesPrefilter(lines[i]!, criteria))
     const analyses: Analysis[] = []
     for (const [k, i] of pre.entries()) {
-      analyses.push(analyzeLine(lines[i]!, i, moveCount, { nodeLimit }))
+      const a = analyzeLine(lines[i]!, i, moveCount, { nodeLimit })
+      analyses.push(isAcceptable(a, criteria) ? withRuleCheck(a, nodeLimit) : a)
       if ((k + 1) % 500 === 0) console.log(`  [${moveCount}手] ${k + 1}/${pre.length}`)
     }
     const accepted = analyses.filter((a) => isAcceptable(a, criteria)).length

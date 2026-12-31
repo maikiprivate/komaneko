@@ -4,7 +4,13 @@
  * Course → Section → Lesson → Problem のCRUD操作
  */
 
-import type { LessonKind, LessonStepContent, LessonStepType, MoveTreeData } from '@komaneko/shared'
+import type {
+  CourseStatus,
+  LessonKind,
+  LessonStepContent,
+  LessonStepType,
+  MoveTreeData,
+} from '@komaneko/shared'
 
 import { apiRequest } from './client'
 
@@ -12,8 +18,8 @@ import { apiRequest } from './client'
 // 型定義（APIレスポンス用）
 // =============================================================================
 
-/** コースのステータス */
-export type CourseStatus = 'draft' | 'published'
+/** コースのステータス（draft・published・archived。アプリに出すのは published だけ） */
+export type { CourseStatus }
 
 /** 問題（API形式） */
 export interface ApiProblem {
@@ -156,6 +162,43 @@ export async function deleteCourse(id: string): Promise<void> {
   await apiRequest<void>(`/api/admin/lesson/courses/${id}`, {
     method: 'DELETE',
   })
+}
+
+// =============================================================================
+// 削除の影響（読み取りだけ）
+// =============================================================================
+
+/** 消したときの影響（API の DeleteImpact） */
+export interface DeleteImpact {
+  target: 'course' | 'section' | 'lesson'
+  id: string
+  title: string
+  sectionCount: number
+  lessonCount: number
+  problemCount: number
+  lessonRecordCount: number
+  /** 消えるレッスンを1つ以上終えた人 */
+  learnersStarted: number
+  /** 消えるレッスンをすべて終えた人 */
+  learnersCompleted: number
+  skipTest: { problemCount: number; attemptCount: number; unlockCount: number }
+  feedbackCount: number
+  /** 利用者に関わる影響があるか */
+  hasUserImpact: boolean
+}
+
+const IMPACT_PATH = {
+  course: 'courses',
+  section: 'sections',
+  lesson: 'lessons',
+} as const
+
+/** コース・セクション・レッスンを消したときの影響 */
+export async function getDeleteImpact(
+  target: DeleteImpact['target'],
+  id: string,
+): Promise<DeleteImpact> {
+  return apiRequest<DeleteImpact>(`/api/admin/lesson/${IMPACT_PATH[target]}/${id}/impact`)
 }
 
 /** コース並び替え */

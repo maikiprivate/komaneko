@@ -13,14 +13,16 @@ datasource db {
 // ========== ユーザー・認証 ==========
 
 model User {
-  id           String   @id @default(uuid())
-  email        String?  @unique
-  username     String?  @unique
-  passwordHash String?  @map("password_hash")
-  isAnonymous  Boolean  @default(true) @map("is_anonymous")
-  role         String   @default("user") // "user" | "admin"
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id           String    @id @default(uuid())
+  email        String?   @unique
+  username     String?   @unique
+  passwordHash String?   @map("password_hash")
+  isAnonymous  Boolean   @default(true) @map("is_anonymous")
+  role         String    @default("user") // "user" | "admin"
+  // 最後に使った時刻（認証つきの API を呼んだとき。数分おきにしか書かない。管理画面のユーザー一覧・ダッシュボード）
+  lastActiveAt DateTime? @map("last_active_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
 
   sessions         Session[]
   hearts           Hearts?
@@ -28,8 +30,25 @@ model User {
   feedbacks        Feedback[]
   skipTestAttempts SkipTestAttempt[]
   lessonSkips      LessonSkipUnlock[]
+  activeDays       UserActiveDay[]
 
+  @@index([createdAt])
+  @@index([lastActiveAt])
   @@map("users")
+}
+
+// 使った日（JST の日付ごとに1行）。ダッシュボードの「毎日使った人」のグラフ用。
+// 認証ミドルウェアが「最後に使った時刻」を書くときに一緒に足す（同じ日は1行だけ）
+model UserActiveDay {
+  userId    String   @map("user_id")
+  date      String // "YYYY-MM-DD"（JST）
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+  @@index([date])
+  @@map("user_active_days")
 }
 
 model Session {
@@ -103,6 +122,7 @@ model LearningRecord {
 
   @@index([userId, completedDate])
   @@index([userId, isCompleted])
+  @@index([contentType, completedDate]) // 管理画面のダッシュボード（今日のレッスンの完了数）
   @@map("learning_records")
 }
 
@@ -171,6 +191,8 @@ model Tsumeshogi {
   moveCount     Int      @map("move_count") // 手数（3, 5, 7 など）
   problemNumber Int      @map("problem_number") // 問題番号（手数ごとに1から連番）
   status        String   @default("draft") // draft, published, archived
+  solution      String[] @default([]) // 正解手順（USI。攻め方・玉方の手を交互に）。空なら未入力（アプリはソルバーで読む）
+  explanation   String   @default("") // 解説文
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 
@@ -200,10 +222,12 @@ model DailyProblem {
 
 model Course {
   id              String   @id @default(uuid())
+  // 変わらない目印（書き出し・取り込みで照らし合わせる。自動生成は決まった値、それ以外は作ったときの UUID）
+  key             String   @unique @default(uuid())
   order           Int      @unique // 表示順（重複不可）
   title           String
   description     String   @default("")
-  status          String   @default("draft") // draft | published
+  status          String   @default("draft") // draft | published | archived（アプリに出すのは published だけ）
   // 飛び級テストの対象か（管理画面の「飛び級」で切り替える。docs/designs/lesson-skip.md）
   skipTestEnabled Boolean  @default(false) @map("skip_test_enabled")
   createdAt       DateTime @default(now()) @map("created_at")
@@ -220,6 +244,7 @@ model Course {
 
 model Section {
   id        String   @id @default(uuid())
+  key       String   @unique @default(uuid()) // 変わらない目印（Course.key と同じ）
   order     Int // 表示順
   title     String
   courseId  String   @map("course_id")
@@ -236,6 +261,7 @@ model Section {
 
 model Lesson {
   id        String   @id @default(uuid())
+  key       String   @unique @default(uuid()) // 変わらない目印。消したあと同じ key で取り込むと同じ ID で作り直す（LessonTombstone）
   order     Int // 表示順
   title     String
   kind      String   @default("normal") // normal（ふつう）| review（おさらい。ハートを使わない）
@@ -270,6 +296,17 @@ model LessonProblem {
   @@unique([lessonId, order]) // レッスン内で順序は重複不可
   @@index([lessonId])
   @@map("lesson_problems")
+}
+
+// 消したレッスンの控え（ID と key）。同じ key のレッスンを取り込むと、この ID で作り直す。
+// 学習記録（lesson_records.lesson_id）・ご意見（feedbacks.lesson_id）は ID で持っているので、ID が戻れば記録も戻る
+// docs/designs/admin-safety.md の「取り込み直しで記録を戻す」
+model LessonTombstone {
+  lessonId  String   @id @map("lesson_id")
+  key       String   @unique
+  deletedAt DateTime @default(now()) @map("deleted_at")
+
+  @@map("lesson_tombstones")
 }
 
 // ========== 飛び級テスト ==========

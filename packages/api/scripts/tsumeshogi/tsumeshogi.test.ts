@@ -10,7 +10,7 @@ import { type Analysis, analyzeLine, stripMoveNumber, toSenteToMove } from './an
 import { appIsCheckmate, appMakeDrop, appParseSfen } from './appBridge'
 import { planImport } from './importPlan'
 import { pickForViewer } from './render-viewer'
-
+import { analyzeRule, codeFromUsi, codeToUsi } from './ruleSolver'
 import {
   DEFAULT_CRITERIA,
   attackerInCheck,
@@ -168,6 +168,11 @@ describe('選び方', () => {
     expect(isAcceptable(base({ appLine: [{ usi: 'a', kif: 'a' }] }), DEFAULT_CRITERIA)).toBe(false)
   })
 
+  it('詰将棋のルール（無駄合を数えない）で問題がある問題は外す', () => {
+    expect(isAcceptable(base({ ruleIssues: ['shorter'] }), DEFAULT_CRITERIA)).toBe(false)
+    expect(isAcceptable(base({ ruleIssues: [] }), DEFAULT_CRITERIA)).toBe(true)
+  })
+
   it('攻め方の玉に王手がかかっている局面は外す（実戦の終盤から取った局面にある）', () => {
     // 見直しで毎日の1問から外した3問（攻め方の玉が王手されたまま）
     const inCheck = [
@@ -223,6 +228,54 @@ describe('選び方', () => {
     // 後手番で後手の持ち駒が5枚 → 回すと攻め方（先手）の持ち駒5枚
     expect(passesPrefilter('4K4/9/9/9/9/9/9/9/4k4 w 5p 1', DEFAULT_CRITERIA)).toBe(false)
     expect(passesPrefilter('4K4/9/9/9/9/9/9/9/4k4 w 2p 1', DEFAULT_CRITERIA)).toBe(true)
+  })
+})
+
+describe('analyzeRule（無駄合を数えない読み）', () => {
+  it('取られるだけの合駒しかない王手は、そこで詰み（表示より短い問題）', () => {
+    // アプリの数え方では ▲５一龍 △４一飛打 ▲同龍 の3手。△４一飛打は無駄合なので、ルールでは1手詰め
+    const r = analyzeRule(
+      'l+R2s1knl/4S1g2/2pgpppPb/p2N5/4B1P1p/1+psP1P3/P3PSN1P/1p1K5/LNG2G2L b 2Prp',
+      3,
+    )
+    expect(r.ruleLength).toBe(1)
+    expect(r.issues).toEqual([{ kind: 'shorter' }])
+    expect(r.line).toEqual(['8a5a'])
+  })
+
+  it('無駄合を数えないと詰む別の手は余詰', () => {
+    const r = analyzeRule(
+      'l1+R5l/2pS5/p2pp+P1pp/2k3p2/2N4P1/PP2R1P1P/2+pPP1N2/2GSG1bs1/LN1K4L b 2GSNPbp',
+      3,
+      ['G*8e', '7d6e', 'G*5e'],
+    )
+    expect(r.ruleLength).toBe(3)
+    expect(r.issues).toEqual([{ kind: 'alternative', ply: 1, usi: 'G*8e', moves: ['7a7b'] }])
+  })
+
+  it('直した局面では問題なし。最後の1手のほかの詰ませ方は傷にしない', () => {
+    const r = analyzeRule(
+      'l1+R5l/2pS5/1p1pp+P1pp/2k3p2/2N4P1/PP2R1P1P/2+pPP1N2/2GSG1bs1/LN1K4L b 2GSNPbp',
+      3,
+      ['G*8e', '7d6e', 'G*5e'],
+    )
+    expect(r.issues).toEqual([])
+    expect(r.line).toEqual(['G*8e', '7d6e', 'G*5e'])
+  })
+
+  it('手順の玉方の手が、ルールではいちばん長く粘る手でなければ知らせ、ルールどおりの手順を返す', () => {
+    const r = analyzeRule(
+      'l2+R4l/6ks1/3sg2pp/p1pbp1p2/3pbp1P1/2P2PN2/P3G1P1P/4GKSR1/LN5NL b GSPn3p',
+      7,
+      ['S*2a', '3b3c', 'G*3b', '3c4c', '6a4a', 'N*4b', '4a4b'],
+    )
+    expect(r.issues[0]).toEqual({ kind: 'not_longest', ply: 2, usi: '3b3c', moves: ['3b4c'] })
+    expect(r.line).toEqual(['S*2a', '3b4c', '6a4a', 'N*4b', 'G*3c', '2b3c', '2a3b'])
+  })
+
+  it('USI と手の数値を行き来できる', () => {
+    for (const usi of ['7g7f', '2b8h+', 'P*5e', 'R*1a'])
+      expect(codeToUsi(codeFromUsi(usi))).toBe(usi)
   })
 })
 

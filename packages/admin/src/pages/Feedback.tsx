@@ -7,7 +7,7 @@
 
 import type { FeedbackKind, FeedbackRating } from '@komaneko/shared'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import {
   type FeedbackItem,
@@ -276,7 +276,13 @@ export function Feedback() {
                     {item.message || <span className="text-slate-300">（ひとことなし）</span>}
                   </td>
                   <td className="px-5 py-3">
-                    <div className="text-slate-700 break-all">{userLabel(item.user)}</div>
+                    <Link
+                      to={`/users/${item.user.id}`}
+                      className="block text-slate-700 break-all hover:text-sky-700 hover:underline"
+                      title="このユーザーの中身を見る"
+                    >
+                      {userLabel(item.user)}
+                    </Link>
                     {(item.platform || item.appVersion) && (
                       <div className="text-xs text-slate-400 mt-0.5">
                         {[item.platform, item.appVersion && `v${item.appVersion}`]

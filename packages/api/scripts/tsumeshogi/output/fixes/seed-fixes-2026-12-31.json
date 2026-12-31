@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "version": "1.0",
+    "exportedAt": "2026-12-31T00:00:00.000Z",
+    "type": "tsumeshogi",
+    "count": 17
+  },
+  "items": [
+    {
+      "sfen": "l4s+R1l/4kS3/p4pnpp/2Pppb3/6p1P/P8/NP2+nPPR1/2+bS2GK1/L6NL b 3GSP4p",
+      "moveCount": 3,
+      "problemNumber": 3,
+      "status": "published",
+      "solution": [
+        "3a4a",
+        "5b6c",
+        "G*7c"
+      ]
+    },
+    {
+      "sfen": "lR5nl/5k1b1/2gp3p1/2s1p1P2/p4N2p/P3Pp1R1/1PPP1P2P/2G1K2s1/LN6L b GSN2Pbgs2p",
+      "moveCount": 3,
+      "problemNumber": 4,
+      "status": "published",
+      "solution": [
+        "G*5c",
+        "4b3b",
+        "S*4c"
+      ]
+    },
+    {
+      "sfen": "l1+R5l/2pS5/1p1pp+P1pp/2k3p2/2N4P1/PP2R1P1P/2+pPP1N2/2GSG1bs1/LN1K4L b 2GSNPbp",
+      "moveCount": 3,
+      "problemNumber": 5,
+      "status": "published",
+      "solution": [
+        "G*8e",
+        "7d6e",
+        "G*5e"
+      ]
+    },
+    {
+      "sfen": "3g2S1l/3s2k2/3pppl1p/2p3Rp1/rP7/1LP1P2P1/N2P1P2P/2GSG4/3KN2NL b BG4Pbsnp",
+      "moveCount": 3,
+      "problemNumber": 9,
+      "status": "published",
+      "solution": [
+        "B*4a",
+        "3b4a",
+        "G*4b"
+      ]
+    },
+    {
+      "sfen": "l2g4l/4s1+R+B1/2k1+Bp3/p1ppp1p1p/3n5/PPP1PPP1P/2GPG1N2/2K2+n3/LN4s1L b RGSPs2p",
+      "moveCount": 5,
+      "problemNumber": 3,
+      "status": "published",
+      "solution": [
+        "S*8d",
+        "7c8d",
+        "R*8e",
+        "8d7c",
+        "G*8c"
+      ]
+    },
+    {
+      "sfen": "l2s3nl/1+S1n2+B2/p1p1k2pp/3p2P2/7P1/P1Pnpp1R1/1P1P+lP2P/2G1G4/L1SKP2N+b b R2GPsp",
+      "moveCount": 5,
+      "problemNumber": 4,
+      "status": "published",
+      "solution": [
+        "R*4c",
+        "5c5d",
+        "G*4e",
+        "5d6e",
+        "G*7e"
+      ]
+    },
+    {
+      "sfen": "1p6l/p1bsgk3/3p3Np/2+RlppPp1/9/2P2S2P/1PSP+nP1n1/2G6/1NKG2+l1L b RBGS5p",
+      "moveCount": 5,
+      "problemNumber": 5,
+      "status": "published",
+      "solution": [
+        "G*3c",
+        "4b5c",
+        "B*3a",
+        "5b4b",
+        "3a4b+"
+      ]
+    },
+    {
+      "sfen": "ln1G3nl/1ks1n+PR2/p1pp4p/2b2ppp1/9/1P2p4/PGPPP+s2P/1B7/LNSK1G2L b RGSP2p",
+      "moveCount": 5,
+      "problemNumber": 6,
+      "status": "published",
+      "solution": [
+        "R*8d",
+        "7b8c",
+        "S*7a",
+        "8b7b",
+        "6a6b"
+      ]
+    },
+    {
+      "sfen": "n7l/1Kn6/2p1l3p/2N1l2+R1/nGP2Pp2/1P1PP+rk1S/P2GG3P/1+p3g1p1/8L b S2P2b2s4p",
+      "moveCount": 5,
+      "problemNumber": 8,
+      "status": "published",
+      "solution": [
+        "P*3g",
+        "3f4e",
+        "S*3d",
+        "4e4d",
+        "2d3c"
+      ]
+    },
+    {
+      "sfen": "ln1+R3+Pl/3n5/4pp3/p1k5p/bp7/7p1/PP+pPPP+B1P/5K3/LN1G1G2L b R2G2S3P2snp",
+      "moveCount": 5,
+      "problemNumber": 10,
+      "status": "published",
+      "solution": [
+        "6a7b",
+        "8a7c",
+        "R*6d",
+        "7d7e",
+        "G*6f"
+      ]
+    },
+    {
+      "sfen": "lk2+P3l/1+rp+R5/2np5/p1N1s3p/9/3P1pS1P/P1P1P1N2/2+bSKG3/LN6L b BG2P2gs5p",
+      "moveCount": 7,
+      "problemNumber": 1,
+      "status": "published",
+      "solution": [
+        "G*7a",
+        "8a9b",
+        "7d8b+",
+        "9b8b",
+        "6b7b",
+        "8b9c",
+        "R*8c"
+      ]
+    },
+    {
+      "sfen": "7nl/3kl1+B2/p1n1g2pp/2G1ppp2/2P2N1P1/3P2P1P/Ps1GP4/1+rSK2R2/LN6L b G3Pb2s2p",
+      "moveCount": 7,
+      "problemNumber": 2,
+      "status": "published",
+      "solution": [
+        "4e5c+",
+        "6b7a",
+        "5c6b",
+        "7a6b",
+        "G*6c",
+        "6b5a",
+        "G*6b"
+      ]
+    },
+    {
+      "sfen": "lns2k3/4r4/p1ppp+BP1l/7p1/5p2p/PPP4P1/2N1PPG1P/1SG1K2b1/L4G1NL b GSNrs3p",
+      "moveCount": 7,
+      "problemNumber": 4,
+      "status": "published",
+      "solution": [
+        "S*4b",
+        "5b4b",
+        "3c3b+",
+        "4b3b",
+        "N*3c",
+        "3b3c",
+        "G*4b"
+      ]
+    },
+    {
+      "sfen": "1ng2p1S1/4kg2+R/pBp2snpp/3Pp1p2/9/2n1PPPP1/PP2l3P/1+p3LG2/6KNL b RGSPbslp",
+      "moveCount": 7,
+      "problemNumber": 7,
+      "status": "published",
+      "solution": [
+        "G*6c",
+        "5b5a",
+        "R*6a",
+        "7a6a",
+        "8c6a+",
+        "5a6a",
+        "G*6b"
+      ]
+    },
+    {
+      "sfen": "2G2s2l/3s3gk/5p1Pp/3pS1Pp1/l3K1p2/4P4/P1P1bP2P/+p2P5/2r2G1+nL b S2NPrbgnl3p",
+      "moveCount": 7,
+      "problemNumber": 8,
+      "status": "published",
+      "solution": [
+        "2c2b+",
+        "1b2b",
+        "G*3c",
+        "2b1b",
+        "S*2c",
+        "1b2a",
+        "3c2b"
+      ]
+    },
+    {
+      "sfen": "ln1B1k3/5r3/pp2p+Pgs1/2ps3pl/P4+bp2/1PP2n3/1G1PP2R1/2SK5/LN7 b GLgsn6p",
+      "moveCount": 7,
+      "problemNumber": 9,
+      "status": "published",
+      "solution": [
+        "4c4b",
+        "4a4b",
+        "R*6b",
+        "4b3a",
+        "G*2b",
+        "3a4a",
+        "6a5b+"
+      ]
+    },
+    {
+      "sfen": "l2+R4l/6ks1/3sg2pp/p1pbp1p2/3pbp1P1/2P2PN2/P3G1P1P/4GKSR1/LN5NL b GSPn3p",
+      "moveCount": 7,
+      "problemNumber": 10,
+      "status": "published",
+      "solution": [
+        "S*2a",
+        "3b4c",
+        "6a4a",
+        "N*4b",
+        "G*3c",
+        "2b3c",
+        "2a3b"
+      ]
+    }
+  ]
+}

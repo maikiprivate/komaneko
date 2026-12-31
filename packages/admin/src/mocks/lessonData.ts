@@ -4,15 +4,15 @@
  * 階層構造: Course → Section → Lesson → Problem
  */
 
-import type { LessonKind } from '@komaneko/shared'
+import type { CourseStatus, LessonKind } from '@komaneko/shared'
 import type { CorrectMove, MoveTree } from '../lib/lesson/types'
 
 // =============================================================================
 // 型定義（管理画面用）
 // =============================================================================
 
-/** コースのステータス（管理用） */
-export type CourseStatus = 'draft' | 'published' | 'archived'
+/** コースのステータス（API・バックアップの形式と同じ。@komaneko/shared） */
+export type { CourseStatus }
 
 // CorrectMove は types.ts から import
 export type { CorrectMove }

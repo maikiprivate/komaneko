@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { lessonFullExportSchema } from './backup.schema.js'
+import {
+  courseExportSchema,
+  lessonFullExportSchema,
+  uploadImportQuerySchema,
+} from './backup.schema.js'
 
 function exportData(moveTree: unknown, extra: Record<string, unknown> = {}) {
   return {
@@ -137,5 +141,66 @@ describe('lessonFullExportSchema のレッスンの種類（kind）', () => {
 
   it('知らない種類は取り込まない', () => {
     expect(lessonFullExportSchema.safeParse(withKind('weak')).success).toBe(false)
+  })
+})
+
+describe('uploadImportQuerySchema（アップロードの取り込みのクエリ）', () => {
+  it('dryRun を省くと実際に取り込む（false）', () => {
+    expect(uploadImportQuerySchema.parse({})).toEqual({ duplicateAction: 'skip', dryRun: false })
+  })
+
+  it('dryRun=true / 1 で試しに取り込む', () => {
+    expect(uploadImportQuerySchema.parse({ dryRun: 'true' }).dryRun).toBe(true)
+    expect(uploadImportQuerySchema.parse({ dryRun: '1', duplicateAction: 'overwrite' })).toEqual({
+      duplicateAction: 'overwrite',
+      dryRun: true,
+    })
+  })
+
+  it('打ち間違いは受け付けない（黙って書き込まない）', () => {
+    expect(uploadImportQuerySchema.safeParse({ dryRun: 'yes' }).success).toBe(false)
+    expect(uploadImportQuerySchema.safeParse({ duplicateAction: 'overwrit' }).success).toBe(false)
+  })
+})
+
+describe('コースの公開状態（courseExportSchema）', () => {
+  it('アーカイブを受け付け、知らない値は受け付けない', () => {
+    const base = { order: 1, title: 'A', description: '', sections: [] }
+    expect(courseExportSchema.safeParse({ ...base, status: 'archived' }).success).toBe(true)
+    expect(courseExportSchema.safeParse({ ...base, status: 'hidden' }).success).toBe(false)
+  })
+})
+
+describe('変わらない目印（key）', () => {
+  function withLessonKeys(...keys: (string | undefined)[]) {
+    const data = exportData([])
+    const section = data.items[0]?.sections[0]
+    const lesson = section?.lessons[0]
+    if (!section || !lesson) throw new Error('fixture')
+    section.lessons = keys.map((key, i) => ({ ...lesson, order: i + 1, ...(key && { key }) }))
+    return data
+  }
+
+  it('key は省略できる（今までのファイル）', () => {
+    expect(lessonFullExportSchema.safeParse(withLessonKeys(undefined, undefined)).success).toBe(
+      true,
+    )
+  })
+
+  it('key があれば書き出したまま読む', () => {
+    const result = lessonFullExportSchema.parse(withLessonKeys('a', 'b'))
+    expect(result.items[0]?.sections[0]?.lessons.map((l) => l.key)).toEqual(['a', 'b'])
+  })
+
+  it('同じ key が2つあるファイルは受けつけない', () => {
+    expect(lessonFullExportSchema.safeParse(withLessonKeys('a', 'a')).success).toBe(false)
+  })
+
+  it('空の key は受けつけない', () => {
+    expect(lessonFullExportSchema.safeParse(withLessonKeys('')).success).toBe(true)
+    const data = withLessonKeys('x')
+    const lesson = data.items[0]?.sections[0]?.lessons[0] as Record<string, unknown>
+    lesson.key = ''
+    expect(lessonFullExportSchema.safeParse(data).success).toBe(false)
   })
 })

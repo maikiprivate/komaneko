@@ -11,8 +11,6 @@ import {
   type ApiCourse,
   type ApiLesson,
   type ApiSection,
-  type CreateCourseInput,
-  type UpdateCourseInput,
   createCourse,
   createLesson,
   createSection,
@@ -28,9 +26,9 @@ import {
   updateSection,
 } from '../../api/lesson'
 import { CourseDialog, CourseRow, ItemDialog } from '../../components/lesson'
-// ダイアログ・一覧の部品は「アーカイブ」を含む管理用の型を使う。
-// API（POST/PUT /api/admin/lesson/courses）は draft・published だけを受け付け、
-// アーカイブを選ぶと 400 になる（前からの動き。直すかどうかはオーナーが決める）
+import { DeleteImpactDialog } from '../../components/lesson/DeleteImpactDialog'
+import { formatApiError } from '../../lib/safety/apiError'
+// 公開状態は draft・published・archived（API・バックアップの形式と同じ。アプリに出すのは published だけ）
 import type { CourseStatus } from '../../mocks/lessonData'
 
 // =============================================================================
@@ -166,6 +164,7 @@ type DialogState =
   | { type: 'editSection'; sectionId: string; title: string; courseName: string }
   | { type: 'addLesson'; sectionId: string; sectionName: string }
   | { type: 'editLesson'; lessonId: string; title: string; sectionName: string; kind: LessonKind }
+  | { type: 'delete'; target: 'course' | 'section' | 'lesson'; id: string; title: string }
 
 // =============================================================================
 // メインコンポーネント
@@ -201,11 +200,11 @@ export function LessonList() {
     status: CourseStatus
   }) => {
     try {
-      await createCourse(data as CreateCourseInput)
+      await createCourse(data)
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'コースの追加に失敗しました')
+      alert(formatApiError(e, 'コースの追加に失敗しました'))
     }
   }
 
@@ -219,7 +218,7 @@ export function LessonList() {
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'セクションの追加に失敗しました')
+      alert(formatApiError(e, 'セクションの追加に失敗しました'))
     }
   }
 
@@ -233,7 +232,7 @@ export function LessonList() {
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'レッスンの追加に失敗しました')
+      alert(formatApiError(e, 'レッスンの追加に失敗しました'))
     }
   }
 
@@ -247,11 +246,11 @@ export function LessonList() {
     const { courseId } = dialog
 
     try {
-      await updateCourse(courseId, data as UpdateCourseInput)
+      await updateCourse(courseId, data)
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'コースの更新に失敗しました')
+      alert(formatApiError(e, 'コースの更新に失敗しました'))
     }
   }
 
@@ -265,7 +264,7 @@ export function LessonList() {
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'セクションの更新に失敗しました')
+      alert(formatApiError(e, 'セクションの更新に失敗しました'))
     }
   }
 
@@ -279,59 +278,36 @@ export function LessonList() {
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'レッスンの更新に失敗しました')
+      alert(formatApiError(e, 'レッスンの更新に失敗しました'))
     }
   }
 
-  // レッスン削除
-  const handleDeleteLesson = async (lessonId: string) => {
-    try {
-      await deleteLesson(lessonId)
-      await fetchCourses()
-    } catch (e) {
-      alert(e instanceof Error ? e.message : 'レッスンの削除に失敗しました')
-    }
+  // 削除（影響を出すダイアログを開く。消す・下書き・アーカイブはダイアログから）
+  const handleDeleteLesson = (lessonId: string) => {
+    const lesson = findSectionByLesson(lessonId)?.lessons.find((l) => l.id === lessonId)
+    setDialog({ type: 'delete', target: 'lesson', id: lessonId, title: lesson?.title ?? '' })
   }
 
-  // セクション削除
-  const handleDeleteSection = async (
-    sectionId: string,
-    sectionName: string,
-    lessonCount: number,
-  ) => {
-    const message =
-      lessonCount > 0
-        ? `「${sectionName}」を削除しますか？\n（${lessonCount}件のレッスンも削除されます）`
-        : `「${sectionName}」を削除しますか？`
-    if (!window.confirm(message)) return
-
-    try {
-      await deleteSection(sectionId)
-      await fetchCourses()
-    } catch (e) {
-      alert(e instanceof Error ? e.message : 'セクションの削除に失敗しました')
-    }
+  const handleDeleteSection = (sectionId: string, sectionName: string) => {
+    setDialog({ type: 'delete', target: 'section', id: sectionId, title: sectionName })
   }
 
-  // コース削除
-  const handleDeleteCourse = async (
-    courseId: string,
-    courseName: string,
-    sectionCount: number,
-    lessonCount: number,
-  ) => {
-    let message = `「${courseName}」を削除しますか？`
-    if (sectionCount > 0 || lessonCount > 0) {
-      message += `\n（${sectionCount}件のセクション、${lessonCount}件のレッスンも削除されます）`
-    }
-    if (!window.confirm(message)) return
+  const handleDeleteCourse = (courseId: string, courseName: string) => {
+    setDialog({ type: 'delete', target: 'course', id: courseId, title: courseName })
+  }
 
-    try {
-      await deleteCourse(courseId)
-      await fetchCourses()
-    } catch (e) {
-      alert(e instanceof Error ? e.message : 'コースの削除に失敗しました')
-    }
+  /** ダイアログで「削除する」を押したとき */
+  const executeDelete = async (target: 'course' | 'section' | 'lesson', id: string) => {
+    if (target === 'course') await deleteCourse(id)
+    else if (target === 'section') await deleteSection(id)
+    else await deleteLesson(id)
+    await fetchCourses()
+  }
+
+  /** 消す代わりに、コースを下書き・アーカイブにする */
+  const changeCourseStatus = async (courseId: string, status: CourseStatus) => {
+    await updateCourse(courseId, { status })
+    await fetchCourses()
   }
 
   // セクションを含むコースを検索
@@ -356,7 +332,7 @@ export function LessonList() {
       await reorderFn()
       await fetchCourses()
     } catch (e) {
-      alert(e instanceof Error ? e.message : '並び替えに失敗しました')
+      alert(formatApiError(e, '並び替えに失敗しました'))
     }
   }
 
@@ -538,6 +514,21 @@ export function LessonList() {
           }}
           onSubmit={handleEditCourse}
           onCancel={() => setDialog({ type: 'none' })}
+        />
+      )}
+      {dialog.type === 'delete' && (
+        <DeleteImpactDialog
+          key={`${dialog.target}-${dialog.id}`}
+          target={dialog.target}
+          id={dialog.id}
+          title={dialog.title}
+          onDelete={() => executeDelete(dialog.target, dialog.id)}
+          onChangeStatus={
+            dialog.target === 'course'
+              ? (status) => changeCourseStatus(dialog.id, status)
+              : undefined
+          }
+          onClose={() => setDialog({ type: 'none' })}
         />
       )}
       {dialog.type === 'addSection' && (

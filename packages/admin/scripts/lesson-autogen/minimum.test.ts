@@ -31,6 +31,7 @@ import { type GeneratedLesson, type LessonFullExport, generateCourse, stepMove }
 import { MATE3_SOURCES, deriveMate1, matingMoves } from './patterns/mate'
 import { minimumCourse } from './patterns/minimum'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -85,7 +86,7 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'minimum-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    expect(withStableKeys(generated(42).data)).toEqual(committed)
   })
 
   it('コースの構成: 15レッスン・86問、歩は4問、ほかの駒とルールのレッスンは6問、1手詰めは5問ずつ', () => {
@@ -302,7 +303,11 @@ describe('最小コース「駒の動かし方」の自動生成', () => {
 describe('1手詰め（3手詰めから2手進めて作る）', () => {
   it('元の3手詰めは、詰将棋の初期データ（api/prisma/seed.ts の3手詰め10問）と同じ', () => {
     const seed = readFileSync(join(__dirname, '../../../api/prisma/seed.ts'), 'utf-8')
-    const mate3 = [...seed.matchAll(/sfen: '([^']+)', moveCount: 3/g)].map((m) => m[1])
+    // 余詰を直した問題は、直す前の SFEN（コメントの「もと: …」）を使う。1手詰めは2手進めた局面から作るので、
+    // 初手の余詰を直したかどうかで1手詰めは変わらない
+    const mate3 = [
+      ...seed.matchAll(/(?:（もと: ([^）]+)）\n\s*)?\{ sfen: '([^']+)', moveCount: 3/g),
+    ].map((m) => m[1] ?? m[2])
     expect(mate3).toEqual([...MATE3_SOURCES])
   })
 

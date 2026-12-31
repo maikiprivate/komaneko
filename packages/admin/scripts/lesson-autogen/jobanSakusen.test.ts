@@ -62,6 +62,7 @@ import { jobanSakusenBaseCourse, jobanSakusenCourse } from './patterns/jobanSaku
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { createRng } from './rng'
 import { withSoundness } from './soundness'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -139,7 +140,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       readFileSync(join(__dirname, 'output', 'joban-sakusen-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withSoundness(() => generate(42)).data).toEqual(committed)
+    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
   })
 
   it('コースの形: order 4・draft、5ユニット（練習は新24）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {

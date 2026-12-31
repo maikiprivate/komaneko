@@ -1,18 +1,17 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T03:24:17.892Z",
+    "generatedAt": "2026-12-31T04:44:26.763Z",
     "source": "mate5.sfen",
     "moveCount": 5,
     "seed": 20261228,
     "pool": 20000,
     "prefiltered": 5038,
     "analyzed": 5038,
-    "accepted": 2170,
+    "accepted": 2180,
     "criteria": {
       "maxAttackerHand": 4,
       "maxDefenderHand": 8
-    },
-    "refreshedAt": "2026-12-28T03:59:45.497Z"
+    }
   },
   "items": [
     {
@@ -657,134 +656,6 @@
     },
     {
       "rank": 11,
-      "sfen": "l+R1g1k1nl/3n2g2/2pp+N2ps/p1s1pPP1p/6SP1/2P1PSp1P/PgNP5/1B3R3/L2K1G2L b 3Pb",
-      "moveCount": 5,
-      "sourceLine": 773916,
-      "sourceSfen": "l+R1g1k1nl/3n2g2/2pp+N2ps/p1s1pPP1p/6SP1/2P1PSp1P/PgNP5/1B3R3/L2K1G2L b 3Pb",
-      "score": 6.3,
-      "metrics": {
-        "boardPieces": 36,
-        "attackerHand": 3,
-        "defenderHand": 1,
-        "nearKing": 7,
-        "rootChecks": 3,
-        "nodes": 13
-      },
-      "lastMoveAlternatives": 1,
-      "bookLine": [
-        {
-          "usi": "8a6a",
-          "kif": "▲６一龍",
-          "alternatives": 1
-        },
-        {
-          "usi": "B*5a",
-          "kif": "△５一角打"
-        },
-        {
-          "usi": "6a5a",
-          "kif": "▲同龍",
-          "alternatives": 1
-        },
-        {
-          "usi": "4a5a",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "G*5b",
-          "kif": "▲５二金打",
-          "alternatives": 1
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "8a6a",
-          "kif": "▲６一龍"
-        },
-        {
-          "usi": "B*5a",
-          "kif": "△５一角打"
-        },
-        {
-          "usi": "6a5a",
-          "kif": "▲同龍"
-        },
-        {
-          "usi": "4a5a",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "G*5b",
-          "kif": "▲５二金打"
-        }
-      ]
-    },
-    {
-      "rank": 12,
-      "sfen": "ln1+NB1+S1l/r2SG4/p2p2S1k/4Ppppp/7K1/2pP1bP1P/PP5S1/1G1+n+p4/LN3G2L b RG4p",
-      "moveCount": 5,
-      "sourceLine": 991657,
-      "sourceSfen": "ln1+NB1+S1l/r2SG4/p2p2S1k/4Ppppp/7K1/2pP1bP1P/PP5S1/1G1+n+p4/LN3G2L b RG4p",
-      "score": 6.31,
-      "metrics": {
-        "boardPieces": 34,
-        "attackerHand": 2,
-        "defenderHand": 4,
-        "nearKing": 7,
-        "rootChecks": 2,
-        "nodes": 15
-      },
-      "lastMoveAlternatives": 2,
-      "bookLine": [
-        {
-          "usi": "3c2d+",
-          "kif": "▲２四銀成",
-          "alternatives": 1
-        },
-        {
-          "usi": "4f2d",
-          "kif": "△同角"
-        },
-        {
-          "usi": "5a2d+",
-          "kif": "▲同角成",
-          "alternatives": 1
-        },
-        {
-          "usi": "1c1b",
-          "kif": "△１二玉"
-        },
-        {
-          "usi": "G*2c",
-          "kif": "▲２三金打",
-          "alternatives": 2
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "3c2d+",
-          "kif": "▲２四銀成"
-        },
-        {
-          "usi": "4f2d",
-          "kif": "△同角"
-        },
-        {
-          "usi": "5a2d+",
-          "kif": "▲同角成"
-        },
-        {
-          "usi": "1c1b",
-          "kif": "△１二玉"
-        },
-        {
-          "usi": "G*2c",
-          "kif": "▲２三金打"
-        }
-      ]
-    },
-    {
-      "rank": 13,
       "sfen": "ln1R+S2nl/k1g1p4/p1pG3pp/1pN1SSp2/b2p5/2P2p3/PP2P+bPPP/2G6/LNK2G3 b RLs2p",
       "moveCount": 5,
       "sourceLine": 956129,
@@ -848,7 +719,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 12,
       "sfen": "l4+N1nl/5+R1sk/p+B1p1pppp/2pN5/1+r7/2P1G3P/1P1+sP3+b/3g1SP2/2+p1GK1P1 b GSLnl4p",
       "moveCount": 5,
       "sourceLine": 380920,
@@ -912,7 +783,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 13,
       "sfen": "ln6+P/4R+N3/p1p1+P4/kP5SP/b1G2p3/L1Pp+b4/P+p1P2P2/2GS3+p1/LNK1G2NL b rg2s4p",
       "moveCount": 5,
       "sourceLine": 951337,
@@ -976,7 +847,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 14,
       "sfen": "1n1l3nk/r4bGp1/p3s2s1/2p1p1P2/1p1P1p1Ll/2P1P1+p2/PPNS1P3/2G1G2R1/L2K2bN1 b gs4p",
       "moveCount": 5,
       "sourceLine": 35857,
@@ -1040,7 +911,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "sfen": "lR4Gnl/3g3k1/p3ppspp/P1P3p2/1nS6/1P1p1PP2/2p1PS+b1P/2G2S3/LN1RK3L b 2Pbgnp",
       "moveCount": 5,
       "sourceLine": 741108,
@@ -1104,7 +975,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "sfen": "ln2R1p1l/3Gp2Bk/p5Ss1/1p3gsbp/2pp5/2PS1P3/PP2PKP1P/9/LN1G2RNL b 2Pgn2p",
       "moveCount": 5,
       "sourceLine": 895600,
@@ -1168,7 +1039,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
       "sfen": "l2sB1S1l/5S1gk/3+P+Ppnpp/2P3p2/7Pn/p1gp1PP2/1P2G3P/2+s2K1R1/LN5NL b 3Prbgp",
       "moveCount": 5,
       "sourceLine": 629322,
@@ -1232,7 +1103,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 18,
       "sfen": "l2B3nl/k1pG+N4/pg6p/1P2P1pp1/S1G2p1n1/PB4P2/3G1s2P/3K3R1/LNS5L b 3Prs4p",
       "moveCount": 5,
       "sourceLine": 82760,
@@ -1296,71 +1167,71 @@
       ]
     },
     {
-      "rank": 21,
-      "sfen": "lnR+Rs1knl/5sg2/p3pp1PP/2B3GpS/8p/6PN1/PP1PPG3/1+b1p2s2/L2GK2NL b 3P2p",
+      "rank": 19,
+      "sfen": "ln2k1+SRl/2ggbp+R2/3pp1p2/p1p4pp/3Ps2n1/1BP3P1P/PPS1P1S2/1KG6/LN2g2NL b 3P",
       "moveCount": 5,
-      "sourceLine": 28232,
-      "sourceSfen": "lnR+Rs1knl/5sg2/p3pp1PP/2B3GpS/8p/6PN1/PP1PPG3/1+b1p2s2/L2GK2NL b 3P2p",
-      "score": 6.5,
+      "sourceLine": 248995,
+      "sourceSfen": "ln2k1+SRl/2ggbp+R2/3pp1p2/p1p4pp/3Ps2n1/1BP3P1P/PPS1P1S2/1KG6/LN2g2NL b 3P",
+      "score": 6.49,
       "metrics": {
-        "boardPieces": 35,
+        "boardPieces": 37,
         "attackerHand": 3,
-        "defenderHand": 2,
+        "defenderHand": 0,
         "nearKing": 9,
         "rootChecks": 3,
-        "nodes": 13
+        "nodes": 17
       },
       "lastMoveAlternatives": 2,
       "bookLine": [
         {
-          "usi": "6a5a",
-          "kif": "▲５一龍",
+          "usi": "3a4a",
+          "kif": "▲４一成銀",
           "alternatives": 1
         },
         {
-          "usi": "4b5a",
-          "kif": "△同銀"
+          "usi": "5a6a",
+          "kif": "△６一玉"
         },
         {
-          "usi": "7a5a+",
+          "usi": "4a4b",
+          "kif": "▲４二成銀",
+          "alternatives": 1
+        },
+        {
+          "usi": "5b4a",
+          "kif": "△４一角"
+        },
+        {
+          "usi": "2a4a+",
           "kif": "▲同飛成",
-          "alternatives": 1
-        },
-        {
-          "usi": "R*4a",
-          "kif": "△４一飛打"
-        },
-        {
-          "usi": "5a4a",
-          "kif": "▲同龍",
           "alternatives": 2
         }
       ],
       "appLine": [
         {
-          "usi": "6a5a",
-          "kif": "▲５一龍"
+          "usi": "3a4a",
+          "kif": "▲４一成銀"
         },
         {
-          "usi": "4b5a",
-          "kif": "△同銀"
+          "usi": "5a6a",
+          "kif": "△６一玉"
         },
         {
-          "usi": "7a5a+",
+          "usi": "4a4b",
+          "kif": "▲４二成銀"
+        },
+        {
+          "usi": "5b4a",
+          "kif": "△４一角"
+        },
+        {
+          "usi": "2a4a+",
           "kif": "▲同飛成"
-        },
-        {
-          "usi": "R*4a",
-          "kif": "△４一飛打"
-        },
-        {
-          "usi": "5a4a",
-          "kif": "▲同龍"
         }
       ]
     },
     {
-      "rank": 22,
+      "rank": 20,
       "sfen": "3R1gknl/+P3Psg2/3+Bp1pP1/4np1pp/1P5g1/LNP1S1P2/2G2PS1P/+r1LKS4/6+bNL b 3P2p",
       "moveCount": 5,
       "sourceLine": 954905,
@@ -1424,71 +1295,7 @@
       ]
     },
     {
-      "rank": 23,
-      "sfen": "6p1l/l4sg2/2G1p1npp/kp1p1nS2/pn3p3/1P2P2P1/2PP1P1+BP/2GS4L/LN1KG1+b1r b Sr3p",
-      "moveCount": 5,
-      "sourceLine": 371232,
-      "sourceSfen": "R1+B1gk1nl/l4sg2/p+b1p1pp2/1p2p2p1/3P3NP/2sN1P1PK/PPN1P1g2/2GS4L/L1P6 w R3Ps",
-      "score": 6.54,
-      "metrics": {
-        "boardPieces": 35,
-        "attackerHand": 1,
-        "defenderHand": 4,
-        "nearKing": 6,
-        "rootChecks": 2,
-        "nodes": 25
-      },
-      "lastMoveAlternatives": 3,
-      "bookLine": [
-        {
-          "usi": "S*8c",
-          "kif": "▲８三銀打",
-          "alternatives": 1
-        },
-        {
-          "usi": "9d9c",
-          "kif": "△９三玉"
-        },
-        {
-          "usi": "9i9e",
-          "kif": "▲９五香",
-          "alternatives": 1
-        },
-        {
-          "usi": "R*9d",
-          "kif": "△９四飛打"
-        },
-        {
-          "usi": "8c8b",
-          "kif": "▲８二銀不成",
-          "alternatives": 3
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "S*8c",
-          "kif": "▲８三銀打"
-        },
-        {
-          "usi": "9d9c",
-          "kif": "△９三玉"
-        },
-        {
-          "usi": "9i9e",
-          "kif": "▲９五香"
-        },
-        {
-          "usi": "R*9d",
-          "kif": "△９四飛打"
-        },
-        {
-          "usi": "8c8b",
-          "kif": "▲８二銀不成"
-        }
-      ]
-    },
-    {
-      "rank": 24,
+      "rank": 21,
       "sfen": "+BR1g3nl/2r1ksg2/3Ppp1p1/p2L5/3n3Pp/Ps1pPSp2/5P2P/3+p1K3/LN2G2NL b Pbgs3p",
       "moveCount": 5,
       "sourceLine": 810778,
@@ -1552,7 +1359,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 22,
       "sfen": "l4n+B1l/1+S1gsn3/3k2np1/pPp1pG+S1p/1+r1P1p3/PpPGP1p1P/6P2/2KG3+r1/L1N2P2L b bs2p",
       "moveCount": 5,
       "sourceLine": 483428,
@@ -1616,71 +1423,7 @@
       ]
     },
     {
-      "rank": 26,
-      "sfen": "1+LB3S1l/3ng4/2ppk1G2/4npppp/p2PSn3/3K2P1P/P1PS2B2/2+pr5/1N5RL b Ggsl5p",
-      "moveCount": 5,
-      "sourceLine": 380064,
-      "sourceSfen": "1+LB3S1l/3ng4/2ppk1G2/4npppp/p2PSn3/3K2P1P/P1PS2B2/2+pr5/1N5RL b Ggsl5p",
-      "score": 6.57,
-      "metrics": {
-        "boardPieces": 31,
-        "attackerHand": 1,
-        "defenderHand": 8,
-        "nearKing": 13,
-        "rootChecks": 1,
-        "nodes": 18
-      },
-      "lastMoveAlternatives": 1,
-      "bookLine": [
-        {
-          "usi": "5e5d",
-          "kif": "▲５四銀",
-          "alternatives": 1
-        },
-        {
-          "usi": "5c5d",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "N*4f",
-          "kif": "▲４六桂打",
-          "alternatives": 1
-        },
-        {
-          "usi": "5d5c",
-          "kif": "△５三玉"
-        },
-        {
-          "usi": "G*5d",
-          "kif": "▲５四金打",
-          "alternatives": 1
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "5e5d",
-          "kif": "▲５四銀"
-        },
-        {
-          "usi": "5c5d",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "N*4f",
-          "kif": "▲４六桂打"
-        },
-        {
-          "usi": "5d5c",
-          "kif": "△５三玉"
-        },
-        {
-          "usi": "G*5d",
-          "kif": "▲５四金打"
-        }
-      ]
-    },
-    {
-      "rank": 27,
+      "rank": 23,
       "sfen": "l6nl/2+N3G1k/3PpS1g1/p1pB1GpPp/2nS5/PrBG1pP1P/1+pPpPs3/7+p1/LN3K2L b rs2p",
       "moveCount": 5,
       "sourceLine": 253790,
@@ -1744,7 +1487,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 24,
       "sfen": "3+R2S1l/4Pgkg1/p2+Blpnp1/1p1b2p1p/2Pns4/5PP2/PPpPSSN1P/4K4/LNG2G1rL b 3P",
       "moveCount": 5,
       "sourceLine": 234839,
@@ -1808,7 +1551,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 25,
       "sfen": "lnkgB2+Rl/1rs1s+P3/2ppppn2/p5p1p/9/1PP5P/P1+pPPPP2/5KS2/LN3G1NL b Gbgsp",
       "moveCount": 5,
       "sourceLine": 9323,
@@ -1872,7 +1615,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 26,
       "sfen": "l2Sgk1nl/1P1S1sgp1/p2p1pp2/1BP1p2Pp/7n1/3lPPP1P/P2P4+r/4K4/L+rNGG4 b Pbsnp",
       "moveCount": 5,
       "sourceLine": 226922,
@@ -1936,7 +1679,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 27,
       "sfen": "ln1g5/1p4s2/k1P2p2p/1bpBp1Pp1/pG1N2r2/1L1p1P2P/1PNGP4/7R1/L1S1KG1NL b 2s4p",
       "moveCount": 5,
       "sourceLine": 84471,
@@ -2000,7 +1743,71 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 28,
+      "sfen": "l8/7GR/2+N+Bg1k2/2pp1sppp/p4ss2/1PP1pp2P/P1NPl1G2/1KSb5/LGN1+r3L b Pn4p",
+      "moveCount": 5,
+      "sourceLine": 900466,
+      "sourceSfen": "l8/7GR/2+N+Bg1k2/2pp1sppp/p4ss2/1PP1pp2P/P1NPl1G2/1KSb5/LGN1+r3L b Pn4p",
+      "score": 6.7,
+      "metrics": {
+        "boardPieces": 34,
+        "attackerHand": 1,
+        "defenderHand": 5,
+        "nearKing": 9,
+        "rootChecks": 4,
+        "nodes": 16
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "2b3b",
+          "kif": "▲３二金",
+          "alternatives": 1
+        },
+        {
+          "usi": "3c4c",
+          "kif": "△４三玉"
+        },
+        {
+          "usi": "3b4b",
+          "kif": "▲４二金",
+          "alternatives": 1
+        },
+        {
+          "usi": "4c3c",
+          "kif": "△３三玉"
+        },
+        {
+          "usi": "1b3b+",
+          "kif": "▲３二飛成",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "2b3b",
+          "kif": "▲３二金"
+        },
+        {
+          "usi": "3c4c",
+          "kif": "△４三玉"
+        },
+        {
+          "usi": "3b4b",
+          "kif": "▲４二金"
+        },
+        {
+          "usi": "4c3c",
+          "kif": "△３三玉"
+        },
+        {
+          "usi": "1b3b+",
+          "kif": "▲３二飛成"
+        }
+      ]
+    },
+    {
+      "rank": 29,
       "sfen": "l6nl/2S4+R1/kp1GNp3/p1pp2ppp/bP1L1N3/3P1SP2/PS2PP2P/1+rS1K4/1+b1G1G2L b G2Pnp",
       "moveCount": 5,
       "sourceLine": 563453,
@@ -2064,7 +1871,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 30,
       "sfen": "l4+Rnnk/5sB2/4p1sG1/p4p1pl/2p1B1p2/P3P4/1P1S1KPP1/2G1GS3/LN4G+n+r b Pl6p",
       "moveCount": 5,
       "sourceLine": 566244,
@@ -2128,7 +1935,71 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 31,
+      "sfen": "1nG1Rp1+Pl/1k1g5/lp2ps1+P1/3S2pBp/p1p6/3P1P3/+bP2PKP1P/2+r2S1+p1/7NL b 2gs2nl2p",
+      "moveCount": 5,
+      "sourceLine": 848240,
+      "sourceSfen": "1nG1Rp1+Pl/1k1g5/lp2ps1+P1/3S2pBp/p1p6/3P1P3/+bP2PKP1P/2+r2S1+p1/7NL b 2gs2nl2p",
+      "score": 6.71,
+      "metrics": {
+        "boardPieces": 32,
+        "attackerHand": 0,
+        "defenderHand": 8,
+        "nearKing": 6,
+        "rootChecks": 4,
+        "nodes": 15
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "7a8a",
+          "kif": "▲８一金",
+          "alternatives": 1
+        },
+        {
+          "usi": "8b9b",
+          "kif": "△９二玉"
+        },
+        {
+          "usi": "8a9a",
+          "kif": "▲９一金",
+          "alternatives": 1
+        },
+        {
+          "usi": "9b8b",
+          "kif": "△８二玉"
+        },
+        {
+          "usi": "5a8a+",
+          "kif": "▲８一飛成",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "7a8a",
+          "kif": "▲８一金"
+        },
+        {
+          "usi": "8b9b",
+          "kif": "△９二玉"
+        },
+        {
+          "usi": "8a9a",
+          "kif": "▲９一金"
+        },
+        {
+          "usi": "9b8b",
+          "kif": "△８二玉"
+        },
+        {
+          "usi": "5a8a+",
+          "kif": "▲８一飛成"
+        }
+      ]
+    },
+    {
+      "rank": 32,
       "sfen": "lr6l/3s2+NG1/p2p1S1bk/2p1pN2p/3P1ppPP/1pP1P4/PPNS1P3/2GKG1S2/Lr6L b bgn2p",
       "moveCount": 5,
       "sourceLine": 878969,
@@ -2192,7 +2063,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 33,
       "sfen": "ln5kl/1sr2sPp1/3P1g1+Bp/2Pp1p1P1/2B3p1g/pP2PN3/2NSSPN1P/2G1K2R1/L7L b Pg3p",
       "moveCount": 5,
       "sourceLine": 42231,
@@ -2256,7 +2127,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 34,
       "sfen": "l6nl/5sgb1/p2Spppp1/k1Sp4p/gPN1B4/R4SP1P/P2PPP3/2+r6/LN2KG1NL b g4p",
       "moveCount": 5,
       "sourceLine": 951023,
@@ -2320,7 +2191,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 35,
       "sfen": "lnR3Gs1/5r1k1/3pG1ppl/ppp1pps2/9/1PP3P1P/P2PPP3/7+b1/LNSGK2NL b SPbgnp",
       "moveCount": 5,
       "sourceLine": 206203,
@@ -2384,7 +2255,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 36,
       "sfen": "l1G1G4/krn+B5/n2pp2+P1/pnp4p1/1L4P2/1PP1+B2Pp/P1GPPP2P/1S1K1G2R/LN4s1L b 2S2P",
       "moveCount": 5,
       "sourceLine": 17298,
@@ -2448,7 +2319,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 37,
       "sfen": "l3S2nl/1r1P1+N1b1/p2p+P1pgk/2p4Pp/6Gp1/1PP3P1P/P4P3/2S2S3/LN3K1NL b 2Prb2gsp",
       "moveCount": 5,
       "sourceLine": 417417,
@@ -2512,7 +2383,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 38,
       "sfen": "ln3G3/4s1+R2/p2ppp3/k1Gs2p2/gp6p/R2SP1P2/PP1P1PNbP/3+p1K3/LN3G2L b Nbsl3p",
       "moveCount": 5,
       "sourceLine": 951835,
@@ -2576,7 +2447,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 39,
       "sfen": "l3r2nl/2+PB2g2/1Ss4pp/Pk2SP3/p1NP5/1pPp3P1/1P4N1P/1G3g+bRK/LN4g1L b Ps4p",
       "moveCount": 5,
       "sourceLine": 226705,
@@ -2640,7 +2511,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 40,
       "sfen": "2s5l/4Bkg2/4p1n2/2+Bp1p3/3n2s1p/P1PPP1l1P/1P3P3/1G1S1SG2/LNK1Gr1NL b 4Pr3p",
       "moveCount": 5,
       "sourceLine": 490296,
@@ -2704,7 +2575,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 41,
       "sfen": "l+R5nl/4Gs+N2/2p3p2/1B1pp1g1p/1p3kB2/6P+R1/1+pGPP+p1pP/8K/LN1+s2SNL b 4Pgsp",
       "moveCount": 5,
       "sourceLine": 104119,
@@ -2768,7 +2639,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 42,
       "sfen": "4n1knl/1+R3s3/p3L2g1/P1pppppPp/5N1L+b/2PPPS3/1p+r1B1P1P/3gS1K2/5GGNL b S3p",
       "moveCount": 5,
       "sourceLine": 188609,
@@ -2832,7 +2703,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 43,
       "sfen": "l1+B2pRnl/5+SS2/3s1Psgk/p2Pp2pp/2n2Gpb1/PP1p3nP/4P4/2+p4K1/L4R1NL b 2G2P2p",
       "moveCount": 5,
       "sourceLine": 437390,
@@ -2896,7 +2767,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 44,
       "sfen": "l3g2n1/2+S3G+Bl/9/p1ppP1psk/1p3N1pp/2P2PNl1/PPSP1S2+b/2GK5/Lr3G3 b Rn5p",
       "moveCount": 5,
       "sourceLine": 917037,
@@ -2960,7 +2831,7 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 45,
       "sfen": "+R3sk1+Pl/5gg2/p2+SPpp1n/1p5lp/3P3p1/4bN2P/PPG2PP2/4pKSR1/LN+b2G1NL b Ps2p",
       "moveCount": 5,
       "sourceLine": 904670,
@@ -3024,71 +2895,7 @@
       ]
     },
     {
-      "rank": 48,
-      "sfen": "ln1+B5/1r1s1+P3/p3p1G1k/2p1gbppl/1p5np/2PpP1P2/PP3G3/3S3R1/LN2K1SNL b S2Pg2p",
-      "moveCount": 5,
-      "sourceLine": 345189,
-      "sourceSfen": "ln1+B5/1r1s1+P3/p3p1G1k/2p1gbppl/1p5np/2PpP1P2/PP3G3/3S3R1/LN2K1SNL b S2Pg2p",
-      "score": 6.95,
-      "metrics": {
-        "boardPieces": 34,
-        "attackerHand": 3,
-        "defenderHand": 3,
-        "nearKing": 6,
-        "rootChecks": 2,
-        "nodes": 19
-      },
-      "lastMoveAlternatives": 2,
-      "bookLine": [
-        {
-          "usi": "S*2b",
-          "kif": "▲２二銀打",
-          "alternatives": 1
-        },
-        {
-          "usi": "1c1b",
-          "kif": "△１二玉"
-        },
-        {
-          "usi": "6a3d",
-          "kif": "▲３四馬",
-          "alternatives": 1
-        },
-        {
-          "usi": "G*2c",
-          "kif": "△２三金打"
-        },
-        {
-          "usi": "3c2c",
-          "kif": "▲同金",
-          "alternatives": 2
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "S*2b",
-          "kif": "▲２二銀打"
-        },
-        {
-          "usi": "1c1b",
-          "kif": "△１二玉"
-        },
-        {
-          "usi": "6a3d",
-          "kif": "▲３四馬"
-        },
-        {
-          "usi": "G*2c",
-          "kif": "△２三金打"
-        },
-        {
-          "usi": "3c2c",
-          "kif": "▲同金"
-        }
-      ]
-    },
-    {
-      "rank": 49,
+      "rank": 46,
       "sfen": "l4+BG2/r4sp1l/p2p1Nnpk/4ppS1p/2PP3P1/PG1S2P1+b/1n2PG3/2K4+n1/L6r1 b GL2Ps3p",
       "moveCount": 5,
       "sourceLine": 158105,
@@ -3152,7 +2959,7 @@
       ]
     },
     {
-      "rank": 50,
+      "rank": 47,
       "sfen": "ln1k1b1R+P/2g2sG2/2sp1p3/p1N1p1p2/2P1n4/1PpP2P1p/P2lPP3/1SGB1S3/LN1K1G1+pr b LPp",
       "moveCount": 5,
       "sourceLine": 902226,
@@ -3216,135 +3023,7 @@
       ]
     },
     {
-      "rank": 51,
-      "sfen": "l2gk3l/3p2nR1/p1+B1ppGpp/n1S1n1p2/2P2G3/PPS3N1P/6R2/KGs2+l3/2+b2s2L b 7p",
-      "moveCount": 5,
-      "sourceLine": 735522,
-      "sourceSfen": "l2S2+B2/3+L2Sgk/2r6/p1n3spp/3g2p2/2P1N1s1N/PPgPP1+b1P/1rN2P3/L3KG2L w 7P",
-      "score": 6.99,
-      "metrics": {
-        "boardPieces": 33,
-        "attackerHand": 0,
-        "defenderHand": 7,
-        "nearKing": 7,
-        "rootChecks": 4,
-        "nodes": 21
-      },
-      "lastMoveAlternatives": 3,
-      "bookLine": [
-        {
-          "usi": "2b2a+",
-          "kif": "▲２一飛成",
-          "alternatives": 1
-        },
-        {
-          "usi": "5a5b",
-          "kif": "△５二玉"
-        },
-        {
-          "usi": "2a3b",
-          "kif": "▲３二龍",
-          "alternatives": 1
-        },
-        {
-          "usi": "5b5a",
-          "kif": "△５一玉"
-        },
-        {
-          "usi": "3b4b",
-          "kif": "▲４二龍",
-          "alternatives": 3
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "2b2a+",
-          "kif": "▲２一飛成"
-        },
-        {
-          "usi": "5a5b",
-          "kif": "△５二玉"
-        },
-        {
-          "usi": "2a3b",
-          "kif": "▲３二龍"
-        },
-        {
-          "usi": "5b5a",
-          "kif": "△５一玉"
-        },
-        {
-          "usi": "3b4b",
-          "kif": "▲４二龍"
-        }
-      ]
-    },
-    {
-      "rank": 52,
-      "sfen": "l5p2/2G1g4/2lpppPpp/S1ps5/9/k1P1P4/bPNP+rP2P/R1G1N4/2NKL3+p b Pbg2snl2p",
-      "moveCount": 5,
-      "sourceLine": 996082,
-      "sourceSfen": "l5p2/2G1g4/2lpppPpp/S1ps5/9/k1P1P4/bPNP+rP2P/R1G1N4/2NKL3+p b Pbg2snl2p",
-      "score": 7.02,
-      "metrics": {
-        "boardPieces": 31,
-        "attackerHand": 1,
-        "defenderHand": 8,
-        "nearKing": 8,
-        "rootChecks": 2,
-        "nodes": 20
-      },
-      "lastMoveAlternatives": 3,
-      "bookLine": [
-        {
-          "usi": "9d8e",
-          "kif": "▲８五銀",
-          "alternatives": 1
-        },
-        {
-          "usi": "9f9e",
-          "kif": "△９五玉"
-        },
-        {
-          "usi": "9h9g",
-          "kif": "▲９七飛",
-          "alternatives": 1
-        },
-        {
-          "usi": "B*9f",
-          "kif": "△９六角打"
-        },
-        {
-          "usi": "9g9f",
-          "kif": "▲同飛",
-          "alternatives": 3
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "9d8e",
-          "kif": "▲８五銀"
-        },
-        {
-          "usi": "9f9e",
-          "kif": "△９五玉"
-        },
-        {
-          "usi": "9h9g",
-          "kif": "▲９七飛"
-        },
-        {
-          "usi": "B*9f",
-          "kif": "△９六角打"
-        },
-        {
-          "usi": "9g9f",
-          "kif": "▲同飛"
-        }
-      ]
-    },
-    {
-      "rank": 53,
+      "rank": 48,
       "sfen": "1l5p1/3ggs3/9/4ppn1p/P2P2p2/1Pl1PP1lP/2N3B1g/1SKG1bS+n1/L3N1Rsk b Pr6p",
       "moveCount": 5,
       "sourceLine": 144042,
@@ -3408,71 +3087,7 @@
       ]
     },
     {
-      "rank": 54,
-      "sfen": "ln1g1G2l/5B3/p2ps3p/1Pp1p2p1/SN1N2S2/kB2P3P/r1PP1P+n2/1R7/L1S2K2L b 2P2g4p",
-      "moveCount": 5,
-      "sourceLine": 929438,
-      "sourceSfen": "ln1g1G2l/5B3/p2ps3p/1Pp1p2p1/SN1N2S2/kB2P3P/r1PP1P+n2/1R7/L1S2K2L b 2P2g4p",
-      "score": 7.02,
-      "metrics": {
-        "boardPieces": 32,
-        "attackerHand": 2,
-        "defenderHand": 6,
-        "nearKing": 8,
-        "rootChecks": 1,
-        "nodes": 23
-      },
-      "lastMoveAlternatives": 4,
-      "bookLine": [
-        {
-          "usi": "9i9g",
-          "kif": "▲９七香",
-          "alternatives": 1
-        },
-        {
-          "usi": "9f8e",
-          "kif": "△８五玉"
-        },
-        {
-          "usi": "8f5c+",
-          "kif": "▲５三角成",
-          "alternatives": 1
-        },
-        {
-          "usi": "G*8f",
-          "kif": "△８六金打"
-        },
-        {
-          "usi": "5c8f",
-          "kif": "▲同馬",
-          "alternatives": 4
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "9i9g",
-          "kif": "▲９七香"
-        },
-        {
-          "usi": "9f8e",
-          "kif": "△８五玉"
-        },
-        {
-          "usi": "8f5c+",
-          "kif": "▲５三角成"
-        },
-        {
-          "usi": "G*8f",
-          "kif": "△８六金打"
-        },
-        {
-          "usi": "5c8f",
-          "kif": "▲同馬"
-        }
-      ]
-    },
-    {
-      "rank": 55,
+      "rank": 49,
       "sfen": "lnk3nnl/2r2bg2/3G+N1pp1/1Ppp1S3/p1S5p/1p3PP2/P2Ppp1RP/2S2G3/L2G1K2L b bs3p",
       "moveCount": 5,
       "sourceLine": 159371,
@@ -3536,7 +3151,135 @@
       ]
     },
     {
-      "rank": 56,
+      "rank": 50,
+      "sfen": "ln1g1G1+L1/6+R2/1PpBppp2/p2p5/kSN4Rg/3+s2P2/P3PP1K1/3+p1bS2/LN3g1N1 b sl6p",
+      "moveCount": 5,
+      "sourceLine": 881302,
+      "sourceSfen": "ln1g1G1+L1/6+R2/1PpBppp2/p2p5/kSN4Rg/3+s2P2/P3PP1K1/3+p1bS2/LN3g1N1 b sl6p",
+      "score": 7.08,
+      "metrics": {
+        "boardPieces": 32,
+        "attackerHand": 0,
+        "defenderHand": 8,
+        "nearKing": 6,
+        "rootChecks": 3,
+        "nodes": 24
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "8e9f",
+          "kif": "▲９六銀",
+          "alternatives": 1
+        },
+        {
+          "usi": "9e8d",
+          "kif": "△８四玉"
+        },
+        {
+          "usi": "6c8e+",
+          "kif": "▲８五角成",
+          "alternatives": 1
+        },
+        {
+          "usi": "8d9c",
+          "kif": "△９三玉"
+        },
+        {
+          "usi": "3b8b",
+          "kif": "▲８二龍",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "8e9f",
+          "kif": "▲９六銀"
+        },
+        {
+          "usi": "9e8d",
+          "kif": "△８四玉"
+        },
+        {
+          "usi": "6c8e+",
+          "kif": "▲８五角成"
+        },
+        {
+          "usi": "8d9c",
+          "kif": "△９三玉"
+        },
+        {
+          "usi": "3b8b",
+          "kif": "▲８二龍"
+        }
+      ]
+    },
+    {
+      "rank": 51,
+      "sfen": "ln6l/2SR1+PG2/1P1B2np1/p3gkp1p/2pNp2s1/Pp1P1p2P/1g1S1Ns2/3BG3R/L2K4L b 4Pp",
+      "moveCount": 5,
+      "sourceLine": 625665,
+      "sourceSfen": "l4k2l/r3gb3/2Sn1s1G1/p2P1p1Pp/1S2PnP2/P1PKG3P/1PN2b1p1/2g+p1rs2/L6NL w P4p",
+      "score": 7.1,
+      "metrics": {
+        "boardPieces": 35,
+        "attackerHand": 4,
+        "defenderHand": 1,
+        "nearKing": 13,
+        "rootChecks": 3,
+        "nodes": 16
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "4b4c",
+          "kif": "▲４三と",
+          "alternatives": 1
+        },
+        {
+          "usi": "4d4e",
+          "kif": "△４五玉"
+        },
+        {
+          "usi": "6c5d+",
+          "kif": "▲５四角成",
+          "alternatives": 1
+        },
+        {
+          "usi": "4e5d",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "G*4d",
+          "kif": "▲４四金打",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "4b4c",
+          "kif": "▲４三と"
+        },
+        {
+          "usi": "4d4e",
+          "kif": "△４五玉"
+        },
+        {
+          "usi": "6c5d+",
+          "kif": "▲５四角成"
+        },
+        {
+          "usi": "4e5d",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "G*4d",
+          "kif": "▲４四金打"
+        }
+      ]
+    },
+    {
+      "rank": 52,
       "sfen": "1nS3gnl/4+L1kb1/4+Pgppp/3r1p3/3pL1S2/1+bp1p4/3P1P1PP/P1GSrGK2/3+n3NL b Ps4p",
       "moveCount": 5,
       "sourceLine": 71766,
@@ -3600,7 +3343,7 @@
       ]
     },
     {
-      "rank": 57,
+      "rank": 53,
       "sfen": "S1+NB2+B2/kg2n4/1snp2+Pp1/Pp1np+LK1p/G1P+r1G1P1/p3s2SP/5P3/2+pPP1L2/+l+r6L b g3p",
       "moveCount": 5,
       "sourceLine": 178616,
@@ -3664,7 +3407,7 @@
       ]
     },
     {
-      "rank": 58,
+      "rank": 54,
       "sfen": "1p1n2+N1l/l2+Rg1G2/2Psp1+Np1/p1pp1pB1k/4B3p/3NP4/PP1S1PS1P/9/L2P2K1L b Pr2gs2p",
       "moveCount": 5,
       "sourceLine": 372107,
@@ -3728,7 +3471,7 @@
       ]
     },
     {
-      "rank": 59,
+      "rank": 55,
       "sfen": "ln2pBsnS/1P7/2p1+S+N1G1/p4pp1p/3+R2b+rk/P2GP2p1/1p3PP1P/5KS2/L6NL b L2P2g2p",
       "moveCount": 5,
       "sourceLine": 432392,
@@ -3792,7 +3535,7 @@
       ]
     },
     {
-      "rank": 60,
+      "rank": 56,
       "sfen": "l+PSk2gnl/1+Rg2s3/p1pppp1Pp/5bP2/9/Pp3S2P/1+rPPPP3/1B7/LNS1KG2g b 2nl2p",
       "moveCount": 5,
       "sourceLine": 99045,
@@ -3856,7 +3599,7 @@
       ]
     },
     {
-      "rank": 61,
+      "rank": 57,
       "sfen": "lnkB4G/3Pg4/1rpp3p1/p4B3/8p/1P2nPPPP/Pp1+l1S3/4PpS2/LNKGG1r1L b Ssn3p",
       "moveCount": 5,
       "sourceLine": 83362,
@@ -3920,71 +3663,7 @@
       ]
     },
     {
-      "rank": 62,
-      "sfen": "lnG4+R1/k4+NS2/prpps4/5pp2/G1Nn5/1pP6/P1lPs1P2/SPG1G4/LK7 b L2P2b5p",
-      "moveCount": 5,
-      "sourceLine": 70709,
-      "sourceSfen": "lnG4+R1/k4+NS2/prpps4/5pp2/G1Nn5/1pP6/P1lPs1P2/SPG1G4/LK7 b L2P2b5p",
-      "score": 7.2,
-      "metrics": {
-        "boardPieces": 30,
-        "attackerHand": 3,
-        "defenderHand": 7,
-        "nearKing": 6,
-        "rootChecks": 1,
-        "nodes": 16
-      },
-      "lastMoveAlternatives": 1,
-      "bookLine": [
-        {
-          "usi": "7e8c+",
-          "kif": "▲８三桂成",
-          "alternatives": 1
-        },
-        {
-          "usi": "9b8c",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "R*8d",
-          "kif": "▲８四飛打",
-          "alternatives": 1
-        },
-        {
-          "usi": "8c9b",
-          "kif": "△９二玉"
-        },
-        {
-          "usi": "8d8a+",
-          "kif": "▲８一飛成",
-          "alternatives": 1
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "7e8c+",
-          "kif": "▲８三桂成"
-        },
-        {
-          "usi": "9b8c",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "R*8d",
-          "kif": "▲８四飛打"
-        },
-        {
-          "usi": "8c9b",
-          "kif": "△９二玉"
-        },
-        {
-          "usi": "8d8a+",
-          "kif": "▲８一飛成"
-        }
-      ]
-    },
-    {
-      "rank": 63,
+      "rank": 58,
       "sfen": "ln3+RSBl/4s1SP1/2ppngnG1/p3pkp1p/1P2Pp1p1/P1Pg2R2/2SP2P1P/3K5/L+p5NL b GPb",
       "moveCount": 5,
       "sourceLine": 15173,
@@ -4048,7 +3727,7 @@
       ]
     },
     {
-      "rank": 64,
+      "rank": 59,
       "sfen": "3SB3l/2g3+B2/2G2pn2/l1PSp1p1p/pp3k1p1/3p3rP/PP1SPNP2/4G1N2/L+r3GKNL b S4p",
       "moveCount": 5,
       "sourceLine": 643058,
@@ -4112,7 +3791,7 @@
       ]
     },
     {
-      "rank": 65,
+      "rank": 60,
       "sfen": "l2g1R1Gl/6g1k/4P1np1/2+BSS1p1p/p1P2P1PP/5lP+b1/2N6/PS1+n3K1/1G3+sN1L b 3Pr4p",
       "moveCount": 5,
       "sourceLine": 80133,
@@ -4176,7 +3855,7 @@
       ]
     },
     {
-      "rank": 66,
+      "rank": 61,
       "sfen": "l5+B1l/7sr/2+N3+Nsk/1p2p1ppp/p1pPNP1n1/1B2PSP1P/PP1+p1K3/2+r2GG2/L7+s b 2GPl2p",
       "moveCount": 5,
       "sourceLine": 13584,
@@ -4240,7 +3919,7 @@
       ]
     },
     {
-      "rank": 67,
+      "rank": 62,
       "sfen": "lnk1G3l/1rsg1+Rs2/p3p2p1/2Pp+bPB1p/9/P4p3/+p2PP1P1P/3S2S2/L2GKG1NL b 2P2n2p",
       "moveCount": 5,
       "sourceLine": 59638,
@@ -4304,7 +3983,7 @@
       ]
     },
     {
-      "rank": 68,
+      "rank": 63,
       "sfen": "8l/3gg2+P1/+R1s1ks+N1p/p2pppp1s/2BL2nn1/P2G1P2P/LPP2SP2/2r1GK3/+b6NL b P4p",
       "moveCount": 5,
       "sourceLine": 69296,
@@ -4368,199 +4047,7 @@
       ]
     },
     {
-      "rank": 69,
-      "sfen": "l3pk3/1P+S1l1+r2/p1n5+P/2R+B2gN1/4Spbp1/2PLP1pP1/P1NP1PP2/1pSpKS3/L2G1G1N1 b Pgp",
-      "moveCount": 5,
-      "sourceLine": 610417,
-      "sourceSfen": "l3pk3/1P+S1l1+r2/p1n5+P/2R+B2gN1/4Spbp1/2PLP1pP1/P1NP1PP2/1pSpKS3/L2G1G1N1 b Pgp",
-      "score": 7.29,
-      "metrics": {
-        "boardPieces": 37,
-        "attackerHand": 1,
-        "defenderHand": 2,
-        "nearKing": 3,
-        "rootChecks": 3,
-        "nodes": 45
-      },
-      "lastMoveAlternatives": 2,
-      "bookLine": [
-        {
-          "usi": "2d3b+",
-          "kif": "▲３二桂成",
-          "alternatives": 1
-        },
-        {
-          "usi": "4a3b",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "R*2b",
-          "kif": "▲２二飛打",
-          "alternatives": 1
-        },
-        {
-          "usi": "3b3c",
-          "kif": "△３三玉"
-        },
-        {
-          "usi": "2b2c+",
-          "kif": "▲２三飛成",
-          "alternatives": 2
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "2d3b+",
-          "kif": "▲３二桂成"
-        },
-        {
-          "usi": "4a3b",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "R*2b",
-          "kif": "▲２二飛打"
-        },
-        {
-          "usi": "3b3c",
-          "kif": "△３三玉"
-        },
-        {
-          "usi": "2b2c+",
-          "kif": "▲２三飛成"
-        }
-      ]
-    },
-    {
-      "rank": 70,
-      "sfen": "ln1g1rR1l/1+P2k1Gp1/p1pppp2p/3s2S2/4b2n1/P8/1pPP1PP1P/3S1K3/LNgb1G1NL b 2Psp",
-      "moveCount": 5,
-      "sourceLine": 853386,
-      "sourceSfen": "ln1g1BGnl/3k1s3/p1pp1ppP1/8p/1N2B4/2s2S3/P2PPPP1P/1Pg1K2+p1/L1rR1G1NL w SP2p",
-      "score": 7.35,
-      "metrics": {
-        "boardPieces": 36,
-        "attackerHand": 2,
-        "defenderHand": 2,
-        "nearKing": 10,
-        "rootChecks": 4,
-        "nodes": 27
-      },
-      "lastMoveAlternatives": 1,
-      "bookLine": [
-        {
-          "usi": "3a4a+",
-          "kif": "▲４一飛成",
-          "alternatives": 1
-        },
-        {
-          "usi": "5b6b",
-          "kif": "△６二玉"
-        },
-        {
-          "usi": "R*5b",
-          "kif": "▲５二飛打",
-          "alternatives": 1
-        },
-        {
-          "usi": "6a5b",
-          "kif": "△同金"
-        },
-        {
-          "usi": "4a7a",
-          "kif": "▲７一龍",
-          "alternatives": 1
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "3a4a+",
-          "kif": "▲４一飛成"
-        },
-        {
-          "usi": "5b6b",
-          "kif": "△６二玉"
-        },
-        {
-          "usi": "R*5b",
-          "kif": "▲５二飛打"
-        },
-        {
-          "usi": "6a5b",
-          "kif": "△同金"
-        },
-        {
-          "usi": "4a7a",
-          "kif": "▲７一龍"
-        }
-      ]
-    },
-    {
-      "rank": 71,
-      "sfen": "l4+R1nl/2P2s1g1/p2pp2p1/2N1kpG1p/2p3RN1/P5P1P/1P1SPP1+s1/2GK5/LN5sB b LPbg3p",
-      "moveCount": 5,
-      "sourceLine": 24372,
-      "sourceSfen": "l4+R1nl/2P2s1g1/p2pp2p1/2N1kpG1p/2p3RN1/P5P1P/1P1SPP1+s1/2GK5/LN5sB b LPbg3p",
-      "score": 7.37,
-      "metrics": {
-        "boardPieces": 33,
-        "attackerHand": 2,
-        "defenderHand": 5,
-        "nearKing": 10,
-        "rootChecks": 4,
-        "nodes": 18
-      },
-      "lastMoveAlternatives": 2,
-      "bookLine": [
-        {
-          "usi": "3d4d",
-          "kif": "▲４四金",
-          "alternatives": 1
-        },
-        {
-          "usi": "5d4d",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "4a4b",
-          "kif": "▲４二龍",
-          "alternatives": 1
-        },
-        {
-          "usi": "4d5d",
-          "kif": "△５四玉"
-        },
-        {
-          "usi": "4b4e",
-          "kif": "▲４五龍",
-          "alternatives": 2
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "3d4d",
-          "kif": "▲４四金"
-        },
-        {
-          "usi": "5d4d",
-          "kif": "△同玉"
-        },
-        {
-          "usi": "4a4b",
-          "kif": "▲４二龍"
-        },
-        {
-          "usi": "4d5d",
-          "kif": "△５四玉"
-        },
-        {
-          "usi": "4b4e",
-          "kif": "▲４五龍"
-        }
-      ]
-    },
-    {
-      "rank": 72,
+      "rank": 64,
       "sfen": "ln3S1nl/5+S3/4pps1k/p5ppp/1r1P3P1/3+bBPP2/PP2P1N1P/4GKSR1/8L b 2GPgnl3p",
       "moveCount": 5,
       "sourceLine": 729830,
@@ -4624,7 +4111,7 @@
       ]
     },
     {
-      "rank": 73,
+      "rank": 65,
       "sfen": "+L4B1nl/8k/3Gn+S1pp/2ppp1pl1/1r6P/2PPPpP2/1+p1SGSN2/2G2K3/7RL b GSbn5p",
       "moveCount": 5,
       "sourceLine": 586532,
@@ -4688,7 +4175,7 @@
       ]
     },
     {
-      "rank": 74,
+      "rank": 66,
       "sfen": "ln2sR1Gl/1+P1G+B1g1k/p4pn2/7pp/2p2+bS2/1Pnp3R1/P2+s1PL1P/4S4/+p2GK2NL b 4P2p",
       "moveCount": 5,
       "sourceLine": 127891,
@@ -4752,7 +4239,7 @@
       ]
     },
     {
-      "rank": 75,
+      "rank": 67,
       "sfen": "+P3lk1+Ll/3sgs1+P1/p2p1gpP1/1+Bpnpp1pp/1+R1S5/3P5/+r2BPPN1P/1pP1KSg2/4G3L b 2Np",
       "moveCount": 5,
       "sourceLine": 279739,
@@ -4816,7 +4303,7 @@
       ]
     },
     {
-      "rank": 76,
+      "rank": 68,
       "sfen": "lng3kn+B/3P1gss1/2pRSp1pp/p1P1L1p2/3s3P1/9/PP3PP1P/2G4+b1/L2K3NL b rgn4p",
       "moveCount": 5,
       "sourceLine": 561755,
@@ -4880,7 +4367,7 @@
       ]
     },
     {
-      "rank": 77,
+      "rank": 69,
       "sfen": "l1ks3+R+B/2p6/p1Gpgp+P2/b3psN2/3P1n2P/3s5/P1N2PP2/1+r1GP1Sp1/L2LKG1NL b 3P2p",
       "moveCount": 5,
       "sourceLine": 286803,
@@ -4944,7 +4431,7 @@
       ]
     },
     {
-      "rank": 78,
+      "rank": 70,
       "sfen": "6Rbk/p1s1gg1Ps/6P2/3ppbN2/P2P1NpNp/2p2P3/1PN1PS2P/1SGG5/L1KL2r+lL b 4P",
       "moveCount": 5,
       "sourceLine": 198779,
@@ -5008,7 +4495,7 @@
       ]
     },
     {
-      "rank": 79,
+      "rank": 71,
       "sfen": "5g2+N/Lks1g4/lBP2ps1p/2ppp2p1/p2L5/P3P1PnP/2S2KNN1/3G3+R1/+r4gS1L b 4Pb2p",
       "moveCount": 5,
       "sourceLine": 8359,
@@ -5072,7 +4559,7 @@
       ]
     },
     {
-      "rank": 80,
+      "rank": 72,
       "sfen": "l1k4nl/4lR+S2/2+Npp1p1b/pp1g3p1/5L2p/1PPNSPPn1/P2PKp2P/+b1GS5/5GG1+r b 3Ps",
       "moveCount": 5,
       "sourceLine": 479662,
@@ -5136,7 +4623,7 @@
       ]
     },
     {
-      "rank": 81,
+      "rank": 73,
       "sfen": "l2+Rbkgnl/3G5/3spp1s1/6Npp/p1PS2P2/1P1S4P/P3GP3/2GB3+n1/L+p1K3NL b Pr5p",
       "moveCount": 5,
       "sourceLine": 715317,
@@ -5200,7 +4687,7 @@
       ]
     },
     {
-      "rank": 82,
+      "rank": 74,
       "sfen": "2l+R1Ssnl/2g3gb1/p2ppk1p1/5pp1p/1pR4N1/2P3P2/PPNPPP2P/3S2S2/+b2GKG1NL b L2P",
       "moveCount": 5,
       "sourceLine": 840870,
@@ -5264,7 +4751,7 @@
       ]
     },
     {
-      "rank": 83,
+      "rank": 75,
       "sfen": "2+R5l/npS1+N4/k1p2gp1b/1P1pp1s1p/p1r6/N2L1PP2/P1SPPGN1P/1G2K1Sp1/L4G2L b B2Pp",
       "moveCount": 5,
       "sourceLine": 317689,
@@ -5328,7 +4815,7 @@
       ]
     },
     {
-      "rank": 84,
+      "rank": 76,
       "sfen": "ln1Rsk1nl/r6g1/2p+SpG1p1/ps1n1pp1p/1p5b1/2P3P2/PPNPP3P/2GS2+l2/L1K1G4 b b3p",
       "moveCount": 5,
       "sourceLine": 550774,
@@ -5392,7 +4879,7 @@
       ]
     },
     {
-      "rank": 85,
+      "rank": 77,
       "sfen": "4+LS1nl/5+Rpgk/5pg1p/p1p1p1Np1/3n1PS1P/P3PB3/1PP1G1P1N/4GKS2/+p7+r b SLPbl2p",
       "moveCount": 5,
       "sourceLine": 867333,
@@ -5456,7 +4943,7 @@
       ]
     },
     {
-      "rank": 86,
+      "rank": 78,
       "sfen": "l4k1nl/4gg1+P1/p2N1pp+R1/2+P2s2P/1rB1p3p/1bp3P2/P+s1PPPS2/1p1S5/LNG1KG1NL b P2p",
       "moveCount": 5,
       "sourceLine": 361687,
@@ -5520,7 +5007,71 @@
       ]
     },
     {
-      "rank": 87,
+      "rank": 79,
+      "sfen": "lngr1kbnl/2+R1Psgp1/3+P2p2/p3pp2p/1p3P3/P1p3P1P/1P1+ss1N2/1B3GS2/LN3K2L b G3p",
+      "moveCount": 5,
+      "sourceLine": 228535,
+      "sourceSfen": "lngr1kbnl/2+R1Psgp1/3+P2p2/p3pp2p/1p3P3/P1p3P1P/1P1+ss1N2/1B3GS2/LN3K2L b G3p",
+      "score": 7.49,
+      "metrics": {
+        "boardPieces": 36,
+        "attackerHand": 1,
+        "defenderHand": 3,
+        "nearKing": 9,
+        "rootChecks": 3,
+        "nodes": 45
+      },
+      "lastMoveAlternatives": 2,
+      "bookLine": [
+        {
+          "usi": "5b5a+",
+          "kif": "▲５一歩成",
+          "alternatives": 1
+        },
+        {
+          "usi": "6a5a",
+          "kif": "△同飛"
+        },
+        {
+          "usi": "G*5b",
+          "kif": "▲５二金打",
+          "alternatives": 1
+        },
+        {
+          "usi": "5a5b",
+          "kif": "△同飛"
+        },
+        {
+          "usi": "7b5b",
+          "kif": "▲同龍",
+          "alternatives": 2
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "5b5a+",
+          "kif": "▲５一歩成"
+        },
+        {
+          "usi": "6a5a",
+          "kif": "△同飛"
+        },
+        {
+          "usi": "G*5b",
+          "kif": "▲５二金打"
+        },
+        {
+          "usi": "5a5b",
+          "kif": "△同飛"
+        },
+        {
+          "usi": "7b5b",
+          "kif": "▲同龍"
+        }
+      ]
+    },
+    {
+      "rank": 80,
       "sfen": "ln1gk4/1r2sl+BS1/2p3nP+P/1p2pBp2/p2p4p/2P2PP2/PP1PP1N2/2GSKpS+p1/LN3G2L b Gr",
       "moveCount": 5,
       "sourceLine": 55050,
@@ -5584,7 +5135,7 @@
       ]
     },
     {
-      "rank": 88,
+      "rank": 81,
       "sfen": "l2+R4l/6+S2/krnSpp3/ppGp2p1p/9/2p3P1P/PP1P1P3/2S1G4/LN+b1KG1NL b Pbgsn3p",
       "moveCount": 5,
       "sourceLine": 870143,
@@ -5648,7 +5199,71 @@
       ]
     },
     {
-      "rank": 89,
+      "rank": 82,
+      "sfen": "lG2+R3l/1s2+P4/kp1pp3p/p1p2+Rs2/1s7/P1P1PpP2/2N5P/3G1P1p1/+s1b1KG1NL b GNLPbn2p",
+      "moveCount": 5,
+      "sourceLine": 869322,
+      "sourceSfen": "ln1gk1B1+S/1P1p1g3/p5n2/2pPp1p1p/7S1/2S+r2P1P/P3PP1PK/4+p2S1/L3+r2gL w BN2Pgnlp",
+      "score": 7.51,
+      "metrics": {
+        "boardPieces": 32,
+        "attackerHand": 4,
+        "defenderHand": 4,
+        "nearKing": 7,
+        "rootChecks": 3,
+        "nodes": 14
+      },
+      "lastMoveAlternatives": 2,
+      "bookLine": [
+        {
+          "usi": "7g8e",
+          "kif": "▲８五桂",
+          "alternatives": 1
+        },
+        {
+          "usi": "9c9b",
+          "kif": "△９二玉"
+        },
+        {
+          "usi": "8a9a",
+          "kif": "▲９一金",
+          "alternatives": 1
+        },
+        {
+          "usi": "8b9a",
+          "kif": "△同銀"
+        },
+        {
+          "usi": "G*9c",
+          "kif": "▲９三金打",
+          "alternatives": 2
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "7g8e",
+          "kif": "▲８五桂"
+        },
+        {
+          "usi": "9c9b",
+          "kif": "△９二玉"
+        },
+        {
+          "usi": "8a9a",
+          "kif": "▲９一金"
+        },
+        {
+          "usi": "8b9a",
+          "kif": "△同銀"
+        },
+        {
+          "usi": "G*9c",
+          "kif": "▲９三金打"
+        }
+      ]
+    },
+    {
+      "rank": 83,
       "sfen": "ln1+P2sn1/6gb1/p1p4p1/5ppk1/4+Rg1Nl/1PP3PSP/P2PPP3/2G1K4/L2G2SNL b 4Prbs",
       "moveCount": 5,
       "sourceLine": 821000,
@@ -5712,7 +5327,7 @@
       ]
     },
     {
-      "rank": 90,
+      "rank": 84,
       "sfen": "4+R+Bsnl/1G3P1k1/p1+P1pp+bp1/1p1psnp2/7lP/P6Np/1P1PP1P2/2KS3R1/L6NL b P3gsp",
       "moveCount": 5,
       "sourceLine": 247168,
@@ -5776,71 +5391,7 @@
       ]
     },
     {
-      "rank": 91,
-      "sfen": "lnS5l/3+B3g1/1rp1p2p1/p1s2P2p/2kp5/P1N1P3P/1PNPS1N2/1bG3S2/LrP1KG2L b G5p",
-      "moveCount": 5,
-      "sourceLine": 866625,
-      "sourceSfen": "lnS5l/3+B3g1/1rp1p2p1/p1s2P2p/2kp5/P1N1P3P/1PNPS1N2/1bG3S2/LrP1KG2L b G5p",
-      "score": 7.52,
-      "metrics": {
-        "boardPieces": 34,
-        "attackerHand": 1,
-        "defenderHand": 5,
-        "nearKing": 13,
-        "rootChecks": 5,
-        "nodes": 23
-      },
-      "lastMoveAlternatives": 1,
-      "bookLine": [
-        {
-          "usi": "6b5c",
-          "kif": "▲５三馬",
-          "alternatives": 1
-        },
-        {
-          "usi": "7e7f",
-          "kif": "△７六玉"
-        },
-        {
-          "usi": "G*8f",
-          "kif": "▲８六金打",
-          "alternatives": 1
-        },
-        {
-          "usi": "8c8f",
-          "kif": "△同飛"
-        },
-        {
-          "usi": "5c8f",
-          "kif": "▲同馬",
-          "alternatives": 1
-        }
-      ],
-      "appLine": [
-        {
-          "usi": "6b5c",
-          "kif": "▲５三馬"
-        },
-        {
-          "usi": "7e7f",
-          "kif": "△７六玉"
-        },
-        {
-          "usi": "G*8f",
-          "kif": "▲８六金打"
-        },
-        {
-          "usi": "8c8f",
-          "kif": "△同飛"
-        },
-        {
-          "usi": "5c8f",
-          "kif": "▲同馬"
-        }
-      ]
-    },
-    {
-      "rank": 92,
+      "rank": 85,
       "sfen": "lnS+B4+P/k4g3/p+r1pP4/4sP1pp/2SPpNpn1/5GP1P/P2G1Sb2/5pK2/LN5RL b Gl4p",
       "moveCount": 5,
       "sourceLine": 109014,
@@ -5904,7 +5455,7 @@
       ]
     },
     {
-      "rank": 93,
+      "rank": 86,
       "sfen": "l2gk3l/3s1g1P1/3p1+L1+Rp/2P1p4/b2n5/3BnS2P/1p+pP1P3/+r8/1NGKSG1NL b 2Ps6p",
       "moveCount": 5,
       "sourceLine": 973940,
@@ -5968,7 +5519,7 @@
       ]
     },
     {
-      "rank": 94,
+      "rank": 87,
       "sfen": "+R5Gnl/2sg3k1/4ppspp/2pp5/4P1pP1/4SSnRP/1+pPP1P3/3KG4/+l6NL b N2bgl4p",
       "moveCount": 5,
       "sourceLine": 394914,
@@ -6032,7 +5583,7 @@
       ]
     },
     {
-      "rank": 95,
+      "rank": 88,
       "sfen": "l+PR3Gnl/3+B3k1/p2pppspp/9/2G2n3/5P+b1P/P+l1PPN3/3SK1S2/5G1P+r b Gsnl5p",
       "moveCount": 5,
       "sourceLine": 527015,
@@ -6096,7 +5647,7 @@
       ]
     },
     {
-      "rank": 96,
+      "rank": 89,
       "sfen": "lr+B4+Pl/k1G6/s1np3pp/psp1pB3/7P1/P1P2P3/NP1PP3P/2G6/L2KS1+r1L b N2gsn3p",
       "moveCount": 5,
       "sourceLine": 208399,
@@ -6160,7 +5711,7 @@
       ]
     },
     {
-      "rank": 97,
+      "rank": 90,
       "sfen": "ln1S1ks1l/2+Rbg1g2/p2pbp1p1/4p1N1p/9/3P5/P+rNG1PP1P/6S2/L3KG1NL b S7p",
       "moveCount": 5,
       "sourceLine": 944390,
@@ -6224,7 +5775,7 @@
       ]
     },
     {
-      "rank": 98,
+      "rank": 91,
       "sfen": "+Sn+B4nl/5gkP1/2psNpbLp/4p1+Rp1/4P4/2Pp5/1+r3PP1P/3SgSK2/L2+p3NL b GPg4p",
       "moveCount": 5,
       "sourceLine": 771643,
@@ -6288,7 +5839,7 @@
       ]
     },
     {
-      "rank": 99,
+      "rank": 92,
       "sfen": "l3+P2nl/3+RR1gk1/1p3ppg1/p3+S2sp/2p4p1/1B2p4/PP3PPnP/L3PS3/+b1SG1K1NL b GN3p",
       "moveCount": 5,
       "sourceLine": 1313,
@@ -6352,7 +5903,7 @@
       ]
     },
     {
-      "rank": 100,
+      "rank": 93,
       "sfen": "lR1+L4+P/1B2kspg1/p2p1p1p1/b1p1p1P1p/4gNS2/1PP4RP/P1+n1PPN2/5K1P1/L1S2G2L b Sgnp",
       "moveCount": 5,
       "sourceLine": 753170,
@@ -6412,6 +5963,454 @@
         {
           "usi": "S*4a",
           "kif": "▲４一銀打"
+        }
+      ]
+    },
+    {
+      "rank": 94,
+      "sfen": "l1+P1+B2nl/6G2/p2Sp2pk/3pn3p/5pL2/2P3P1P/P2PPS+b2/3SK4/L+p1G1G2+r b S2Prg2n2p",
+      "moveCount": 5,
+      "sourceLine": 782056,
+      "sourceSfen": "l1+P1+B2nl/6G2/p2Sp2pk/3pn3p/5pL2/2P3P1P/P2PPS+b2/3SK4/L+p1G1G2+r b S2Prg2n2p",
+      "score": 7.69,
+      "metrics": {
+        "boardPieces": 31,
+        "attackerHand": 3,
+        "defenderHand": 6,
+        "nearKing": 6,
+        "rootChecks": 3,
+        "nodes": 17
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "S*2b",
+          "kif": "▲２二銀打",
+          "alternatives": 1
+        },
+        {
+          "usi": "1c1b",
+          "kif": "△１二玉"
+        },
+        {
+          "usi": "2b2a",
+          "kif": "▲２一銀不成",
+          "alternatives": 1
+        },
+        {
+          "usi": "1b1c",
+          "kif": "△１三玉"
+        },
+        {
+          "usi": "N*2e",
+          "kif": "▲２五桂打",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "S*2b",
+          "kif": "▲２二銀打"
+        },
+        {
+          "usi": "1c1b",
+          "kif": "△１二玉"
+        },
+        {
+          "usi": "2b2a",
+          "kif": "▲２一銀不成"
+        },
+        {
+          "usi": "1b1c",
+          "kif": "△１三玉"
+        },
+        {
+          "usi": "N*2e",
+          "kif": "▲２五桂打"
+        }
+      ]
+    },
+    {
+      "rank": 95,
+      "sfen": "l1+B4nl/3R2g2/3sSP1p1/2p1kps1p/P2g2NP1/2PpP1R1P/L3pgN2/1PG3PbL/5K3 b NPs3p",
+      "moveCount": 5,
+      "sourceLine": 855319,
+      "sourceSfen": "3k5/lBp3gp1/2nGP3l/p1r1pPp2/1pn2G2p/P1SPK1P2/1P1psS3/2G2r3/LN4+b1L w S3Pnp",
+      "score": 7.69,
+      "metrics": {
+        "boardPieces": 34,
+        "attackerHand": 2,
+        "defenderHand": 4,
+        "nearKing": 14,
+        "rootChecks": 5,
+        "nodes": 21
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "6b6c+",
+          "kif": "▲６三飛成",
+          "alternatives": 1
+        },
+        {
+          "usi": "5d6c",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "7a6b",
+          "kif": "▲６二馬",
+          "alternatives": 1
+        },
+        {
+          "usi": "6c5d",
+          "kif": "△５四玉"
+        },
+        {
+          "usi": "S*6c",
+          "kif": "▲６三銀打",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "6b6c+",
+          "kif": "▲６三飛成"
+        },
+        {
+          "usi": "5d6c",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "7a6b",
+          "kif": "▲６二馬"
+        },
+        {
+          "usi": "6c5d",
+          "kif": "△５四玉"
+        },
+        {
+          "usi": "S*6c",
+          "kif": "▲６三銀打"
+        }
+      ]
+    },
+    {
+      "rank": 96,
+      "sfen": "l2g3+Rl/1+N1kg4/1pnpp1s1p/p3b2p1/2p3p1P/P1P2R3/1PNPP1P2/2G6/L1S1K2NL b 2Pbg2sp",
+      "moveCount": 5,
+      "sourceLine": 74738,
+      "sourceSfen": "ln2k1s1l/6g2/2p1ppnp1/3r2p1p/p1P3P2/1P2B3P/P1S1PPNP1/4GK1+n1/L+r3G2L w BG2SP2p",
+      "score": 7.71,
+      "metrics": {
+        "boardPieces": 33,
+        "attackerHand": 2,
+        "defenderHand": 5,
+        "nearKing": 8,
+        "rootChecks": 3,
+        "nodes": 28
+      },
+      "lastMoveAlternatives": 3,
+      "bookLine": [
+        {
+          "usi": "2a6a",
+          "kif": "▲６一龍",
+          "alternatives": 1
+        },
+        {
+          "usi": "6b6a",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "4f4a+",
+          "kif": "▲４一飛成",
+          "alternatives": 1
+        },
+        {
+          "usi": "6a6b",
+          "kif": "△６二玉"
+        },
+        {
+          "usi": "4a7a",
+          "kif": "▲７一龍",
+          "alternatives": 3
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "2a6a",
+          "kif": "▲６一龍"
+        },
+        {
+          "usi": "6b6a",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "4f4a+",
+          "kif": "▲４一飛成"
+        },
+        {
+          "usi": "6a6b",
+          "kif": "△６二玉"
+        },
+        {
+          "usi": "4a7a",
+          "kif": "▲７一龍"
+        }
+      ]
+    },
+    {
+      "rank": 97,
+      "sfen": "l4g2l/1+R1Sgks2/n1+Sp1pnpp/p3p4/2p6/PBP2S2P/1PNP2N2/2G1KG+b2/L5r1L b 6p",
+      "moveCount": 5,
+      "sourceLine": 388095,
+      "sourceSfen": "l1R5l/2+Bgk1g2/2n2pnp1/p2s2pbp/6P2/4P3P/PPNP1P+s1N/2SKGs1+r1/L2G4L w 6P",
+      "score": 7.72,
+      "metrics": {
+        "boardPieces": 34,
+        "attackerHand": 0,
+        "defenderHand": 6,
+        "nearKing": 9,
+        "rootChecks": 4,
+        "nodes": 40
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "8f7e",
+          "kif": "▲７五角",
+          "alternatives": 1
+        },
+        {
+          "usi": "6c6d",
+          "kif": "△６四歩"
+        },
+        {
+          "usi": "7e6d",
+          "kif": "▲同角",
+          "alternatives": 1
+        },
+        {
+          "usi": "5b5c",
+          "kif": "△５三金"
+        },
+        {
+          "usi": "6d5c+",
+          "kif": "▲同角成",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "8f7e",
+          "kif": "▲７五角"
+        },
+        {
+          "usi": "6c6d",
+          "kif": "△６四歩"
+        },
+        {
+          "usi": "7e6d",
+          "kif": "▲同角"
+        },
+        {
+          "usi": "5b5c",
+          "kif": "△５三金"
+        },
+        {
+          "usi": "6d5c+",
+          "kif": "▲同角成"
+        }
+      ]
+    },
+    {
+      "rank": 98,
+      "sfen": "1+R2Gs1nl/4nk3/4pps2/p1pp5/6pBp/2+b2SPL1/PP2SPG2/L+p1PP1G2/5K1+n+r b L2Pgn2p",
+      "moveCount": 5,
+      "sourceLine": 886916,
+      "sourceSfen": "+R+N1k5/2g1pp1+Pl/2gps2pp/1lps2+B2/PbP6/5PP1P/2SPP4/3KN4/LN1Sg2+r1 w GN2Pl2p",
+      "score": 7.72,
+      "metrics": {
+        "boardPieces": 33,
+        "attackerHand": 3,
+        "defenderHand": 4,
+        "nearKing": 8,
+        "rootChecks": 3,
+        "nodes": 23
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "5a4a",
+          "kif": "▲４一金",
+          "alternatives": 1
+        },
+        {
+          "usi": "4b3b",
+          "kif": "△３二玉"
+        },
+        {
+          "usi": "2e1d",
+          "kif": "▲１四角",
+          "alternatives": 1
+        },
+        {
+          "usi": "1a1d",
+          "kif": "△同香"
+        },
+        {
+          "usi": "S*2c",
+          "kif": "▲２三銀打",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "5a4a",
+          "kif": "▲４一金"
+        },
+        {
+          "usi": "4b3b",
+          "kif": "△３二玉"
+        },
+        {
+          "usi": "2e1d",
+          "kif": "▲１四角"
+        },
+        {
+          "usi": "1a1d",
+          "kif": "△同香"
+        },
+        {
+          "usi": "S*2c",
+          "kif": "▲２三銀打"
+        }
+      ]
+    },
+    {
+      "rank": 99,
+      "sfen": "ln1g3kl/1rs1s+P3/p1pp2+Spb/5Bp1p/5N3/P1PP1GP1P/1PN+p5/1KG6/L7L b Nrgs4p",
+      "moveCount": 5,
+      "sourceLine": 716475,
+      "sourceSfen": "ln1g3kl/1rs1s+P3/p1pp2+Spb/5Bp1p/5N3/P1PP1GP1P/1PN+p5/1KG6/L7L b Nrgs4p",
+      "score": 7.74,
+      "metrics": {
+        "boardPieces": 32,
+        "attackerHand": 1,
+        "defenderHand": 7,
+        "nearKing": 5,
+        "rootChecks": 4,
+        "nodes": 25
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "4b3b",
+          "kif": "▲３二と",
+          "alternatives": 1
+        },
+        {
+          "usi": "2a1b",
+          "kif": "△１二玉"
+        },
+        {
+          "usi": "3c2b",
+          "kif": "▲２二成銀",
+          "alternatives": 1
+        },
+        {
+          "usi": "1c2b",
+          "kif": "△同角"
+        },
+        {
+          "usi": "4d2b+",
+          "kif": "▲同角成",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "4b3b",
+          "kif": "▲３二と"
+        },
+        {
+          "usi": "2a1b",
+          "kif": "△１二玉"
+        },
+        {
+          "usi": "3c2b",
+          "kif": "▲２二成銀"
+        },
+        {
+          "usi": "1c2b",
+          "kif": "△同角"
+        },
+        {
+          "usi": "4d2b+",
+          "kif": "▲同角成"
+        }
+      ]
+    },
+    {
+      "rank": 100,
+      "sfen": "ln3pknl/6rb1/p2p1G1g1/5P1pp/2s1pN3/1P2P1P1P/Pp1P1+pR2/1G1S5/LN1K1G2L b SPbs2p",
+      "moveCount": 5,
+      "sourceLine": 447052,
+      "sourceSfen": "ln3pknl/6rb1/p2p1G1g1/5P1pp/2s1pN3/1P2P1P1P/Pp1P1+pR2/1G1S5/LN1K1G2L b SPbs2p",
+      "score": 7.74,
+      "metrics": {
+        "boardPieces": 34,
+        "attackerHand": 2,
+        "defenderHand": 4,
+        "nearKing": 7,
+        "rootChecks": 3,
+        "nodes": 33
+      },
+      "lastMoveAlternatives": 1,
+      "bookLine": [
+        {
+          "usi": "4c3b",
+          "kif": "▲３二金",
+          "alternatives": 1
+        },
+        {
+          "usi": "3a3b",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "S*4c",
+          "kif": "▲４三銀打",
+          "alternatives": 1
+        },
+        {
+          "usi": "3b3a",
+          "kif": "△３一玉"
+        },
+        {
+          "usi": "R*3b",
+          "kif": "▲３二飛打",
+          "alternatives": 1
+        }
+      ],
+      "appLine": [
+        {
+          "usi": "4c3b",
+          "kif": "▲３二金"
+        },
+        {
+          "usi": "3a3b",
+          "kif": "△同玉"
+        },
+        {
+          "usi": "S*4c",
+          "kif": "▲４三銀打"
+        },
+        {
+          "usi": "3b3a",
+          "kif": "△３一玉"
+        },
+        {
+          "usi": "R*3b",
+          "kif": "▲３二飛打"
         }
       ]
     }
