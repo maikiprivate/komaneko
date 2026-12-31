@@ -1,0 +1,91 @@
+/**
+ * 詰将棋の問題の確かめ（verify.ts）のテスト
+ */
+
+import { describe, expect, it } from 'vitest'
+
+import { parseSfen } from '../../../../app/lib/shogi/sfen'
+import { parseUsi, verifyTsumeshogi } from './verify'
+
+/** 3手詰め（余詰なし）: ▲８五金打 △６五玉 ▲５五金打 */
+const CLEAN_3 = 'l1+R5l/2pS5/p2pp+P1pp/2k3p2/2N4P1/PP2R1P1P/2+pPP1N2/2GSG1bs1/LN1K4L b 2GSNPbp'
+const CLEAN_3_SOLUTION = ['G*8e', '7d6e', 'G*5e']
+/** 3手詰め（初手に余詰: ▲４一龍 のほかに ▲５一龍） */
+const ALT_FIRST_3 = 'l5+R1l/4kS3/p4pnpp/2Pppb3/6p1P/P2s5/NP2+nPPR1/2+bS2GK1/L6NL b 3GSP4p'
+
+const errors = (r: ReturnType<typeof verifyTsumeshogi>) =>
+  r.issues.filter((i) => i.level === 'error').map((i) => i.message)
+const warnings = (r: ReturnType<typeof verifyTsumeshogi>) =>
+  r.issues.filter((i) => i.level === 'warning').map((i) => i.message)
+
+describe('parseUsi', () => {
+  it('駒を動かす手・成る手・打つ手', () => {
+    const initial = parseSfen('lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b -')
+    expect(parseUsi('7g7f', initial)).toEqual({
+      type: 'move',
+      from: { row: 6, col: 2 },
+      to: { row: 5, col: 2 },
+      piece: 'fu',
+      promote: false,
+    })
+    expect(parseUsi('8h2b+', initial)).toMatchObject({ piece: 'kaku', promote: true })
+    expect(parseUsi('G*5e', initial)).toEqual({ type: 'drop', piece: 'kin', to: { row: 4, col: 4 } })
+    expect(parseUsi('K*5e', initial)).toBeNull()
+    expect(parseUsi('5e5d', initial)).toBeNull()
+  })
+})
+
+describe('verifyTsumeshogi', () => {
+  it('正しい問題と正しい正解手順なら ok（エラー・余詰なし）', () => {
+    const r = verifyTsumeshogi(CLEAN_3, 3, CLEAN_3_SOLUTION)
+    expect(r.ok).toBe(true)
+    expect(errors(r)).toEqual([])
+    expect(warnings(r)).toEqual([])
+    expect(r.mateLength).toBe(3)
+    expect(r.solutionLine.map((m) => m.kif)).toEqual(['▲８五金打', '△６五玉', '▲５五金打'])
+  })
+
+  it('正解手順が未入力なら、ソルバーの手順を返す', () => {
+    const r = verifyTsumeshogi(CLEAN_3, 3)
+    expect(r.ok).toBe(true)
+    expect(r.bookLine.map((m) => m.usi)).toEqual(CLEAN_3_SOLUTION)
+    expect(r.issues.some((i) => i.message.includes('未入力'))).toBe(true)
+  })
+
+  it('もっと短く詰む・手数以内に詰まないはエラー', () => {
+    expect(errors(verifyTsumeshogi(CLEAN_3, 5))[0]).toContain('3手で詰みます')
+    expect(errors(verifyTsumeshogi(CLEAN_3, 1))[0]).toContain('1手以内では詰みません')
+  })
+
+  it('攻め方の手が詰まない手ならエラー', () => {
+    // ▲８五金打 のかわりに ▲７五金打（王手だが詰まない、または王手でない）
+    const r = verifyTsumeshogi(CLEAN_3, 3, ['G*7e', '7d6e', 'G*5e'])
+    expect(r.ok).toBe(false)
+    expect(errors(r)[0]).toMatch(/1手目/)
+  })
+
+  it('指せない手・読めない手・長さちがいはエラー', () => {
+    expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['9a9b', '7d6e', 'G*5e']))[0]).toContain('指せない手')
+    expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['xx', '7d6e', 'G*5e']))[0]).toContain('読めないか')
+    expect(errors(verifyTsumeshogi(CLEAN_3, 3, ['G*8e']))[0]).toContain('正解手順が1手')
+  })
+
+  it('余詰があれば警告（最後の1手のほかの詰ませ方は info）', () => {
+    const r = verifyTsumeshogi(ALT_FIRST_3, 3)
+    expect(r.ok).toBe(true)
+    expect(warnings(r)).toHaveLength(1)
+    expect(warnings(r)[0]).toContain('1手目 ▲４一龍')
+    expect(warnings(r)[0]).toContain('▲５一龍')
+  })
+
+  it('局面の形がおかしければエラー（玉なし・二歩・行き所のない駒・はじめから王手）', () => {
+    expect(errors(verifyTsumeshogi('9/9/9/9/9/9/9/9/9 b G', 1))[0]).toContain('玉が')
+    expect(errors(verifyTsumeshogi('4k4/9/9/9/9/4P4/4P4/9/9 b G', 1))[0]).toContain('二歩')
+    expect(errors(verifyTsumeshogi('P3k4/9/9/9/9/9/9/9/9 b G', 1))[0]).toContain('行き所のない駒')
+    expect(errors(verifyTsumeshogi('4k4/4G4/9/9/9/9/9/9/9 b G', 1))[0]).toContain('王手がかかって')
+  })
+
+  it('SFEN が読めなければエラー', () => {
+    expect(verifyTsumeshogi('xyz', 1).ok).toBe(false)
+  })
+})
