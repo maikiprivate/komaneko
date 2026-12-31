@@ -4,6 +4,7 @@ import {
   countLessonSteps,
   isSquareInRange,
   lessonUsesHearts,
+  moveStepHint,
   normalizeLessonKind,
   normalizeLessonStepType,
   parseDiagramSquare,
@@ -117,10 +118,34 @@ describe('validateBoardDiagram', () => {
 })
 
 describe('validateLessonStepContent', () => {
-  it('指す問題は中身なし', () => {
+  it('指す問題は中身なしか、ヒントだけ', () => {
     expect(validateLessonStepContent('move', null)).toEqual([])
     expect(validateLessonStepContent('move', undefined)).toEqual([])
     expect(validateLessonStepContent('move', { title: 'x' })).toHaveLength(1)
+    expect(validateLessonStepContent('move', {})).toEqual([])
+    expect(
+      validateLessonStepContent('move', {
+        hint: { text: '玉の逃げ道を数えるにゃ', squares: ['5a', '4b'] },
+      }),
+    ).toEqual([])
+    expect(validateLessonStepContent('move', { hint: { text: '考え方だけ' } })).toEqual([])
+    expect(validateLessonStepContent('move', { hint: { text: '' } })).toHaveLength(1)
+    expect(
+      validateLessonStepContent('move', { hint: { text: 'x', squares: ['5j'] } }),
+    ).toHaveLength(1)
+    expect(validateLessonStepContent('move', { hint: { text: 'x', piece: 'kin' } })).toHaveLength(1)
+    expect(validateLessonStepContent('move', { hint: 'x' })).toHaveLength(1)
+  })
+
+  it('moveStepHint: 正しい形のヒントだけ返す', () => {
+    expect(moveStepHint(null)).toBeNull()
+    expect(moveStepHint({ hint: { text: 'a', squares: ['5a'] } })).toEqual({
+      text: 'a',
+      squares: ['5a'],
+    })
+    expect(moveStepHint({ hint: { text: 'a' } })).toEqual({ text: 'a' })
+    expect(moveStepHint({ hint: { text: '' } })).toBeNull()
+    expect(moveStepHint({ title: 'x' })).toBeNull()
   })
 
   it('説明: タイトルと本文が要る', () => {

@@ -16,6 +16,7 @@ import {
   type SlidePointIcon,
   type SlidePoints,
   type SlideStepContent,
+  moveStepHint,
   normalizeLessonStepType,
   resolveSlideLayout,
 } from '@komaneko/shared'
@@ -387,7 +388,9 @@ function MoveChip({ move }: { move: KifuMove }) {
 
 function MovePreview({ problem }: { problem: ApiProblem }) {
   const sequences = formatMoveTree(problem.sfen, problem.playerTurn, problem.moveTree)
-  const hint = describeHint(problem.sfen, problem.moveTree)
+  // 問題にヒント（応用・実戦）があれば、アプリはそれを出す（答えの駒は光らせない）
+  const moveHint = moveStepHint(problem.content)
+  const hint = moveHint ? null : describeHint(problem.sfen, problem.moveTree)
   const singleMoves = sequences.length > 1 && sequences.every((seq) => seq.length === 1)
   return (
     <div className="space-y-3">
@@ -461,6 +464,19 @@ function MovePreview({ problem }: { problem: ApiProblem }) {
             ヒント
           </span>
           {hint}が光る
+        </p>
+      )}
+      {moveHint && (
+        <p className="text-[12px]" style={{ color: koma.inkSub }}>
+          <span className="font-bold mr-1.5" style={{ color: koma.inkMute }}>
+            ヒント
+          </span>
+          「{moveHint.text}」
+          {moveHint.squares && moveHint.squares.length > 0 && (
+            <span style={{ color: koma.inkMute }}>
+              （{formatSquares(moveHint.squares)} が光る）
+            </span>
+          )}
         </p>
       )}
       <Explanation>{problem.explanation}</Explanation>

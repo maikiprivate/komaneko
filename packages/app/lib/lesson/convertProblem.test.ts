@@ -39,6 +39,20 @@ describe('convertApiProblemToSequenceProblem', () => {
     expect(result?.instruction).toBe('最初の指示')
   })
 
+  it('指す問題のヒント（content.hint）を持たせる。形が違えば持たせない', () => {
+    const hint = { text: '玉の逃げ道を数えるにゃ', squares: ['5a', '4a'] }
+    expect(
+      convertApiProblemToSequenceProblem({ ...problem([['5e5d']]), content: { hint } })?.hint,
+    ).toEqual(hint)
+    expect(convertApiProblemToSequenceProblem(problem([['5e5d']]))?.hint).toBeUndefined()
+    expect(
+      convertApiProblemToSequenceProblem({
+        ...problem([['5e5d']]),
+        content: { hint: { text: '' } },
+      })?.hint,
+    ).toBeUndefined()
+  })
+
   it('相手の pass を pass のステップにする', () => {
     const result = convertApiProblemToSequenceProblem(problem([['5i4h', 'pass', '4h3h']]))
     expect(result?.correctSequences[0][1]).toEqual({ type: 'pass' })

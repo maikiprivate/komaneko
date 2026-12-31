@@ -31,7 +31,12 @@ import {
 } from '@/lib/shogi/moveGenerator'
 import { parseSfen } from '@/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '@/lib/shogi/types'
-import type { LessonStepType, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+import {
+  type LessonStepType,
+  type QuizStepContent,
+  type SlideStepContent,
+  parseDiagramSquare,
+} from '@komaneko/shared'
 
 import type {
   SequenceLesson,
@@ -39,6 +44,12 @@ import type {
   SequenceProblem,
   SequenceStep,
 } from '@/mocks/lessonData'
+
+/** SFEN のマス（"5a"）を盤の位置にする。マスでなければ null */
+function sfenSquareToPosition(square: string): Position | null {
+  const p = parseDiagramSquare(square)
+  return p ? { row: p.rank - 1, col: 9 - p.file } : null
+}
 
 /** 相手の応手までの遅延時間（ミリ秒） */
 const OPPONENT_DELAY_MS = 800
@@ -151,6 +162,8 @@ interface UseLessonGameReturn {
   /** ヒント */
   hint: {
     highlight: MoveHighlight | null
+    /** 問題にヒントの文があるとき、ヒントのボタンのあとに駒猫が言う文（なければ null） */
+    message: string | null
   }
 
   /** フッター */
@@ -266,6 +279,8 @@ export function useLessonGame({
 
   // ヒントのハイライト
   const [hintHighlight, setHintHighlight] = useState<MoveHighlight | null>(null)
+  // ヒントの文（応用・実戦の問題。答えを言わず、見る場所と考え方だけ）
+  const [hintMessage, setHintMessage] = useState<string | null>(null)
 
   // 現在の問題で間違えたかどうか（初回正解判定用）
   const [hasAttemptedWrong, setHasAttemptedWrong] = useState(false)
@@ -360,6 +375,8 @@ export function useLessonGame({
     setHasAttemptedWrong(false)
     setUsedHint(false)
     setUsedSolution(false)
+    setHintHighlight(null)
+    setHintMessage(null)
     // シーケンスリセット
     setSequenceIndex(0)
     setActiveVariationIndices(allPathIndices(nextProblem))
@@ -607,6 +624,8 @@ export function useLessonGame({
 
       // ヒントをクリア
       setHintHighlight(null)
+
+      setHintMessage(null)
 
       // 現在の位置での期待される手と比較
       const expectedMoveIndex = sequenceIndex
@@ -907,6 +926,7 @@ export function useLessonGame({
     setLastMove(null)
     clearSelection()
     setHintHighlight(null)
+    setHintMessage(null)
     // シーケンスをリセット
     setSequenceIndex(0)
     setActiveVariationIndices(allPathIndices(currentProblem))
@@ -926,6 +946,17 @@ export function useLessonGame({
     if (sequenceIndex >= firstVariation.length) return
 
     const expectedMove = firstVariation[sequenceIndex]
+
+    // 問題にヒントがあるとき（応用・実戦）: 答えの駒は光らせず、見る場所を光らせて考え方を言う
+    if (currentProblem.hint) {
+      const area = (currentProblem.hint.squares ?? []).flatMap((s) => {
+        const pos = sfenSquareToPosition(s)
+        return pos ? [pos] : []
+      })
+      setHintMessage(currentProblem.hint.text)
+      setHintHighlight(area.length > 0 ? { to: area[0], area } : null)
+      return
+    }
 
     if (expectedMove.type === 'pass') {
       // 自分の手番に pass は来ない（検証で弾いている）
@@ -978,6 +1009,7 @@ export function useLessonGame({
         onPrepare: () => {
           clearSelection()
           setHintHighlight(null)
+          setHintMessage(null)
           // 解答の再生中は再生側の手を光らせる
           setLastMove(null)
           // 盤面を初期状態にリセット（途中まで解いていた場合のため）
@@ -1048,6 +1080,7 @@ export function useLessonGame({
     },
     hint: {
       highlight: hintHighlight,
+      message: hintMessage,
     },
     footer: {
       onReset: handleReset,

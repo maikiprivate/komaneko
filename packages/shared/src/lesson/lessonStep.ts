@@ -6,7 +6,8 @@
  * - slide: 説明。駒猫のせりふと、任意の盤の図。「次へ」で進む
  * - quiz: 選択クイズ。問い、任意の盤の図、選択肢 2〜4、正解の番号、解説
  *
- * slide・quiz の中身は LessonProblem.content（JSON）に入れる。move の content は null。
+ * slide・quiz の中身は LessonProblem.content（JSON）に入れる。move の content は null か、
+ * ヒントだけ（MoveStepContent。応用・実戦の問題で、答えの駒を光らせる代わりに見る場所と考え方を出す）。
  * 指す問題を1つも含まないレッスンと、おさらい（復習）のレッスンはハートを使わない（lessonUsesHearts）。
  *
  * 詳細: docs/designs/lesson-lecture-steps.md
@@ -132,11 +133,32 @@ export interface QuizStepContent {
 
 export type LessonStepContent = SlideStepContent | QuizStepContent
 
+/**
+ * 指す問題のヒント（答えの駒・升は言わず、見る場所と考え方だけ）
+ *
+ * ないときは、アプリは今までどおり正解の手の駒を光らせる。
+ */
+export interface MoveHint {
+  /** 駒猫が言うヒントの文 */
+  text: string
+  /** 見る場所として光らせるマス（SFEN のマス。例: "5a"）。省略 = 光らせない */
+  squares?: string[]
+}
+
+/** 指す問題の中身（ヒントだけ。null でもよい） */
+export interface MoveStepContent {
+  hint?: MoveHint
+}
+
 // =============================================================================
 // 上限
 // =============================================================================
 
 export const LESSON_STEP_LIMITS = {
+  /** 指す問題のヒントの文 */
+  moveHintText: 80,
+  /** 指す問題のヒントで光らせるマスの数 */
+  moveHintSquares: 12,
   slideTitle: 60,
   slideBody: 500,
   quizQuestion: 200,
@@ -529,17 +551,55 @@ function validateQuiz(value: Record<string, unknown>): string[] {
 /**
  * ステップの中身を検査する
  *
- * - move: content はなし（null か undefined）
+ * - move: content はなし（null か undefined）か、ヒントだけ（{ hint: { text, squares? } }）
  * - slide / quiz: それぞれの形
  *
  * @returns エラー文の配列（空なら正しい）
  */
 export function validateLessonStepContent(type: LessonStepType, content: unknown): string[] {
   if (type === 'move') {
-    return content === null || content === undefined ? [] : ['指す問題には中身を書けません']
+    return content === null || content === undefined ? [] : validateMoveContent(content)
   }
   if (!isPlainObject(content)) {
     return [`${type === 'slide' ? '説明' : 'クイズ'}の中身はオブジェクトで指定してください`]
   }
   return type === 'slide' ? validateSlide(content) : validateQuiz(content)
+}
+
+/** 指す問題の中身（ヒントだけ）を検査する */
+function validateMoveContent(content: unknown): string[] {
+  if (!isPlainObject(content)) return ['指す問題の中身はヒントだけ書けます']
+  const extra = Object.keys(content).filter((k) => k !== 'hint')
+  if (extra.length > 0) return ['指す問題の中身はヒントだけ書けます']
+  const hint = content.hint
+  if (hint === undefined) return []
+  if (!isPlainObject(hint)) return ['ヒントは { text, squares } の形で指定してください']
+  const errors: string[] = []
+  if (typeof hint.text !== 'string' || hint.text.trim() === '') {
+    errors.push('ヒントの文を入力してください')
+  } else if (hint.text.length > LESSON_STEP_LIMITS.moveHintText) {
+    errors.push(`ヒントの文は${LESSON_STEP_LIMITS.moveHintText}文字以内にしてください`)
+  }
+  if (hint.squares !== undefined) {
+    if (
+      !Array.isArray(hint.squares) ||
+      hint.squares.length > LESSON_STEP_LIMITS.moveHintSquares ||
+      !hint.squares.every(isDiagramSquare)
+    ) {
+      errors.push(
+        `ヒントのマスは ${LESSON_STEP_LIMITS.moveHintSquares} 個までの SFEN のマス（例: "5a"）で指定してください`,
+      )
+    }
+  }
+  const unknownKeys = Object.keys(hint).filter((k) => k !== 'text' && k !== 'squares')
+  if (unknownKeys.length > 0) errors.push('ヒントに書けるのは text と squares だけです')
+  return errors
+}
+
+/** 指す問題のヒント（なければ null。形が違うときも null） */
+export function moveStepHint(content: unknown): MoveHint | null {
+  if (content === null || content === undefined) return null
+  if (validateMoveContent(content).length > 0) return null
+  const hint = (content as MoveStepContent).hint
+  return hint ? { text: hint.text, ...(hint.squares && { squares: [...hint.squares] }) } : null
 }

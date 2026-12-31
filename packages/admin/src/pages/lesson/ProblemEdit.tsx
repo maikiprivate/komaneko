@@ -10,6 +10,8 @@
 
 import {
   type LessonStepType,
+  type MoveHint,
+  moveStepHint,
   normalizeLessonStepType,
   validateLessonStepContent,
 } from '@komaneko/shared'
@@ -83,6 +85,8 @@ interface UiProblem {
   type: LessonStepType
   /** 説明・クイズの下書き（指す問題はなし） */
   lecture?: LectureDraft
+  /** 指す問題のヒント（応用・実戦の自動生成の問題。保存のときにそのまま残す） */
+  moveHint?: MoveHint
   /** 新規作成の問題かどうか（APIに未保存） */
   isNew?: boolean
 }
@@ -136,6 +140,9 @@ function toUiProblem(apiProblem: ApiProblem): UiProblem {
     explanation: apiProblem.explanation ?? '',
     moveTree,
     type,
+    ...(moveStepHint(apiProblem.content) && {
+      moveHint: moveStepHint(apiProblem.content) ?? undefined,
+    }),
   }
 }
 
@@ -545,7 +552,8 @@ export function ProblemEdit() {
             instruction: problem.instruction,
             explanation: problem.explanation,
             type: 'move' as const,
-            content: null,
+            // ヒント（応用・実戦）は残す。ないときは null
+            content: problem.moveHint ? { hint: problem.moveHint } : null,
           },
           errors: [] as string[],
         }

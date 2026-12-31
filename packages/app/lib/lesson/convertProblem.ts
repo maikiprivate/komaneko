@@ -12,6 +12,7 @@ import {
   type QuizStepContent,
   type SlideStepContent,
   isPassMove,
+  moveStepHint,
   normalizeLessonStepType,
   normalizeMoveTree,
   validateLessonStepContent,
@@ -156,12 +157,14 @@ export function convertApiProblemToSequenceProblem(problem: ProblemData): Sequen
     return null
   }
 
+  const hint = moveStepHint(problem.content)
   return {
     id: problem.id,
     sfen: problem.sfen,
     instruction: problem.instruction || '',
     correctSequences,
     explanation: problem.explanation || '',
+    ...(hint && { hint }),
   }
 }
 
