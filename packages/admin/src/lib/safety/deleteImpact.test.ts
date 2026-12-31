@@ -35,8 +35,12 @@ describe('describeDeleteImpact', () => {
       value: '3人',
       warn: true,
     })
-    expect(byLabel['一緒に消える飛び級の受験記録']?.value).toBe('2件')
-    expect(byLabel['関わるご意見（「消えたレッスン」になる）']?.value).toBe('4件')
+    expect(byLabel['一緒に消える飛び級の受験記録（戻らない）']?.value).toBe('2件')
+    expect(byLabel['残る学習記録（同じ内容を取り込めば戻る）']).toMatchObject({
+      value: '9件',
+      warn: true,
+    })
+    expect(byLabel['関わるご意見（残る。取り込めばレッスンに戻る）']?.value).toBe('4件')
   })
 
   it('レッスン: 終えた人だけ。セクション・飛び級は出さない', () => {
@@ -56,8 +60,15 @@ describe('deleteRecommendation', () => {
 
   it('影響があれば、下書き・アーカイブを勧める', () => {
     expect(deleteRecommendation({ ...base, hasUserImpact: true })).toContain('アーカイブ')
-    expect(
-      deleteRecommendation({ ...base, target: 'lesson', hasUserImpact: true }),
-    ).toContain('コースを「下書き」か「アーカイブ」')
+    expect(deleteRecommendation({ ...base, target: 'lesson', hasUserImpact: true })).toContain(
+      'コースを「下書き」か「アーカイブ」',
+    )
+  })
+
+  it('記録は残り、同じ内容を取り込めば戻ると伝える（飛び級は戻らない）', () => {
+    const lesson = deleteRecommendation({ ...base, target: 'lesson', hasUserImpact: true })
+    expect(lesson).toContain('同じ内容を取り込めば戻ります')
+    const course = deleteRecommendation({ ...base, hasUserImpact: true })
+    expect(course).toContain('飛び級の受験記録・開いた状態は戻りません')
   })
 })

@@ -36,13 +36,16 @@ function createRepository(overrides: Partial<BackupRepository> = {}): BackupRepo
     findTsumeshogiByIds: vi.fn().mockResolvedValue(new Map()),
     findAllCoursesWithNested: vi.fn(),
     findCourseByOrder: vi.fn(),
-    findCoursesByOrders: vi.fn().mockResolvedValue(new Map()),
     deleteCourseById: vi.fn(),
     createCourseWithNested: vi.fn().mockResolvedValue({ id: 'c-new' }),
     findCourseStructure: vi.fn(),
     overwriteCourseInPlace: vi.fn(),
     findCourseForDiff: vi.fn(),
     findLessonLearners: vi.fn().mockResolvedValue(new Map()),
+    findCourseIndex: vi.fn().mockResolvedValue([]),
+    findLessonKeyOwners: vi.fn().mockResolvedValue(new Map()),
+    findSectionKeyOwners: vi.fn().mockResolvedValue(new Map()),
+    findLessonTombstones: vi.fn().mockResolvedValue(new Map()),
     runInTransaction: vi.fn(),
     ...overrides,
   }
@@ -193,13 +196,14 @@ describe('レッスンの取り込み（差分）', () => {
 
   function overwriteRepository() {
     return createRepository({
-      findCoursesByOrders: vi.fn().mockResolvedValue(new Map([[1, 'course-1']])),
+      findCourseIndex: vi.fn().mockResolvedValue([{ id: 'course-1', order: 1, key: 'course-1' }]),
       findCourseStructure: vi.fn().mockResolvedValue({
         sections: existing.sections.map((s) => ({
           id: s.id,
           order: s.order,
           title: s.title,
-          lessons: s.lessons.map((l) => ({ id: l.id, order: l.order, title: l.title })),
+          key: s.id,
+          lessons: s.lessons.map((l) => ({ id: l.id, order: l.order, title: l.title, key: l.id })),
         })),
       }),
       findCourseForDiff: vi.fn().mockResolvedValue(existing),
@@ -295,5 +299,153 @@ describe('レッスンの取り込み（差分）', () => {
     expect(result.diff.courses.skipped.map((c) => c.title)).toEqual(['駒の動き'])
     expect(result.diff.courses.added.map((c) => c.title)).toEqual(['基本のルール'])
     expect(result.diff.lessons.deleted).toEqual([])
+  })
+
+  describe('key（取り込み直しで記録を戻す）', () => {
+    /** いまの「駒の動き」と同じ中身に、key を付けたもの */
+    function keyed(overrides: (c: CourseExport) => void = () => {}): CourseExport {
+      const course: CourseExport = {
+        key: 'course-1',
+        order: 1,
+        title: '駒の動き',
+        description: '',
+        status: 'published',
+        sections: existing.sections.map((s) => ({
+          key: s.id,
+          order: s.order,
+          title: s.title,
+          lessons: s.lessons.map((l) => ({
+            key: l.id,
+            order: l.order,
+            title: l.title,
+            kind: 'normal' as const,
+            problems: [problem(1)],
+          })),
+        })),
+      }
+      overrides(course)
+      return course
+    }
+
+    it('消したレッスンの key があれば、控えの ID で作り直し、記録が戻る人数を出す', async () => {
+      const repo = overwriteRepository()
+      repo.findLessonTombstones = vi.fn().mockResolvedValue(new Map([['k-gone', 'old-lesson']]))
+      repo.findLessonLearners = vi
+        .fn()
+        .mockResolvedValue(new Map([['old-lesson', new Set(['u1', 'u9'])]]))
+      const course = keyed((c) => {
+        c.sections[0]?.lessons.push({
+          key: 'k-gone',
+          order: 3,
+          title: '歩の成り',
+          kind: 'normal',
+          problems: [],
+        })
+      })
+      const result = await new BackupService(repo).importLessonFromData([course], {
+        duplicateAction: 'overwrite',
+      })
+
+      const plan = vi.mocked(repo.overwriteCourseInPlace).mock.calls[0]?.[1]
+      const added = plan?.sections[0]?.lessons[2]
+      expect(added).toMatchObject({ existingId: null, key: 'k-gone', restoreId: 'old-lesson' })
+      expect(plan?.restoreIds).toEqual(['old-lesson'])
+      expect(result.diff.lessons.added).toEqual([
+        {
+          course: '駒の動き',
+          section: '歩',
+          title: '歩の成り',
+          restored: true,
+          restoredLearnerCount: 2,
+        },
+      ])
+    })
+
+    it('名前・順番が変わっても key が同じなら同じレッスン（変わる）', async () => {
+      const repo = overwriteRepository()
+      const course = keyed((c) => {
+        const lessons = c.sections[0]?.lessons ?? []
+        lessons.reverse()
+        lessons.forEach((l, i) => {
+          l.order = i + 1
+        })
+        if (lessons[0]) lessons[0].title = '歩で取る（直した）'
+      })
+      const result = await new BackupService(repo).importLessonFromData(
+        [course],
+        { duplicateAction: 'overwrite' },
+        { dryRun: true },
+      )
+      expect(result.diff.lessons.added).toEqual([])
+      expect(result.diff.lessons.deleted).toEqual([])
+      expect(result.diff.lessons.updated.map((l) => l.title)).toEqual([
+        '歩で取る（直した）',
+        '歩の動き',
+      ])
+    })
+
+    it('同じコースの別のセクションへ動かしたレッスンは、同じ ID で作り直し「消える」に出さない', async () => {
+      const repo = overwriteRepository()
+      repo.findLessonKeyOwners = vi
+        .fn()
+        .mockResolvedValue(new Map([['l3', { id: 'l3', courseId: 'course-1' }]]))
+      const course = keyed((c) => {
+        const moved = c.sections[1]?.lessons.pop()
+        if (moved) c.sections[0]?.lessons.push({ ...moved, order: 3 })
+      })
+      const result = await new BackupService(repo).importLessonFromData(
+        [course],
+        { duplicateAction: 'overwrite' },
+        { dryRun: true },
+      )
+      expect(result.diff.lessons.deleted).toEqual([])
+      expect(result.diff.lessons.added).toEqual([
+        expect.objectContaining({ title: '香の動き', restored: true, restoredLearnerCount: 2 }),
+      ])
+      expect(result.diff.deletedLessonLearnerCount).toBe(0)
+    })
+
+    it('ほかのコースにある key のレッスンは取り込まない（IMPORT_KEY_CONFLICT）', async () => {
+      const repo = overwriteRepository()
+      repo.findLessonKeyOwners = vi
+        .fn()
+        .mockResolvedValue(new Map([['k-other', { id: 'x', courseId: 'course-9' }]]))
+      const course = keyed((c) => {
+        c.sections[0]?.lessons.push({
+          key: 'k-other',
+          order: 3,
+          title: 'よそのレッスン',
+          kind: 'normal',
+          problems: [],
+        })
+      })
+      await expect(
+        new BackupService(repo).importLessonFromData(
+          [course],
+          { duplicateAction: 'overwrite' },
+          { dryRun: true },
+        ),
+      ).rejects.toMatchObject({ code: 'IMPORT_KEY_CONFLICT' })
+    })
+
+    it('コースは順番が変わっても key で照らし合わせる', async () => {
+      const repo = overwriteRepository()
+      const course = keyed((c) => {
+        c.order = 5
+      })
+      await new BackupService(repo).importLessonFromData([course], { duplicateAction: 'overwrite' })
+      expect(repo.createCourseWithNested).not.toHaveBeenCalled()
+      expect(vi.mocked(repo.overwriteCourseInPlace).mock.calls[0]?.[0]).toBe('course-1')
+      expect(vi.mocked(repo.overwriteCourseInPlace).mock.calls[0]?.[1].order).toBe(5)
+    })
+
+    it('key のないコースを順番で照らし合わせたら、ファイルの key を付ける', async () => {
+      const repo = overwriteRepository()
+      const course = keyed((c) => {
+        c.key = 'ag:駒の動き'
+      })
+      await new BackupService(repo).importLessonFromData([course], { duplicateAction: 'overwrite' })
+      expect(vi.mocked(repo.overwriteCourseInPlace).mock.calls[0]?.[1].key).toBe('ag:駒の動き')
+    })
   })
 })

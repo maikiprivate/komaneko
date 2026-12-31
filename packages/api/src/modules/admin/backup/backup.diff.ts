@@ -81,8 +81,15 @@ export interface LessonDiffEntry {
 }
 
 export interface DeletedLessonEntry extends LessonDiffEntry {
-  /** このレッスンの学習記録を持つ人の数（消すと行き先がなくなる） */
+  /** このレッスンの学習記録を持つ人の数（記録は残り、同じ key で取り込めば戻る） */
   learnerCount: number
+}
+
+export interface AddedLessonEntry extends LessonDiffEntry {
+  /** 消したレッスン（または同じコースの別の場所のレッスン）を、もとの ID で作り直す */
+  restored?: boolean
+  /** 作り直して記録が戻る人の数 */
+  restoredLearnerCount?: number
 }
 
 export interface LessonImportDiff {
@@ -100,7 +107,7 @@ export interface LessonImportDiff {
     unchangedCount: number
   }
   lessons: {
-    added: LessonDiffEntry[]
+    added: AddedLessonEntry[]
     updated: LessonDiffEntry[]
     deleted: DeletedLessonEntry[]
     unchangedCount: number
@@ -166,13 +173,37 @@ function problemsFingerprint(problems: ProblemLike[]): string {
   )
 }
 
+/** 足すレッスンの1件（もとの ID で作り直すなら、記録が戻る人数も） */
+function addedLessonEntry(
+  entry: LessonDiffEntry,
+  restoreId: string | undefined,
+  learnersByLesson: Map<string, Set<string>>,
+): AddedLessonEntry {
+  if (!restoreId) return entry
+  return {
+    ...entry,
+    restored: true,
+    restoredLearnerCount: learnersByLesson.get(restoreId)?.size ?? 0,
+  }
+}
+
 /** 新しく作るコース: 中のセクション・レッスンはすべて「足す」 */
-export function addCourseToDiff(diff: LessonImportDiff, input: CourseCreateInput): void {
+export function addCourseToDiff(
+  diff: LessonImportDiff,
+  input: CourseCreateInput,
+  learnersByLesson: Map<string, Set<string>> = new Map(),
+): void {
   diff.courses.added.push({ course: input.title, title: input.title })
   for (const section of input.sections) {
     diff.sections.added.push({ course: input.title, title: section.title })
     for (const lesson of section.lessons) {
-      diff.lessons.added.push({ course: input.title, section: section.title, title: lesson.title })
+      diff.lessons.added.push(
+        addedLessonEntry(
+          { course: input.title, section: section.title, title: lesson.title },
+          lesson.restoreId,
+          learnersByLesson,
+        ),
+      )
     }
   }
 }
@@ -193,7 +224,8 @@ export function addOverwriteToDiff(
 ): string[] {
   const courseName = plan.title
   const before = {
-    sections: diff.sections.added.length + diff.sections.updated.length + diff.sections.deleted.length,
+    sections:
+      diff.sections.added.length + diff.sections.updated.length + diff.sections.deleted.length,
     lessons: diff.lessons.added.length + diff.lessons.updated.length + diff.lessons.deleted.length,
   }
   const existingSections = new Map(existing.sections.map((s) => [s.id, s]))
@@ -215,7 +247,7 @@ export function addOverwriteToDiff(
       const entry = { course: courseName, section: section.title, title: lesson.title }
       const currentLesson = lesson.existingId ? existingLessons.get(lesson.existingId) : undefined
       if (!currentLesson) {
-        diff.lessons.added.push(entry)
+        diff.lessons.added.push(addedLessonEntry(entry, lesson.restoreId, learnersByLesson))
         continue
       }
       const changed =
@@ -233,10 +265,12 @@ export function addOverwriteToDiff(
   }
 
   // 消えるもの: ファイルにないセクション（中のレッスンも）と、ファイルにないレッスン
+  // 同じコースの中で動かすだけのレッスン（もとの ID で作り直す）は「消える」に数えない
+  const movedIds = new Set(plan.restoreIds)
   const deletedLessonIds: string[] = []
   const pushDeletedLesson = (lessonId: string) => {
     const lesson = existingLessons.get(lessonId)
-    if (!lesson) return
+    if (!lesson || movedIds.has(lessonId)) return
     deletedLessonIds.push(lessonId)
     diff.lessons.deleted.push({
       course: courseName,

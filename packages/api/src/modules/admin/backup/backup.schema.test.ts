@@ -170,3 +170,37 @@ describe('コースの公開状態（courseExportSchema）', () => {
     expect(courseExportSchema.safeParse({ ...base, status: 'hidden' }).success).toBe(false)
   })
 })
+
+describe('変わらない目印（key）', () => {
+  function withLessonKeys(...keys: (string | undefined)[]) {
+    const data = exportData([])
+    const section = data.items[0]?.sections[0]
+    const lesson = section?.lessons[0]
+    if (!section || !lesson) throw new Error('fixture')
+    section.lessons = keys.map((key, i) => ({ ...lesson, order: i + 1, ...(key && { key }) }))
+    return data
+  }
+
+  it('key は省略できる（今までのファイル）', () => {
+    expect(lessonFullExportSchema.safeParse(withLessonKeys(undefined, undefined)).success).toBe(
+      true,
+    )
+  })
+
+  it('key があれば書き出したまま読む', () => {
+    const result = lessonFullExportSchema.parse(withLessonKeys('a', 'b'))
+    expect(result.items[0]?.sections[0]?.lessons.map((l) => l.key)).toEqual(['a', 'b'])
+  })
+
+  it('同じ key が2つあるファイルは受けつけない', () => {
+    expect(lessonFullExportSchema.safeParse(withLessonKeys('a', 'a')).success).toBe(false)
+  })
+
+  it('空の key は受けつけない', () => {
+    expect(lessonFullExportSchema.safeParse(withLessonKeys('')).success).toBe(true)
+    const data = withLessonKeys('x')
+    const lesson = data.items[0]?.sections[0]?.lessons[0] as Record<string, unknown>
+    lesson.key = ''
+    expect(lessonFullExportSchema.safeParse(data).success).toBe(false)
+  })
+})

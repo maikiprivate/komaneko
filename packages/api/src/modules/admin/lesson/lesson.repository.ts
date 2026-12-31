@@ -20,6 +20,7 @@ import type {
   UpdateProblemInput,
   UpdateSectionInput,
 } from './lesson.schema.js'
+import { tombstoneLessons } from './lesson.tombstone.js'
 
 // =============================================================================
 // 型定義
@@ -177,7 +178,11 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
     },
 
     async deleteCourse(id: string): Promise<void> {
-      await prisma.course.delete({ where: { id } })
+      // 中のレッスンの ID と key を控えてから消す（同じ key で取り込むと記録が戻る）
+      await prisma.$transaction(async (tx) => {
+        await tombstoneLessons(tx, { section: { courseId: id } })
+        await tx.course.delete({ where: { id } })
+      })
     },
 
     async getMaxCourseOrder(): Promise<number> {
@@ -248,7 +253,10 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
     },
 
     async deleteSection(id: string): Promise<void> {
-      await prisma.section.delete({ where: { id } })
+      await prisma.$transaction(async (tx) => {
+        await tombstoneLessons(tx, { sectionId: id })
+        await tx.section.delete({ where: { id } })
+      })
     },
 
     async getMaxSectionOrder(courseId: string): Promise<number> {
@@ -317,7 +325,10 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
     },
 
     async deleteLesson(id: string): Promise<void> {
-      await prisma.lesson.delete({ where: { id } })
+      await prisma.$transaction(async (tx) => {
+        await tombstoneLessons(tx, { id })
+        await tx.lesson.delete({ where: { id } })
+      })
     },
 
     async getMaxLessonOrder(sectionId: string): Promise<number> {

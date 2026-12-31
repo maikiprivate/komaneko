@@ -75,6 +75,12 @@ export const tsumeshogiImportRequestSchema = z.object({
 // レッスン
 // =============================================================================
 
+/**
+ * 変わらない目印（key）。取り込み直したときに同じものと照らし合わせ、消したレッスンの記録を戻すのに使う。
+ * 省略したら（今までのファイル）名前と順番で照らし合わせる
+ */
+const contentKeySchema = z.string().min(1).max(200).optional()
+
 /** レッスン問題（ステップ）エクスポート */
 export const lessonProblemExportSchema = z
   .object({
@@ -94,6 +100,7 @@ export const lessonProblemExportSchema = z
 
 /** レッスンエクスポート */
 export const lessonExportSchema = z.object({
+  key: contentKeySchema,
   order: z.number(),
   title: z.string(),
   /** レッスンの種類（省略時は normal。review = おさらい。今までのファイルはすべて normal） */
@@ -103,6 +110,7 @@ export const lessonExportSchema = z.object({
 
 /** セクションエクスポート */
 export const sectionExportSchema = z.object({
+  key: contentKeySchema,
   order: z.number(),
   title: z.string(),
   lessons: z.array(lessonExportSchema),
@@ -110,6 +118,7 @@ export const sectionExportSchema = z.object({
 
 /** コースエクスポート */
 export const courseExportSchema = z.object({
+  key: contentKeySchema,
   order: z.number(),
   title: z.string(),
   description: z.string(),
@@ -119,10 +128,39 @@ export const courseExportSchema = z.object({
 })
 
 /** レッスン全体エクスポートデータ */
-export const lessonFullExportSchema = z.object({
-  meta: exportMetaSchema,
-  items: z.array(courseExportSchema),
-})
+export const lessonFullExportSchema = z
+  .object({
+    meta: exportMetaSchema,
+    items: z.array(courseExportSchema),
+  })
+  .superRefine((data, ctx) => {
+    // 同じ key が1つのファイルに2つあると、どれと照らし合わせるか決まらない
+    const seen = {
+      course: new Set<string>(),
+      section: new Set<string>(),
+      lesson: new Set<string>(),
+    }
+    const check = (kind: keyof typeof seen, key: string | undefined, path: (string | number)[]) => {
+      if (key === undefined) return
+      if (seen[kind].has(key)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...path, 'key'],
+          message: `key「${key}」が2回出てきます`,
+        })
+      }
+      seen[kind].add(key)
+    }
+    data.items.forEach((course, ci) => {
+      check('course', course.key, ['items', ci])
+      course.sections.forEach((section, si) => {
+        check('section', section.key, ['items', ci, 'sections', si])
+        section.lessons.forEach((lesson, li) => {
+          check('lesson', lesson.key, ['items', ci, 'sections', si, 'lessons', li])
+        })
+      })
+    })
+  })
 
 /** レッスンインポートリクエスト */
 export const lessonImportRequestSchema = z.object({

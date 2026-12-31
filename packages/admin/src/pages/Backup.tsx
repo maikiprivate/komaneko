@@ -128,12 +128,7 @@ function CheckIcon({ className }: { className?: string }) {
 function XIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M6 18L18 6M6 6l12 12"
-      />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
     </svg>
   )
 }
@@ -269,7 +264,11 @@ type TabType = 'tsumeshogi' | 'lesson'
 /** タブ設定 */
 const TABS: { id: TabType; label: string; description: string }[] = [
   { id: 'tsumeshogi', label: '詰将棋', description: '全ての詰将棋データをJSONファイルとして保存' },
-  { id: 'lesson', label: 'レッスン', description: '全てのレッスンデータ（コース、セクション、問題）をJSONファイルとして保存' },
+  {
+    id: 'lesson',
+    label: 'レッスン',
+    description: '全てのレッスンデータ（コース、セクション、問題）をJSONファイルとして保存',
+  },
 ]
 
 export function Backup() {
@@ -352,9 +351,7 @@ export function Backup() {
     setExporting(true)
     setMessage(null)
     try {
-      const result = activeTab === 'tsumeshogi'
-        ? await exportTsumeshogi()
-        : await exportLesson()
+      const result = activeTab === 'tsumeshogi' ? await exportTsumeshogi() : await exportLesson()
       const label = activeTab === 'tsumeshogi' ? '詰将棋' : 'レッスン'
       const unit = activeTab === 'tsumeshogi' ? '件' : 'コース'
       setMessage({
@@ -373,7 +370,9 @@ export function Backup() {
   }
 
   /** 取り込む（dryRun なら書き込まずに差分だけ） */
-  const runImport = async (dryRun: boolean): Promise<TsumeshogiImportResult | LessonImportResult> => {
+  const runImport = async (
+    dryRun: boolean,
+  ): Promise<TsumeshogiImportResult | LessonImportResult> => {
     const run = { dryRun }
     if (uploadData) {
       return activeTab === 'tsumeshogi'
@@ -405,7 +404,9 @@ export function Backup() {
         result,
         source: uploadFilename || selectedFile,
         deletedLessonLearnerCount:
-          activeTab === 'lesson' ? (result as LessonImportResult).diff.deletedLessonLearnerCount : 0,
+          activeTab === 'lesson'
+            ? (result as LessonImportResult).diff.deletedLessonLearnerCount
+            : 0,
       })
     } catch (err) {
       setMessage({ type: 'error', text: formatApiError(err, '試しに取り込むのに失敗しました') })
@@ -420,10 +421,10 @@ export function Backup() {
     const label = activeTab === 'tsumeshogi' ? '詰将棋' : 'レッスン'
     if (duplicateAction === 'overwrite') {
       const deleted = hasDeletions(preview.groups)
-      const lines = [`${label}を上書きで取り込みます。元に戻せません。`]
+      const lines = [`${label}を上書きで取り込みます。`]
       if (deleted) {
         lines.push(
-          `消えるものがあります（学習記録を持つ人 ${preview.deletedLessonLearnerCount}人）。`,
+          `消えるものがあります（学習記録を持つ人 ${preview.deletedLessonLearnerCount}人）。記録は残り、同じ内容を取り込めば戻ります。`,
         )
       }
       lines.push('続けますか？')
@@ -607,12 +608,14 @@ export function Backup() {
                     <>
                       <p>
                         <span className="font-semibold">{preview.source}</span> を
-                        {duplicateAction === 'overwrite' ? '上書き' : 'スキップ'}で取り込むと、こうなります（まだ書き込んでいません）。
+                        {duplicateAction === 'overwrite' ? '上書き' : 'スキップ'}
+                        で取り込むと、こうなります（まだ書き込んでいません）。
                       </p>
                       {preview.deletedLessonLearnerCount > 0 && (
                         <p className="mt-2 font-semibold text-red-600">
                           消えるレッスンに、学習記録を持つ人が {preview.deletedLessonLearnerCount}{' '}
-                          人います。消えると、その人の「終えたレッスン」の記録は行き先がなくなります。
+                          人います。記録は消さずに残し、あとで同じ内容（同じ
+                          key）を取り込めば戻ります。取り込み直すまでは、その人には終えたレッスンが消えたように見えます。
                         </p>
                       )}
                     </>
@@ -733,7 +736,10 @@ export function Backup() {
                               } catch (err) {
                                 setMessage({
                                   type: 'error',
-                                  text: err instanceof Error ? err.message : 'ダウンロードに失敗しました',
+                                  text:
+                                    err instanceof Error
+                                      ? err.message
+                                      : 'ダウンロードに失敗しました',
                                 })
                               }
                             }}

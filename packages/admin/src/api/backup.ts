@@ -55,7 +55,8 @@ export interface LessonImportDiff {
     unchangedCount: number
   }
   lessons: {
-    added: LessonDiffEntry[]
+    /** restored: 消したレッスンを、もとの ID で作り直す（記録が戻る） */
+    added: (LessonDiffEntry & { restored?: boolean; restoredLearnerCount?: number })[]
     updated: LessonDiffEntry[]
     deleted: (LessonDiffEntry & { learnerCount: number })[]
     unchangedCount: number
@@ -196,7 +197,7 @@ export async function importTsumeshogiFromUpload(
     {
       method: 'POST',
       body: JSON.stringify(data),
-    }
+    },
   )
 }
 
@@ -245,6 +246,6 @@ export async function importLessonFromUpload(
     {
       method: 'POST',
       body: JSON.stringify(data),
-    }
+    },
   )
 }

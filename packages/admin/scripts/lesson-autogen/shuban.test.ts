@@ -53,6 +53,7 @@ import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './le
 import type { FactStep, LectureFact } from './patterns/komaRulesDiagram'
 import { shubanBaseCourse, shubanCourse } from './patterns/shuban'
 import { createRng } from './rng'
+import { withStableKeys } from './stableKeys'
 import { validateExport } from './validate'
 
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
@@ -122,7 +123,7 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'shuban-course.json'), 'utf-8'),
     ) as LessonFullExport
-    expect(generated(42).data).toEqual(committed)
+    expect(withStableKeys(generated(42).data)).toEqual(committed)
   })
 
   it('コースの形: order 6・draft、5ユニット（解説2・練習3）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {

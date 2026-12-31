@@ -14,7 +14,11 @@ import { type DeleteImpact, getDeleteImpact } from '../../api/lesson'
 import { formatApiError } from '../../lib/safety/apiError'
 import { isProductionApi } from '../../lib/safety/apiEnv'
 import { confirmProduction } from '../../lib/safety/confirmDanger'
-import { deleteRecommendation, describeDeleteImpact, targetLabel } from '../../lib/safety/deleteImpact'
+import {
+  deleteRecommendation,
+  describeDeleteImpact,
+  targetLabel,
+} from '../../lib/safety/deleteImpact'
 
 interface DeleteImpactDialogProps {
   target: DeleteImpact['target']
@@ -107,7 +111,7 @@ export function DeleteImpactDialog({
           </h3>
           {production && (
             <p className="mt-1 text-sm font-semibold text-red-600">
-              本番のデータです。消すと元に戻せません。
+              本番のデータです。学習記録は残りますが、戻すには同じ内容を取り込み直す必要があります。
             </p>
           )}
         </div>

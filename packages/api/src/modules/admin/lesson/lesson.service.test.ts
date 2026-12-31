@@ -16,6 +16,7 @@ const mockDate = new Date('2024-01-01')
 
 const createMockCourse = (overrides: Partial<Course> = {}): Course => ({
   id: 'course-1',
+  key: 'course-key-1',
   order: 1,
   title: 'テストコース',
   description: '',
@@ -28,6 +29,7 @@ const createMockCourse = (overrides: Partial<Course> = {}): Course => ({
 
 const createMockSection = (overrides: Partial<Section> = {}): Section => ({
   id: 'section-1',
+  key: 'section-key-1',
   order: 1,
   title: 'テストセクション',
   courseId: 'course-1',
@@ -38,6 +40,7 @@ const createMockSection = (overrides: Partial<Section> = {}): Section => ({
 
 const createMockLesson = (overrides: Partial<Lesson> = {}): Lesson => ({
   id: 'lesson-1',
+  key: 'lesson-key-1',
   order: 1,
   title: 'テストレッスン',
   kind: 'normal',

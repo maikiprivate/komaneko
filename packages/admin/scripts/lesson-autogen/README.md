@@ -10,6 +10,8 @@ pnpm test                            # 検証テスト
 pnpm typecheck:scripts               # 型チェック
 ```
 
+出力のコース・セクション・レッスンには、タイトルから決まった `key`（`ag:<コース>/<セクション>/<レッスン>`）を付けます（`stableKeys.ts`）。取り込みは key で照らし合わせるので、作り直したファイルを取り込んでも同じレッスンは同じ ID のままで、利用者の記録は残ります。くわしくは [docs/designs/admin-safety.md](../../../../docs/designs/admin-safety.md) の5。
+
 ## おさらい（復習）レッスンを入れる
 
 `review.ts` の `withReviewLessons` で、コースの定義を包みます。解説ユニット（L）の3レッスン目のあとに、おさらいのレッスン（`kind: 'review'`、ハートを使わない）が1つずつ入ります。

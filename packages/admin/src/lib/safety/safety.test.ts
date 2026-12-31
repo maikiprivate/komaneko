@@ -54,7 +54,10 @@ describe('confirmDanger', () => {
   })
 
   it('本番: もう一度「本番」と打たないと進まない', () => {
-    const ok = { confirm: vi.fn(() => true), prompt: vi.fn((_m: string) => ` ${PRODUCTION_CONFIRM_WORD} `) }
+    const ok = {
+      confirm: vi.fn(() => true),
+      prompt: vi.fn((_m: string) => ` ${PRODUCTION_CONFIRM_WORD} `),
+    }
     expect(confirmDanger('消しますか？', 'コースを削除', production, ok)).toBe(true)
     expect(ok.prompt.mock.calls[0]?.[0]).toContain('https://komaneko-api.fly.dev')
     expect(ok.prompt.mock.calls[0]?.[0]).toContain('コースを削除')
@@ -75,7 +78,9 @@ describe('confirmDanger', () => {
 describe('formatApiError', () => {
   it('details の項目と理由を並べる', () => {
     const error = Object.assign(new Error('入力が不正です'), {
-      details: { errors: { status: ['公開状態は draft・published・archived のどれかにしてください'] } },
+      details: {
+        errors: { status: ['公開状態は draft・published・archived のどれかにしてください'] },
+      },
     })
     expect(formatApiError(error, '失敗しました')).toBe(
       '入力が不正です\n・公開状態: 公開状態は draft・published・archived のどれかにしてください',

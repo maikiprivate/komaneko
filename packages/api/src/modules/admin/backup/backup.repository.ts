@@ -7,6 +7,11 @@
 
 import type { Prisma, PrismaClient } from '@prisma/client'
 
+import {
+  clearTombstones,
+  findTombstonesByKeys,
+  tombstoneLessons,
+} from '../lesson/lesson.tombstone.js'
 import type { CourseForDiff } from './backup.diff.js'
 import type { TsumeshogiExportItem } from './backup.schema.js'
 
@@ -29,7 +34,6 @@ export interface BackupRepository {
   // レッスン
   findAllCoursesWithNested(): Promise<CourseWithNested[]>
   findCourseByOrder(order: number): Promise<{ id: string } | null>
-  findCoursesByOrders(orders: number[]): Promise<Map<number, string>>
   deleteCourseById(id: string): Promise<void>
   createCourseWithNested(data: CourseCreateInput): Promise<{ id: string }>
   /** 上書きの前に、いまのセクション・レッスンの ID・順番・タイトルを読む */
@@ -40,21 +44,42 @@ export interface BackupRepository {
   findCourseForDiff(courseId: string): Promise<CourseForDiff | null>
   /** レッスンごとの、学習記録を持つ人（userId の集合） */
   findLessonLearners(lessonIds: string[]): Promise<Map<string, Set<string>>>
+  /** すべてのコースの ID・順番・key（取り込むコースを key か順番で照らし合わせる） */
+  findCourseIndex(): Promise<CourseIndexEntry[]>
+  /** この key を持つレッスン・セクションが、いまどのコースにあるか */
+  findLessonKeyOwners(keys: string[]): Promise<Map<string, KeyOwner>>
+  findSectionKeyOwners(keys: string[]): Promise<Map<string, KeyOwner>>
+  /** 消したレッスンの控え（key → もとの ID） */
+  findLessonTombstones(keys: string[]): Promise<Map<string, string>>
 
   // トランザクション
   runInTransaction<T>(fn: (repo: BackupRepository) => Promise<T>): Promise<T>
 }
 
+export interface CourseIndexEntry {
+  id: string
+  order: number
+  key: string
+}
+
+export interface KeyOwner {
+  id: string
+  courseId: string
+}
+
 /** コースとネスト構造の型 */
 export interface CourseWithNested {
+  key: string
   order: number
   title: string
   description: string
   status: string
   sections: {
+    key: string
     order: number
     title: string
     lessons: {
+      key: string
       order: number
       title: string
       kind: string
@@ -74,14 +99,20 @@ export interface CourseWithNested {
 
 /** コース作成入力 */
 export interface CourseCreateInput {
+  /** 省略したら DB が新しく作る */
+  key?: string
   order: number
   title: string
   description: string
   status: string
   sections: {
+    key?: string
     order: number
     title: string
     lessons: {
+      key?: string
+      /** 消したレッスンを同じ key で取り込むとき、もとの ID で作り直す（学習記録が戻る） */
+      restoreId?: string
       order: number
       title: string
       kind: string
@@ -106,7 +137,8 @@ export interface CourseStructure {
     id: string
     order: number
     title: string
-    lessons: { id: string; order: number; title: string }[]
+    key: string
+    lessons: { id: string; order: number; title: string; key: string }[]
   }[]
 }
 
@@ -115,15 +147,23 @@ type ProblemCreateInput =
 
 /** 上書きの入力。existingId があるセクション・レッスンは、その ID のまま更新する */
 export interface CourseOverwriteInput {
+  /** 変えるときだけ（名前・順番で照らし合わせたコースに、ファイルの key を付ける） */
+  key?: string
+  /** 変えるときだけ（key で照らし合わせ、順番が変わったコース） */
+  order?: number
   title: string
   description: string
   status: string
   sections: {
     existingId: string | null
+    key?: string
     order: number
     title: string
     lessons: {
       existingId: string | null
+      key?: string
+      /** existingId がないとき、この ID で作り直す（消したレッスン・同じコースの別のセクションから動かすレッスン） */
+      restoreId?: string
       order: number
       title: string
       kind: string
@@ -134,6 +174,8 @@ export interface CourseOverwriteInput {
   deleteSectionIds: string[]
   /** 取り込むファイルにないので消すレッスン */
   deleteLessonIds: string[]
+  /** 作り直すレッスンの ID（restoreId。差分で「消える」に数えない） */
+  restoreIds: string[]
 }
 
 /** 上書き取り込みのトランザクションの上限（既定の5秒では大きなコースで足りない） */
@@ -306,6 +348,35 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
       return result
     },
 
+    async findCourseIndex(): Promise<CourseIndexEntry[]> {
+      return prisma.course.findMany({
+        orderBy: { order: 'asc' },
+        select: { id: true, order: true, key: true },
+      })
+    },
+
+    async findLessonKeyOwners(keys: string[]): Promise<Map<string, KeyOwner>> {
+      if (keys.length === 0) return new Map()
+      const rows = await prisma.lesson.findMany({
+        where: { key: { in: keys } },
+        select: { id: true, key: true, section: { select: { courseId: true } } },
+      })
+      return new Map(rows.map((r) => [r.key, { id: r.id, courseId: r.section.courseId }]))
+    },
+
+    async findSectionKeyOwners(keys: string[]): Promise<Map<string, KeyOwner>> {
+      if (keys.length === 0) return new Map()
+      const rows = await prisma.section.findMany({
+        where: { key: { in: keys } },
+        select: { id: true, key: true, courseId: true },
+      })
+      return new Map(rows.map((r) => [r.key, { id: r.id, courseId: r.courseId }]))
+    },
+
+    async findLessonTombstones(keys: string[]): Promise<Map<string, string>> {
+      return findTombstonesByKeys(prisma, keys)
+    },
+
     async findAllCoursesWithNested(): Promise<CourseWithNested[]> {
       const courses = await prisma.course.findMany({
         orderBy: { order: 'asc' },
@@ -327,14 +398,17 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
       })
 
       return courses.map((course) => ({
+        key: course.key,
         order: course.order,
         title: course.title,
         description: course.description,
         status: course.status,
         sections: course.sections.map((section) => ({
+          key: section.key,
           order: section.order,
           title: section.title,
           lessons: section.lessons.map((lesson) => ({
+            key: lesson.key,
             order: lesson.order,
             title: lesson.title,
             kind: lesson.kind,
@@ -360,14 +434,6 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
       })
     },
 
-    async findCoursesByOrders(orders: number[]): Promise<Map<number, string>> {
-      const items = await prisma.course.findMany({
-        where: { order: { in: orders } },
-        select: { id: true, order: true },
-      })
-      return new Map(items.map((item) => [item.order, item.id]))
-    },
-
     async deleteCourseById(id: string): Promise<void> {
       await prisma.course.delete({
         where: { id },
@@ -375,18 +441,22 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
     },
 
     async createCourseWithNested(data: CourseCreateInput): Promise<{ id: string }> {
-      return prisma.course.create({
+      const created = await prisma.course.create({
         data: {
+          ...(data.key && { key: data.key }),
           order: data.order,
           title: data.title,
           description: data.description,
           status: data.status,
           sections: {
             create: data.sections.map((section) => ({
+              ...(section.key && { key: section.key }),
               order: section.order,
               title: section.title,
               lessons: {
                 create: section.lessons.map((lesson) => ({
+                  ...(lesson.restoreId && { id: lesson.restoreId }),
+                  ...(lesson.key && { key: lesson.key }),
                   order: lesson.order,
                   title: lesson.title,
                   kind: lesson.kind,
@@ -409,6 +479,9 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
         },
         select: { id: true },
       })
+      const restored = data.sections.flatMap((s) => s.lessons.flatMap((l) => l.restoreId ?? []))
+      await clearTombstones(prisma, restored)
+      return created
     },
 
     async findCourseStructure(courseId: string): Promise<CourseStructure> {
@@ -419,9 +492,10 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           id: true,
           order: true,
           title: true,
+          key: true,
           lessons: {
             orderBy: { order: 'asc' },
-            select: { id: true, order: true, title: true },
+            select: { id: true, order: true, title: true, key: true },
           },
         },
       })
@@ -431,9 +505,21 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
     async overwriteCourseInPlace(courseId: string, data: CourseOverwriteInput): Promise<void> {
       await prisma.course.update({
         where: { id: courseId },
-        data: { title: data.title, description: data.description, status: data.status },
+        data: {
+          title: data.title,
+          description: data.description,
+          status: data.status,
+          ...(data.key && { key: data.key }),
+          ...(data.order !== undefined && { order: data.order }),
+        },
       })
 
+      // 消すレッスンは控えを残す（同じ key で取り込めば、もとの ID で作り直して記録が戻る）
+      if (data.deleteLessonIds.length > 0 || data.deleteSectionIds.length > 0) {
+        await tombstoneLessons(prisma, {
+          OR: [{ id: { in: data.deleteLessonIds } }, { sectionId: { in: data.deleteSectionIds } }],
+        })
+      }
       if (data.deleteLessonIds.length > 0) {
         await prisma.lesson.deleteMany({ where: { id: { in: data.deleteLessonIds } } })
       }
@@ -459,13 +545,22 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           ? (
               await prisma.section.update({
                 where: { id: section.existingId },
-                data: { order: section.order, title: section.title },
+                data: {
+                  order: section.order,
+                  title: section.title,
+                  ...(section.key && { key: section.key }),
+                },
                 select: { id: true },
               })
             ).id
           : (
               await prisma.section.create({
-                data: { courseId, order: section.order, title: section.title },
+                data: {
+                  courseId,
+                  order: section.order,
+                  title: section.title,
+                  ...(section.key && { key: section.key }),
+                },
                 select: { id: true },
               })
             ).id
@@ -474,7 +569,12 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           if (lesson.existingId) {
             await prisma.lesson.update({
               where: { id: lesson.existingId },
-              data: { order: lesson.order, title: lesson.title, kind: lesson.kind },
+              data: {
+                order: lesson.order,
+                title: lesson.title,
+                kind: lesson.kind,
+                ...(lesson.key && { key: lesson.key }),
+              },
             })
             // 問題はレッスンの中身なので入れ替える（学習記録はレッスンの ID で残る）
             await prisma.lessonProblem.deleteMany({ where: { lessonId: lesson.existingId } })
@@ -486,6 +586,8 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           } else {
             await prisma.lesson.create({
               data: {
+                ...(lesson.restoreId && { id: lesson.restoreId }),
+                ...(lesson.key && { key: lesson.key }),
                 sectionId,
                 order: lesson.order,
                 title: lesson.title,
@@ -496,6 +598,7 @@ export function createBackupRepository(prisma: PrismaClient): BackupRepository {
           }
         }
       }
+      await clearTombstones(prisma, data.restoreIds)
     },
 
     async runInTransaction<T>(fn: (repo: BackupRepository) => Promise<T>): Promise<T> {

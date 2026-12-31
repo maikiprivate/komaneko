@@ -48,6 +48,10 @@ export const ErrorCodes = {
 
   // ========== バックアップ ==========
   INVALID_BACKUP_FILE: { status: 400, message: 'バックアップファイルの形式が不正です' },
+  IMPORT_KEY_CONFLICT: {
+    status: 409,
+    message: '取り込むファイルの目印（key）が、ほかのコースのものとぶつかっています',
+  },
 
   // ========== 今日の1問 ==========
   DAILY_PROBLEM_EXPIRED: { status: 400, message: 'この問題の受付は終わりました' },
