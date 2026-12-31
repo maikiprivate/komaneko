@@ -28,7 +28,8 @@ const isUnfinished = (course: CourseData) =>
 
 /**
  * コース一覧から、つづきをやるコースを選ぶ
- * 駒塾で選んだコース（preferredId）が終わっていなければそれ、なければ終わっていない最初のコース
+ * 駒塾で選んだコース（preferredId）が終わっていなければそれ、なければ終わっていない最初のコース。
+ * 飛び級で開いたコースは、ほかに終わっていないコースがあれば後回しにする（飛び級した人は先の章から始める）
  */
 export function pickCourseToContinue(
   courses: CourseData[],
@@ -36,7 +37,11 @@ export function pickCourseToContinue(
 ): CourseData | null {
   const preferred = courses.find((course) => course.id === preferredId)
   if (preferred && isUnfinished(preferred)) return preferred
-  return courses.find(isUnfinished) ?? null
+  return (
+    courses.find((course) => isUnfinished(course) && !course.skipUnlocked) ??
+    courses.find(isUnfinished) ??
+    null
+  )
 }
 
 /** コース詳細（completedLessonIds 付き）から、つぎにやるレッスンを探す */

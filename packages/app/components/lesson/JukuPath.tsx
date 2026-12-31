@@ -7,6 +7,7 @@
  * 指す問題を含まないレッスン（座学）は、丸に本のマークを描き、名前の下に「ハートなし」を出す。
  * おさらいのレッスン（kind = review）は、丸にぐるっと回る矢印を描き、名前の下に「おさらい」を出す。
  * 古いアプリは kind を読まないので、おさらいは座学と同じ見た目になる（サーバーが usesHearts = false を返す）。
+ * 飛び級テストに合格して開いたレッスン（skippedLessonIds）は、オレンジのふちに「飛」の印で、押して始められる。
  */
 
 import { normalizeLessonKind } from '@komaneko/shared'
@@ -35,9 +36,11 @@ interface JukuPathProps {
   course: CourseDetailData
   width: number
   onLessonPress: (lesson: LessonSummary) => void
+  /** 鍵つきのレッスンを押したとき（渡さなければ押せない）。飛び級テストの案内に使う */
+  onLockedPress?: (lesson: LessonSummary) => void
 }
 
-export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
+export function JukuPath({ course, width, onLessonPress, onLockedPress }: JukuPathProps) {
   const sections = useMemo(() => {
     const statuses = computeLessonStatuses(course)
     let startIndex = 0
@@ -115,6 +118,7 @@ export function JukuPath({ course, width, onLessonPress }: JukuPathProps) {
                     node={node}
                     kind={nodeKindOf(lesson)}
                     onPress={() => onLessonPress(lesson)}
+                    onLockedPress={onLockedPress ? () => onLockedPress(lesson) : undefined}
                   />
                 )
               })}
@@ -162,7 +166,13 @@ function PathNode({
   node,
   kind,
   onPress,
-}: { node: PathNodeLayout; kind: NodeKind; onPress: () => void }) {
+  onLockedPress,
+}: {
+  node: PathNodeLayout
+  kind: NodeKind
+  onPress: () => void
+  onLockedPress?: () => void
+}) {
   const piece = getPieceImage(pieceTypeForLessonTitle(node.title) ?? 'fu')
   const isLecture = kind !== 'move'
   const a11yKind = A11Y_KIND[kind]
@@ -244,14 +254,19 @@ function PathNode({
   }
 
   const done = node.status === 'done'
+  // 飛び級で開いたレッスン: 押せる。オレンジのふちと「飛」の印（完了の扱いではない）
+  const skipped = node.status === 'skipped'
+  const open = done || skipped
+  const stateLabel = done ? 'クリア済み' : skipped ? '飛び級で開いています' : 'ロック中'
   return (
     <>
       <Pressable
-        onPress={done ? onPress : undefined}
-        disabled={!done}
+        onPress={open ? onPress : onLockedPress}
+        disabled={!open && !onLockedPress}
         accessibilityRole="button"
-        accessibilityLabel={`${node.title}${a11yKind}（${done ? 'クリア済み' : 'ロック中'}）`}
-        accessibilityState={{ disabled: !done }}
+        accessibilityLabel={`${node.title}${a11yKind}（${stateLabel}）`}
+        accessibilityHint={!open && onLockedPress ? '飛び級テストの案内を開きます' : undefined}
+        accessibilityState={{ disabled: !open && !onLockedPress }}
         style={({ pressed }) => [
           styles.abs,
           { left: node.node.x, top: node.node.y, width: node.size, height: node.node.height },
@@ -259,20 +274,33 @@ function PathNode({
         ]}
       >
         {done && <View style={styles.doneStep} />}
-        <View style={[styles.smallFace, done ? styles.doneFace : styles.lockedFace]}>
+        {skipped && <View style={[styles.doneStep, styles.skippedStep]} />}
+        <View
+          style={[
+            styles.smallFace,
+            done ? styles.doneFace : skipped ? styles.skippedFace : styles.lockedFace,
+          ]}
+        >
           {isLecture ? (
-            <KindIcon kind={kind} size={30} color={done ? palette.orangeInk : palette.inkFaint} />
+            <KindIcon kind={kind} size={30} color={open ? palette.orangeInk : palette.inkFaint} />
           ) : (
             <Image
               source={piece}
-              style={[styles.smallPiece, !done && styles.lockedPiece]}
+              style={[styles.smallPiece, !open && styles.lockedPiece]}
               resizeMode="contain"
             />
           )}
         </View>
-        <View style={[styles.badge, done ? styles.doneBadge : styles.lockBadge]}>
+        <View
+          style={[
+            styles.badge,
+            done ? styles.doneBadge : skipped ? styles.skippedBadge : styles.lockBadge,
+          ]}
+        >
           {done ? (
             <CheckIcon size={14} strokeWidth={3.5} />
+          ) : skipped ? (
+            <Text style={styles.skippedBadgeText}>飛</Text>
           ) : (
             <LockIcon size={12} strokeWidth={3} />
           )}
@@ -284,7 +312,7 @@ function PathNode({
           style={[
             styles.abs,
             styles.label,
-            { color: done ? palette.inkSub : palette.inkMute },
+            { color: done ? palette.inkSub : skipped ? palette.orangeInk : palette.inkMute },
             { left: node.label.x, top: node.label.y, width: node.label.width },
           ]}
         >
@@ -443,6 +471,24 @@ const styles = StyleSheet.create({
   lockBadge: {
     backgroundColor: palette.inkFaint,
     borderColor: palette.cream,
+  },
+  // 飛び級で開いたレッスン
+  skippedStep: {
+    backgroundColor: palette.orangeDeep,
+  },
+  skippedFace: {
+    backgroundColor: palette.orangeTint,
+    borderColor: palette.orange,
+  },
+  skippedBadge: {
+    backgroundColor: palette.orange,
+    borderColor: palette.white,
+  },
+  skippedBadgeText: {
+    fontSize: 11,
+    fontWeight: '900',
+    color: palette.white,
+    lineHeight: 14,
   },
   label: {
     fontSize: 12,

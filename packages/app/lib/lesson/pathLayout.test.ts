@@ -239,3 +239,38 @@ describe('computeLessonStatuses', () => {
     })
   })
 })
+
+describe('computeLessonStatuses（飛び級）', () => {
+  const course = (completedLessonIds: string[], skippedLessonIds?: string[]): CourseDetailData => ({
+    id: 'c',
+    title: 'コース',
+    description: '',
+    completedLessonIds,
+    ...(skippedLessonIds && { skippedLessonIds }),
+    sections: [
+      {
+        id: 's1',
+        title: 'セクション1',
+        lessons: [
+          { id: 'l1', title: '歩', problemCount: 1 },
+          { id: 'l2', title: '香', problemCount: 1 },
+          { id: 'l3', title: '金', problemCount: 1 },
+        ],
+      },
+    ],
+  })
+
+  it('飛び級で開いたレッスンは skipped（終えたレッスンは done のまま）', () => {
+    const statuses = computeLessonStatuses(course(['l1'], ['l2', 'l3']))
+    expect(Object.fromEntries(statuses)).toEqual({ l1: 'done', l2: 'skipped', l3: 'skipped' })
+  })
+
+  it('飛び級で開いたレッスンのつぎは current', () => {
+    const statuses = computeLessonStatuses(course([], ['l1']))
+    expect(Object.fromEntries(statuses)).toEqual({ l1: 'skipped', l2: 'current', l3: 'locked' })
+  })
+
+  it('skippedLessonIds がない（古いサーバー）ときは今までどおり', () => {
+    expect([...computeLessonStatuses(course([])).values()]).toEqual(['current', 'locked', 'locked'])
+  })
+})

@@ -28,6 +28,8 @@
  *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
+ *   <out>/skip-test.json … 飛び級テストの問題（第1〜3章。1章36問）。管理画面の「飛び級」から取り込む skipTestExport
+ *   <out>/skip-test.md
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -47,7 +49,8 @@ import { sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { winningCourse } from './patterns/winning'
 import { renderCourseReport, renderMixedCourseReport, renderReport } from './report'
 import { createRng } from './rng'
-import { validateExport } from './validate'
+import { buildSkipTestPools, renderSkipTestReport, toSkipTestExport } from './skipTest'
+import { validateExport, validateSkipTestExport } from './validate'
 
 const { values } = parseArgs({
   // `pnpm generate:lesson -- --seed 1` の `--` を読み飛ばす
@@ -78,6 +81,15 @@ const jobanSakusen = generateCourse(jobanSakusenCourse, createRng(seed), EXPORTE
 const chuban = generateCourse(chubanCourse, createRng(seed), EXPORTED_AT)
 const shuban = generateCourse(shubanCourse, createRng(seed), EXPORTED_AT)
 
+// 飛び級テスト: 章のコースと同じシードで作ったレッスンの局面を避ける
+const courseBySpec = new Map([
+  [komaRulesCourse, komaRules],
+  [outeTsumiCourse, outeTsumi],
+  [sonWoShinaiCourse, sonWoShinai],
+])
+const skipPools = buildSkipTestPools(seed, (spec) => courseBySpec.get(spec.course))
+const skipExport = toSkipTestExport(skipPools, EXPORTED_AT)
+
 const errors = [
   ...validateExport(data),
   ...validateExport(advanced.data),
@@ -90,6 +102,7 @@ const errors = [
   ...validateExport(jobanSakusen.data, jobanSakusenCourse),
   ...validateExport(chuban.data, chubanCourse),
   ...validateExport(shuban.data, shubanCourse),
+  ...validateSkipTestExport(skipExport),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')
@@ -164,6 +177,9 @@ writeFileSync(
   join(outDir, 'shuban-course.md'),
   renderMixedCourseReport(shubanCourse, shuban.lessons, seed),
 )
+
+writeFileSync(join(outDir, 'skip-test.json'), `${JSON.stringify(skipExport, null, 2)}\n`)
+writeFileSync(join(outDir, 'skip-test.md'), renderSkipTestReport(skipPools, seed))
 
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {

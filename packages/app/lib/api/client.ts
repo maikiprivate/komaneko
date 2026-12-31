@@ -30,6 +30,13 @@ export type ApiErrorCode =
   | 'FEEDBACK_NOT_FOUND'
   | 'FEEDBACK_RATE_LIMITED'
   | 'FEEDBACK_EDIT_EXPIRED'
+  | 'SKIP_TEST_NOT_AVAILABLE'
+  | 'SKIP_TEST_ALREADY_TAKEN'
+  | 'SKIP_TEST_ALREADY_UNLOCKED'
+  | 'SKIP_TEST_ATTEMPT_NOT_FOUND'
+  | 'SKIP_TEST_ATTEMPT_FINISHED'
+  | 'SKIP_TEST_ATTEMPT_EXPIRED'
+  | 'SKIP_TEST_ANSWER_OUT_OF_ORDER'
   | 'RATE_LIMITED'
   | 'INTERNAL_ERROR'
   | 'DATABASE_ERROR'
@@ -231,6 +238,13 @@ export function getErrorMessage(code: ApiErrorCode): string {
     FEEDBACK_NOT_FOUND: 'ご意見が見つかりません',
     FEEDBACK_RATE_LIMITED: 'しばらくしてからもう一度送ってください',
     FEEDBACK_EDIT_EXPIRED: 'このご意見はもう書き直せません',
+    SKIP_TEST_NOT_AVAILABLE: 'この章の飛び級テストはありません',
+    SKIP_TEST_ALREADY_TAKEN: '今日はもうこの章の飛び級テストを受けました',
+    SKIP_TEST_ALREADY_UNLOCKED: 'この章のレッスンはもう開いています',
+    SKIP_TEST_ATTEMPT_NOT_FOUND: '飛び級テストが見つかりません',
+    SKIP_TEST_ATTEMPT_FINISHED: 'この飛び級テストはもう終わっています',
+    SKIP_TEST_ATTEMPT_EXPIRED: '時間が過ぎたので、この飛び級テストは終わりました',
+    SKIP_TEST_ANSWER_OUT_OF_ORDER: '答える問題の順番がちがいます',
     RATE_LIMITED: 'リクエストが多すぎます。しばらくしてからもう一度お試しください',
     INTERNAL_ERROR: 'サーバーエラーが発生しました',
     DATABASE_ERROR: 'サーバーエラーが発生しました',

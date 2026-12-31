@@ -24,6 +24,7 @@ describe('LessonService', () => {
     title: '駒の動かし方',
     description: '基本的な駒の動き',
     status: 'published',
+    skipTestEnabled: false,
     createdAt: mockDate,
     updatedAt: mockDate,
     sections: [
@@ -103,6 +104,7 @@ describe('LessonService', () => {
         title: '駒の動かし方',
         description: '基本的な駒の動き',
         status: 'published',
+        skipTestEnabled: false,
         createdAt: mockDate,
         updatedAt: mockDate,
       },
@@ -116,6 +118,7 @@ describe('LessonService', () => {
       findPublishedCourseById: vi.fn(),
       findLessonById: vi.fn(),
       findCompletedLessonIds: vi.fn(),
+      findSkipUnlockedCourseIds: vi.fn(),
     }
     service = new LessonService(mockRepository)
   })
@@ -241,6 +244,27 @@ describe('LessonService', () => {
       await expect(service.lessonUsesHearts('x')).rejects.toMatchObject({
         code: 'LESSON_NOT_FOUND',
       })
+    })
+  })
+
+  describe('飛び級', () => {
+    it('getSkipUnlockedCourseIds: 飛び級で開いた章の ID を返す', async () => {
+      vi.mocked(mockRepository.findSkipUnlockedCourseIds).mockResolvedValue(['course-1'])
+      await expect(service.getSkipUnlockedCourseIds('user-1')).resolves.toEqual(['course-1'])
+      expect(mockRepository.findSkipUnlockedCourseIds).toHaveBeenCalledWith('user-1')
+    })
+
+    it('getSkippedLessonIds: 開いた章なら、完了していないレッスンを返す（完了は含めない）', () => {
+      const course = createMockCourse()
+      const lessonIds = course.sections.flatMap((s) => s.lessons.map((l) => l.id))
+      expect(service.getSkippedLessonIds(course, [], ['course-1'])).toEqual(lessonIds)
+      expect(service.getSkippedLessonIds(course, [lessonIds[0] as string], ['course-1'])).toEqual(
+        lessonIds.slice(1),
+      )
+    })
+
+    it('getSkippedLessonIds: 開いていない章なら空', () => {
+      expect(service.getSkippedLessonIds(createMockCourse(), [], ['course-9'])).toEqual([])
     })
   })
 })

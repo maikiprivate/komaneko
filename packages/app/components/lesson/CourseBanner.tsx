@@ -2,6 +2,8 @@
  * 駒塾のヘッダー下のコースのボタンと、コースを切り替えるシート
  *
  * コースが2つ以上あるときだけ ⌄ を出して押せるようにする。
+ * 飛び級テストに合格した章は、進み具合のバーの代わりに「飛び級で合格」と出し、レッスンの数を「クリア」で数える
+ * （飛び級ではレッスンは完了の扱いにしないので、バーが 0 のままだと何も進んでいないように見えるため）。
  */
 
 import { useState } from 'react'
@@ -13,6 +15,7 @@ import { ProgressBar, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { borderWidth, radius, spacing } from '@/constants/Theme'
 import type { CourseData } from '@/lib/api/lesson'
+import { chapterProgressText } from '@/lib/lesson/chapterDone'
 
 const { palette } = Colors
 
@@ -25,7 +28,7 @@ interface CourseBannerProps {
 export function CourseBanner({ course, courses, onSelect }: CourseBannerProps) {
   const [pickerVisible, setPickerVisible] = useState(false)
   const canSwitch = courses.length > 1
-  const { completedLessons, totalLessons, progressPercent } = course.progress
+  const { completedLessons, totalLessons } = course.progress
 
   return (
     <>
@@ -33,7 +36,7 @@ export function CourseBanner({ course, courses, onSelect }: CourseBannerProps) {
         onPress={canSwitch ? () => setPickerVisible(true) : undefined}
         disabled={!canSwitch}
         accessibilityRole={canSwitch ? 'button' : undefined}
-        accessibilityLabel={`${course.title} ${completedLessons} / ${totalLessons} レッスン${canSwitch ? '、コースを切り替える' : ''}`}
+        accessibilityLabel={`${course.title}${course.skipUnlocked ? ' 飛び級で合格' : ''} ${chapterProgressText(course)}${canSwitch ? '、コースを切り替える' : ''}`}
         style={({ pressed }) => [styles.banner, pressed && styles.pressed]}
       >
         <CourseIcon />
@@ -41,11 +44,7 @@ export function CourseBanner({ course, courses, onSelect }: CourseBannerProps) {
           <Text style={styles.title} numberOfLines={1}>
             {course.title}
           </Text>
-          <ProgressRow
-            completed={completedLessons}
-            total={totalLessons}
-            percent={progressPercent}
-          />
+          <ProgressRow course={course} />
         </View>
         {canSwitch && <ChevronIcon direction="down" size={18} color={palette.inkMute} />}
       </Pressable>
@@ -71,20 +70,26 @@ function CourseIcon() {
   )
 }
 
-function ProgressRow({
-  completed,
-  total,
-  percent,
-}: {
-  completed: number
-  total: number
-  percent: number
-}) {
+/** 進み具合（飛び級で合格した章は、バーの代わりに「飛び級で合格」） */
+function ProgressRow({ course }: { course: CourseData }) {
   return (
     <View style={styles.progressRow}>
-      <ProgressBar progress={percent / 100} height={8} style={styles.progressBar} />
-      <Text style={styles.progressText}>
-        {completed} / {total} レッスン
+      {course.skipUnlocked ? (
+        <View style={styles.skipBadge}>
+          <View style={styles.skipMark}>
+            <Text style={styles.skipMarkText}>飛</Text>
+          </View>
+          <Text style={styles.skipBadgeText}>飛び級で合格</Text>
+        </View>
+      ) : (
+        <ProgressBar
+          progress={course.progress.progressPercent / 100}
+          height={8}
+          style={styles.progressBar}
+        />
+      )}
+      <Text style={[styles.progressText, course.skipUnlocked && styles.progressTextSkip]}>
+        {chapterProgressText(course)}
       </Text>
     </View>
   )
@@ -126,11 +131,7 @@ function CoursePicker({ visible, courses, selectedId, onClose, onSelect }: Cours
                     {c.title}
                   </Text>
                   {c.sections.length > 0 ? (
-                    <ProgressRow
-                      completed={c.progress.completedLessons}
-                      total={c.progress.totalLessons}
-                      percent={c.progress.progressPercent}
-                    />
+                    <ProgressRow course={c} />
                   ) : (
                     <Text style={styles.progressText}>準備中</Text>
                   )}
@@ -195,6 +196,27 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: palette.inkSub,
   },
+  skipBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 2,
+    paddingLeft: 2,
+    paddingRight: 8,
+    borderRadius: radius.pill,
+    backgroundColor: palette.orangeTint,
+  },
+  skipMark: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: palette.orange,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  skipMarkText: { fontSize: 9, fontWeight: '900', color: palette.white, lineHeight: 12 },
+  skipBadgeText: { fontSize: 12, fontWeight: '900', color: palette.orangeText },
+  progressTextSkip: { flex: 1, textAlign: 'right' },
   scrim: {
     ...StyleSheet.absoluteFill,
     backgroundColor: palette.scrim,

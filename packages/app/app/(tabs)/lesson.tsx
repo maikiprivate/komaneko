@@ -7,11 +7,23 @@
  */
 
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react'
+import {
+  ActivityIndicator,
+  Animated,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from 'react-native'
 
 import { CourseBanner } from '@/components/lesson/CourseBanner'
 import { JukuPath } from '@/components/lesson/JukuPath'
+import { NextChapterFooter } from '@/components/lesson/NextChapterFooter'
+import { SkipTestBar, SkipTestEntry, SkipTestGuide } from '@/components/lesson/SkipTestEntry'
+import { SkipTestSheet } from '@/components/lesson/SkipTestSheet'
 import { PrimaryButton, ScreenHeader, StatusBadge, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
 import { spacing } from '@/constants/Theme'
@@ -22,10 +34,15 @@ import {
   getCourse,
   getCourses,
 } from '@/lib/api/lesson'
+import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
 import { useHearts } from '@/lib/hearts/useHearts'
+import { chapterDoneState, nextChapter } from '@/lib/lesson/chapterDone'
 import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
 import { readSelectedCourseId, storeSelectedCourseId } from '@/lib/lesson/selectedCourse'
+import { dismissSkipGuide, readExperience, readSkipGuideDismissed } from '@/lib/skipTest/experience'
+import { showsSkipShortcut, skipEntryState } from '@/lib/skipTest/skipTest'
 import { useWeeklyStreak } from '@/lib/streak/useWeeklyStreak'
+import { suggestsSkipTest } from '@komaneko/shared'
 
 export default function JukuScreen() {
   const { colors } = useTheme()
@@ -41,6 +58,17 @@ export default function JukuScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(params.courseId ?? null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  /** 飛び級テストの対象の章と自分の状態（古いサーバーや通信できないときは null。入口を出さない） */
+  const [skip, setSkip] = useState<SkipTestCourses | null>(null)
+  /** 経験者への飛び級の案内を出すか */
+  const [showSkipGuide, setShowSkipGuide] = useState(false)
+  /** 飛び級の案内のシート（null: 閉じている。lessonTitle は押した鍵つきのレッスン） */
+  const [skipSheet, setSkipSheet] = useState<{ lessonTitle: string | null } | null>(null)
+  /** 入口のカードの下のはし（スクロールの中の y）。ここより下までスクロールしたら上に帯を出す */
+  const entryBottomRef = useRef<number | null>(null)
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
+  const [showSkipBar, setShowSkipBar] = useState(false)
+  const barOpacity = useRef(new Animated.Value(0)).current
   const requestRef = useRef(0)
   const selectedIdRef = useRef(selectedId)
   selectedIdRef.current = selectedId
@@ -50,9 +78,22 @@ export default function JukuScreen() {
     if (showSpinner) setIsLoading(true)
     setError(null)
     try {
-      const [list, storedId] = await Promise.all([getCourses(), readSelectedCourseId()])
+      const [list, storedId, skipData, experience, guideDismissed] = await Promise.all([
+        getCourses(),
+        readSelectedCourseId(),
+        getSkipTestCourses().catch(() => null),
+        readExperience(),
+        readSkipGuideDismissed(),
+      ])
       if (request !== requestRef.current) return
       setCourses(list)
+      setSkip(skipData)
+      setShowSkipGuide(
+        suggestsSkipTest(experience) &&
+          !guideDismissed &&
+          !!skipData &&
+          !skipData.courses.some((c) => c.unlocked),
+      )
       const target =
         list.find((c) => c.id === (preferredId ?? storedId)) ??
         pickCourseToContinue(list) ??
@@ -114,6 +155,54 @@ export default function JukuScreen() {
   )
 
   const courseSummary = course ? courses.find((c) => c.id === course.id) : undefined
+  const skipCourse = course ? skip?.courses.find((c) => c.courseId === course.id) : undefined
+  // 章が終わったら（飛び級で合格・ぜんぶクリア）、下に「次の章へ」を出す
+  const chapterDone = courseSummary ? chapterDoneState(courseSummary) : null
+  const next = chapterDone && course ? nextChapter(courses, course.id) : null
+  const handleNextChapter = useCallback(() => {
+    if (!next) return
+    scrollRef.current?.scrollTo({ y: 0, animated: false })
+    handleSelectCourse(next.id)
+  }, [next, handleSelectCourse])
+
+  const openSkipTest = useCallback(
+    (courseId: string) => router.push(`/skip-test/${courseId}`),
+    [router],
+  )
+  const skipState =
+    skip && skipCourse ? skipEntryState(skipCourse, hearts?.current ?? null, skip.rules) : null
+  const skipShortcut = skipState !== null && showsSkipShortcut(skipState)
+
+  // 鍵つきのレッスン: 飛び級テストの対象の章なら案内を出す（ほかの章では今までどおり押せない）
+  const handleLockedPress = useCallback(
+    (lesson: LessonSummary) => setSkipSheet({ lessonTitle: lesson.title }),
+    [],
+  )
+
+  const handleScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const bottom = entryBottomRef.current
+    const next = bottom !== null && e.nativeEvent.contentOffset.y > bottom
+    setShowSkipBar((prev) => (prev === next ? prev : next))
+  }, [])
+
+  useEffect(() => {
+    Animated.timing(barOpacity, {
+      toValue: showSkipBar ? 1 : 0,
+      duration: 160,
+      useNativeDriver: true,
+    }).start()
+  }, [showSkipBar, barOpacity])
+
+  // 章を切り替えたら帯は消す（入口の位置は、入口の onLayout が測り直す）
+  const courseId = course?.id
+  useEffect(() => {
+    if (courseId) setShowSkipBar(false)
+  }, [courseId])
+
+  const handleDismissGuide = useCallback(() => {
+    dismissSkipGuide()
+    setShowSkipGuide(false)
+  }, [])
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
@@ -143,20 +232,84 @@ export default function JukuScreen() {
           コースがありません
         </Text>
       ) : (
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-        >
-          <CourseBanner course={courseSummary} courses={courses} onSelect={handleSelectCourse} />
-          <View style={styles.path}>
-            {course.sections.length === 0 ? (
-              <Text style={[styles.messageText, { color: colors.text.secondary }]}>準備中</Text>
-            ) : (
-              <JukuPath course={course} width={width} onLessonPress={handleLessonPress} />
+        <View style={styles.scroll}>
+          <ScrollView
+            ref={scrollRef}
+            style={styles.scroll}
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+            onScroll={skipShortcut ? handleScroll : undefined}
+            scrollEventThrottle={32}
+          >
+            {showSkipGuide && skip && (
+              <SkipTestGuide
+                courses={skip.courses}
+                onSelect={openSkipTest}
+                onDismiss={handleDismissGuide}
+              />
             )}
-          </View>
-        </ScrollView>
+            <CourseBanner course={courseSummary} courses={courses} onSelect={handleSelectCourse} />
+            {skip && skipCourse && (
+              <View
+                onLayout={(e) => {
+                  entryBottomRef.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height
+                }}
+              >
+                <SkipTestEntry
+                  course={skipCourse}
+                  rules={skip.rules}
+                  hearts={hearts?.current ?? null}
+                  onPress={() => openSkipTest(skipCourse.courseId)}
+                />
+              </View>
+            )}
+            <View style={styles.path}>
+              {course.sections.length === 0 ? (
+                <Text style={[styles.messageText, { color: colors.text.secondary }]}>準備中</Text>
+              ) : (
+                <JukuPath
+                  course={course}
+                  width={width}
+                  onLessonPress={handleLessonPress}
+                  onLockedPress={skipShortcut ? handleLockedPress : undefined}
+                />
+              )}
+            </View>
+          </ScrollView>
+          {skipShortcut && skipState && (
+            <Animated.View
+              pointerEvents={showSkipBar ? 'box-none' : 'none'}
+              style={[styles.skipBar, { opacity: barOpacity }]}
+            >
+              <SkipTestBar
+                courseTitle={course.title}
+                state={skipState}
+                onPress={() => setSkipSheet({ lessonTitle: null })}
+              />
+            </Animated.View>
+          )}
+          {chapterDone && next && (
+            <NextChapterFooter
+              done={chapterDone}
+              nextTitle={next.title}
+              onPress={handleNextChapter}
+            />
+          )}
+        </View>
+      )}
+      {skip && skipCourse && skipShortcut && (
+        <SkipTestSheet
+          visible={skipSheet !== null}
+          course={skipCourse}
+          rules={skip.rules}
+          hearts={hearts?.current ?? null}
+          lessonTitle={skipSheet?.lessonTitle ?? null}
+          onClose={() => setSkipSheet(null)}
+          onStart={() => {
+            setSkipSheet(null)
+            router.push(`/skip-test/${skipCourse.courseId}?start=1`)
+          }}
+        />
       )}
     </View>
   )
@@ -172,6 +325,12 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: 4,
     paddingBottom: spacing.xxl,
+  },
+  skipBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
   },
   path: {
     marginTop: 14,

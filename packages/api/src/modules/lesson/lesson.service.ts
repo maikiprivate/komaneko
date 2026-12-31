@@ -103,6 +103,30 @@ export class LessonService {
   }
 
   /**
+   * 飛び級テストに合格して開いた章（コース）の ID
+   */
+  async getSkipUnlockedCourseIds(userId: string): Promise<string[]> {
+    return this.repository.findSkipUnlockedCourseIds(userId)
+  }
+
+  /**
+   * 飛び級で開いているレッスン（開いた章のレッスンのうち、まだ完了していないもの）
+   *
+   * 完了の扱いにはしない（あとからやり直すときは、ふつうにハートを使う）
+   */
+  getSkippedLessonIds(
+    course: CourseWithNested,
+    completedLessonIds: readonly string[],
+    unlockedCourseIds: readonly string[],
+  ): string[] {
+    if (!unlockedCourseIds.includes(course.id)) return []
+    const completed = new Set(completedLessonIds)
+    return course.sections
+      .flatMap((s) => s.lessons.map((l) => l.id))
+      .filter((id) => !completed.has(id))
+  }
+
+  /**
    * ユーザーの完了済みレッスンID一覧を取得
    */
   async getCompletedLessonIds(userId: string): Promise<string[]> {

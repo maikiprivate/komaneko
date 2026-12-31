@@ -93,6 +93,15 @@ describe('pickCourseToContinue', () => {
     expect(pickCourseToContinue([])).toBeNull()
   })
 
+  it('飛び級で開いたコースは後回し（ほかに終わっていないコースがあれば）', () => {
+    const skipped = course({ id: 'skipped', skipUnlocked: true })
+    const next = course({ id: 'next' })
+    expect(pickCourseToContinue([skipped, next])?.id).toBe('next')
+    expect(pickCourseToContinue([skipped])?.id).toBe('skipped')
+    // 駒塾で選んだなら、飛び級で開いたコースでもそれ
+    expect(pickCourseToContinue([skipped, next], 'skipped')?.id).toBe('skipped')
+  })
+
   it('駒塾で選んだコースが終わっていなければ、そのコースを選ぶ', () => {
     const first = course({ id: 'first' })
     const chosen = course({ id: 'chosen' })

@@ -66,9 +66,10 @@ export async function lessonRouter(app: FastifyInstance) {
   app.get('/courses', async (request, reply) => {
     const userId = getAuthenticatedUserId(request)
 
-    const [courses, progress] = await Promise.all([
+    const [courses, progress, skipUnlocked] = await Promise.all([
       lessonService.getAllCourses(),
       lessonService.getCoursesProgress(userId),
+      lessonService.getSkipUnlockedCourseIds(userId),
     ])
 
     // 進捗をマップ化
@@ -86,6 +87,8 @@ export async function lessonRouter(app: FastifyInstance) {
             totalLessons: courseProgress?.totalLessons ?? 0,
             progressPercent: courseProgress?.progressPercent ?? 0,
           },
+          // 飛び級テストに合格して開いた章か（古いアプリは読まない）
+          skipUnlocked: skipUnlocked.includes(course.id),
           sections: course.sections.map((section) => ({
             id: section.id,
             title: section.title,
@@ -103,9 +106,10 @@ export async function lessonRouter(app: FastifyInstance) {
   app.get<{ Params: { courseId: string } }>('/courses/:courseId', async (request, reply) => {
     const userId = getAuthenticatedUserId(request)
 
-    const [course, completedLessonIds] = await Promise.all([
+    const [course, completedLessonIds, skipUnlocked] = await Promise.all([
       lessonService.getCourseById(request.params.courseId),
       lessonService.getCompletedLessonIds(userId),
+      lessonService.getSkipUnlockedCourseIds(userId),
     ])
 
     return reply.send({
@@ -114,6 +118,13 @@ export async function lessonRouter(app: FastifyInstance) {
         title: course.title,
         description: course.description,
         completedLessonIds,
+        // 飛び級で開いているレッスン（完了の扱いにはしない。古いアプリは読まない）
+        skipUnlocked: skipUnlocked.includes(course.id),
+        skippedLessonIds: lessonService.getSkippedLessonIds(
+          course,
+          completedLessonIds,
+          skipUnlocked,
+        ),
         sections: course.sections.map((section) => ({
           id: section.id,
           title: section.title,

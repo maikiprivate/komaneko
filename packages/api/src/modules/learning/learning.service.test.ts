@@ -20,6 +20,7 @@ const mockLearningRecordRepository: LearningRecordRepository = {
   createWithTsumeshogi: vi.fn(),
   createWithLesson: vi.fn(),
   createWithDailyProblem: vi.fn(),
+  createWithSkipTest: vi.fn(),
   findCompletedDates: vi.fn(),
   findLastCompletedDate: vi.fn(),
   findAllCompletedDates: vi.fn(),
@@ -591,6 +592,40 @@ describe('LearningService', () => {
 
         expect(result.streak.updated).toBe(false) // 同日2回目
         expect(result.streak.currentCount).toBe(1)
+      } finally {
+        restoreDate()
+      }
+    })
+  })
+
+  describe('recordCompletion (skip_test)', () => {
+    it('飛び級テストの合格: ハートを使わず、今日の日付で記録し、渡したトランザクションの中で動く', async () => {
+      const restoreDate = mockDate('2025-01-15T10:00:00+09:00')
+      try {
+        vi.mocked(mockLearningRecordRepository.findCompletedDates).mockResolvedValue(['2025-01-14'])
+        vi.mocked(mockLearningRecordRepository.findAllCompletedDates).mockResolvedValue([
+          '2025-01-14',
+          '2025-01-15',
+        ])
+        const tx = { outer: true } as never
+        const { prisma } = await import('../../db/client.js')
+        vi.mocked(prisma.$transaction).mockClear()
+
+        const result = await service.recordCompletion(
+          'user-1',
+          { consumeHeart: false, contentType: 'skip_test', contentId: 'att-1', isCorrect: true },
+          tx,
+        )
+
+        expect(prisma.$transaction).not.toHaveBeenCalled()
+        expect(mockLearningRecordRepository.createWithSkipTest).toHaveBeenCalledWith(
+          'user-1',
+          { attemptId: 'att-1', completedDate: '2025-01-15' },
+          tx,
+        )
+        expect(mockHeartsService.consumeHearts).not.toHaveBeenCalled()
+        expect(result.streak.updated).toBe(true)
+        expect(result.streak.currentCount).toBe(2)
       } finally {
         restoreDate()
       }

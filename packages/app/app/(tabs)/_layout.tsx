@@ -1,8 +1,10 @@
 import { Redirect, Tabs } from 'expo-router'
+import { useEffect, useState } from 'react'
 
 import { TabBar } from '@/components/ui/TabBar'
 import { useTheme } from '@/components/useTheme'
 import { useAuth } from '@/lib/auth/AuthContext'
+import { isExperienceQuestionPending } from '@/lib/skipTest/experience'
 
 /**
  * タブ（ホーム・駒塾・詰将棋）
@@ -14,6 +16,19 @@ export default function TabLayout() {
   const { palette } = useTheme()
   const { isAuthenticated, isLoading } = useAuth()
 
+  // 新規登録のあと、まだ答えていなければ「将棋はどのくらい知ってる？」を出す（読み終わるまで null）
+  const [experiencePending, setExperiencePending] = useState<boolean | null>(null)
+  useEffect(() => {
+    if (isLoading || !isAuthenticated) return
+    let cancelled = false
+    isExperienceQuestionPending().then((pending) => {
+      if (!cancelled) setExperiencePending(pending)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [isAuthenticated, isLoading])
+
   // 認証状態の読み込み中は何も表示しない
   if (isLoading) {
     return null
@@ -22,6 +37,13 @@ export default function TabLayout() {
   // 未認証の場合はウェルカム画面へリダイレクト
   if (!isAuthenticated) {
     return <Redirect href="/(auth)" />
+  }
+
+  if (experiencePending === null) {
+    return null
+  }
+  if (experiencePending) {
+    return <Redirect href="/onboarding/experience" />
   }
 
   return (
