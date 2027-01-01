@@ -547,7 +547,7 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     expect([...used].sort()).toEqual(['character', 'points'])
   })
 
-  it('座学の盤の図: sfen はアプリで読めて、強調・矢印は範囲の中で、矢印は駒のいるマスから動ける先へ引く', () => {
+  it('座学の盤の図: sfen はアプリで読めて、玉のほかの駒と強調・矢印は範囲の中で、矢印は駒のいるマスから動ける先へ引く', () => {
     for (const l of generated(42).lessons) {
       for (const step of l.lecture) {
         const d = step.content.diagram
@@ -557,6 +557,19 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
         expect(state.turn, label).toBe('sente')
         for (const h of d.highlights ?? []) {
           expect(isSquareInRange(h.square, d.range), `${label} ${h.square}`).toBe(true)
+        }
+        // 玉のほかの駒（王手している飛車など）は、どれも範囲の中に見える
+        if (d.range) {
+          const r = d.range
+          state.board.forEach((row, i) =>
+            row.forEach((p, j) => {
+              if (!p || p.type === 'ou') return
+              const [file, rank] = [9 - j, i + 1]
+              const inside =
+                file >= r.fileMin && file <= r.fileMax && rank >= r.rankMin && rank <= r.rankMax
+              expect(inside, `${label}: ${file}${rank}の駒が図の外`).toBe(true)
+            }),
+          )
         }
         const squares = (d.highlights ?? []).map((h) => h.square)
         expect(new Set(squares).size, `${label}: 同じマスを2回光らせている`).toBe(squares.length)

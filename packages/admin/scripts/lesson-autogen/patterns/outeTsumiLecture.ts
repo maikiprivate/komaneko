@@ -1175,7 +1175,7 @@ export const iroiroOute: FactStep[] = [
     ],
   ),
   kindsQuiz(
-    [me('ou', '5i'), opp('kei', '4g'), opp('hi', '5c'), me('gin', '3h'), opp('ou', '1a')],
+    [me('ou', '5i'), opp('kei', '4g'), opp('hi', '5e'), me('gin', '3h'), opp('ou', '1a')],
     0,
     '桂と飛車の2つで王手されている両王手にゃ。銀で桂を取っても飛車の王手が残るし、合駒しても桂の王手が残るにゃ。玉が逃げるしかないにゃ。',
     { kin: 1 },
@@ -1183,7 +1183,7 @@ export const iroiroOute: FactStep[] = [
   kindsQuiz(
     [
       me('ou', '5i'),
-      opp('hi', '5c'),
+      opp('hi', '5e'),
       me('kin', '4h'),
       me('gin', '4i'),
       me('kin', '6i'),

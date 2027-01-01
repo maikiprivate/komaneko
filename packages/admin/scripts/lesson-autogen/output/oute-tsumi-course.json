@@ -269,7 +269,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 3,
                         "rankMax": 9
                       },
                       "highlights": [
@@ -327,7 +327,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 3,
                         "rankMax": 9
                       },
                       "highlights": [
@@ -460,7 +460,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 3,
                         "rankMax": 9
                       },
                       "highlights": [
@@ -876,7 +876,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 3,
                         "rankMax": 9
                       },
                       "highlights": [
@@ -1272,7 +1272,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 2,
                         "rankMax": 9
                       }
                     }
@@ -1300,7 +1300,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 3,
                         "rankMax": 9
                       }
                     }
@@ -1385,7 +1385,7 @@
                 },
                 {
                   "order": 2,
-                  "sfen": "8k/9/4r4/9/9/9/5n3/6S2/4K4 b G 1",
+                  "sfen": "8k/9/9/9/4r4/9/5n3/6S2/4K4 b G 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -1401,7 +1401,7 @@
                     "answerIndex": 2,
                     "explanation": "桂と飛車の2つで王手されている両王手にゃ。銀で桂を取っても飛車の王手が残るし、合駒しても桂の王手が残るにゃ。玉が逃げるしかないにゃ。",
                     "diagram": {
-                      "sfen": "8k/9/4r4/9/9/9/5n3/6S2/4K4 b G 1",
+                      "sfen": "8k/9/9/9/4r4/9/5n3/6S2/4K4 b G 1",
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
@@ -1413,7 +1413,7 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "8k/9/4r4/9/9/9/9/3P1G3/3GKS3 b - 1",
+                  "sfen": "8k/9/9/9/4r4/9/9/3P1G3/3GKS3 b - 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -1429,7 +1429,7 @@
                     "answerIndex": 0,
                     "explanation": "持ち駒はないけど、４八の金を５八へ動かせば、飛車の王手を防げるにゃ。これも合駒（移動合）にゃ。玉の逃げる所はないし、飛車を取れる駒もないにゃ。",
                     "diagram": {
-                      "sfen": "8k/9/4r4/9/9/9/9/3P1G3/3GKS3 b - 1",
+                      "sfen": "8k/9/9/9/4r4/9/9/3P1G3/3GKS3 b - 1",
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
@@ -2712,7 +2712,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 2,
                         "rankMax": 9
                       }
                     }
@@ -2757,7 +2757,7 @@
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,
-                        "rankMin": 5,
+                        "rankMin": 3,
                         "rankMax": 9
                       }
                     }
@@ -2785,7 +2785,7 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "8k/9/4r4/9/9/9/5n3/6S2/4K4 b G 1",
+                  "sfen": "8k/9/9/9/4r4/9/5n3/6S2/4K4 b G 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
@@ -2801,7 +2801,7 @@
                     "answerIndex": 2,
                     "explanation": "桂と飛車の2つで王手されている両王手にゃ。銀で桂を取っても飛車の王手が残るし、合駒しても桂の王手が残るにゃ。玉が逃げるしかないにゃ。",
                     "diagram": {
-                      "sfen": "8k/9/4r4/9/9/9/5n3/6S2/4K4 b G 1",
+                      "sfen": "8k/9/9/9/4r4/9/5n3/6S2/4K4 b G 1",
                       "range": {
                         "fileMin": 1,
                         "fileMax": 9,

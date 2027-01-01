@@ -23,7 +23,7 @@
  *   「勝負の決まり方」はもう6レッスンあるので入れない（1ユニットは4〜6レッスン。lectureRules.ts）
  */
 
-import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
+import { type CourseSpec, type LessonStepSpec, type Pattern, isLectureStep } from '../generator'
 import { balanceAnswers } from '../lectureRules'
 import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
 import {
@@ -81,7 +81,42 @@ const easy = (p: Pattern) => level(withinSet(p), 1)
 const mid = (p: Pattern) => level(withinSet(p), 2)
 const hard = (p: Pattern) => level(withinSet(p), 3)
 
-const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
+/**
+ * 座学の図の範囲（段・筋）を、玉のほかの駒が全部見えるまで広げる。
+ * 遠くの玉（王手をかける問題の自分の玉・かわし方の問題の相手の玉）は見せなくてよいが、
+ * 王手している飛車などが範囲の外だと、盤の図に出ない
+ */
+function fitDiagram(step: LessonStepSpec): LessonStepSpec {
+  if (!isLectureStep(step)) return step
+  const diagram = step.content.diagram
+  if (!diagram?.range) return step
+  const r = { ...diagram.range }
+  diagram.sfen
+    .split(' ')[0]
+    .split('/')
+    .forEach((row, i) => {
+      let file = 9
+      for (const ch of row.replace(/\+/g, '')) {
+        if (/\d/.test(ch)) {
+          file -= Number(ch)
+          continue
+        }
+        if (ch.toLowerCase() !== 'k') {
+          r.fileMin = Math.min(r.fileMin, file)
+          r.fileMax = Math.max(r.fileMax, file)
+          r.rankMin = Math.min(r.rankMin, i + 1)
+          r.rankMax = Math.max(r.rankMax, i + 1)
+        }
+        file--
+      }
+    })
+  return {
+    ...step,
+    content: { ...step.content, diagram: { ...diagram, range: r } },
+  } as LessonStepSpec
+}
+
+const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps: steps.map(fitDiagram) })
 
 /** 応用練習の最初の要点スライド（新しいことは教えないので wrap） */
 const appliedIntro = (
