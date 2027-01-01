@@ -101,6 +101,8 @@ export interface Sampled {
 export interface Pattern {
   /** 型のID（レポート用） */
   id: string
+  /** 応用・実戦の難しさの確かめで、候補の手の数の下限（既定 difficulty.ts の MIN_CANDIDATES。両王手など手が少ない型だけ下げる） */
+  minCandidates?: number
   /** 型の説明（レポート用） */
   description: string
   /** ランダムに駒を置く */
@@ -381,7 +383,12 @@ function generateProblemWith(
       continue
     }
     if (isLeveled(pattern)) {
-      const hard = difficultyIssues(ctx, moveTree, pattern.instruction(ctx, params))
+      const hard = difficultyIssues(
+        ctx,
+        moveTree,
+        pattern.instruction(ctx, params),
+        pattern.minCandidates,
+      )
       if (hard.length > 0) {
         reject(`難しさの確かめに落ちた（${hard[0]}）`)
         continue

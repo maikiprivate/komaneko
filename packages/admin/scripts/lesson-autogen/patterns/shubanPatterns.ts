@@ -831,17 +831,46 @@ export function ukeOf(opts: UkeOpts = {}): Pattern {
     }),
     explanation: (ctx, _p, correct) => {
       const threat = threatMove(ctx.state)
-      const c = correct[0]
       const goteTurn = ctx.sfen.replace(' b ', ' w ')
       const threatText = threat ? kifuLine(goteTurn, [threat.sfen])[0] : ''
       const head = `相手は次に${threatText}で詰ませる形にゃ（詰めろ）。相手の玉は王手を続けても詰まないから、先に受けるにゃ。`
-      const kind = opts.kindText ? UKE_KIND_TEXT[ukeKindOf(ctx.state, c)] : ''
-      const answer = `${kifuLine(ctx.sfen, [c.sfen])[0]}と受けると、${threat ? ukeReason(ctx, c, threat) : '詰めろが消えるにゃ'}。${kind}`
-      // やねうら王の読み筋から、相手の次の手
+      // 正解が2つ以上なら、どの正解を指した人にも合うように全部の受けを書く（アプリは解説を1つしか持てない）
+      const labels = correct.map((c) => kifuLine(ctx.sfen, [c.sfen])[0])
+      const reasons = correct.map((c) =>
+        threat ? ukeReason(ctx, c, threat) : '詰めろが消えるにゃ',
+      )
+      const kingOnly =
+        threat &&
+        correct.every(
+          (c) =>
+            c.move.type === 'move' &&
+            ctx.state.board[c.move.from.row][c.move.from.col]?.type === 'ou',
+        )
+      const answer =
+        correct.length === 1
+          ? `${labels[0]}と受けると、${reasons[0]}。`
+          : kingOnly
+            ? `${labels.join('か')}と受けるにゃ。玉が${correct.map((c) => squareName(c.move.to)).join('か')}へ逃げるので、${squareName(threat.move.to)}に駒を打たれても詰まないにゃ。`
+            : `${labels.join('か')}と受けるにゃ。${correct.map((_, i) => `${labels[i]}なら、${reasons[i]}。`).join('')}`
+      // 受けの種類（早逃げ・取る・打つ）。正解がみな同じ種類のときだけ書く
+      const kinds = new Set(correct.map((c) => ukeKindOf(ctx.state, c)))
+      const kind = opts.kindText && kinds.size === 1 ? UKE_KIND_TEXT[[...kinds][0]] : ''
+      // やねうら王の読み筋から、相手の次の手（正解ごと）
       const read = ukeAnswers(ctx, opts.choicePath, opts.maxDefenses, opts.keepWithin).read
-      const pv = read?.answers.find((a) => a.move === c.sfen)?.pv ?? []
-      const next = pv.length >= 2 ? kifuLine(ctx.sfen, pv.slice(0, 2))[1] : ''
-      const after = next ? `相手が${next}と指してきても、自分の玉は詰まないにゃ。` : ''
+      const nexts = correct.map((c) => {
+        const pv = read?.answers.find((a) => a.move === c.sfen)?.pv ?? []
+        return pv.length >= 2 ? kifuLine(ctx.sfen, pv.slice(0, 2))[1] : ''
+      })
+      const after =
+        correct.length === 1
+          ? nexts[0]
+            ? `相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
+            : ''
+          : nexts.every((x) => x && x === nexts[0])
+            ? `どちらのあとに相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
+            : nexts.every(Boolean)
+              ? `${correct.map((_, i) => `${labels[i]}には${nexts[i]}`).join('、')}と指してきても、自分の玉は詰まないにゃ。`
+              : ''
       const trap = ctx.legal.find((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
       const trapThreat = trap ? threatAfter(ctx.state, trap) : null
       const trapText =
@@ -851,15 +880,7 @@ export function ukeOf(opts: UkeOpts = {}): Pattern {
               return `${t1}と詰めろをかけ返しても、${t2}で先に詰まされてしまうにゃ。`
             })()
           : ''
-      // 正解がいくつもあるとき（応用は受けの手を全部正解にする）は、ほかの受けも書く
-      const others =
-        correct.length > 1
-          ? `${correct
-              .slice(1)
-              .map((m) => kifuLine(ctx.sfen, [m.sfen])[0])
-              .join('・')}と受けても、詰めろが消えるにゃ。`
-          : ''
-      return `${head}${answer}${after}${others}${trapText}`
+      return `${head}${answer}${kind}${after}${trapText}`
     },
   })
   return opts.level ? { ...p, level: opts.level, difficulty: 3 } : p

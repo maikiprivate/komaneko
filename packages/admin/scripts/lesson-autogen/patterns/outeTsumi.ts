@@ -23,7 +23,7 @@
  *   「勝負の決まり方」はもう6レッスンあるので入れない（1ユニットは4〜6レッスン。lectureRules.ts）
  */
 
-import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
+import { type CourseSpec, type LessonStepSpec, type Pattern, isLectureStep } from '../generator'
 import { balanceAnswers } from '../lectureRules'
 import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
 import {
@@ -49,11 +49,25 @@ import {
   apEvadeEscape,
   apMateAtamaKin,
   apMateBoard,
+  apMateDiscovered,
   apMateGin,
+  apMateHaraKin,
+  apMateHi,
+  apMateKaku,
+  apMateKei,
   apMateKinSide,
+  apMateKyo,
+  apMateRyu,
+  apMateShiriKin,
   apMateTsukiFu,
   apMateUchifu,
+  apMateUma,
+  doubleCheckEvade,
   kifuDou,
+  mate3Intro,
+  midEvadeCapture,
+  midEvadeEscape,
+  moveAigomaEvade,
   realEvade,
   realMate,
 } from './outeTsumiApplied'
@@ -67,25 +81,56 @@ const easy = (p: Pattern) => level(withinSet(p), 1)
 const mid = (p: Pattern) => level(withinSet(p), 2)
 const hard = (p: Pattern) => level(withinSet(p), 3)
 
-const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
+/**
+ * 座学の図の範囲（段・筋）を、玉のほかの駒が全部見えるまで広げる。
+ * 遠くの玉（王手をかける問題の自分の玉・かわし方の問題の相手の玉）は見せなくてよいが、
+ * 王手している飛車などが範囲の外だと、盤の図に出ない
+ */
+function fitDiagram(step: LessonStepSpec): LessonStepSpec {
+  if (!isLectureStep(step)) return step
+  const diagram = step.content.diagram
+  if (!diagram?.range) return step
+  const r = { ...diagram.range }
+  diagram.sfen
+    .split(' ')[0]
+    .split('/')
+    .forEach((row, i) => {
+      let file = 9
+      for (const ch of row.replace(/\+/g, '')) {
+        if (/\d/.test(ch)) {
+          file -= Number(ch)
+          continue
+        }
+        if (ch.toLowerCase() !== 'k') {
+          r.fileMin = Math.min(r.fileMin, file)
+          r.fileMax = Math.max(r.fileMax, file)
+          r.rankMin = Math.min(r.rankMin, i + 1)
+          r.rankMax = Math.max(r.rankMax, i + 1)
+        }
+        file--
+      }
+    })
+  return {
+    ...step,
+    content: { ...step.content, diagram: { ...diagram, range: r } },
+  } as LessonStepSpec
+}
+
+const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps: steps.map(fitDiagram) })
 
 /** 応用練習の最初の要点スライド（新しいことは教えないので wrap） */
 const appliedIntro = (
   title: string,
   headline: string,
   items: { icon: 'bolt' | 'shield' | 'check' | 'clock' | 'star'; title: string; text: string }[],
+  text = 'ここからは少しむずかしい問題にゃ。まぎれの手に気をつけて、よく読むにゃ！',
 ): FactStep => ({
-  ...points(
-    title,
-    'ここからは少しむずかしい問題にゃ。まぎれの手に気をつけて、よく読むにゃ！',
-    headline,
-    items,
-  ),
+  ...points(title, text, headline, items),
   role: 'wrap',
 })
 
 /** ユニットの種類（sections と同じ順。L = 解説、P = 練習） */
-export const OUTE_TSUMI_UNITS: UnitKind[] = ['L', 'L', 'P', 'L', 'L', 'P']
+export const OUTE_TSUMI_UNITS: UnitKind[] = ['L', 'L', 'L', 'P', 'L', 'L', 'L', 'P']
 
 export const outeTsumiBaseCourse: CourseSpec = balanceAnswers({
   // 入門の第2章なので order 2（第1章「駒とルール」の次）。
@@ -122,11 +167,43 @@ export const outeTsumiBaseCourse: CourseSpec = balanceAnswers({
           mid(outeAigoma),
           apEvadeAigoma,
         ]),
+      ],
+    },
+    {
+      title: 'いろいろな王手とかわし方',
+      lessons: [
         lesson('かわし方のまとめ', [
           ...L.outeReview,
           mid(outeCapture),
           mid(outeAigoma),
           hard(outeEscapeOne),
+        ]),
+        lesson('両王手・開き王手・移動合', [
+          ...L.iroiroOute,
+          doubleCheckEvade,
+          doubleCheckEvade,
+          doubleCheckEvade,
+          apMateDiscovered,
+          apMateDiscovered,
+        ]),
+        lesson('練習（中くらい）: かわし方を選ぶ', [
+          appliedIntro(
+            'かわし方を選ぶ',
+            '取る・合駒・逃げるを全部くらべる',
+            [
+              { icon: 'star', title: '取れる？', text: '取ったあと、取り返されないか見る' },
+              { icon: 'shield', title: '合駒できる？', text: '盤の駒を動かす合駒もある' },
+              { icon: 'bolt', title: '逃げられる？', text: '逃げた先で駒を取られないか見る' },
+            ],
+            'まずは駒の少ない形で、かわし方を選ぶ練習にゃ。',
+          ),
+          midEvadeEscape,
+          moveAigomaEvade,
+          midEvadeCapture,
+          midEvadeEscape,
+          moveAigomaEvade,
+          midEvadeCapture,
+          midEvadeEscape,
         ]),
       ],
     },
@@ -234,6 +311,95 @@ export const outeTsumiBaseCourse: CourseSpec = balanceAnswers({
       ],
     },
     {
+      title: '練習: 1手詰め②と3手詰め',
+      lessons: [
+        lesson('練習: 腹金と尻金', [
+          appliedIntro(
+            '腹金と尻金',
+            '頭金が使えないときは、横かうしろから',
+            [
+              { icon: 'bolt', title: '腹金', text: '玉の真横に金を置く' },
+              { icon: 'star', title: '尻金', text: '玉のすぐうしろに金を置く' },
+              { icon: 'check', title: 'ささえを見る', text: '玉で取られない金か確かめる' },
+            ],
+            '腹金と尻金を、しっかり練習するにゃ。',
+          ),
+          apMateHaraKin,
+          apMateHaraKin,
+          apMateHaraKin,
+          apMateShiriKin,
+          apMateShiriKin,
+          apMateShiriKin,
+          realMate,
+          realMate,
+        ]),
+        lesson('練習: 飛・角・桂で詰ます', [
+          appliedIntro(
+            '飛・角・桂で詰ます',
+            '遠くから利く駒、跳ぶ駒でも詰ませられる',
+            [
+              { icon: 'bolt', title: '飛車', text: 'たて・横に遠くまで利く' },
+              { icon: 'star', title: '角', text: 'ななめに遠くまで利く' },
+              { icon: 'shield', title: '桂', text: '駒を跳びこえて王手する' },
+            ],
+            '金・銀のほかの駒でも、詰ませる練習にゃ。',
+          ),
+          apMateHi,
+          apMateHi,
+          apMateHi,
+          apMateKaku,
+          apMateKaku,
+          apMateKaku,
+          apMateKei,
+          apMateKei,
+          apMateKei,
+        ]),
+        lesson('練習: 香・龍・馬で詰ます', [
+          appliedIntro(
+            '香・龍・馬で詰ます',
+            '成った大駒は、とくに強い',
+            [
+              { icon: 'bolt', title: '香', text: 'まっすぐ前に遠くまで利く' },
+              { icon: 'star', title: '龍', text: '飛車の動き＋ななめに1マス' },
+              { icon: 'shield', title: '馬', text: '角の動き＋たて・横に1マス' },
+            ],
+            '香・龍・馬でも、詰ませる練習にゃ。',
+          ),
+          apMateKyo,
+          apMateKyo,
+          apMateKyo,
+          apMateRyu,
+          apMateRyu,
+          apMateRyu,
+          apMateUma,
+          apMateUma,
+          apMateUma,
+        ]),
+        lesson('3手詰めの入り口', [...L.mate3Start, mate3Intro, mate3Intro, mate3Intro]),
+        lesson('練習: 3手詰め', [
+          appliedIntro(
+            '3手詰め',
+            '王手 → 相手の応手 → 詰み',
+            [
+              { icon: 'bolt', title: '追いこむ', text: '王手で玉を逃げ道の少ない所へ' },
+              { icon: 'star', title: '捨てる', text: 'わざと取らせて、玉を呼びこむ' },
+              { icon: 'check', title: '全部読む', text: '相手のどの応手にも詰むか' },
+            ],
+            '3手詰めを、たくさん解くにゃ。',
+          ),
+          mate3Intro,
+          mate3Intro,
+          mate3Intro,
+          mate3Intro,
+          realMate,
+          realMate,
+          realMate,
+          realMate,
+          realMate,
+        ]),
+      ],
+    },
+    {
       title: '勝負の決まり方',
       lessons: [
         lesson('打ち歩詰め', [...L.uchifuIntro, ...L.uchifuCheckOk, mid(uchifuzume), apMateUchifu]),
@@ -241,6 +407,8 @@ export const outeTsumiBaseCourse: CourseSpec = balanceAnswers({
           ...L.tsukiFuIntro,
           mid(uchifuzumeMate),
           mid(uchifuzume),
+          apMateTsukiFu,
+          apMateTsukiFu,
           apMateTsukiFu,
         ]),
         lesson('千日手', L.sennichite),
@@ -373,6 +541,15 @@ const OUTE_TSUMI_SUMMARIES: Record<number, UnitSummary> = {
     ],
   },
   1: {
+    headline: '王手の形をよく見て、かわし方を全部ならべる',
+    items: [
+      { icon: 'check', title: 'かわし方', text: '取る・合駒・逃げるを全部ならべる', lesson: 0 },
+      { icon: 'bolt', title: '両王手', text: '2つの駒の王手は、逃げるしかない', lesson: 1 },
+      { icon: 'star', title: '開き王手', text: '間の駒が動くと、うしろの駒が王手', lesson: 1 },
+      { icon: 'shield', title: '移動合', text: '盤の駒を動かす合駒もある', lesson: 2 },
+    ],
+  },
+  2: {
     headline: '詰みは、どうやっても王手を防げない形',
     items: [
       {
@@ -386,7 +563,7 @@ const OUTE_TSUMI_SUMMARIES: Record<number, UnitSummary> = {
       { icon: 'shield', title: '銀', text: 'ななめの利きで逃げ道をふさぐ', lesson: 3 },
     ],
   },
-  2: {
+  3: {
     headline: '王手を全部ならべて、詰む手をさがす',
     items: [
       { icon: 'bolt', title: '頭金', text: 'ささえのある金を玉の頭に', lesson: 0 },
@@ -394,7 +571,16 @@ const OUTE_TSUMI_SUMMARIES: Record<number, UnitSummary> = {
       { icon: 'shield', title: '銀', text: 'ななめ後ろの利きを使う', lesson: 2 },
     ],
   },
-  3: {
+  4: {
+    headline: 'いろいろな駒で詰ます。1手で詰まなければ3手で',
+    items: [
+      { icon: 'bolt', title: '腹金・尻金', text: '玉の真横・すぐうしろに金', lesson: 0 },
+      { icon: 'star', title: '飛・角・桂・香', text: '遠くから・跳んで王手する', lesson: 1 },
+      { icon: 'shield', title: '龍・馬', text: '成った大駒はとくに強い', lesson: 2 },
+      { icon: 'check', title: '3手詰め', text: '王手 → 応手 → 詰み', lesson: 3 },
+    ],
+  },
+  5: {
     headline: '勝ち負けは、詰み・投了・反則で決まる',
     items: [
       {
@@ -413,7 +599,7 @@ const OUTE_TSUMI_SUMMARIES: Record<number, UnitSummary> = {
       { icon: 'star', title: '投了', text: '「負けました」と言って終わる', lesson: 4 },
     ],
   },
-  4: {
+  6: {
     headline: '棋譜は「筋・段・駒」の順に読む',
     items: [
       { icon: 'check', title: '対局の流れ', text: 'あいさつ・先手と後手・交互に指す', lesson: 0 },
@@ -434,11 +620,12 @@ const OUTE_TSUMI_SUMMARIES: Record<number, UnitSummary> = {
  */
 export const outeTsumiCourse: CourseSpec = withReviewLessons(outeTsumiBaseCourse, {
   units: OUTE_TSUMI_UNITS,
-  skip: [3],
+  skip: [4, 5],
   titles: {
     0: 'おさらい: かわし方',
-    1: 'おさらい: 詰みと1手詰め',
-    4: 'おさらい: 勝負の決まり方と棋譜',
+    1: 'おさらい: いろいろな王手',
+    2: 'おさらい: 詰みと1手詰め',
+    6: 'おさらい: 勝負の決まり方と棋譜',
   },
   summaries: OUTE_TSUMI_SUMMARIES,
 })
