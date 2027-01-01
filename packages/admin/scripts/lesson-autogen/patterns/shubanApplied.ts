@@ -484,17 +484,40 @@ export function mate3Story(
 ): string {
   const line = lines[0]
   const s1 = play(state, line.first)
-  const first = kifuOf(state, line.first.sfen, S)
   const reply = kifuOf(s1, line.pick.reply.sfen, G)
-  const s2 = play(s1, line.pick.reply, G)
-  const m3 = byPlain(line.pick.mates)[0]
-  const last = kifuOf(s2, m3.sfen, S)
+  // 1手目の成・不成だけがちがう手順は、まとめて言う（「▲４二飛（成っても成らなくてもよいにゃ）」）
+  const plain = (u: string) => u.replace(/\+$/, '')
+  const group = lines.filter(
+    (l) =>
+      plain(l.first.sfen) === plain(line.first.sfen) && l.pick.reply.sfen === line.pick.reply.sfen,
+  )
+  const unpromoted = group.find((l) => !l.first.sfen.endsWith('+'))
+  const first =
+    group.length > 1 && unpromoted
+      ? `${kifuOf(state, unpromoted.first.sfen, S)}（成っても成らなくてもよいにゃ）`
+      : kifuOf(state, line.first.sfen, S)
+  // 3手目の詰ませ方が2つあれば、どちらも言う（どの正解の手順を指した人にも合うように）
+  // 成・不成だけがちがう詰ませ方は「▲４一飛（成っても成らなくてもよいにゃ）」とまとめる
+  const mateLabels = (st: BoardState, ms: LegalMove[]) =>
+    byPlain(ms)
+      .filter((m) => !(m.sfen.endsWith('+') && ms.some((x) => x.sfen === plain(m.sfen))))
+      .map((m) =>
+        ms.some((x) => x.sfen === `${m.sfen}+`)
+          ? `${kifuOf(st, m.sfen, S)}（成っても成らなくてもよいにゃ）`
+          : kifuOf(st, m.sfen, S),
+      )
+  const matesText = (st: BoardState, ms: LegalMove[]) => mateLabels(st, ms).join('か')
+  const last = [
+    ...new Set(
+      group.flatMap((l) => mateLabels(play(play(state, l.first), l.pick.reply, G), l.pick.mates)),
+    ),
+  ].join('か')
   const shape = shapeOfLine(state, line)
   const opening =
     shape === 'sute'
       ? `最初の${first}は、取られる所への王手にゃ。${reply}と取らせると、玉のまわりがふさがって、${last}で詰みにゃ。`
       : shape === 'nige'
-        ? `最初の${first}で王手すると、玉は${reply}と逃げるしかないにゃ。逃げた先で${last}と詰みにゃ。`
+        ? `最初の${first}で王手すると、玉は${reply}と${line.replies.length > 1 ? '逃げるにゃ' : '逃げるしかないにゃ'}。逃げた先で${last}と詰みにゃ。`
         : `最初の${first}で王手すると、相手は${reply}と間に駒を入れてくるにゃ。それでも${last}で詰みにゃ。`
   // ほかの応手（アプリが指さない応手）も、詰め方を棋譜で言う（2つまで。玉が動く・取る手を先に）
   const others = line.replies
@@ -521,6 +544,15 @@ export function mate3Story(
   }
   const other =
     otherTexts.length > 0 ? `ほかの応手も読むにゃ。${otherTexts.join('、')}で詰みにゃ。` : ''
+  // 1手目がほかにもあれば（同じ考え方の別の手）、その手順も言う
+  const alt = lines
+    .filter((l) => !group.includes(l))
+    .map((l) => {
+      const t1 = play(state, l.first)
+      const t2 = play(t1, l.pick.reply, G)
+      return `${kifuOf(state, l.first.sfen, S)}でも、${kifuOf(t1, l.pick.reply.sfen, G)}に${matesText(t2, l.pick.mates)}で詰みにゃ。`
+    })
+    .join('')
   let why = ''
   if (ctx) {
     const firstIdea = idea(line.first)
@@ -531,7 +563,7 @@ export function mate3Story(
     if (natural)
       why = `いきなり${textOn(state, natural)}手で王手しても、${refuteCheck(ctx, natural)}にゃ。`
   }
-  return `${opening}${other}${why}`
+  return `${opening}${alt}${other}${why}`
 }
 
 export function mate3Of(spec: Mate3Spec): Pattern {

@@ -132,7 +132,11 @@ const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
   lessons.flatMap((l) =>
     l.problems.flatMap((p, i) =>
       checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i).filter(
-        (e) => !((p.meta as { kind?: string } | undefined)?.kind === 'uke' && e.endsWith('の判定が false（期待 true）')),
+        (e) =>
+          !(
+            (p.meta as { kind?: string } | undefined)?.kind === 'uke' &&
+            e.endsWith('の判定が false（期待 true）')
+          ),
       ),
     ),
   )
@@ -792,7 +796,9 @@ const EXPECTED_REVIEW_SOURCES = [
   // 3手詰め入門: 1つ前（1手詰め③）は練習ユニットでクイズがないので盤の問題2つだけ。2つ前（寄せの考え方）から2、
   // 足りない分（クイズ）はいまのユニットのそれまでのレッスンから
   [2, 2, 0, 4],
-  // 寄せの手筋: (あとで数を入れる)
+  // 寄せの手筋: 1つ前（練習: 3手詰め）は練習ユニットでクイズがないので盤の問題2つだけ。2〜3つ前から2、それより前から1、
+  // 足りない分（クイズ）はいまのユニットのそれまでのレッスンから
+  [2, 2, 1, 3],
 ]
 
 describe('少し難しく・数を多く（docs/plans/lesson-volume-up.md。第2章と同じやり方）', () => {

@@ -336,29 +336,6 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
-  "13af82c7046cbc65": {
-    "sfen": "7sk/7n1/7LS/8+B/9/9/5+p3/9/5K3 b s 1",
-    "readSfen": "7sk/7n1/7LS/8+B/9/9/5+p3/9/5K3 b s 1",
-    "added": [],
-    "nodes": [
-      {
-        "prefix": [],
-        "listed": [
-          "1d4g"
-        ],
-        "answer": {
-          "move": "1d4g",
-          "score": 4342
-        },
-        "other": {
-          "move": "2c2b+",
-          "score": 1671
-        }
-      }
-    ],
-    "how": "水匠5 3000000局面",
-    "v": 2
-  },
   "15060f504c189693": {
     "sfen": "3g3k1/3l2gs1/5bpp1/5R3/9/9/nKB6/1N7/9 b GP 1",
     "readSfen": "3g3k1/3l2gs1/5bpp1/5R3/9/9/nKB6/1N7/9 b GP 1",
@@ -2029,29 +2006,6 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
-  "67261d7f8df17cee": {
-    "sfen": "9/kl7/1s7/3B5/3+B5/7n1/8S/9/8K b g 1",
-    "readSfen": "9/kl7/1s7/3B5/3+B5/7n1/8S/9/8K b g 1",
-    "added": [],
-    "nodes": [
-      {
-        "prefix": [],
-        "listed": [
-          "1g2f"
-        ],
-        "answer": {
-          "move": "1g2f",
-          "score": 3688
-        },
-        "other": {
-          "move": "1i2h",
-          "score": 2510
-        }
-      }
-    ],
-    "how": "水匠5 3000000局面",
-    "v": 2
-  },
   "689d591227d218ed": {
     "sfen": "4k4/4ss3/1+R5G1/4R4/9/5b3/9/9/7K1 b g 1",
     "readSfen": "4k4/4ss3/1+R5G1/4R4/9/5b3/9/9/7K1 b g 1",
@@ -3197,36 +3151,6 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
-  "9d988b9710537cf6": {
-    "sfen": "6k2/5gB1S/5+B3/9/9/2n6/9/9/1K7 b g 1",
-    "readSfen": "6k2/5gB1S/5+B3/9/9/2n6/9/9/1K7 b g 1",
-    "added": [],
-    "nodes": [
-      {
-        "prefix": [],
-        "listed": [
-          "1b2a+"
-        ],
-        "answer": {
-          "move": "1b2a+",
-          "score": 99999
-        },
-        "other": {
-          "move": "3b2a+",
-          "score": 4301
-        },
-        "variants": [
-          {
-            "move": "1b2a",
-            "of": "1b2a+",
-            "score": -199997
-          }
-        ]
-      }
-    ],
-    "how": "水匠5 3000000局面",
-    "v": 2
-  },
   "9eef652004e6a5b6": {
     "sfen": "9/9/9/9/9/r1b6/9/9/9 b N 1",
     "readSfen": "8k/9/9/9/9/r1b6/9/9/8K b N 1",
@@ -3598,29 +3522,6 @@
           "score": 136
         },
         "other": null
-      }
-    ],
-    "how": "水匠5 3000000局面",
-    "v": 2
-  },
-  "a7b6d05a466bd623": {
-    "sfen": "8n/8k/5R3/8N/9/9/2s6/9/3K5 b GSg 1",
-    "readSfen": "8n/8k/5R3/8N/9/9/2s6/9/3K5 b GSg 1",
-    "added": [],
-    "nodes": [
-      {
-        "prefix": [],
-        "listed": [
-          "G*2b"
-        ],
-        "answer": {
-          "move": "G*2b",
-          "score": 99999
-        },
-        "other": {
-          "move": "G*1c",
-          "score": 99997
-        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -4632,29 +4533,6 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
-  "c8eee87446445828": {
-    "sfen": "2kg5/1ns6/9/9/1L+R6/9/6Gs1/9/8K b gp 1",
-    "readSfen": "2kg5/1ns6/9/9/1L+R6/9/6Gs1/9/8K b gp 1",
-    "added": [],
-    "nodes": [
-      {
-        "prefix": [],
-        "listed": [
-          "3g2g"
-        ],
-        "answer": {
-          "move": "3g2g",
-          "score": 2430
-        },
-        "other": {
-          "move": "8e8b+",
-          "score": 1091
-        }
-      }
-    ],
-    "how": "水匠5 3000000局面",
-    "v": 2
-  },
   "cb70d458b2ebc46e": {
     "sfen": "8r/9/2k6/9/9/9/9/9/9 b B 1",
     "readSfen": "8r/9/2k6/9/9/9/9/9/K8 b B 1",
@@ -5585,29 +5463,6 @@
           "score": 1850
         },
         "other": null
-      }
-    ],
-    "how": "水匠5 3000000局面",
-    "v": 2
-  },
-  "f47a85935245bc3d": {
-    "sfen": "7k1/6l2/6B2/9/9/9/+p8/9/K8 b BGsp 1",
-    "readSfen": "7k1/6l2/6B2/9/9/9/+p8/9/K8 b BGsp 1",
-    "added": [],
-    "nodes": [
-      {
-        "prefix": [],
-        "listed": [
-          "G*2b"
-        ],
-        "answer": {
-          "move": "G*2b",
-          "score": 99999
-        },
-        "other": {
-          "move": "G*1a",
-          "score": 99995
-        }
       }
     ],
     "how": "水匠5 3000000局面",
