@@ -2,21 +2,30 @@
   "expo": {
     "name": "駒猫",
     "slug": "komaneko",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "komaneko",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.komaneko.app"
+      "supportsTablet": false,
+      "bundleIdentifier": "com.komaneko.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsLocalNetworking": true
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#FFF7EC"
       },
-      "package": "com.komaneko.app"
+      "package": "com.komaneko.app",
+      "versionCode": 1
     },
     "web": {
       "bundler": "metro",
@@ -41,13 +50,31 @@
           }
         }
       ],
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-font",
       "expo-web-browser",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "@sentry/react-native",
+        {
+          "organization": "maikishinbo",
+          "project": "komaneko-app"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7ef67a4d-3b4f-478b-ba4e-16d8248a15d0"
+      }
+    },
+    "owner": "maikishinbo"
   }
 }

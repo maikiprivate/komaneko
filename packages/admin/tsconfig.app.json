@@ -22,7 +22,13 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    /* アプリ（packages/app）のフック・lib の中の `@/`（管理画面のコードは使わない） */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["../app/*"]
+    }
   },
   "include": ["src"]
 }

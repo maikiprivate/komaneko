@@ -144,6 +144,33 @@ describe('lessonFullExportSchema のレッスンの種類（kind）', () => {
   })
 })
 
+describe('lessonFullExportSchema のハートの数（heartCost）', () => {
+  const withCost = (heartCost: unknown) => {
+    const data = exportData([['7g7f']])
+    const lesson = data.items[0]?.sections[0]?.lessons[0] as Record<string, unknown>
+    if (heartCost !== undefined) lesson.heartCost = heartCost
+    return data
+  }
+  const costOf = (data: unknown) =>
+    lessonFullExportSchema.parse(data).items[0]?.sections[0]?.lessons[0]?.heartCost
+
+  it('省略したら書かない（自動。今までのファイル・自動生成のファイル）', () => {
+    expect(costOf(withCost(undefined))).toBeUndefined()
+  })
+
+  it('0〜10 と null を受け入れる', () => {
+    expect(costOf(withCost(0))).toBe(0)
+    expect(costOf(withCost(2))).toBe(2)
+    expect(costOf(withCost(null))).toBeNull()
+  })
+
+  it('範囲の外・小数は取り込まない', () => {
+    expect(lessonFullExportSchema.safeParse(withCost(11)).success).toBe(false)
+    expect(lessonFullExportSchema.safeParse(withCost(-1)).success).toBe(false)
+    expect(lessonFullExportSchema.safeParse(withCost(0.5)).success).toBe(false)
+  })
+})
+
 describe('uploadImportQuerySchema（アップロードの取り込みのクエリ）', () => {
   it('dryRun を省くと実際に取り込む（false）', () => {
     expect(uploadImportQuerySchema.parse({})).toEqual({ duplicateAction: 'skip', dryRun: false })

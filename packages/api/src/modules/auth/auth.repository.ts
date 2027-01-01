@@ -14,6 +14,16 @@ export interface AuthRepository {
     username: string
     passwordHash: string
   }): Promise<User>
+  /** ゲスト（メール・ユーザー名・パスワードなし）を作る */
+  createGuestUser(): Promise<User>
+  /**
+   * ゲストにメール・ユーザー名・パスワードを付けて、本物のアカウントにする。
+   * ゲストでなかった（または、いなかった）ときは null
+   */
+  upgradeGuestUser(
+    userId: string,
+    data: { email: string; username: string; passwordHash: string },
+  ): Promise<User | null>
   deleteUser(userId: string): Promise<void>
   findActiveSessionByUserId(userId: string): Promise<Session | null>
   /** 最後に使った時刻を now にし（staleBefore より古いか、まだないときだけ）、使った日を足す */
@@ -24,6 +34,8 @@ export interface AuthRepository {
     expiresAt: Date
   }): Promise<Session>
   deleteSessionsByUserId(userId: string): Promise<void>
+  /** セッションの期限を延ばす */
+  extendSession(sessionId: string, expiresAt: Date): Promise<void>
 }
 
 export function createAuthRepository(prisma: PrismaClient): AuthRepository {
@@ -53,6 +65,25 @@ export function createAuthRepository(prisma: PrismaClient): AuthRepository {
           isAnonymous: false,
         },
       })
+    },
+
+    async createGuestUser(): Promise<User> {
+      return prisma.user.create({ data: { isAnonymous: true } })
+    },
+
+    async upgradeGuestUser(userId, data): Promise<User | null> {
+      // ゲストのときだけ書く（同時に2回来ても、1回だけ通る）
+      const { count } = await prisma.user.updateMany({
+        where: { id: userId, isAnonymous: true },
+        data: {
+          email: data.email,
+          username: data.username,
+          passwordHash: data.passwordHash,
+          isAnonymous: false,
+        },
+      })
+      if (count === 0) return null
+      return prisma.user.findUnique({ where: { id: userId } })
     },
 
     async deleteUser(userId: string): Promise<void> {
@@ -97,6 +128,10 @@ export function createAuthRepository(prisma: PrismaClient): AuthRepository {
 
     async deleteSessionsByUserId(userId: string): Promise<void> {
       await prisma.session.deleteMany({ where: { userId } })
+    },
+
+    async extendSession(sessionId: string, expiresAt: Date): Promise<void> {
+      await prisma.session.update({ where: { id: sessionId }, data: { expiresAt } })
     },
   }
 }

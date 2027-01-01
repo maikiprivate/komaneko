@@ -43,6 +43,14 @@ export const authFormStyles = StyleSheet.create({
     marginTop: 8,
     color: palette.ink,
   },
+  /** あいさつの下の一言（ゲストの登録など） */
+  note: {
+    marginTop: 6,
+    fontSize: 14,
+    fontWeight: '500',
+    color: palette.inkSub,
+    textAlign: 'center',
+  },
   formContainer: {
     gap: 14,
   },

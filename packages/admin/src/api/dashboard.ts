@@ -18,7 +18,18 @@ export interface TrendDay {
 export interface DashboardStats {
   /** 今日（JST の YYYY-MM-DD） */
   today: string
-  users: { total: number; today: number; yesterday: number; last7Days: number; prev7Days: number }
+  /** total・today などはゲストも含めた数。registered・guests は今の内訳 */
+  users: {
+    total: number
+    today: number
+    yesterday: number
+    last7Days: number
+    prev7Days: number
+    registered: number
+    guests: number
+    /** 今日始めた人のうち、いまゲストの人 */
+    guestsToday: number
+  }
   activeUsers: { today: number; yesterday: number; last7Days: number; prev7Days: number }
   daily: {
     attempts: number

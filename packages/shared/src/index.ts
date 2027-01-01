@@ -25,3 +25,6 @@ export * from './lesson/skipTest.js'
 
 // コース（章）の公開状態
 export * from './lesson/course.js'
+
+// 強制アップデート（アプリの版）
+export * from './appVersion/appVersion.js'

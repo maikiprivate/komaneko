@@ -17,7 +17,8 @@ model User {
   email        String?   @unique
   username     String?   @unique
   passwordHash String?   @map("password_hash")
-  isAnonymous  Boolean   @default(true) @map("is_anonymous")
+  // ゲスト（ログインせずに始めた人）。メール・ユーザー名・パスワードがない。登録すると false（docs/designs/guest-account.md）
+  isAnonymous  Boolean   @default(false) @map("is_anonymous")
   role         String    @default("user") // "user" | "admin"
   // 最後に使った時刻（認証つきの API を呼んだとき。数分おきにしか書かない。管理画面のユーザー一覧・ダッシュボード）
   lastActiveAt DateTime? @map("last_active_at")
@@ -31,9 +32,11 @@ model User {
   skipTestAttempts SkipTestAttempt[]
   lessonSkips      LessonSkipUnlock[]
   activeDays       UserActiveDay[]
+  appVersionEdits  AppVersionSetting[]
 
   @@index([createdAt])
   @@index([lastActiveAt])
+  @@index([isAnonymous, lastActiveAt])
   @@map("users")
 }
 
@@ -265,6 +268,7 @@ model Lesson {
   order     Int // 表示順
   title     String
   kind      String   @default("normal") // normal（ふつう）| review（おさらい。ハートを使わない）
+  heartCost Int?     @map("heart_cost") // 完了で使うハートの数（0〜10）。null は自動（座学・おさらいは0、ほかは1）
   sectionId String   @map("section_id")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -373,4 +377,20 @@ model LessonSkipUnlock {
   @@unique([userId, courseId])
   @@index([courseId])
   @@map("lesson_skip_unlocks")
+}
+
+// 強制アップデート: プラットフォームごとの最低・推奨の版とストアの URL（管理画面で変える）。
+// 行がない・列が NULL なら何も求めない。docs/designs/force-update.md
+model AppVersionSetting {
+  platform           String   @id // ios | android
+  minVersion         String?  @map("min_version") // これより古いと使えない
+  recommendedVersion String?  @map("recommended_version") // これより古いとお知らせ（閉じられる）
+  storeUrl           String?  @map("store_url")
+  message            String? // 画面に出す文（任意）
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  updatedById        String?  @map("updated_by_id") // 変えた管理者
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("app_version_settings")
 }

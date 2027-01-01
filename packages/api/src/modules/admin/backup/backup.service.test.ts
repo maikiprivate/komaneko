@@ -286,6 +286,7 @@ describe('レッスンの取り込み（差分）', () => {
             order: 1,
             title: '歩の動き',
             kind: 'normal',
+            heartCost: null,
             problems: [{ ...problem(1), content: null }],
           },
           {
@@ -293,6 +294,7 @@ describe('レッスンの取り込み（差分）', () => {
             order: 2,
             title: '歩の成り',
             kind: 'normal',
+            heartCost: null,
             problems: [{ ...problem(1), content: null }],
           },
         ],
@@ -307,6 +309,7 @@ describe('レッスンの取り込み（差分）', () => {
             order: 1,
             title: '香の動き',
             kind: 'normal',
+            heartCost: null,
             problems: [{ ...problem(1), content: null }],
           },
         ],
@@ -439,6 +442,35 @@ describe('レッスンの取り込み（差分）', () => {
     expect(result.diff.lessons.updated).toEqual([])
     expect(result.diff.lessons.deleted).toEqual([])
     expect(result.diff.lessons.unchangedCount).toBe(3)
+  })
+
+  it('ハートの数だけ変えても「変わる」になり、書き込む中身に数が入る', async () => {
+    const changed: CourseExport = {
+      order: 1,
+      title: '駒の動き',
+      description: '',
+      status: 'published',
+      sections: existing.sections.map((s) => ({
+        order: s.order,
+        title: s.title,
+        lessons: s.lessons.map((l) => ({
+          order: l.order,
+          title: l.title,
+          kind: 'normal' as const,
+          ...(l.id === 'l2' && { heartCost: 2 }),
+          problems: [problem(1)],
+        })),
+      })),
+    }
+    const repo = overwriteRepository()
+    const result = await new BackupService(repo).importLessonFromData([changed], {
+      duplicateAction: 'overwrite',
+    })
+    expect(result.diff.lessons.updated.map((l) => l.title)).toEqual(['歩の成り'])
+    expect(result.diff.lessons.unchangedCount).toBe(2)
+    const written = vi.mocked(repo.overwriteCourseInPlace).mock.calls[0]?.[1]
+    const lessons = written?.sections.flatMap((s) => s.lessons) ?? []
+    expect(lessons.map((l) => l.heartCost)).toEqual([null, 2, null])
   })
 
   it('スキップ: すでにあるコースはスキップに出て、中身は読まない', async () => {

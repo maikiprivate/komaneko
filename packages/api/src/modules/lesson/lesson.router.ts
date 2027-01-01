@@ -4,7 +4,7 @@
 
 import {
   countLessonSteps,
-  lessonUsesHearts,
+  lessonHeartCost,
   normalizeLessonKind,
   normalizeLessonStepType,
 } from '@komaneko/shared'
@@ -29,7 +29,8 @@ import { LessonService } from './lesson.service.js'
  * - problemCount: ステップ（指す問題・説明・クイズ）の数。今までのアプリ向けにそのまま残す
  * - stepCounts: 種類ごとの数
  * - kind: レッスンの種類（normal / review = おさらい）。古いアプリは読まない（知らなければふつうのレッスン）
- * - usesHearts: ハートを使うか（指す問題のない「座学」と、おさらいのレッスンは使わない）
+ * - heartCost: 完了で使うハートの数（管理画面で決めた数。決めていなければ座学・おさらいは0、ほかは1）
+ * - usesHearts: ハートを使うか（heartCost が1以上か）。heartCost を読まない古いアプリ向けに残す
  */
 function toLessonSummary(lesson: LessonWithSteps) {
   return {
@@ -38,8 +39,14 @@ function toLessonSummary(lesson: LessonWithSteps) {
     kind: normalizeLessonKind(lesson.kind),
     problemCount: lesson.problems.length,
     stepCounts: countLessonSteps(lesson.problems),
-    usesHearts: lessonUsesHearts(lesson.problems, lesson.kind),
+    ...heartFields(lesson),
   }
+}
+
+/** ハートの数と、使うか（古いアプリは usesHearts だけ読む。数は1として扱う） */
+function heartFields(lesson: Pick<LessonWithSteps, 'problems' | 'kind' | 'heartCost'>) {
+  const heartCost = lessonHeartCost(lesson.problems, lesson.kind, lesson.heartCost)
+  return { heartCost, usesHearts: heartCost > 0 }
 }
 
 export async function lessonRouter(app: FastifyInstance) {
@@ -148,7 +155,7 @@ export async function lessonRouter(app: FastifyInstance) {
         id: lesson.id,
         title: lesson.title,
         kind: normalizeLessonKind(lesson.kind),
-        usesHearts: lessonUsesHearts(lesson.problems, lesson.kind),
+        ...heartFields(lesson),
         sectionId: lesson.sectionId,
         problems: lesson.problems.map((problem) => ({
           id: problem.id,
@@ -171,7 +178,7 @@ export async function lessonRouter(app: FastifyInstance) {
    * レッスンの学習結果を記録し、ハート消費とストリーク更新を行う。
    * - 完了時のみ呼び出し（中断時はAPI呼び出しなし）
    * - 問題ごとの詳細（isCorrect, usedHint, usedSolution）を記録。説明・クイズは送らない
-   * - 指す問題を含むレッスンは1ハート消費。説明とクイズだけのレッスンと、おさらいのレッスンは消費しない（サーバーで判断）
+   * - レッスンに決めた数だけハートを消費（決めていなければ、指す問題を含むレッスンは1、座学・おさらいは0。サーバーで判断）
    * - 常にストリーク更新
    */
   app.post('/record', async (request, reply) => {
@@ -190,11 +197,12 @@ export async function lessonRouter(app: FastifyInstance) {
     // 初回正解数をカウント（isCorrect=trueの問題数）
     const correctCount = problems.filter((p) => p.isCorrect).length
 
-    // ハートを使うかはレッスンの中身で決める（アプリの申告は使わない）
-    const consumeHeart = await lessonService.lessonUsesHearts(lessonId)
+    // 使うハートの数はレッスンの設定で決める（アプリの申告は使わない）
+    const heartCost = await lessonService.lessonHeartCost(lessonId)
 
     const result = await learningService.recordCompletion(userId, {
-      consumeHeart,
+      consumeHeart: heartCost > 0,
+      heartAmount: heartCost,
       contentType: 'lesson',
       contentId: lessonId,
       isCorrect: true, // 完了時のみ呼ばれるため常にtrue

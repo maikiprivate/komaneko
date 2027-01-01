@@ -343,6 +343,8 @@ export class BackupService {
             order: lesson.order,
             title: lesson.title,
             kind: normalizeLessonKind(lesson.kind),
+            // 決めたときだけ書く（null は自動。今までのファイルと同じ形のまま）
+            ...(lesson.heartCost !== null && { heartCost: lesson.heartCost }),
             problems: lesson.problems.map((problem) => ({
               order: problem.order,
               sfen: problem.sfen,
@@ -595,6 +597,7 @@ export class BackupService {
           order: lesson.order,
           title: lesson.title,
           kind: lesson.kind,
+          heartCost: lesson.heartCost,
           problems: lesson.problems,
         }
       }),
@@ -630,6 +633,7 @@ export class BackupService {
           order: lesson.order,
           title: lesson.title,
           kind: lesson.kind,
+          heartCost: lesson.heartCost ?? null,
           problems: lesson.problems.map((problem) => ({
             order: problem.order,
             sfen: problem.sfen,

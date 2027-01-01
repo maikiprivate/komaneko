@@ -6,6 +6,7 @@ import { Navigate, createBrowserRouter } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { useAuth } from './hooks/useAuth'
 import { isKifuMenuEnabled } from './lib/kifu/kifu'
+import { AppVersion } from './pages/AppVersion'
 import { Backup } from './pages/Backup'
 import { Dashboard } from './pages/Dashboard'
 import { Feedback } from './pages/Feedback'
@@ -16,6 +17,7 @@ import { KifuList } from './pages/kifu/KifuList'
 import { KifuView } from './pages/kifu/KifuView'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
+import { LessonPlayer } from './pages/lesson/LessonPlayer'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
 import { TsumeshogiEdit } from './pages/tsumeshogi/TsumeshogiEdit'
 import { TsumeshogiList } from './pages/tsumeshogi/TsumeshogiList'
@@ -106,6 +108,10 @@ export const router = createBrowserRouter([
         element: <LessonOverview />,
       },
       {
+        path: 'lessons/play/:lessonId',
+        element: <LessonPlayer />,
+      },
+      {
         path: 'lessons/problems/:lessonId',
         element: <ProblemEdit />,
       },
@@ -117,6 +123,10 @@ export const router = createBrowserRouter([
             { path: 'kifu/:id', element: <KifuView /> },
           ]
         : []),
+      {
+        path: 'app-version',
+        element: <AppVersion />,
+      },
       {
         path: 'backup',
         element: <Backup />,

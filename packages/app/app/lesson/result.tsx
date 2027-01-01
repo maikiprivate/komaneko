@@ -8,14 +8,18 @@
  */
 
 import { Stack, router, useLocalSearchParams } from 'expo-router'
+import { useEffect, useState } from 'react'
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
+import { RegisterPromptModal } from '@/components/auth/RegisterPromptModal'
 import { LessonFeedbackCard } from '@/components/feedback/LessonFeedbackCard'
 import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
-import { PrimaryButton, ProgressBar, SecondaryButton, Text } from '@/components/ui'
+import { PrimaryButton, ProgressBar, SecondaryButton, Text, TextButton } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import { type LessonSummary, getCourse } from '@/lib/api/lesson'
 import { useHearts } from '@/lib/hearts/useHearts'
+import { findNextLesson } from '@/lib/lesson/nextLesson'
 
 const confettiBackground = require('@/assets/images/background/confetti.png')
 const characterImage = require('@/assets/images/character/sitting.png')
@@ -33,6 +37,24 @@ export default function LessonResultScreen() {
     time: string
     incorrectIds?: string
   }>()
+
+  // 次のレッスン（同じコースの並びで次。ユニットをまたぐ。最後のレッスンなら null）。
+  // 読めなかったときも null にして「終了する」だけ出す
+  const [nextLesson, setNextLesson] = useState<LessonSummary | null>(null)
+  useEffect(() => {
+    if (!params.courseId || !params.lessonId) return
+    let cancelled = false
+    getCourse(params.courseId)
+      .then((course) => {
+        if (!cancelled) setNextLesson(findNextLesson(course, params.lessonId))
+      })
+      .catch((err) => {
+        console.warn('[LessonResult] 次のレッスンを読めませんでした:', err)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [params.courseId, params.lessonId])
 
   // 必須パラメータの検証
   if (!params.courseId || !params.lessonId) {
@@ -84,10 +106,6 @@ export default function LessonResultScreen() {
   }
 
   // 次のレッスンへ
-  // TODO: APIから次のレッスン情報を取得する機能を実装
-  // 現在は次のレッスン機能を無効化（セクション一覧から選択してもらう）
-  const nextLesson = undefined as { id: string } | undefined
-
   const handleNextLesson = () => {
     if (nextLesson) {
       // dismissAll + push: スタックを駒塾タブまで戻してから次のレッスンを開く
@@ -103,6 +121,8 @@ export default function LessonResultScreen() {
           headerShown: false,
         }}
       />
+      {/* ゲストには、何回か終えたあとに1回だけ登録を勧める */}
+      <RegisterPromptModal />
       <View style={[styles.background, { backgroundColor: palette.cream }]}>
         <View style={styles.confettiContainer}>
           <Image
@@ -213,11 +233,15 @@ export default function LessonResultScreen() {
           {/* アクションボタン */}
           <View style={styles.actions}>
             {!isPerfect && <SecondaryButton label="間違えた問題を復習" onPress={handleRetry} />}
-            <PrimaryButton
-              label={isPerfect && nextLesson ? '次のレッスンへ' : '終了する'}
-              showChevron={isPerfect && !!nextLesson}
-              onPress={isPerfect && nextLesson ? handleNextLesson : handleGoHome}
-            />
+            {nextLesson ? (
+              <>
+                <PrimaryButton label="次のレッスンへ" showChevron onPress={handleNextLesson} />
+                <TextButton label="終了する" onPress={handleGoHome} />
+              </>
+            ) : (
+              // コースの最後のレッスン: 駒塾の一覧に戻る（章が終わっていれば「次の章へ」が出る）
+              <PrimaryButton label="終了する" onPress={handleGoHome} />
+            )}
           </View>
         </View>
       </View>

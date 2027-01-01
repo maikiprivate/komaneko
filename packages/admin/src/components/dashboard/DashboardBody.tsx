@@ -71,7 +71,7 @@ export function DashboardBody({ stats }: { stats: DashboardStats }) {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Panel
-          title="登録"
+          title="ユーザー"
           aside={
             <Link to="/users" className="text-xs text-slate-400 hover:text-primary">
               ユーザー →
@@ -81,20 +81,31 @@ export function DashboardBody({ stats }: { stats: DashboardStats }) {
           <div className="flex items-baseline gap-1">
             <span className="text-3xl font-semibold text-slate-800">{stats.users.total}</span>
             <span className="text-sm text-slate-500">人</span>
-            <span className="ml-2 text-xs text-slate-500">今日 +{stats.users.today}</span>
+            <span className="ml-2 text-xs text-slate-500">
+              今日 +{stats.users.today}
+              {stats.users.guestsToday > 0 && `（うちゲスト ${stats.users.guestsToday}）`}
+            </span>
+          </div>
+          <div className="mt-1 flex gap-3 text-xs text-slate-600">
+            <Link to="/users?kind=registered" className="hover:text-primary">
+              登録した人 <span className="font-semibold">{stats.users.registered}</span>
+            </Link>
+            <Link to="/users?kind=guest" className="hover:text-primary">
+              ゲスト <span className="font-semibold">{stats.users.guests}</span>
+            </Link>
           </div>
           <Delta
             diff={stats.users.last7Days - stats.users.prev7Days}
             label={`この7日 +${stats.users.last7Days}・前の7日より`}
           />
           <div className="mt-3">
-            <div className="text-[10px] text-slate-400">毎日の登録（14日）</div>
+            <div className="text-[10px] text-slate-400">毎日始めた人（14日・ゲストも含む）</div>
             <ColumnChart
               data={pick(lastDays(stats.trend, 14), 'signups')}
               unit="人"
               height={64}
               showAxis={false}
-              ariaLabel="この14日の、毎日の登録"
+              ariaLabel="この14日の、毎日始めた人（ゲストも含む）"
             />
           </div>
         </Panel>
