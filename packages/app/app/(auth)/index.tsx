@@ -2,8 +2,8 @@
  * ウェルカム画面
  * - 未認証ユーザーに表示される最初の画面
  * - 「新規登録してはじめる」を主に、「ログインせずに始める」（ゲスト）・ログインへの導線を提供
- * - ログインは、ふちも下線もない少し濃い色の「ログイン」の文字だけにする（押せる高さは 48）。
- *   2つのボタンの下にすぐ続けて置き、アカウントを持つ人（審査も）が迷わないようにする
+ * - ログインは、一番下（安全域のすぐ上）に「アカウントをお持ちの方 ログイン」を1行で置く。
+ *   ふち・下線はなく、「ログイン」だけ太い濃いオレンジにして、押せる高さは 44
  * - ゲストはここに来ない（ホームへ戻す）
  */
 
@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { LegalLinks } from '@/components/auth/LegalLinks'
 import { PrimaryButton, SecondaryButton, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
-import { typography } from '@/constants/Theme'
+import { fontFamily, typography } from '@/constants/Theme'
 import { ApiError, getErrorMessage } from '@/lib/api/client'
 import { useAuth } from '@/lib/auth/AuthContext'
 
@@ -77,23 +77,25 @@ export default function WelcomeScreen() {
           disabled={isStarting}
           accessibilityLabel="ログインせずに始める"
         />
-        {/* アカウントを持つ人の入り口。ボタンより軽く、でも文字ははっきり */}
+        <LegalLinks variant="start" />
+        {/* 一番下に1行。利用規約の文より大きく、色をはっきり */}
         <Pressable
           onPress={handleLogin}
           disabled={isStarting}
           accessibilityRole="button"
-          accessibilityLabel="ログイン"
+          accessibilityLabel="アカウントをお持ちの方 ログイン"
           accessibilityState={{ disabled: isStarting }}
           hitSlop={4}
           style={({ pressed }) => [
-            styles.loginLink,
+            styles.loginRow,
             pressed && styles.pressed,
             isStarting && styles.inactive,
           ]}
         >
-          <Text style={styles.loginLinkText}>ログイン</Text>
+          <Text style={styles.loginLead}>
+            アカウントをお持ちの方 <Text style={styles.loginLabel}>ログイン</Text>
+          </Text>
         </Pressable>
-        <LegalLinks variant="start" />
       </View>
     </ImageBackground>
   )
@@ -112,15 +114,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     gap: 8,
   },
-  loginLink: {
-    minHeight: 48,
+  loginRow: {
+    minHeight: 44,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
   },
-  loginLinkText: {
-    ...typography.buttonSmall,
+  loginLead: {
+    ...typography.body,
+    fontFamily: fontFamily.bold,
+    fontSize: 15,
+    color: palette.ink,
+  },
+  loginLabel: {
+    ...typography.heading,
     color: palette.orangeInk,
   },
   pressed: {
