@@ -9,6 +9,7 @@ import {
   formatMoveSequence,
   formatMoveTree,
   formatSquares,
+  heartCostLabel,
   rankToKanji,
   summarizeLesson,
 } from './overview'
@@ -164,6 +165,28 @@ describe('summarizeLesson', () => {
   it('おさらいのレッスンは、指す問題があってもハートを使わない', () => {
     expect(summarizeLesson([{ type: 'move' }], 'review').usesHearts).toBe(false)
     expect(summarizeLesson([{ type: 'move' }], 'normal').usesHearts).toBe(true)
+  })
+
+  it('決めたハートの数があればそれを使う', () => {
+    expect(summarizeLesson([{ type: 'move' }], 'normal', 2)).toMatchObject({
+      heartCost: 2,
+      usesHearts: true,
+    })
+    expect(summarizeLesson([{ type: 'move' }], 'normal', 0)).toMatchObject({
+      heartCost: 0,
+      usesHearts: false,
+    })
+    expect(summarizeLesson([{ type: 'move' }], 'normal', null).heartCost).toBe(1)
+  })
+})
+
+describe('heartCostLabel', () => {
+  it('決めた数はそのまま、決めていなければ自動の数', () => {
+    expect(heartCostLabel([{ type: 'move' }], 'normal', 2)).toBe('ハート 2')
+    expect(heartCostLabel([{ type: 'move' }], 'normal', 0)).toBe('ハート 0')
+    expect(heartCostLabel([{ type: 'move' }], 'normal', null)).toBe('ハート 1（自動）')
+    expect(heartCostLabel([{ type: 'slide' }], 'normal', null)).toBe('ハート 0（自動）')
+    expect(heartCostLabel([{ type: 'move' }], 'review', undefined)).toBe('ハート 0（自動）')
   })
 })
 

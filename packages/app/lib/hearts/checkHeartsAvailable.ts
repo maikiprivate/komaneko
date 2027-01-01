@@ -22,6 +22,12 @@ export function hasEnoughHearts(
   return hearts !== null && hearts.current >= requiredAmount
 }
 
+/** 足りないときの文（2つ以上いるときは、いる数も出す） */
+export function heartsShortageMessage(requiredAmount: number = 1): string {
+  const wait = 'ハートが回復するまでお待ちください。1時間で1ハート回復します。'
+  return requiredAmount > 1 ? `このレッスンにはハートが${requiredAmount}つ必要です。${wait}` : wait
+}
+
 /**
  * ハートが利用可能かチェックし、足りない場合はアラートを表示する
  *
@@ -34,10 +40,7 @@ export function checkHeartsAvailable(
   requiredAmount: number = 1
 ): boolean {
   if (!hasEnoughHearts(hearts, requiredAmount)) {
-    Alert.alert(
-      'ハートが足りません',
-      'ハートが回復するまでお待ちください。1時間で1ハート回復します。'
-    )
+    Alert.alert('ハートが足りません', heartsShortageMessage(requiredAmount))
     return false
   }
   return true

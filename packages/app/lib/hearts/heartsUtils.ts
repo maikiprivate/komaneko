@@ -46,7 +46,9 @@ export function calculateHearts(data: HeartsResponse, now: Date = new Date()): H
   }
 
   const currentTime = now.getTime()
-  const msSinceStart = currentTime - recoveryStartTime
+  // 端末の時計がサーバーより遅れていると、回復を始めた時刻が「これから」になる。
+  // そのまま割ると -1 回復（10 が 9 に、次の回復まで1時間1分）に見えるので、0 より前にはしない
+  const msSinceStart = Math.max(0, currentTime - recoveryStartTime)
 
   // 回復したハート数を計算
   const recovered = Math.floor(msSinceStart / RECOVERY_INTERVAL_MS)

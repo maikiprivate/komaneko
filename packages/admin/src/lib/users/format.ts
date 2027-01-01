@@ -2,11 +2,13 @@
  * ユーザー画面・ダッシュボードの表示の決まり
  */
 
-import type { SortOrder, UserListQuery, UserSortKey } from '../../api/users'
+import type { SortOrder, UserKindFilter, UserListQuery, UserSortKey } from '../../api/users'
 
 export const USERS_PER_PAGE = 20
 
 const SORT_KEYS: UserSortKey[] = ['createdAt', 'lastActiveAt', 'username']
+
+const KIND_FILTERS: UserKindFilter[] = ['registered', 'guest']
 
 /** URL のクエリから一覧の条件を読む（知らない値は既定にする） */
 export function parseUsersQuery(params: URLSearchParams): UserListQuery {
@@ -16,7 +18,9 @@ export function parseUsersQuery(params: URLSearchParams): UserListQuery {
   const pageNumber = Number(params.get('page'))
   const page = Number.isInteger(pageNumber) && pageNumber >= 1 ? pageNumber : 1
   const q = params.get('q')?.trim() || undefined
-  return { ...(q && { q }), sort, order, page, perPage: USERS_PER_PAGE }
+  const kindParam = params.get('kind')
+  const kind = KIND_FILTERS.find((k) => k === kindParam)
+  return { ...(q && { q }), ...(kind && { kind }), sort, order, page, perPage: USERS_PER_PAGE }
 }
 
 /**

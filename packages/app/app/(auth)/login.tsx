@@ -1,6 +1,7 @@
 /**
  * ログイン画面
  * - メールアドレスとパスワードでログイン
+ * - ゲストのときは、ログインする前に「ゲストの記録は消える」ことを確かめる
  */
 
 import { LegalLinks } from '@/components/auth/LegalLinks'
@@ -9,6 +10,7 @@ import { PrimaryButton, Text, TextInput } from '@/components/ui'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import {
+  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -32,7 +34,7 @@ const { palette } = Colors
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets()
-  const { login } = useAuth()
+  const { login, isGuest } = useAuth()
   const form = useAuthForm({ email: '', password: '' }, validateLoginForm)
   const { email, password } = form.values
   const [isLoading, setIsLoading] = useState(false)
@@ -40,11 +42,26 @@ export default function LoginScreen() {
   const [loginError, setLoginError] = useState<string | null>(null)
   const { email: emailError, password: passwordError } = form.errors
 
-  const handleLogin = async () => {
+  const handleLogin = () => {
     if (isLoading) return
 
     if (!form.trySubmit()) return
 
+    if (isGuest) {
+      Alert.alert(
+        'ゲストの記録は消えます',
+        'ログインすると、いまのゲストの記録（進み具合・連続記録など）は消えて、ログインしたアカウントに切りかわります。\n\n記録を残したいときは、先に「アカウントを登録」をしてください。',
+        [
+          { text: 'やめる', style: 'cancel' },
+          { text: 'ログインする', style: 'destructive', onPress: () => void doLogin() },
+        ]
+      )
+      return
+    }
+    void doLogin()
+  }
+
+  const doLogin = async () => {
     setLoginError(null)
     setIsLoading(true)
     try {
@@ -62,6 +79,12 @@ export default function LoginScreen() {
   }
 
   const handleBack = () => {
+    if (isGuest) {
+      // ゲストは設定などから来ている
+      if (router.canGoBack()) router.back()
+      else router.replace('/(tabs)')
+      return
+    }
     router.replace('/(auth)')
   }
 
@@ -87,7 +110,9 @@ export default function LoginScreen() {
             style={styles.character}
             resizeMode="contain"
           />
-          <Text style={styles.greeting}>おかえりにゃ！</Text>
+          <Text style={styles.greeting}>
+            {isGuest ? 'ほかのアカウントでログイン' : 'おかえりにゃ！'}
+          </Text>
         </View>
 
         <View style={styles.formContainer}>
@@ -151,9 +176,11 @@ export default function LoginScreen() {
           />
 
           <View style={styles.linkContainer}>
-            <Text style={styles.linkText}>アカウントをお持ちでない方は</Text>
+            <Text style={styles.linkText}>
+              {isGuest ? 'いまの記録を残すなら' : 'アカウントをお持ちでない方は'}
+            </Text>
             <TouchableOpacity onPress={handleSignup} accessibilityRole="link">
-              <Text style={styles.link}>新規登録</Text>
+              <Text style={styles.link}>{isGuest ? 'アカウントを登録' : '新規登録'}</Text>
             </TouchableOpacity>
           </View>
 

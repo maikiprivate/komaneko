@@ -1,5 +1,9 @@
 // 駒猫 API エントリーポイント
 import { buildApp } from './app.js'
+import { initErrorReporting } from './shared/monitoring/errorReporter.js'
+
+// 落ちたときのエラーを Sentry に送る（SENTRY_DSN がないときは何もしない）
+initErrorReporting()
 
 const PORT = Number(process.env.PORT) || 3000
 const HOST = process.env.HOST || '0.0.0.0'

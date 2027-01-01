@@ -4,6 +4,7 @@
 
 import {
   COURSE_STATUSES,
+  LESSON_HEART_COST_MAX,
   LESSON_KINDS,
   LESSON_STEP_TYPES,
   type LessonStepContent,
@@ -86,6 +87,16 @@ export type UpdateSectionInput = z.infer<typeof updateSectionSchema>
 /** レッスンの種類（normal: ふつう / review: おさらい。ハートを使わない） */
 export const lessonKindSchema = z.enum(LESSON_KINDS)
 
+/**
+ * レッスンの完了で使うハートの数（0〜10 の整数）。null は自動（座学・おさらいは0、ほかは1）
+ */
+export const lessonHeartCostSchema = z
+  .number()
+  .int('ハートの数は整数で入力してください')
+  .min(0, 'ハートの数は0以上で入力してください')
+  .max(LESSON_HEART_COST_MAX, `ハートの数は${LESSON_HEART_COST_MAX}以下で入力してください`)
+  .nullable()
+
 export const createLessonSchema = z.object({
   title: z
     .string()
@@ -93,6 +104,8 @@ export const createLessonSchema = z.object({
     .max(MAX_TITLE_LENGTH, `タイトルは${MAX_TITLE_LENGTH}文字以内で入力してください`),
   /** 省略時は normal */
   kind: lessonKindSchema.optional(),
+  /** 省略時は null（自動） */
+  heartCost: lessonHeartCostSchema.optional(),
   sectionId: z.string().uuid('無効なセクションIDです'),
 })
 
@@ -105,6 +118,8 @@ export const updateLessonSchema = z.object({
     .max(MAX_TITLE_LENGTH, `タイトルは${MAX_TITLE_LENGTH}文字以内で入力してください`)
     .optional(),
   kind: lessonKindSchema.optional(),
+  /** null で自動に戻す */
+  heartCost: lessonHeartCostSchema.optional(),
 })
 
 export type UpdateLessonInput = z.infer<typeof updateLessonSchema>

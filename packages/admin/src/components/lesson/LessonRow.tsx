@@ -2,8 +2,8 @@
  * レッスン行コンポーネント
  */
 
-import type { LessonKind } from '@komaneko/shared'
 import { Link } from 'react-router-dom'
+import { heartCostLabel } from '../../lib/lesson/overview'
 import type { Lesson } from '../../mocks/lessonData'
 import { ActionButton, OrderButtons } from '../common'
 
@@ -12,7 +12,7 @@ interface LessonRowProps {
   sectionName: string
   index: number
   total: number
-  onEdit: (lessonId: string, title: string, sectionName: string, kind: LessonKind) => void
+  onEdit: (lesson: Lesson, sectionName: string) => void
   onDelete: (lessonId: string) => void
   onMoveUp: (lessonId: string) => void
   onMoveDown: (lessonId: string) => void
@@ -44,16 +44,18 @@ export function LessonRow({
           </span>
         )}
         <span className="ml-3 text-xs text-slate-400">{lesson.problems.length}問</span>
+        <span
+          className="ml-2 text-xs text-rose-500"
+          title="レッスンを終えたときに使うハートの数（「編集」で変える）"
+        >
+          {heartCostLabel(lesson.problems, lesson.kind, lesson.heartCost)}
+        </span>
       </div>
       <div className="flex items-center gap-2">
         <Link to={`/lessons/problems/${lesson.id}`} onClick={(e) => e.stopPropagation()}>
           <ActionButton variant="primary">問題編集</ActionButton>
         </Link>
-        <ActionButton
-          onClick={() => onEdit(lesson.id, lesson.title, sectionName, lesson.kind ?? 'normal')}
-        >
-          編集
-        </ActionButton>
+        <ActionButton onClick={() => onEdit(lesson, sectionName)}>編集</ActionButton>
         <ActionButton
           variant="danger"
           // 確認は一覧の削除ダイアログ（影響を出す）で行う

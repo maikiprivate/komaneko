@@ -9,6 +9,7 @@
  * 「くらべる相手」に前のコース（バックアップのファイルか、lessonFullExport の JSON）を選ぶと、
  * その相手にないレッスンとステップに NEW の印を付ける（くらべ方は lib/lesson/compare.ts）。
  * 取り込む前にバックアップを書き出しておき、取り込んだあとにそれを選ぶと、増えたものが分かる。
+ * 各レッスンの「解いて確かめる」・各ステップの「ここから解く」で、アプリと同じ画面で解ける（LessonPlayer）。
  */
 
 import type { LessonStepType } from '@komaneko/shared'
@@ -21,6 +22,7 @@ import { NewBadge, StepPreview } from '../../components/lesson/overview/StepPrev
 import { koma, newMark, roundedFont, stepAccents } from '../../components/lesson/overview/theme'
 import { type CompareCourse, compareCourse, readLessonExport } from '../../lib/lesson/compare'
 import { summarizeLesson } from '../../lib/lesson/overview'
+import { lessonPlayPath } from '../../lib/lesson/player'
 
 /** くらべる相手（前のコース） */
 interface Baseline {
@@ -121,7 +123,8 @@ function StatusPill({ status }: { status: CourseStatus }) {
   )
 }
 
-function HeartPill({ usesHearts }: { usesHearts: boolean }) {
+function HeartPill({ heartCost }: { heartCost: number }) {
+  const usesHearts = heartCost > 0
   return (
     <span
       className="inline-flex items-center gap-1 rounded-full px-2 py-[1px] text-[10.5px] font-bold"
@@ -138,7 +141,7 @@ function HeartPill({ usesHearts }: { usesHearts: boolean }) {
           strokeWidth="2"
         />
       </svg>
-      {usesHearts ? 'ハートを使う' : 'ハートなし'}
+      {usesHearts ? `ハート ${heartCost}` : 'ハートなし'}
     </span>
   )
 }
@@ -575,7 +578,7 @@ export function LessonOverview() {
                 )}
                 <div className="space-y-6">
                   {section.lessons.map((lesson, li) => {
-                    const summary = summarizeLesson(lesson.problems, lesson.kind)
+                    const summary = summarizeLesson(lesson.problems, lesson.kind, lesson.heartCost)
                     const fresh = newByLesson.get(lesson.id)
                     return (
                       <div
@@ -624,16 +627,31 @@ export function LessonOverview() {
                           </span>
                           <TypeDots counts={summary.counts} />
                           <span className="flex items-center gap-1.5">
-                            <HeartPill usesHearts={summary.usesHearts} />
+                            <HeartPill heartCost={summary.heartCost} />
                             <StatusPill status={course.status} />
                           </span>
-                          <Link
-                            to={`/lessons/problems/${lesson.id}`}
-                            className="ml-auto rounded-full border px-3 py-1 text-[12px] font-bold hover:brightness-95 bg-white print:hidden"
-                            style={{ borderColor: koma.line, color: koma.orangeInk }}
-                          >
-                            問題編集へ →
-                          </Link>
+                          <span className="ml-auto flex items-center gap-2 print:hidden">
+                            {lesson.problems.length > 0 && (
+                              <Link
+                                to={lessonPlayPath(lesson.id)}
+                                className="rounded-full px-3 py-1 text-[12px] font-extrabold text-white hover:brightness-105"
+                                style={{
+                                  background: koma.orange,
+                                  boxShadow: `0 2px 0 ${koma.orangeDeep}`,
+                                }}
+                                title="アプリと同じ画面で解いて確かめる（ハート・記録なし）"
+                              >
+                                ▶ 解いて確かめる
+                              </Link>
+                            )}
+                            <Link
+                              to={`/lessons/problems/${lesson.id}`}
+                              className="rounded-full border px-3 py-1 text-[12px] font-bold hover:brightness-95 bg-white"
+                              style={{ borderColor: koma.line, color: koma.orangeInk }}
+                            >
+                              問題編集へ →
+                            </Link>
+                          </span>
                         </div>
                         {lesson.problems.length === 0 ? (
                           <p className="text-sm" style={{ color: koma.inkMute }}>

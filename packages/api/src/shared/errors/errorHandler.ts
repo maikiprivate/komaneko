@@ -1,4 +1,5 @@
 import type { FastifyError, FastifyReply, FastifyRequest } from 'fastify'
+import { reportError } from '../monitoring/errorReporter.js'
 import { AppError } from './AppError.js'
 import type { ErrorCode } from './errorCodes.js'
 import { ErrorCodes } from './errorCodes.js'
@@ -68,6 +69,11 @@ export function errorHandler(error: FastifyError, request: FastifyRequest, reply
 
   // その他のエラー（予期しないエラー）
   request.log.error({ err: error }, 'Unexpected error')
+  reportError(error, {
+    method: request.method,
+    route: request.routeOptions?.url,
+    requestId: request.id,
+  })
   return reply.status(500).send({
     error: {
       code: 'INTERNAL_ERROR',

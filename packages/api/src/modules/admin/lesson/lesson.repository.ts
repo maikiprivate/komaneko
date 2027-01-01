@@ -309,6 +309,7 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
           order: data.order,
           title: data.title,
           ...(data.kind !== undefined && { kind: data.kind }),
+          ...(data.heartCost !== undefined && { heartCost: data.heartCost }),
           sectionId: data.sectionId,
         },
       })
@@ -320,6 +321,7 @@ export function createLessonRepository(prisma: PrismaClient): LessonRepository {
         data: {
           ...(data.title !== undefined && { title: data.title }),
           ...(data.kind !== undefined && { kind: data.kind }),
+          ...(data.heartCost !== undefined && { heartCost: data.heartCost }),
         },
       })
     },

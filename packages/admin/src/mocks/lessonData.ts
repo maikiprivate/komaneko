@@ -4,7 +4,7 @@
  * 階層構造: Course → Section → Lesson → Problem
  */
 
-import type { CourseStatus, LessonKind } from '@komaneko/shared'
+import type { CourseStatus, LessonKind, LessonStepType } from '@komaneko/shared'
 import type { CorrectMove, MoveTree } from '../lib/lesson/types'
 
 // =============================================================================
@@ -21,6 +21,8 @@ export type { CorrectMove }
 export interface Problem {
   id: string
   order: number
+  /** ステップの種類（省略時は move。ハートの数の自動に使う） */
+  type?: LessonStepType
   sfen: string
   instruction: string
   correctMove: CorrectMove
@@ -35,6 +37,8 @@ export interface Lesson {
   title: string
   /** レッスンの種類（省略時は normal。review = おさらい） */
   kind?: LessonKind
+  /** 完了で使うハートの数（0〜10）。null・省略は自動（座学・おさらいは0、ほかは1） */
+  heartCost?: number | null
   problems: Problem[]
 }
 
