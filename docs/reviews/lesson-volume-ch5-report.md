@@ -100,6 +100,7 @@
 - `pnpm --filter @komaneko/admin audit:text`: 指摘0（第5章は200問を点検）
 - テスト: `chuban.test.ts` 33件すべて通る（アプリの判定で、応用・実戦は正解がやねうら王の手だけ・相手の応手が合法手・3手目の前に相手の手が出ること、中級の手筋の型はアプリのルールで決めた手だけが正解になること、seed 1〜12 で壊れた問題0、難しさの確かめ、前からある問題が変わらないこと）
 - 型チェック（`tsc -b`、`tsc -p tsconfig.scripts.json`）・biome（変えたファイル）: 通る
+- `origin/feature/kojuku-fixes`（16b4fab。第2章の追加と「正解が2つ以上ある問題」の直し）を merge したあと: 第5章の出力は変わらず、3つの点検をもう一度動かしてどれも0件（厳しい点検は第2章も入れて全章0）。`chuban.test.ts`・`textCheck.test.ts`・`generator.test.ts`・`soundness.test.ts`（209件）と型チェックが通る。merge でぶつかったのは点検のキャッシュと一覧の4ファイルだけで、キャッシュは両方をまとめ、一覧は点検で作り直した
 
 - admin の全テスト（`npx vitest run`、packages/admin）: 33ファイル・819件すべて通る
 
