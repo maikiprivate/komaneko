@@ -20,10 +20,17 @@
 
 import { isCheck } from '../../../src/lib/shogi/rules'
 import type { BoardState, CapturedPieces, PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, inBoard, legalMoves, samePos } from '../board'
+import {
+  type ChoiceRead,
+  choiceVerdict,
+  kifuLine,
+  readChoice,
+} from '../../content-audit/yaneuraou/choice'
+import { type Placement, inBoard, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, Pattern, PatternContext, Sampled, Step } from '../generator'
 import { moveGain } from '../material'
 import type { Rng } from '../rng'
+import { soundnessEnabled } from '../soundness'
 import { reach } from './pieceMoves'
 import { PIECE_LABEL, add, isDrop, rulePattern, sq } from './rule'
 import { overSet } from './winningPatterns'
@@ -385,8 +392,10 @@ export const hayasaJigyoku = rulePattern<{ king: Position }>({
     return null
   },
   meta: (_ctx, p): YoseMateMeta => ({ kind: 'mate', idea: 'jigyoku', king: p.king }),
-  instruction: () =>
-    '自分の玉に詰めろがかかっているにゃ。でも、相手より速ければ受けなくていいにゃ。いちばん速い手を指すにゃ！',
+  instruction: () => UKE_OR_ATTACK,
+  hint: () => ({
+    text: '相手が次に指すと詰む手をさがして、自分の王手で先に詰むかもくらべるにゃ。',
+  }),
   explanation: (ctx, _p, correct) =>
     `${how(ctx.state, correct[0])}と詰みにゃ！自分の玉が詰む前に、相手の玉を詰ませたにゃ。どちらが速いかを数えて、速いほうが勝つにゃ。`,
 })
@@ -538,16 +547,90 @@ export const hisshi = rulePattern<{ king: Position }>({
 // 自玉の安全度: 遅ければ受ける
 // =============================================================================
 
+/** 受けるか、先に詰ませるか（uke と hayasaJigyoku で同じ指示文。どちらの問題かを指示文で言わない） */
+const UKE_OR_ATTACK =
+  '自分の玉に詰めろがかかっているにゃ。受けるか、先に詰ませるか。いちばんよい手を指すにゃ！'
+
+/**
+ * 受けの問題で、やねうら王で確かめる基準: 正解で負けていない（0点以上）・ほかのどの手より300点以上よい。
+ * 厳しい点検（strict.ts）の150点より広く取る（読む局面の数がちがうと、点数が100点ほどずれることがある）
+ */
+const UKE_MIN_SCORE = 0
+const UKE_MARGIN = 300
+/** 正解に残す受けは、いちばんよい受けから100点以内（いつもの点検の「150点以内は問題なし」より狭く） */
+const UKE_KEEP = 100
+
+/**
+ * 受けの正解（王手でなく、自玉の詰めろを消す手）を、やねうら王の点数でしぼる（局面ごとに1回）。
+ * 問題の確かめが有効なとき（入門の生成）だけ読む。受けても負け・受けの中で差が大きい・受けない手でも同じくらい、
+ * の局面は正解なし（その局面は使わない）
+ */
+const ukeAnswers = (() => {
+  const cache = new WeakMap<PatternContext, { keep: Set<string>; read: ChoiceRead | null }>()
+  return (ctx: PatternContext) => {
+    const hit = cache.get(ctx)
+    if (hit) return hit
+    const base = ctx.legal.filter((m) => ukeMove(m, ctx))
+    let out = { keep: new Set(base.map((m) => m.sfen)), read: null as ChoiceRead | null }
+    const cheap =
+      base.length > 0 &&
+      base.length <= 6 &&
+      ctx.legal.some((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m)) &&
+      !overSet(ctx.state)
+    if (soundnessEnabled() && cheap) {
+      const read = readChoice(
+        ctx.sfen,
+        base.map((m) => m.sfen),
+      )
+      const v = read
+        ? choiceVerdict(read, { margin: UKE_MARGIN, minScore: UKE_MIN_SCORE, keepWithin: UKE_KEEP })
+        : null
+      out = v?.ok
+        ? { keep: new Set(v.answers.map((a) => a.move)), read }
+        : { keep: new Set(), read }
+    }
+    cache.set(ctx, out)
+    return out
+  }
+})()
+
+/** 相手が次に詰ませる手（先手が手を指さなかったら）。なければ null */
+function threatMove(state: BoardState): LegalMove | null {
+  return mateMoves(withTurn(state, G), G)[0] ?? null
+}
+
+/** 自分の手 m のあと、相手が詰ませる手（なければ null） */
+function threatAfter(state: BoardState, m: LegalMove): LegalMove | null {
+  return mateMoves(play(state, m), G)[0] ?? null
+}
+
+/** 正解の受けで、相手の詰ませる手がなぜ消えたか（盤から決める） */
+function ukeReason(ctx: PatternContext, m: LegalMove, threat: LegalMove): string {
+  const moving = m.move.type === 'move' ? ctx.state.board[m.move.from.row][m.move.from.col] : null
+  const taken = ctx.state.board[m.move.to.row][m.move.to.col]
+  const t = threat.move.to
+  if (moving?.type === 'ou')
+    return `玉が${squareName(m.move.to)}へ逃げるので、${squareName(t)}に駒を打たれても詰まないにゃ`
+  if (taken?.owner === G && reach(taken.type, m.move.to, G).some((x) => samePos(x, t)))
+    return `${squareName(t)}をささえていた${label(taken.type)}を取ったので、${squareName(t)}に打たれても玉で取れるにゃ`
+  const after = play(ctx.state, m)
+  const covered = legalMoves(withTurn(after, S), S).some(
+    (x) => samePos(x.move.to, t) && x.move.type === 'move',
+  )
+  if (covered) return `${squareName(t)}に自分の駒が利くので、${squareName(t)}に打たれても取れるにゃ`
+  return `${squareName(t)}に打たれても詰まない形になったにゃ`
+}
+
 export const uke = rulePattern<{ king: Position }>({
   id: 'yose-uke',
   description:
-    '自分の玉に詰めろがかかっている。相手の玉には詰めろはかけられるが、王手の連続では詰まない（相手のほうが速い）。王手をせずに、自玉の詰めろを消す',
+    '自分の玉に詰めろがかかっている。相手の玉には詰めろはかけられるが、王手の連続では詰まない（相手のほうが速い）。王手をせずに、自玉の詰めろを消す。やねうら王で、正しく受ければ負けでなく、ほかのどの手より150点以上よい局面だけを使う（choice.json）',
   promotion: 'allow',
-  // 受け方はいくつもある（玉を逃がす・頭に利きを足す・ささえの駒を取る）。どれも正解にする
   maxCorrect: 6,
+  maxAttempts: 200_000,
   sample: (rng) =>
     toSampled(sampleYose(rng, { senteKing: 'threat', hand: [0, 0], attackers: [2, 3] })),
-  correct: (m, ctx) => ukeMove(m, ctx),
+  correct: (m, ctx) => ukeMove(m, ctx) && ukeAnswers(ctx).keep.has(m.sfen),
   check: (ctx) => {
     // 自玉の詰めろ・相手の玉が詰まないこと・王手が受けにならないことは ukeGate で確かめた（そうでなければ正解の手がない）
     if (!ukeGate(ctx)) return '受けの問題にならない'
@@ -555,14 +638,64 @@ export const uke = rulePattern<{ king: Position }>({
     const traps = ctx.legal.filter((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
     if (traps.length === 0) return '受けない詰めろがない'
     if (overSet(ctx.state)) return '駒1組より多い駒がある'
+    if (!threatMove(ctx.state)) return '相手の詰ませる手がない'
+    if (soundnessEnabled() && !ukeAnswers(ctx).read) return 'やねうら王で読めない'
     return null
   },
   soundness: ['mated', 'coop', 'mate', 'engine'],
   meta: (): UkeMeta => ({ kind: 'uke' }),
-  instruction: () =>
-    '自分の玉に詰めろがかかっているにゃ。相手の玉はすぐには詰まないにゃ。王手をしないで、まず自分の玉を受けるにゃ！',
-  explanation: (ctx, _p, correct) =>
-    `${howAll(ctx.state, correct, '受ける手を指す')}と、自分の玉の詰めろが消えたにゃ。相手のほうが速いときに詰めろをかけ返しても、先に詰まされてしまうにゃ。`,
+  instruction: () => UKE_OR_ATTACK,
+  hint: () => ({
+    text: '相手が次に指すと詰む手をさがして、自分の王手で先に詰むかもくらべるにゃ。',
+  }),
+  explanation: (ctx, _p, correct) => {
+    const threat = threatMove(ctx.state)
+    const goteTurn = ctx.sfen.replace(' b ', ' w ')
+    const threatText = threat ? kifuLine(goteTurn, [threat.sfen])[0] : ''
+    const head = `相手は次に${threatText}で詰ませる形にゃ（詰めろ）。相手の玉は王手を続けても詰まないから、先に受けるにゃ。`
+    // 正解が2つ以上なら、どの正解を指した人にも合うように全部の受けを書く（アプリは解説を1つしか持てない）
+    const labels = correct.map((c) => kifuLine(ctx.sfen, [c.sfen])[0])
+    const reasons = correct.map((c) => (threat ? ukeReason(ctx, c, threat) : '詰めろが消えるにゃ'))
+    const kingOnly =
+      threat &&
+      correct.every(
+        (c) =>
+          c.move.type === 'move' &&
+          ctx.state.board[c.move.from.row][c.move.from.col]?.type === 'ou',
+      )
+    const answer =
+      correct.length === 1
+        ? `${labels[0]}と受けると、${reasons[0]}。`
+        : kingOnly
+          ? `${labels.join('か')}と受けるにゃ。玉が${correct.map((c) => squareName(c.move.to)).join('か')}へ逃げるので、${squareName(threat.move.to)}に駒を打たれても詰まないにゃ。`
+          : `${labels.join('か')}と受けるにゃ。${correct.map((_, i) => `${labels[i]}なら、${reasons[i]}。`).join('')}`
+    // やねうら王の読み筋から、相手の次の手（正解ごと）
+    const read = ukeAnswers(ctx).read
+    const nexts = correct.map((c) => {
+      const pv = read?.answers.find((a) => a.move === c.sfen)?.pv ?? []
+      return pv.length >= 2 ? kifuLine(ctx.sfen, pv.slice(0, 2))[1] : ''
+    })
+    const after =
+      correct.length === 1
+        ? nexts[0]
+          ? `相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
+          : ''
+        : nexts.every((x) => x && x === nexts[0])
+          ? `どちらのあとに相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
+          : nexts.every(Boolean)
+            ? `${correct.map((_, i) => `${labels[i]}には${nexts[i]}`).join('、')}と指してきても、自分の玉は詰まないにゃ。`
+            : ''
+    const trap = ctx.legal.find((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
+    const trapThreat = trap ? threatAfter(ctx.state, trap) : null
+    const trapText =
+      trap && trapThreat
+        ? (() => {
+            const [t1, t2] = kifuLine(ctx.sfen, [trap.sfen, trapThreat.sfen])
+            return `${t1}と詰めろをかけ返しても、${t2}で先に詰まされてしまうにゃ。`
+          })()
+        : ''
+    return `${head}${answer}${after}${trapText}`
+  },
 })
 
 // =============================================================================

@@ -40,6 +40,8 @@ export interface ReviewOptions {
   units: UnitKind[]
   /** 何レッスン目のあとに入れるか（既定 3）。レッスンがこれより少ないユニットには入れない */
   after?: number
+  /** おさらいを入れない解説ユニット（セクションの番号 0 始まり。もう6レッスンあるユニットなど） */
+  skip?: number[]
   /** 1レッスンの問題の数（要点スライドを除く。既定 8。5〜8） */
   count?: number
   /** レッスン名（セクションの番号 0 始まり → 名前）。省略時は「おさらい」 */
@@ -252,7 +254,14 @@ function summarySlide(
 
 /** おさらいのレッスンを入れたコースの定義を返す（元の定義は変えない） */
 export function withReviewLessons(spec: CourseSpec, options: ReviewOptions): CourseSpec {
-  const { units, after = DEFAULT_AFTER, count = DEFAULT_COUNT, titles = {}, summaries } = options
+  const {
+    units,
+    after = DEFAULT_AFTER,
+    count = DEFAULT_COUNT,
+    titles = {},
+    summaries,
+    skip = [],
+  } = options
   if (units.length !== spec.sections.length) {
     throw new Error(
       `${spec.courseTitle}: units（${units.length}）とセクションの数（${spec.sections.length}）が合わない`,
@@ -276,7 +285,7 @@ export function withReviewLessons(spec: CourseSpec, options: ReviewOptions): Cou
 
   const usedKeys = new Set<string>()
   const sections = spec.sections.map((section, u) => {
-    if (units[u] !== 'L' || section.lessons.length < after) return section
+    if (units[u] !== 'L' || section.lessons.length < after || skip.includes(u)) return section
 
     const range = (from: number, to: number) =>
       Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => to - i).filter((x) => x >= 0)

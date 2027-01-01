@@ -6,17 +6,60 @@
  * 文字の検索はブラウザの検索（⌘F / Ctrl+F）を使う。
  * データは管理用のコース一覧 API（GET /api/admin/lesson/courses）。中身まで入っている。
  * 各レッスンの「解いて確かめる」・各ステップの「ここから解く」で、アプリと同じ画面で解ける（LessonPlayer）。
+ *
+ * 「くらべる相手」に前のコース（バックアップのファイルか、lessonFullExport の JSON）を選ぶと、
+ * その相手にないレッスンとステップに NEW の印を付ける（くらべ方は lib/lesson/compare.ts）。
+ * 取り込む前にバックアップを書き出しておき、取り込んだあとにそれを選ぶと、増えたものが分かる。
  */
 
 import type { LessonStepType } from '@komaneko/shared'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
+import { type BackupFileInfo, getBackupFiles, readBackupFileJson } from '../../api/backup'
 import { type ApiCourse, type CourseStatus, getCourses } from '../../api/lesson'
-import { StepPreview } from '../../components/lesson/overview/StepPreview'
-import { koma, roundedFont, stepAccents } from '../../components/lesson/overview/theme'
+import { NewBadge, StepPreview } from '../../components/lesson/overview/StepPreview'
+import { koma, newMark, roundedFont, stepAccents } from '../../components/lesson/overview/theme'
+import { type CompareCourse, compareCourse, readLessonExport } from '../../lib/lesson/compare'
 import { summarizeLesson } from '../../lib/lesson/overview'
 import { lessonPlayPath } from '../../lib/lesson/player'
+
+/** くらべる相手（前のコース） */
+interface Baseline {
+  /** 表示名（ファイル名） */
+  name: string
+  courses: CompareCourse[]
+}
+
+/** くらべる相手を覚えておく場所（ページを開き直しても残す） */
+const BASELINE_STORAGE = 'lessonOverview.baseline'
+
+function loadBaseline(): Baseline | null {
+  try {
+    const raw = localStorage.getItem(BASELINE_STORAGE)
+    if (!raw) return null
+    const data = JSON.parse(raw) as { name?: unknown; items?: unknown }
+    const courses = readLessonExport(data)
+    return courses && typeof data.name === 'string' ? { name: data.name, courses } : null
+  } catch {
+    return null
+  }
+}
+
+function saveBaseline(baseline: Baseline | null) {
+  try {
+    if (baseline) {
+      localStorage.setItem(
+        BASELINE_STORAGE,
+        JSON.stringify({ name: baseline.name, items: baseline.courses }),
+      )
+    } else {
+      localStorage.removeItem(BASELINE_STORAGE)
+    }
+  } catch {
+    // 大きすぎて覚えられないときは、開いている間だけ使う
+  }
+}
 
 /** 上の見出しの高さ（目次の sticky の位置と、飛び先の余白に使う） */
 const HEADER_HEIGHT = 72
@@ -110,6 +153,54 @@ export function LessonOverview() {
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const tocRef = useRef<HTMLElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [baseline, setBaselineState] = useState<Baseline | null>(loadBaseline)
+  const [baselineError, setBaselineError] = useState<string | null>(null)
+  const [backupFiles, setBackupFiles] = useState<BackupFileInfo[]>([])
+
+  const setBaseline = useCallback((next: Baseline | null) => {
+    setBaselineState(next)
+    saveBaseline(next)
+    setBaselineError(null)
+  }, [])
+
+  useEffect(() => {
+    getBackupFiles()
+      .then((files) => setBackupFiles(files.filter((f) => f.type === 'lesson')))
+      .catch(() => setBackupFiles([]))
+  }, [])
+
+  /** くらべる相手を JSON から作る（形が違えばエラーを出す） */
+  const applyBaselineData = useCallback(
+    (name: string, data: unknown) => {
+      const courses = readLessonExport(data)
+      if (!courses) {
+        setBaselineError(`${name} はレッスンの書き出し（lessonFullExport）の形ではありません`)
+        return
+      }
+      setBaseline({ name, courses })
+    },
+    [setBaseline],
+  )
+
+  const chooseBaseline = (value: string) => {
+    if (value === '') setBaseline(null)
+    else if (value === '__file__') fileInputRef.current?.click()
+    else if (value.startsWith('backup:')) {
+      const filename = value.slice('backup:'.length)
+      readBackupFileJson(filename)
+        .then((data) => applyBaselineData(filename, data))
+        .catch((e) => setBaselineError(e instanceof Error ? e.message : '読めませんでした'))
+    }
+  }
+
+  const onBaselineFile = (file: File | undefined) => {
+    if (!file) return
+    file
+      .text()
+      .then((text) => applyBaselineData(file.name, JSON.parse(text)))
+      .catch(() => setBaselineError(`${file.name} を JSON として読めませんでした`))
+  }
 
   useEffect(() => {
     getCourses()
@@ -132,6 +223,24 @@ export function LessonOverview() {
       ...summarizeLesson(lessons.flatMap((l) => l.problems)),
     }
   }, [course])
+
+  /** くらべる相手とくらべた結果（くらべる相手がなければ null） */
+  const comparison = useMemo(
+    () => (course && baseline ? compareCourse(course, baseline.courses) : null),
+    [course, baseline],
+  )
+  /** レッスンの ID → 新しいレッスンか・足したステップの ID */
+  const newByLesson = useMemo(() => {
+    const out = new Map<string, { isNew: boolean; added: Set<string> }>()
+    for (const l of comparison?.lessons ?? []) {
+      if (!l.lesson.id) continue
+      out.set(l.lesson.id, {
+        isNew: l.isNew,
+        added: new Set(l.added.flatMap((a) => (a.problem.id ? [a.problem.id] : []))),
+      })
+    }
+    return out
+  }, [comparison])
 
   /** レイアウトのスクロールする要素（管理画面の main） */
   const getScroller = useCallback(
@@ -239,7 +348,7 @@ export function LessonOverview() {
           </div>
         </div>
         <div
-          className="hidden lg:flex items-center gap-3 text-[12px] font-bold pl-4 border-l"
+          className="hidden xl:flex items-center gap-3 text-[12px] font-bold pl-4 border-l"
           style={{ color: koma.inkSub, borderColor: koma.line }}
         >
           <span className="tabular-nums">
@@ -264,10 +373,44 @@ export function LessonOverview() {
               </option>
             ))}
           </select>
+          <select
+            value={baseline ? '__current__' : ''}
+            onChange={(e) => chooseBaseline(e.target.value)}
+            className="h-9 pl-3 pr-8 rounded-full border bg-white text-[13px] font-bold w-[9.5rem]"
+            style={{
+              borderColor: baseline ? newMark.main : koma.line,
+              color: baseline ? newMark.ink : koma.ink,
+            }}
+            aria-label="くらべる相手"
+            title="前のコースとくらべて、新しいレッスン・ステップに NEW の印を付ける"
+          >
+            <option value="">くらべない</option>
+            {baseline && (
+              <option value="__current__" disabled>
+                NEW: {baseline.name}
+              </option>
+            )}
+            {backupFiles.map((f) => (
+              <option key={f.filename} value={`backup:${f.filename}`}>
+                バックアップ: {f.filename}
+              </option>
+            ))}
+            <option value="__file__">ファイルを選ぶ…</option>
+          </select>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              onBaselineFile(e.target.files?.[0])
+              e.target.value = ''
+            }}
+          />
           <button
             type="button"
             onClick={() => window.print()}
-            className="h-9 px-4 rounded-full text-[13px] font-extrabold text-white hover:brightness-105"
+            className="h-9 px-4 rounded-full text-[13px] font-extrabold text-white hover:brightness-105 whitespace-nowrap shrink-0"
             style={{ background: koma.orange, boxShadow: `0 3px 0 ${koma.orangeDeep}` }}
           >
             印刷・PDF
@@ -333,6 +476,20 @@ export function LessonOverview() {
                                 ↻
                               </span>
                             )}
+                            {newByLesson.get(lesson.id)?.isNew && (
+                              <span className="ml-1.5 align-middle">
+                                <NewBadge />
+                              </span>
+                            )}
+                            {(newByLesson.get(lesson.id)?.added.size ?? 0) > 0 && (
+                              <span
+                                className="ml-1.5 text-[11px] font-extrabold tabular-nums"
+                                style={{ color: newMark.ink }}
+                                title="足したステップの数"
+                              >
+                                +{newByLesson.get(lesson.id)?.added.size}
+                              </span>
+                            )}
                           </button>
                         </li>
                       )
@@ -357,6 +514,36 @@ export function LessonOverview() {
           <p className="text-[11px] mb-8 print:hidden" style={{ color: koma.inkFaint }}>
             文字の検索はブラウザの検索（⌘F / Ctrl+F）で。公開状態はコース単位です。
           </p>
+          {baselineError && (
+            <p className="mb-6 text-[13px] font-bold text-red-600">{baselineError}</p>
+          )}
+          {baseline && comparison && (
+            <div
+              className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[14px] border-2 px-4 py-3 text-[13px] font-bold"
+              style={{ borderColor: newMark.main, background: newMark.soft, color: newMark.ink }}
+            >
+              <NewBadge />
+              <span>くらべる相手: {baseline.name}</span>
+              {comparison.baselineFound ? (
+                <span className="tabular-nums">
+                  新しいレッスン {comparison.newLessonCount}・前からあるレッスンに足したステップ{' '}
+                  {comparison.addedStepCount}
+                  {comparison.removedLessons.length > 0 &&
+                    `・なくなったレッスン ${comparison.removedLessons.length}`}
+                </span>
+              ) : (
+                <span>くらべる相手にこのコースがありません</span>
+              )}
+              <button
+                type="button"
+                onClick={() => setBaseline(null)}
+                className="ml-auto rounded-full border bg-white px-3 py-0.5 text-[12px] print:hidden"
+                style={{ borderColor: newMark.main }}
+              >
+                くらべるのをやめる
+              </button>
+            </div>
+          )}
 
           {course.sections.length === 0 && (
             <p className="text-sm" style={{ color: koma.inkMute }}>
@@ -392,12 +579,17 @@ export function LessonOverview() {
                 <div className="space-y-6">
                   {section.lessons.map((lesson, li) => {
                     const summary = summarizeLesson(lesson.problems, lesson.kind, lesson.heartCost)
+                    const fresh = newByLesson.get(lesson.id)
                     return (
                       <div
                         key={lesson.id}
                         id={lessonAnchor(lesson.id)}
                         className="rounded-[22px] bg-white border p-5"
-                        style={{ borderColor: koma.line, boxShadow: `0 4px 0 ${koma.cardStep}` }}
+                        style={{
+                          borderColor: fresh?.isNew ? newMark.main : koma.line,
+                          borderWidth: fresh?.isNew ? 2 : 1,
+                          boxShadow: `0 4px 0 ${koma.cardStep}`,
+                        }}
                       >
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 break-after-avoid">
                           <span
@@ -411,6 +603,10 @@ export function LessonOverview() {
                             {si + 1}-{li + 1}
                           </span>
                           <h3 className="text-[17px] font-extrabold">{lesson.title}</h3>
+                          {fresh?.isNew && <NewBadge label="NEW レッスン" />}
+                          {fresh && fresh.added.size > 0 && (
+                            <NewBadge label={`ステップを ${fresh.added.size} つ足した`} />
+                          )}
                           {lesson.kind === 'review' && (
                             <span
                               className="rounded-full px-2.5 py-0.5 text-[11.5px] font-extrabold"
@@ -469,6 +665,7 @@ export function LessonOverview() {
                                 problem={problem}
                                 index={pi}
                                 lessonId={lesson.id}
+                                isNew={fresh?.added.has(problem.id) ?? false}
                               />
                             ))}
                           </div>

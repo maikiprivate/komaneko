@@ -11,7 +11,13 @@
  * LLM は使わない。盤面も正解も、ここでの計算だけで決まる。
  */
 
-import type { MoveTreeStep, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+import type {
+  MoveHint,
+  MoveStepContent,
+  MoveTreeStep,
+  QuizStepContent,
+  SlideStepContent,
+} from '@komaneko/shared'
 import { applyMove } from '../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../src/lib/shogi/rules'
 import type {
@@ -31,6 +37,7 @@ import {
   renderBoard,
   toSfen,
 } from './board'
+import { difficultyIssues } from './difficulty'
 import { checkSingle } from './material'
 import { isAllowedPiece, piecesIn, withPieces } from './pieces'
 import type { ReviewInfo, ReviewSource } from './review'
@@ -47,6 +54,15 @@ export function stepMove(step: Step): string {
 
 /** 難しさ（1 = ★ やさしい、2 = ★★ ふつう、3 = ★★★ むずかしい） */
 export type Difficulty = 1 | 2 | 3
+
+/**
+ * 問題の段階（docs/plans/lesson-volume-up.md の4）
+ * - basic: 教えたいことだけが盤にある（いままでの問題。省略時もこれ）
+ * - applied（応用）: 同じ概念に、まぎれを1つ以上足す。候補の手12以上・「取れば正解」にしない・指示文が手を言わない
+ * - real（実戦に近い）: 応用の条件に加えて、両方の玉がある実戦の形（囲い・終盤）か、2〜3手読む
+ * applied・real の問題は、生成の中で「難しさの確かめ」（difficulty.ts）に通るものだけを採る
+ */
+export type Level = 'basic' | 'applied' | 'real'
 
 /** 合法手1つ（Move と SFEN文字列） */
 export interface LegalMove {
@@ -85,6 +101,8 @@ export interface Sampled {
 export interface Pattern {
   /** 型のID（レポート用） */
   id: string
+  /** 応用・実戦の難しさの確かめで、候補の手の数の下限（既定 difficulty.ts の MIN_CANDIDATES。両王手など手が少ない型だけ下げる） */
+  minCandidates?: number
   /** 型の説明（レポート用） */
   description: string
   /** ランダムに駒を置く */
@@ -95,10 +113,22 @@ export interface Pattern {
   solve(ctx: PatternContext, params: Record<string, unknown>): Step[][]
   instruction(ctx: PatternContext, params: Record<string, unknown>): string
   explanation(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): string
+  /**
+   * ヒント（応用・実戦の型で書く）。答えの駒・升は言わず、見る場所と考え方だけ。
+   * 書くと、アプリはヒントのボタンで答えの駒を光らせず、これを出す（lessonFullExport の content.hint）
+   */
+  hint?(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): MoveHint
+  /** 局面を作り直す回数の上限（省略時 3000。条件のきびしい応用・実戦の型で増やす） */
+  maxAttempts?: number
   /** 盤面図で色を付けるマス（省略時は正解手の移動元・移動先から作る） */
   marks?(ctx: PatternContext, params: Record<string, unknown>, moveTree: Step[][]): BoardMarks
   /** 難しさ（レポート・viewer 用。lessonFullExport には出さない） */
   difficulty?: Difficulty
+  /**
+   * 段階（省略 = basic）。applied・real の型は、コースの乱数を進めずに、自分の乱数で局面を作る
+   * （あとから足しても、ほかの問題が変わらないように。generateCourse）
+   */
+  level?: Level
   /**
    * 問題の意図（テスト用。lessonFullExport には出さない）
    * 2手の問題では、ゴールの条件と1手目の条件をここに書き、テストがアプリ側のルールで確かめる
@@ -159,8 +189,12 @@ export interface GeneratedProblem {
   moveTree: Step[][]
   instruction: string
   explanation: string
+  /** ヒント（Pattern.hint。応用・実戦） */
+  hint?: MoveHint
   /** 難しさ（レポート・viewer 用） */
   difficulty?: Difficulty
+  /** 段階（applied・real のときだけ。レポートの【応用】【実戦】） */
+  level?: Level
   /** 問題の意図（テスト用） */
   meta?: unknown
   /** 何回目の試行で採用されたか（レポート用） */
@@ -245,8 +279,13 @@ export function replaceUnsound(
   return { ...q, replaced: { sfen: p.sfen, signature: p.signature, issues } }
 }
 
+/** 応用・実戦の型か */
+export function isLeveled(pattern: Pick<Pattern, 'level'>): boolean {
+  return pattern.level === 'applied' || pattern.level === 'real'
+}
+
 /** 文字列から乱数の種を作る（FNV-1a） */
-function hashString(text: string): number {
+export function hashString(text: string): number {
   let h = 0x811c9dc5
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i)
@@ -268,7 +307,8 @@ function generateProblemWith(
     rejections[reason] = (rejections[reason] ?? 0) + 1
   }
 
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  const maxAttempts = pattern.maxAttempts ?? MAX_ATTEMPTS
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const sample = sound && pattern.soundSample ? pattern.soundSample : pattern.sample
     const { placements, subject, hand = {}, goteHand = {}, params = {} } = sample(rng)
 
@@ -342,6 +382,18 @@ function generateProblemWith(
       reject('正解手が作れなかった')
       continue
     }
+    if (isLeveled(pattern)) {
+      const hard = difficultyIssues(
+        ctx,
+        moveTree,
+        pattern.instruction(ctx, params),
+        pattern.minCandidates,
+      )
+      if (hard.length > 0) {
+        reject(`難しさの確かめに落ちた（${hard[0]}）`)
+        continue
+      }
+    }
 
     if (moveTree.some((seq) => reachesUnlearned(state, seq))) {
       reject('手順を進めると、まだ習っていない駒が出る')
@@ -375,7 +427,9 @@ function generateProblemWith(
       moveTree,
       instruction: pattern.instruction(ctx, params),
       explanation: pattern.explanation(ctx, params, moveTree),
+      ...(pattern.hint && { hint: pattern.hint(ctx, params, moveTree) }),
       difficulty: pattern.difficulty,
+      ...(isLeveled(pattern) && { level: pattern.level }),
       meta: pattern.meta?.(ctx, params),
       attempts: attempt,
       rejections,
@@ -405,7 +459,7 @@ function generateProblemWith(
     .map(([reason, n]) => `${reason}(${n})`)
     .join(', ')
   throw new Error(
-    `型 ${pattern.id}: ${MAX_ATTEMPTS}回試しても条件に合う局面が見つからなかった: ${top}`,
+    `型 ${pattern.id}: ${maxAttempts}回試しても条件に合う局面が見つからなかった: ${top}`,
   )
 }
 
@@ -438,7 +492,8 @@ export interface LessonFullExport {
           explanation: string
           /** 説明・クイズのときだけ書く（指す問題は省略 = move） */
           type?: 'slide' | 'quiz'
-          content?: SlideStepContent | QuizStepContent
+          /** 説明・クイズの中身。指す問題はヒント（応用・実戦）だけ */
+          content?: SlideStepContent | QuizStepContent | MoveStepContent
         }[]
       }[]
     }[]
@@ -614,6 +669,7 @@ export function generateCourse(
     section.lessons.map((lesson) => ({ section, lesson })),
   )
   const courseSfens = new Set<string>()
+  const leveledSfens = new Set<string>()
 
   const build = ({ section, lesson }: { section: { title: string }; lesson: SpecLesson }) => {
     const steps = lessonSteps(lesson)
@@ -626,7 +682,18 @@ export function generateCourse(
     for (const [i, step] of steps.entries()) {
       if (isLectureStep(step)) continue
       const pieces = isReview && lesson.review ? lesson.review.pieces[i] : lesson.pieces
-      const p = withPieces(pieces, () => generateProblem(step, rng, used))
+      // 応用・実戦の型は、コースの乱数を進めない（足しても、いままでの問題が変わらない）。
+      // 自分の乱数は、コースのシードと「セクション/レッスン/何ステップ目」から決める
+      const own = isLeveled(step)
+        ? createRng(hashString(`${rng.seed ?? 0}|${section.title}/${lesson.title}/${i}`))
+        : rng
+      // 応用・実戦は、コースのほかの応用・実戦とも同じ局面を出さない（いままでの問題の作り方は変えない）
+      const avoid = isLeveled(step) ? new Set([...used, ...leveledSfens]) : used
+      const p = withPieces(pieces, () => generateProblem(step, own, avoid))
+      if (isLeveled(step)) {
+        leveledSfens.add(p.sfen)
+        if (p.replaced) leveledSfens.add(p.replaced.sfen)
+      }
       used.add(p.sfen)
       used.add(p.signature)
       if (p.replaced) {
@@ -688,6 +755,7 @@ export function generateCourse(
             moveTree: p.moveTree,
             instruction: p.instruction,
             explanation: p.explanation,
+            ...(p.hint && { content: { hint: p.hint } }),
           }
         }),
       }

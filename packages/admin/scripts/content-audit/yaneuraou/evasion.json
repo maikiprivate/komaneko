@@ -1,0 +1,7856 @@
+{
+  "1+r1p1n2k/7gs/7pp/4N4/2L1R4/9/1K7/g2Np4/9 b GS 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": 978
+    },
+    "other": {
+      "move": "8g7f",
+      "score": 1870
+    },
+    "nodes": 3000000
+  },
+  "1+r2l3k/7gs/2P4pp/9/9/nK1P5/5G3/9/9 b GPs 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": -3255
+    },
+    "other": {
+      "move": "P*8e",
+      "score": -3436
+    },
+    "nodes": 3000000
+  },
+  "1+rp4k1/6gs1/5Lpp1/3LNR3/9/sK7/p8/9/9 b GPp 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 1637
+    },
+    "other": {
+      "move": "8f7e",
+      "score": 514
+    },
+    "nodes": 3000000
+  },
+  "1g1l2k2/n4gs2/5pp2/9/9/7L1/3K3P1/2g6/9 b SN 1|6g7h": {
+    "answer": {
+      "move": "6g7h",
+      "score": 1573
+    },
+    "other": {
+      "move": "6g5g",
+      "score": -114
+    },
+    "nodes": 3000000
+  },
+  "1g1l4k/7gs/7pp/5p3/1P7/3KnR3/9/9/9 b GS 1|6f5f": {
+    "answer": {
+      "move": "6f5f",
+      "score": 4476
+    },
+    "other": {
+      "move": "6f7e",
+      "score": 3853
+    },
+    "nodes": 3000000
+  },
+  "1g1p1pbk1/6gs1/N5pp1/9/nP2+p4/1K7/9/9/9 b SP 1|8f9e": {
+    "answer": {
+      "move": "8f9e",
+      "score": -815
+    },
+    "other": {
+      "move": "8f9f",
+      "score": -1795
+    },
+    "nodes": 3000000
+  },
+  "1g2p1k2/2l2gs2/3G1pp2/9/4P4/N1K6/s8/9/9 b GSP 1|7f8g": {
+    "answer": {
+      "move": "7f8g",
+      "score": 978
+    },
+    "other": {
+      "move": "7f6g",
+      "score": 1118
+    },
+    "nodes": 3000000
+  },
+  "1g2p3k/1s5gs/7pp/9/3N1B3/9/1K2+rL3/gp7/9 b GSPp 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": -2596
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -1808
+    },
+    "nodes": 3000000
+  },
+  "1g3n1k1/6gs1/6pp1/1n2G4/2n1N4/1K4+r2/2R6/9/9 b GPp 1|8f7e": {
+    "answer": {
+      "move": "8f7e",
+      "score": -163
+    },
+    "other": {
+      "move": "8f8e",
+      "score": -431
+    },
+    "nodes": 3000000
+  },
+  "1g5k1/4l1gsg/6pp1/9/9/3P5/2N6/4K4/5+pG2 b SN 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": -544
+    },
+    "other": {
+      "move": "5h6g",
+      "score": -1823
+    },
+    "nodes": 3000000
+  },
+  "1k+b2g2n/1sg6/1pp2B3/9/9/7K1/3G2n2/9/9 b SN 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 983
+    },
+    "other": {
+      "move": "2f3f",
+      "score": -207
+    },
+    "nodes": 3000000
+  },
+  "1k1g1p2n/1sg6/1pp3r2/7B1/3L1s3/4P4/6K2/9/9 b SPs 1|2d3c,2d3c+": {
+    "answer": {
+      "move": "2d3c+",
+      "score": 1837
+    },
+    "other": {
+      "move": "S*3e",
+      "score": -2584
+    },
+    "nodes": 3000000
+  },
+  "1k1l2s2/1sg6/1pp1Nls2/4L1G2/9/1R3K3/9/9/9 b GPp 1|3d4c": {
+    "answer": {
+      "move": "3d4c",
+      "score": 2644
+    },
+    "other": {
+      "move": "4f5g",
+      "score": 546
+    },
+    "nodes": 3000000
+  },
+  "1k1l3g1/1sg6/1ppp3r1/9/5L3/9/8p/5p1K1/5B3 b GS 1|4i2g": {
+    "answer": {
+      "move": "4i2g",
+      "score": -1216
+    },
+    "other": {
+      "move": "2h1g",
+      "score": -3904
+    },
+    "nodes": 3000000
+  },
+  "1k1l5/1sg6/1pp6/4P4/4R1n2/2r4K1/9/9/9 b GS 1|2f3e": {
+    "answer": {
+      "move": "2f3e",
+      "score": 1933
+    },
+    "other": {
+      "move": "2f2e",
+      "score": 1466
+    },
+    "nodes": 3000000
+  },
+  "1k1n1p2g/1sg6/1ppS2s1B/9/9/2r3K2/3P2p2/9/9 b GSp 1|G*6f": {
+    "answer": {
+      "move": "G*6f",
+      "score": -730
+    },
+    "other": {
+      "move": "3f3g",
+      "score": -1904
+    },
+    "nodes": 3000000
+  },
+  "1k1n2n2/1sg2l3/1pp6/9/9/1R7/5Ks2/1B5G1/9 b SN 1|4g3g": {
+    "answer": {
+      "move": "4g3g",
+      "score": 4000
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 1182
+    },
+    "nodes": 3000000
+  },
+  "1k1n3lg/1sg6/1pp6/3S2p2/3R5/7Kn/6S2/9/9 b GS 1|2f1f": {
+    "answer": {
+      "move": "2f1f",
+      "score": 4903
+    },
+    "other": {
+      "move": "2f1g",
+      "score": 3160
+    },
+    "nodes": 3000000
+  },
+  "1k1n3n1/1sgp5/1pp6/9/4p4/2G6/2r3K2/3P5/9 b GPp 1|7f7g": {
+    "answer": {
+      "move": "7f7g",
+      "score": 2358
+    },
+    "other": {
+      "move": "G*6g",
+      "score": -3163
+    },
+    "nodes": 3000000
+  },
+  "1k1p1p1p1/1sg6/1pp6/4P4/3R3s1/+r4K3/5s3/9/9 b SN 1|4f4g": {
+    "answer": {
+      "move": "4f4g",
+      "score": -136
+    },
+    "other": {
+      "move": "N*6f",
+      "score": -507
+    },
+    "nodes": 3000000
+  },
+  "1k1p2l2/1sg6/1pp2R3/8N/9/5sK2/3+p4P/9/9 b SN 1|3f4f": {
+    "answer": {
+      "move": "3f4f",
+      "score": 3340
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 2853
+    },
+    "nodes": 3000000
+  },
+  "1k1p3g1/1sg6/1pp6/9/4+p1S2/2+r4K1/4S3g/9/9 b Gs 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": -4473
+    },
+    "other": {
+      "move": "G*3f",
+      "score": -5190
+    },
+    "nodes": 3000000
+  },
+  "1k1s2g1p/1sg6/1pp1g4/9/9/5K2+r/3N3B1/9/9 b GP 1|2g1f": {
+    "answer": {
+      "move": "2g1f",
+      "score": 1790
+    },
+    "other": {
+      "move": "2g3f",
+      "score": -3034
+    },
+    "nodes": 3000000
+  },
+  "1k1s3l1/1sg5n/1pp6/8P/4G4/8n/7K1/9/9 b SN 1|2g1f": {
+    "answer": {
+      "move": "2g1f",
+      "score": 1826
+    },
+    "other": {
+      "move": "2g3f",
+      "score": 1384
+    },
+    "nodes": 3000000
+  },
+  "1k2g1g2/1sg6/1pp3l1R/3R5/9/4p1K2/9/9/9 b SNs 1|1c3c,1c3c+": {
+    "answer": {
+      "move": "1c3c+",
+      "score": 2633
+    },
+    "other": {
+      "move": "3f2f",
+      "score": 1205
+    },
+    "nodes": 3000000
+  },
+  "1k2g4/1sg2ln2/1pp6/9/6R2/2N3p2/5K1g1/9/9 b GP 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": 2915
+    },
+    "other": {
+      "move": "4g5f",
+      "score": 1960
+    },
+    "nodes": 3000000
+  },
+  "1k2l2n1/1sgn5/1pp6/5s3/8P/7S1/3r3KS/3BG4/9 b GPp 1|5h6g": {
+    "answer": {
+      "move": "5h6g",
+      "score": 3050
+    },
+    "other": {
+      "move": "P*5g",
+      "score": -2258
+    },
+    "nodes": 3000000
+  },
+  "1k2l3g/1sg3l2/1pp2R3/9/3P5/5SKn1/9/9/9 b GSp 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 3517
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 2663
+    },
+    "nodes": 3000000
+  },
+  "1k2n1l2/1sg1p4/1pp6/3P5/2PR4+p/5n3/6K2/5R3/9 b SN 1|3g4f": {
+    "answer": {
+      "move": "3g4f",
+      "score": 4361
+    },
+    "other": {
+      "move": "3g4g",
+      "score": 2554
+    },
+    "nodes": 3000000
+  },
+  "1k2n2l1/1sg6/1pp3R2/5S2+p/9/4B2K1/5L2g/9/9 b GPp 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 2130
+    },
+    "other": {
+      "move": "2f3g",
+      "score": 2453
+    },
+    "nodes": 3000000
+  },
+  "1k2p1p2/1sg6/1pp1b4/3G2S2/9/3Rn1nK1/5R3/9/9 b SN 1|6d5c": {
+    "answer": {
+      "move": "6d5c",
+      "score": 99989
+    },
+    "other": {
+      "move": "2f3f",
+      "score": 4815
+    },
+    "nodes": 3000000
+  },
+  "1k2p1plg/1sg6/1pp5+p/9/8N/4RP1K1/6n2/9/9 b GS 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 4623
+    },
+    "other": {
+      "move": "2f3f",
+      "score": 3866
+    },
+    "nodes": 3000000
+  },
+  "1k2pg3/1sgn3r1/1pp6/6B2/9/9/5P1K1/8g/9 b GP 1|2g1h": {
+    "answer": {
+      "move": "2g1h",
+      "score": -626
+    },
+    "other": {
+      "move": "P*2e",
+      "score": -1123
+    },
+    "nodes": 3000000
+  },
+  "1k2s1r2/1sg5s/1pp6/9/3P3G1/9/4PnK2/9/9 b S 1|3g4g": {
+    "answer": {
+      "move": "3g4g",
+      "score": -2754
+    },
+    "other": {
+      "move": "3g4h",
+      "score": -2938
+    },
+    "nodes": 3000000
+  },
+  "1k3l1g1/1sgp5/1pp6/8L/9/2+p6/5K3/1P2g4/9 b GP 1|4g5h": {
+    "answer": {
+      "move": "4g5h",
+      "score": -1570
+    },
+    "other": {
+      "move": "4g3f",
+      "score": -670
+    },
+    "nodes": 3000000
+  },
+  "1k3l1p1/1sg4l1/1pp6/3L5/1S6B/4n4/3p1K3/9/9 b SNp 1|4g5f": {
+    "answer": {
+      "move": "4g5f",
+      "score": 2745
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 2093
+    },
+    "nodes": 3000000
+  },
+  "1k3nl2/1sg6/1ppP3n1/3B5/2R6/6Ks1/8G/9/9 b SN 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 3952
+    },
+    "other": {
+      "move": "6d3a+",
+      "score": 3465
+    },
+    "nodes": 3000000
+  },
+  "1k3p1p1/1sg5p/1ppG5/2R+b1B3/5R3/9/6K2/7+p1/9 b SPp 1|7d6d": {
+    "answer": {
+      "move": "7d6d",
+      "score": 99981
+    },
+    "other": {
+      "move": "6c6d",
+      "score": 3505
+    },
+    "nodes": 3000000
+  },
+  "1k3p1p1/1sg6/1pp6/2LN5/2G1n4/1r3K3/3n3L1/9/9 b SPp 1|4f5e": {
+    "answer": {
+      "move": "4f5e",
+      "score": 1290
+    },
+    "other": {
+      "move": "4f4e",
+      "score": 810
+    },
+    "nodes": 3000000
+  },
+  "1k3pr1p/1sg6/1pp6/5G3/9/9/4p1Kn1/5N3/9 b SP 1|3g2g": {
+    "answer": {
+      "move": "3g2g",
+      "score": -574
+    },
+    "other": {
+      "move": "P*3d",
+      "score": -351
+    },
+    "nodes": 3000000
+  },
+  "1k3s3/1sg2lsn1/1pp6/7g1/9/4G1n2/1P3K3/4R4/9 b SN 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": 658
+    },
+    "other": {
+      "move": "4g5g",
+      "score": 656
+    },
+    "nodes": 3000000
+  },
+  "1k4l1l/1sg6/1pp1P2R1/4S2p1/2G6/6K2/5n3/9/9 b GS 1|3f4g": {
+    "answer": {
+      "move": "3f4g",
+      "score": 99977
+    },
+    "other": {
+      "move": "3f4e",
+      "score": 4862
+    },
+    "nodes": 3000000
+  },
+  "1k4l2/1sg5p/1pp4s1/9/9/9/9/6K1L/2N2g3 b GP 1|3h4i": {
+    "answer": {
+      "move": "3h4i",
+      "score": 414
+    },
+    "other": {
+      "move": "3h4g",
+      "score": -744
+    },
+    "nodes": 3000000
+  },
+  "1k4lg1/1sg4s1/1pp6/4S1pl1/4B1B2/9/6RK1/9/9 b GSP 1|3e2d": {
+    "answer": {
+      "move": "3e2d",
+      "score": 99977
+    },
+    "other": {
+      "move": "3e2f",
+      "score": 1908
+    },
+    "nodes": 3000000
+  },
+  "1k4n2/1sg6/1pp1p1l2/9/9/9/8P/6K2/2S2g3 b GP 1|3h4i": {
+    "answer": {
+      "move": "3h4i",
+      "score": 270
+    },
+    "other": {
+      "move": "3h4g",
+      "score": -585
+    },
+    "nodes": 3000000
+  },
+  "1k4p2/1sg2l1p1/1pp6/5P3/5S3/6S2/2+r4K1/6g1P/9 b GSp 1|2g3h": {
+    "answer": {
+      "move": "2g3h",
+      "score": -276
+    },
+    "other": {
+      "move": "2g2f",
+      "score": -1292
+    },
+    "nodes": 3000000
+  },
+  "1k4ps1/1sg6/1pp4p1/9/5+p3/6P1P/8p/2r4KB/9 b SPp 1|2h1g": {
+    "answer": {
+      "move": "2h1g",
+      "score": -3971
+    },
+    "other": {
+      "move": "P*6h",
+      "score": -99984
+    },
+    "nodes": 3000000
+  },
+  "1k5+r1/1sg1g4/1pp6/9/5n3/4N1L2/7Kn/4N4/9 b GSPs 1|2g1g": {
+    "answer": {
+      "move": "2g1g",
+      "score": -4653
+    },
+    "other": {
+      "move": "S*2f",
+      "score": -2813
+    },
+    "nodes": 3000000
+  },
+  "1k5g1/1sgp5/1pp3+r2/4LG3/4s4/8P/6K1B/9/9 b GP 1|4d3c": {
+    "answer": {
+      "move": "4d3c",
+      "score": 4147
+    },
+    "other": {
+      "move": "P*3d",
+      "score": -1847
+    },
+    "nodes": 3000000
+  },
+  "1k5l1/1sg6/1pp6/9/4P4/9/6sK1/8N/9 b G 1|2g3g": {
+    "answer": {
+      "move": "2g3g",
+      "score": 1003
+    },
+    "other": {
+      "move": "2g3f",
+      "score": -135
+    },
+    "nodes": 3000000
+  },
+  "1k5n1/1sg5n/1pp4+r1/9/9/3G5/4P2Kn/9/9 b GP 1|2g1g": {
+    "answer": {
+      "move": "2g1g",
+      "score": -2468
+    },
+    "other": {
+      "move": "2g3g",
+      "score": -2575
+    },
+    "nodes": 3000000
+  },
+  "1k5np/1sg5n/1pp4r1/9/9/5n3/9/8R/6sK1 b SN 1|2i3i": {
+    "answer": {
+      "move": "2i3i",
+      "score": -1290
+    },
+    "other": {
+      "move": "N*2e",
+      "score": -4201
+    },
+    "nodes": 3000000
+  },
+  "1k5p1/1sg4l1/1pp2SL2/4p3L/8G/7Kn/9/9/9 b SN 1|2f1f": {
+    "answer": {
+      "move": "2f1f",
+      "score": 2698
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 2811
+    },
+    "nodes": 3000000
+  },
+  "1k5p1/1sg5g/1pp5n/9/4b2R1/9/4R4/7K1/5gS2 b SP 1|2e5e": {
+    "answer": {
+      "move": "2e5e",
+      "score": 99981
+    },
+    "other": {
+      "move": "5g5e",
+      "score": 524
+    },
+    "nodes": 3000000
+  },
+  "1k5p1/1sg6/1pp5n/6L2/9/2r4K1/5B1s1/9/9 b SP 1|2f2g": {
+    "answer": {
+      "move": "2f2g",
+      "score": 158
+    },
+    "other": {
+      "move": "2f3e",
+      "score": -32
+    },
+    "nodes": 3000000
+  },
+  "1k5sp/1sg6/1pp1G3N/5S3/6n2/1+r3K3/9/9/9 b GSP 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": 1296
+    },
+    "other": {
+      "move": "S*5f",
+      "score": 801
+    },
+    "nodes": 3000000
+  },
+  "1k6p/1sg1n4/1pp3l2/9/9/9/3s5/6KsB/6L1P b GSP 1|3h2h": {
+    "answer": {
+      "move": "3h2h",
+      "score": 35281
+    },
+    "other": {
+      "move": "3h4g",
+      "score": -296
+    },
+    "nodes": 3000000
+  },
+  "1k6p/1sg1p1ll1/1pp3B2/4B4/9/6S2/7K1/4+p2s1/9 b GS 1|3c2b,3c2b+": {
+    "answer": {
+      "move": "3c2b+",
+      "score": 3734
+    },
+    "other": {
+      "move": "2g1f",
+      "score": 247
+    },
+    "nodes": 3000000
+  },
+  "1k6p/1sg2l1r1/1pp6/8g/9/3B1p3/3B3K1/4R4/9 b GSp 1|6f2b,6f2b+": {
+    "answer": {
+      "move": "6f2b+",
+      "score": 35281
+    },
+    "other": {
+      "move": "2g1h",
+      "score": 2667
+    },
+    "nodes": 3000000
+  },
+  "1k6p/1sg4p1/1pp6/9/6+p2/9/4RN3/3+r3K1/3P5 b GSPp 1|6i6h": {
+    "answer": {
+      "move": "6i6h",
+      "score": 4678
+    },
+    "other": {
+      "move": "S*5h",
+      "score": -962
+    },
+    "nodes": 3000000
+  },
+  "1k6s/1sg3ls1/1pp6/9/4R4/3g5/4N1Kp1/6G2/9 b GSP 1|P*3f": {
+    "answer": {
+      "move": "P*3f",
+      "score": 2337
+    },
+    "other": {
+      "move": "P*3e",
+      "score": 1838
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg1n2p1/1pp3l2/3n5/7R1/3P3R1/6K1G/5g3/9 b GSp 1|3g4h": {
+    "answer": {
+      "move": "3g4h",
+      "score": 3591
+    },
+    "other": {
+      "move": "3g2g",
+      "score": 3300
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg1p2pp/1pp6/6l2/3P5/9/3B1S3/3g2K2/9 b SN 1|6g3d": {
+    "answer": {
+      "move": "6g3d",
+      "score": 4382
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -2104
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg2l2n/1pp6/3b5/9/6G2/7n1/4GP1K1/9 b GSPs 1|2h2g": {
+    "answer": {
+      "move": "2h2g",
+      "score": -713
+    },
+    "other": {
+      "move": "2h3h",
+      "score": -1894
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg3+r2/1pp6/3G1G3/9/3P2K2/7g1/9/9 b P 1|3f2g": {
+    "answer": {
+      "move": "3f2g",
+      "score": -351
+    },
+    "other": {
+      "move": "P*3d",
+      "score": -673
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg3+r2/1pp6/9/9/7N1/5P3/5gK2/6S2 b S 1|3h4h": {
+    "answer": {
+      "move": "3h4h",
+      "score": -1518
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -99984
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg3r2/1pp6/9/8S/4Nn3/6K2/9/9 b G 1|3g4f": {
+    "answer": {
+      "move": "3g4f",
+      "score": -966
+    },
+    "other": {
+      "move": "3g2f",
+      "score": -1706
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg4l1/1pp1s1p1n/9/9/9/3N5/7Ks/8L b GS 1|2h1h": {
+    "answer": {
+      "move": "2h1h",
+      "score": -707
+    },
+    "other": {
+      "move": "2h3g",
+      "score": -1944
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg4l1/1ppg4l/5l3/9/7B1/4p4/5Ks2/3P5 b GSPp 1|2f4d": {
+    "answer": {
+      "move": "2f4d",
+      "score": 478
+    },
+    "other": {
+      "move": "4h3h",
+      "score": -1541
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp2l3/9/9/9/6N2/2P3p2/5KN2 b P 1|4i3h": {
+    "answer": {
+      "move": "4i3h",
+      "score": 64
+    },
+    "other": {
+      "move": "P*4e",
+      "score": -1574
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp2r3/9/9/9/2N6/3N5/5KsR1 b G 1|4i3i": {
+    "answer": {
+      "move": "4i3i",
+      "score": 881
+    },
+    "other": {
+      "move": "4i5h",
+      "score": -1167
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp3l2/9/9/8N/6K2/3N1gP2/9 b G 1|3g4h": {
+    "answer": {
+      "move": "3g4h",
+      "score": 1110
+    },
+    "other": {
+      "move": "3g2f",
+      "score": 314
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp3r2/3B5/5B3/6Kn1/9/9/9 b P 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 1687
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 1131
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp4l1/5NR2/9/7K1/8n/9/9 b S 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 3523
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 3314
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp6/3n1+r3/3B2G2/9/2P2K3/9/9 b G 1|3e4d": {
+    "answer": {
+      "move": "3e4d",
+      "score": 99981
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 217
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1pp6/9/5N1gG/2+r4K1/9/9/9 b G 1|2f2e": {
+    "answer": {
+      "move": "2f2e",
+      "score": 197
+    },
+    "other": {
+      "move": "2f3g",
+      "score": -99978
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1ppb5/9/4B2s1/3g2K1R/9/9/9 b S 1|3f2e": {
+    "answer": {
+      "move": "3f2e",
+      "score": 2950
+    },
+    "other": {
+      "move": "3f3e",
+      "score": -2970
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sg6/1ppp5/3l5/6r2/5G3/9/3g3B1/6K2 b GSP 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": 4632
+    },
+    "other": {
+      "move": "3i2i",
+      "score": -746
+    },
+    "nodes": 3000000
+  },
+  "1k7/1sgg5/1pp3Gn1/6lp1/9/7S1/3s5/9/3L2K1B b GS 1|3c3d": {
+    "answer": {
+      "move": "3c3d",
+      "score": 2248
+    },
+    "other": {
+      "move": "3i2h",
+      "score": 1270
+    },
+    "nodes": 3000000
+  },
+  "1kb3n2/1sg6/1pp3Np1/3R5/4P4/5P1K1/6g2/9/9 b SP 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 2633
+    },
+    "other": {
+      "move": "P*3e",
+      "score": 1453
+    },
+    "nodes": 3000000
+  },
+  "1kg1p+r3/1sg6/1pp6/8P/2S6/4NKn2/1S7/9/9 b GP 1|4f3f": {
+    "answer": {
+      "move": "4f3f",
+      "score": -1038
+    },
+    "other": {
+      "move": "G*4d",
+      "score": -1667
+    },
+    "nodes": 3000000
+  },
+  "1kg3l1p/1sg6/1pp6/5B1s1/5N3/6KN1/7g1/9/9 b SN 1|3f2g": {
+    "answer": {
+      "move": "3f2g",
+      "score": 843
+    },
+    "other": {
+      "move": "2f3d",
+      "score": -232
+    },
+    "nodes": 3000000
+  },
+  "1kg3l2/1sg6/1pp6/9/2P2s3/9/6Kn1/4NB1P1/9 b GSPp 1|3g2g": {
+    "answer": {
+      "move": "3g2g",
+      "score": 357
+    },
+    "other": {
+      "move": "3g2f",
+      "score": 305
+    },
+    "nodes": 3000000
+  },
+  "1kg5s/1sg2l3/1pp6/8L/3BR4/9/2r3K2/6s2/9 b GP 1|3g3h": {
+    "answer": {
+      "move": "3g3h",
+      "score": -336
+    },
+    "other": {
+      "move": "3g2f",
+      "score": -727
+    },
+    "nodes": 3000000
+  },
+  "1kl6/1sg1n1l2/1pp6/9/7n1/9/2P6/6K2/2S2g3 b SN 1|3h4i": {
+    "answer": {
+      "move": "3h4i",
+      "score": 64
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -113
+    },
+    "nodes": 3000000
+  },
+  "1kl6/1sg1s4/1ppl5/9/4P4/2P6/5n3/r5Kp1/9 b GSP 1|3h4g": {
+    "answer": {
+      "move": "3h4g",
+      "score": -1794
+    },
+    "other": {
+      "move": "3h3g",
+      "score": -1834
+    },
+    "nodes": 3000000
+  },
+  "1kn1p4/1sg6/1pp+b1RL2/3N5/9/3Nn1K2/9/9/9 b GSPp 1|G*5d": {
+    "answer": {
+      "move": "G*5d",
+      "score": 2844
+    },
+    "other": {
+      "move": "4c6c+",
+      "score": 2947
+    },
+    "nodes": 3000000
+  },
+  "1kn6/1sg2ns2/1pp6/2b6/6R2/3P5/8N/4g1Ks1/9 b GSP 1|3h2h": {
+    "answer": {
+      "move": "3h2h",
+      "score": 807
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -168
+    },
+    "nodes": 3000000
+  },
+  "1kng1s3/1sg6/1pp6/9/9/5B3/3L3n1/1+r4K2/7P1 b GSPp 1|3h2g": {
+    "answer": {
+      "move": "3h2g",
+      "score": -1002
+    },
+    "other": {
+      "move": "3h3g",
+      "score": -1656
+    },
+    "nodes": 3000000
+  },
+  "1ks2pl2/1sg6/1pp1L3P/9/5n3/2G3K2/9/9/9 b GS 1|3f4e": {
+    "answer": {
+      "move": "3f4e",
+      "score": 2215
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 2014
+    },
+    "nodes": 3000000
+  },
+  "1l1s4k/6ggs/2l4pp/9/1+p7/9/4N4/2K2R3/1P1g5 b GSp 1|7h6i": {
+    "answer": {
+      "move": "7h6i",
+      "score": -1547
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -1676
+    },
+    "nodes": 3000000
+  },
+  "1l2g1k2/5gs2/5pp2/B8/S8/nK7/1L2L4/9/9 b GPs 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 2317
+    },
+    "other": {
+      "move": "P*8d",
+      "score": 1984
+    },
+    "nodes": 3000000
+  },
+  "1l2p1k2/1p3gs2/5pp1+b/1R7/7G1/9/4Kn1SG/9/9 b GP 1|5g4g": {
+    "answer": {
+      "move": "5g4g",
+      "score": 2340
+    },
+    "other": {
+      "move": "2e2d",
+      "score": 2648
+    },
+    "nodes": 3000000
+  },
+  "1l2p3k/7gs/7pp/9/3LR4/1K7/g8/9/9 b GSs 1|8f9g": {
+    "answer": {
+      "move": "8f9g",
+      "score": 2084
+    },
+    "other": {
+      "move": "8f7e",
+      "score": 2932
+    },
+    "nodes": 3000000
+  },
+  "1l3n2k/7gs/G1R4pp/9/n8/1K7/5B3/9/9 b S 1|8f9e": {
+    "answer": {
+      "move": "8f9e",
+      "score": 4402
+    },
+    "other": {
+      "move": "8f7e",
+      "score": 3853
+    },
+    "nodes": 3000000
+  },
+  "1l4k2/1pl2gs2/5pp2/9/3R5/5L3/9/2K6/G2g5 b GPs 1|7h6i": {
+    "answer": {
+      "move": "7h6i",
+      "score": 2526
+    },
+    "other": {
+      "move": "P*7c",
+      "score": 1163
+    },
+    "nodes": 3000000
+  },
+  "1l4k2/3n1gs2/3g1pp2/9/2p6/4SG3/n8/1K7/9 b SN 1|8h9g": {
+    "answer": {
+      "move": "8h9g",
+      "score": -520
+    },
+    "other": {
+      "move": "8h7h",
+      "score": -515
+    },
+    "nodes": 3000000
+  },
+  "1l4k2/n2g1gs2/5pp2/L1S6/9/9/1K1P1B3/g8/9 b GPp 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": 1932
+    },
+    "other": {
+      "move": "P*8e",
+      "score": 1138
+    },
+    "nodes": 3000000
+  },
+  "1l4k2/s2p1gs2/5pp2/2n6/4B4/n1G2P3/1K7/4N4/9 b G 1|8g9f": {
+    "answer": {
+      "move": "8g9f",
+      "score": 1838
+    },
+    "other": {
+      "move": "8g7h",
+      "score": 1201
+    },
+    "nodes": 3000000
+  },
+  "1l4kp1/5gs1+b/5pp2/9/L1g5G/4K4/4n4/9/9 b GSP 1|5f5g": {
+    "answer": {
+      "move": "5f5g",
+      "score": -1235
+    },
+    "other": {
+      "move": "5f4f",
+      "score": -1393
+    },
+    "nodes": 3000000
+  },
+  "1l5k1/6gs1/2N3pp1/9/9/1K2s4/1B7/9/9 b GSPp 1|7c8a+": {
+    "answer": {
+      "move": "7c8a+",
+      "score": 3770
+    },
+    "other": {
+      "move": "P*8e",
+      "score": 2580
+    },
+    "nodes": 3000000
+  },
+  "1l5k1/6gs1/6pp1/5p3/4l4/3P5/2P6/S5P2/3sK4 b GSP 1|5i6i": {
+    "answer": {
+      "move": "5i6i",
+      "score": 85
+    },
+    "other": {
+      "move": "5i4h",
+      "score": -572
+    },
+    "nodes": 3000000
+  },
+  "1lg1p3k/7gs/7pp/9/2G6/2K4r1/2s1B4/9/9 b SP 1|7f7g": {
+    "answer": {
+      "move": "7f7g",
+      "score": -1316
+    },
+    "other": {
+      "move": "S*4f",
+      "score": -2762
+    },
+    "nodes": 3000000
+  },
+  "1lk1n4/2sg5/2pp5/2+b1N4/9/9/2Rn1K3/9/9 b GSPp 1|4g5h": {
+    "answer": {
+      "move": "4g5h",
+      "score": 37
+    },
+    "other": {
+      "move": "7g7d",
+      "score": 1413
+    },
+    "nodes": 3000000
+  },
+  "1lk2+r2g/1gsg5/2pp5/9/6P2/7R1/4sK3/1B4S2/9 b SPp 1|4g5g": {
+    "answer": {
+      "move": "4g5g",
+      "score": 446
+    },
+    "other": {
+      "move": "P*4c",
+      "score": -145
+    },
+    "nodes": 3000000
+  },
+  "1lp2gk2/5gs2/5pp2/9/2L6/9/1KPp5/g8/9 b SNs 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": -2938
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -1500
+    },
+    "nodes": 3000000
+  },
+  "1lp4k1/6gs1/6pp1/2PP1N3/6G2/1+p1K4r/3n5/9/9 b GPs 1|6f6g": {
+    "answer": {
+      "move": "6f6g",
+      "score": -2507
+    },
+    "other": {
+      "move": "6f6e",
+      "score": -706
+    },
+    "nodes": 3000000
+  },
+  "1lp5k/7gs/L3NP1pp/4P4/9/1K7/2n6/9/9 b GS 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 3398
+    },
+    "other": {
+      "move": "8f7f",
+      "score": 2965
+    },
+    "nodes": 3000000
+  },
+  "1lr1p3k/7gs/7pp/9/1+p7/9/2KR5/B2+p5/9 b GP 1|7g6h": {
+    "answer": {
+      "move": "7g6h",
+      "score": -1086
+    },
+    "other": {
+      "move": "P*7b",
+      "score": -4994
+    },
+    "nodes": 3000000
+  },
+  "1n1g5/1ks6/ppp6/9/5R3/9/2SG5/1K3r3/9 b NP 1|4e4h": {
+    "answer": {
+      "move": "4e4h",
+      "score": 5143
+    },
+    "other": {
+      "move": "6g6h",
+      "score": -3657
+    },
+    "nodes": 3000000
+  },
+  "1n1l4k/7gs/7pp/6R2/9/4P4/3K2L2/s1g6/9 b GPp 1|6g7h": {
+    "answer": {
+      "move": "6g7h",
+      "score": 2688
+    },
+    "other": {
+      "move": "6g5g",
+      "score": 2451
+    },
+    "nodes": 3000000
+  },
+  "1n1s4k/7gs/2l4pp/3B5/9/2K2n3/2N6/9/9 b SP 1|P*7e": {
+    "answer": {
+      "move": "P*7e",
+      "score": 1136
+    },
+    "other": {
+      "move": "7f6f",
+      "score": 1267
+    },
+    "nodes": 3000000
+  },
+  "1n2l1k1p/5gs2/5pp2/R8/1S7/3pK4/9/9/9 b GP 1|5f6f": {
+    "answer": {
+      "move": "5f6f",
+      "score": 3418
+    },
+    "other": {
+      "move": "P*5e",
+      "score": 3116
+    },
+    "nodes": 3000000
+  },
+  "1n2l1lk1/6gs1/6pp1/9/1g7/1L1nK4/4LN2P/9/9 b GSPp 1|5f6f": {
+    "answer": {
+      "move": "5f6f",
+      "score": 478
+    },
+    "other": {
+      "move": "5f6e",
+      "score": 714
+    },
+    "nodes": 3000000
+  },
+  "1n2p3k/2l4gs/7pp/9/1S2B4/P8/9/s1Ks5/3B5 b G 1|7h6h": {
+    "answer": {
+      "move": "7h6h",
+      "score": 99983
+    },
+    "other": {
+      "move": "7h6g",
+      "score": 2642
+    },
+    "nodes": 3000000
+  },
+  "1n2plk2/5gs2/5pp2/9/B1lN5/9/9/2Ks5/9 b GSPp 1|7h6h": {
+    "answer": {
+      "move": "7h6h",
+      "score": 3494
+    },
+    "other": {
+      "move": "7h8g",
+      "score": 1697
+    },
+    "nodes": 3000000
+  },
+  "1n4k2/2l2gs2/5pp2/9/3P5/9/G8/1K3r3/1Sg2S3 b GSP 1|4i4h": {
+    "answer": {
+      "move": "4i4h",
+      "score": 3372
+    },
+    "other": {
+      "move": "S*5h",
+      "score": -2317
+    },
+    "nodes": 3000000
+  },
+  "1n4k2/4pgs2/2l2pp2/1s7/1L7/3GB4/S1K6/1p7/9 b SPp 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": 2025
+    },
+    "other": {
+      "move": "7g6h",
+      "score": -136
+    },
+    "nodes": 3000000
+  },
+  "1n4k2/5gs2/2p2ppp1/8b/9/1G1L5/9/2N6/2sK5 b GSP 1|6i7i": {
+    "answer": {
+      "move": "6i7i",
+      "score": 1290
+    },
+    "other": {
+      "move": "P*2e",
+      "score": 207
+    },
+    "nodes": 3000000
+  },
+  "1n7/1ks1g4/p8/9/2l6/1S7/5n3/2K1G4/LNS6 b NP 1|8f7e": {
+    "answer": {
+      "move": "8f7e",
+      "score": 3802
+    },
+    "other": {
+      "move": "P*7g",
+      "score": 2864
+    },
+    "nodes": 3000000
+  },
+  "1nk2p3/1nsg5/2pp1l3/9/7p1/6p2/4PKS2/6BL1/9 b GSPp 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": 2544
+    },
+    "other": {
+      "move": "3g4f",
+      "score": 432
+    },
+    "nodes": 3000000
+  },
+  "1np1p2k1/6gs1/b5pp1/4g4/B8/3Kn4/1N3S3/9/9 b GSP 1|6f5f": {
+    "answer": {
+      "move": "6f5f",
+      "score": 403
+    },
+    "other": {
+      "move": "S*7e",
+      "score": 206
+    },
+    "nodes": 3000000
+  },
+  "1p1l3k1/2s1p1gs1/6pp1/2+p2L3/1P7/9/2LK5/2+p6/9 b SN 1|6g7h": {
+    "answer": {
+      "move": "6g7h",
+      "score": -225
+    },
+    "other": {
+      "move": "6g5g",
+      "score": -1408
+    },
+    "nodes": 3000000
+  },
+  "1p1nl1k2/5gs2/2P2pp2/9/9/4KR3/2R2n2S/9/9 b GSp 1|5f4g": {
+    "answer": {
+      "move": "5f4g",
+      "score": 3630
+    },
+    "other": {
+      "move": "5f6g",
+      "score": 2894
+    },
+    "nodes": 3000000
+  },
+  "1p2l1nk1/6gsb/S2P2pp1/9/L6+p1/4Ks3/9/9/9 b GSP 1|5f4f": {
+    "answer": {
+      "move": "5f4f",
+      "score": -947
+    },
+    "other": {
+      "move": "5f6e",
+      "score": -497
+    },
+    "nodes": 3000000
+  },
+  "1p2l1s1k/7gs/7pp/9/N6NS/4Kn3/9/9/9 b GSP 1|5f4f": {
+    "answer": {
+      "move": "5f4f",
+      "score": 3347
+    },
+    "other": {
+      "move": "5f6e",
+      "score": 2136
+    },
+    "nodes": 3000000
+  },
+  "1p2l2kp/6gs1/6pp1/1B7/9/5p1+p1/4K4/4L2S1/9 b GSP 1|8d5a,8d5a+": {
+    "answer": {
+      "move": "8d5a+",
+      "score": 3695
+    },
+    "other": {
+      "move": "5g6f",
+      "score": 1315
+    },
+    "nodes": 3000000
+  },
+  "1p2n3k/7gs/7pp/4s4/9/1R7/1K5+r1/g3L4/9 b GSp 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": -508
+    },
+    "other": {
+      "move": "G*5g",
+      "score": -683
+    },
+    "nodes": 3000000
+  },
+  "1p2p2k1/6gs1/5Npp1/3N1L3/g8/3K4+r/4n1S2/9/9 b Ss 1|6f5g": {
+    "answer": {
+      "move": "6f5g",
+      "score": -2556
+    },
+    "other": {
+      "move": "6f5e",
+      "score": -1788
+    },
+    "nodes": 3000000
+  },
+  "1p3l2k/7gs/7pp/2NS5/1P7/LK4+r2/g8/9/9 b SNp 1|8f9g": {
+    "answer": {
+      "move": "8f9g",
+      "score": -407
+    },
+    "other": {
+      "move": "8f7e",
+      "score": -548
+    },
+    "nodes": 3000000
+  },
+  "1p3n2k/4r2gs/7pp/7+p1/9/N3KnG2/6L2/9/9 b GSp 1|5f4f": {
+    "answer": {
+      "move": "5f4f",
+      "score": -1537
+    },
+    "other": {
+      "move": "5f6e",
+      "score": -1784
+    },
+    "nodes": 3000000
+  },
+  "1p4k2/3p1gs2/5pp2/2lS5/p2S5/9/2K2B3/1G7/9 b GSP 1|6e7d": {
+    "answer": {
+      "move": "6e7d",
+      "score": 5144
+    },
+    "other": {
+      "move": "7g6f",
+      "score": 4727
+    },
+    "nodes": 3000000
+  },
+  "1p5k1/3l1sgs1/6pp1/9/4R4/9/4G4/3K5/4g4 b GSPp 1|6h5i": {
+    "answer": {
+      "move": "6h5i",
+      "score": 2724
+    },
+    "other": {
+      "move": "P*6f",
+      "score": 1905
+    },
+    "nodes": 3000000
+  },
+  "1p5k1/5+bgs1/6pp1/9/4N4/nK7/4G4/9/9 b GSPp 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 273
+    },
+    "other": {
+      "move": "8f8e",
+      "score": 354
+    },
+    "nodes": 3000000
+  },
+  "1p5k1/6gs1/1l4pp1/9/+p1N1b4/9/2B2L3/1K7/9 b SPs 1|7e8c,7e8c+": {
+    "answer": {
+      "move": "7e8c+",
+      "score": -1281
+    },
+    "other": {
+      "move": "8h7h",
+      "score": -2863
+    },
+    "nodes": 3000000
+  },
+  "1p6k/1l5gs/S2S3pp/9/9/GK7/2nB5/9/9 b GP 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 3725
+    },
+    "other": {
+      "move": "8f7e",
+      "score": 3404
+    },
+    "nodes": 3000000
+  },
+  "1p6k/5n1gs/1G5pp/1l7/9/3n5/4L4/1K7/1L1G5 b SNp 1|8c8d": {
+    "answer": {
+      "move": "8c8d",
+      "score": 2616
+    },
+    "other": {
+      "move": "8h7g",
+      "score": 1256
+    },
+    "nodes": 3000000
+  },
+  "1pg5k/g6gs/3l3pp/9/9/1R7/4P4/2sK2P2/2R6 b GSs 1|6h7h": {
+    "answer": {
+      "move": "6h7h",
+      "score": 1135
+    },
+    "other": {
+      "move": "6h5h",
+      "score": -2367
+    },
+    "nodes": 3000000
+  },
+  "1pl1p1k2/5gs2/5pp2/9/P3S4/1sKP5/9/9/9 b GSp 1|7f8f": {
+    "answer": {
+      "move": "7f8f",
+      "score": 1770
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 932
+    },
+    "nodes": 3000000
+  },
+  "1pl3k2/5gs2/5pp2/1Pl6/9/1n7/2K6/6N2/9 b GSPp 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": 2181
+    },
+    "other": {
+      "move": "P*7e",
+      "score": 1041
+    },
+    "nodes": 3000000
+  },
+  "1pp4k1/6gs1/4l1pp1/9/3n3P1/PR2K4/1L4n2/9/9 b GSP 1|5f6e": {
+    "answer": {
+      "move": "5f6e",
+      "score": 4385
+    },
+    "other": {
+      "move": "5f6f",
+      "score": 3985
+    },
+    "nodes": 3000000
+  },
+  "1rp2g2k/7gs/S3B2pp/G8/9/1KB6/2+p1p4/9/9 b S 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 1628
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 1805
+    },
+    "nodes": 3000000
+  },
+  "1rRs3k1/6gs1/g5pp1/9/N8/1K7/5G3/9/9 b GPs 1|7a8a,7a8a+": {
+    "answer": {
+      "move": "7a8a+",
+      "score": 3580
+    },
+    "other": {
+      "move": "9e8c",
+      "score": -2192
+    },
+    "nodes": 3000000
+  },
+  "1s2n3k/1r5gs/3p3pp/9/5N3/1K2S4/gB2P4/9/9 b GSPp 1|8f9g": {
+    "answer": {
+      "move": "8f9g",
+      "score": 892
+    },
+    "other": {
+      "move": "P*8e",
+      "score": -2104
+    },
+    "nodes": 3000000
+  },
+  "1s6k/p6gs/7pp/9/6L2/1n4B2/n2K3r1/9/9 b GSPp 1|3f2g": {
+    "answer": {
+      "move": "3f2g",
+      "score": 4420
+    },
+    "other": {
+      "move": "6g5f",
+      "score": 904
+    },
+    "nodes": 3000000
+  },
+  "1sl4k1/6gs1/6pp1/3L5/3p5/2K6/2G6/9/9 b GSP 1|P*7e": {
+    "answer": {
+      "move": "P*7e",
+      "score": 1814
+    },
+    "other": {
+      "move": "S*7e",
+      "score": 695
+    },
+    "nodes": 3000000
+  },
+  "1sp3b1k/7gs/1P5pp/2N1g4/9/1K7/2g2B3/9/9 b GSp 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": -1322
+    },
+    "other": {
+      "move": "8f8e",
+      "score": -784
+    },
+    "nodes": 3000000
+  },
+  "2+r1g3k/7gs/3R3pp/5+p3/9/2K2S3/1g7/9/9 b SP 1|7f8g": {
+    "answer": {
+      "move": "7f8g",
+      "score": -621
+    },
+    "other": {
+      "move": "7f8e",
+      "score": -1465
+    },
+    "nodes": 3000000
+  },
+  "2+r3k2/5gs2/5pp2/9/5S3/5B3/G1Ks5/9/9 b P 1|7g6g": {
+    "answer": {
+      "move": "7g6g",
+      "score": 878
+    },
+    "other": {
+      "move": "P*7b",
+      "score": -588
+    },
+    "nodes": 3000000
+  },
+  "2+r4k1/1s1p2gs1/6pp1/5P3/6R2/6P2/2Kn5/9/9 b S 1|7g6g": {
+    "answer": {
+      "move": "7g6g",
+      "score": -468
+    },
+    "other": {
+      "move": "7g6f",
+      "score": -1128
+    },
+    "nodes": 3000000
+  },
+  "2g1l3k/7gs/1g4+bpp/9/1B7/9/3R5/sK7/9 b SP 1|8h9h": {
+    "answer": {
+      "move": "8h9h",
+      "score": -257
+    },
+    "other": {
+      "move": "P*4d",
+      "score": -1557
+    },
+    "nodes": 3000000
+  },
+  "2g1s1kl1/5gs2/2B2pp2/9/9/+p2K4+r/4n1L2/9/9 b GSP 1|6f5g": {
+    "answer": {
+      "move": "6f5g",
+      "score": -1140
+    },
+    "other": {
+      "move": "S*5f",
+      "score": -1857
+    },
+    "nodes": 3000000
+  },
+  "2g2g1k1/2l3gs1/3S2pp1/6N2/5p3/2KS5/3n5/9/9 b GPs 1|6c7b,6c7b+": {
+    "answer": {
+      "move": "6c7b",
+      "score": -222
+    },
+    "other": {
+      "move": "7f6g",
+      "score": -844
+    },
+    "nodes": 3000000
+  },
+  "2g2p1k1/6gs1/1N4pp1/N8/1P7/2SK4+r/3s5/9/9 b SN 1|6f6g": {
+    "answer": {
+      "move": "6f6g",
+      "score": -1375
+    },
+    "other": {
+      "move": "6f7e",
+      "score": -3112
+    },
+    "nodes": 3000000
+  },
+  "2g4k1/6gs1/Rlp3pp1/2S6/n8/1K1SN4/9/9/9 b SNp 1|7d8c,7d8c+": {
+    "answer": {
+      "move": "7d8c+",
+      "score": 4088
+    },
+    "other": {
+      "move": "9c8c+",
+      "score": 2925
+    },
+    "nodes": 3000000
+  },
+  "2g5k/3g3gs/2+r4pp/1P7/1L7/9/2KnPL3/9/9 b SPp 1|7g6g": {
+    "answer": {
+      "move": "7g6g",
+      "score": -2030
+    },
+    "other": {
+      "move": "7g8f",
+      "score": -2590
+    },
+    "nodes": 3000000
+  },
+  "2gp4k/7gs/6bpp/9/9/R8/n8/1K2+p4/2G6 b GS 1|8h9g": {
+    "answer": {
+      "move": "8h9g",
+      "score": 710
+    },
+    "other": {
+      "move": "8h8g",
+      "score": 94
+    },
+    "nodes": 3000000
+  },
+  "2k1g2r1/2sg5/2pp5/9/8N/6nK1/7R1/9/9 b GPs 1|2f3f": {
+    "answer": {
+      "move": "2f3f",
+      "score": -1136
+    },
+    "other": {
+      "move": "P*2c",
+      "score": -951
+    },
+    "nodes": 3000000
+  },
+  "2k1g2s1/2sg3l1/2pp5/4L1L2/4BLs2/8n/7K1/9/9 b GSp 1|2g1f": {
+    "answer": {
+      "move": "2g1f",
+      "score": 1435
+    },
+    "other": {
+      "move": "2g3g",
+      "score": 676
+    },
+    "nodes": 3000000
+  },
+  "2k1g4/2sg5/2pp5/7rn/9/5P3/9/9/4N1sK1 b SPp 1|2i3i": {
+    "answer": {
+      "move": "2i3i",
+      "score": -2844
+    },
+    "other": {
+      "move": "2i3h",
+      "score": -4338
+    },
+    "nodes": 3000000
+  },
+  "2k1n1l2/2sg5/2pp3s1/4N4/3R5/5nK2/7L1/9/9 b SP 1|3f4f": {
+    "answer": {
+      "move": "3f4f",
+      "score": 4596
+    },
+    "other": {
+      "move": "3f4g",
+      "score": 3132
+    },
+    "nodes": 3000000
+  },
+  "2k1n1sr1/2sg5/2pp1p3/8B/3LG4/5N1K1/6n2/9/9 b GSs 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 352
+    },
+    "other": {
+      "move": "2f3f",
+      "score": 0
+    },
+    "nodes": 3000000
+  },
+  "2k1n2l1/2sg5/2pp4G/9/9/5L1K1/8n/9/9 b GS 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 2367
+    },
+    "other": {
+      "move": "2f1e",
+      "score": 2703
+    },
+    "nodes": 3000000
+  },
+  "2k1n3g/2sg1r3/2pp2P2/9/6n2/5K3/7R1/9/9 b GP 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": 233
+    },
+    "other": {
+      "move": "P*4c",
+      "score": -875
+    },
+    "nodes": 3000000
+  },
+  "2k1np3/2sg5/2pp1l3/9/9/9/1B7/4sK2s/3R5 b GSp 1|4h5h": {
+    "answer": {
+      "move": "4h5h",
+      "score": 2577
+    },
+    "other": {
+      "move": "8g4c+",
+      "score": -790
+    },
+    "nodes": 3000000
+  },
+  "2k1p2ln/2sg5/2pp1R3/6G2/9/7Kn/8g/9/9 b G 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 3678
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 3161
+    },
+    "nodes": 3000000
+  },
+  "2k1p4/2sg1p3/2pp5/9/9/4b2p1/3Bn4/5R3/7K1 b GSPp 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": 99977
+    },
+    "other": {
+      "move": "G*3h",
+      "score": -1976
+    },
+    "nodes": 3000000
+  },
+  "2k1pp+r2/2sg5/2pp5/5P3/5B3/5nK2/9/9/9 b SNp 1|3f4f": {
+    "answer": {
+      "move": "3f4f",
+      "score": 60
+    },
+    "other": {
+      "move": "N*3e",
+      "score": 121
+    },
+    "nodes": 3000000
+  },
+  "2k1pp1l1/2sg5/2pp5/9/9/3PR2K1/6g2/9/9 b GPs 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 1518
+    },
+    "other": {
+      "move": "P*2b",
+      "score": 725
+    },
+    "nodes": 3000000
+  },
+  "2k1s1rg1/2sg5/2pp5/9/2R6/4G1Ks1/9/9/9 b SN 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 1240
+    },
+    "other": {
+      "move": "N*3d",
+      "score": -1118
+    },
+    "nodes": 3000000
+  },
+  "2k1s3g/2sg5/2ppn1N2/9/7n1/+r5K1L/9/9/9 b GSP 1|3f2e": {
+    "answer": {
+      "move": "3f2e",
+      "score": -710
+    },
+    "other": {
+      "move": "P*4f",
+      "score": -2197
+    },
+    "nodes": 3000000
+  },
+  "2k1s4/2sgp4/2pp5/6r2/9/2N1R4/9/9/3P2Ks1 b SNp 1|3i2i": {
+    "answer": {
+      "move": "3i2i",
+      "score": -387
+    },
+    "other": {
+      "move": "N*3f",
+      "score": -1946
+    },
+    "nodes": 3000000
+  },
+  "2k2+r3/1gsg2p2/2pp5/9/3L5/3s4S/5K3/2P3g2/9 b GPp 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": -2184
+    },
+    "other": {
+      "move": "4g3f",
+      "score": -2217
+    },
+    "nodes": 3000000
+  },
+  "2k2+rp2/2sgB4/2pp3g1/8L/1G7/5K3/7L1/9/9 b B 1|5b4a,5b4a+": {
+    "answer": {
+      "move": "5b4a+",
+      "score": 99981
+    },
+    "other": {
+      "move": "4f3g",
+      "score": -3240
+    },
+    "nodes": 3000000
+  },
+  "2k2g1l1/2sg1r3/2pp5/8S/1R2n4/5K2G/9/9/9 b SN 1|4f5e": {
+    "answer": {
+      "move": "4f5e",
+      "score": 0
+    },
+    "other": {
+      "move": "N*4e",
+      "score": -124
+    },
+    "nodes": 3000000
+  },
+  "2k2g3/2sg5/2pp3s1/9/2B3L2/2L5L/3+p5/1r4K2/6s2 b GSp 1|3h3i": {
+    "answer": {
+      "move": "3h3i",
+      "score": -1446
+    },
+    "other": {
+      "move": "3h4g",
+      "score": -1964
+    },
+    "nodes": 3000000
+  },
+  "2k2l1lp/2sg5/2pp+b1B2/8R/6L2/4n1nK1/9/9/9 b S 1|2f3f": {
+    "answer": {
+      "move": "2f3f",
+      "score": 628
+    },
+    "other": {
+      "move": "S*2b",
+      "score": 734
+    },
+    "nodes": 3000000
+  },
+  "2k2l1sp/2sg5/2pp5/9/7L1/9/5K3/3Pg4/9 b SNp 1|4g5h": {
+    "answer": {
+      "move": "4g5h",
+      "score": 1418
+    },
+    "other": {
+      "move": "4g3g",
+      "score": -351
+    },
+    "nodes": 3000000
+  },
+  "2k2l3/1gsg2ps1/2pp5/9/9/1R4P2/5K3/6g2/9 b GS 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": 2171
+    },
+    "other": {
+      "move": "4g5g",
+      "score": 68
+    },
+    "nodes": 3000000
+  },
+  "2k2l3/2sg1l3/2pp5/9/3L5/9/9/2+r4K1/4g1N1g b GSp 1|2h1i": {
+    "answer": {
+      "move": "2h1i",
+      "score": -3232
+    },
+    "other": {
+      "move": "2h1g",
+      "score": -4107
+    },
+    "nodes": 3000000
+  },
+  "2k2l3/2sgp2l1/2pp5/4gB2+p/4P4/9/7K1/9/9 b SNp 1|4d2b,4d2b+": {
+    "answer": {
+      "move": "4d2b+",
+      "score": 481
+    },
+    "other": {
+      "move": "4d2f",
+      "score": -4297
+    },
+    "nodes": 3000000
+  },
+  "2k2n1n1/2sg5/2ppp4/6l2/3g5/4S2N1/9/6K2/9 b SPp 1|3h4g": {
+    "answer": {
+      "move": "3h4g",
+      "score": -1357
+    },
+    "other": {
+      "move": "2f3d",
+      "score": -1224
+    },
+    "nodes": 3000000
+  },
+  "2k2n3/1psg5/2pp5/9/2+bR5/9/8n/5K3/3G5 b GPp 1|6e7e": {
+    "answer": {
+      "move": "6e7e",
+      "score": 3560
+    },
+    "other": {
+      "move": "P*6f",
+      "score": -1701
+    },
+    "nodes": 3000000
+  },
+  "2k2n3/2sg1g3/2pp5/9/7l1/6R2/4s3P/6G2/7Ks b SNp 1|2i1i": {
+    "answer": {
+      "move": "2i1i",
+      "score": 558
+    },
+    "other": {
+      "move": "N*2f",
+      "score": -448
+    },
+    "nodes": 3000000
+  },
+  "2k2n3/2sg2n2/2ppn4/9/6lP+p/2S6/4B4/6KL1/7g1 b GSP 1|3h2i": {
+    "answer": {
+      "move": "3h2i",
+      "score": 2597
+    },
+    "other": {
+      "move": "3h4i",
+      "score": 1494
+    },
+    "nodes": 3000000
+  },
+  "2k2p1l1/2sg5/2pp5/6N1+p/9/4R1n2/4G2K1/9/9 b Gs 1|2g3f": {
+    "answer": {
+      "move": "2g3f",
+      "score": 1047
+    },
+    "other": {
+      "move": "2g3g",
+      "score": 316
+    },
+    "nodes": 3000000
+  },
+  "2k2p3/2sg2+r2/2pp4p/9/7P1/9/9/6K2/5P1+pL b GSs 1|3h2i": {
+    "answer": {
+      "move": "3h2i",
+      "score": -2882
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -4413
+    },
+    "nodes": 3000000
+  },
+  "2k2p3/2sgp2l1/2pp5/3P5/5L3/5L3/7K1/8g/9 b GS 1|2g1h": {
+    "answer": {
+      "move": "2g1h",
+      "score": 1507
+    },
+    "other": {
+      "move": "2g3f",
+      "score": 1675
+    },
+    "nodes": 3000000
+  },
+  "2k2pl2/2sg4n/2pp5/4G4/7S1/9/6K2/7+p1/9 b SP 1|3g2h": {
+    "answer": {
+      "move": "3g2h",
+      "score": 2267
+    },
+    "other": {
+      "move": "3g2f",
+      "score": 2110
+    },
+    "nodes": 3000000
+  },
+  "2k2pln1/2sg5/2pp5/9/7l1/4n1S2/9/9/5N1KB b SP 1|3f2e": {
+    "answer": {
+      "move": "3f2e",
+      "score": 930
+    },
+    "other": {
+      "move": "2i3h",
+      "score": -1128
+    },
+    "nodes": 3000000
+  },
+  "2k2pp2/2sg1+r3/2pp2g2/4G4/6n2/1G3K3/9/9/9 b SN 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": -1772
+    },
+    "other": {
+      "move": "4f5e",
+      "score": -2473
+    },
+    "nodes": 3000000
+  },
+  "2k2pp2/2sg3l1/2pp1L3/4P1S2/9/4n2Kn/9/9/9 b SNp 1|2f1f": {
+    "answer": {
+      "move": "2f1f",
+      "score": 2403
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 2294
+    },
+    "nodes": 3000000
+  },
+  "2k2pplp/2sg5/2pp1P3/9/5G3/4n1sK1/6P2/9/9 b SN 1|2f3f": {
+    "answer": {
+      "move": "2f3f",
+      "score": 2144
+    },
+    "other": {
+      "move": "2f3e",
+      "score": -594
+    },
+    "nodes": 3000000
+  },
+  "2k2r3/2sg5/2pp5/7R1/6S2/4NK3/6g2/9/9 b P 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": 1913
+    },
+    "other": {
+      "move": "5f4d",
+      "score": 1473
+    },
+    "nodes": 3000000
+  },
+  "2k2s1n1/2sg5/2pp5/4g4/6N2/2r4K1/4B3g/9/9 b GPp 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": -914
+    },
+    "other": {
+      "move": "2f1e",
+      "score": -1840
+    },
+    "nodes": 3000000
+  },
+  "2k2s3/2sg5/2ppPB3/7G1/4B4/3+r3Kn/9/9/9 b SP 1|5e6f": {
+    "answer": {
+      "move": "5e6f",
+      "score": 99987
+    },
+    "other": {
+      "move": "S*4f",
+      "score": 1752
+    },
+    "nodes": 3000000
+  },
+  "2k3ls1/2sg5/2pp5/8G/4+p2P1/6K2/3R3g1/9/9 b GSP 1|3f2g": {
+    "answer": {
+      "move": "3f2g",
+      "score": 2720
+    },
+    "other": {
+      "move": "P*3c",
+      "score": 2287
+    },
+    "nodes": 3000000
+  },
+  "2k3n1l/2sg1n3/2pp3l1/9/4B4/6P1p/6nK1/9/9 b GSP 1|2g3g": {
+    "answer": {
+      "move": "2g3g",
+      "score": 2788
+    },
+    "other": {
+      "move": "2g3h",
+      "score": 2356
+    },
+    "nodes": 3000000
+  },
+  "2k3n2/2sg3s1/2pp1r3/9/9/9/3B5/1B3KsL1/9 b SN 1|4h3h": {
+    "answer": {
+      "move": "4h3h",
+      "score": 2670
+    },
+    "other": {
+      "move": "S*4d",
+      "score": 2508
+    },
+    "nodes": 3000000
+  },
+  "2k3n2/2sg4g/2pp2l2/3S3G1/9/3n5/6K1R/9/9 b SPs 1|2d3c": {
+    "answer": {
+      "move": "2d3c",
+      "score": 2427
+    },
+    "other": {
+      "move": "P*3f",
+      "score": 630
+    },
+    "nodes": 3000000
+  },
+  "2k3np1/2sg2pl1/2pp5/9/6P2/9/5R3/7K1/6g2 b GS 1|2h3i": {
+    "answer": {
+      "move": "2h3i",
+      "score": 19103
+    },
+    "other": {
+      "move": "2h3g",
+      "score": 3651
+    },
+    "nodes": 3000000
+  },
+  "2k3sp1/2sgg4/2pp5/5+p3/3N5/6n2/1r4K2/6SB1/9 b GS 1|3g3f": {
+    "answer": {
+      "move": "3g3f",
+      "score": -1653
+    },
+    "other": {
+      "move": "S*4g",
+      "score": -3286
+    },
+    "nodes": 3000000
+  },
+  "2k4gp/2sg5/2pp2l2/7R1/3n5/9/2N1N1K2/7+p1/9 b SPs 1|3g2h": {
+    "answer": {
+      "move": "3g2h",
+      "score": 2000
+    },
+    "other": {
+      "move": "P*3f",
+      "score": 1018
+    },
+    "nodes": 3000000
+  },
+  "2k4gs/2sgl4/2pp5/6+r2/9/4P4/5S3/2P5G/6Ks1 b GPp 1|3i2i": {
+    "answer": {
+      "move": "3i2i",
+      "score": -1425
+    },
+    "other": {
+      "move": "P*3e",
+      "score": -3473
+    },
+    "nodes": 3000000
+  },
+  "2k4l1/2sg5/2pp5/5s3/8n/3S2PK1/5N3/9/9 b GS 1|2f1e": {
+    "answer": {
+      "move": "2f1e",
+      "score": 2333
+    },
+    "other": {
+      "move": "2f1f",
+      "score": 548
+    },
+    "nodes": 3000000
+  },
+  "2k4lp/2sg5/2pp5/3P1L3/9/4B2KL/8+p/9/9 b GSPp 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 2997
+    },
+    "other": {
+      "move": "P*2c",
+      "score": 2477
+    },
+    "nodes": 3000000
+  },
+  "2k4p1/2sg3l1/2pp2l2/9/6p1R/9/6n2/7K1/3B5 b GSp 1|2h3g": {
+    "answer": {
+      "move": "2h3g",
+      "score": 3204
+    },
+    "other": {
+      "move": "2h1g",
+      "score": 2865
+    },
+    "nodes": 3000000
+  },
+  "2k4p1/2sg4p/2pp5/3g2l2/9/3G3L1/9/2SL5/6Ks1 b SP 1|3i2i": {
+    "answer": {
+      "move": "3i2i",
+      "score": 891
+    },
+    "other": {
+      "move": "3i4h",
+      "score": 256
+    },
+    "nodes": 3000000
+  },
+  "2k4pn/2sg5/2pp5/2s1P4/6p2/+r4K3/1G7/9/9 b SN 1|8g9f": {
+    "answer": {
+      "move": "8g9f",
+      "score": 4225
+    },
+    "other": {
+      "move": "S*7f",
+      "score": -1946
+    },
+    "nodes": 3000000
+  },
+  "2k4pp/2sg5/2ppn4/5r3/9/8n/9/4sK2P/7R1 b GSP 1|4h5h": {
+    "answer": {
+      "move": "4h5h",
+      "score": 1866
+    },
+    "other": {
+      "move": "4h3g",
+      "score": 436
+    },
+    "nodes": 3000000
+  },
+  "2k5l/2sg5/2pp5/3P2R2/9/+r4K3/5s3/9/9 b GSp 1|4f4g": {
+    "answer": {
+      "move": "4f4g",
+      "score": 861
+    },
+    "other": {
+      "move": "4f3e",
+      "score": 0
+    },
+    "nodes": 3000000
+  },
+  "2k5n/2sg1ps2/2pp3l1/9/3B5/9/4+p1G2/6sK1/9 b GP 1|2h3h": {
+    "answer": {
+      "move": "2h3h",
+      "score": 1664
+    },
+    "other": {
+      "move": "P*2d",
+      "score": -351
+    },
+    "nodes": 3000000
+  },
+  "2k5p/2sg5/2pp3s1/9/3R2n2/4B4/9/2+r4K1/4PL3 b Gp 1|5f7h": {
+    "answer": {
+      "move": "5f7h",
+      "score": 4698
+    },
+    "other": {
+      "move": "2h3g",
+      "score": -258
+    },
+    "nodes": 3000000
+  },
+  "2k5p/2sg5/2pp5/2n3+r2/9/7R1/5B3/3N5/4SsK2 b GPp 1|3i4i": {
+    "answer": {
+      "move": "3i4i",
+      "score": 2045
+    },
+    "other": {
+      "move": "P*3h",
+      "score": 1013
+    },
+    "nodes": 3000000
+  },
+  "2k6/1lsg1g3/2pp1l3/9/9/8B/5K2n/8P/9 b SN 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": 431
+    },
+    "other": {
+      "move": "4g3g",
+      "score": 507
+    },
+    "nodes": 3000000
+  },
+  "2k6/1psg5/2pp1+r2p/6n2/9/1P7/6G2/1R5N1/5Ks2 b GSP 1|4i3i": {
+    "answer": {
+      "move": "4i3i",
+      "score": 1763
+    },
+    "other": {
+      "move": "P*4d",
+      "score": 446
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg1g3/1ppp2s2/9/2B5p/5P3/9/1r3K3/1G3N3 b SPp 1|8i8h": {
+    "answer": {
+      "move": "8i8h",
+      "score": 3520
+    },
+    "other": {
+      "move": "S*7h",
+      "score": -1574
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg1l3/2pp5/9/8R/6R2/5Ks2/6P2/9 b G 1|4g3g": {
+    "answer": {
+      "move": "4g3g",
+      "score": 99983
+    },
+    "other": {
+      "move": "4g5h",
+      "score": 3057
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg1p3/2ppp2n1/9/4P4/9/6nL1/1r4K2/5B3 b GSPp 1|3h3g": {
+    "answer": {
+      "move": "3h3g",
+      "score": 245
+    },
+    "other": {
+      "move": "G*7h",
+      "score": -2997
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg1pr2/2pp3pg/9/9/9/2R1G4/6Ks1/9 b SN 1|3h2h": {
+    "answer": {
+      "move": "3h2h",
+      "score": 2435
+    },
+    "other": {
+      "move": "3h4g",
+      "score": -730
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg2p2/2pp1lRl1/9/4R3n/9/9/7K1/8P b GS 1|3c2c,3c2c+": {
+    "answer": {
+      "move": "3c2c+",
+      "score": 99987
+    },
+    "other": {
+      "move": "S*2f",
+      "score": -2738
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg3l1/2pp5/8G/8n/4S2K1/9/9/9 b G 1|2f1e": {
+    "answer": {
+      "move": "2f1e",
+      "score": 2646
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 1735
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg3r1/2pp5/9/4R4/5P1K1/4G3n/9/9 b P 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 403
+    },
+    "other": {
+      "move": "P*2e",
+      "score": 113
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg4l/1ppppl3/9/6SG1/9/9/5Ks2/1P7 b GS 1|4h3h": {
+    "answer": {
+      "move": "4h3h",
+      "score": 2331
+    },
+    "other": {
+      "move": "4h3g",
+      "score": 1642
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp1l1p1/4s1+r2/9/3g1N3/8S/9/5PK2 b GPs 1|4f3d": {
+    "answer": {
+      "move": "4f3d",
+      "score": 196
+    },
+    "other": {
+      "move": "3i2h",
+      "score": -4651
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp1l3/9/9/2R1n3G/5K3/3P5/9 b G 1|4g5f": {
+    "answer": {
+      "move": "4g5f",
+      "score": 3176
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 2164
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp1l3/9/9/3R5/2S1nK3/6G2/9 b S 1|4g5g": {
+    "answer": {
+      "move": "4g5g",
+      "score": 3840
+    },
+    "other": {
+      "move": "4g3g",
+      "score": 2893
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/4NB3/9/1+r5K1/7Gg/9/9 b S 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 4105
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 1450
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/7l1/9/6S1B/5ng2/4P2K1/9 b S 1|2h3g": {
+    "answer": {
+      "move": "2h3g",
+      "score": 3350
+    },
+    "other": {
+      "move": "2h1g",
+      "score": -99984
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/7l1/9/9/6R2/6P2/6sKG b P 1|2i3i": {
+    "answer": {
+      "move": "2i3i",
+      "score": 3770
+    },
+    "other": {
+      "move": "P*2e",
+      "score": 1988
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/4B1P2/4g3B/2+r2K3/9/9 b G 1|4g5f": {
+    "answer": {
+      "move": "4g5f",
+      "score": 1728
+    },
+    "other": {
+      "move": "4g3f",
+      "score": -4311
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/4gP3/r4KB2/8B/9/9 b P 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": -1108
+    },
+    "other": {
+      "move": "4f5e",
+      "score": -2706
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/4S1P2/7g1/3+r3KR/9/9 b P 1|2g2f": {
+    "answer": {
+      "move": "2g2f",
+      "score": 35
+    },
+    "other": {
+      "move": "2g3h",
+      "score": -99992
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/5l3/6RR1/6s2/5K3/9 b G 1|4h3g": {
+    "answer": {
+      "move": "4h3g",
+      "score": 99985
+    },
+    "other": {
+      "move": "4h5g",
+      "score": -540
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/6R2/6sG1/1r3KG2/9/9 b P 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": 1912
+    },
+    "other": {
+      "move": "4g5f",
+      "score": -2197
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/9/3G1p3/2+r2K3/8s/9 b S 1|4g5f": {
+    "answer": {
+      "move": "4g5f",
+      "score": -3876
+    },
+    "other": {
+      "move": "4g4f",
+      "score": -4593
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/9/3S3P1/2S6/1+r3K3/9 b - 1|7g8h": {
+    "answer": {
+      "move": "7g8h",
+      "score": 3077
+    },
+    "other": {
+      "move": "4h5g",
+      "score": -3091
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/9/4B4/5gR2/r4K3/2B3g2 b P 1|4h4g": {
+    "answer": {
+      "move": "4h4g",
+      "score": 3720
+    },
+    "other": {
+      "move": "4h3i",
+      "score": -99986
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/9/9/5p1S1/3s1K2+r/9 b G 1|4h3g": {
+    "answer": {
+      "move": "4h3g",
+      "score": -3201
+    },
+    "other": {
+      "move": "4h4g",
+      "score": -4520
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/9/9/7N1/3Bgs3/5K1G1 b G 1|4i5h": {
+    "answer": {
+      "move": "4i5h",
+      "score": 2930
+    },
+    "other": {
+      "move": "4i3h",
+      "score": -1043
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sg5/2pp5/9/9/9/8S/4P2s1/1+r5K1 b S 1|2i2h": {
+    "answer": {
+      "move": "2i2h",
+      "score": -1748
+    },
+    "other": {
+      "move": "2i3h",
+      "score": -4746
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sgg1p2/2pp3l1/5S3/9/3R5/7Kn/9/9 b GSP 1|2g1g": {
+    "answer": {
+      "move": "2g1g",
+      "score": 2917
+    },
+    "other": {
+      "move": "2g3f",
+      "score": 2886
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sgl4/2pp1n3/9/4n4/1B5P1/3L5/r4K3/4Ns3 b GS 1|4h4i": {
+    "answer": {
+      "move": "4h4i",
+      "score": -2778
+    },
+    "other": {
+      "move": "G*6h",
+      "score": -2917
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sgn4/2pp1pl2/9/9/7G1/9/8R/2S2sKG1 b Bp 1|3i4i": {
+    "answer": {
+      "move": "3i4i",
+      "score": 2986
+    },
+    "other": {
+      "move": "3i4h",
+      "score": 2907
+    },
+    "nodes": 3000000
+  },
+  "2k6/2sgnl3/1ppp5/9/2L5L/9/9/4sK3/1L7 b GPp 1|4h5h": {
+    "answer": {
+      "move": "4h5h",
+      "score": 1402
+    },
+    "other": {
+      "move": "4h3g",
+      "score": 463
+    },
+    "nodes": 3000000
+  },
+  "2kg1r3/1gsg5/2pp5/6N2/9/2+p3n2/5K3/1B5L1/9 b Bp 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": -1044
+    },
+    "other": {
+      "move": "3d4b+",
+      "score": -2215
+    },
+    "nodes": 3000000
+  },
+  "2kg2s1l/2sg5/2pp1P3/9/6L2/2r4K1/5Bn2/9/9 b GSP 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 605
+    },
+    "other": {
+      "move": "S*3f",
+      "score": 503
+    },
+    "nodes": 3000000
+  },
+  "2kl1n3/2sg1+r3/2pp5/9/1B6P/5Kn2/9/9/9 b GSPs 1|4f3f": {
+    "answer": {
+      "move": "4f3f",
+      "score": -1583
+    },
+    "other": {
+      "move": "P*4e",
+      "score": -2148
+    },
+    "nodes": 3000000
+  },
+  "2kl1p1l1/2sg5/2pp5/6r2/9/2G2R1P1/9/2B3K2/8s b SN 1|7h3d": {
+    "answer": {
+      "move": "7h3d",
+      "score": 4783
+    },
+    "other": {
+      "move": "3h4h",
+      "score": 1420
+    },
+    "nodes": 3000000
+  },
+  "2kl2s2/2sg5/2pp1l3/9/9/3B5/4GKS2/6g2/9 b GP 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": 3706
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 1032
+    },
+    "nodes": 3000000
+  },
+  "2kl3gp/2sg3r1/2ppP3N/9/4p4/7K1/7Ln/9/9 b SPs 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": -1063
+    },
+    "other": {
+      "move": "2f1f",
+      "score": -1098
+    },
+    "nodes": 3000000
+  },
+  "2kn4n/2sg2p2/2pp5/6l2/9/4P4/3g4S/7p1/6KN1 b SN 1|3i2h": {
+    "answer": {
+      "move": "3i2h",
+      "score": 445
+    },
+    "other": {
+      "move": "2i3g",
+      "score": -1513
+    },
+    "nodes": 3000000
+  },
+  "2kn5/2sg1p3/2pp5/1+b7/9/9/1P7/3P1K2s/4g4 b GSPp 1|4h5i": {
+    "answer": {
+      "move": "4h5i",
+      "score": -1412
+    },
+    "other": {
+      "move": "4h3g",
+      "score": -1938
+    },
+    "nodes": 3000000
+  },
+  "2ks1l1ls/2sg5/2pp2G2/9/5g2n/3B3K1/4R4/9/9 b GS 1|2f1e": {
+    "answer": {
+      "move": "2f1e",
+      "score": 99991
+    },
+    "other": {
+      "move": "2f1f",
+      "score": 99985
+    },
+    "nodes": 3000000
+  },
+  "2ks1p3/2sg1+r3/2pp5/9/3R5/3NsK3/9/9/9 b SP 1|4f5f": {
+    "answer": {
+      "move": "4f5f",
+      "score": 245
+    },
+    "other": {
+      "move": "P*4c",
+      "score": -1357
+    },
+    "nodes": 3000000
+  },
+  "2ks1sl2/2sgl4/2pp5/5N3/9/3G4P/6Kn1/9/9 b Bp 1|3g2g": {
+    "answer": {
+      "move": "3g2g",
+      "score": -146
+    },
+    "other": {
+      "move": "3g2f",
+      "score": -285
+    },
+    "nodes": 3000000
+  },
+  "2ks2+r2/2sg5/2pp3P1/5S3/9/6K2/5n3/9/9 b SPp 1|3f4g": {
+    "answer": {
+      "move": "3f4g",
+      "score": -2121
+    },
+    "other": {
+      "move": "S*3c",
+      "score": -763
+    },
+    "nodes": 3000000
+  },
+  "2ks2l2/2sg5/2pp1L3/9/5P3/6K2/5n3/9/9 b GSp 1|3f4g": {
+    "answer": {
+      "move": "3f4g",
+      "score": 1436
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 1625
+    },
+    "nodes": 3000000
+  },
+  "2ks2p2/2sg3r1/2pp5/9/9/5R2+p/6N2/3B3K1/5Bg2 b GSP 1|2h3i": {
+    "answer": {
+      "move": "2h3i",
+      "score": 2823
+    },
+    "other": {
+      "move": "P*2d",
+      "score": 232
+    },
+    "nodes": 3000000
+  },
+  "2ks5/2sg5/2pp3rL/5BB2/9/6GK1/6p2/9/9 b GSPs 1|3d2c,3d2c+": {
+    "answer": {
+      "move": "3d2c",
+      "score": 4798
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 2237
+    },
+    "nodes": 3000000
+  },
+  "2ks5/2sg5/2pp5/7p1/7r1/9/9/8G/3N2sK1 b GSP 1|2i3i": {
+    "answer": {
+      "move": "2i3i",
+      "score": -492
+    },
+    "other": {
+      "move": "P*2f",
+      "score": -1335
+    },
+    "nodes": 3000000
+  },
+  "2l+r1s2k/4S1ngs/7pp/P8/4g4/1N7/g2K1B3/9/9 b GPs 1|5b6a,5b6a+": {
+    "answer": {
+      "move": "5b6a",
+      "score": -1883
+    },
+    "other": {
+      "move": "6g5h",
+      "score": -4837
+    },
+    "nodes": 3000000
+  },
+  "2l1g1k2/5gs2/1n3pp2/1G7/9/2K6/Bg7/9/9 b B 1|7f8g": {
+    "answer": {
+      "move": "7f8g",
+      "score": 2673
+    },
+    "other": {
+      "move": "7f8e",
+      "score": -414
+    },
+    "nodes": 3000000
+  },
+  "2l1gl1k1/5pgs1/6pp1/LN7/4PR3/9/2K6/1g7/9 b GSs 1|7g8h": {
+    "answer": {
+      "move": "7g8h",
+      "score": 204
+    },
+    "other": {
+      "move": "7g8f",
+      "score": 770
+    },
+    "nodes": 3000000
+  },
+  "2l1gs2k/7gs/7pp/4L1P2/9/1SK6/n2n5/9/9 b GP 1|7f6g": {
+    "answer": {
+      "move": "7f6g",
+      "score": 492
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 798
+    },
+    "nodes": 3000000
+  },
+  "2l1n3k/7gs/7pp/4L4/4n4/2Kp5/6B2/9/9 b SP 1|7f6f": {
+    "answer": {
+      "move": "7f6f",
+      "score": 2651
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 2776
+    },
+    "nodes": 3000000
+  },
+  "2l1p3k/7gs/3L1L1pp/L8/5P3/2K6/1g7/9/9 b GPs 1|7f8g": {
+    "answer": {
+      "move": "7f8g",
+      "score": 291
+    },
+    "other": {
+      "move": "P*7d",
+      "score": -346
+    },
+    "nodes": 3000000
+  },
+  "2l2gk2/p3rgs2/5pp2/9/R8/S2n5/4KP3/9/9 b SNp 1|5g6f": {
+    "answer": {
+      "move": "5g6f",
+      "score": -1353
+    },
+    "other": {
+      "move": "5g4f",
+      "score": -1801
+    },
+    "nodes": 3000000
+  },
+  "2l2gl1k/7gs/7pp/N8/5s3/2Kp5/2B1RS3/9/9 b GP 1|P*7e": {
+    "answer": {
+      "move": "P*7e",
+      "score": 1303
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 430
+    },
+    "nodes": 3000000
+  },
+  "2l2nlk1/6gs1/6pp1/5R3/3p5/2KRL4/5p3/9/9 b SN 1|7f6e": {
+    "answer": {
+      "move": "7f6e",
+      "score": 4773
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 1237
+    },
+    "nodes": 3000000
+  },
+  "2l4k1/6gs1/4n1pp1/9/9/5N3/9/3p5/g1KR5 b SN 1|7i6h": {
+    "answer": {
+      "move": "7i6h",
+      "score": 2705
+    },
+    "other": {
+      "move": "7i8h",
+      "score": -3896
+    },
+    "nodes": 3000000
+  },
+  "2l4k1/6gs1/6pp1/2g6/3+r5/9/9/9/3KsBBG1 b SNp 1|6i5i": {
+    "answer": {
+      "move": "6i5i",
+      "score": -771
+    },
+    "other": {
+      "move": "6i5h",
+      "score": -2002
+    },
+    "nodes": 3000000
+  },
+  "2l4k1/6gs1/6pp1/3N5/9/2K1PS3/1n7/9/9 b G 1|7f8g": {
+    "answer": {
+      "move": "7f8g",
+      "score": 1764
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 1903
+    },
+    "nodes": 3000000
+  },
+  "2l4k1/6gs1/6pp1/9/B8/1s7/2K6/1B7/9 b S 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": 3696
+    },
+    "other": {
+      "move": "7g6g",
+      "score": -1713
+    },
+    "nodes": 3000000
+  },
+  "2l5k/1g3n1gs/7pp/9/6P2/3nR4/2K1p4/9/9 b SP 1|7g6f": {
+    "answer": {
+      "move": "7g6f",
+      "score": 3173
+    },
+    "other": {
+      "move": "7g6g",
+      "score": 2848
+    },
+    "nodes": 3000000
+  },
+  "2l5k/7gs/7pp/1N7/9/2Ks5/3N5/9/9 b SNs 1|7f6f": {
+    "answer": {
+      "move": "7f6f",
+      "score": 714
+    },
+    "other": {
+      "move": "7f8e",
+      "score": -284
+    },
+    "nodes": 3000000
+  },
+  "2ll2p1k/7gs/PN5pp/5s3/9/1sK2P3/1R7/9/9 b GSPp 1|7f8f": {
+    "answer": {
+      "move": "7f8f",
+      "score": 2218
+    },
+    "other": {
+      "move": "8c7a+",
+      "score": -783
+    },
+    "nodes": 3000000
+  },
+  "2lp1g2k/4l2gs/7pp/5B3/n2R5/9/2K6/4+p1P2/9 b SPs 1|4d7a,4d7a+": {
+    "answer": {
+      "move": "4d7a+",
+      "score": 1384
+    },
+    "other": {
+      "move": "7g8f",
+      "score": 772
+    },
+    "nodes": 3000000
+  },
+  "2lp2kg1/5gs2/2n2pp2/1P6B/G8/+r3K4/9/9/9 b SNp 1|9e9f": {
+    "answer": {
+      "move": "9e9f",
+      "score": 2706
+    },
+    "other": {
+      "move": "5f4g",
+      "score": -3815
+    },
+    "nodes": 3000000
+  },
+  "2lp4k/7gs/2n1b2pp/2G6/3N5/1K7/2nR5/9/9 b GP 1|6e5c,6e5c+": {
+    "answer": {
+      "move": "6e5c+",
+      "score": 4952
+    },
+    "other": {
+      "move": "8f9e",
+      "score": 1593
+    },
+    "nodes": 3000000
+  },
+  "2n1n2k1/1l4gs1/6pp1/4BB3/9/1K1+p5/+p8/9/9 b GSP 1|8f9g": {
+    "answer": {
+      "move": "8f9g",
+      "score": 1943
+    },
+    "other": {
+      "move": "8f9e",
+      "score": 2950
+    },
+    "nodes": 3000000
+  },
+  "2n1n3k/7gs/4l2pp/9/9/1p1n5/4K1L2/2G6/9 b GSP 1|5g6f": {
+    "answer": {
+      "move": "5g6f",
+      "score": 99981
+    },
+    "other": {
+      "move": "P*5d",
+      "score": 968
+    },
+    "nodes": 3000000
+  },
+  "2n4k1/p1n3gs1/2l3pp1/9/9/6S2/2Kn2P2/9/9 b SNp 1|7g6g": {
+    "answer": {
+      "move": "7g6g",
+      "score": 416
+    },
+    "other": {
+      "move": "7g6h",
+      "score": -588
+    },
+    "nodes": 3000000
+  },
+  "2n5k/1s5gs/7pp/1P7/4P4/3R5/2K3r2/2s6/9 b GSp 1|7g7h": {
+    "answer": {
+      "move": "7g7h",
+      "score": -492
+    },
+    "other": {
+      "move": "7g8f",
+      "score": -1865
+    },
+    "nodes": 3000000
+  },
+  "2nl3k1/1l4gs1/6pp1/4R4/9/1K2P4/1pg6/9/9 b SNp 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 2916
+    },
+    "other": {
+      "move": "8f9e",
+      "score": 2523
+    },
+    "nodes": 3000000
+  },
+  "2p1s3k/2+r4gs/5n1pp/9/1N7/9/3G5/2K6/P+pL6 b S 1|7h8i": {
+    "answer": {
+      "move": "7h8i",
+      "score": -2153
+    },
+    "other": {
+      "move": "7h8g",
+      "score": -4015
+    },
+    "nodes": 3000000
+  },
+  "2p2l1k1/4g1gs1/6pp1/7b1/9/9/G6P1/3Ks4/9 b GSP 1|6h5h": {
+    "answer": {
+      "move": "6h5h",
+      "score": -1514
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -1608
+    },
+    "nodes": 3000000
+  },
+  "2p2p2k/6+bgs/R6pp/3G5/4B1P2/2Ks5/9/9/9 b SN 1|7f6f": {
+    "answer": {
+      "move": "7f6f",
+      "score": 99981
+    },
+    "other": {
+      "move": "S*4c",
+      "score": -28
+    },
+    "nodes": 3000000
+  },
+  "2p3sk1/2l3gs1/6pp1/9/5BS2/n8/2K6/9/9 b GP 1|7g8g": {
+    "answer": {
+      "move": "7g8g",
+      "score": 2190
+    },
+    "other": {
+      "move": "7g8f",
+      "score": 1984
+    },
+    "nodes": 3000000
+  },
+  "2p4k1/1p1g2gs1/6pp1/9/3n1P3/5R3/1K3+r3/S8/9 b GP 1|4f4g": {
+    "answer": {
+      "move": "4f4g",
+      "score": 4150
+    },
+    "other": {
+      "move": "G*6g",
+      "score": -5341
+    },
+    "nodes": 3000000
+  },
+  "2p4k1/5pgs1/1g4pp1/9/9/3nS4/5S3/1K3+r3/g8 b GS 1|8h9i": {
+    "answer": {
+      "move": "8h9i",
+      "score": -2997
+    },
+    "other": {
+      "move": "8h7g",
+      "score": -3017
+    },
+    "nodes": 3000000
+  },
+  "2p4kp/4+r1gs1/6pp1/9/1B7/2sP5/9/4K4/2P6 b GSs 1|8e5b,8e5b+": {
+    "answer": {
+      "move": "8e5b+",
+      "score": 2760
+    },
+    "other": {
+      "move": "5h4h",
+      "score": -4822
+    },
+    "nodes": 3000000
+  },
+  "2p5k/4npbgs/7pp/9/9/9/1K3L3/2+pB5/9 b SN 1|8g7h": {
+    "answer": {
+      "move": "8g7h",
+      "score": 1395
+    },
+    "other": {
+      "move": "8g8f",
+      "score": -1523
+    },
+    "nodes": 3000000
+  },
+  "2p5k/g6gs/7pp/9/9/4P4/1K3+r3/g3LP3/9 b GPp 1|4h4g": {
+    "answer": {
+      "move": "4h4g",
+      "score": 2061
+    },
+    "other": {
+      "move": "G*5g",
+      "score": -3720
+    },
+    "nodes": 3000000
+  },
+  "2pn4k/1r5gs/4RB1pp/9/p8/1K1N5/5L3/9/9 b SN 1|S*8c": {
+    "answer": {
+      "move": "S*8c",
+      "score": 2347
+    },
+    "other": {
+      "move": "S*8e",
+      "score": -1362
+    },
+    "nodes": 3000000
+  },
+  "2r3k2/g2gpgs2/5pp2/s8/9/3n2P2/2K6/1L7/9 b SN 1|7g6f": {
+    "answer": {
+      "move": "7g6f",
+      "score": -2808
+    },
+    "other": {
+      "move": "7g6g",
+      "score": -3380
+    },
+    "nodes": 3000000
+  },
+  "2rg4k/p3g2gs/7pp/9/5G3/5N3/1nK6/9/9 b SP 1|7g8g": {
+    "answer": {
+      "move": "7g8g",
+      "score": -421
+    },
+    "other": {
+      "move": "7g8f",
+      "score": -1230
+    },
+    "nodes": 3000000
+  },
+  "2s1l2k1/2n3gs1/6pp1/9/3P5/3n1R3/4K4/7R1/9 b GSP 1|5g6f": {
+    "answer": {
+      "move": "5g6f",
+      "score": 99989
+    },
+    "other": {
+      "move": "5g4g",
+      "score": 99983
+    },
+    "nodes": 3000000
+  },
+  "2s1p1k2/4lgs2/5pp2/2G6/1L1n5/4K4/9/9/9 b SP 1|5f6e": {
+    "answer": {
+      "move": "5f6e",
+      "score": 2215
+    },
+    "other": {
+      "move": "5f6f",
+      "score": 1343
+    },
+    "nodes": 3000000
+  },
+  "2s4k1/4r1gsl/6pp1/9/9/1B7/R8/4K4/5g3 b Bp 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": 291
+    },
+    "other": {
+      "move": "5h6g",
+      "score": 281
+    },
+    "nodes": 3000000
+  },
+  "2sp2k2/1p3gs2/5pp2/9/6Bs1/4n4/9/1r2K4/1G3R3 b SNp 1|8i8h": {
+    "answer": {
+      "move": "8i8h",
+      "score": 4156
+    },
+    "other": {
+      "move": "N*7h",
+      "score": -2
+    },
+    "nodes": 3000000
+  },
+  "2sp3k1/1l4gs1/3l2pp1/9/5R3/7N1/2PK5/2gP5/9 b GSp 1|6g7h": {
+    "answer": {
+      "move": "6g7h",
+      "score": 2648
+    },
+    "other": {
+      "move": "6g5g",
+      "score": 1554
+    },
+    "nodes": 3000000
+  },
+  "2ss1lk2/5gs2/5pp2/9/nGP1N4/1K5+r1/3P5/9/9 b GSPp 1|8f9e": {
+    "answer": {
+      "move": "8f9e",
+      "score": -81
+    },
+    "other": {
+      "move": "S*7f",
+      "score": -897
+    },
+    "nodes": 3000000
+  },
+  "3+r2lk1/1s4gs1/6pp1/9/R5S2/9/2nK5/9/9 b GP 1|6g7g": {
+    "answer": {
+      "move": "6g7g",
+      "score": -408
+    },
+    "other": {
+      "move": "P*6f",
+      "score": -1344
+    },
+    "nodes": 3000000
+  },
+  "3+rn2k1/3l2gs1/6pp1/9/9/4n4/1S1K5/7S1/9 b GS 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": -2087
+    },
+    "other": {
+      "move": "6g7f",
+      "score": -1741
+    },
+    "nodes": 3000000
+  },
+  "3g1p2k/4n1+bgs/7pp/9/9/1P7/1K7/Ps7/9 b GSP 1|8g8h": {
+    "answer": {
+      "move": "8g8h",
+      "score": -1595
+    },
+    "other": {
+      "move": "P*5d",
+      "score": -2327
+    },
+    "nodes": 3000000
+  },
+  "3g3k1/3g2gs1/3+r2pp1/9/6s2/1P2n4/L2K5/9/9 b SP 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": -4061
+    },
+    "other": {
+      "move": "6g7g",
+      "score": -4178
+    },
+    "nodes": 3000000
+  },
+  "3g3k1/3l2gs1/5bpp1/5R3/9/9/nKB6/1N7/9 b GP 1|8g9g": {
+    "answer": {
+      "move": "8g9g",
+      "score": 1828
+    },
+    "other": {
+      "move": "8g8f",
+      "score": 1111
+    },
+    "nodes": 3000000
+  },
+  "3g4k/3l3gs/4sp1pp/9/9/6G2/2n6/2NKS4/9 b GP 1|6h7g": {
+    "answer": {
+      "move": "6h7g",
+      "score": 317
+    },
+    "other": {
+      "move": "7h6f",
+      "score": -1233
+    },
+    "nodes": 3000000
+  },
+  "3gp2ks/4R1gs1/4l1pp1/9/5n3/1B1SK4/3N5/9/9 b SPp 1|5b5c,5b5c+": {
+    "answer": {
+      "move": "5b5c+",
+      "score": 2162
+    },
+    "other": {
+      "move": "8f5c+",
+      "score": -786
+    },
+    "nodes": 3000000
+  },
+  "3gr1p1k/4l2gs/7pp/9/9/8G/2PsK4/9/9 b GPp 1|5g6g": {
+    "answer": {
+      "move": "5g6g",
+      "score": -3497
+    },
+    "other": {
+      "move": "5g6f",
+      "score": -3812
+    },
+    "nodes": 3000000
+  },
+  "3l1n2k/7gs/7pp/1g7/6S2/2K5+r/S+p2S4/9/9 b GPp 1|7f8g": {
+    "answer": {
+      "move": "7f8g",
+      "score": -3871
+    },
+    "other": {
+      "move": "P*6f",
+      "score": -4616
+    },
+    "nodes": 3000000
+  },
+  "3l2k2/5gsp1/5pp2/4N4/9/p1n6/3K1B3/7S1/9 b SNs 1|6g7f": {
+    "answer": {
+      "move": "6g7f",
+      "score": 2534
+    },
+    "other": {
+      "move": "N*6e",
+      "score": 1368
+    },
+    "nodes": 3000000
+  },
+  "3l2ks1/5gs2/5pp2/7B1/9/1N2n4/3K5/5P3/9 b SP 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": 1316
+    },
+    "other": {
+      "move": "6g7f",
+      "score": 1273
+    },
+    "nodes": 3000000
+  },
+  "3l3lk/7gs/7pp/9/1N7/3Ks4/n1P6/9/9 b GSP 1|6f5f": {
+    "answer": {
+      "move": "6f5f",
+      "score": 2222
+    },
+    "other": {
+      "move": "6f7e",
+      "score": 1330
+    },
+    "nodes": 3000000
+  },
+  "3ln3k/4n2gs/7pp/9/9/3P5/1K5r1/g4B3/9 b GPp 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": -2747
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -2621
+    },
+    "nodes": 3000000
+  },
+  "3n3k1/2s3gs1/6pp1/1P7/3R5/1n7/1GK3+r2/9/9 b GSs 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": -525
+    },
+    "other": {
+      "move": "S*6g",
+      "score": -1745
+    },
+    "nodes": 3000000
+  },
+  "3n3k1/5ggs1/3ls1pp1/9/4+p4/9/1L7/1P1K2P2/2g6 b GP 1|6h7i": {
+    "answer": {
+      "move": "6h7i",
+      "score": -1973
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -1200
+    },
+    "nodes": 3000000
+  },
+  "3n3kl/2p3gs1/6pp1/9/7bR/2s1B4/9/1p2K4/9 b GSPs 1|1e2e": {
+    "answer": {
+      "move": "1e2e",
+      "score": 736
+    },
+    "other": {
+      "move": "5h5g",
+      "score": -4331
+    },
+    "nodes": 3000000
+  },
+  "3p1gk2/5gs2/2R2pp2/L8/9/1K5r1/1SgG5/9/9 b SNp 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 1893
+    },
+    "other": {
+      "move": "6g7f",
+      "score": 143
+    },
+    "nodes": 3000000
+  },
+  "3p2k1s/5gs2/4lpp2/9/9/9/5B3/4K4/5+pB1P b GSPp 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": 1572
+    },
+    "other": {
+      "move": "P*5d",
+      "score": -675
+    },
+    "nodes": 3000000
+  },
+  "3p2k2/1l3gs2/5pp2/2P6/9/9/sKL6/2g6/9 b GS 1|8g7h": {
+    "answer": {
+      "move": "8g7h",
+      "score": 1324
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -124
+    },
+    "nodes": 3000000
+  },
+  "3p2k2/2l1ngs2/3g1pp2/9/5g3/9/1S7/2K6/2P+p5 b GSP 1|7h6i": {
+    "answer": {
+      "move": "7h6i",
+      "score": -1313
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -1633
+    },
+    "nodes": 3000000
+  },
+  "3p2k2/3n1gs2/5pp2/9/1g7/4gS3/1K4r2/4S4/9 b SN 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": 2028
+    },
+    "other": {
+      "move": "8g7h",
+      "score": -4720
+    },
+    "nodes": 3000000
+  },
+  "3p2k2/5gs2/p1p2pp2/3+r5/4P4/4+p4/R8/3K5/2g3P2 b GSPs 1|6h7i": {
+    "answer": {
+      "move": "6h7i",
+      "score": -2632
+    },
+    "other": {
+      "move": "P*6f",
+      "score": -4208
+    },
+    "nodes": 3000000
+  },
+  "3p3k1/1l4gs1/R5pp1/9/9/1K7/2+pNP4/9/9 b GSs 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 2325
+    },
+    "other": {
+      "move": "S*8e",
+      "score": 111
+    },
+    "nodes": 3000000
+  },
+  "3pg1k2/5gs2/5pp2/9/9/1pN6/2P6/2K4r1/2B+p5 b SN 1|7h6i": {
+    "answer": {
+      "move": "7h6i",
+      "score": -1894
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -4581
+    },
+    "nodes": 3000000
+  },
+  "3pl1g1k/7gs/2+p4pp/9/9/4K2PR/5g3/9/9 b GPp 1|5f4g": {
+    "answer": {
+      "move": "5f4g",
+      "score": -1711
+    },
+    "other": {
+      "move": "P*5b",
+      "score": -1933
+    },
+    "nodes": 3000000
+  },
+  "3pp1p1k/2l4gs/5L1pp/1G1S5/3n1g3/2K6/5R3/9/9 b B 1|7f6e": {
+    "answer": {
+      "move": "7f6e",
+      "score": 4180
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 3298
+    },
+    "nodes": 3000000
+  },
+  "3s1nk2/5gs2/3P1pp2/2G1s4/5L3/1K4+r2/5B3/9/9 b SP 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": 3697
+    },
+    "other": {
+      "move": "S*5f",
+      "score": -3012
+    },
+    "nodes": 3000000
+  },
+  "3s3k1/n5gs1/1l4pp1/2G2L3/4N4/4+p4/1K7/9/9 b GS 1|7d8c": {
+    "answer": {
+      "move": "7d8c",
+      "score": 2062
+    },
+    "other": {
+      "move": "8g9f",
+      "score": 1821
+    },
+    "nodes": 3000000
+  },
+  "4g2k1/2p1l1gsn/6pp1/3G5/9/9/3nK4/5S3/9 b SPs 1|5g6g": {
+    "answer": {
+      "move": "5g6g",
+      "score": -507
+    },
+    "other": {
+      "move": "P*5c",
+      "score": -1421
+    },
+    "nodes": 3000000
+  },
+  "4g3k/3n3gs/7pp/9/9/N8/9/p2s5/RK5+r1 b GSP 1|8i9h": {
+    "answer": {
+      "move": "8i9h",
+      "score": -2301
+    },
+    "other": {
+      "move": "8i7h",
+      "score": -4575
+    },
+    "nodes": 3000000
+  },
+  "4g3k/4l2gs/7pp/9/3N1S3/9/4KB1B1/5g3/9 b SNp 1|5g4h": {
+    "answer": {
+      "move": "5g4h",
+      "score": 2171
+    },
+    "other": {
+      "move": "4g5f",
+      "score": -381
+    },
+    "nodes": 3000000
+  },
+  "4gpb1k/7gs/2S4pp/4p4/9/1K2L4/1n7/9/9 b GP 1|8f8g": {
+    "answer": {
+      "move": "8f8g",
+      "score": 136
+    },
+    "other": {
+      "move": "P*6d",
+      "score": 372
+    },
+    "nodes": 3000000
+  },
+  "4gsk2/5gs2/PP3pp2/1B6R/9/4K3+r/2n3g2/9/9 b GS 1|1d1f": {
+    "answer": {
+      "move": "1d1f",
+      "score": 99989
+    },
+    "other": {
+      "move": "5f6g",
+      "score": -3022
+    },
+    "nodes": 3000000
+  },
+  "4l1b1k/7gs/7pp/9/9/sK7/L2B5/9/9 b GSp 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 522
+    },
+    "other": {
+      "move": "8f9e",
+      "score": -1181
+    },
+    "nodes": 3000000
+  },
+  "4l1k2/3g1gs2/5pps1/9/9/9/1G7/9/LL1sK4 b GP 1|5i6i": {
+    "answer": {
+      "move": "5i6i",
+      "score": 487
+    },
+    "other": {
+      "move": "P*5b",
+      "score": -526
+    },
+    "nodes": 3000000
+  },
+  "4l1lk1/1s4gs1/6pp1/9/6B2/2n2G3/3n5/4K4/1P6L b SN 1|5h6g": {
+    "answer": {
+      "move": "5h6g",
+      "score": 4646
+    },
+    "other": {
+      "move": "5h4g",
+      "score": 4061
+    },
+    "nodes": 3000000
+  },
+  "4l2k1/3pp1gs1/6pp1/9/3n5/3S5/1K4r2/2gB1S3/9 b G 1|8g7h": {
+    "answer": {
+      "move": "8g7h",
+      "score": 226
+    },
+    "other": {
+      "move": "4h3g",
+      "score": 1906
+    },
+    "nodes": 3000000
+  },
+  "4l3k/2r4gs/5s1pp/9/1N7/4B4/9/1sK2N3/3L+p4 b SNp 1|S*7c": {
+    "answer": {
+      "move": "S*7c",
+      "score": -2585
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -3274
+    },
+    "nodes": 3000000
+  },
+  "4l3k/pn5gs/7pp/1g1R5/9/4P4/1K5+r1/g2B5/9 b Bs 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": -3937
+    },
+    "other": {
+      "move": "8g7h",
+      "score": -3431
+    },
+    "nodes": 3000000
+  },
+  "4llk2/5gs2/5pp2/2B6/9/1K4+r2/2gG5/9/9 b Bp 1|8f7g": {
+    "answer": {
+      "move": "8f7g",
+      "score": 685
+    },
+    "other": {
+      "move": "6g5f",
+      "score": -1978
+    },
+    "nodes": 3000000
+  },
+  "4lnk2/5gs2/4lpp2/1l7/3L5/2R6/n8/1K7/4+p4 b SNp 1|8h9g": {
+    "answer": {
+      "move": "8h9g",
+      "score": 2255
+    },
+    "other": {
+      "move": "8h7g",
+      "score": 1264
+    },
+    "nodes": 3000000
+  },
+  "4n2k1/3nn1gs1/6pp1/3r5/9/9/9/7S1/2sK2L2 b GPp 1|6i7i": {
+    "answer": {
+      "move": "6i7i",
+      "score": -2964
+    },
+    "other": {
+      "move": "P*6e",
+      "score": -3645
+    },
+    "nodes": 3000000
+  },
+  "4n2k1/6gs1/1l4pp1/9/4sP3/R8/9/SK2P4/2g6 b GSPp 1|8h7i": {
+    "answer": {
+      "move": "8h7i",
+      "score": 2236
+    },
+    "other": {
+      "move": "8h9g",
+      "score": 1362
+    },
+    "nodes": 3000000
+  },
+  "4n3k/1l5gs/4p2pp/9/5G3/9/4L4/sK2B4/9 b SNp 1|8h9h": {
+    "answer": {
+      "move": "8h9h",
+      "score": 1294
+    },
+    "other": {
+      "move": "8h7g",
+      "score": 2172
+    },
+    "nodes": 3000000
+  },
+  "4p1bk1/6gs1/6pp1/N8/3P5/1Ks6/3R5/9/9 b GSPs 1|8f7f": {
+    "answer": {
+      "move": "8f7f",
+      "score": 1796
+    },
+    "other": {
+      "move": "8f9e",
+      "score": -2383
+    },
+    "nodes": 3000000
+  },
+  "4p1k2/3p1gs2/5pp2/5b3/P8/2p6/3R5/1K7/2g6 b SN 1|8h7i": {
+    "answer": {
+      "move": "8h7i",
+      "score": -196
+    },
+    "other": {
+      "move": "N*6f",
+      "score": -146
+    },
+    "nodes": 3000000
+  },
+  "4p3k/2lg3gs/4g2pp/9/9/3G2S2/1P7/2K6/1+p7 b SNs 1|7h8i": {
+    "answer": {
+      "move": "7h8i",
+      "score": -1954
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -2150
+    },
+    "nodes": 3000000
+  },
+  "4p3k/2n1l2gs/7pp/6n2/8R/8P/3nK4/9/9 b SNp 1|5g6g": {
+    "answer": {
+      "move": "5g6g",
+      "score": 957
+    },
+    "other": {
+      "move": "5g6f",
+      "score": 326
+    },
+    "nodes": 3000000
+  },
+  "4ps1k1/1l1n2gs1/6pp1/9/9/3B1P3/4n4/1Kp6/3N5 b GSPs 1|8h7h": {
+    "answer": {
+      "move": "8h7h",
+      "score": -918
+    },
+    "other": {
+      "move": "8h7g",
+      "score": -665
+    },
+    "nodes": 3000000
+  },
+  "4s1k2/1l1p1gs2/5pp2/9/3N5/RP7/9/2K4+r1/3g5 b GS 1|7h6i": {
+    "answer": {
+      "move": "7h6i",
+      "score": 116
+    },
+    "other": {
+      "move": "7h8g",
+      "score": -327
+    },
+    "nodes": 3000000
+  },
+  "4s1k2/5gs2/2+r2pp2/9/1n2P1S2/2K6/9/9/9 b GSPp 1|7f8e": {
+    "answer": {
+      "move": "7f8e",
+      "score": -802
+    },
+    "other": {
+      "move": "S*7e",
+      "score": -1678
+    },
+    "nodes": 3000000
+  },
+  "4s2k1/g5gs1/6pp1/1N7/9/3NnB3/1K4r2/3s5/9 b B 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": 2744
+    },
+    "other": {
+      "move": "8g9f",
+      "score": -2522
+    },
+    "nodes": 3000000
+  },
+  "4s3k/7gs/4NR1pp/3PB4/3n3G1/1K5+r1/9/9/9 b Ss 1|2e2f": {
+    "answer": {
+      "move": "2e2f",
+      "score": 4490
+    },
+    "other": {
+      "move": "8f7e",
+      "score": 1021
+    },
+    "nodes": 3000000
+  },
+  "5g1n1/6k+b1/5p3/9/9/1n7/PP1G5/1KG6/L8 b SP 1|7h7g": {
+    "answer": {
+      "move": "7h7g",
+      "score": 861
+    },
+    "other": {
+      "move": "P*3c",
+      "score": 3
+    },
+    "nodes": 3000000
+  },
+  "5g1n1/6k2/8p/1r7/2B6/s8/P2G5/1KG6/L8 b NPs 1|7e8d": {
+    "answer": {
+      "move": "7e8d",
+      "score": 4508
+    },
+    "other": {
+      "move": "P*8f",
+      "score": 1144
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/2+r3k2/5p2p/9/9/9/1P7/1sK1G4/LN7 b SPs 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": -2112
+    },
+    "other": {
+      "move": "P*7c",
+      "score": -4106
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/2r3k2/8p/9/9/9/Pn7/2K6/L2G5 b SP 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": -363
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -2347
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/4g1k1+b/8p/9/9/2+p6/PP7/2K1G4/LNSG5 b SPs 1|P*6g": {
+    "answer": {
+      "move": "P*6g",
+      "score": -1940
+    },
+    "other": {
+      "move": "S*6g",
+      "score": -2074
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/4g1k2/2+r2p3/9/9/9/3nS4/2K1G4/L1SG5 b SPp 1|7h6g": {
+    "answer": {
+      "move": "7h6g",
+      "score": -192
+    },
+    "other": {
+      "move": "7h6h",
+      "score": -1687
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/4g1k2/5p1pp/9/2R1+b4/9/3Gs4/1KG6/LN7 b NPp 1|7e5e": {
+    "answer": {
+      "move": "7e5e",
+      "score": 3267
+    },
+    "other": {
+      "move": "7h7g",
+      "score": 316
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/4g1k2/7pp/9/4+b4/9/3GR4/1KG6/1N7 b SPs 1|5g5e": {
+    "answer": {
+      "move": "5g5e",
+      "score": 3007
+    },
+    "other": {
+      "move": "8h9h",
+      "score": -95
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/4g1k2/9/3R1b3/9/9/PP1G5/1KG6/LN7 b NPs 1|6d4d": {
+    "answer": {
+      "move": "6d4d",
+      "score": 3976
+    },
+    "other": {
+      "move": "8h9h",
+      "score": 1522
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/6k2/1l3p3/B8/9/9/2SG5/1K7/LN7 b SPs 1|9d8c,9d8c+": {
+    "answer": {
+      "move": "9d8c",
+      "score": 3915
+    },
+    "other": {
+      "move": "P*8f",
+      "score": 2355
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/6k2/2l4p1/9/B8/9/P2P5/2K1G4/1NSG5 b NPs 1|9e7c,9e7c+": {
+    "answer": {
+      "move": "9e7c+",
+      "score": 3822
+    },
+    "other": {
+      "move": "P*7g",
+      "score": 2315
+    },
+    "nodes": 3000000
+  },
+  "5g1nl/6kl1/5p2p/9/6n2/9/6P1P/4G1SK1/5G1NL b NP 1|P*2g": {
+    "answer": {
+      "move": "P*2g",
+      "score": 1516
+    },
+    "other": {
+      "move": "2h1h",
+      "score": 1431
+    },
+    "nodes": 3000000
+  },
+  "5g2k/3l3gs/7pp/9/5+b3/5R3/4+pP3/9/LK1S5 b SNs 1|4f4e": {
+    "answer": {
+      "move": "4f4e",
+      "score": 535
+    },
+    "other": {
+      "move": "8i8h",
+      "score": -3976
+    },
+    "nodes": 3000000
+  },
+  "5g2l/4g1k2/2+r6/3S5/n8/9/9/2K1G4/L1S6 b SNp 1|6d7c,6d7c+": {
+    "answer": {
+      "move": "6d7c+",
+      "score": 4154
+    },
+    "other": {
+      "move": "S*7e",
+      "score": -476
+    },
+    "nodes": 3000000
+  },
+  "5g2l/4g1k2/7p1/5+b3/5S3/9/1P1G5/1KG6/LN7 b NPp 1|4e4d": {
+    "answer": {
+      "move": "4e4d",
+      "score": 4130
+    },
+    "other": {
+      "move": "6g7g",
+      "score": -1226
+    },
+    "nodes": 3000000
+  },
+  "5g2l/6k2/2+r2p2p/B8/9/9/1P1P5/2Ks5/1N1G5 b NPp 1|7h6h": {
+    "answer": {
+      "move": "7h6h",
+      "score": 1294
+    },
+    "other": {
+      "move": "P*7g",
+      "score": -2475
+    },
+    "nodes": 3000000
+  },
+  "5gs1l/2+r3k2/5p2p/4B4/9/9/1P7/2K6/1N7 b SPp 1|5d7b,5d7b+": {
+    "answer": {
+      "move": "5d7b",
+      "score": 4354
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -718
+    },
+    "nodes": 3000000
+  },
+  "5gs1l/6k2/1l7/2B6/9/9/2S6/1KG6/LN7 b SNs 1|7d8c,7d8c+": {
+    "answer": {
+      "move": "7d8c+",
+      "score": 4017
+    },
+    "other": {
+      "move": "8h9h",
+      "score": 3298
+    },
+    "nodes": 3000000
+  },
+  "5gsn1/4g1k1b/5p3/9/9/1s7/PP7/2K6/L1SG5 b SN 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": -446
+    },
+    "other": {
+      "move": "7h6h",
+      "score": -777
+    },
+    "nodes": 3000000
+  },
+  "5gsnl/4g1k2/5p1pp/2+r6/9/4B4/P8/2K1G4/LNS6 b SP 1|5f7d": {
+    "answer": {
+      "move": "5f7d",
+      "score": 3573
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -202
+    },
+    "nodes": 3000000
+  },
+  "5gsnl/4g1k2/7pp/2l1R4/9/9/PP7/2K6/LNS6 b SP 1|5d7d": {
+    "answer": {
+      "move": "5d7d",
+      "score": 2731
+    },
+    "other": {
+      "move": "P*7g",
+      "score": 1525
+    },
+    "nodes": 3000000
+  },
+  "5gsnl/6k2/2r5p/9/9/B8/3P5/2Ks5/LNSG5 b NPs 1|7h6h": {
+    "answer": {
+      "move": "7h6h",
+      "score": 1437
+    },
+    "other": {
+      "move": "P*7g",
+      "score": -465
+    },
+    "nodes": 3000000
+  },
+  "5l2k/2np3gs/7pp/1l7/9/3R5/n1R6/1K1G5/9 b GS 1|8h9g": {
+    "answer": {
+      "move": "8h9g",
+      "score": 4938
+    },
+    "other": {
+      "move": "8h7h",
+      "score": 4388
+    },
+    "nodes": 3000000
+  },
+  "5nksp/4lgs2/5pp2/7R1/2N6/1n7/4K4/5g2P/9 b GPp 1|5g4h": {
+    "answer": {
+      "move": "5g4h",
+      "score": 676
+    },
+    "other": {
+      "move": "5g6f",
+      "score": 894
+    },
+    "nodes": 3000000
+  },
+  "5p1lk/7gs/7pp/9/7b1/8S/7g1/R3K4/9 b GSPs 1|1f2e": {
+    "answer": {
+      "move": "1f2e",
+      "score": 1848
+    },
+    "other": {
+      "move": "5h5g",
+      "score": -2156
+    },
+    "nodes": 3000000
+  },
+  "5p2k/1r1p3gs/7pp/p8/2N6/L8/1K7/gS1N5/9 b SPs 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": -1224
+    },
+    "other": {
+      "move": "S*8c",
+      "score": -2002
+    },
+    "nodes": 3000000
+  },
+  "5s2k/5gsgs/2r4pp/5g3/9/3N5/2K3B2/R8/9 b GSP 1|3g7c,3g7c+": {
+    "answer": {
+      "move": "3g7c+",
+      "score": 3201
+    },
+    "other": {
+      "move": "7g8f",
+      "score": 543
+    },
+    "nodes": 3000000
+  },
+  "6bk1/6gs1/6pp1/9/Sg1G5/1K7/9/9/9 b P 1|8f8e": {
+    "answer": {
+      "move": "8f8e",
+      "score": 364
+    },
+    "other": {
+      "move": "8f7g",
+      "score": -3751
+    },
+    "nodes": 3000000
+  },
+  "6g1k/2gg3gs/7pp/7b1/9/3R5/9/pp7/1NK2L3 b SN 1|7i8h": {
+    "answer": {
+      "move": "7i8h",
+      "score": -980
+    },
+    "other": {
+      "move": "7i7h",
+      "score": -1888
+    },
+    "nodes": 3000000
+  },
+  "6gnk/2r5l/7p1/9/1S7/9/P2P5/1sK1G4/LNSG5 b NP 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": 1230
+    },
+    "other": {
+      "move": "P*7c",
+      "score": -876
+    },
+    "nodes": 3000000
+  },
+  "6gnk/6g1l/9/9/3+p5/9/PP1G1B3/1K4+r2/9 b SNp 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": 2010
+    },
+    "other": {
+      "move": "S*5h",
+      "score": -2353
+    },
+    "nodes": 3000000
+  },
+  "6gnk/7sl/2r4pp/1G7/9/9/9/2K1G4/LN1G5 b SPs 1|8d7c": {
+    "answer": {
+      "move": "8d7c",
+      "score": 2203
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -1156
+    },
+    "nodes": 3000000
+  },
+  "6gnk/7sl/8p/6+b2/9/6R2/PP7/2K1G4/LNS6 b SN 1|3f3d": {
+    "answer": {
+      "move": "3f3d",
+      "score": 99985
+    },
+    "other": {
+      "move": "7h8h",
+      "score": 1811
+    },
+    "nodes": 3000000
+  },
+  "6gnk/8l/9/9/3+p5/9/PP1G1B3/1K4+r2/LN7 b SN 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": 99983
+    },
+    "other": {
+      "move": "S*5h",
+      "score": -126
+    },
+    "nodes": 3000000
+  },
+  "6k+b1/5g3/6p2/9/9/ns7/1K7/1S1G5/9 b S 1|8g9f": {
+    "answer": {
+      "move": "8g9f",
+      "score": -276
+    },
+    "other": {
+      "move": "8g8f",
+      "score": -1961
+    },
+    "nodes": 3000000
+  },
+  "6k2/1n3gs2/5pp2/4r3p/9/7B1/9/1G1B5/3sK4 b SPs 1|5i6i": {
+    "answer": {
+      "move": "5i6i",
+      "score": 530
+    },
+    "other": {
+      "move": "P*5e",
+      "score": -1078
+    },
+    "nodes": 3000000
+  },
+  "6k2/1p3gs2/3p1ppl1/9/2R2g2L/9/8G/4K3r/9 b GP 1|1g1h": {
+    "answer": {
+      "move": "1g1h",
+      "score": 99985
+    },
+    "other": {
+      "move": "G*4h",
+      "score": -1824
+    },
+    "nodes": 3000000
+  },
+  "6k2/1pn2gs2/5pp2/4Nb3/2B2S3/9/n1K6/9/9 b GPs 1|4e4d": {
+    "answer": {
+      "move": "4e4d",
+      "score": 99983
+    },
+    "other": {
+      "move": "7g6g",
+      "score": 2320
+    },
+    "nodes": 3000000
+  },
+  "6k2/1spl1gs2/5pp2/9/9/1R2n4/L2K5/+p8/9 b GPp 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": 2096
+    },
+    "other": {
+      "move": "6g5g",
+      "score": 1820
+    },
+    "nodes": 3000000
+  },
+  "6k2/2+r2gs2/5pp2/9/9/9/4B4/2K2G3/1g7 b S 1|7h8i": {
+    "answer": {
+      "move": "7h8i",
+      "score": 628
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -886
+    },
+    "nodes": 3000000
+  },
+  "6k2/2l2gs2/5pp2/9/9/1s2P4/S1K2N3/9/9 b G 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": 2273
+    },
+    "other": {
+      "move": "7g6f",
+      "score": -1113
+    },
+    "nodes": 3000000
+  },
+  "6k2/2l2gs2/5pp2/9/9/1s7/1NK6/5S3/9 b P 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": 1543
+    },
+    "other": {
+      "move": "7g6f",
+      "score": -2488
+    },
+    "nodes": 3000000
+  },
+  "6k2/2ls1gs2/5pp2/3s5/4N4/9/2K6/N2p5/9 b SN 1|7g6f": {
+    "answer": {
+      "move": "7g6f",
+      "score": -1190
+    },
+    "other": {
+      "move": "7g8f",
+      "score": -607
+    },
+    "nodes": 3000000
+  },
+  "6k2/2p2gs2/2lgspp2/9/5s3/3B5/1n7/2K6/G4P3 b Bs 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": -985
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -3654
+    },
+    "nodes": 3000000
+  },
+  "6k2/2r2gs2/5pp2/9/S2R5/9/1sK1G4/9/9 b P 1|7g8g": {
+    "answer": {
+      "move": "7g8g",
+      "score": 1826
+    },
+    "other": {
+      "move": "P*7d",
+      "score": 824
+    },
+    "nodes": 3000000
+  },
+  "6k2/2s2gsn1/5pp2/4l4/5S3/7gP/2pGK4/9/9 b GP 1|4e5d": {
+    "answer": {
+      "move": "4e5d",
+      "score": 1202
+    },
+    "other": {
+      "move": "5g6f",
+      "score": -3
+    },
+    "nodes": 3000000
+  },
+  "6k2/3n1gsg1/3p1pp2/7b1/7R1/9/9/1R1K5/+p1g6 b SP 1|2e2d": {
+    "answer": {
+      "move": "2e2d",
+      "score": 4430
+    },
+    "other": {
+      "move": "6h5h",
+      "score": 1535
+    },
+    "nodes": 3000000
+  },
+  "6k2/4ggs2/n2p1pp1b/9/9/9/9/3KpB3/+p4G3 b SN 1|6h5h": {
+    "answer": {
+      "move": "6h5h",
+      "score": -793
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -13
+    },
+    "nodes": 3000000
+  },
+  "6k2/4ggsl1/4lpps1/9/9/9/9/1P1p2S2/3GKB3 b SN 1|5i6h": {
+    "answer": {
+      "move": "5i6h",
+      "score": 647
+    },
+    "other": {
+      "move": "6i5h",
+      "score": -870
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/+b4pp2/9/9/9/4Kn3/3S1BP2/9 b S 1|5g4g": {
+    "answer": {
+      "move": "5g4g",
+      "score": 244
+    },
+    "other": {
+      "move": "5g5h",
+      "score": 243
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/1sn2pp2/3p3+b1/9/4L4/9/9/2KsLG3 b GSP 1|7i6i": {
+    "answer": {
+      "move": "7i6i",
+      "score": 96
+    },
+    "other": {
+      "move": "G*6h",
+      "score": -56
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/2l2pp2/1P7/9/2K2G3/3n5/9/9 b G 1|7f6g": {
+    "answer": {
+      "move": "7f6g",
+      "score": 2471
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 2060
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/4bpp2/1R7/1g2G4/1KP6/9/9/9 b G 1|8f8e": {
+    "answer": {
+      "move": "8f8e",
+      "score": 4065
+    },
+    "other": {
+      "move": "8f7g",
+      "score": -4853
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp1b/9/9/9/B4S3/3K5/P2s5 b S 1|6h6i": {
+    "answer": {
+      "move": "6h6i",
+      "score": 1150
+    },
+    "other": {
+      "move": "6h6g",
+      "score": 0
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/1gS6/4p4/4K4/1G7/9/9 b - 1|5f6e": {
+    "answer": {
+      "move": "5f6e",
+      "score": -805
+    },
+    "other": {
+      "move": "5f5e",
+      "score": -2586
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/2l6/1S1B5/3g5/2K6/9/9 b P 1|7g6f": {
+    "answer": {
+      "move": "7g6f",
+      "score": 3077
+    },
+    "other": {
+      "move": "7g8f",
+      "score": -1687
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/3P5/1g7/1RK2r3/1P7/9 b P 1|7g8f": {
+    "answer": {
+      "move": "7g8f",
+      "score": 738
+    },
+    "other": {
+      "move": "7g6f",
+      "score": -5338
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/3s5/3R5/3s5/2GKN4/9 b G 1|6f6g": {
+    "answer": {
+      "move": "6f6g",
+      "score": 5033
+    },
+    "other": {
+      "move": "7h6g",
+      "score": 426
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/9/1N1p5/s2K5/1N7/9 b - 1|6g7g": {
+    "answer": {
+      "move": "6g7g",
+      "score": -1152
+    },
+    "other": {
+      "move": "6g7f",
+      "score": -1152
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/9/1R7/2K4+r1/2s2N3/9 b G 1|7g7h": {
+    "answer": {
+      "move": "7g7h",
+      "score": 327
+    },
+    "other": {
+      "move": "7g7f",
+      "score": -676
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/9/2p2P3/R2K3+r1/3G5/9 b - 1|6h5g": {
+    "answer": {
+      "move": "6h5g",
+      "score": -694
+    },
+    "other": {
+      "move": "6g7f",
+      "score": -5535
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/9/5n1S1/4K3r/6B2/9 b G 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": -147
+    },
+    "other": {
+      "move": "2f1g",
+      "score": 57
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/9/9/1R7/1g3B3/2K4r1 b S 1|7i8h": {
+    "answer": {
+      "move": "7i8h",
+      "score": 1824
+    },
+    "other": {
+      "move": "7i6h",
+      "score": -5302
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/9/9/9/N8/1K5r1/g3G4 b P 1|8h9i": {
+    "answer": {
+      "move": "8h9i",
+      "score": -1968
+    },
+    "other": {
+      "move": "8h7g",
+      "score": -4180
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gs2/5pp2/gS2S4/3p5/3K5/9/9/9 b P 1|6f7e": {
+    "answer": {
+      "move": "6f7e",
+      "score": 1133
+    },
+    "other": {
+      "move": "6f6e",
+      "score": -648
+    },
+    "nodes": 3000000
+  },
+  "6k2/5gss1/n4pp2/4l4/9/R8/9/R3K3P/1+p1g5 b GS 1|5h6i": {
+    "answer": {
+      "move": "5h6i",
+      "score": 2794
+    },
+    "other": {
+      "move": "5h6g",
+      "score": 2862
+    },
+    "nodes": 3000000
+  },
+  "6k2/gs2sgs2/5pp2/3l5/6N2/6G2/2nK2P2/9/9 b GSPp 1|6g7g": {
+    "answer": {
+      "move": "6g7g",
+      "score": 981
+    },
+    "other": {
+      "move": "P*6e",
+      "score": 381
+    },
+    "nodes": 3000000
+  },
+  "6k2/ng3gs2/p4pp2/9/5G3/9/1n1N5/1PK5r/5G3 b SNs 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": -3254
+    },
+    "other": {
+      "move": "7h7g",
+      "score": -2645
+    },
+    "nodes": 3000000
+  },
+  "6k2/p3sgs2/4+rpp2/9/7pG/9/5L3/4K4/4Bg3 b SNp 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": -646
+    },
+    "other": {
+      "move": "5h6g",
+      "score": -4206
+    },
+    "nodes": 3000000
+  },
+  "6k2/s1l2gs2/5pp2/9/9/P8/1pKN2B2/1N7/9 b SP 1|7g8g": {
+    "answer": {
+      "move": "7g8g",
+      "score": 2805
+    },
+    "other": {
+      "move": "P*7c",
+      "score": 2143
+    },
+    "nodes": 3000000
+  },
+  "6kl1/1g3gsg1/3l1pp2/4B4/1B7/4n4/2PK5/5R3/9 b GPp 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": 1904
+    },
+    "other": {
+      "move": "5d6c+",
+      "score": 906
+    },
+    "nodes": 3000000
+  },
+  "6p1k/2+r4gs/7pp/3S5/1n4B2/2K6/9/9/9 b SN 1|7f8e": {
+    "answer": {
+      "move": "7f8e",
+      "score": 1898
+    },
+    "other": {
+      "move": "S*7e",
+      "score": 751
+    },
+    "nodes": 3000000
+  },
+  "6s1k/3+r3gs/3l2ppp/9/4GR3/9/9/3K5/1Sg6 b GSPp 1|6h7i": {
+    "answer": {
+      "move": "6h7i",
+      "score": -2147
+    },
+    "other": {
+      "move": "6h5g",
+      "score": -2572
+    },
+    "nodes": 3000000
+  },
+  "6s1l/6k2/8p/2+r2R3/9/9/P8/2K1G4/LNSG5 b SNs 1|4d7d": {
+    "answer": {
+      "move": "4d7d",
+      "score": 5380
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -1220
+    },
+    "nodes": 3000000
+  },
+  "6snl/1l2g1k2/8p/3B5/9/4+p4/P8/1KG6/LN7 b SP 1|6d8b,6d8b+": {
+    "answer": {
+      "move": "6d8b",
+      "score": 3643
+    },
+    "other": {
+      "move": "P*8g",
+      "score": 2291
+    },
+    "nodes": 3000000
+  },
+  "7gk/6lgs/7pp/9/9/4N1p2/8R/9/B3K3+r b GSP 1|1g1i": {
+    "answer": {
+      "move": "1g1i",
+      "score": 3060
+    },
+    "other": {
+      "move": "5i6h",
+      "score": -4016
+    },
+    "nodes": 3000000
+  },
+  "7k1/2g1g1gsp/6pp1/9/3S2NB1/9/1P2n4/r3K4/9 b GSPs 1|5h5g": {
+    "answer": {
+      "move": "5h5g",
+      "score": 380
+    },
+    "other": {
+      "move": "5h4g",
+      "score": -933
+    },
+    "nodes": 3000000
+  },
+  "7k1/2l1lpgs1/6pp1/9/9/3n1PS2/4K4/1P7/9 b GP 1|5g6f": {
+    "answer": {
+      "move": "5g6f",
+      "score": 1312
+    },
+    "other": {
+      "move": "P*5c",
+      "score": -100
+    },
+    "nodes": 3000000
+  },
+  "7k1/2l3gs1/6pp1/5S3/9/2Kp5/1N1B5/9/9 b S 1|7f6f": {
+    "answer": {
+      "move": "7f6f",
+      "score": 3851
+    },
+    "other": {
+      "move": "7f8e",
+      "score": -1165
+    },
+    "nodes": 3000000
+  },
+  "7k1/2l3gs1/6pp1/9/9/9/1n3N3/2K6/3N1P3 b S 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": 1521
+    },
+    "other": {
+      "move": "7h6g",
+      "score": 282
+    },
+    "nodes": 3000000
+  },
+  "7k1/2lp1pgs1/s5pp1/9/5g3/9/N8/2K6/1g3P3 b GSPs 1|7h8i": {
+    "answer": {
+      "move": "7h8i",
+      "score": -2211
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -2495
+    },
+    "nodes": 3000000
+  },
+  "7k1/3g2gs1/l1l3pp1/9/9/9/3SP1S2/2K1p4/3+p5 b GPp 1|7h6i": {
+    "answer": {
+      "move": "7h6i",
+      "score": -1198
+    },
+    "other": {
+      "move": "P*7d",
+      "score": -1814
+    },
+    "nodes": 3000000
+  },
+  "7k1/3nglgs1/6pp1/9/N2g5/1nL1SP3/1K4+r2/9/9 b GSP 1|G*4g": {
+    "answer": {
+      "move": "G*4g",
+      "score": -2027
+    },
+    "other": {
+      "move": "8g8f",
+      "score": -1461
+    },
+    "nodes": 3000000
+  },
+  "7k1/3p2gs1/2p+r2pp1/9/1P3s3/7R1/4n4/3K5/9 b GP 1|6h5g": {
+    "answer": {
+      "move": "6h5g",
+      "score": -1394
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -955
+    },
+    "nodes": 3000000
+  },
+  "7k1/3p2gs1/6pp1/1n1+r3l1/9/9/n3P4/7B1/P2K5 b GSp 1|2h6d": {
+    "answer": {
+      "move": "2h6d",
+      "score": 3721
+    },
+    "other": {
+      "move": "6i5h",
+      "score": -4705
+    },
+    "nodes": 3000000
+  },
+  "7k1/3r2gs1/6pp1/9/9/9/R3n4/3K5/6B2 b P 1|6h5g": {
+    "answer": {
+      "move": "6h5g",
+      "score": 573
+    },
+    "other": {
+      "move": "6h7g",
+      "score": 924
+    },
+    "nodes": 3000000
+  },
+  "7k1/4g1gs1/1rp3pp1/9/9/4g4/9/2R6/1Ks1N4 b SNs 1|8i7i": {
+    "answer": {
+      "move": "8i7i",
+      "score": -2218
+    },
+    "other": {
+      "move": "N*8e",
+      "score": -4972
+    },
+    "nodes": 3000000
+  },
+  "7k1/4l1gs1/6pp1/9/9/2S2n3/3SKB3/9/9 b G 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": 2995
+    },
+    "other": {
+      "move": "5g6f",
+      "score": 2048
+    },
+    "nodes": 3000000
+  },
+  "7k1/4l1gs1/6pp1/9/9/5gN2/1N2K2P1/9/9 b G 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": 1958
+    },
+    "other": {
+      "move": "5g6f",
+      "score": -1034
+    },
+    "nodes": 3000000
+  },
+  "7k1/5+bgs1/6pp1/1S7/P8/1Kp6/2S6/9/9 b G 1|8f7f": {
+    "answer": {
+      "move": "8f7f",
+      "score": 110
+    },
+    "other": {
+      "move": "8f8e",
+      "score": -1978
+    },
+    "nodes": 3000000
+  },
+  "7k1/5sgs1/3lp1pp1/9/9/9/9/3Ks4/3P3L1 b GSP 1|6h5h": {
+    "answer": {
+      "move": "6h5h",
+      "score": 1227
+    },
+    "other": {
+      "move": "6h7g",
+      "score": 187
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/1l4pp1/R8/3R5/nK7/2S6/9/9 b S 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 99985
+    },
+    "other": {
+      "move": "8f9e",
+      "score": 4966
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/1p3npp1/9/3p5/7R1/5P3/3K4r/4+p3G b GS 1|1i1h": {
+    "answer": {
+      "move": "1i1h",
+      "score": 99985
+    },
+    "other": {
+      "move": "1i2h",
+      "score": -718
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/1r4pp1/9/S8/g8/RK7/9/9 b S 1|8g9f": {
+    "answer": {
+      "move": "8g9f",
+      "score": 886
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -5290
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/3+r2pp1/9/9/9/6G2/G1sK5/9 b G 1|6h7h": {
+    "answer": {
+      "move": "6h7h",
+      "score": -1218
+    },
+    "other": {
+      "move": "6h5g",
+      "score": -3765
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/4s1pp1/4N4/2p2R3/2K2P3/9/9/9 b G 1|7f6e": {
+    "answer": {
+      "move": "7f6e",
+      "score": 2718
+    },
+    "other": {
+      "move": "7f7e",
+      "score": 3145
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/2ng5/2NGS4/1K7/9/9/9 b G 1|8f7f": {
+    "answer": {
+      "move": "8f7f",
+      "score": 1814
+    },
+    "other": {
+      "move": "8f8e",
+      "score": -241
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/3S5/2pn5/2K6/4R4/9/9 b P 1|7f6e": {
+    "answer": {
+      "move": "7f6e",
+      "score": 4056
+    },
+    "other": {
+      "move": "7f7e",
+      "score": -1462
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/4l4/9/3S5/5R3/4K4/3g3G1 b P 1|5h6i": {
+    "answer": {
+      "move": "5h6i",
+      "score": 4314
+    },
+    "other": {
+      "move": "5h6g",
+      "score": 2070
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/4n1R2/4R4/3K2N2/9/9/9 b - 1|3d5d": {
+    "answer": {
+      "move": "3d5d",
+      "score": 99983
+    },
+    "other": {
+      "move": "5e5d",
+      "score": 346
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/6S2/4Rg3/4K4/6G2/9/9 b G 1|3d4e": {
+    "answer": {
+      "move": "3d4e",
+      "score": 99981
+    },
+    "other": {
+      "move": "5e4e",
+      "score": 4184
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/3l5/9/1S7/2g2G3/sG1K5 b P 1|6i7h": {
+    "answer": {
+      "move": "6i7h",
+      "score": 2787
+    },
+    "other": {
+      "move": "6i5h",
+      "score": -1965
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/3n5/9/2SRK4/9/9 b S 1|6g6e": {
+    "answer": {
+      "move": "6g6e",
+      "score": 4642
+    },
+    "other": {
+      "move": "5g5f",
+      "score": 2130
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/4r4/5G3/9/4K4/1G3R3 b G 1|4f5e": {
+    "answer": {
+      "move": "4f5e",
+      "score": 99987
+    },
+    "other": {
+      "move": "5h6g",
+      "score": 327
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/6+b2/3R5/3g5/3KG4/9 b G 1|6h6g": {
+    "answer": {
+      "move": "6h6g",
+      "score": 1094
+    },
+    "other": {
+      "move": "6h5i",
+      "score": -99982
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/9/1gS2n3/4BS3/4K4/9 b - 1|5h6g": {
+    "answer": {
+      "move": "5h6g",
+      "score": 1098
+    },
+    "other": {
+      "move": "5g4f",
+      "score": -671
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/9/2RK3+r1/3sG4/9/9 b S 1|6f6g": {
+    "answer": {
+      "move": "6f6g",
+      "score": 803
+    },
+    "other": {
+      "move": "S*5f",
+      "score": -4163
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/9/4Bg3/3p5/2SKS4/9 b G 1|5f6g": {
+    "answer": {
+      "move": "5f6g",
+      "score": 2430
+    },
+    "other": {
+      "move": "5h6g",
+      "score": -2
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/9/9/4N4/2p6/G1K5+r b S 1|7i8h": {
+    "answer": {
+      "move": "7i8h",
+      "score": -3381
+    },
+    "other": {
+      "move": "7i7h",
+      "score": -4275
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/9/9/9/4N4/3pg4/2BK5 b P 1|6i5h": {
+    "answer": {
+      "move": "6i5h",
+      "score": 2933
+    },
+    "other": {
+      "move": "6i7h",
+      "score": -37
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/6pp1/G8/1np6/2K3r2/G8/9/9 b S 1|7f8e": {
+    "answer": {
+      "move": "7f8e",
+      "score": 565
+    },
+    "other": {
+      "move": "7f7e",
+      "score": -1712
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/n4spp1/9/3R2+b2/7N1/g8/3K5/2L6 b GSP 1|6e3e": {
+    "answer": {
+      "move": "6e3e",
+      "score": 4235
+    },
+    "other": {
+      "move": "6h6g",
+      "score": 183
+    },
+    "nodes": 3000000
+  },
+  "7k1/6gs1/p1r2ppp1/9/9/3P5/9/4S4/1sK1NP3 b SN 1|7i8i": {
+    "answer": {
+      "move": "7i8i",
+      "score": -1221
+    },
+    "other": {
+      "move": "7i6h",
+      "score": -2706
+    },
+    "nodes": 3000000
+  },
+  "7k1/l3g1gs1/4p1pp1/9/2lG1n3/LR7/G8/2K6/9 b SPs 1|6e7e": {
+    "answer": {
+      "move": "6e7e",
+      "score": 1131
+    },
+    "other": {
+      "move": "P*7f",
+      "score": 264
+    },
+    "nodes": 3000000
+  },
+  "7k1/l5gsl/5ppp1/9/4l4/1L1B5/P1p2s3/9/4K4 b GSPs 1|6f5e": {
+    "answer": {
+      "move": "6f5e",
+      "score": -2820
+    },
+    "other": {
+      "move": "5i6h",
+      "score": -1880
+    },
+    "nodes": 3000000
+  },
+  "7k1/n1p1l1gs1/6pp1/9/5N3/1Ln6/3K4+r/9/9 b GSP 1|6g7f": {
+    "answer": {
+      "move": "6g7f",
+      "score": -145
+    },
+    "other": {
+      "move": "6g6f",
+      "score": -1371
+    },
+    "nodes": 3000000
+  },
+  "7k1/n1p3gs1/5npp1/9/1b3s3/1R7/5S1B1/3PK4/9 b GSP 1|8f8e": {
+    "answer": {
+      "move": "8f8e",
+      "score": 5246
+    },
+    "other": {
+      "move": "6h6g",
+      "score": 3293
+    },
+    "nodes": 3000000
+  },
+  "7k1/p3r1gsl/6ppp/9/1p7/3S5/7B1/4K4/5+pL2 b B 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": 894
+    },
+    "other": {
+      "move": "5h6g",
+      "score": -270
+    },
+    "nodes": 3000000
+  },
+  "7k1/pn2l1gs1/6pp1/9/9/2B6/9/4Kp3/5G3 b SPs 1|5h4h": {
+    "answer": {
+      "move": "5h4h",
+      "score": 1373
+    },
+    "other": {
+      "move": "P*5c",
+      "score": 66
+    },
+    "nodes": 3000000
+  },
+  "7n1/6gk1/5g1pp/9/4+b4/4S4/P2G5/1KG6/LN7 b SN 1|5f5e": {
+    "answer": {
+      "move": "5f5e",
+      "score": 3438
+    },
+    "other": {
+      "move": "8i7g",
+      "score": 476
+    },
+    "nodes": 3000000
+  },
+  "7n1/6gk1/6+b2/9/9/9/PP1G5/sKG6/9 b SNs 1|8h9h": {
+    "answer": {
+      "move": "8h9h",
+      "score": 650
+    },
+    "other": {
+      "move": "S*7g",
+      "score": -1338
+    },
+    "nodes": 3000000
+  },
+  "7n1/6k2/1+r3p1pp/2G6/9/9/2SG5/1KG6/L8 b SPp 1|7d8c": {
+    "answer": {
+      "move": "7d8c",
+      "score": 4876
+    },
+    "other": {
+      "move": "7g8f",
+      "score": -112
+    },
+    "nodes": 3000000
+  },
+  "7n1/7k1/7pp/5G+b2/9/9/1P7/2K1G4/3G5 b SP 1|4d3d": {
+    "answer": {
+      "move": "4d3d",
+      "score": 99989
+    },
+    "other": {
+      "move": "S*4e",
+      "score": 2091
+    },
+    "nodes": 3000000
+  },
+  "7nk/1+b6l/8p/9/5s3/4G4/8P/4G1SK1/5G1NL b Bp 1|B*5e": {
+    "answer": {
+      "move": "B*5e",
+      "score": 2053
+    },
+    "other": {
+      "move": "B*3g",
+      "score": 450
+    },
+    "nodes": 3000000
+  },
+  "7nk/2r4sl/7pp/9/5B3/9/P8/2K1G4/LNS6 b Bs 1|4e7b,4e7b+": {
+    "answer": {
+      "move": "4e7b",
+      "score": 99985
+    },
+    "other": {
+      "move": "8i7g",
+      "score": 568
+    },
+    "nodes": 3000000
+  },
+  "7nk/7gs/4+r1ppp/9/9/1P3n3/9/NR7/3sKS3 b SPp 1|5i6i": {
+    "answer": {
+      "move": "5i6i",
+      "score": -2531
+    },
+    "other": {
+      "move": "P*5d",
+      "score": -3542
+    },
+    "nodes": 3000000
+  },
+  "7nl/1+r4gk1/5g2p/9/9/9/P1SG5/sK7/L8 b SP 1|8h9h": {
+    "answer": {
+      "move": "8h9h",
+      "score": -508
+    },
+    "other": {
+      "move": "S*8f",
+      "score": -1573
+    },
+    "nodes": 3000000
+  },
+  "7nl/1+r5k1/5gs1p/3B5/9/9/9/1KG6/1N7 b NP 1|6d8b,6d8b+": {
+    "answer": {
+      "move": "6d8b",
+      "score": 4820
+    },
+    "other": {
+      "move": "7h8g",
+      "score": -40
+    },
+    "nodes": 3000000
+  },
+  "7nl/2l3gk1/7p1/9/B8/9/PP1P5/2K1G4/LNS6 b SPp 1|P*7c": {
+    "answer": {
+      "move": "P*7c",
+      "score": 3308
+    },
+    "other": {
+      "move": "P*7g",
+      "score": 2940
+    },
+    "nodes": 3000000
+  },
+  "7nl/4g1k2/2l6/3G5/9/9/PP1P5/2K6/LNSG5 b SNp 1|6d7c": {
+    "answer": {
+      "move": "6d7c",
+      "score": 3415
+    },
+    "other": {
+      "move": "8i7g",
+      "score": 2480
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/1+r4s2/S8/9/9/P1SG5/1KG6/1N7 b NP 1|9d8c,9d8c+": {
+    "answer": {
+      "move": "9d8c+",
+      "score": 2947
+    },
+    "other": {
+      "move": "N*8f",
+      "score": -361
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/1l3gs2/2B6/3s5/9/P1SG5/1KG6/LN7 b SPp 1|7d8c,7d8c+": {
+    "answer": {
+      "move": "7d8c",
+      "score": 1856
+    },
+    "other": {
+      "move": "7d8e",
+      "score": -1200
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/2+r3s2/9/9/9/PP1P5/1sK6/LNS6 b NPs 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": -1775
+    },
+    "other": {
+      "move": "P*7d",
+      "score": -4482
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/2l2g2p/3S5/9/9/1P1P5/2K6/LNSG5 b SNp 1|6d7c,6d7c+": {
+    "answer": {
+      "move": "6d7c",
+      "score": 2285
+    },
+    "other": {
+      "move": "7h8h",
+      "score": 1653
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/5g1pp/2r6/1G7/3s5/PP7/2K1G4/1NS6 b SPp 1|8e7d": {
+    "answer": {
+      "move": "8e7d",
+      "score": 2125
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -1783
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/5g3/2+r3R2/9/9/P2P5/2K1G4/1N7 b SPs 1|3d7d": {
+    "answer": {
+      "move": "3d7d",
+      "score": 3181
+    },
+    "other": {
+      "move": "8i7g",
+      "score": -4533
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/5g3/2l6/1G7/9/P2P5/2K6/LNSG5 b SNs 1|8e7d": {
+    "answer": {
+      "move": "8e7d",
+      "score": 1741
+    },
+    "other": {
+      "move": "8i7g",
+      "score": 1128
+    },
+    "nodes": 3000000
+  },
+  "7nl/6gk1/6s1p/3bG4/6+p2/9/7PP/6SK1/7NL b SN 1|5d6d": {
+    "answer": {
+      "move": "5d6d",
+      "score": 2392
+    },
+    "other": {
+      "move": "N*5e",
+      "score": -207
+    },
+    "nodes": 3000000
+  },
+  "7nl/6k2/7p1/1l7/B8/9/2S6/1KG6/LN7 b SNp 1|9e8d": {
+    "answer": {
+      "move": "9e8d",
+      "score": 4604
+    },
+    "other": {
+      "move": "8h9h",
+      "score": 4028
+    },
+    "nodes": 3000000
+  },
+  "7nl/7k1/1r3g2p/9/9/9/P1SG1B3/1KGs5/LN7 b NP 1|4g8c,4g8c+": {
+    "answer": {
+      "move": "4g8c+",
+      "score": 4798
+    },
+    "other": {
+      "move": "8h9h",
+      "score": 3201
+    },
+    "nodes": 3000000
+  },
+  "7nl/7k1/2+r3sp1/1S7/9/9/9/2K1G4/L1S6 b SPp 1|8d7c,8d7c+": {
+    "answer": {
+      "move": "8d7c+",
+      "score": 3978
+    },
+    "other": {
+      "move": "S*7e",
+      "score": -1014
+    },
+    "nodes": 3000000
+  },
+  "7nl/7k1/5g2p/9/sl7/B8/2SG5/1K7/9 b NPp 1|9f8e": {
+    "answer": {
+      "move": "9f8e",
+      "score": 3571
+    },
+    "other": {
+      "move": "8h9g",
+      "score": -693
+    },
+    "nodes": 3000000
+  },
+  "7nl/7k1/7pp/R4+b3/9/9/1P7/1KG6/LN7 b SPs 1|9d4d": {
+    "answer": {
+      "move": "9d4d",
+      "score": 99985
+    },
+    "other": {
+      "move": "7h7g",
+      "score": 2321
+    },
+    "nodes": 3000000
+  },
+  "8k/1p5gs/5p1pp/9/1+rR6/4+p4/S3B4/sK7/B8 b GSP 1|8h9h": {
+    "answer": {
+      "move": "8h9h",
+      "score": 3845
+    },
+    "other": {
+      "move": "7e8e",
+      "score": 1860
+    },
+    "nodes": 3000000
+  },
+  "8k/1r5gs/7pp/9/B3S4/9/sK7/2B6/9 b G 1|8g9g": {
+    "answer": {
+      "move": "8g9g",
+      "score": 1846
+    },
+    "other": {
+      "move": "8g7f",
+      "score": 650
+    },
+    "nodes": 3000000
+  },
+  "8k/2+rg2lgs/6ppp/9/3P5/4+p1L2/9/2K6/1g7 b SP 1|7h8i": {
+    "answer": {
+      "move": "7h8i",
+      "score": -3914
+    },
+    "other": {
+      "move": "7h8g",
+      "score": -4477
+    },
+    "nodes": 3000000
+  },
+  "8k/2l4gs/7pp/9/1s2B4/1BK6/9/9/9 b S 1|7f8e": {
+    "answer": {
+      "move": "7f8e",
+      "score": 99989
+    },
+    "other": {
+      "move": "7f8g",
+      "score": 330
+    },
+    "nodes": 3000000
+  },
+  "8k/3l3gs/7pp/9/9/2RK5/3Pn4/9/9 b G 1|6f5g": {
+    "answer": {
+      "move": "6f5g",
+      "score": 4235
+    },
+    "other": {
+      "move": "6f5f",
+      "score": 2844
+    },
+    "nodes": 3000000
+  },
+  "8k/3l3gs/7pp/9/9/4S4/4g4/1P1K5/9 b P 1|6h5g": {
+    "answer": {
+      "move": "6h5g",
+      "score": 1215
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -4601
+    },
+    "nodes": 3000000
+  },
+  "8k/3p2ngs/4l2pp/2n6/G8/1B6S/4K4/6L2/9 b SPs 1|8f5c,8f5c+": {
+    "answer": {
+      "move": "8f5c+",
+      "score": 3893
+    },
+    "other": {
+      "move": "5g6g",
+      "score": -2086
+    },
+    "nodes": 3000000
+  },
+  "8k/3ps2gs/5n1pp/4l4/9/2R5B/3n5/4K4/7+p1 b SNs 1|5h6g": {
+    "answer": {
+      "move": "5h6g",
+      "score": 2062
+    },
+    "other": {
+      "move": "5h6h",
+      "score": 1114
+    },
+    "nodes": 3000000
+  },
+  "8k/4+r2gs/7pp/9/3R5/9/4K4/2S2g3/9 b G 1|5g4h": {
+    "answer": {
+      "move": "5g4h",
+      "score": 357
+    },
+    "other": {
+      "move": "G*5e",
+      "score": -1062
+    },
+    "nodes": 3000000
+  },
+  "8k/4n2gs/3r3pp/p8/9/9/5P3/G8/3Kss3 b SN 1|6i5i": {
+    "answer": {
+      "move": "6i5i",
+      "score": -2047
+    },
+    "other": {
+      "move": "6i7h",
+      "score": -2811
+    },
+    "nodes": 3000000
+  },
+  "8k/4p2gs/5g1pp/1s7/9/bG4n2/4P1B2/p8/3K5 b GSPp 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 1312
+    },
+    "other": {
+      "move": "6i6h",
+      "score": -910
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/2l4pp/9/9/9/S2P5/3gS4/2K6 b P 1|7i6h": {
+    "answer": {
+      "move": "7i6h",
+      "score": 1010
+    },
+    "other": {
+      "move": "7i8h",
+      "score": -2458
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/3n3pp/3nG4/2G6/2K6/3P5/9/9 b S 1|7e6d": {
+    "answer": {
+      "move": "7e6d",
+      "score": 4037
+    },
+    "other": {
+      "move": "5d6d",
+      "score": 2134
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/4l2pp/9/5R1B1/4Kp3/5N3/9/9 b S 1|5f4f": {
+    "answer": {
+      "move": "5f4f",
+      "score": 5041
+    },
+    "other": {
+      "move": "5f6e",
+      "score": 4098
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/4p1lpp/+b8/2+p1N3L/R8/9/3RK4/9 b SP 1|9f9d": {
+    "answer": {
+      "move": "9f9d",
+      "score": 99985
+    },
+    "other": {
+      "move": "5h6i",
+      "score": 3138
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/6+bpp/9/9/4S4/1n7/1K7/2P6 b P 1|8h8g": {
+    "answer": {
+      "move": "8h8g",
+      "score": -2463
+    },
+    "other": {
+      "move": "P*5e",
+      "score": -3327
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/3P5/7B1/r3K4/2B1s4/9/9 b G 1|5f5g": {
+    "answer": {
+      "move": "5f5g",
+      "score": 2535
+    },
+    "other": {
+      "move": "5f6e",
+      "score": 1741
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/4l4/9/5s3/4K1S2/5R1s1/9 b P 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": 1597
+    },
+    "other": {
+      "move": "5g6f",
+      "score": -2608
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/6+b2/9/9/2B6/1s7/1K7 b G 1|8i8h": {
+    "answer": {
+      "move": "8i8h",
+      "score": 27
+    },
+    "other": {
+      "move": "8i9h",
+      "score": -99984
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/6g2/5n3/4B4/4K1P2/1S7/9 b - 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": -963
+    },
+    "other": {
+      "move": "5g6f",
+      "score": -852
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/7b1/9/9/3s5/3KG4/3S5 b P 1|6h6g": {
+    "answer": {
+      "move": "6h6g",
+      "score": -1222
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -3185
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/9/3p3P1/1+r2K4/1B1G5/9/9 b - 1|8g7f": {
+    "answer": {
+      "move": "8g7f",
+      "score": -1325
+    },
+    "other": {
+      "move": "6g7f",
+      "score": -4747
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/9/9/9/np7/1K3+r3/1GP6 b G 1|8h9g": {
+    "answer": {
+      "move": "8h9g",
+      "score": -974
+    },
+    "other": {
+      "move": "8h8g",
+      "score": -4342
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/9/S8/1gB6/1K2r4/1S7/9 b S 1|8g8f": {
+    "answer": {
+      "move": "8g8f",
+      "score": 1316
+    },
+    "other": {
+      "move": "8g9h",
+      "score": -99982
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/S8/9/2K3+r2/2s1R4/9/9 b S 1|7f7g": {
+    "answer": {
+      "move": "7f7g",
+      "score": 788
+    },
+    "other": {
+      "move": "7f8e",
+      "score": 670
+    },
+    "nodes": 3000000
+  },
+  "8k/l1+rp3gs/7pp/9/1P7/9/2Ks5/2GPg4/9 b GSs 1|7g6g": {
+    "answer": {
+      "move": "7g6g",
+      "score": -2482
+    },
+    "other": {
+      "move": "7g6f",
+      "score": -4678
+    },
+    "nodes": 3000000
+  },
+  "8k/p+r1l3gs/7pp/9/2p6/4P4/sK7/R8/9 b GPs 1|8g9g": {
+    "answer": {
+      "move": "8g9g",
+      "score": -99976
+    },
+    "other": {
+      "move": "P*8c",
+      "score": -99990
+    },
+    "nodes": 3000000
+  },
+  "8k/p2p3gs/6spp/7+b1/1p7/S8/3n5/3K5/2P6 b GSPp 1|6h6g": {
+    "answer": {
+      "move": "6h6g",
+      "score": -1114
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -1410
+    },
+    "nodes": 3000000
+  },
+  "8k/pp5gs/7pp/9/9/4P4/1n7/2K3+r2/R2B5 b GSPs 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": -156
+    },
+    "other": {
+      "move": "G*4h",
+      "score": -4127
+    },
+    "nodes": 3000000
+  },
+  "8k/ppl2p1gs/7pp/9/G4n3/9/1nK6/1B7/9 b SN 1|7g8g": {
+    "answer": {
+      "move": "7g8g",
+      "score": 99979
+    },
+    "other": {
+      "move": "7g8f",
+      "score": 99979
+    },
+    "nodes": 3000000
+  },
+  "8k/sp5gs/4r2pp/9/6P2/7R1/4K3N/5g3/9 b SP 1|5g4h": {
+    "answer": {
+      "move": "5g4h",
+      "score": 843
+    },
+    "other": {
+      "move": "S*5f",
+      "score": -638
+    },
+    "nodes": 3000000
+  },
+  "8l/2l4k1/6s1p/9/9/9/PP7/2KsG4/L2G5 b SNp 1|7h6h": {
+    "answer": {
+      "move": "7h6h",
+      "score": 2940
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -615
+    },
+    "nodes": 3000000
+  },
+  "8l/6gk1/2r2gs2/1G7/9/9/1P1P5/2K1G4/LNS6 b NPs 1|8d7c": {
+    "answer": {
+      "move": "8d7c",
+      "score": 2037
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -1108
+    },
+    "nodes": 3000000
+  },
+  "8l/6gk1/7b1/3G5/9/5s3/9/2K1G4/LNS6 b SNp 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": -2
+    },
+    "other": {
+      "move": "N*6g",
+      "score": -695
+    },
+    "nodes": 3000000
+  },
+  "8l/7k1/1l4s2/S8/9/9/P1SG5/1KG1+p4/L8 b SN 1|9d8c,9d8c+": {
+    "answer": {
+      "move": "9d8c",
+      "score": 3252
+    },
+    "other": {
+      "move": "8h9h",
+      "score": 3042
+    },
+    "nodes": 3000000
+  },
+  "8l/7k1/5g1pp/1lG6/9/9/2S6/1KG6/LN7 b SPp 1|7d8d": {
+    "answer": {
+      "move": "7d8d",
+      "score": 2674
+    },
+    "other": {
+      "move": "P*8g",
+      "score": 2137
+    },
+    "nodes": 3000000
+  },
+  "8l/7k1/5g1pp/3bG4/9/4n4/7PP/4G1SK1/7NL b NP 1|5d6d": {
+    "answer": {
+      "move": "5d6d",
+      "score": 4880
+    },
+    "other": {
+      "move": "2i3g",
+      "score": -155
+    },
+    "nodes": 3000000
+  },
+  "8l/7k1/5g1pp/9/9/9/Pn7/2K4+r1/LN7 b SPs 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": -2440
+    },
+    "other": {
+      "move": "7h6g",
+      "score": -4460
+    },
+    "nodes": 3000000
+  },
+  "8l/7k1/5gspp/3b5/3R5/9/7PP/7K1/5G1NL b NP 1|6e6d": {
+    "answer": {
+      "move": "6e6d",
+      "score": 5242
+    },
+    "other": {
+      "move": "2h1h",
+      "score": 2611
+    },
+    "nodes": 3000000
+  },
+  "9/6gk1/2r2gs1p/9/9/4B4/Pn7/2K1G4/LNSG5 b SN 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": 1977
+    },
+    "other": {
+      "move": "8i7g",
+      "score": 16
+    },
+    "nodes": 3000000
+  },
+  "9/7k1/5g1pp/3+b5/3R1s3/9/7PP/7K1/5G2L b NPp 1|6e6d": {
+    "answer": {
+      "move": "6e6d",
+      "score": 4512
+    },
+    "other": {
+      "move": "2h1h",
+      "score": -4791
+    },
+    "nodes": 3000000
+  },
+  "g1+r3g1k/7gs/G4n1pp/6N2/9/1sK6/1B7/9/9 b SPs 1|7f8f": {
+    "answer": {
+      "move": "7f8f",
+      "score": -1868
+    },
+    "other": {
+      "move": "P*7b",
+      "score": -4445
+    },
+    "nodes": 3000000
+  },
+  "g1gp3k1/3l2gs1/6pp1/1N7/5B3/B2Kn4/6P2/9/9 b SNp 1|6f5f": {
+    "answer": {
+      "move": "6f5f",
+      "score": 2842
+    },
+    "other": {
+      "move": "6f5g",
+      "score": 2125
+    },
+    "nodes": 3000000
+  },
+  "g1n5k/7gs/7pp/6N2/g5S2/2K3r2/2B+pB4/9/9 b GSp 1|7f6g": {
+    "answer": {
+      "move": "7f6g",
+      "score": 99981
+    },
+    "other": {
+      "move": "7f6e",
+      "score": 668
+    },
+    "nodes": 3000000
+  },
+  "g2p4k/7gs/1l5pp/2s6/2N1+p4/R8/1K7/9/9 b GSPs 1|7e8c,7e8c+": {
+    "answer": {
+      "move": "7e8c+",
+      "score": 156
+    },
+    "other": {
+      "move": "P*8d",
+      "score": -2582
+    },
+    "nodes": 3000000
+  },
+  "g4l1k1/6gs1/6pp1/+b3p4/R8/9/GS1K5/9/9 b SN 1|9e9d": {
+    "answer": {
+      "move": "9e9d",
+      "score": 4470
+    },
+    "other": {
+      "move": "6g7h",
+      "score": -3115
+    },
+    "nodes": 3000000
+  },
+  "g4nk2/3r1gs2/5pp2/9/5N3/3KR4/4+p1g2/9/9 b GSP 1|6f5g": {
+    "answer": {
+      "move": "6f5g",
+      "score": 807
+    },
+    "other": {
+      "move": "P*6e",
+      "score": -3764
+    },
+    "nodes": 3000000
+  },
+  "g5k2/2pl1gs2/5pp2/9/p8/9/9/2SKB4/2g6 b GSP 1|6h7i": {
+    "answer": {
+      "move": "6h7i",
+      "score": 3756
+    },
+    "other": {
+      "move": "7h6g",
+      "score": 1748
+    },
+    "nodes": 3000000
+  },
+  "g6k1/5ggs1/p5pp1/9/1r7/2+p6/S8/4B4/sK7 b GS 1|8i9i": {
+    "answer": {
+      "move": "8i9i",
+      "score": -1607
+    },
+    "other": {
+      "move": "S*8f",
+      "score": -1978
+    },
+    "nodes": 3000000
+  },
+  "g7k/1gp3Bgs/5+b1pp/2S6/4p4/9/1KPpS4/4P4/9 b SPp 1|3b4c,3b4c+": {
+    "answer": {
+      "move": "3b4c+",
+      "score": 99981
+    },
+    "other": {
+      "move": "8g7h",
+      "score": -3626
+    },
+    "nodes": 3000000
+  },
+  "gg5k1/6gs1/3l2pp1/5B3/5G3/1B7/3Ks4/9/9 b SPs 1|6g5g": {
+    "answer": {
+      "move": "6g5g",
+      "score": 2925
+    },
+    "other": {
+      "move": "P*6d",
+      "score": 1793
+    },
+    "nodes": 3000000
+  },
+  "gp2n3k/7gs/4l2pp/9/R4Ss2/9/4K4/5g3/9 b GS 1|5g4h": {
+    "answer": {
+      "move": "5g4h",
+      "score": 602
+    },
+    "other": {
+      "move": "5g6f",
+      "score": 903
+    },
+    "nodes": 3000000
+  },
+  "k1+b1pp3/sg7/pp7/9/7R1/5SnK1/9/9/9 b GS 1|2f3f": {
+    "answer": {
+      "move": "2f3f",
+      "score": 2025
+    },
+    "other": {
+      "move": "4f3e",
+      "score": 1816
+    },
+    "nodes": 3000000
+  },
+  "k1+b4pp/sg7/pp5n1/6P2/9/6GK1/6+pN1/9/9 b GSs 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": -832
+    },
+    "other": {
+      "move": "2f2e",
+      "score": -3735
+    },
+    "nodes": 3000000
+  },
+  "k1+bp2p2/sg7/pp7/4S2GS/9/6PK1/7n1/9/9 b SN 1|2f2g": {
+    "answer": {
+      "move": "2f2g",
+      "score": 1691
+    },
+    "other": {
+      "move": "2f2e",
+      "score": 1518
+    },
+    "nodes": 3000000
+  },
+  "k1+bR1p2p/sg7/pp4S1N/7P1/7n1/7K1/8R/9/9 b S 1|6a7a,6a7a+": {
+    "answer": {
+      "move": "6a7a+",
+      "score": 99991
+    },
+    "other": {
+      "move": "2f2e",
+      "score": -267
+    },
+    "nodes": 3000000
+  },
+  "k1b1p4/sg7/pp7/8P/4B4/7K1/7s1/9/9 b SN 1|2f2g": {
+    "answer": {
+      "move": "2f2g",
+      "score": 3775
+    },
+    "other": {
+      "move": "2f2e",
+      "score": 2135
+    },
+    "nodes": 3000000
+  },
+  "k1b3g2/sg7/pp3G3/9/9/6LKp/9/9/9 b Gs 1|2f1f": {
+    "answer": {
+      "move": "2f1f",
+      "score": -412
+    },
+    "other": {
+      "move": "2f2e",
+      "score": -1518
+    },
+    "nodes": 3000000
+  },
+  "k1bn5/sg7/pp6N/9/5R3/4n2K1/6g2/9/9 b GS 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 1866
+    },
+    "other": {
+      "move": "2f2e",
+      "score": 1931
+    },
+    "nodes": 3000000
+  },
+  "k1g2l3/sgs6/pp7/3P5/9/2P6/5K1N1/1L2g4/9 b GSs 1|4g5h": {
+    "answer": {
+      "move": "4g5h",
+      "score": -1414
+    },
+    "other": {
+      "move": "4g3f",
+      "score": -844
+    },
+    "nodes": 3000000
+  },
+  "k1l6/sg1s4n/pp4l2/9/9/9/5n3/4P1K1G/9 b GP 1|3h4g": {
+    "answer": {
+      "move": "3h4g",
+      "score": -570
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -531
+    },
+    "nodes": 3000000
+  },
+  "k1p2n3/sg7/pp1+bG4/9/9/4N1K2/5+p1NS/9/9 b GSPp 1|5c6c": {
+    "answer": {
+      "move": "5c6c",
+      "score": 3742
+    },
+    "other": {
+      "move": "S*5d",
+      "score": -1256
+    },
+    "nodes": 3000000
+  },
+  "k1p2s3/sg7/pp7/2b6/9/8n/3S3n1/2G3K2/8G b GSP 1|3h2g": {
+    "answer": {
+      "move": "3h2g",
+      "score": 130
+    },
+    "other": {
+      "move": "P*6e",
+      "score": -1722
+    },
+    "nodes": 3000000
+  },
+  "k1p6/sgg6/pp3r3/4G4/6+p2/9/3s2P2/5K3/8B b SNp 1|5d4c": {
+    "answer": {
+      "move": "5d4c",
+      "score": -585
+    },
+    "other": {
+      "move": "4h3h",
+      "score": -4372
+    },
+    "nodes": 3000000
+  },
+  "k1sl5/sg+b6/pp6N/2B4P1/9/6Ks1/8n/9/9 b GSP 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 1454
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 1055
+    },
+    "nodes": 3000000
+  },
+  "k2g1l3/sg7/pp7/3S5/3L3n1/1r5KP/6+p2/9/9 b SNp 1|2f2e": {
+    "answer": {
+      "move": "2f2e",
+      "score": -512
+    },
+    "other": {
+      "move": "2f1e",
+      "score": -888
+    },
+    "nodes": 3000000
+  },
+  "k2g3n1/sgs6/pp7/9/9/7n1/+r5K2/3B2G2/9 b SPs 1|3g2f": {
+    "answer": {
+      "move": "3g2f",
+      "score": -3186
+    },
+    "other": {
+      "move": "3h4g",
+      "score": -3992
+    },
+    "nodes": 3000000
+  },
+  "k2g5/sg+bp5/pp7/7pG/9/9/6nKN/7B1/9 b SN 1|2g3g": {
+    "answer": {
+      "move": "2g3g",
+      "score": 323
+    },
+    "other": {
+      "move": "2g2f",
+      "score": 923
+    },
+    "nodes": 3000000
+  },
+  "k2l5/sg7/pp1s2l1p/9/7L1/8S/3+p3n1/5GK2/9 b GSP 1|3h2g": {
+    "answer": {
+      "move": "3h2g",
+      "score": 1690
+    },
+    "other": {
+      "move": "P*3f",
+      "score": 463
+    },
+    "nodes": 3000000
+  },
+  "k2np4/sg7/pp7/9/4B4/+r4K3/4g1N2/9/9 b GSp 1|4f5g": {
+    "answer": {
+      "move": "4f5g",
+      "score": 128
+    },
+    "other": {
+      "move": "4f3e",
+      "score": -363
+    },
+    "nodes": 3000000
+  },
+  "k2p1n2s/sg3l3/pp7/3B3P1/8R/2p6/5K3/3+p5/9 b SNp 1|6d4b,6d4b+": {
+    "answer": {
+      "move": "6d4b",
+      "score": 4133
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 4088
+    },
+    "nodes": 3000000
+  },
+  "k2p3np/sg1b5/pp7/8B/3R4n/7K1/9/9/9 b GSPs 1|2f1e": {
+    "answer": {
+      "move": "2f1e",
+      "score": 2224
+    },
+    "other": {
+      "move": "2f1f",
+      "score": 1703
+    },
+    "nodes": 3000000
+  },
+  "k2p4p/sg1b5/pp4L2/7n1/3R5/4S2K1/4R4/9/9 b GS 1|2f2e": {
+    "answer": {
+      "move": "2f2e",
+      "score": 3580
+    },
+    "other": {
+      "move": "2f1e",
+      "score": 3816
+    },
+    "nodes": 3000000
+  },
+  "k2s5/sg1g3s1/pp3+r3/9/3N5/9/4n4/5K3/3P4B b SP 1|4h5g": {
+    "answer": {
+      "move": "4h5g",
+      "score": -1832
+    },
+    "other": {
+      "move": "P*4g",
+      "score": -2368
+    },
+    "nodes": 3000000
+  },
+  "k3g2p1/sg4gl1/pp7/9/5p3/6B1S/5B3/6sK1/8P b SN 1|2h3h": {
+    "answer": {
+      "move": "2h3h",
+      "score": 2857
+    },
+    "other": {
+      "move": "2h3g",
+      "score": -1407
+    },
+    "nodes": 3000000
+  },
+  "k3g4/sg7/pp1p5/2b6/4L1B2/9/7nP/3sR1K2/9 b GSPs 1|3h2g": {
+    "answer": {
+      "move": "3h2g",
+      "score": -644
+    },
+    "other": {
+      "move": "3h3g",
+      "score": 101
+    },
+    "nodes": 3000000
+  },
+  "k3l1l2/sg7/pp3G3/2N6/2S6/6Kn1/2R6/9/9 b GSP 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 99985
+    },
+    "other": {
+      "move": "3f4e",
+      "score": 99987
+    },
+    "nodes": 3000000
+  },
+  "k3l4/sg4s2/pp5l1/9/9/9/5L1Kp/5G2S/9 b GSPp 1|2g1g": {
+    "answer": {
+      "move": "2g1g",
+      "score": -11
+    },
+    "other": {
+      "move": "P*2d",
+      "score": -1495
+    },
+    "nodes": 3000000
+  },
+  "k3n1p2/sg5n1/pp7/4B4/9/9/+r5KL1/4R+p2p/9 b GSPp 1|3g4h": {
+    "answer": {
+      "move": "3g4h",
+      "score": 335
+    },
+    "other": {
+      "move": "3g2h",
+      "score": -717
+    },
+    "nodes": 3000000
+  },
+  "k3p+r1g1/sg7/pp2P2L1/8P/9/4nK3/7P1/9/9 b SNp 1|4f5f": {
+    "answer": {
+      "move": "4f5f",
+      "score": -1964
+    },
+    "other": {
+      "move": "S*4e",
+      "score": -2615
+    },
+    "nodes": 3000000
+  },
+  "k3p1pl1/sg7/pp4G2/9/8G/4R1sK1/3P5/9/9 b GPp 1|2f3f": {
+    "answer": {
+      "move": "2f3f",
+      "score": 4177
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 3118
+    },
+    "nodes": 3000000
+  },
+  "k3p2g1/sg+b6/pp3B3/5R3/9/5sK2/2P5L/9/9 b GS 1|3f4f": {
+    "answer": {
+      "move": "3f4f",
+      "score": 2180
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 1575
+    },
+    "nodes": 3000000
+  },
+  "k3p2np/sg3+r3/pp5P1/9/6npP/5K3/9/9/9 b SNp 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": -1746
+    },
+    "other": {
+      "move": "4f5e",
+      "score": -3660
+    },
+    "nodes": 3000000
+  },
+  "k3p4/sg1p3n1/pp3l3/9/3L2S2/9/4sK3/9/9 b GSP 1|4g5g": {
+    "answer": {
+      "move": "4g5g",
+      "score": 4074
+    },
+    "other": {
+      "move": "4g5f",
+      "score": 2481
+    },
+    "nodes": 3000000
+  },
+  "k3p4/sg1s2g2/pp7/5S1RP/6p2/6G2/2+r4K1/8+p/9 b GS 1|3f3g": {
+    "answer": {
+      "move": "3f3g",
+      "score": -882
+    },
+    "other": {
+      "move": "2g2f",
+      "score": -2558
+    },
+    "nodes": 3000000
+  },
+  "k3p4/sg3r3/pp1+p2P2/7S1/8N/5K3/6n2/9/9 b SNp 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": -330
+    },
+    "other": {
+      "move": "4f3e",
+      "score": -76
+    },
+    "nodes": 3000000
+  },
+  "k3p4/sg7/pp5n1/9/4L4/9/4L1n2/2+r4K1/4+p4 b GS 1|2h3g": {
+    "answer": {
+      "move": "2h3g",
+      "score": -1620
+    },
+    "other": {
+      "move": "2h2g",
+      "score": -2088
+    },
+    "nodes": 3000000
+  },
+  "k3ppp+r1/sg7/pp7/9/8S/4P1RK1/6g2/9/9 b GS 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 1474
+    },
+    "other": {
+      "move": "S*2d",
+      "score": -1828
+    },
+    "nodes": 3000000
+  },
+  "k4g3/sg7/pp4pl1/9/9/9/3L1L3/5L3/6sK1 b GS 1|2i3i": {
+    "answer": {
+      "move": "2i3i",
+      "score": 694
+    },
+    "other": {
+      "move": "2i3h",
+      "score": -86
+    },
+    "nodes": 3000000
+  },
+  "k4l2p/sg4p1n/pp7/3L5/3B5/4p4/4GK2G/9/9 b Gs 1|4g5f": {
+    "answer": {
+      "move": "4g5f",
+      "score": 2362
+    },
+    "other": {
+      "move": "5g4f",
+      "score": -404
+    },
+    "nodes": 3000000
+  },
+  "k4l2p/sg7/pp7/8G/3R5/5K2L/6n2/9/9 b SP 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": 99985
+    },
+    "other": {
+      "move": "4f3e",
+      "score": 3645
+    },
+    "nodes": 3000000
+  },
+  "k4l3/sg7/pp7/2P6/6gN1/5K3/9/9/9 b G 1|4f3e": {
+    "answer": {
+      "move": "4f3e",
+      "score": 2617
+    },
+    "other": {
+      "move": "4f5e",
+      "score": -588
+    },
+    "nodes": 3000000
+  },
+  "k4lp+r1/sg7/pp7/4R1S2/4B4/5P1Kn/9/9/9 b Bs 1|2f1f": {
+    "answer": {
+      "move": "2f1f",
+      "score": 2033
+    },
+    "other": {
+      "move": "3d2e",
+      "score": 2015
+    },
+    "nodes": 3000000
+  },
+  "k4n1p1/sg2s4/pp5r1/9/9/6p2/7K1/3B1L+p2/9 b GPp 1|2g3h": {
+    "answer": {
+      "move": "2g3h",
+      "score": -1878
+    },
+    "other": {
+      "move": "P*2d",
+      "score": -3092
+    },
+    "nodes": 3000000
+  },
+  "k4n3/sg3nl2/pp7/5B3/2G6/2L4P1/6Kp1/9/9 b SP 1|3g2g": {
+    "answer": {
+      "move": "3g2g",
+      "score": 3661
+    },
+    "other": {
+      "move": "3g4g",
+      "score": 3582
+    },
+    "nodes": 3000000
+  },
+  "k4n3/sg5l1/pp7/5+r3/6S1n/9/3+p5/1R3K3/3P5 b SNp 1|3e4d": {
+    "answer": {
+      "move": "3e4d",
+      "score": 3072
+    },
+    "other": {
+      "move": "S*4f",
+      "score": -3905
+    },
+    "nodes": 3000000
+  },
+  "k4n3/sgp6/pp3+r3/9/4g3S/9/6n2/5K3/3G5 b GSs 1|4h3g": {
+    "answer": {
+      "move": "4h3g",
+      "score": -3755
+    },
+    "other": {
+      "move": "4h3h",
+      "score": -4232
+    },
+    "nodes": 3000000
+  },
+  "k4np2/sg3n3/pp1+b5/8R/4N4/9/5g1K1/9/9 b SNs 1|5e6c,5e6c+": {
+    "answer": {
+      "move": "5e6c+",
+      "score": 3447
+    },
+    "other": {
+      "move": "2g1f",
+      "score": -1553
+    },
+    "nodes": 3000000
+  },
+  "k4ppl1/sg7/pp7/9/9/3R3K1/3G4n/9/9 b SN 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": 99983
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 99981
+    },
+    "nodes": 3000000
+  },
+  "k4rplp/sg7/pp7/9/8S/4n4/2g2K2P/6S2/9 b SNp 1|4g5f": {
+    "answer": {
+      "move": "4g5f",
+      "score": -2137
+    },
+    "other": {
+      "move": "4g3f",
+      "score": -2691
+    },
+    "nodes": 3000000
+  },
+  "k4s1l1/sg3g1+r1/pp7/4B1P2/9/6p2/6sK1/9/9 b SN 1|2g3f": {
+    "answer": {
+      "move": "2g3f",
+      "score": -4696
+    },
+    "other": {
+      "move": "N*2c",
+      "score": -99980
+    },
+    "nodes": 3000000
+  },
+  "k4sl2/sg7/pp2P4/5N1B1/7n1/6K2/5B3/9/9 b SN 1|3f2e": {
+    "answer": {
+      "move": "3f2e",
+      "score": 5062
+    },
+    "other": {
+      "move": "3f4e",
+      "score": 4011
+    },
+    "nodes": 3000000
+  },
+  "k5+r2/sgp1n4/pp7/4P4/9/2N6/6Kn1/9/9 b GS 1|3g2g": {
+    "answer": {
+      "move": "3g2g",
+      "score": -1562
+    },
+    "other": {
+      "move": "3g2f",
+      "score": -1486
+    },
+    "nodes": 3000000
+  },
+  "k5gl1/sg7/pp7/9/9/6GK1/6L1n/9/9 b SPs 1|2f1g": {
+    "answer": {
+      "move": "2f1g",
+      "score": -1108
+    },
+    "other": {
+      "move": "P*2e",
+      "score": -1388
+    },
+    "nodes": 3000000
+  },
+  "k5l2/sg7/pp7/7G1/4R2s1/5sK2/9/9/9 b P 1|3f4f": {
+    "answer": {
+      "move": "3f4f",
+      "score": 3738
+    },
+    "other": {
+      "move": "3f2e",
+      "score": -1551
+    },
+    "nodes": 3000000
+  },
+  "k5n2/sg7/pp4l2/7p1/9/7R1/4g4/9/2B3Ks1 b GPs 1|3i2i": {
+    "answer": {
+      "move": "3i2i",
+      "score": -1291
+    },
+    "other": {
+      "move": "P*3f",
+      "score": -4448
+    },
+    "nodes": 3000000
+  },
+  "k5p1n/sg3l3/pp6n/3N3R1/8B/4sKS2/9/9/9 b GSP 1|4f5f": {
+    "answer": {
+      "move": "4f5f",
+      "score": 5305
+    },
+    "other": {
+      "move": "P*4c",
+      "score": 4306
+    },
+    "nodes": 3000000
+  },
+  "k5p1n/sg5l1/pp1P4R/8R/9/4P2Kp/5+p3/9/9 b SN 1|2f1f": {
+    "answer": {
+      "move": "2f1f",
+      "score": 4132
+    },
+    "other": {
+      "move": "2f3e",
+      "score": 4113
+    },
+    "nodes": 3000000
+  },
+  "k5r2/sg7/pp6L/9/9/6K2/3N1g3/9/9 b SNp 1|3f4g": {
+    "answer": {
+      "move": "3f4g",
+      "score": -771
+    },
+    "other": {
+      "move": "S*3e",
+      "score": -1388
+    },
+    "nodes": 3000000
+  },
+  "k6+rp/sg2s4/pp7/6n2/9/9/7KP/6+pR1/9 b GSp 1|2g3h": {
+    "answer": {
+      "move": "2g3h",
+      "score": -1872
+    },
+    "other": {
+      "move": "S*2e",
+      "score": -5434
+    },
+    "nodes": 3000000
+  },
+  "k6g1/sg2l2g1/pp7/9/9/3N5/5Bp2/2+r4K1/9 b GPs 1|2h3g": {
+    "answer": {
+      "move": "2h3g",
+      "score": -3662
+    },
+    "other": {
+      "move": "2h1g",
+      "score": -4275
+    },
+    "nodes": 3000000
+  },
+  "k6l1/sg5ls/pp7/9/9/6P2/9/6sK1/3RBP3 b GSPp 1|2h3h": {
+    "answer": {
+      "move": "2h3h",
+      "score": 3781
+    },
+    "other": {
+      "move": "2h3g",
+      "score": 2694
+    },
+    "nodes": 3000000
+  },
+  "k6n1/sg4r2/pp2Rn3/9/9/6K2/2N3Bn1/9/9 b GS 1|3f2g": {
+    "answer": {
+      "move": "3f2g",
+      "score": 1413
+    },
+    "other": {
+      "move": "3f2f",
+      "score": 1507
+    },
+    "nodes": 3000000
+  },
+  "k6np/sgn6/pp7/9/4p4/3B5/3G4s/3+r2K2/9 b SPp 1|6g6h": {
+    "answer": {
+      "move": "6g6h",
+      "score": 2854
+    },
+    "other": {
+      "move": "6f4h",
+      "score": -4857
+    },
+    "nodes": 3000000
+  },
+  "k7p/sg1l5/pp7/9/9/9/3+p5/1G6G/1r3K3 b GSP 1|8h8i": {
+    "answer": {
+      "move": "8h8i",
+      "score": 2958
+    },
+    "other": {
+      "move": "4i3h",
+      "score": -2455
+    },
+    "nodes": 3000000
+  },
+  "k7p/sg7/pp6n/1+b4g2/9/4G4/9/4S3B/5sK2 b GSp 1|3i4i": {
+    "answer": {
+      "move": "3i4i",
+      "score": -351
+    },
+    "other": {
+      "move": "5h5g",
+      "score": -2177
+    },
+    "nodes": 3000000
+  },
+  "k7s/sgln2l2/pp7/3s5/8+p/2B6/4P1K2/3P5/9 b GP 1|7f3b,7f3b+": {
+    "answer": {
+      "move": "7f3b+",
+      "score": 456
+    },
+    "other": {
+      "move": "3g4f",
+      "score": -4354
+    },
+    "nodes": 3000000
+  },
+  "k8/sg+b6/pp7/7N1/6gB1/6K2/9/9/9 b P 1|3f3e": {
+    "answer": {
+      "move": "3f3e",
+      "score": 1625
+    },
+    "other": {
+      "move": "3f4g",
+      "score": -4935
+    },
+    "nodes": 3000000
+  },
+  "k8/sg1b5/pp7/4S4/7G1/7K1/6n2/9/9 b G 1|2f3g": {
+    "answer": {
+      "move": "2f3g",
+      "score": 572
+    },
+    "other": {
+      "move": "G*5c",
+      "score": 208
+    },
+    "nodes": 3000000
+  },
+  "k8/sg1g3+r1/pp6p/9/9/4p3N/5B2n/7K1/5P3 b GSPp 1|2h1g": {
+    "answer": {
+      "move": "2h1g",
+      "score": -1157
+    },
+    "other": {
+      "move": "S*2d",
+      "score": -1721
+    },
+    "nodes": 3000000
+  },
+  "k8/sg1p1n3/pp4r1p/9/5S3/9/2P6/6Kp1/4G3g b GPp 1|3h2h": {
+    "answer": {
+      "move": "3h2h",
+      "score": -2066
+    },
+    "other": {
+      "move": "P*3d",
+      "score": -1772
+    },
+    "nodes": 3000000
+  },
+  "k8/sg1p3p1/pp4l2/9/4p4/9/9/6K2/6L+pR b SPp 1|3h2i": {
+    "answer": {
+      "move": "3h2i",
+      "score": 1181
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -1696
+    },
+    "nodes": 3000000
+  },
+  "k8/sg2n4/ppp2gl2/9/7P1/5L1N1/9/2N3Ks1/9 b GSP 1|3h2h": {
+    "answer": {
+      "move": "3h2h",
+      "score": 1051
+    },
+    "other": {
+      "move": "P*3f",
+      "score": 448
+    },
+    "nodes": 3000000
+  },
+  "k8/sg2pg1l1/pp7/9/3L5/5P2p/6sK1/5L3/9 b GSp 1|2g3g": {
+    "answer": {
+      "move": "2g3g",
+      "score": 1143
+    },
+    "other": {
+      "move": "2g3f",
+      "score": -1188
+    },
+    "nodes": 3000000
+  },
+  "k8/sg2pl3/pp5n1/9/4S3g/9/2S6/5K3/6g2 b SP 1|4h3i": {
+    "answer": {
+      "move": "4h3i",
+      "score": -1134
+    },
+    "other": {
+      "move": "4h5g",
+      "score": 852
+    },
+    "nodes": 3000000
+  },
+  "k8/sg2sp1l1/pp7/6R2/9/8n/6SK1/9/9 b GSP 1|2g1f": {
+    "answer": {
+      "move": "2g1f",
+      "score": 3488
+    },
+    "other": {
+      "move": "P*2f",
+      "score": 3145
+    },
+    "nodes": 3000000
+  },
+  "k8/sg3s3/pp4p2/7l1/9/9/5G3/5BsK1/9 b GP 1|2h3h": {
+    "answer": {
+      "move": "2h3h",
+      "score": 3973
+    },
+    "other": {
+      "move": "2h3g",
+      "score": -974
+    },
+    "nodes": 3000000
+  },
+  "k8/sg4l2/pp7/9/3R3B1/6K2/5g3/9/9 b S 1|3f4g": {
+    "answer": {
+      "move": "3f4g",
+      "score": 5144
+    },
+    "other": {
+      "move": "3f4e",
+      "score": 4147
+    },
+    "nodes": 3000000
+  },
+  "k8/sg4n2/pp1s2l2/9/9/2R6/3L5/2LG2K2/7g1 b GSp 1|3h2i": {
+    "answer": {
+      "move": "3h2i",
+      "score": 4188
+    },
+    "other": {
+      "move": "3h4g",
+      "score": 4552
+    },
+    "nodes": 3000000
+  },
+  "k8/sg5np/pp7/6l2/9/5P3/9/5p1G1/6K2 b SP 1|3i4h": {
+    "answer": {
+      "move": "3i4h",
+      "score": 236
+    },
+    "other": {
+      "move": "P*3g",
+      "score": 0
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp1p2+rn1/9/9/2R6/3n5/4S1K2/7g1 b GSP 1|3h2i": {
+    "answer": {
+      "move": "3h2i",
+      "score": 1160
+    },
+    "other": {
+      "move": "P*3f",
+      "score": 0
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp2p4/6l1l/9/9/5R3/2P2G3/4R1Ks1 b GSp 1|3i2i": {
+    "answer": {
+      "move": "3i2i",
+      "score": 3058
+    },
+    "other": {
+      "move": "3i4i",
+      "score": 2585
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp4l2/9/9/5S3/3G1g3/5pK2/9 b G 1|3h4g": {
+    "answer": {
+      "move": "3h4g",
+      "score": 2112
+    },
+    "other": {
+      "move": "3h2g",
+      "score": -1340
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp4pg1/9/9/8B/4s4/2NB5/2r3K2 b GSPs 1|6h7i": {
+    "answer": {
+      "move": "6h7i",
+      "score": 3684
+    },
+    "other": {
+      "move": "P*4i",
+      "score": -4133
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp5r1/9/9/4R4/4N1p2/6GK1/7G1 b - 1|3h2g": {
+    "answer": {
+      "move": "3h2g",
+      "score": 1160
+    },
+    "other": {
+      "move": "2h3g",
+      "score": -1457
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/1b7/9/9/3R5/5K2P/4g4 b G 1|4h5i": {
+    "answer": {
+      "move": "4h5i",
+      "score": 722
+    },
+    "other": {
+      "move": "4h4g",
+      "score": -217
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/3b5/9/9/9/4R2Ks/7G1 b P 1|2h1h": {
+    "answer": {
+      "move": "2h1h",
+      "score": 727
+    },
+    "other": {
+      "move": "2h1g",
+      "score": -2328
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/5l3/9/3B2G2/3Gs4/5K3/9 b G 1|4h5g": {
+    "answer": {
+      "move": "4h5g",
+      "score": 5286
+    },
+    "other": {
+      "move": "4h3h",
+      "score": -654
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/7S1/5n3/2r3K2/5PG2/9/9 b P 1|3f4e": {
+    "answer": {
+      "move": "3f4e",
+      "score": -12
+    },
+    "other": {
+      "move": "3g4f",
+      "score": -1288
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/9/7l1/5R3/4G1s2/5B1K1/9 b P 1|2h3g": {
+    "answer": {
+      "move": "2h3g",
+      "score": 4857
+    },
+    "other": {
+      "move": "2h1g",
+      "score": -3008
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/9/9/5S1P1/3r3K1/7Bg/9 b S 1|2g1h": {
+    "answer": {
+      "move": "2g1h",
+      "score": 433
+    },
+    "other": {
+      "move": "2h3g",
+      "score": -804
+    },
+    "nodes": 3000000
+  },
+  "k8/sg7/pp7/9/9/9/7p1/6BKg/8R b G 1|2h1h": {
+    "answer": {
+      "move": "2h1h",
+      "score": 99983
+    },
+    "other": {
+      "move": "2h2g",
+      "score": -715
+    },
+    "nodes": 3000000
+  },
+  "k8/sgb6/pp7/9/7n1/5PK2/7G1/9/9 b P 1|4f4e": {
+    "answer": {
+      "move": "4f4e",
+      "score": -523
+    },
+    "other": {
+      "move": "3f2f",
+      "score": -902
+    },
+    "nodes": 3000000
+  },
+  "k8/sgn2l3/pp7/9/9/9/9/5K1N1/3Gg4 b GS 1|4h5i": {
+    "answer": {
+      "move": "4h5i",
+      "score": 1170
+    },
+    "other": {
+      "move": "4h3g",
+      "score": -818
+    },
+    "nodes": 3000000
+  },
+  "kb1l5/sg3n3/pp7/6p2/8P/4N4/4L2Kn/9/9 b GPp 1|2g1g": {
+    "answer": {
+      "move": "2g1g",
+      "score": -1967
+    },
+    "other": {
+      "move": "2g2f",
+      "score": -1126
+    },
+    "nodes": 3000000
+  },
+  "kb1n5/sg7/pp7/9/3S4L/2N3Ks1/8P/9/9 b GSPp 1|3f2f": {
+    "answer": {
+      "move": "3f2f",
+      "score": 1008
+    },
+    "other": {
+      "move": "3f2e",
+      "score": 24
+    },
+    "nodes": 3000000
+  },
+  "kg2ll3/sg7/pp4S2/9/9/5K3/1B4g2/9/9 b GP 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": 2144
+    },
+    "other": {
+      "move": "4f3e",
+      "score": 1816
+    },
+    "nodes": 3000000
+  },
+  "kn5l1/sg7/pp6b/3G5/9/5K2P/6n2/9/9 b GSPs 1|4f3g": {
+    "answer": {
+      "move": "4f3g",
+      "score": -1165
+    },
+    "other": {
+      "move": "4f4e",
+      "score": -1125
+    },
+    "nodes": 3000000
+  },
+  "ks2g4/sg5s1/pp3l3/3B2n2/6P2/4B4/5K3/6g2/9 b GPp 1|4g3h": {
+    "answer": {
+      "move": "4g3h",
+      "score": 867
+    },
+    "other": {
+      "move": "4g3f",
+      "score": 248
+    },
+    "nodes": 3000000
+  },
+  "l1s3k2/b4gs2/5pp2/3N3GR/9/3nK4/2B6/9/9 b SNs 1|5f6f": {
+    "answer": {
+      "move": "5f6f",
+      "score": 3893
+    },
+    "other": {
+      "move": "5f4f",
+      "score": 3615
+    },
+    "nodes": 3000000
+  },
+  "l2g5/1k2g4/pp5+b1/9/9/9/P8/1sK1G4/LN1G5 b NPs 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": -127
+    },
+    "other": {
+      "move": "P*6g",
+      "score": -3546
+    },
+    "nodes": 3000000
+  },
+  "l2g5/1ks6/pp5b1/9/9/9/P8/1sK1G4/1N1G5 b SNp 1|7h8h": {
+    "answer": {
+      "move": "7h8h",
+      "score": 804
+    },
+    "other": {
+      "move": "5h6g",
+      "score": -2108
+    },
+    "nodes": 3000000
+  },
+  "l2g5/1ks6/ppp6/3bG4/9/9/8P/6SK1/5G1NL b SPp 1|5d6d": {
+    "answer": {
+      "move": "5d6d",
+      "score": 3725
+    },
+    "other": {
+      "move": "2i3g",
+      "score": 294
+    },
+    "nodes": 3000000
+  },
+  "l2l2k2/3r1gs2/5pp2/n6G1/4L4/2nK5/9/9/9 b GSPp 1|6f7f": {
+    "answer": {
+      "move": "6f7f",
+      "score": -1893
+    },
+    "other": {
+      "move": "6f5f",
+      "score": -1440
+    },
+    "nodes": 3000000
+  },
+  "l3l2k1/2+r1p1gs1/6pp1/5P3/6L2/3n5/2K6/4L4/9 b SNs 1|7g6f": {
+    "answer": {
+      "move": "7g6f",
+      "score": -2556
+    },
+    "other": {
+      "move": "7g6g",
+      "score": -3890
+    },
+    "nodes": 3000000
+  },
+  "l4l2k/3l1n1gs/7pp/9/6S2/9/2nK3L1/9/9 b SNp 1|6g7g": {
+    "answer": {
+      "move": "6g7g",
+      "score": 534
+    },
+    "other": {
+      "move": "6g7f",
+      "score": 261
+    },
+    "nodes": 3000000
+  },
+  "l4p1k1/6gs1/1L4pp1/9/9/1K2+r4/g2G5/9/9 b GSPs 1|6g5f": {
+    "answer": {
+      "move": "6g5f",
+      "score": 1778
+    },
+    "other": {
+      "move": "S*7f",
+      "score": -2930
+    },
+    "nodes": 3000000
+  },
+  "l5sk1/6gs1/6pp1/9/9/3K2rR1/4pP3/9/9 b GS 1|2f3f": {
+    "answer": {
+      "move": "2f3f",
+      "score": 4428
+    },
+    "other": {
+      "move": "6f5g",
+      "score": -4284
+    },
+    "nodes": 3000000
+  },
+  "l6k1/n1s3gs1/4r1pp1/R8/9/P8/4K4/3g5/9 b GPs 1|5g6h": {
+    "answer": {
+      "move": "5g6h",
+      "score": -1313
+    },
+    "other": {
+      "move": "G*5d",
+      "score": -2364
+    },
+    "nodes": 3000000
+  },
+  "l6kp/4r1gs1/6pp1/3P5/9/9/1p1nK2R1/9/9 b SNp 1|5g6g": {
+    "answer": {
+      "move": "5g6g",
+      "score": -2
+    },
+    "other": {
+      "move": "N*5f",
+      "score": -451
+    },
+    "nodes": 3000000
+  },
+  "l7k/sl5gs/7pp/L8/9/p8/RK7/4+pP3/9 b SPs 1|8g9f": {
+    "answer": {
+      "move": "8g9f",
+      "score": -3782
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -4201
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1k2g4/p8/9/4Rb3/9/PP7/2K1G4/LN7 b SN 1|5e4e": {
+    "answer": {
+      "move": "5e4e",
+      "score": 5160
+    },
+    "other": {
+      "move": "5h6g",
+      "score": 2664
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1k2g4/pp7/2r6/9/B8/P8/2K1G4/LNS6 b SNs 1|9f7d": {
+    "answer": {
+      "move": "9f7d",
+      "score": 3464
+    },
+    "other": {
+      "move": "8i7g",
+      "score": -2
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1k7/pp5l1/9/5B3/8s/6P1P/6SK1/5G1NL b SNp 1|4e2c,4e2c+": {
+    "answer": {
+      "move": "4e2c",
+      "score": 4416
+    },
+    "other": {
+      "move": "2h3i",
+      "score": 3522
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1kl1g4/1p7/9/9/9/Pn1P5/2K1G4/LN1G5 b SN 1|7h8g": {
+    "answer": {
+      "move": "7h8g",
+      "score": 1607
+    },
+    "other": {
+      "move": "N*7d",
+      "score": -403
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1kl6/p8/9/9/9/P8/2K1G4/L1SG5 b SP 1|P*7g": {
+    "answer": {
+      "move": "P*7g",
+      "score": 1975
+    },
+    "other": {
+      "move": "7h8i",
+      "score": 2176
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1ks1g4/9/2+r6/1n1B5/9/PP7/2K1G4/L8 b SPs 1|6e7d": {
+    "answer": {
+      "move": "6e7d",
+      "score": 428
+    },
+    "other": {
+      "move": "S*7f",
+      "score": -3310
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1ks1g4/p1p6/6+b2/6R2/9/P8/2K1G4/LN1G5 b SPs 1|3e3d": {
+    "answer": {
+      "move": "3e3d",
+      "score": 2185
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -3142
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1ks1g4/p8/2+r6/3G1n3/9/9/2K6/LNS6 b SPs 1|6e7d": {
+    "answer": {
+      "move": "6e7d",
+      "score": 1308
+    },
+    "other": {
+      "move": "8i7g",
+      "score": -2607
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1ks1g4/p8/2l6/1B3n3/9/9/2K6/LNSG5 b SPs 1|8e7d": {
+    "answer": {
+      "move": "8e7d",
+      "score": 1065
+    },
+    "other": {
+      "move": "7h8h",
+      "score": -854
+    },
+    "nodes": 3000000
+  },
+  "ln1g5/1ks6/pp7/2r6/3B5/9/PP7/2K1G4/L8 b SPp 1|6e7d": {
+    "answer": {
+      "move": "6e7d",
+      "score": 2773
+    },
+    "other": {
+      "move": "S*7g",
+      "score": -1450
+    },
+    "nodes": 3000000
+  },
+  "ln7/1k2g4/p8/1+r7/2G1+p4/9/P1SG5/1KG6/LN7 b SP 1|7e8d": {
+    "answer": {
+      "move": "7e8d",
+      "score": 99977
+    },
+    "other": {
+      "move": "S*8f",
+      "score": 1068
+    },
+    "nodes": 3000000
+  },
+  "ln7/1ks1g4/1p+r6/9/9/9/1P1P2B2/2K1G4/L2G5 b NP 1|P*7d": {
+    "answer": {
+      "move": "P*7d",
+      "score": 2814
+    },
+    "other": {
+      "move": "N*7d",
+      "score": 2665
+    },
+    "nodes": 3000000
+  },
+  "n+r2nlk2/5gs2/5pp2/9/4n4/1K1N5/g8/9/9 b GS 1|8f9g": {
+    "answer": {
+      "move": "8f9g",
+      "score": -1496
+    },
+    "other": {
+      "move": "S*8e",
+      "score": -2820
+    },
+    "nodes": 3000000
+  },
+  "n+r2s1k2/5gs2/5pp2/9/3B5/3B5/sK7/9/9 b SN 1|8g9g": {
+    "answer": {
+      "move": "8g9g",
+      "score": 1010
+    },
+    "other": {
+      "move": "S*8d",
+      "score": 762
+    },
+    "nodes": 3000000
+  },
+  "n1l1slk2/5gs2/5pp2/9/3nGS3/1RK6/P8/9/9 b GS 1|7f6e": {
+    "answer": {
+      "move": "7f6e",
+      "score": 3986
+    },
+    "other": {
+      "move": "7f6f",
+      "score": 3370
+    },
+    "nodes": 3000000
+  },
+  "n1l5k/4+r2gs/3G3pp/7n1/9/4KBN1P/9/9/9 b SPs 1|6c5b": {
+    "answer": {
+      "move": "6c5b",
+      "score": 3545
+    },
+    "other": {
+      "move": "4f5e",
+      "score": -4095
+    },
+    "nodes": 3000000
+  },
+  "n1n1s1k2/5gs2/5pp2/1R7/9/5n1p1/+r3K4/2L6/9 b SPp 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": -1016
+    },
+    "other": {
+      "move": "5g6f",
+      "score": -1651
+    },
+    "nodes": 3000000
+  },
+  "n1p4k1/6gs1/6pp1/8b/9/4BR2P/9/4K4/5g3 b GSP 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": 4766
+    },
+    "other": {
+      "move": "5h6h",
+      "score": 4437
+    },
+    "nodes": 3000000
+  },
+  "n2p3k1/6gs1/6pp1/9/4P4/1R7/6n2/3K4+r/3P3GB b SP 1|2i1h": {
+    "answer": {
+      "move": "2i1h",
+      "score": 4998
+    },
+    "other": {
+      "move": "6h7g",
+      "score": -1474
+    },
+    "nodes": 3000000
+  },
+  "n3p1s1k/7gs/N6pp/4P4/1n7/2K5r/1nB6/9/9 b GPp 1|7f8e": {
+    "answer": {
+      "move": "7f8e",
+      "score": 110
+    },
+    "other": {
+      "move": "7g6f",
+      "score": -1041
+    },
+    "nodes": 3000000
+  },
+  "n4nk2/1l3gs2/5pp2/9/5B3/n8/1K7/4L4/9 b SN 1|8g9f": {
+    "answer": {
+      "move": "8g9f",
+      "score": 3171
+    },
+    "other": {
+      "move": "8g7f",
+      "score": 2953
+    },
+    "nodes": 3000000
+  },
+  "n5kg1/5gs2/2g2pp2/3nP2R1/4B4/3K3+r1/9/9/9 b GP 1|2d2f": {
+    "answer": {
+      "move": "2d2f",
+      "score": 99985
+    },
+    "other": {
+      "move": "6f6g",
+      "score": -4400
+    },
+    "nodes": 3000000
+  },
+  "ngg4k1/6gs1/6pp1/4l4/S2R5/9/B6s1/N3K4/5g3 b SN 1|5h4i": {
+    "answer": {
+      "move": "5h4i",
+      "score": 3195
+    },
+    "other": {
+      "move": "5h6g",
+      "score": 2742
+    },
+    "nodes": 3000000
+  },
+  "p1l4k1/6gs1/1P2N1pp1/9/Ln7/2KP4+r/9/9/9 b GS 1|7f8e": {
+    "answer": {
+      "move": "7f8e",
+      "score": 214
+    },
+    "other": {
+      "move": "7f8f",
+      "score": -1235
+    },
+    "nodes": 3000000
+  },
+  "p1n4k1/4l1gs1/6pp1/9/9/R3Kn3/6P2/9/9 b GSP 1|5f4f": {
+    "answer": {
+      "move": "5f4f",
+      "score": 4548
+    },
+    "other": {
+      "move": "5f6e",
+      "score": 3916
+    },
+    "nodes": 3000000
+  },
+  "p1s4kl/4l1gs1/5Bpp1/9/2B3g2/4K4/2L6/9/9 b GP 1|4c5b,4c5b+": {
+    "answer": {
+      "move": "4c5b+",
+      "score": 3731
+    },
+    "other": {
+      "move": "P*5c",
+      "score": 113
+    },
+    "nodes": 3000000
+  },
+  "p1s5k/7gs/6Ppp/3G5/5n3/2K5r/3B5/8R/9 b SNs 1|1h1f": {
+    "answer": {
+      "move": "1h1f",
+      "score": 4741
+    },
+    "other": {
+      "move": "7f6e",
+      "score": -1942
+    },
+    "nodes": 3000000
+  },
+  "p2lg1k2/5gs2/5pp2/9/5G3/9/3Ks4/2S6/9 b GP 1|6g5g": {
+    "answer": {
+      "move": "6g5g",
+      "score": 1154
+    },
+    "other": {
+      "move": "P*6b",
+      "score": -154
+    },
+    "nodes": 3000000
+  },
+  "p2n2k2/5gs2/5pp2/6b2/9/1B3R3/4L4/2Ks2P2/9 b GSP 1|7h6h": {
+    "answer": {
+      "move": "7h6h",
+      "score": 99983
+    },
+    "other": {
+      "move": "5g5f",
+      "score": 3626
+    },
+    "nodes": 3000000
+  },
+  "p2p3k1/3l1ggs1/6pp1/5R3/1N7/P8/2nK5/+p8/9 b SN 1|6g7g": {
+    "answer": {
+      "move": "6g7g",
+      "score": 1796
+    },
+    "other": {
+      "move": "6g7f",
+      "score": 1367
+    },
+    "nodes": 3000000
+  },
+  "p2p3k1/6gs1/3r2pp1/6g2/9/1nP6/9/4p4/3KN4 b SP 1|6i5h": {
+    "answer": {
+      "move": "6i5h",
+      "score": -3992
+    },
+    "other": {
+      "move": "P*6g",
+      "score": -4382
+    },
+    "nodes": 3000000
+  },
+  "p3l2k1/2p3gs1/6pp1/9/9/9/3nK4/2G1L1B2/9 b GS 1|5g6g": {
+    "answer": {
+      "move": "5g6g",
+      "score": 3696
+    },
+    "other": {
+      "move": "5g4h",
+      "score": 3164
+    },
+    "nodes": 3000000
+  },
+  "p3l2k1/6gsn/6pp1/9/G6S1/5n3/2N1K2s1/P8/9 b GSp 1|5g4f": {
+    "answer": {
+      "move": "5g4f",
+      "score": -66
+    },
+    "other": {
+      "move": "5g6f",
+      "score": 94
+    },
+    "nodes": 3000000
+  },
+  "p3pp2k/1l5gs/7pp/9/5P3/5G3/1Ks6/N8/9 b SP 1|8g7g": {
+    "answer": {
+      "move": "8g7g",
+      "score": 2000
+    },
+    "other": {
+      "move": "P*8c",
+      "score": 561
+    },
+    "nodes": 3000000
+  },
+  "p4g2k/7gs/7pp/9/1p3L3/1PK3+r2/5S3/9/9 b GP 1|4g3f": {
+    "answer": {
+      "move": "4g3f",
+      "score": 3157
+    },
+    "other": {
+      "move": "G*4f",
+      "score": -1815
+    },
+    "nodes": 3000000
+  },
+  "p5k2/5gs2/3g1pp2/8b/2s6/8G/9/B2sK4/3SN4 b GP 1|5h6h": {
+    "answer": {
+      "move": "5h6h",
+      "score": 112
+    },
+    "other": {
+      "move": "P*2e",
+      "score": -1930
+    },
+    "nodes": 3000000
+  },
+  "p5k2/5gs2/5pp2/9/5N3/1pK3r2/6L2/9/9 b SP 1|3g3f": {
+    "answer": {
+      "move": "3g3f",
+      "score": 99979
+    },
+    "other": {
+      "move": "7f7e",
+      "score": -1871
+    },
+    "nodes": 3000000
+  },
+  "p6k1/1l3ngs1/6pp1/9/2L6/9/1K2n4/2gGB4/9 b SNs 1|8g7h": {
+    "answer": {
+      "move": "8g7h",
+      "score": 1031
+    },
+    "other": {
+      "move": "8g7f",
+      "score": -1573
+    },
+    "nodes": 3000000
+  },
+  "p7k/1n1s2+bgs/7pp/9/9/5R3/1Ks6/2R6/9 b SPp 1|8g7g": {
+    "answer": {
+      "move": "8g7g",
+      "score": 0
+    },
+    "other": {
+      "move": "P*4c",
+      "score": -3377
+    },
+    "nodes": 3000000
+  },
+  "p7k/3n3gs/1l5pp/9/9/S8/1K7/g4L3/9 b GSP 1|8g9h": {
+    "answer": {
+      "move": "8g9h",
+      "score": 2748
+    },
+    "other": {
+      "move": "8g7f",
+      "score": 636
+    },
+    "nodes": 3000000
+  },
+  "pg6k/7gs/l5bpp/9/n2R5/P8/9/1KB6/1sP6 b GSp 1|8h8i": {
+    "answer": {
+      "move": "8h8i",
+      "score": 243
+    },
+    "other": {
+      "move": "S*6f",
+      "score": -2744
+    },
+    "nodes": 3000000
+  },
+  "pl1p3k1/6gs1/4P1pp1/9/5G3/1KsB5/3G5/9/9 b SPp 1|8f7f": {
+    "answer": {
+      "move": "8f7f",
+      "score": 2876
+    },
+    "other": {
+      "move": "P*8b",
+      "score": 281
+    },
+    "nodes": 3000000
+  },
+  "pp6k/1+r5gs/4s2pp/P8/4S4/1Kn6/9/9/9 b SNp 1|8f7f": {
+    "answer": {
+      "move": "8f7f",
+      "score": -1818
+    },
+    "other": {
+      "move": "N*8e",
+      "score": -2445
+    },
+    "nodes": 3000000
+  },
+  "ps1+r4k/7gs/7pp/9/4G4/9/3Ks4/S3B4/9 b GP 1|6g5g": {
+    "answer": {
+      "move": "6g5g",
+      "score": 563
+    },
+    "other": {
+      "move": "P*6d",
+      "score": -3734
+    },
+    "nodes": 3000000
+  },
+  "Rl6k/pr2s2gs/7pp/3B5/9/9/nK7/1L7/9 b GS 1|6d8b,6d8b+": {
+    "answer": {
+      "move": "6d8b",
+      "score": 5275
+    },
+    "other": {
+      "move": "S*8f",
+      "score": 1622
+    },
+    "nodes": 3000000
+  },
+  "s+r2g3k/7gs/G6pp/9/L8/nK7/3BP4/9/9 b GSP 1|8f9f": {
+    "answer": {
+      "move": "8f9f",
+      "score": 695
+    },
+    "other": {
+      "move": "S*8e",
+      "score": 310
+    },
+    "nodes": 3000000
+  },
+  "s1g4k1/1g1l2gs1/6pp1/9/9/9/1LnK3R1/2P6/9 b SP 1|6g7g": {
+    "answer": {
+      "move": "6g7g",
+      "score": 1805
+    },
+    "other": {
+      "move": "6g5g",
+      "score": 1015
+    },
+    "nodes": 3000000
+  },
+  "s1l1s1k2/5gs2/1N1R1pp2/9/9/2KB5/2N1n4/9/9 b Bs 1|8c7a+": {
+    "answer": {
+      "move": "8c7a+",
+      "score": 3653
+    },
+    "other": {
+      "move": "7f6g",
+      "score": 2336
+    },
+    "nodes": 3000000
+  },
+  "s1p1rp2k/7gs/7pp/6R2/7P1/4K4/3g5/9/9 b SN 1|5f6g": {
+    "answer": {
+      "move": "5f6g",
+      "score": 1638
+    },
+    "other": {
+      "move": "N*5d",
+      "score": -76
+    },
+    "nodes": 3000000
+  },
+  "s1p4k1/3r2gs1/6pp1/2N6/9/G3N4/s2K5/6P2/9 b SN 1|7d6b+": {
+    "answer": {
+      "move": "7d6b+",
+      "score": 4751
+    },
+    "other": {
+      "move": "6g7f",
+      "score": -578
+    },
+    "nodes": 3000000
+  },
+  "s3n3k/7gs/3p3pp/9/3+r5/4B4/6N2/3K5/2+p4P1 b GSP 1|5f6e": {
+    "answer": {
+      "move": "5f6e",
+      "score": 99985
+    },
+    "other": {
+      "move": "S*6g",
+      "score": -1017
+    },
+    "nodes": 3000000
+  },
+  "s4lk2/1l3gs2/5pp2/N3R4/n2L5/1K7/5G3/9/9 b GSP 1|8f9e": {
+    "answer": {
+      "move": "8f9e",
+      "score": 99985
+    },
+    "other": {
+      "move": "9d8b+",
+      "score": 99985
+    },
+    "nodes": 3000000
+  },
+  "s5k2/3g1gs2/5pp2/9/3N5/9/3n3LN/+r3K4/1S7 b SNp 1|8i9h": {
+    "answer": {
+      "move": "8i9h",
+      "score": 4903
+    },
+    "other": {
+      "move": "5h6g",
+      "score": -1730
+    },
+    "nodes": 3000000
+  },
+  "s7k/7gs/3p3pp/9/2N6/2S6/9/GK3r3/1s7 b GP 1|8h8i": {
+    "answer": {
+      "move": "8h8i",
+      "score": 128
+    },
+    "other": {
+      "move": "8h7g",
+      "score": -3067
+    },
+    "nodes": 3000000
+  }
+}

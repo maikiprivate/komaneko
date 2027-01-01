@@ -4,7 +4,7 @@
  * Note: モックデータは削除済み。APIから取得したデータを使用する。
  */
 
-import type { LessonStepType, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+import type { LessonStepType, MoveHint, QuizStepContent, SlideStepContent } from '@komaneko/shared'
 
 import type { PieceType, Position } from '@/lib/shogi/types'
 
@@ -80,6 +80,11 @@ export interface SequenceProblem {
   correctSequences: SequenceStep[][]
   /** 共通の解説文（正解後に表示、空文字の場合は表示しない）。正解ごとの解説があればそちらを出す */
   explanation: string
+  /**
+   * ヒント（応用・実戦の指す問題）。あれば、ヒントのボタンで答えの駒を光らせる代わりに、
+   * この文を駒猫が言い、squares のマスを光らせる
+   */
+  hint?: MoveHint
 }
 
 /** レッスン */

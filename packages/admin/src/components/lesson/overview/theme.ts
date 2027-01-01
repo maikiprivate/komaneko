@@ -29,6 +29,13 @@ export const koma = {
   red: '#E5534B',
 } as const
 
+/** 新しいものの印（くらべる相手にないレッスン・ステップ）。アプリの色とかぶらない青 */
+export const newMark = {
+  main: '#2F6FDE',
+  soft: '#EEF4FF',
+  ink: '#1D4FA8',
+} as const
+
 /** 盤（アプリの shogi の色） */
 export const boardColors = {
   board: '#F0CD92',

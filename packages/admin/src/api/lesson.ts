@@ -9,6 +9,7 @@ import type {
   LessonKind,
   LessonStepContent,
   LessonStepType,
+  MoveStepContent,
   MoveTreeData,
 } from '@komaneko/shared'
 
@@ -33,7 +34,7 @@ export interface ApiProblem {
   /** ステップの種類（move: 指す問題 / slide: 説明 / quiz: 選択クイズ） */
   type: LessonStepType
   /** slide・quiz の中身。move は null */
-  content: LessonStepContent | null
+  content: LessonStepContent | MoveStepContent | null
   lessonId: string
   createdAt: string
   updatedAt: string
@@ -42,6 +43,8 @@ export interface ApiProblem {
 /** レッスン（API形式） */
 export interface ApiLesson {
   id: string
+  /** 変わらない目印（取り込みで照らし合わせる。古い API では無い） */
+  key?: string
   order: number
   title: string
   /** レッスンの種類（normal / review = おさらい。ハートを使わない） */
@@ -57,6 +60,7 @@ export interface ApiLesson {
 /** セクション（API形式） */
 export interface ApiSection {
   id: string
+  key?: string
   order: number
   title: string
   courseId: string
@@ -68,6 +72,7 @@ export interface ApiSection {
 /** コース（API形式） */
 export interface ApiCourse {
   id: string
+  key?: string
   order: number
   title: string
   description: string
@@ -124,7 +129,7 @@ export interface CreateProblemInput {
   instruction?: string
   explanation?: string
   type?: LessonStepType
-  content?: LessonStepContent | null
+  content?: LessonStepContent | MoveStepContent | null
   lessonId: string
 }
 
@@ -135,7 +140,7 @@ export interface UpdateProblemInput {
   instruction?: string
   explanation?: string
   type?: LessonStepType
-  content?: LessonStepContent | null
+  content?: LessonStepContent | MoveStepContent | null
 }
 
 // =============================================================================

@@ -21,7 +21,7 @@
 import { applyMove } from '../../../src/lib/shogi/moveGenerator'
 import { isCheck, isCheckmate } from '../../../src/lib/shogi/rules'
 import type { BoardState, PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, buildState, inBoard, legalMoves, samePos } from '../board'
+import { type Placement, buildState, inBoard, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, Pattern, PatternContext } from '../generator'
 import type { Rng } from '../rng'
 import { PIECE_VALUES } from '../tactics'
@@ -374,10 +374,40 @@ export const mateNaru = rulePattern<{ piece: 'hi' | 'kaku' }>({
   meta: (): MateMeta => ({ kind: 'mate' }),
   instruction: (_ctx, p) =>
     `1手で相手の玉を詰ませるにゃ！${label(p.piece)}を相手の陣地に入れるとき、成るか成らないか、よく考えるにゃ。`,
-  explanation: (_ctx, p) =>
-    p.piece === 'hi'
-      ? '飛車が成ると「龍」になって、斜め1マスにも利くようになるにゃ。成らずのままだと斜めの逃げ道が空いて、詰まないにゃ。成るかどうかで勝ち負けが決まることもあるにゃ！'
-      : '角が成ると「馬」になって、たて横1マスにも利くようになるにゃ。成らずのままだと、たて横の逃げ道が空いて詰まないにゃ。成るかどうかで勝ち負けが決まることもあるにゃ！',
+  explanation: (ctx, p, correct) => {
+    const head =
+      p.piece === 'hi'
+        ? '飛車が成ると「龍」になって、斜め1マスにも利くようになるにゃ。'
+        : '角が成ると「馬」になって、たて横1マスにも利くようになるにゃ。'
+    // 成らずのときに何が起きるかを、盤のとおりに言う（王手にならない／玉がどこへ逃げる）
+    const m = correct[0]
+    const plain =
+      m && m.move.type === 'move'
+        ? ctx.legal.find(
+            (x) =>
+              x.move.type === 'move' &&
+              m.move.type === 'move' &&
+              !isPromotion(x) &&
+              samePos(x.move.from, m.move.from) &&
+              samePos(x.move.to, m.move.to),
+          )
+        : undefined
+    let tail = '成らずのままだと、詰まないにゃ。'
+    if (plain) {
+      const after = applyMove(ctx.state, plain.move)
+      if (!isCheck(after.board, G)) {
+        tail = '成らずのままだと、玉に届かなくて王手にもならないにゃ。'
+      } else {
+        const runs = legalMoves(after, G).filter(
+          (r) => r.move.type === 'move' && samePos(r.move.from, ctx.subject),
+        )
+        const to = [...new Set(runs.map((r) => squareName(r.move.to)))]
+        if (to.length > 0)
+          tail = `成らずのままだと、玉が${to.join('・')}へ逃げられて、詰まないにゃ。`
+      }
+    }
+    return `${head}${tail}成るかどうかで勝ち負けが決まることもあるにゃ！`
+  },
 })
 
 // =============================================================================
@@ -427,6 +457,55 @@ const SKEWER_FRONTS: PieceType[] = ['kaku']
 const SKEWER_TRAP_FRONTS: PieceType[] = ['hi', 'kin', 'gin']
 /** 串刺しのうしろの駒 */
 const SKEWER_BACKS: PieceType[] = ['hi', 'kaku', 'kin', 'gin']
+
+/**
+ * 串刺しで、打つマスのちがいを盤から言う（「離して打てば取られない」とは言わない。飛車は遠くからでも取れる）
+ * - 間違いのマス: 前の駒にタダで取られる
+ * - 正解のマス: 前の駒が届かない、または取られても取り返せる（ひも）
+ */
+function skewerSquareText(ctx: PatternContext, front: Position, firsts: LegalMove[]): string {
+  const f = ctx.state.board[front.row][front.col]
+  if (!f) return ''
+  const fl = label(f.type)
+  const wrong = ctx.legal.filter(
+    (m) =>
+      isDrop(m, 'kyo') &&
+      m.move.to.col === front.col &&
+      m.move.to.row > front.row &&
+      !firsts.some((x) => x.sfen === m.sfen) &&
+      (() => {
+        for (let r = front.row + 1; r < m.move.to.row; r++)
+          if (ctx.state.board[r][front.col]) return false
+        return true
+      })(),
+  )
+  const parts: string[] = []
+  if (wrong.length > 0)
+    parts.push(
+      `${wrong.map((m) => squareName(m.move.to)).join('・')}に打つと、${fl}にタダで取られてしまうにゃ。`,
+    )
+  for (const m of firsts) {
+    const after = applyMove(ctx.state, m.move)
+    const takers = legalMoves({ ...after, turn: G }, G).filter((r) => samePos(r.move.to, m.move.to))
+    if (takers.length === 0) {
+      parts.push(`${squareName(m.move.to)}なら、${fl}の利きがないから取られないにゃ。`)
+      continue
+    }
+    const t = takers[0]
+    const after2 = applyMove({ ...after, turn: G }, t.move)
+    const back = legalMoves({ ...after2, turn: S }, S).find((r) => samePos(r.move.to, m.move.to))
+    const bt =
+      back && back.move.type === 'move'
+        ? after2.board[back.move.from.row][back.move.from.col]?.type
+        : undefined
+    parts.push(
+      bt
+        ? `${squareName(m.move.to)}なら、${fl}に取られても${label(bt)}で取り返せる（ひもが付いている）から、相手は取れないにゃ。`
+        : `${squareName(m.move.to)}に打つにゃ。`,
+    )
+  }
+  return parts.join('')
+}
 
 /**
  * 串刺し（田楽刺し）: 持ち駒の香を打って、たてに並んだ2枚をねらう。前の駒がどいたら後ろを取る。
@@ -486,10 +565,10 @@ export function skewer(trap: boolean): Pattern {
       return null
     },
     instruction: (_ctx, p) =>
-      `持ち駒の香を打って、たてに並んだ${pairText(p.tf, p.tb)}を串刺しにするにゃ！${trap ? 'どこに打てば取られないかな？' : ''}`,
+      `持ち駒の香を打って、たてに並んだ${pairText(p.tf, p.tb)}を串刺しにするにゃ！${trap ? '取られても損をしない所（取られない所）に打つにゃ。' : ''}`,
     second: (_ctx, p, info) => restSentence(info, [p.front, p.back], 'うしろの'),
-    explanation: (_ctx, p) =>
-      `香はまっすぐ前に遠くまで利くから、たてに並んだ2枚を一度にねらえるにゃ。前の${label(p.tf)}がどくと、うしろの${label(p.tb)}が取れるにゃ。これを「串刺し」（田楽刺し）というにゃ！${trap ? `すぐ前に打つと${label(p.tf)}に取られてしまうから、1マス以上離して打つのがコツにゃ。` : '香は離れた所から打っても利いているにゃ。'}`,
+    explanation: (ctx, p, solved) =>
+      `香はまっすぐ前に遠くまで利くから、たてに並んだ2枚を一度にねらえるにゃ。前の${label(p.tf)}がどくと、うしろの${label(p.tb)}が取れるにゃ。これを「串刺し」（田楽刺し）というにゃ！${trap ? skewerSquareText(ctx, p.front, solved.firsts) : '香は離れた所から打っても利いているにゃ。'}`,
   })
 }
 

@@ -12,6 +12,8 @@ import type { Perspective, Position } from './types'
 export interface MoveHighlight {
   from?: Position
   to: Position
+  /** ヒントで見る場所として光らせるマス（ヒントのときだけ） */
+  area?: Position[]
 }
 
 export interface BoardHighlights {
@@ -59,6 +61,8 @@ export function getCellHighlight(
     possible: possibleMoves.some((p) => samePosition(p, orig)),
     lastFrom: samePosition(lastMove?.from, orig),
     lastTo: samePosition(lastMove?.to, orig),
-    hint: samePosition(hintHighlight?.from, orig),
+    hint:
+      samePosition(hintHighlight?.from, orig) ||
+      (hintHighlight?.area ?? []).some((p) => samePosition(p, orig)),
   }
 }

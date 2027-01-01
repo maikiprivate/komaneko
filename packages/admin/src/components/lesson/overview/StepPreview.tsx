@@ -16,6 +16,7 @@ import {
   type SlidePointIcon,
   type SlidePoints,
   type SlideStepContent,
+  moveStepHint,
   normalizeLessonStepType,
   resolveSlideLayout,
 } from '@komaneko/shared'
@@ -33,7 +34,7 @@ import {
 } from '../../../lib/lesson/overview'
 import { lessonPlayPath } from '../../../lib/lesson/player'
 import { PreviewBoard } from './PreviewBoard'
-import { koma, stepAccents } from './theme'
+import { koma, newMark, stepAccents } from './theme'
 
 const CAT_IMAGE = '/character/sitting.png'
 
@@ -389,7 +390,9 @@ function MoveChip({ move }: { move: KifuMove }) {
 
 function MovePreview({ problem }: { problem: ApiProblem }) {
   const sequences = formatMoveTree(problem.sfen, problem.playerTurn, problem.moveTree)
-  const hint = describeHint(problem.sfen, problem.moveTree)
+  // 問題にヒント（応用・実戦）があれば、アプリはそれを出す（答えの駒は光らせない）
+  const moveHint = moveStepHint(problem.content)
+  const hint = moveHint ? null : describeHint(problem.sfen, problem.moveTree)
   const answerExplanations = listAnswerExplanations(sequences)
   const singleMoves = sequences.length > 1 && sequences.every((seq) => seq.length === 1)
   return (
@@ -466,6 +469,19 @@ function MovePreview({ problem }: { problem: ApiProblem }) {
           {hint}が光る
         </p>
       )}
+      {moveHint && (
+        <p className="text-[12px]" style={{ color: koma.inkSub }}>
+          <span className="font-bold mr-1.5" style={{ color: koma.inkMute }}>
+            ヒント
+          </span>
+          「{moveHint.text}」
+          {moveHint.squares && moveHint.squares.length > 0 && (
+            <span style={{ color: koma.inkMute }}>
+              （{formatSquares(moveHint.squares)} が光る）
+            </span>
+          )}
+        </p>
+      )}
       <Explanation>{problem.explanation}</Explanation>
       {answerExplanations.length > 0 && (
         <div className="space-y-1" data-testid="answer-explanations">
@@ -498,16 +514,35 @@ interface StepPreviewProps {
   problem: ApiProblem
   index: number
   lessonId: string
+  /** くらべる相手にないステップ（NEW の印を出す） */
+  isNew?: boolean
 }
 
-export function StepPreview({ problem, index, lessonId }: StepPreviewProps) {
+/** 新しいものの印（駒塾の中身で、くらべる相手にないレッスン・ステップに付ける） */
+export function NewBadge({ label = 'NEW' }: { label?: string }) {
+  return (
+    <span
+      className="inline-flex items-center rounded-full px-2 py-[1px] text-[10.5px] font-extrabold tracking-wide"
+      style={{ background: newMark.main, color: koma.white, printColorAdjust: 'exact' }}
+    >
+      {label}
+    </span>
+  )
+}
+
+export function StepPreview({ problem, index, lessonId, isNew = false }: StepPreviewProps) {
   const type = normalizeLessonStepType(problem.type)
   const accent = stepAccents[type]
   const content = (problem.content ?? {}) as Partial<SlideStepContent & QuizStepContent>
   return (
     <article
       className="group/step relative rounded-[18px] p-4 break-inside-avoid border"
-      style={{ background: koma.cream, borderColor: koma.line }}
+      style={{
+        background: isNew ? newMark.soft : koma.cream,
+        borderColor: isNew ? newMark.main : koma.line,
+        borderWidth: isNew ? 2 : 1,
+      }}
+      data-new={isNew || undefined}
     >
       <header className="flex items-center gap-2 mb-3">
         <span
@@ -519,6 +554,7 @@ export function StepPreview({ problem, index, lessonId }: StepPreviewProps) {
         <span className="text-[11.5px] font-bold" style={{ color: accent.ink }}>
           {accent.label}
         </span>
+        {isNew && <NewBadge />}
         <span className="ml-auto flex items-center gap-3 opacity-0 group-hover/step:opacity-100 focus-within:opacity-100 transition-opacity print:hidden">
           <Link
             to={lessonPlayPath(lessonId, index + 1)}

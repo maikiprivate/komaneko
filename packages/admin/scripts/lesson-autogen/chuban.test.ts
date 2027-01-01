@@ -88,9 +88,6 @@ const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
 /** 正解の手（1手目） */
 const answersOf = (p: GeneratedProblem) => p.moveTree.map((path) => parseMove(stepMove(path[0])))
 
-const dist = (a: Position, b: Position) =>
-  Math.max(Math.abs(a.row - b.row), Math.abs(a.col - b.col))
-
 // =============================================================================
 // テスト
 // =============================================================================
@@ -430,7 +427,7 @@ describe('コース「中盤の戦い方」（入門 第5章）の自動生成',
     expect(n).toBeGreaterThanOrEqual(6 * 25)
   })
 
-  it('遊び駒: 遊び駒は1枚だけで、戦いの場所は1枚と1枚。正解は遊び駒が戦いに近づく手だけ（seed 42, 1〜5）', () => {
+  it('遊び駒: 遊び駒は1枚だけで、戦いの場所は1枚と1枚。正解は遊び駒が戦いに近づく手だけ（縦・横の差のどちらかが縮み、どちらも広がらない。seed 42, 1〜5）', () => {
     for (const seed of [42, 1, 2, 3, 4, 5]) {
       for (const p of generated(seed).lessons.flatMap((l) => l.problems)) {
         if (p.patternId !== 'chuban-asobi') continue
@@ -443,7 +440,11 @@ describe('コース「中盤の戦い方」（入門 第5章）の自動生成',
         expect(state.board[meta.battle.row][meta.battle.col]?.owner, label).toBe('gote')
         for (const m of answersOf(p)) {
           expect(m.from && key(m.from), label).toBe(key(meta.idle))
-          expect(dist(m.to, meta.battle), label).toBeLessThan(dist(meta.idle, meta.battle))
+          // 近づく: 縦の差も横の差も広がらず、どちらかが縮まる
+          const dr = (q: { row: number }) => Math.abs(q.row - meta.battle.row)
+          const dc = (q: { col: number }) => Math.abs(q.col - meta.battle.col)
+          expect(dr(m.to) <= dr(meta.idle) && dc(m.to) <= dc(meta.idle), label).toBe(true)
+          expect(dr(m.to) + dc(m.to), label).toBeLessThan(dr(meta.idle) + dc(meta.idle))
         }
         expect(toAppProblem(p).correctSequences.length, label).toBe(p.moveTree.length)
       }
