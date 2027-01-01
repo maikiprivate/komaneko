@@ -3,7 +3,7 @@
 ブランチ: `feature/per-answer-explanation`（origin/main から切った）。**main には入れていない。本番には触れていない。**
 
 - オーナーの方針どおり、ふだんは今までどおり1つの共通の解説で動く。正解ごとの解説は「書いたときだけ、その正解を指した人に出る」上書き。
-- 途中で `origin/feature/kojuku-fixes` を merge した（rebase ではない。コーディネーターの指示。audit:text の `textCheck.ts` がまだ main になかったため）。報告の時点で origin/main は fd6bf02 のままで、kojuku-fixes はまだ入っていない。あとで origin/main を merge すれば同じものになるはず。
+- 途中で `origin/feature/kojuku-fixes` を merge した（rebase ではない。コーディネーターの指示。audit:text の `textCheck.ts` がまだ main になかったため）。報告の前に origin/main（a11f353、eas.json の2コミット）も merge した。kojuku-fixes はまだ main に入っていない。あとで origin/main を merge すれば同じものになるはず。
 - 章の中身（lesson-autogen の出力）は変えていない。
 
 設計: `docs/designs/lesson-per-answer-explanation.md`
