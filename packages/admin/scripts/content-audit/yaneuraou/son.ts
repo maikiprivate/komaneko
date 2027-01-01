@@ -22,6 +22,11 @@ const DIR = import.meta.dirname
 export const SON_PATH = join(DIR, 'son.json')
 /** 正解と、正解でない手のいちばんよい手の差 */
 export const SON_MARGIN = 150
+/**
+ * 問題を作るときに求める差（点検の SON_MARGIN より広く取る。1局面 300万局面の読みでは、
+ * 同じ局面でも読むたびに百点ほどゆれるので、点検で150点を切らないように）
+ */
+export const SON_SAFE = 250
 /** 正解のあとの点数がこれより悪いなら、負け */
 export const SON_LOST = -1500
 /** 正解が2つ（成・不成）のとき、その差がこれより小さければ、両方を正解に残す */
@@ -123,7 +128,7 @@ export function sonJudge(r: SonRead): { keep: string[]; issue: string | null } {
     }
   // 正解から外した成・不成の手も、正解でない手として差を見る
   const rival = Math.max(r.other?.score ?? Number.NEGATIVE_INFINITY, ...dropped.map((x) => x.score))
-  if (rival > worst - SON_MARGIN)
+  if (rival > worst - SON_SAFE)
     return {
       keep,
       issue: `やねうら王: 正解でない手（${rival}）が、正解（${worst}）と同じくらいかよい`,

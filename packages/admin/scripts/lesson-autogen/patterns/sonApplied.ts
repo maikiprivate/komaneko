@@ -37,6 +37,7 @@ import {
   readSon,
   sonJudge,
 } from '../../content-audit/yaneuraou/son'
+import { isMate } from '../../content-audit/yaneuraou/usi'
 import { unwrap } from '../appLogic'
 import { type Placement, inBoard, samePos, squareName } from '../board'
 import type { LegalMove, Level, Pattern, PatternContext, Sampled, Step } from '../generator'
@@ -699,6 +700,29 @@ function solve(spec: SonSpec, ctx: PatternContext): Solved | string {
 }
 
 /**
+ * 相手の応手と同じマスへ、同じ種類の別の駒も行ける（両取りされた2枚の金のどちらでも同じ所へ逃げられる）。
+ * どちらの駒で指すのが自然かは読むたびに入れかわるので、使わない
+ */
+function twinReply(sfen: string, s: Solved): boolean {
+  if (!s.r1 || s.r1.includes('*')) return false
+  const pos = posOf(sfen)
+  pos.doMove(encodeUsi(s.m1[0]))
+  const r = encodeUsi(s.r1)
+  const piece = pos.board[position.moveFrom(r)]
+  return searchMoves(pos).some(
+    (m) =>
+      !position.isDrop(m) &&
+      position.moveTo(m) === position.moveTo(r) &&
+      position.moveFrom(m) !== position.moveFrom(r) &&
+      pos.board[position.moveFrom(m)] === piece,
+  )
+}
+
+/** 読んだ手のどれかに詰み（詰まし・詰まされ）がある（駒の損得の問題にしない） */
+const hasMate = (r: SonRead) =>
+  [...r.listed, ...(r.other ? [r.other] : [])].some((x) => isMate(x.score))
+
+/**
  * 大きく勝っている局面（SON_WON より上）は、読むたびに点数が大きくゆれるので、
  * 正解とほかの手の差を、ふつうの2倍（やねうら王の基準 150点の2倍）あることにする
  */
@@ -719,8 +743,10 @@ function wideIssue(r: SonRead, keep: string[]): boolean {
  * 読んでいない局面で、やねうら王もないときは確かめない（いつもの点検で見る）
  */
 function engineCheck(sfen: string, s: Solved): { m1: string[]; m3?: string[] } | string {
+  if (twinReply(sfen, s)) return '相手の応手と同じマスへ、同じ種類の別の駒も行ける'
   const r = readSon(sfen, [], s.m1)
   if (!r) return { m1: s.m1 }
+  if (hasMate(r)) return 'やねうら王で読むと、詰みがある'
   const j = sonJudge(r)
   if (j.issue) return 'やねうら王で読むと、正解がはっきり1つに決まらない'
   if (wideIssue(r, j.keep))
@@ -729,6 +755,7 @@ function engineCheck(sfen: string, s: Solved): { m1: string[]; m3?: string[] } |
     if (j.keep.length !== 1) return 'やねうら王で読むと、1手目が1つに決まらない'
     const rr = readSon(sfen, [j.keep[0]], [s.r1])
     if (!rr) return 'やねうら王で相手の応手を読めない'
+    if (hasMate(rr)) return 'やねうら王で読むと、応手のあとに詰みがある'
     // 相手の応手が、やねうら王で相手のいちばんよい手（相手から見た点）。
     // 両取りで2枚の金のどちらが逃げるかのような、ほとんど同じ手が並ぶときは、読み方で入れかわりやすいので落とす
     const rs = rr.listed[0]?.score ?? Number.NEGATIVE_INFINITY
@@ -736,6 +763,7 @@ function engineCheck(sfen: string, s: Solved): { m1: string[]; m3?: string[] } |
       return 'やねうら王で読むと、相手の応手が自然でない'
     const r3 = readSon(sfen, [j.keep[0], s.r1], s.m3)
     if (!r3) return 'やねうら王で3手目を読めない'
+    if (hasMate(r3)) return 'やねうら王で読むと、3手目に詰みがある'
     const j3 = sonJudge(r3)
     if (j3.issue || j3.keep.length === 0) return 'やねうら王で読むと、3手目が1つに決まらない'
     if (wideIssue(r3, j3.keep))
@@ -833,8 +861,10 @@ function explain(spec: SonSpec, ctx: PatternContext, s: Solved): string {
     else if (back) parts.push(`${after.join(' ')}と取り合っても、${tally(cl.gained, cl.lost)}`)
     else parts.push(`相手が${after.join(' ')}と進んでも、${tally(cl.gained, cl.lost)}`)
   } else if (s.r1 && s.m3) {
-    const [k1, k2, k3, ...rest] = cl.kifu
+    const [k1, k2, k3raw, ...rest] = cl.kifu
     void k1
+    // 3手目が成・不成の2つのときは、成・不成を言わない名前（どちらの正解にも合う）
+    const k3 = (s.m3?.length ?? 0) > 1 ? k3raw.replace(/(不成|成)$/, '') : k3raw
     const r1cap = isCaptureAfter(sfen, [s.m1[0]], s.r1)
     parts.push(
       `${r1cap ? `${k2}と取られても` : `相手が${k2}と指しても`}、${k3}と取れるにゃ。${(s.m3?.length ?? 0) > 1 ? '3手目は成っても成らなくてもよいにゃ。' : ''}${rest.length > 0 ? `そのあと${rest.join(' ')}まで取り合っても、` : ''}${tally(cl.gained, cl.lost)}`,
