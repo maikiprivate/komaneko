@@ -81,4 +81,27 @@ describe('正解が2つ以上ある問題の点検', () => {
       ),
     ).toEqual([])
   })
+
+  it('1手目の成・不成で3手目の手の名前が変わる問題: 解説が片方の名前だけなら指摘する（▲３一飛成 と ▲同龍）', () => {
+    const sfen = '8k/7sg/9/5R1P1/9/9/9/9/9 b 2G 1'
+    const moveTree = [
+      ['4d4a', '2b3a', '4a3a+'],
+      ['4d4a+', '2b3a', '4a3a'],
+    ]
+    expect(
+      rules(
+        item({ sfen, moveTree, explanation: '△３一銀と間に駒を入れても、▲３一飛成で詰みにゃ。' }),
+      ),
+    ).toEqual(['正解と解説'])
+    expect(
+      rules(
+        item({
+          sfen,
+          moveTree,
+          explanation:
+            '△３一銀と間に駒を入れても、▲３一飛成で詰みにゃ。1手目を▲４一飛成と指したときは、▲３一龍で詰みにゃ。',
+        }),
+      ),
+    ).toEqual([])
+  })
 })

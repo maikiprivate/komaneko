@@ -138,19 +138,33 @@ export function choicePoints(
     .map((e) => ({ ...e, moves: [...e.moves] }))
 }
 
-/** 手の「名前」: ▲７八玉 の「７八玉」、▲２三銀成 の「２三銀」。解説に出てくるかを見る形 */
-function moveNames(label: string): RegExp[] {
+/** 手の「名前」: ▲７八玉 の「７八玉」、▲２三銀成 の「２三銀」。解説に出てくるかを見る形。
+ *  棋譜が「▲同龍」のときも、マスは USI の行き先から決める */
+function moveNames(label: string, usi: string): RegExp[] {
   const m = label.match(
-    /^[▲△](?:同)?\s*([１-９][一二三四五六七八九])?(成銀|成桂|成香|と|馬|龍|飛|角|金|銀|桂|香|歩|玉)/,
+    /^[▲△](?:同)?\s*(?:[１-９][一二三四五六七八九])?(成銀|成桂|成香|と|馬|龍|飛|角|金|銀|桂|香|歩|玉)/,
   )
-  if (!m || !m[1]) return []
-  const [, sq, pc] = m
+  const to = usi.match(/([1-9])([a-i])\+?$/)
+  if (!m || !to) return []
+  const sq = `${'１２３４５６７８９'[Number(to[1]) - 1]}${'一二三四五六七八九'['abcdefghi'.indexOf(to[2])]}`
+  const pc = m[1]
   const name = pc === '飛' ? '飛車?' : pc
   return [
     new RegExp(`${sq}${name}(?![一二三四五六七八九])`),
     new RegExp(`${name}(?:が|を|は|で)?${sq}(?:へ|に|まで)`),
     new RegExp(`${name}で${sq}の`),
   ]
+}
+
+/** 棋譜の「▲同龍」「▲３一飛成」を、マスつきの形（３一龍・３一飛成）にする。打は外す */
+function kifuCore(label: string, usi: string): string {
+  const m = label.match(
+    /^[▲△](?:同)?\s*(?:[１-９][一二三四五六七八九])?(成銀|成桂|成香|と|馬|龍|飛|角|金|銀|桂|香|歩|玉)(不成|成)?/,
+  )
+  const to = usi.match(/([1-9])([a-i])\+?$/)
+  if (!m || !to) return ''
+  const sq = `${'１２３４５６７８９'[Number(to[1]) - 1]}${'一二三四五六七八九'['abcdefghi'.indexOf(to[2])]}`
+  return `${sq}${m[1]}${m[2] ?? ''}`
 }
 
 /** 7. 正解が2つ以上ある問題の、指示文・解説の食い違い */
@@ -220,7 +234,7 @@ export function multiAnswerFindings(item: AuditItem): TextFinding[] {
   const seqs = p.moveTree.map((s) => s.map(stepMove))
   for (const c of points) {
     const labels = c.moves.map((u) => kifuLine(p.sfen, [...c.prefix, u]).at(-1) ?? u)
-    const said = labels.map((l) => moveNames(l).some((re) => re.test(expl)))
+    const said = labels.map((l, i) => moveNames(l, c.moves[i]).some((re) => re.test(expl)))
     // 全部の正解を書いていれば、よい
     if (said.every(Boolean)) continue
     const partial = c.moves.filter((u, i) => {
@@ -235,6 +249,29 @@ export function multiAnswerFindings(item: AuditItem): TextFinding[] {
         text: `正解は ${labels.join('・')} なのに、解説は ${partial.map((u) => labels[c.moves.indexOf(u)]).join('・')} だけを言う`,
       })
   }
+  // b2. 解説が棋譜の形（▲３一飛成・３一龍）で言う手は、どの正解の手順にもある（1手目の成・不成で、あとの手の名前が
+  //     変わる問題: ▲４一飛 → ▲３一飛成 と ▲４一飛成 → ▲３一龍）
+  const cores = seqs.map((ms) => {
+    const labels = kifuLine(p.sfen, ms)
+    return new Set(
+      ms.flatMap((u, j) => (j % 2 === 0 ? [kifuCore(labels[j] ?? '', u)] : [])).filter(Boolean),
+    )
+  })
+  // 「１二飛」と成・不成を言わない名前は、▲１二飛成 にも合う
+  const hasCore = (x: Set<string>, core: string) =>
+    x.has(core) || x.has(`${core}成`) || x.has(`${core}不成`)
+  // 一部の手順にしかない手のうち、解説が言う手。どの手順にも、そのどれかがあればよい（全部の正解を書いた解説）
+  const said = [...new Set(cores.flatMap((x) => [...x]))].filter(
+    (core) =>
+      !cores.every((x) => hasCore(x, core)) &&
+      new RegExp(`${core}(?![成一二三四五六七八九])`).test(expl),
+  )
+  const missing = cores.findIndex((x) => said.length > 0 && !said.some((core) => hasCore(x, core)))
+  if (missing >= 0 && !out.some((f) => f.rule === '正解と解説'))
+    out.push({
+      rule: '正解と解説',
+      text: `解説の「${said.join('・')}」が、正解の手順「${kifuLine(p.sfen, seqs[missing]).join(' ')}」にない`,
+    })
   return out
 }
 

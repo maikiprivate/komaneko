@@ -977,13 +977,39 @@ function mate3Pattern(o: Mate3Spec): Pattern {
     },
     instruction: o.instruction,
     explanation: (ctx) => {
-      const line = linesOf(ctx)[0]
-      const s1 = playOn(ctx.state, line.first)
-      const s2 = playOn(s1, line.pick.reply, 'gote')
-      const m3 = line.pick.mates[0]
+      const lines = linesOf(ctx)
+      const line = lines[0]
+      // 3手目の詰みが2つ以上なら全部書く（アプリは解説を1つしか持てず、どの詰みを指しても同じ解説が出る）。
+      // 成・成らずのちがいだけの手は1つにまとめる
+      const lastOf = (l: (typeof lines)[number]) => {
+        const s1 = playOn(ctx.state, l.first)
+        const s2 = playOn(s1, l.pick.reply, 'gote')
+        const bases = new Set<string>()
+        const reply = kifuOf(s1, l.pick.reply.sfen, G)
+        const last = l.pick.mates
+          .filter((m) => {
+            const b = m.sfen.replace(/\+$/, '')
+            if (bases.has(b)) return false
+            bases.add(b)
+            return true
+          })
+          .map((m) => kifuOf(s2, m.sfen, S))
+          .join('か')
+        return { reply, last }
+      }
       const first = moveText(ctx, line.first)
-      const reply = kifuOf(s1, line.pick.reply.sfen, G)
-      const last = kifuOf(s2, m3.sfen, S)
+      const { reply, last } = lastOf(line)
+      // 1手目の成・不成で、3手目の手の名前が変わるとき（▲４一飛 → ▲３一飛成、▲４一飛成 → ▲３一龍）
+      const variants = lines
+        .slice(1)
+        .filter((l) => l.first.sfen !== line.first.sfen)
+        .map((l) => ({ l, ...lastOf(l) }))
+        .filter((v) => v.last !== last)
+        .map(
+          (v) =>
+            `1手目を${kifuOf(ctx.state, v.l.first.sfen, S)}と指したときは、${v.reply === reply ? '' : `${v.reply}に`}${v.last}で詰みにゃ。`,
+        )
+        .join('')
       const shape = shapeOf(ctx, line)
       const opening =
         shape === 'sute'
@@ -1000,7 +1026,7 @@ function mate3Pattern(o: Mate3Spec): Pattern {
       const why = natural
         ? `いきなり${moveText(ctx, natural)}手で王手しても、${refuteCheck(ctx, natural)}にゃ。`
         : ''
-      return `${opening}${why}`
+      return `${opening}${variants}${why}`
     },
     hint: (ctx) =>
       mateHint(
