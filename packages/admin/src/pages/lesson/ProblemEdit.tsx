@@ -52,6 +52,7 @@ import {
   switchBranchAtPath,
   truncatePathToIndex,
 } from '../../lib/lesson/moveTreeUtils'
+import { lessonPlayPath, previewStepNumber } from '../../lib/lesson/player'
 import type { BranchPath, EditorMode, MoveTree } from '../../lib/lesson/types'
 import {
   canPromote,
@@ -253,6 +254,7 @@ export function ProblemEdit() {
 
   // 現在選択中の問題
   const selectedProblem = problems[selectedIndex]
+  const previewStep = previewStepNumber(problems, selectedIndex)
   const selectedLecture =
     selectedProblem && isLectureType(selectedProblem.type) ? selectedProblem.lecture : undefined
 
@@ -1090,6 +1092,9 @@ export function ProblemEdit() {
         breadcrumb={`${lessonData.courseTitle} / ${lessonData.sectionTitle}`}
         onSave={handleSave}
         saveStatus={saveStatus}
+        previewPath={
+          lessonId && previewStep !== null ? lessonPlayPath(lessonId, previewStep) : null
+        }
       />
 
       {/* メインコンテンツ（3パネル） */}

@@ -8,6 +8,7 @@ import {
   listCourseLessons,
   parseStepParam,
   playIndexForStep,
+  previewStepNumber,
 } from './player'
 
 function problem(id: string, over: Partial<ApiProblem>): ApiProblem {
@@ -149,5 +150,30 @@ describe('コースの中のレッスン', () => {
   it('解く画面の URL', () => {
     expect(lessonPlayPath('l1')).toBe('/lessons/play/l1')
     expect(lessonPlayPath('l1', 3)).toBe('/lessons/play/l1?step=3')
+  })
+})
+
+describe('previewStepNumber', () => {
+  it('保存したステップだけなら、選んでいる位置の番号', () => {
+    const problems = [{}, {}, {}]
+    expect(previewStepNumber(problems, 0)).toBe(1)
+    expect(previewStepNumber(problems, 2)).toBe(3)
+  })
+
+  it('前にある保存していないステップは数えない', () => {
+    expect(previewStepNumber([{ isNew: true }, {}, {}], 2)).toBe(2)
+  })
+
+  it('選んでいるのが新しいステップなら、そのあとの保存したステップ', () => {
+    expect(previewStepNumber([{}, { isNew: true }, {}], 1)).toBe(2)
+  })
+
+  it('新しいステップが最後なら、保存した最後のステップ', () => {
+    expect(previewStepNumber([{}, {}, { isNew: true }], 2)).toBe(2)
+  })
+
+  it('保存したステップがなければ null', () => {
+    expect(previewStepNumber([{ isNew: true }], 0)).toBeNull()
+    expect(previewStepNumber([], 0)).toBeNull()
   })
 })
