@@ -100,10 +100,11 @@ export function difficultyIssues(
   ctx: PatternContext,
   moveTree: Step[][],
   instruction: string,
+  minCandidates = MIN_CANDIDATES,
 ): string[] {
   const m = measure(ctx, moveTree, instruction)
   const issues: string[] = []
-  if (m.candidates < MIN_CANDIDATES) issues.push(`候補の手が${MIN_CANDIDATES}より少ない`)
+  if (m.candidates < minCandidates) issues.push(`候補の手が${minCandidates}より少ない`)
   if (m.decoys === 0) issues.push('まぎれの手（取る手・王手）がない')
   if (m.greedyCapture) issues.push('いちばん高い駒を取れば正解')
   if (m.instructionTellsMove) issues.push('指示文が手を言っている')

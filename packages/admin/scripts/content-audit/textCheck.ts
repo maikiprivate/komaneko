@@ -22,6 +22,7 @@ import { parseSfen } from '../../src/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '../../src/lib/shogi/types'
 import { legalMoves } from '../lesson-autogen/board'
 import { type AuditItem, loadLessonItems, loadSkipItems, stepMove } from './sources'
+import { kifuLine } from './yaneuraou/choice'
 
 /** 使わない決まり文句と、その理由 */
 export const BANNED: { re: RegExp; why: string }[] = [
@@ -99,6 +100,181 @@ function hasSafeEscape(state: BoardState, at: Position): boolean {
   })
 }
 
+/** 盤の駒の名前（指示文・解説で使う名前）。成った駒は、元の駒の名前でも呼ぶ */
+const BASE: Record<string, string> = {
+  fu: '歩',
+  kyo: '香',
+  kei: '桂',
+  gin: '銀',
+  kin: '金',
+  kaku: '角',
+  hi: '飛車',
+  ou: '玉',
+  to: '歩',
+  narikyo: '香',
+  narikei: '桂',
+  narigin: '銀',
+  uma: '角',
+  ryu: '飛車',
+}
+
+/** 自分の手番ごとの「分かれ目」: 同じ手順のあとで、正解の自分の手が2通り以上あるところ */
+export function choicePoints(
+  moveTree: AuditItem['problem']['moveTree'],
+): { ply: number; prefix: string[]; moves: string[] }[] {
+  const out = new Map<string, { ply: number; prefix: string[]; moves: Set<string> }>()
+  for (const seq of moveTree) {
+    const ms = seq.map(stepMove)
+    for (let ply = 0; ply < ms.length; ply += 2) {
+      const prefix = ms.slice(0, ply)
+      const k = `${ply}|${prefix.join(' ')}`
+      const e = out.get(k) ?? { ply, prefix, moves: new Set<string>() }
+      e.moves.add(ms[ply])
+      out.set(k, e)
+    }
+  }
+  return [...out.values()]
+    .filter((e) => e.moves.size > 1)
+    .map((e) => ({ ...e, moves: [...e.moves] }))
+}
+
+/** 手の「名前」: ▲７八玉 の「７八玉」、▲２三銀成 の「２三銀」。解説に出てくるかを見る形。
+ *  棋譜が「▲同龍」のときも、マスは USI の行き先から決める */
+function moveNames(label: string, usi: string): RegExp[] {
+  const m = label.match(
+    /^[▲△](?:同)?\s*(?:[１-９][一二三四五六七八九])?(成銀|成桂|成香|と|馬|龍|飛|角|金|銀|桂|香|歩|玉)/,
+  )
+  const to = usi.match(/([1-9])([a-i])\+?$/)
+  if (!m || !to) return []
+  const sq = `${'１２３４５６７８９'[Number(to[1]) - 1]}${'一二三四五六七八九'['abcdefghi'.indexOf(to[2])]}`
+  const pc = m[1]
+  const name = pc === '飛' ? '飛車?' : pc
+  return [
+    new RegExp(`${sq}${name}(?![一二三四五六七八九])`),
+    new RegExp(`${name}(?:が|を|は|で)?${sq}(?:へ|に|まで)`),
+    new RegExp(`${name}で${sq}の`),
+  ]
+}
+
+/** 棋譜の「▲同龍」「▲３一飛成」を、マスつきの形（３一龍・３一飛成）にする。打は外す */
+function kifuCore(label: string, usi: string): string {
+  const m = label.match(
+    /^[▲△](?:同)?\s*(?:[１-９][一二三四五六七八九])?(成銀|成桂|成香|と|馬|龍|飛|角|金|銀|桂|香|歩|玉)(不成|成)?/,
+  )
+  const to = usi.match(/([1-9])([a-i])\+?$/)
+  if (!m || !to) return ''
+  const sq = `${'１２３４５６７８９'[Number(to[1]) - 1]}${'一二三四五六七八九'['abcdefghi'.indexOf(to[2])]}`
+  return `${sq}${m[1]}${m[2] ?? ''}`
+}
+
+/** 7. 正解が2つ以上ある問題の、指示文・解説の食い違い */
+export function multiAnswerFindings(item: AuditItem): TextFinding[] {
+  const p = item.problem
+  if (item.kind !== 'board' || !p.sfen || p.moveTree.length < 2) return []
+  const out: TextFinding[] = []
+  const points = choicePoints(p.moveTree)
+  if (points.length === 0) return out
+  const state = stateOf(p.sfen)
+  // a. 指示文（1手目の分かれ目だけ。2手目からの指示文はない）
+  const first = points.find((c) => c.ply === 0)
+  if (first) {
+    // 相手の手を言う文（「相手は歩を打って守ったにゃ」）は見ない
+    const ins = p.instruction
+      .split(/(?<=[。！？])/)
+      .filter((x) => !/^相手(?:は|が|も)/.test(x))
+      .join('')
+    const mv = first.moves.map((u) => ({ u, m: firstMove(state, u) }))
+    const pieceName = (m: ReturnType<typeof firstMove>) =>
+      !m
+        ? ''
+        : m.move.type === 'move'
+          ? BASE[state.board[m.move.from.row][m.move.from.col]?.type ?? '']
+          : BASE[m.move.piece]
+    const bad = (why: string, xs: typeof mv) => {
+      if (xs.length > 0)
+        out.push({
+          rule: '正解と指示',
+          text: `${why}: ${xs.map((x) => kifuLine(p.sfen, [x.u])[0]).join('・')}`,
+        })
+    }
+    if (/持ち駒の.{1,3}を、?打|を打って|に打つ|打ち込/.test(ins) && !/打たず|打てない所/.test(ins))
+      bad(
+        '指示は「打つ」なのに打たない正解',
+        mv.filter((x) => x.m?.move.type !== 'drop'),
+      )
+    if (/「成らず」|成らずで|成らずに/.test(ins))
+      bad(
+        '指示は「成らず」なのに成る正解',
+        mv.filter((x) => x.u.endsWith('+')),
+      )
+    else if (/成って|成りながら|成りこ|成るにゃ|「成り」/.test(ins))
+      bad(
+        '指示は「成る」なのに成らない正解',
+        mv.filter((x) => !x.u.endsWith('+')),
+      )
+    // 「金と銀を動かして」のように駒を並べたときは、並べた駒のどれか
+    const P = '(?:歩|香|桂|銀|金|角|飛車|玉)'
+    const named =
+      ins.match(
+        new RegExp(
+          `(?:持ち駒の)?(${P}(?:と${P})*)を、?(?:動か|逃が(?!すより)|打|進め|上が|寄|引|とば|前に|使)`,
+        ),
+      ) ?? ins.match(new RegExp(`(${P})で(?:その|相手の)?.{0,4}(?:を取|王手|詰ま)`))
+    if (named) {
+      const list = named[1].split('と')
+      bad(
+        `指示は「${named[1]}」なのに、ほかの駒の正解`,
+        mv.filter((x) => !list.includes(pieceName(x.m))),
+      )
+    }
+  }
+  // b. 解説が、一部の正解の手順にしかない手を名前で言う（囲いの「玉を７八に寄せて」のように、
+  //    どの順で指しても最後に指す手は、全部の手順にあるので数えない）
+  const expl = p.explanation ?? ''
+  const seqs = p.moveTree.map((s) => s.map(stepMove))
+  for (const c of points) {
+    const labels = c.moves.map((u) => kifuLine(p.sfen, [...c.prefix, u]).at(-1) ?? u)
+    const said = labels.map((l, i) => moveNames(l, c.moves[i]).some((re) => re.test(expl)))
+    // 全部の正解を書いていれば、よい
+    if (said.every(Boolean)) continue
+    const partial = c.moves.filter((u, i) => {
+      if (!said[i]) return false
+      // 成・成らずのちがいだけの手は、同じ手に数える（名前も「１一飛」で同じ）
+      const base = u.replace(/\+$/, '')
+      return seqs.some((ms) => !ms.some((x, j) => j % 2 === 0 && x.replace(/\+$/, '') === base))
+    })
+    if (partial.length > 0)
+      out.push({
+        rule: '正解と解説',
+        text: `正解は ${labels.join('・')} なのに、解説は ${partial.map((u) => labels[c.moves.indexOf(u)]).join('・')} だけを言う`,
+      })
+  }
+  // b2. 解説が棋譜の形（▲３一飛成・３一龍）で言う手は、どの正解の手順にもある（1手目の成・不成で、あとの手の名前が
+  //     変わる問題: ▲４一飛 → ▲３一飛成 と ▲４一飛成 → ▲３一龍）
+  const cores = seqs.map((ms) => {
+    const labels = kifuLine(p.sfen, ms)
+    return new Set(
+      ms.flatMap((u, j) => (j % 2 === 0 ? [kifuCore(labels[j] ?? '', u)] : [])).filter(Boolean),
+    )
+  })
+  // 「１二飛」と成・不成を言わない名前は、▲１二飛成 にも合う
+  const hasCore = (x: Set<string>, core: string) =>
+    x.has(core) || x.has(`${core}成`) || x.has(`${core}不成`)
+  // 一部の手順にしかない手のうち、解説が言う手。どの手順にも、そのどれかがあればよい（全部の正解を書いた解説）
+  const said = [...new Set(cores.flatMap((x) => [...x]))].filter(
+    (core) =>
+      !cores.every((x) => hasCore(x, core)) &&
+      new RegExp(`${core}(?![成一二三四五六七八九])`).test(expl),
+  )
+  const missing = cores.findIndex((x) => said.length > 0 && !said.some((core) => hasCore(x, core)))
+  if (missing >= 0 && !out.some((f) => f.rule === '正解と解説'))
+    out.push({
+      rule: '正解と解説',
+      text: `解説の「${said.join('・')}」が、正解の手順「${kifuLine(p.sfen, seqs[missing]).join(' ')}」にない`,
+    })
+  return out
+}
+
 /** 1問の文の点検 */
 export function textFindings(item: AuditItem): TextFinding[] {
   const p = item.problem
@@ -112,6 +288,7 @@ export function textFindings(item: AuditItem): TextFinding[] {
   const dup = text.match(/([１-９][一二三四五六七八九])・\1(?![一二三四五六七八九])/)
   if (dup) out.push({ rule: '同じマス', text: `「${dup[0]}」と同じマスを2回書いている` })
   if (item.kind !== 'board' || !p.sfen || p.moveTree.length === 0) return out
+  out.push(...multiAnswerFindings(item))
   const state = stateOf(p.sfen)
   const own = piecesOf(state, state.turn)
   // 2. 味方の◯をとびこえ
