@@ -7,6 +7,14 @@
     "sfen": "6nkn/6lB1/9/6B2/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-kin-drop / 21"
   },
+  "00438d783fd7087b": {
+    "sfen": "9/1psn2gk1/1b4spp/6p2/5lL2/1L1NN1S2/PPPG1N3/1KS2g3/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 駒得の技のまとめ / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "006f43edbcd62952": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -30,6 +38,14 @@
     "level": "ok",
     "sfen": "3kn4/2npl4/1N7/9/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 詰みとは・1手詰め / 詰みを見つけるコツ / 5"
+  },
+  "01a3416b8aa7fa62": {
+    "sfen": "9/1ksn5/pppg5/2B1G1g2/9/9/2l2GPPP/6SK1/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "01be69abf9597b9f": {
     "findings": [],
@@ -95,6 +111,14 @@
     "sfen": "3s5/8s/9/9/9/9/9/1G7/SRN6 b - 1",
     "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 大駒を働かせる / 8"
   },
+  "04d71e2f3d9a93ed": {
+    "sfen": "1k7/1sg2G2n/pp1p5/4l4/3P3s1/6P2/3Rl1SPP/6GK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "059a4748075e5015": {
     "sfen": "2kl5/1n1n5/3B5/9/9/9/9/9/9 b S 1",
     "level": "ok",
@@ -135,6 +159,14 @@
     "sfen": "9/9/9/9/9/9/5G3/9/9 b - 1",
     "where": "第1章「駒とルール」 / 金・銀 / おさらい: 歩・香・桂 / 9"
   },
+  "0679716e0e2e2215": {
+    "sfen": "9/kg4n2/ps4s2/1p4P2/6l2/1L7/7PP/6GS1/7K1 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / と金と垂れ歩 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "06a355011bd1b5e4": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -166,6 +198,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/7r1/5s3/9/9/9 b G 1",
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / drop-fork-kin / 27"
+  },
+  "08e9dc6d39759ea8": {
+    "sfen": "9/1ks6/pppg1p3/9/P4P2g/6P2/5RSPP/1L2g1GK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 突き捨てと歩交換 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "09170e5bf6865589": {
     "findings": [
@@ -277,6 +317,14 @@
     "level": "ok",
     "sfen": "9/9/9/4r4/9/6g2/9/9/9 b S 1",
     "where": "第1章「駒とルール」 / 練習: ルール / 練習: 打つ / 5"
+  },
+  "0beda0009031da68": {
+    "sfen": "9/2G1n2gk/4N2sp/3P2sp1/1l7/1P7/PS7/KG5l1/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / おさらい: 歩の使い方 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "0c55a1b0689c7e33": {
     "findings": [],
@@ -428,6 +476,21 @@
     "level": "ok",
     "sfen": "lnsg1gsnl/1r3k1b1/2p1ppppp/p2p5/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 1"
+  },
+  "1128dc4be5ec252f": {
+    "sfen": "9/1n2L2gk/2s4sp/n1PN3p1/L4s3/1P3N3/PS5P1/KG2l4/9 b - 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "equal",
+        "level": "check",
+        "ply": 2,
+        "text": "正解 ▲８二と(73)（+998）と同じくらいの手: ▲７二桂成(64) +1066"
+      }
+    ],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "11829e10a4246710": {
     "findings": [],
@@ -712,6 +775,14 @@
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 第2章のまとめテスト / 10",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "1c57c2a8d13623f1": {
+    "sfen": "9/6gk1/2n2nspp/6pg1/4s4/5G3/PP2R4/1SG6/1K7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 数の攻めと駒得 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "1c8566b3ad3f5ee1": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -922,6 +993,14 @@
     "sfen": "1kn6/9/1P7/9/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 詰みとは・1手詰め / 頭金 / 4"
   },
+  "2093541b258377fa": {
+    "sfen": "9/9/9/9/9/9/2SgP4/9/4S4 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "20b386b1c3cffffa": {
     "sfen": "3nkl3/3s1s3/1l1S2b2/1G5S1/9/9/9/9/9 b LP 1",
     "level": "ok",
@@ -970,6 +1049,14 @@
     "sfen": "9/9/9/2l6/9/5p3/2P6/2L6/5L3 b - 1",
     "where": "第1章「駒とルール」 / 金・銀 / おさらい: 歩・香・桂 / 7"
   },
+  "216b923b249d02a2": {
+    "sfen": "1k7/1sg5l/pp7/9/3p3R1/2P2L1P1/7SP/7GK/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "21b25d2c21daa28b": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -993,6 +1080,14 @@
     "level": "ok",
     "sfen": "ln1gkgsnl/1rs4b1/ppppp1ppp/5p3/9/7P1/PPPPPPP1P/1BG4R1/LNS1KGSNL b - 1",
     "where": "第4章「序盤と作戦」 / 棒銀 / おさらい: 考え方と棒銀 / 7"
+  },
+  "229c0ebc994c0251": {
+    "sfen": "9/3grn1gk/7sp/1n3PLp1/3p4S/6sG1/PPPG5/1KS6/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "22dad2883d59f5ac": {
     "sfen": "9/9/9/9/9/3p5/3s1n3/9/4N4 b - 1",
@@ -1041,6 +1136,14 @@
     "sfen": "4nk3/4s1g2/9/4N4/9/9/9/9/9 b GN 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 3手詰め / 練習: 3手詰め② / 1"
   },
+  "2472a2870217fcaa": {
+    "sfen": "9/1ks6/pppg1lg2/8L/9/2gB2Ps1/6SPP/6GK1/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / おさらい: 歩の使い方 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "24ccb6922c6da012": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1048,6 +1151,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/3S3S1/3gS3p/9/9/9 b - 1",
     "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 攻めるか守るか / 9"
+  },
+  "24f4b0c42e618884": {
+    "sfen": "1k7/1sg6/pp7/n7s/4p1pg1/1sp1B1Pg1/1P2P1SPP/3L2GK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 攻めるか守るか / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "259b3392c8ac0c43": {
     "findings": [],
@@ -1176,6 +1287,14 @@
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 1手詰めのまとめ / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "2b8e1fd448871b03": {
+    "sfen": "9/7gk/7sp/7p1/1s3Sn2/b1P2G3/PPS4b1/1KG1P4/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "2c12fe4f79aca8d0": {
     "sfen": "5kg2/3Spgp2/9/9/9/9/9/9/9 b G 1",
     "level": "ok",
@@ -1214,14 +1333,6 @@
     "level": "ok",
     "sfen": "1k7/n1p6/S8/9/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-kin-drop / 36"
-  },
-  "2d675a7b4bb9c8fa": {
-    "findings": [],
-    "how": "水匠5 FV_SCALE=24 3000000局面",
-    "kings": "none",
-    "level": "ok",
-    "sfen": "4g4/9/1p7/9/9/3R5/9/G8/9 b - 1",
-    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 5"
   },
   "2e3168eb2095c7b6": {
     "sfen": "l2g5/1ks6/pp1L5/3S5/4P4/6b2/6P1P/4G1SK1/5G1NL b GNsp 1",
@@ -1287,14 +1398,6 @@
     "sfen": "4lk3/4pn3/4R2N1/9/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-kin-drop / 7"
   },
-  "30a8b8d193f06a9b": {
-    "sfen": "9/9/9/9/9/9/2SgP4/9/4S4 b - 1",
-    "level": "ok",
-    "kings": "none",
-    "findings": [],
-    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 6",
-    "how": "水匠5 FV_SCALE=24 3000000局面"
-  },
   "31d8c14d9abaa327": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1334,6 +1437,14 @@
     "level": "ok",
     "sfen": "6nk1/6ss1/9/6NN1/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 頭金 / 6"
+  },
+  "3371294aa543b2af": {
+    "sfen": "9/6sk1/1s3gppp/7b1/6n1g/2P3G2/PPS6/1KG6/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 叩きの歩 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "343445f72d157e9d": {
     "sfen": "9/9/9/9/3l5/6b2/9/8r/7B1 b - 1",
@@ -1381,6 +1492,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/9/9/3S5/9/9 b - 1",
     "where": "第1章「駒とルール」 / 飛車・角 / おさらい: 金・銀 / 5"
+  },
+  "35abac56077bb236": {
+    "sfen": "9/s2s5/9/9/2R6/9/9/8G/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "35bb9d0abf4fe401": {
     "findings": [],
@@ -1501,6 +1620,14 @@
     "sfen": "5gk2/4Bn3/5G3/6N2/9/9/9/9/9 b S 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 銀 / 5"
   },
+  "3866a610a26b6769": {
+    "sfen": "9/1kg4n1/pps6/2pGs4/3b5/2B4P1/7SP/7GK/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "3903fb0849fa0cbb": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1589,6 +1716,14 @@
     "sfen": "3kn4/3s5/2G6/4R4/9/9/9/9/9 b S 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-gin / 19"
   },
+  "3ba9e5cd1f0f0ce4": {
+    "sfen": "9/kg5n1/ps3n3/1p2llS2/2P3G2/6SP1/7SP/7GK/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "3bbb240fd98e011b": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1676,6 +1811,14 @@
     "sfen": "9/9/9/2r6/4b4/2G6/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 金・銀 / 6"
   },
+  "3eb2836deccbc780": {
+    "sfen": "9/kg7/ps7/1p1S2r2/4bS3/6G1p/3g3PP/6GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 攻めるか守るか / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "3f1f1f0978148009": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1691,6 +1834,14 @@
     "level": "ok",
     "sfen": "7k1/9/7GG/4P4/9/9/9/9/9 b - 1",
     "where": "第2章「王手と詰み」 / 詰みとは・1手詰め / 詰みを見つけるコツ / 4"
+  },
+  "3f95abe2a8712eae": {
+    "sfen": "1k7/1sg3l2/pp7/s3s4/5Rl2/2G3P2/6SPP/5GGK1/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "3fd3adb0d8431b15": {
     "findings": [],
@@ -1756,12 +1907,28 @@
     "sfen": "9/9/9/9/4G4/3Ss4/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 金・銀 / 3"
   },
+  "42ad49a053f7149b": {
+    "sfen": "9/6gk1/2p3spp/5Np2/4bPg2/2P1L4/PPS5b/1KG4G1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "42bdb0a84d4560ea": {
     "sfen": "7nl/4g1k2/8p/3L3+B+R/1n3r3/9/6PPP/4G1SK1/5G1NL b GPsp 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 第2章のまとめテスト / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "42d00a230669112a": {
+    "sfen": "9/7gk/7sp/g1S4p1/1R7/sP2p4/PSP6/KG6N/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "42d1b200b0b75b69": {
@@ -1818,6 +1985,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 成る・成らない / 成って攻める / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "44c9987215a69ee0": {
+    "sfen": "9/6gk1/6spp/6pb1/1l7/1P6r/PS7/KGG6/9 b SP 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 持ち駒で両取り / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "44e032abc44ea48f": {
@@ -1899,6 +2074,14 @@
     "sfen": "1R5n1/6kb1/4G2p1/6P2/9/9/9/9/9 b S 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate1-from-mate3 / 24"
   },
+  "47d39be6c0d1ce9f": {
+    "sfen": "9/9/9/n8/9/1S5Gp/9/9/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / おさらい: 駒得の技 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "4957347bcfb1f46b": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1977,6 +2160,14 @@
     "kings": "one-added",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 練習（応用）: 詰みのまとめ / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "4afe4c4040bb17fa": {
+    "sfen": "7k1/l1n3gs1/5prpp/9/5B3/9/PPPG5/1KS6/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "4b211889271e49c3": {
@@ -2082,14 +2273,6 @@
     "sfen": "9/9/9/9/9/9/4S4/3p1s3/9 b - 1",
     "where": "第3章「損をしない」 / 駒の価値と損得の数え方 / ここまでのおさらい / 3"
   },
-  "4f4ee7c0b5115024": {
-    "sfen": "4s3s/9/4g4/9/9/9/5R3/9/1G7 b - 1",
-    "level": "ok",
-    "kings": "none",
-    "findings": [],
-    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 5",
-    "how": "水匠5 FV_SCALE=24 3000000局面"
-  },
   "4f552be01563a765": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2154,14 +2337,6 @@
     "sfen": "4lkl2/4p1p2/9/5P3/9/9/9/9/9 b L 1",
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 持ち駒で詰ます / 1"
   },
-  "5105f0db3e79afdd": {
-    "findings": [],
-    "how": "水匠5 FV_SCALE=24 3000000局面",
-    "kings": "none",
-    "level": "ok",
-    "sfen": "3g5/9/7g1/9/6B2/9/9/6S2/9 b - 1",
-    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 2"
-  },
   "5135e0e5125665c7": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2169,6 +2344,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/rb7/9/9/9/9 b S 1",
     "where": "第1章「駒とルール」 / 取る・打つ（持ち駒） / 打って攻める / 6"
+  },
+  "519b22e5af161b2a": {
+    "sfen": "9/4b2gk/4s2sp/4P2p1/s8/G8/PPPG5/1KS1p2L1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "51babe698ccc5140": {
     "findings": [],
@@ -2373,6 +2556,14 @@
     "sfen": "ln1gkgsnl/1rs4b1/ppppppppp/9/9/P1P1P2P1/1P1P1PP1P/1B5R1/LNSGKGSNL b - 1",
     "where": "第4章「序盤と作戦」 / 美濃囲いと舟囲い / 美濃と舟をくらべる / 6"
   },
+  "590d2408691aec29": {
+    "sfen": "3k5/7n1/6ngn/6n1n/8G/9/9/9/9 b P 1",
+    "level": "ok",
+    "kings": "one-added",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 叩きの歩 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "595ffa86b86a4a68": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2417,6 +2608,22 @@
       }
     ],
     "where": "第7章「戦法」 / 中飛車 / おさらい: 四間飛車と中飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "5a40e23c793dae57": {
+    "sfen": "9/1b1bn2gk/7sp/3s1g1p1/4p1n1N/1P1N2l2/PS5PL/KG2s4/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "5ac32e7f99d82a0c": {
+    "sfen": "9/7gk/7sp/7p1/7B1/l1s6/PP7/1SG1S3L/1K7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / おさらい: 駒得の技 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "5b28a14d7b4a1b99": {
@@ -2690,6 +2897,14 @@
     "where": "第2章「王手と詰み」 / 詰みとは・1手詰め / 詰みを見つけるコツ / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "65f1441b5af6e913": {
+    "sfen": "9/7gk/1g5sp/6lp1/4P4/1P1g4l/PSR6/KGS4N1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 守りがあっても本物の狙い / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "66244a695352b36a": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2754,6 +2969,14 @@
     "sfen": "9/9/9/6P2/9/9/3G5/9/9 b - 1",
     "where": "第1章「駒とルール」 / 練習: ルール / 練習: 成る / 1"
   },
+  "683a02914bf13740": {
+    "sfen": "9/kg4l1l/ps6p/1p6g/2S6/2np3N1/3G3PP/P1lP2GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 中盤の考え方のまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "685a3173713a6912": {
     "sfen": "9/9/9/3G5/4S4/4L4/2G6/6b2/9 b - 1",
     "level": "ok",
@@ -2817,6 +3040,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 受けるか攻めるか / 1",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "6a2780cdb3efbf39": {
+    "sfen": "9/9/1g7/2p6/1P1G5/9/9/9/8N b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / ここまでのおさらい / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "6a6588aa380e61b4": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2839,6 +3070,30 @@
     "kings": "none",
     "findings": [],
     "where": "飛び級テスト「駒とルール」 / 飛び級テスト / free-capture-hi / 19",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "6a9b1461289565d1": {
+    "sfen": "7k1/2s3gs1/5N1pp/4G4/n8/1P6b/PS7/KG2g2b1/9 b R 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 駒得の技のまとめ / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "6ad85b2cf0f4812b": {
+    "sfen": "9/1kg1b4/pps2gS2/g1p2P1n1/6p2/6P2/2S3SPP/3l2GK1/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "6b5b2e88204eb093": {
+    "sfen": "1B7/6sk1/4ngppp/3P5/5b3/9/PP4N1n/1SGG5/1K7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 数の攻めと駒得 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "6c17bea87c21b41c": {
@@ -2871,6 +3126,14 @@
     "kings": "one-added",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 大駒 / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "6d441963e0a7c489": {
+    "sfen": "9/4s3g/9/9/9/9/3R5/9/4S4 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 大駒を働かせる / 10",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "6d5058846e255e31": {
@@ -2985,6 +3248,21 @@
     "sfen": "9/9/9/9/4r4/6s2/4G4/9/9 b - 1",
     "where": "第3章「損をしない」 / 両取り・串刺し・王手飛車 / 両取り / 5"
   },
+  "71e34be88c776804": {
+    "sfen": "6k2/9/9/p1l6/1s7/n1l6/S8/9/9 b P 1",
+    "level": "fix",
+    "kings": "one-added",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "fix",
+        "ply": 1,
+        "text": "相手の応手 △８六銀(85)（-900）より、△８八桂成(96)（-2）が 898点よい（相手から見て）"
+      }
+    ],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 叩きの歩 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "71fa0d67ed018558": {
     "sfen": "9/9/9/9/9/9/3SPg3/7S1/9 b - 1",
     "level": "ok",
@@ -3072,6 +3350,22 @@
     "sfen": "9/3s2g2/3s5/9/7B1/9/9/8S/9 b - 1",
     "where": "第4章「序盤と作戦」 / 攻めと守りの考え方 / 攻める駒と攻めのゴール / 10"
   },
+  "74ecc1d8dc0230b7": {
+    "sfen": "7k1/n5gs1/p2l3pp/4B4/S3Ps3/2n1n4/PP1L5/1SG1p2P1/1K7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "7517e29239efd060": {
+    "sfen": "9/2b1b1sk1/5gppp/1L7/5s3/9/PPPG5/1KS6/9 b NP 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "754a8fd5830928db": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -3143,14 +3437,6 @@
     "level": "ok",
     "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/P1P1P4/1P1P1PPPP/1B5R1/LNSGKGSNL b - 1",
     "where": "第7章「戦法」 / 中飛車 / 中飛車ってなに？ / 9"
-  },
-  "77f100fb48d071d3": {
-    "sfen": "5s3/4p4/9/9/9/9/9/7S1/6SRG b - 1",
-    "level": "ok",
-    "kings": "none",
-    "findings": [],
-    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / ここまでのおさらい / 5",
-    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "77f7f0aaa94e87bc": {
     "sfen": "5kn2/9/6+R2/5+B3/3P5/9/2s6/S1S6/1K7 b g 1",
@@ -3444,6 +3730,14 @@
     "level": "ok",
     "sfen": "9/8k/8l/8+R/9/9/9/9/9 b 2G 1",
     "where": "第6章「終盤の勝ち方」 / 3手詰め入門 / 3手詰めとは / 8"
+  },
+  "82ce0fdc51f6aa10": {
+    "sfen": "5s3/3s5/9/9/9/9/9/5G1S1/5LBS1 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / ここまでのおさらい / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "82dc0c74e89dac3a": {
     "findings": [],
@@ -3811,6 +4105,14 @@
     "where": "第2章「王手と詰み」 / はじめての一局 / おさらい: 勝負の決まり方と棋譜 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8ca35603622b789f": {
+    "sfen": "9/9/9/9/2SG3n1/2g3S2/9/9/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / おさらい: 駒得の技 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8d20546206d45b19": {
     "sfen": "ln1g1gsnl/1r1s2kb1/4ppp2/p1pp3pp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
     "level": "check",
@@ -3885,6 +4187,14 @@
     "sfen": "ln1g2snl/1rs2kgb1/3pppppp/ppp6/7P1/P8/1PPPPPPSP/1BG4R1/LNS1KG1NL b - 1",
     "where": "第4章「序盤と作戦」 / 棒銀 / 銀を前に出す / 6"
   },
+  "8e83018c88f6d97a": {
+    "sfen": "7k1/3l2gs1/p3L2pp/2R2lG1g/n8/1P3P3/PS7/KG7/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8e94428885799f3c": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -3916,6 +4226,14 @@
     "level": "ok",
     "sfen": "l8/1ks6/1pp1B4/3p5/R1+P6/+R8/9/9/7K1 b N 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 桂と香 / 5"
+  },
+  "90ee5b6fd11ea04a": {
+    "sfen": "2g6/7s1/7p1/9/9/6R2/9/9/1G7 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "9158013b9ec4bb02": {
     "sfen": "9/9/6g2/5p3/4G4/9/9/5NS2/9 b - 1",
@@ -3973,13 +4291,13 @@
     "where": "第4章「序盤と作戦」 / 攻めと守りの考え方 / 守りの考え方 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
-  "93cf80a825d0b2a0": {
-    "findings": [],
-    "how": "水匠5 FV_SCALE=24 3000000局面",
-    "kings": "none",
+  "931efe39da5361f1": {
+    "sfen": "9/3Ss2gk/4p1gsp/7p1/2p1P4/9/PPPG5/1KS1R4/9 b - 1",
     "level": "ok",
-    "sfen": "9/s2s5/9/9/2R6/9/9/8G/9 b - 1",
-    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 4"
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 突き捨てと歩交換 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "93f838617be41a8f": {
     "findings": [],
@@ -3988,6 +4306,14 @@
     "level": "ok",
     "sfen": "6k2/9/6GG1/9/6S2/9/9/9/9 b - 1",
     "where": "第2章「王手と詰み」 / 詰みとは・1手詰め / 頭金 / 9"
+  },
+  "94081502d2eb1aad": {
+    "sfen": "9/kgl6/ps7/1p1P1n3/4lNs2/2nlG1b2/1L1p1GPPP/3G1PSK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "941ebf8a6dea581a": {
     "findings": [],
@@ -4019,6 +4345,14 @@
     "level": "ok",
     "sfen": "5gkn1/5s3/6S2/9/9/9/9/9/9 b S 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-gin / 9"
+  },
+  "949efe5457c0404d": {
+    "sfen": "1g2s4/9/2g6/9/9/9/3R5/8S/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "94a3937f0752f713": {
     "sfen": "ln7/1k2g4/ppp+P5/3p+R4/2+B6/1G7/9/9/7K1 b R 1",
@@ -4059,14 +4393,6 @@
     "findings": [],
     "where": "第7章「戦法」 / 四間飛車 / 高美濃と美濃の弱点 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
-  },
-  "950fa4bf518fc94d": {
-    "findings": [],
-    "how": "水匠5 FV_SCALE=24 3000000局面",
-    "kings": "none",
-    "level": "ok",
-    "sfen": "1gg6/9/g8/9/9/6B2/9/9/1S7 b - 1",
-    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 大駒を働かせる / 10"
   },
   "953a57c3a6b44abd": {
     "findings": [],
@@ -4123,6 +4449,14 @@
     "level": "ok",
     "sfen": "6kp1/7l1/5R3/9/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 腹金・尻金 / 5"
+  },
+  "96c36fcb1b368fa5": {
+    "sfen": "7k1/6gs1/2ls3pp/4n4/7l1/L8/PPPG5/1KS6/9 b G 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "96e0beabf5580aaf": {
     "findings": [],
@@ -4240,6 +4574,14 @@
     "sfen": "2kl5/3n5/5R3/9/9/9/9/9/9 b GP 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 3手詰め / 練習: 3手詰め② / 4"
   },
+  "991173afb8bb8060": {
+    "sfen": "1k7/1sg1n4/ppsgP4/3P2s2/5p3/6P2/6SPP/6GK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / と金と垂れ歩 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "9930c1a1036f50bd": {
     "sfen": "9/9/7b1/9/5S3/9/3N2S2/9/9 b - 1",
     "level": "ok",
@@ -4352,6 +4694,21 @@
     "level": "ok",
     "sfen": "9/9/9/3p5/9/1B7/9/9/4s4 b - 1",
     "where": "第3章「損をしない」 / 駒の価値と損得の数え方 / ここまでのおさらい / 7"
+  },
+  "9b1a6603f3bf15ae": {
+    "sfen": "6k2/9/9/p1l6/1s7/n1l6/S8/9/9 b P 1",
+    "level": "fix",
+    "kings": "one-added",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "fix",
+        "ply": 1,
+        "text": "相手の応手 △８六銀(85)（-805）より、△８八桂成(96)（-2）が 803点よい（相手から見て）"
+      }
+    ],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 叩きの歩 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "9b1e61501790b423": {
     "findings": [],
@@ -4569,6 +4926,14 @@
     "sfen": "ln7/1ks1g4/ppR+B5/2Rp5/N8/9/9/9/5K3 b G 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 囲いの弱点 / 3"
   },
+  "a012a1e9b0328cf3": {
+    "sfen": "9/kg3n3/ps7/1p2b4/9/5N3/1g5PP/6GS1/4R2K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / おさらい: 駒得の技 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a064bd04999de9cd": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -4616,6 +4981,14 @@
     "level": "ok",
     "sfen": "1k7/ng7/1R7/9/9/9/9/9/9 b R 1",
     "where": "第6章「終盤の勝ち方」 / 3手詰め入門 / 逃げた玉を詰ます / 4"
+  },
+  "a1c7963dcb3a3f8e": {
+    "sfen": "9/2k6/2p6/5p3/9/g1r6/9/9/9 b S 1",
+    "level": "ok",
+    "kings": "one-added",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 持ち駒で両取り / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "a1f07d3f9f6efeb7": {
     "findings": [],
@@ -4832,6 +5205,14 @@
     "sfen": "9/9/9/pg1p5/9/P2PS4/9/G8/9 b - 1",
     "where": "第4章「序盤と作戦」 / 攻めと守りの考え方 / 歩で突破口を作る / 9"
   },
+  "a7662a4ac79d9a37": {
+    "sfen": "9/2g3gk1/N5spp/6pN1/p4b2N/1pGN2P2/PPPGb4/1KSL5/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a7b6d05a466bd623": {
     "sfen": "8n/8k/5R3/8N/9/9/2s6/9/3K5 b GSg 1",
     "level": "ok",
@@ -4981,6 +5362,14 @@
     "where": "第2章「王手と詰み」 / 王手と3つのかわし方 / おさらい: かわし方 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "acd966ee7cd06d9a": {
+    "sfen": "9/kg7/ps7/1ps6/2s2R3/nnG3P2/6SPP/6GK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "ace581569334ecad": {
     "sfen": "7nk/7ll/8p/9/9/6s2/6P1P/6SK1/5G1NL b NPp 1",
     "level": "check",
@@ -5050,6 +5439,14 @@
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 寄せの考え方 / ここまでのおさらい / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "ae9ff207fed566df": {
+    "sfen": "9/1kg4s1/pps6/2p3pB1/6g2/6P2/7PP/6GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 取る順番 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "af844c5806c03de5": {
@@ -5136,14 +5533,6 @@
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 金と銀 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
-  "b10f28996e99ea48": {
-    "sfen": "9/9/9/2s6/3p5/2G6/4P3N/9/9 b - 1",
-    "level": "ok",
-    "kings": "none",
-    "findings": [],
-    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / ここまでのおさらい / 3",
-    "how": "水匠5 FV_SCALE=24 3000000局面"
-  },
   "b1594397d0936ff4": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5176,6 +5565,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 終盤のまとめ / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "b1888b92c98866c1": {
+    "sfen": "9/5nsk1/4ngppp/4PP3/9/2s6/PPPGp1L2/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / と金と垂れ歩 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "b19cfb74b73378d7": {
     "sfen": "4p2b1/1k7/7b1/5p3/9/9/7P1/9/9 b L 1",
     "level": "fix",
@@ -5204,6 +5601,14 @@
     "level": "ok",
     "sfen": "9/9/2p5g/9/9/9/9/3S5/2NRN4 b - 1",
     "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 大駒を働かせる / 9"
+  },
+  "b291328ca7124f1e": {
+    "sfen": "1k7/1sg6/pp2n4/9/3S2L1g/3Ps3g/5GPPP/6SK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 攻めるか守るか / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "b41dea302f830d61": {
     "findings": [],
@@ -5330,6 +5735,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 飛車・角 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "b69affbc584be2f9": {
+    "sfen": "9/4s2gk/4p2sp/4nG1p1/4P4/9/PPPGR4/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "b6a7f38e390934bb": {
@@ -5460,6 +5873,21 @@
     "sfen": "lnsgkgsnl/1r5b1/2ppppppp/pp7/9/2PPPP3/PPB3PPP/2SR2S2/LN1G1GKNL b - 1",
     "where": "第4章「序盤と作戦」 / 美濃囲いと舟囲い / 美濃と舟をくらべる / 5"
   },
+  "ba1fb2c597630091": {
+    "sfen": "9/4l2gk/7sp/5ggp1/5B3/2P2N3/PPS1Ln3/1KG6/9 b - 1",
+    "level": "fix",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "fix",
+        "ply": 1,
+        "text": "相手の応手 △３四金(44)（-1034）より、△３四銀(23)（-708）が 326点よい（相手から見て）"
+      }
+    ],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 取る順番 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "ba8908bbd407269f": {
     "sfen": "9/9/6s2/7p1/6G2/5P3/G8/9/9 b - 1",
     "level": "ok",
@@ -5483,6 +5911,14 @@
     "level": "ok",
     "sfen": "3k5/4p4/9/4B4/9/9/9/9/9 b S 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 詰めろをかける / 4"
+  },
+  "bb4188534c27e314": {
+    "sfen": "9/4s2s1/9/9/9/3R5/9/2S6/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / ここまでのおさらい / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "bb61fbc7dfaddf62": {
     "findings": [],
@@ -5523,6 +5959,14 @@
     "level": "ok",
     "sfen": "3nkl3/9/2G6/9/9/3R5/9/9/9 b - 1",
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 1手詰め②のまとめ / 6"
+  },
+  "bbf424ba370153a7": {
+    "sfen": "9/9/2kps4/9/9/9/9/9/9 b N 1",
+    "level": "ok",
+    "kings": "one-added",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 持ち駒で両取り / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "bccedc4f23e698d2": {
     "findings": [],
@@ -5627,6 +6071,22 @@
     "sfen": "2l6/9/9/3r5/9/4n4/9/9/g1K6 b - 1",
     "where": "第2章「王手と詰み」 / 王手と3つのかわし方 / かわし方のまとめ / 7"
   },
+  "bfa5768b5e9583a4": {
+    "sfen": "9/5Gsk1/5gppp/9/9/1Pr2p1Nb/PS5P1/KGN6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 駒得の技のまとめ / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "c017a9447f3ad4d5": {
+    "sfen": "9/4g1sk1/5gppp/3s5/1N7/1P1n5/PS5N1/KG2s4/3g5 b RP 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 持ち駒で両取り / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "c0cd52241dd49fe4": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5673,6 +6133,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 歩・香・桂 / 香の動き / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "c1a31885a844cf40": {
+    "sfen": "9/9/9/4p4/3S5/9/1G7/2s6/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 守りがあっても本物の狙い / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "c1be1c3c2087f224": {
@@ -5782,6 +6250,21 @@
     "sfen": "ln1gkgsnl/1r1s3b1/p3ppp1p/2pp3p1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1",
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 4"
   },
+  "c3572e5c1adde8d3": {
+    "sfen": "7k1/3L1bgs1/5g1pp/5P3/3L5/p1nl2s2/PP3LG2/1SG6/1K7 b P 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "check",
+        "ply": 1,
+        "text": "相手の応手 △４七銀成(36)（-255）より、△４七銀(36)（-101）が 154点よい（相手から見て）"
+      }
+    ],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "c36c37d6f1467cb2": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5830,6 +6313,14 @@
     "sfen": "8k/7pg/8L/8N/9/9/9/9/9 b GN 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 3手詰め / 練習: 3手詰め① / 4"
   },
+  "c4659af60754cc46": {
+    "sfen": "9/1ks6/pppg5/2g1g4/Nr4R2/S8/l6PP/6GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "c478eb8c48af209f": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5837,6 +6328,14 @@
     "level": "ok",
     "sfen": "9/3pkp3/4pN3/4S1P2/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-shiri-kin / 32"
+  },
+  "c4d8823b0cd4d15e": {
+    "sfen": "9/kg7/ps5n1/1p5B1/6s2/5G1P1/g6SP/7GK/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 取る順番 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "c4fe868cb4d555b3": {
     "sfen": "9/9/9/9/3l5/9/1r1L5/9/1L7 b - 1",
@@ -5876,6 +6375,14 @@
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 第2章のまとめテスト / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "c54fc2d64e71494b": {
+    "sfen": "4s4/2g3s2/9/9/9/1R7/9/6G2/9 b - 1",
+    "level": "ok",
+    "kings": "none",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "c579e816593a0980": {
@@ -5923,6 +6430,14 @@
     "kings": "one-added",
     "findings": [],
     "where": "第2章「王手と詰み」 / 勝負の決まり方 / 突いた歩の詰み / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "c66cac950a188b51": {
+    "sfen": "7k1/5Pgs1/1s5pp/5N3/7g1/p5NG1/PPPG4n/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "c69901c71262535b": {
@@ -6176,6 +6691,14 @@
     "where": "第6章「終盤の勝ち方」 / 3手詰め入門 / おさらい: 1手詰めと3手詰め / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "cde53d7ee2b4d5e3": {
+    "sfen": "9/1ksp3n1/pppg3l1/4s1P2/9/2P1Sg1P1/1L5SP/1G5GK/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / と金と垂れ歩 / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "ce0335840750a867": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -6191,6 +6714,14 @@
     "level": "ok",
     "sfen": "l2g1gsnl/1r1s2kb1/2npppp1p/p1p4p1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
     "where": "第7章「戦法」 / 中飛車 / おさらい: 四間飛車と中飛車 / 5"
+  },
+  "ce76268b6163c603": {
+    "sfen": "7k1/3brngs1/4p2pp/4G4/9/1P7/PSL5S/KG7/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 数の攻めと駒得 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "ceb91e4eca4af44d": {
     "findings": [],
@@ -6343,6 +6874,14 @@
     "sfen": "9/9/9/n8/9/1p7/9/4p4/5B3 b - 1",
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 全部の駒 / 4"
   },
+  "d3030d81bc85172c": {
+    "sfen": "9/1kg3G2/pps6/2p6/4n4/2P1g4/n2S1GPPP/2S3SK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "d34681e2198d2063": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -6374,6 +6913,22 @@
     "level": "ok",
     "sfen": "1sk6/3n5/2G1+B4/9/9/9/9/9/9 b B 1",
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / mate-kaku / 2"
+  },
+  "d3b9ec7021c6124d": {
+    "sfen": "B8/6sk1/5gppp/n4s3/4bG3/4np3/PPPG5/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 駒得の技のまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "d45d3167f9138cbe": {
+    "sfen": "1k7/1sg6/pp2nl3/9/3Ng4/2sG5/7PP/2N3GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d47a36b48b1c6ba8": {
     "findings": [],
@@ -6414,6 +6969,14 @@
     "level": "ok",
     "sfen": "9/9/9/3p5/2l6/2N6/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 歩・香・桂 / 桂の動き / 6"
+  },
+  "d51bab60571afaf3": {
+    "sfen": "9/5ngk1/6spp/4Ssp2/5b3/1P7/PS4L1l/KG7/1B7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 取る順番 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d5f01c3e02c6d9c5": {
     "findings": [],
@@ -6479,6 +7042,14 @@
     "sfen": "2nks4/1G2s4/9/9/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 1手詰めのまとめ / 5"
   },
+  "d79e0abe7deb1887": {
+    "sfen": "9/kg1nnnS2/ps1n2p2/1p1l1B3/5G3/6P2/4P1SPP/6GK1/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 大駒を働かせる / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "d7b96840674b51e0": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -6486,6 +7057,14 @@
     "level": "ok",
     "sfen": "4gk3/4n4/3P5/3+B5/9/9/9/9/9 b B 1",
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 角で詰ます / 1"
+  },
+  "d7bdd890f82a3405": {
+    "sfen": "2k6/6l2/5pgn1/5l1s1/9/5N3/9/9/9 b P 1",
+    "level": "ok",
+    "kings": "one-added",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 叩きの歩 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d7f15eea7e980afc": {
     "sfen": "9/9/9/5gG2/5G3/9/9/9/9 b - 1",
@@ -6509,14 +7088,6 @@
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 練習（応用）: かわし方を選ぶ / 7",
-    "how": "水匠5 FV_SCALE=24 3000000局面"
-  },
-  "d83be619a0ad549d": {
-    "sfen": "5g3/3p4s/9/9/7R1/9/9/9/5S3 b - 1",
-    "level": "ok",
-    "kings": "none",
-    "findings": [],
-    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / ここまでのおさらい / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d874dd0f524b9f20": {
@@ -6598,6 +7169,22 @@
     "sfen": "4kl3/9/4P4/9/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 詰みとは・1手詰め / 詰みとは / 10"
   },
+  "dac8259c40b594ff": {
+    "sfen": "9/6ngk/4Ns1sp/3g1P1p1/1nG4lP/2P6/PP5S1/1SG3l2/1K7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "db52faf04b0cc034": {
+    "sfen": "9/2n4gk/1L1sL2sp/n1SP3p1/n8/1GP2gn2/PPS1Pl3/1KG6/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "dbd15e491926a209": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -6614,12 +7201,28 @@
     "where": "第6章「終盤の勝ち方」 / 寄せの考え方 / 自玉の安全度を数える / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "dc87a818b8c42f35": {
+    "sfen": "9/6sk1/5gppp/9/9/1P4g2/PS1l5/KGL6/5s3 b B 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "dcafb4ebb9a208eb": {
     "sfen": "6kl1/9/6P2/9/9/9/9/9/9 b G 1",
     "level": "ok",
     "kings": "one-added",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 金と銀 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "dccdf4ebbf662b61": {
+    "sfen": "9/4n1sk1/3g1gppp/L1sP5/9/1P7/PS1g5/KGp6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 歩の使い方 / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "dcf0e6ed93e65187": {
@@ -6629,6 +7232,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/9/9/7b1/5N3/8N b - 1",
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 歩・香・桂 / 2"
+  },
+  "dd16f88270274177": {
+    "sfen": "9/2b4gk/1s1s3sp/1G5p1/9/2P6/PPS1L4/1KG6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 駒得の技のまとめ / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "dd20d4e170697a8c": {
     "sfen": "9/9/9/9/4g4/g3R4/1s7/9/9 b - 1",
@@ -6645,6 +7256,14 @@
     "level": "ok",
     "sfen": "ln4snl/1rs1gkgb1/1p2p1ppp/p1pp1p3/7PS/P8/1PPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
     "where": "第4章「序盤と作戦」 / 棒銀 / 攻めの数と２四歩 / 8"
+  },
+  "ddb6da699847253c": {
+    "sfen": "7k1/3gG1gs1/7pp/3nn4/9/1P2R4/PS2P1n2/KG7/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "de7f486e96303e78": {
     "sfen": "7k1/6pg1/5G1+P1/7+P1/9/9/3G+p4/9/4K4 b s 1",
@@ -6706,6 +7325,14 @@
     "level": "ok",
     "sfen": "lnsg1gsnl/1r3k1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
     "where": "第4章「序盤と作戦」 / 練習: 序盤の次の一手 / 練習: 次の一手のまとめ / 2"
+  },
+  "e0673ac6448dd753": {
+    "sfen": "9/2n3gk1/6spp/lR4p2/S8/2l2S3/PPPG5/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / おさらい: 歩の使い方 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "e0688a411781c066": {
     "findings": [],
@@ -6825,6 +7452,14 @@
     "level": "ok",
     "sfen": "9/1g1p5/2k6/9/9/S8/R8/9/9 b - 1",
     "where": "第1章「駒とルール」 / 練習: ルール / 練習: ルールのまとめ / 1"
+  },
+  "e3ae3d31c05dcaae": {
+    "sfen": "3B3k1/6gs1/6spp/6n2/5S3/1P3p3/PS7/KG1p5/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 大駒と攻めの判断 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "e3b2b8c707bfcc48": {
     "findings": [],
@@ -7091,12 +7726,28 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 受けるか攻めるか / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "ec04527b056bf1ef": {
+    "sfen": "1k7/1sg6/pp7/3p5/1n1b3R1/2G6/7PP/2p3GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "ec147e4019a8af63": {
     "sfen": "5gsnl/4g1k2/4+B2L1/4L2+R1/5+p3/7+p1/P2P5/2K1G4/LNS6 b GPp 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 銀 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "ecd0a8876a15347d": {
+    "sfen": "9/6gk1/4s1spp/6p2/4pn3/1P3g3/PS2N2B1/KG7/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "ece97dbe4d6c1800": {
@@ -7140,6 +7791,14 @@
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 練習（応用）: かわし方を選ぶ / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "ed47e2158d871962": {
+    "sfen": "4B4/1p4sk1/s4gppp/1b7/2S6/2P3G2/PPS6/1KG6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / おさらい: 歩の使い方 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "eda1b0c278436409": {
@@ -7196,6 +7855,14 @@
     "level": "ok",
     "sfen": "ln2kgsnl/1r1sg2b1/ppp1ppppp/3p5/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 1"
+  },
+  "ef2c6e228ee945ce": {
+    "sfen": "9/kg7/ps7/1pS6/nn1Gb4/3S5/4P2PP/l5GS1/7K1 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "ef6fcbdb628fa4da": {
     "findings": [],
@@ -7571,6 +8238,14 @@
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 得な取り方 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "f731c8593f72d814": {
+    "sfen": "7k1/6gs1/7pp/9/5n3/4Pn1n1/PP2GG3/1SG6/1K7 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 守りがあっても本物の狙い / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f7712d342fb757c8": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7587,6 +8262,14 @@
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 1手詰めのまとめ / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "f7f9663b447d5ffb": {
+    "sfen": "9/kgb6/psn6/1p1G5/9/6P2/3l2SPP/6GK1/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 歩の使い方 / 叩きの歩 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f82c417e21fafe54": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7594,6 +8277,14 @@
     "level": "ok",
     "sfen": "2k6/2ng5/2N6/+R8/9/9/9/9/9 b - 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 実戦の1手詰め / 6"
+  },
+  "f83b04f27f897544": {
+    "sfen": "9/3p2sk1/5gppp/9/4S1s2/1gl2B3/PPPG5/1KS5N/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 守りがあっても本物の狙い / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "f87939a8a0f6ea2f": {
     "findings": [],
@@ -7611,12 +8302,28 @@
     "where": "第1章「駒とルール」 / 練習: ルール / 練習: 打つ / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "f9b80627a3bd113b": {
+    "sfen": "9/6sk1/5gppp/1p7/1s4N2/GRPn5/PPS1N4/1KG6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f9d6139b00efcfe7": {
     "sfen": "9/9/9/3G5/9/3R5/9/9/3r5 b - 1",
     "level": "ok",
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 反則 / おさらい: 成る・成らない / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "fa20963214d77943": {
+    "sfen": "9/6gk1/6spp/2L3p2/4Ng1n1/4gS3/PPPGPn3/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 中盤の考え方のまとめ / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "fa5147a6eb54298f": {
@@ -7817,6 +8524,14 @@
     "sfen": "9/9/9/3s5/2bl5/2B1s4/1N7/9/9 b - 1",
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 次の一手のまとめ / 4"
   },
+  "fcc2e7b7dcaff095": {
+    "sfen": "2l4k1/6gs1/3n3pp/4bl3/9/2P6/PPS2l3/1KG1N4/9 b R 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 練習（応用）: 駒得の技 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "fce41d3b98c0b916": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7832,6 +8547,14 @@
     "level": "ok",
     "sfen": "lnsgk1snl/4gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 5"
+  },
+  "fd26983e7d82517b": {
+    "sfen": "9/2b3gk1/3gN1spp/3P1lp2/9/2s6/PPPG5/1KS6/9 b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "fd8672afffb394ad": {
     "findings": [],
@@ -7915,6 +8638,14 @@
     "level": "ok",
     "sfen": "lns1kgsnl/1r2g2b1/ppppppppp/9/9/2PPPP2P/PPB3PP1/2SR2SK1/LN1G1G1NL b - 1",
     "where": "第4章「序盤と作戦」 / 美濃囲いと舟囲い / 美濃囲いの形 / 8"
+  },
+  "ff7a04ff3ca798dc": {
+    "sfen": "7k1/6gs1/N1n4pp/1p7/1Ss6/G2p1N3/PPPG5/1KS6/9 b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第5章「中盤の戦い方」 / 駒得の技 / 駒得の技のまとめ / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "ff8f6a6c84e76c34": {
     "findings": [],

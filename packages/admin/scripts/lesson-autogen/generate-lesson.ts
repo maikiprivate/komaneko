@@ -24,7 +24,7 @@
  *   <out>/son-wo-shinai-course.md
  *   <out>/joban-sakusen-course.json … コース「序盤と作戦」（入門 第4章。4ユニット・20レッスン＋おさらい3つ）
  *   <out>/joban-sakusen-course.md
- *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。2ユニット・10レッスン＋おさらい1つ）
+ *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。5ユニット・21レッスン＋おさらい3つ）
  *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
