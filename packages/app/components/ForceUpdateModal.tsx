@@ -1,75 +1,87 @@
 /**
- * 強制アップデートモーダル
+ * 強制アップデートの画面
  *
- * アプリが最小バージョン未満の場合に表示され、
- * ストアへの遷移を促す。閉じることはできない。
+ * - 最低より古い（required）: 閉じられない。駒猫・「新しいバージョンにしてにゃ」・ストアをひらく
+ * - 推奨より古い（recommended）: 閉じられるお知らせ（1日1回まで。決めるのは useAppUpdateCheck）
+ * ストアの URL は管理画面で入れる（なければ Android は Play、iPhone は「さがしてね」の文）。
+ * 詳細 docs/designs/force-update.md
  */
 
-import { useEffect, useState } from 'react'
-import { Alert, Linking, Modal, Platform, StyleSheet, View } from 'react-native'
+import { Alert, Image, Linking, Modal, StyleSheet, View } from 'react-native'
 
-import { PrimaryButton, Text } from '@/components/ui'
+import { PrimaryButton, Text, TextButton } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { borderWidth, radius } from '@/constants/Theme'
+import { resolveStoreUrl } from '@/lib/version/appUpdateState'
+import { dismissRecommendUpdate, useAppUpdateView } from '@/lib/version/useAppUpdateCheck'
+import { getInstalledAppVersion } from '@/lib/version/versionUtils'
 
-import { isUpdateRequired, subscribeToUpdateStatus } from '../lib/version/updateStore'
-import { getAppVersion } from '../lib/version/versionUtils'
+const characterImage = require('@/assets/images/character/sitting.png')
 
-// ストアURL（リリース時に実際のURLに変更）
-const APP_STORE_URL = 'https://apps.apple.com/app/id000000000' // TODO: 実際のApp Store URLに変更
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.komaneko.app'
+const { palette } = Colors
+
+async function openStore(url: string) {
+  try {
+    await Linking.openURL(url)
+  } catch {
+    Alert.alert('ストアをひらけませんでした', 'ストアのアプリで「駒猫」をさがしてください。')
+  }
+}
 
 export function ForceUpdateModal() {
-  const [visible, setVisible] = useState(isUpdateRequired())
+  const { status, policy, platform, recommendVisible } = useAppUpdateView()
+  const required = status === 'required'
+  const visible = required || (status === 'recommended' && recommendVisible)
+  if (!visible || !platform) return null
 
-  useEffect(() => {
-    const unsubscribe = subscribeToUpdateStatus((required) => {
-      setVisible(required)
-    })
-    return unsubscribe
-  }, [])
-
-  const handleUpdate = async () => {
-    const storeUrl = Platform.OS === 'ios' ? APP_STORE_URL : PLAY_STORE_URL
-    try {
-      const supported = await Linking.canOpenURL(storeUrl)
-      if (supported) {
-        await Linking.openURL(storeUrl)
-      } else {
-        Alert.alert('エラー', 'ストアを開けませんでした。手動でアプリストアを確認してください。')
-      }
-    } catch {
-      Alert.alert('エラー', 'ストアを開けませんでした。手動でアプリストアを確認してください。')
-    }
-  }
-
-  if (!visible) return null
+  const storeUrl = resolveStoreUrl(platform, policy?.storeUrl)
+  const message = policy?.message
+  const currentVersion = getInstalledAppVersion()
+  const targetVersion = required ? policy?.minVersion : policy?.recommendedVersion
 
   return (
     <Modal
-      visible={visible}
+      visible
       transparent
       animationType="fade"
-      onRequestClose={() => {
-        // Androidのバックボタンで閉じさせない
-      }}
+      // Android の戻るでは、閉じられない画面は閉じない
+      onRequestClose={required ? () => {} : dismissRecommendUpdate}
     >
-      <View style={styles.overlay}>
+      <View
+        style={styles.overlay}
+        testID={required ? 'force-update-required' : 'force-update-recommended'}
+      >
         <View style={styles.container}>
-          <Text style={styles.title}>アップデートが必要です</Text>
-          <Text style={styles.message}>
-            新しいバージョンが利用可能です。{'\n'}
-            アプリを更新してください。
+          <Image source={characterImage} style={styles.character} resizeMode="contain" />
+          <Text style={styles.title}>
+            {required ? '新しいバージョンにしてにゃ' : '新しいバージョンが出たにゃ'}
           </Text>
-          <Text style={styles.version}>現在のバージョン: {getAppVersion()}</Text>
-          <PrimaryButton label="ストアを開く" onPress={handleUpdate} style={styles.button} />
+          <Text style={styles.body}>
+            {required
+              ? 'このバージョンは、もう使えなくなりました。ストアで駒猫を新しくしてから、また遊んでね。'
+              : 'ストアで新しくすると、もっと楽しく遊べるよ。'}
+          </Text>
+          {message ? <Text style={styles.message}>{message}</Text> : null}
+          <Text style={styles.version}>
+            いまのバージョン {currentVersion ?? '不明'}
+            {targetVersion ? `（${required ? '必要' : 'おすすめ'}: ${targetVersion} 以上）` : ''}
+          </Text>
+          {storeUrl ? (
+            <PrimaryButton
+              label="ストアをひらく"
+              onPress={() => openStore(storeUrl)}
+              style={styles.button}
+              accessibilityLabel="ストアをひらいて新しいバージョンにする"
+            />
+          ) : (
+            <Text style={styles.hint}>App Store で「駒猫」をさがしてね。</Text>
+          )}
+          {required ? null : <TextButton label="あとで" onPress={dismissRecommendUpdate} />}
         </View>
       </View>
     </Modal>
   )
 }
-
-const { palette } = Colors
 
 const styles = StyleSheet.create({
   overlay: {
@@ -86,30 +98,50 @@ const styles = StyleSheet.create({
     borderColor: palette.line,
     padding: 24,
     width: '100%',
-    maxWidth: 320,
+    maxWidth: 340,
     alignItems: 'center',
+    gap: 10,
+  },
+  character: {
+    width: 104,
+    height: 104,
   },
   title: {
     fontSize: 20,
     fontWeight: '900',
     color: palette.ink,
-    marginBottom: 12,
+    textAlign: 'center',
+    lineHeight: 28,
   },
-  message: {
+  body: {
     fontSize: 15,
     fontWeight: '500',
     color: palette.inkSub,
-    textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 8,
+    alignSelf: 'stretch',
+  },
+  message: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: palette.orangeInk,
+    lineHeight: 21,
+    alignSelf: 'stretch',
   },
   version: {
     fontSize: 12,
     fontWeight: '700',
     color: palette.inkMute,
-    marginBottom: 20,
+    textAlign: 'center',
+  },
+  hint: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: palette.ink,
+    textAlign: 'center',
+    marginTop: 6,
   },
   button: {
     width: '100%',
+    marginTop: 6,
   },
 })

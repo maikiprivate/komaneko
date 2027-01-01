@@ -32,6 +32,7 @@ model User {
   skipTestAttempts SkipTestAttempt[]
   lessonSkips      LessonSkipUnlock[]
   activeDays       UserActiveDay[]
+  appVersionEdits  AppVersionSetting[]
 
   @@index([createdAt])
   @@index([lastActiveAt])
@@ -376,4 +377,20 @@ model LessonSkipUnlock {
   @@unique([userId, courseId])
   @@index([courseId])
   @@map("lesson_skip_unlocks")
+}
+
+// 強制アップデート: プラットフォームごとの最低・推奨の版とストアの URL（管理画面で変える）。
+// 行がない・列が NULL なら何も求めない。docs/designs/force-update.md
+model AppVersionSetting {
+  platform           String   @id // ios | android
+  minVersion         String?  @map("min_version") // これより古いと使えない
+  recommendedVersion String?  @map("recommended_version") // これより古いとお知らせ（閉じられる）
+  storeUrl           String?  @map("store_url")
+  message            String? // 画面に出す文（任意）
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  updatedById        String?  @map("updated_by_id") // 変えた管理者
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("app_version_settings")
 }

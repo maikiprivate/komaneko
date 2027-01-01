@@ -17,6 +17,7 @@ const navItems = [
   { path: '/skip-test', label: '飛び級', icon: 'rocket' },
   { path: '/feedback', label: 'ご意見', icon: 'chat' },
   { path: '/users', label: 'ユーザー', icon: 'users' },
+  { path: '/app-version', label: 'アプリの版', icon: 'phone' },
   { path: '/backup', label: 'バックアップ', icon: 'archive' },
 ]
 
@@ -110,6 +111,22 @@ function NavIcon({ name, className }: { name: string; className?: string }) {
           strokeLinejoin="round"
           strokeWidth={1.5}
           d="M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"
+        />
+      </svg>
+    ),
+    phone: (
+      <svg
+        className={className}
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.5}
+          d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
         />
       </svg>
     ),

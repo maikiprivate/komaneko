@@ -22,7 +22,7 @@ primary_region = "nrt"
   NODE_ENV = "production"
   HOST = "0.0.0.0"
   PORT = "3000"
-  # MIN_APP_VERSION は強制アップデートを使うときだけ設定する（既定 0.0.0 で無効）
+  # 強制アップデートは DB（管理画面「アプリの版」）で決める。docs/designs/force-update.md
   # DATABASE_URL・JWT_SECRET・ALLOWED_ORIGINS は fly secrets で設定する
 
 [http_service]

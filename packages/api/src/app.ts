@@ -3,6 +3,7 @@ import cors from '@fastify/cors'
 import rateLimit from '@fastify/rate-limit'
 import Fastify, { type FastifyPluginAsync } from 'fastify'
 import { prisma } from './db/client.js'
+import { adminAppVersionRouter } from './modules/admin/app-version/app-version.router.js'
 import { adminBackupRouter } from './modules/admin/backup/backup.router.js'
 import { adminDashboardRouter } from './modules/admin/dashboard/dashboard.router.js'
 import { adminFeedbackRouter } from './modules/admin/feedback/feedback.router.js'
@@ -11,6 +12,7 @@ import { adminLessonRouter } from './modules/admin/lesson/lesson.router.js'
 import { adminSkipTestRouter } from './modules/admin/skip-test/skip-test.router.js'
 import { adminTsumeshogiRouter } from './modules/admin/tsumeshogi/tsumeshogi.router.js'
 import { adminUsersRouter } from './modules/admin/users/users.router.js'
+import { appVersionRouter } from './modules/app-version/app-version.router.js'
 import { authRouter } from './modules/auth/auth.router.js'
 import { dailyRouter } from './modules/daily/daily.router.js'
 import { feedbackRouter } from './modules/feedback/feedback.router.js'
@@ -46,7 +48,6 @@ export async function buildApp(options: BuildAppOptions = {}) {
   await app.register(cors, {
     origin: isDev ? true : process.env.ALLOWED_ORIGINS?.split(',') || false,
     credentials: true,
-    exposedHeaders: ['X-Min-App-Version'],
   })
 
   // レート制限（1分間に100リクエストまで）。利用者の IP ごとに数える
@@ -59,13 +60,6 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   // エラーハンドラを登録
   app.setErrorHandler(errorHandler)
-
-  // 全レスポンスに最小アプリバージョンをヘッダーで付与
-  // デフォルト0.0.0: 環境変数未設定時は強制アップデートを無効化
-  const minAppVersion = process.env.MIN_APP_VERSION || '0.0.0'
-  app.addHook('onSend', async (_request, reply) => {
-    reply.header('X-Min-App-Version', minAppVersion)
-  })
 
   // ルートエンドポイント
   app.get('/', async () => {
@@ -89,6 +83,9 @@ export async function buildApp(options: BuildAppOptions = {}) {
       })
     }
   })
+
+  // 強制アップデート（アプリの版）API。ログイン不要。docs/designs/force-update.md
+  await app.register(appVersionRouter, { prefix: '/api/app-version' })
 
   // 認証API
   await app.register(authRouter, { prefix: '/api/auth' })
@@ -131,6 +128,9 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   // 管理者用 ユーザーAPI（見るだけ）
   await app.register(adminUsersRouter, { prefix: '/api/admin/users' })
+
+  // 管理者用 強制アップデート（アプリの版）API
+  await app.register(adminAppVersionRouter, { prefix: '/api/admin/app-version' })
 
   // 管理者用 ダッシュボードAPI
   await app.register(adminDashboardRouter, { prefix: '/api/admin/dashboard' })

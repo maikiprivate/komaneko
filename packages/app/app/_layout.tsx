@@ -19,6 +19,7 @@ import { AuthProvider, useAuth } from '@/lib/auth/AuthContext'
 import { initErrorReporting, reportError } from '@/lib/monitoring/errorReporting'
 import { preloadPieceImages } from '@/lib/shogi/preloadPieceImages'
 import { saveStreakData } from '@/lib/streak/streakStorage'
+import { useAppUpdateCheck } from '@/lib/version/useAppUpdateCheck'
 
 /** ナビゲーションの背景もクリームにそろえる（画面遷移中に白が見えないように） */
 const navigationTheme = {
@@ -80,6 +81,9 @@ function RootLayoutNav() {
   const { palette } = useTheme()
   const { isLoading, isAuthenticated, user } = useAuth()
   const userId = user?.userId
+
+  // 強制アップデート: 起動したとき・前面に戻ったときに確かめる（ログインの前・ゲストでも）
+  useAppUpdateCheck()
 
   // 認証状態の読み込みが完了したらスプラッシュを非表示
   useEffect(() => {

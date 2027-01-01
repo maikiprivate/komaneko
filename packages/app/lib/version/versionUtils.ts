@@ -1,16 +1,28 @@
 /**
- * バージョン比較ユーティリティ
+ * アプリの版（設定画面の表示・強制アップデートで比べる版）
  */
 
-import { compareVersions, isValidVersion } from '@komaneko/shared'
 import * as Application from 'expo-application'
 import Constants, { ExecutionEnvironment } from 'expo-constants'
 import { Platform } from 'react-native'
 
 import { formatAppVersionLabel } from './appVersionLabel'
 
-// 共有パッケージから再エクスポート
-export { compareVersions, isValidVersion }
+/** Expo Go のアプリの ID（Android・iOS） */
+const EXPO_GO_APPLICATION_IDS = ['host.exp.exponent', 'host.exp.Exponent']
+
+/**
+ * Expo Go で動いているか
+ *
+ * SDK 58 の Expo Go（Android）は executionEnvironment が 'bare' になることがあるので、
+ * アプリの ID でも確かめる（2027-01-01 にエミュレーターで確認）。
+ */
+export function isExpoGo(): boolean {
+  return (
+    Constants.executionEnvironment === ExecutionEnvironment.StoreClient ||
+    EXPO_GO_APPLICATION_IDS.includes(Application.applicationId ?? '')
+  )
+}
 
 /**
  * アプリの現在のバージョンを取得
@@ -20,34 +32,24 @@ export function getAppVersion(): string {
 }
 
 /**
+ * 強制アップデートで比べる版（ストアで入れたビルドの版）
+ *
+ * ビルドに入った版（nativeApplicationVersion）を使う。EAS Update（OTA）を当てると
+ * expoConfig.version は OTA の app.json の値になり、ビルドの版とずれることがあるため。
+ * Expo Go では nativeApplicationVersion が Expo Go 自身の版になるので app.json の版を使う。
+ */
+export function getInstalledAppVersion(): string | null {
+  if (isExpoGo()) {
+    return Constants.expoConfig?.version ?? null
+  }
+  return Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? null
+}
+
+/**
  * 設定画面に出すバージョン（「1.0.0（ビルド 1）」）
  */
 export function getAppVersionLabel(): string {
   // Expo Go（storeClient）では nativeBuildVersion が Expo Go 自身の番号になるので使わない
-  const nativeBuild =
-    Constants.executionEnvironment === ExecutionEnvironment.StoreClient
-      ? null
-      : Application.nativeBuildVersion
+  const nativeBuild = isExpoGo() ? null : Application.nativeBuildVersion
   return formatAppVersionLabel(Constants.expoConfig, Platform.OS, nativeBuild)
-}
-
-/**
- * アプリが最小バージョン以上かチェック
- * @param minVersion 最小必須バージョン
- * @returns true: 更新不要, false: 更新必要
- */
-export function isAppVersionValid(minVersion: string): boolean {
-  // バリデーション: 不正な形式の場合は更新不要として扱う（安全側に倒す）
-  if (!isValidVersion(minVersion)) {
-    console.warn(`Invalid minVersion format received: ${minVersion}`)
-    return true
-  }
-
-  const currentVersion = getAppVersion()
-  if (!isValidVersion(currentVersion)) {
-    console.warn(`Invalid app version: ${currentVersion}`)
-    return true
-  }
-
-  return compareVersions(currentVersion, minVersion) >= 0
 }

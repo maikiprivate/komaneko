@@ -6,6 +6,7 @@ import { Navigate, createBrowserRouter } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { useAuth } from './hooks/useAuth'
 import { isKifuMenuEnabled } from './lib/kifu/kifu'
+import { AppVersion } from './pages/AppVersion'
 import { Backup } from './pages/Backup'
 import { Dashboard } from './pages/Dashboard'
 import { Feedback } from './pages/Feedback'
@@ -117,6 +118,10 @@ export const router = createBrowserRouter([
             { path: 'kifu/:id', element: <KifuView /> },
           ]
         : []),
+      {
+        path: 'app-version',
+        element: <AppVersion />,
+      },
       {
         path: 'backup',
         element: <Backup />,

@@ -1190,7 +1190,7 @@ packages/admin/src/
 - [x] サーバーが全 API レスポンスに `X-Min-App-Version` ヘッダを付与（環境変数 `MIN_APP_VERSION`、既定値 `0.0.0` で無効）
 - [x] アプリがヘッダを見て、バージョン不足時に `ForceUpdateModal` を表示
 - [x] バージョン比較ロジックを `@komaneko/shared` に追加（テスト付き）
-- [ ] ストア URL が仮の値（App Store の ID が未定）→ Phase 18 で差し替え
+- [x] ストア URL が仮の値（App Store の ID が未定）→ `feature/force-update` で DB と管理画面「アプリの版」に置きかえ（ヘッダと `MIN_APP_VERSION` はやめた。`docs/designs/force-update.md`）。リリースのときに管理画面でストアの URL を入れる
 
 **駒猫の動的セリフシステム**（`ae6a5e1`、`c9988c7`、`fa71865`）
 - [x] `packages/app/lib/dialogue/`: 時間帯・ストリーク・状況に応じてセリフを選ぶ（条件マッチング＋レアリティ重み付け、重複回避）

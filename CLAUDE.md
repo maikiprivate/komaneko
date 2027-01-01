@@ -265,7 +265,7 @@ users ─────┬──── sessions（匿名対応）
 
 ### ロードマップ外で実装済みの機能
 
-- **強制アップデート**（`e3f1c2b`、`8c28a3f`）: サーバーが全レスポンスに `X-Min-App-Version` ヘッダを付与（`MIN_APP_VERSION`、既定 `0.0.0` で無効）。アプリは `ForceUpdateModal` を表示。比較ロジックは `@komaneko/shared`。ストアURLは仮の値
+- **強制アップデート**（`feature/force-update`）: iPhone・Android ごとの最低・推奨バージョン・ストアの URL・文を DB（`app_version_settings`）に置き、管理画面「アプリの版」で変える（保存の前に「前 → 後」の確認）。アプリは起動したとき・前面に戻ったときに `GET /api/app-version?platform=`（ログイン不要）を読み、最低より古いと閉じられない画面、推奨より古いと1日1回のお知らせ。値がない・通信できないときは止めない。比べるのはビルドの版（`nativeApplicationVersion`）。Expo Go・開発中は飛ばす（`EXPO_PUBLIC_FORCE_UPDATE_CHECK=1` で確かめる）。前の `X-Min-App-Version` ヘッダと `MIN_APP_VERSION` はやめた。詳細 `docs/designs/force-update.md`
 - **駒猫の動的セリフシステム**（`ae6a5e1`、`c9988c7`、`fa71865`）: `packages/app/lib/dialogue/`。時間帯・ストリーク・状況でセリフを選択（ホーム・詰将棋・レッスン）
 - **詰将棋のカーソル型ページネーション**（`problemNumber` + `afterNumber`）、**ステータスフィルタ**（`statusFilter`: solved / in_progress / unsolved）、**後手番対応**（SFEN の手番から視点を決定）
 - **詰将棋の問題選び・インポート**（`feature/tsumeshogi-import`）: 元データ（実戦の終盤の局面）をソルバーで確かめ、簡単な順に選んで `packages/api/scripts/tsumeshogi/output/selected/` に出し、`pnpm import:tsumeshogi` で DB に追加する。詳細 `docs/designs/tsumeshogi-import.md`

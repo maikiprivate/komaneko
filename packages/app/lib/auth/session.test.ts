@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest'
 
 // client.ts が読む端末の機能は使わない
 vi.mock('./tokenStorage', () => ({ getToken: async () => null }))
-vi.mock('../version/updateStore', () => ({ checkMinVersionFromHeaders: () => {} }))
 
 import { ApiError } from '../api/client'
 import { isInvalidSessionError, toAuthState } from './session'
