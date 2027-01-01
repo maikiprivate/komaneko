@@ -12,7 +12,11 @@
       "bundleIdentifier": "com.komaneko.app",
       "buildNumber": "1",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsLocalNetworking": true
+        }
       }
     },
     "android": {
@@ -46,11 +50,22 @@
           }
         }
       ],
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-font",
       "expo-web-browser",
       "expo-status-bar",
-      "@sentry/react-native"
+      [
+        "@sentry/react-native",
+        {
+          "organization": "maikishinbo",
+          "project": "komaneko-app"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
