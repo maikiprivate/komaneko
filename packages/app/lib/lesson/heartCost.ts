@@ -7,7 +7,7 @@
 
 import { defaultLessonHeartCost, isLessonHeartCost } from '@komaneko/shared'
 
-import type { LessonData } from '../api/lesson'
+import type { LessonData } from '../api/lessonTypes'
 
 /**
  * 使うハートの数
