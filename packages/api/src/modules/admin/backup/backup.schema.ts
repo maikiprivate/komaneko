@@ -6,6 +6,7 @@ import { z } from 'zod'
 
 import {
   courseStatusSchema,
+  lessonHeartCostSchema,
   lessonKindSchema,
   lessonStepContentSchema,
   lessonStepTypeSchema,
@@ -109,6 +110,11 @@ export const lessonExportSchema = z.object({
   title: z.string(),
   /** レッスンの種類（省略時は normal。review = おさらい。今までのファイルはすべて normal） */
   kind: lessonKindSchema.default('normal'),
+  /**
+   * 完了で使うハートの数（0〜10）。省略・null は自動（座学・おさらいは0、ほかは1）。
+   * 今までのファイルと自動生成のファイルは書かない（自動）
+   */
+  heartCost: lessonHeartCostSchema.optional(),
   problems: z.array(lessonProblemExportSchema),
 })
 

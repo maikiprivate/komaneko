@@ -27,6 +27,11 @@ const FIELD_LABELS: Record<string, string> = {
   duplicateAction: '重複時の動作',
   dryRun: '試しに取り込む',
   filename: 'ファイル名',
+  minVersion: '最低バージョン',
+  recommendedVersion: '推奨バージョン',
+  storeUrl: 'ストアの URL',
+  platform: 'プラットフォーム',
+  message: '表示する文',
 }
 
 function label(field: string): string {

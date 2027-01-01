@@ -8,7 +8,8 @@
  *
  * slide・quiz の中身は LessonProblem.content（JSON）に入れる。move の content は null か、
  * ヒントだけ（MoveStepContent。応用・実戦の問題で、答えの駒を光らせる代わりに見る場所と考え方を出す）。
- * 指す問題を1つも含まないレッスンと、おさらい（復習）のレッスンはハートを使わない（lessonUsesHearts）。
+ * ハートの数はレッスンごとに管理画面で決める（Lesson.heartCost）。決めていなければ、
+ * 指す問題を1つも含まないレッスンと、おさらい（復習）のレッスンは 0、ほかは 1（lessonHeartCost）。
  *
  * 詳細: docs/designs/lesson-lecture-steps.md
  */
@@ -218,18 +219,57 @@ export function normalizeLessonKind(value: unknown): LessonKind {
   return isLessonKind(value) ? value : 'normal'
 }
 
+/** 1レッスンで使えるハートの数の上限（ハートの最大と同じ） */
+export const LESSON_HEART_COST_MAX = 10
+
+/** レッスンに決めたハートの数として正しいか（0〜LESSON_HEART_COST_MAX の整数） */
+export function isLessonHeartCost(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= LESSON_HEART_COST_MAX
+  )
+}
+
 /**
- * レッスンの完了でハートを使うか
+ * 決めていないときのハートの数（自動）
  *
- * - おさらい（kind = review）のレッスンは使わない
- * - 指す問題を1つも含まないレッスン（座学だけ）は使わない
+ * - おさらい（kind = review）のレッスンは 0
+ * - 指す問題を1つも含まないレッスン（座学だけ）は 0
+ * - ほかは 1
+ */
+export function defaultLessonHeartCost(
+  steps: ReadonlyArray<{ type?: unknown }>,
+  kind?: unknown,
+): number {
+  if (normalizeLessonKind(kind) === 'review') return 0
+  return steps.some((step) => normalizeLessonStepType(step.type) === 'move') ? 1 : 0
+}
+
+/**
+ * レッスンの完了で使うハートの数
+ *
+ * 管理画面でレッスンに数を決めていれば（heartCost が 0〜10）それを使う。
+ * 決めていなければ（null・なし）自動の数（defaultLessonHeartCost）。
+ */
+export function lessonHeartCost(
+  steps: ReadonlyArray<{ type?: unknown }>,
+  kind?: unknown,
+  heartCost?: unknown,
+): number {
+  return isLessonHeartCost(heartCost) ? heartCost : defaultLessonHeartCost(steps, kind)
+}
+
+/**
+ * レッスンの完了でハートを使うか（使う数が1以上か）
  */
 export function lessonUsesHearts(
   steps: ReadonlyArray<{ type?: unknown }>,
   kind?: unknown,
+  heartCost?: unknown,
 ): boolean {
-  if (normalizeLessonKind(kind) === 'review') return false
-  return steps.some((step) => normalizeLessonStepType(step.type) === 'move')
+  return lessonHeartCost(steps, kind, heartCost) > 0
 }
 
 /** 種類ごとの数 */

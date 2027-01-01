@@ -2,10 +2,9 @@
  * コース行コンポーネント
  */
 
-import type { LessonKind } from '@komaneko/shared'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { Course, CourseStatus } from '../../mocks/lessonData'
+import type { Course, CourseStatus, Lesson } from '../../mocks/lessonData'
 import { ActionButton, ChevronIcon, OrderButtons, StatusBadge } from '../common'
 import { SectionRow } from './SectionRow'
 
@@ -15,7 +14,7 @@ interface CourseRowProps {
   total: number
   onEditCourse: (courseId: string, title: string, description: string, status: CourseStatus) => void
   onEditSection: (sectionId: string, title: string, courseName: string) => void
-  onEditLesson: (lessonId: string, title: string, sectionName: string, kind: LessonKind) => void
+  onEditLesson: (lesson: Lesson, sectionName: string) => void
   onAddSection: (courseId: string, courseName: string) => void
   onAddLesson: (sectionId: string, sectionName: string) => void
   onDeleteLesson: (lessonId: string) => void
@@ -87,7 +86,9 @@ export function CourseRow({
             <StatusBadge status={course.status} />
             {course.status !== 'published' && (
               <span className="text-xs text-slate-400">
-                {archived ? 'アプリに出さない・飛び級の対象にしない' : 'アプリに出さない（作りかけ）'}
+                {archived
+                  ? 'アプリに出さない・飛び級の対象にしない'
+                  : 'アプリに出さない（作りかけ）'}
               </span>
             )}
           </div>

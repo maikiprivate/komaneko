@@ -34,6 +34,14 @@ describe('parseUsersQuery', () => {
   })
 })
 
+describe('parseUsersQuery（ゲストの絞り込み）', () => {
+  it('ゲストだけ・登録した人だけを読み、知らない値は付けない（すべて）', () => {
+    expect(parseUsersQuery(new URLSearchParams('kind=guest')).kind).toBe('guest')
+    expect(parseUsersQuery(new URLSearchParams('kind=registered')).kind).toBe('registered')
+    expect(parseUsersQuery(new URLSearchParams('kind=all'))).not.toHaveProperty('kind')
+  })
+})
+
 describe('nextSort', () => {
   it('同じ項目ならむきを変える', () => {
     expect(nextSort({ sort: 'createdAt', order: 'desc' }, 'createdAt')).toEqual({

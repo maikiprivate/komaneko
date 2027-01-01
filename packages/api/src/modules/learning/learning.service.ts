@@ -7,7 +7,6 @@
 import {
   JST_OFFSET_HOURS,
   getDateString,
-  getYesterdayDateString,
 } from '@komaneko/shared/utils/date'
 import { type PrismaClientOrTx, type PrismaTransactionClient, prisma } from '../../db/client.js'
 import type { HeartsService } from '../hearts/hearts.service.js'
@@ -217,7 +216,7 @@ export class LearningService {
  * 今日も昨日も学習していない場合は0。
  */
 export function calculateCurrentStreak(completedDates: string[], today: string): number {
-  const yesterday = getYesterdayDateString(new Date(), JST_OFFSET_HOURS)
+  const yesterday = getPreviousDate(today)
 
   // 今日も昨日も学習していない → 0
   if (!completedDates.includes(today) && !completedDates.includes(yesterday)) {

@@ -133,13 +133,16 @@ export function JukuPath({ course, width, onLessonPress, onLockedPress }: JukuPa
 /**
  * 丸の種類
  * - review: おさらい（kind = review）
- * - lecture: 座学（指す問題なし。ハートを使わない。古いサーバーは usesHearts を返さない＝指す問題）
+ * - lecture: 座学（指す問題なし。古いサーバーは stepCounts・usesHearts を返さない＝指す問題）
  * - move: ふつうのレッスン
  */
 type NodeKind = 'move' | 'lecture' | 'review'
 
 function nodeKindOf(lesson: LessonSummary): NodeKind {
   if (normalizeLessonKind(lesson.kind) === 'review') return 'review'
+  // 指す問題の数で決める（ハートの数は管理画面で0にできるので、座学かどうかには使わない）。
+  // stepCounts を返さない古いサーバーは usesHearts で見る
+  if (lesson.stepCounts) return lesson.stepCounts.move === 0 ? 'lecture' : 'move'
   return lesson.usesHearts === false ? 'lecture' : 'move'
 }
 

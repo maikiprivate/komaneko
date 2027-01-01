@@ -28,7 +28,21 @@ export interface TrendDay {
 export interface DashboardStats {
   /** 今日（JST の YYYY-MM-DD） */
   today: string
-  users: { total: number; today: number; yesterday: number; last7Days: number; prev7Days: number }
+  /**
+   * ユーザー（管理者を除く）。total・today などはゲストも含めた数。
+   * registered・guests は今の内訳（ゲストがあとで登録すると registered に移る）
+   */
+  users: {
+    total: number
+    today: number
+    yesterday: number
+    last7Days: number
+    prev7Days: number
+    registered: number
+    guests: number
+    /** 今日始めた人のうち、いまゲストの人 */
+    guestsToday: number
+  }
   activeUsers: { today: number; yesterday: number; last7Days: number; prev7Days: number }
   daily: {
     attempts: number
@@ -79,6 +93,7 @@ export class DashboardService {
 
     const [
       usersTotal,
+      guestsTotal,
       signupTimes,
       activeWeek,
       activePrevWeek,
@@ -92,6 +107,7 @@ export class DashboardService {
       lessonContent,
     ] = await Promise.all([
       this.repository.countUsers(),
+      this.repository.countUsers(undefined, true),
       this.repository.findSignupTimes(jstDayStart(now, TREND_DAYS - 1)),
       this.repository.countActiveUsers(jstDate(now, 6), today),
       this.repository.countActiveUsers(jstDate(now, 13), jstDate(now, 7)),
@@ -106,9 +122,11 @@ export class DashboardService {
     ])
 
     const signupsByDate = new Map<string, number>()
+    let guestsToday = 0
     for (const t of signupTimes) {
-      const d = getDateString(t, JST_OFFSET_HOURS)
+      const d = getDateString(t.createdAt, JST_OFFSET_HOURS)
       signupsByDate.set(d, (signupsByDate.get(d) ?? 0) + 1)
+      if (d === today && t.isGuest) guestsToday++
     }
 
     const trend: TrendDay[] = []
@@ -139,6 +157,9 @@ export class DashboardService {
         yesterday: day(1).signups,
         last7Days: sumSignups(0, 6),
         prev7Days: sumSignups(7, 13),
+        registered: usersTotal - guestsTotal,
+        guests: guestsTotal,
+        guestsToday,
       },
       activeUsers: {
         today: day(0).activeUsers,

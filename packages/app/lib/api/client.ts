@@ -6,7 +6,6 @@
  */
 
 import { getToken } from '../auth/tokenStorage'
-import { checkMinVersionFromHeaders } from '../version/updateStore'
 import { API_BASE_URL } from './config'
 
 /** APIエラーコード（バックエンドのerrorCodes.tsと対応） */
@@ -19,6 +18,7 @@ export type ApiErrorCode =
   | 'INVALID_CREDENTIALS'
   | 'EMAIL_ALREADY_EXISTS'
   | 'USERNAME_ALREADY_EXISTS'
+  | 'ALREADY_REGISTERED'
   | 'INVALID_INPUT'
   | 'MISSING_REQUIRED_FIELD'
   | 'USER_NOT_FOUND'
@@ -143,9 +143,6 @@ export async function apiRequest<T>(
       body: body ? JSON.stringify(body) : undefined,
     })
 
-    // 最小バージョンチェック
-    checkMinVersionFromHeaders(response.headers)
-
     const json = await response.json()
 
     if (!response.ok) {
@@ -184,9 +181,6 @@ export async function apiRequestVoid(
       headers: requestHeaders,
       body: body ? JSON.stringify(body) : undefined,
     })
-
-    // 最小バージョンチェック
-    checkMinVersionFromHeaders(response.headers)
 
     // 204 No Content または成功ステータスで空ボディの場合
     if (response.status === 204 || response.ok) {
@@ -227,6 +221,7 @@ export function getErrorMessage(code: ApiErrorCode): string {
     INVALID_CREDENTIALS: 'メールアドレスまたはパスワードが正しくありません',
     EMAIL_ALREADY_EXISTS: 'このメールアドレスは既に使用されています',
     USERNAME_ALREADY_EXISTS: 'このユーザー名は既に使用されています',
+    ALREADY_REGISTERED: 'このアカウントはもう登録してあります',
     INVALID_INPUT: '入力内容を確認してください',
     MISSING_REQUIRED_FIELD: '必須項目が入力されていません',
     USER_NOT_FOUND: 'ユーザーが見つかりません',

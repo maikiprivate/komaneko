@@ -11,6 +11,7 @@ export const ErrorCodes = {
   INVALID_CREDENTIALS: { status: 401, message: 'メールアドレスまたはパスワードが正しくありません' },
   EMAIL_ALREADY_EXISTS: { status: 409, message: 'このメールアドレスは既に使用されています' },
   USERNAME_ALREADY_EXISTS: { status: 409, message: 'このユーザー名は既に使用されています' },
+  ALREADY_REGISTERED: { status: 409, message: 'このアカウントはもう登録してあります' },
 
   // ========== 設定 ==========
   MISSING_JWT_SECRET: { status: 500, message: 'JWT_SECRETが設定されていません' },
@@ -56,6 +57,12 @@ export const ErrorCodes = {
   IMPORT_KEY_CONFLICT: {
     status: 409,
     message: '取り込むファイルの目印（key）が、ほかのコースのものとぶつかっています',
+  },
+
+  // ========== 認証の回数制限 ==========
+  AUTH_RATE_LIMITED: {
+    status: 429,
+    message: 'ログイン・登録が続いています。しばらくしてからもう一度お試しください',
   },
 
   // ========== 今日の1問 ==========

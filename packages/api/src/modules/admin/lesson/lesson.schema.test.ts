@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import {
   createCourseSchema,
+  createLessonSchema,
   createProblemSchema,
   moveTreeSchema,
   updateCourseSchema,
+  updateLessonSchema,
   updateProblemSchema,
 } from './lesson.schema.js'
 
@@ -136,5 +138,29 @@ describe('コースの公開状態（createCourseSchema / updateCourseSchema）'
     expect(result.error?.flatten().fieldErrors.status).toEqual([
       '公開状態は draft・published・archived のどれかにしてください',
     ])
+  })
+})
+
+describe('レッスンのハートの数（createLessonSchema / updateLessonSchema）', () => {
+  const SECTION_ID = '00000000-0000-4000-8000-000000000001'
+
+  it('0〜10 の整数と null（自動）を受け入れる', () => {
+    for (const heartCost of [0, 1, 2, 10, null]) {
+      expect(updateLessonSchema.safeParse({ heartCost }).success).toBe(true)
+    }
+    expect(
+      createLessonSchema.safeParse({ title: 'a', sectionId: SECTION_ID, heartCost: 2 }).success,
+    ).toBe(true)
+  })
+
+  it('省略できる（作るときは自動）', () => {
+    const parsed = createLessonSchema.parse({ title: 'a', sectionId: SECTION_ID })
+    expect(parsed.heartCost).toBeUndefined()
+  })
+
+  it('負の数・小数・11以上・文字は受け付けない', () => {
+    for (const heartCost of [-1, 1.5, 11, '1']) {
+      expect(updateLessonSchema.safeParse({ heartCost }).success).toBe(false)
+    }
   })
 })

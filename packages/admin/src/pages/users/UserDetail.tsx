@@ -9,6 +9,7 @@ import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { type UserDetail as UserDetailData, getUserDetail } from '../../api/users'
+import { GuestBadge } from '../../components/users/GuestBadge'
 import { kindLabel, ratingLabel } from '../../lib/feedback/format'
 import { attemptStatusLabel } from '../../lib/skipTest/format'
 import {
@@ -136,14 +137,22 @@ export function UserDetail() {
         <div className="mt-2 flex items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-800">
-              {account.username || `${account.id.slice(0, 8)}…`}
+              {account.username ||
+                (account.isAnonymous
+                  ? `ゲスト ${account.id.slice(0, 8)}`
+                  : `${account.id.slice(0, 8)}…`)}
+              {account.isAnonymous && <GuestBadge className="ml-2 align-middle text-xs" />}
               {account.role === 'admin' && (
                 <span className="ml-2 align-middle px-1.5 py-0.5 text-xs rounded bg-slate-800 text-white">
                   管理者
                 </span>
               )}
             </h1>
-            <p className="mt-1 text-sm text-slate-500 break-all">{account.email ?? 'メールなし'}</p>
+            <p className="mt-1 text-sm text-slate-500 break-all">
+              {account.isAnonymous
+                ? 'ログインせずに始めた人（メール・パスワードなし）。アプリを消すと本人もたどれない'
+                : (account.email ?? 'メールなし')}
+            </p>
           </div>
           <button
             type="button"

@@ -8,6 +8,10 @@ import { z } from 'zod'
 export const USER_SORT_KEYS = ['createdAt', 'lastActiveAt', 'username'] as const
 export type UserSortKey = (typeof USER_SORT_KEYS)[number]
 
+/** 一覧の絞り込み（すべて・登録した人・ゲスト） */
+export const USER_KIND_FILTERS = ['all', 'registered', 'guest'] as const
+export type UserKindFilter = (typeof USER_KIND_FILTERS)[number]
+
 /** 一覧の1ページの既定の件数・上限 */
 export const USERS_DEFAULT_PER_PAGE = 20
 export const USERS_MAX_PER_PAGE = 100
@@ -20,6 +24,8 @@ export const listUsersQuerySchema = z.object({
     .max(100)
     .optional()
     .transform((v) => (v ? v : undefined)),
+  /** 登録した人だけ・ゲストだけ（省略はすべて） */
+  kind: z.enum(USER_KIND_FILTERS).default('all'),
   sort: z.enum(USER_SORT_KEYS).default('createdAt'),
   order: z.enum(['asc', 'desc']).default('desc'),
   page: z.coerce.number().int().min(1).default(1),

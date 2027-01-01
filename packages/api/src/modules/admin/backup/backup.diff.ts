@@ -150,6 +150,7 @@ export interface CourseForDiff {
       order: number
       title: string
       kind: string
+      heartCost: number | null
       problems: {
         order: number
         sfen: string
@@ -264,6 +265,7 @@ export function addOverwriteToDiff(
         currentLesson.title !== lesson.title ||
         currentLesson.order !== lesson.order ||
         currentLesson.kind !== lesson.kind ||
+        currentLesson.heartCost !== lesson.heartCost ||
         currentLesson.section !== section.title ||
         problemsFingerprint(currentLesson.problems) !== problemsFingerprint(lesson.problems)
       if (changed) {
