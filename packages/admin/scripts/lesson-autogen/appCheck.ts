@@ -357,9 +357,14 @@ export const BY_META: Record<
     const piece = meta.piece as PieceType
     if (m.type !== 'drop' || m.piece !== piece) return false
     const next = appApply(c.state, m)
+    // ねらう駒と同じ種類の相手の駒が2枚あるときは、どちらをねらっても正解（指示文は駒の種類しか言わない）
     const target = meta.target as Position
+    const tt = c.state.board[target.row][target.col]?.type
     const aims = appGetPossibleMoves(next.board, m.to, { type: piece, owner: 'sente' }).some(
-      (p: Position) => samePos(p, target),
+      (p: Position) => {
+        const x = c.state.board[p.row][p.col]
+        return x?.owner === 'gote' && x.type === tt
+      },
     )
     return aims && !recapturable(c.state, m)
   },
@@ -369,8 +374,20 @@ export const BY_META: Record<
   'safe-move': (m, c, meta) =>
     pieceOf(c.state, m) === meta.piece && !captures(m, c) && !recapturable(c.state, m),
   // 駒の損得がいちばん大きい手（第3章「損をしない」の交換・ねらってきた駒を取る）
-  'best-gain': (m, c) =>
-    appMoveGain(c.state, m) === Math.max(...c.legal.map((x) => appMoveGain(c.state, x))),
+  // sameSquare（交換の型）: いちばん得な手と同じ駒・同じマスへの手（成る・成らない）も正解
+  'best-gain': (m, c, meta) => {
+    const best = Math.max(...c.legal.map((x) => appMoveGain(c.state, x)))
+    if (appMoveGain(c.state, m) === best) return true
+    if (!meta.sameSquare || !m.from) return false
+    const from = m.from
+    return c.legal.some(
+      (x) =>
+        x.from !== undefined &&
+        samePos(x.from, from) &&
+        samePos(x.to, m.to) &&
+        appMoveGain(c.state, x) === best,
+    )
+  },
   // 指したあと、相手が取り合いで得をできない手（第3章「損をしない」の守る型）
   defend: (m, c) => appMoveGain(c.state, m) >= 0,
   // 序盤の次の一手（第4章「序盤と作戦」）。規則の手は、規則に合う手のうち点がいちばん大きい手すべて。
@@ -437,7 +454,17 @@ export const BY_META: Record<
       Math.max(Math.abs(p.row - battle.row), Math.abs(p.col - battle.col))
     const far = ownSquares(c.state).filter((p) => dist(p) >= 4)
     if (far.length !== 1 || !samePos(far[0], idle)) return false
-    if (captures(m, c) || !m.from || !samePos(m.from, idle) || dist(m.to) >= dist(idle))
+    if (captures(m, c) || !m.from || !samePos(m.from, idle)) return false
+    // 近づく: 縦の差も横の差も広がらず、どちらかが縮まる
+    const dr = (p: Position) => Math.abs(p.row - battle.row)
+    const dc = (p: Position) => Math.abs(p.col - battle.col)
+    if (
+      !(
+        dr(m.to) <= dr(idle) &&
+        dc(m.to) <= dc(idle) &&
+        (dr(m.to) < dr(idle) || dc(m.to) < dc(idle))
+      )
+    )
       return false
     return appExchange(appApply(c.state, m), 'gote') === 0
   },

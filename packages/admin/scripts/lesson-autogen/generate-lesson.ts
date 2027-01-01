@@ -63,6 +63,9 @@ const { values } = parseArgs({
   options: {
     seed: { type: 'string', default: '42' },
     out: { type: 'string', default: 'scripts/lesson-autogen/output' },
+    // 作り直すコースだけ（例: --only shuban,senpo。skip は飛び級テストで、komaRules・outeTsumi・sonWoShinai も作る）。
+    // 作らないコースのファイルはそのまま残す
+    only: { type: 'string' },
   },
 })
 
@@ -75,22 +78,29 @@ if (!Number.isInteger(seed)) {
 // exportedAt も固定し、同じシードなら出力ファイルが完全に一致するようにする
 // 入門 第1〜6章と飛び級テストは、問題の確かめ（soundness.ts）に通る問題だけを出す
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
+const only = values.only ? new Set((values.only as string).split(',')) : null
+if (only?.has('skip')) for (const c of ['komaRules', 'outeTsumi', 'sonWoShinai']) only.add(c)
+const want = (name: string) => !only || only.has(name)
+/** 作らないコースは空のコース（書き出さない） */
+const EMPTY = { data: { items: [] }, lessons: [] } as unknown as ReturnType<typeof generateCourse>
+const course = (name: string, spec: Parameters<typeof generateCourse>[0], sound = false) =>
+  !want(name)
+    ? EMPTY
+    : sound
+      ? withSoundness(() => generateCourse(spec, createRng(seed), EXPORTED_AT))
+      : generateCourse(spec, createRng(seed), EXPORTED_AT)
 const { data, problems } = generateLesson(kinLesson, createRng(seed), EXPORTED_AT)
-const advanced = generateCourse(advancedCourse, createRng(seed), EXPORTED_AT)
-const minimum = generateCourse(minimumCourse, createRng(seed), EXPORTED_AT)
-const winning = generateCourse(winningCourse, createRng(seed), EXPORTED_AT)
-const castle = generateCourse(castleCourse, createRng(seed), EXPORTED_AT)
-const komaRules = withSoundness(() => generateCourse(komaRulesCourse, createRng(seed), EXPORTED_AT))
-const outeTsumi = withSoundness(() => generateCourse(outeTsumiCourse, createRng(seed), EXPORTED_AT))
-const sonWoShinai = withSoundness(() =>
-  generateCourse(sonWoShinaiCourse, createRng(seed), EXPORTED_AT),
-)
-const jobanSakusen = withSoundness(() =>
-  generateCourse(jobanSakusenCourse, createRng(seed), EXPORTED_AT),
-)
-const chuban = withSoundness(() => generateCourse(chubanCourse, createRng(seed), EXPORTED_AT))
-const shuban = withSoundness(() => generateCourse(shubanCourse, createRng(seed), EXPORTED_AT))
-const senpo = withSoundness(() => generateCourse(senpoCourse, createRng(seed), EXPORTED_AT))
+const advanced = course('advanced', advancedCourse)
+const minimum = course('minimum', minimumCourse)
+const winning = course('winning', winningCourse)
+const castle = course('castle', castleCourse)
+const komaRules = course('komaRules', komaRulesCourse, true)
+const outeTsumi = course('outeTsumi', outeTsumiCourse, true)
+const sonWoShinai = course('sonWoShinai', sonWoShinaiCourse, true)
+const jobanSakusen = course('jobanSakusen', jobanSakusenCourse, true)
+const chuban = course('chuban', chubanCourse, true)
+const shuban = course('shuban', shubanCourse, true)
+const senpo = course('senpo', senpoCourse, true)
 
 // 飛び級テスト: 章のコースと同じシードで作ったレッスンの局面を避ける
 const courseBySpec = new Map([
@@ -98,25 +108,26 @@ const courseBySpec = new Map([
   [outeTsumiCourse, outeTsumi],
   [sonWoShinaiCourse, sonWoShinai],
 ])
-const skipPools = withSoundness(() =>
-  buildSkipTestPools(seed, (spec) => courseBySpec.get(spec.course)),
-)
-const skipExport = toSkipTestExport(skipPools, EXPORTED_AT)
+const skipPools = want('skip')
+  ? withSoundness(() => buildSkipTestPools(seed, (spec) => courseBySpec.get(spec.course)))
+  : null
+const skipExport = skipPools ? toSkipTestExport(skipPools, EXPORTED_AT) : null
 
+const check = (name: string, f: () => string[]) => (want(name) ? f() : [])
 const errors = [
   ...validateExport(data),
-  ...validateExport(advanced.data),
-  ...validateExport(minimum.data, minimumCourse),
-  ...validateExport(winning.data, winningCourse),
-  ...validateExport(castle.data, castleCourse),
-  ...validateExport(komaRules.data, komaRulesCourse),
-  ...validateExport(outeTsumi.data, outeTsumiCourse),
-  ...validateExport(sonWoShinai.data, sonWoShinaiCourse),
-  ...validateExport(jobanSakusen.data, jobanSakusenCourse),
-  ...validateExport(chuban.data, chubanCourse),
-  ...validateExport(shuban.data, shubanCourse),
-  ...validateExport(senpo.data, senpoCourse),
-  ...validateSkipTestExport(skipExport),
+  ...check('advanced', () => validateExport(advanced.data)),
+  ...check('minimum', () => validateExport(minimum.data, minimumCourse)),
+  ...check('winning', () => validateExport(winning.data, winningCourse)),
+  ...check('castle', () => validateExport(castle.data, castleCourse)),
+  ...check('komaRules', () => validateExport(komaRules.data, komaRulesCourse)),
+  ...check('outeTsumi', () => validateExport(outeTsumi.data, outeTsumiCourse)),
+  ...check('sonWoShinai', () => validateExport(sonWoShinai.data, sonWoShinaiCourse)),
+  ...check('jobanSakusen', () => validateExport(jobanSakusen.data, jobanSakusenCourse)),
+  ...check('chuban', () => validateExport(chuban.data, chubanCourse)),
+  ...check('shuban', () => validateExport(shuban.data, shubanCourse)),
+  ...check('senpo', () => validateExport(senpo.data, senpoCourse)),
+  ...(skipExport ? validateSkipTestExport(skipExport) : []),
 ]
 if (errors.length > 0) {
   console.error('検証エラー:')
@@ -128,98 +139,47 @@ const outDir = values.out as string
 mkdirSync(outDir, { recursive: true })
 writeFileSync(join(outDir, 'kin-lesson.json'), `${JSON.stringify(withStableKeys(data), null, 2)}\n`)
 writeFileSync(join(outDir, 'kin-lesson.md'), renderReport(kinLesson, problems, seed))
-writeFileSync(
-  join(outDir, 'advanced-lesson.json'),
-  `${JSON.stringify(withStableKeys(advanced.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'advanced-lesson.md'),
+/** コースの JSON と中身の一覧を書く（--only で作らなかったコースは書かない） */
+const write = (name: string, file: string, json: unknown, md: () => string) => {
+  if (!want(name)) return
+  writeFileSync(join(outDir, `${file}.json`), `${JSON.stringify(json, null, 2)}\n`)
+  writeFileSync(join(outDir, `${file}.md`), md())
+}
+write('advanced', 'advanced-lesson', withStableKeys(advanced.data), () =>
   renderCourseReport(advancedCourse, advanced.lessons, seed),
 )
-
-writeFileSync(
-  join(outDir, 'minimum-course.json'),
-  `${JSON.stringify(withStableKeys(minimum.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'minimum-course.md'),
+write('minimum', 'minimum-course', withStableKeys(minimum.data), () =>
   renderCourseReport(minimumCourse, minimum.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'winning-course.json'),
-  `${JSON.stringify(withStableKeys(winning.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'winning-course.md'),
+write('winning', 'winning-course', withStableKeys(winning.data), () =>
   renderCourseReport(winningCourse, winning.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'castle-course.json'),
-  `${JSON.stringify(withStableKeys(castle.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'castle-course.md'),
+write('castle', 'castle-course', withStableKeys(castle.data), () =>
   renderCourseReport(castleCourse, castle.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'koma-rules-course.json'),
-  `${JSON.stringify(withStableKeys(komaRules.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'koma-rules-course.md'),
+write('komaRules', 'koma-rules-course', withStableKeys(komaRules.data), () =>
   renderMixedCourseReport(komaRulesCourse, komaRules.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'oute-tsumi-course.json'),
-  `${JSON.stringify(withStableKeys(outeTsumi.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'oute-tsumi-course.md'),
+write('outeTsumi', 'oute-tsumi-course', withStableKeys(outeTsumi.data), () =>
   renderMixedCourseReport(outeTsumiCourse, outeTsumi.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'son-wo-shinai-course.json'),
-  `${JSON.stringify(withStableKeys(sonWoShinai.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'son-wo-shinai-course.md'),
+write('sonWoShinai', 'son-wo-shinai-course', withStableKeys(sonWoShinai.data), () =>
   renderMixedCourseReport(sonWoShinaiCourse, sonWoShinai.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'joban-sakusen-course.json'),
-  `${JSON.stringify(withStableKeys(jobanSakusen.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'joban-sakusen-course.md'),
+write('jobanSakusen', 'joban-sakusen-course', withStableKeys(jobanSakusen.data), () =>
   renderMixedCourseReport(jobanSakusenCourse, jobanSakusen.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'chuban-course.json'),
-  `${JSON.stringify(withStableKeys(chuban.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'chuban-course.md'),
+write('chuban', 'chuban-course', withStableKeys(chuban.data), () =>
   renderMixedCourseReport(chubanCourse, chuban.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'shuban-course.json'),
-  `${JSON.stringify(withStableKeys(shuban.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'shuban-course.md'),
+write('shuban', 'shuban-course', withStableKeys(shuban.data), () =>
   renderMixedCourseReport(shubanCourse, shuban.lessons, seed),
 )
-writeFileSync(
-  join(outDir, 'senpo-course.json'),
-  `${JSON.stringify(withStableKeys(senpo.data), null, 2)}\n`,
-)
-writeFileSync(
-  join(outDir, 'senpo-course.md'),
+write('senpo', 'senpo-course', withStableKeys(senpo.data), () =>
   renderMixedCourseReport(senpoCourse, senpo.lessons, seed),
 )
-
-writeFileSync(join(outDir, 'skip-test.json'), `${JSON.stringify(skipExport, null, 2)}\n`)
-writeFileSync(join(outDir, 'skip-test.md'), renderSkipTestReport(skipPools, seed))
+if (skipExport && skipPools)
+  write('skip', 'skip-test', skipExport, () => renderSkipTestReport(skipPools, seed))
 
 console.log(`seed=${seed}: 検証に通りました → ${outDir}`)
 for (const [i, p] of problems.entries()) {

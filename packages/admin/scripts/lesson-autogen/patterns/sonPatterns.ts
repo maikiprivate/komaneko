@@ -16,13 +16,23 @@
 
 import { applyMove, getPossibleMoves } from '../../../src/lib/shogi/moveGenerator'
 import type { Board, BoardState, PieceType, Position } from '../../../src/lib/shogi/types'
-import { type Placement, buildState, inBoard, legalMoves, samePos } from '../board'
+import { type Placement, buildState, inBoard, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, Pattern, PatternContext } from '../generator'
 import { exchange, moveGain } from '../material'
 import type { Rng } from '../rng'
 import { PIECE_VALUES } from '../tactics'
 import { cell, reach } from './pieceMoves'
-import { DIRS, type Dir, PIECE_LABEL, isCapture, movesFrom, ray, rulePattern, sq } from './rule'
+import {
+  DIRS,
+  type Dir,
+  PIECE_LABEL,
+  isCapture,
+  isPromotion,
+  movesFrom,
+  ray,
+  rulePattern,
+  sq,
+} from './rule'
 
 const S = 'sente' as const
 const G = 'gote' as const
@@ -32,6 +42,8 @@ const v = (t: PieceType) => PIECE_VALUES[t]
 /** meta: 指した手の駒の損得（moveGain）が、ほかのどの手よりも大きい手が正解 */
 export interface BestGainMeta {
   kind: 'best-gain'
+  /** いちばん得な手と同じ駒・同じマスへの手（成る・成らない）も正解 */
+  sameSquare?: boolean
 }
 /** meta: 指したあと、相手が取り合いで得をできない手（駒の損得が 0 以上）が正解 */
 export interface DefendMeta {
@@ -238,9 +250,17 @@ export const goodTrade = rulePattern<{ high: Position; cheap: Position }>({
     placements.push({ type: lGuardType, owner: G, pos: lGuard })
     return { placements, subject: w, params: { high: hAt, cheap: w } }
   },
+  // 成っても成らなくても同じ駒を取る手は、どちらも正解（成った駒は取り返されると点数の数え方が変わるだけ）
   correct: (m, ctx) => {
-    const gs = gains(ctx)
-    return moveGain(ctx.state, m) === Math.max(...gs)
+    const best = Math.max(...gains(ctx))
+    return ctx.legal.some(
+      (x) =>
+        moveGain(ctx.state, x) === best &&
+        x.move.type === 'move' &&
+        m.move.type === 'move' &&
+        samePos(x.move.from, m.move.from) &&
+        samePos(x.move.to, m.move.to),
+    )
   },
   maxCorrect: 2,
   check: (ctx, p, correct) => {
@@ -258,17 +278,25 @@ export const goodTrade = rulePattern<{ high: Position; cheap: Position }>({
     // 1枚と1枚の交換（解説の「◯点の得」と同じになる）
     const w = typeAt(ctx, p.cheap)
     const h = typeAt(ctx, p.high)
-    if (!correct.every((m) => moveGain(ctx.state, m) === v(h) - v(w))) return '1枚と1枚の交換でない'
+    if (!correct.some((m) => moveGain(ctx.state, m) === v(h) - v(w))) return '1枚と1枚の交換でない'
     if (threat(ctx.state) > 0) return '最初から相手にねらわれている駒がある'
     return null
   },
-  meta: (): BestGainMeta => ({ kind: 'best-gain' }),
+  meta: (): BestGainMeta => ({ kind: 'best-gain', sameSquare: true }),
   instruction: () =>
     '取れる駒が2つあるけど、どちらも取り返されそうにゃ。取って、取り返されても得をする方を選ぶにゃ！',
   explanation: (ctx, p) => {
     const w = typeAt(ctx, p.cheap)
     const h = typeAt(ctx, p.high)
-    return `${label(w)}で${label(h)}を取ると、${label(w)}は取り返されるにゃ。でも${label(h)}は${v(h)}点、${label(w)}は${v(w)}点だから、${v(h) - v(w)}点の得にゃ。高い駒で安い駒を取ると、損をするにゃ。`
+    // わな（高い駒で安い駒を取る手）の差し引きも、駒と点数で言う
+    const trap = ctx.legal.find((m) => isCapture(m, ctx) && !samePos(m.move.to, p.high))
+    let trapText = '取り返されるときに、高い駒で安い駒を取ると、損をするにゃ。'
+    if (trap && trap.move.type === 'move') {
+      const tb = typeAt(ctx, trap.move.from)
+      const tl = typeAt(ctx, trap.move.to)
+      trapText = `${label(tb)}で${label(tl)}を取ると、${label(tb)}を取り返されて、${v(tl)}点取って${v(tb)}点取られる、${v(tb) - v(tl)}点の損にゃ。`
+    }
+    return `${label(w)}で${label(h)}を取ると、${label(w)}は取り返されるにゃ。でも${label(h)}は${v(h)}点、${label(w)}は${v(w)}点だから、${v(h) - v(w)}点の得にゃ。${trapText}`
   },
 })
 
@@ -324,6 +352,9 @@ export const takeAttacker = rulePattern<{ target: Position; attacker: Position }
     const a = typeAt(ctx, p.attacker)
     if (!correct.every((m) => moveGain(ctx.state, m) === v(a)))
       return 'ねらってきた駒をタダで取れない'
+    // 取らずに、タダで成りこめる手（角成・飛成）があると、そちらもよい手になる
+    if (ctx.legal.some((m) => isPromotion(m) && !isCapture(m, ctx) && moveGain(ctx.state, m) >= 0))
+      return 'タダで成りこめる手がある'
     return null
   },
   meta: (): BestGainMeta => ({ kind: 'best-gain' }),
@@ -361,6 +392,32 @@ const DEFEND_TEXT: Record<DefendKind, { id: string; description: string }> = {
 
 /** 指したあと、相手が取り合いで得をできない（駒の損得が 0 以上） */
 const safe = (ctx: PatternContext, m: LegalMove) => moveGain(ctx.state, m) >= 0
+
+/**
+ * ひもで守る問題で、ねらわれた駒を逃がすとなぜだめかを、逃げ先ごとに盤から言う
+ * （「逃げても助からない」と決めつけない。逃げ先が相手に利いている・逃げると別の駒が取られる）
+ */
+function himoEscapeText(ctx: PatternContext, target: Position): string | null {
+  const t = label(typeAt(ctx, target))
+  const direct: string[] = []
+  const exposed = new Map<string, string[]>()
+  for (const m of ctx.legal) {
+    if (!(m.move.type === 'move' && samePos(m.move.from, target))) continue
+    const after = { ...applyMove(ctx.state, m.move), turn: G }
+    const hang = hangingPieces(after, S)
+    if (hang.some((x) => samePos(x, m.move.to))) direct.push(squareName(m.move.to))
+    else if (hang.length > 0) {
+      const other = label(after.board[hang[0].row][hang[0].col]?.type ?? 'fu')
+      exposed.set(other, [...(exposed.get(other) ?? []), squareName(m.move.to)])
+    } else return null
+  }
+  const parts: string[] = []
+  if (direct.length > 0)
+    parts.push(`${t}は${[...new Set(direct)].join('・')}へ逃げても、相手の駒に取られるにゃ。`)
+  for (const [other, sqs] of exposed)
+    parts.push(`${[...new Set(sqs)].join('・')}へ逃げると、こんどは${other}が取られてしまうにゃ。`)
+  return parts.join('')
+}
 
 /** 相手にねらわれている自分の駒を、取られないようにする */
 export function defend(kind: DefendKind): Pattern {
@@ -462,6 +519,7 @@ export function defend(kind: DefendKind): Pattern {
       }
       if (kind === 'himo') {
         if (correct.some(own)) return '逃げても助かる'
+        if (himoEscapeText(ctx, p.target) === null) return '逃げるとなぜだめかを、盤で言えない'
         // 正解はどれも、ねらわれた駒にひもを付ける手（間に駒を入れる手は使わない）
         const himo = correct.every((m) => {
           const after = { ...ctx.state, board: ctx.state.board.map((r) => [...r]) }
@@ -491,7 +549,7 @@ export function defend(kind: DefendKind): Pattern {
       if (kind === 'escape')
         return `相手の${a}が、${t}をねらっているにゃ。${t}を、取られない所へ逃がすにゃ！`
       if (kind === 'himo')
-        return `相手の${a}が、${t}をねらっているにゃ。${t}は逃げても助からないにゃ。ほかの駒でひもを付けて守るにゃ！`
+        return `相手の${a}が、${t}をねらっているにゃ。${t}を逃がすより、ほかの駒でひもを付けて守るほうがいいにゃ。どう守るかな？`
       return '相手の駒が、こちらのどれかの駒をねらっているにゃ。ねらわれている駒を見つけて、取られないようにするにゃ！'
     },
     explanation: (ctx, p, correct) => {
@@ -500,7 +558,7 @@ export function defend(kind: DefendKind): Pattern {
       if (kind === 'escape')
         return `${a}に取られる前に、${t}を逃がしたにゃ。逃げる先が、ほかの相手の駒にねらわれていないかも見るにゃ。`
       if (kind === 'himo')
-        return `ひもが付いていれば、${a}で${t}を取られても取り返せるにゃ。${a}の方が高い駒だから、相手は取れなくなるにゃ。`
+        return `${himoEscapeText(ctx, p.target) ?? ''}ひもが付いていれば、${a}で${t}を取られても取り返せるにゃ。${a}の方が高い駒だから、相手は取れなくなるにゃ。`
       const movers = new Set(correct.map((m) => moverOf(ctx, m)))
       return `ねらわれていたのは${t}にゃ。${[...movers].map(label).join('や')}を動かせば、取られないにゃ。相手の番だったら何を取るか、いつも考えるにゃ。`
     },

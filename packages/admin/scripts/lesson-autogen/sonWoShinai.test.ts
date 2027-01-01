@@ -286,11 +286,13 @@ describe('コース「損をしない」（入門 第3章）の自動生成', ()
           const state = appParseSfen(p.sfen)
           const hit = p.explanation.match(/(\d+)点の得/)
           if (!hit) throw new Error(`${p.explanation}: 「◯点の得」がない`)
-          for (const path of p.moveTree) {
-            expect(appMoveGain(state, parse(stepMove(path[0]))), `${l.lessonTitle} ${p.sfen}`).toBe(
-              Number(hit[1]),
-            )
-          }
+          // 交換の型は、同じマスへ成る・成らないの両方が正解（成った駒を取り返されると数え方が1〜2点変わる）。
+          // 解説の点は、いちばん得な正解の手の点
+          const gains = p.moveTree.map((path) => appMoveGain(state, parse(stepMove(path[0]))))
+          expect(Math.max(...gains), `${l.lessonTitle} ${p.sfen}`).toBe(Number(hit[1]))
+          const tos = new Set(p.moveTree.map((path) => stepMove(path[0]).replace('+', '')))
+          if (gains.some((g) => g !== Number(hit[1])))
+            expect(tos.size, `${l.lessonTitle} ${p.sfen}`).toBe(1)
         }
       }
     }

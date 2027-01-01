@@ -10,6 +10,7 @@ import type { PieceType, Position } from '../../../src/lib/shogi/types'
 import { type Placement, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, PatternContext } from '../generator'
 import { PIECE_VALUES } from '../tactics'
+import { escapeText, notFreeAfter } from './escapeText'
 import { attacks, cell, reach } from './pieceMoves'
 import {
   DIRS,
@@ -17,7 +18,6 @@ import {
   PIECE_LABEL,
   add,
   crowd,
-  crowdNote,
   isCapture,
   isDrop,
   isPromotion,
@@ -27,6 +27,7 @@ import {
   rulePattern,
   sq,
 } from './rule'
+import { play } from './yose'
 
 const S = 'sente' as const
 const G = 'gote' as const
@@ -147,8 +148,12 @@ export const takeSafe = rulePattern<{ guarded: Position; guard: Position; target
   },
   instruction: (_ctx, p) =>
     `相手の${label(p.target)}が2つあるにゃ。取り返されない方の${label(p.target)}を、金で取るにゃ！`,
-  explanation: (ctx, p) =>
-    `もう1つの${label(p.target)}を取ると、相手の${label(typeAt(ctx, p.guard))}に取り返されてしまうにゃ。取ったあとに取られない方を選ぶにゃ。`,
+  explanation: (ctx, p) => {
+    const v = PIECE_VALUES[p.target]
+    const net = v - PIECE_VALUES.kin
+    const res = net > 0 ? `${net}点の得` : net < 0 ? `${-net}点の損` : '損も得もなし'
+    return `${squareName(p.guarded)}の${label(p.target)}（${v}点）を取ると、相手の${label(typeAt(ctx, p.guard))}に金（6点）を取り返されて、差し引き${res}にゃ。もう1つの${label(p.target)}はタダで、${v}点まるまる得にゃ。取ったあとに取り返されるかも数えるにゃ。`
+  },
 })
 
 // =============================================================================
@@ -228,6 +233,31 @@ export const naruTo = rulePattern({
     'と金は金と同じ動きにゃ。歩のときは後ろに下がれなかったけど、成ると真後ろにも下がれるにゃ。',
 })
 
+/** 打った駒がタダで取られる局面は使わない（打つ練習で、打った駒を取られると損を教えてしまう） */
+function dropIssue(ctx: PatternContext, m: LegalMove | undefined): string | null {
+  if (!m) return null
+  return notFreeAfter(ctx.state, m) ? null : '打った駒がタダで取られる'
+}
+
+/**
+ * 打ったあと、ねらった駒が逃げられるかどうかを盤から言う（決まり文句の「逃げようとしても次に取れる」は使わない）。
+ * 逃げられないなら理由（escapeText）、逃げられるなら「打った駒は取られない所にある」
+ */
+function dropNote(
+  ctx: PatternContext,
+  m: LegalMove | undefined,
+  target: Position,
+  piece: string,
+): string {
+  if (!m) return ''
+  const after = play(ctx.state, m)
+  const name = label(typeAt(ctx, target))
+  return (
+    escapeText(after, target) ??
+    `${name}に逃げられることもあるけど、打った${piece}は取られない所にあるから損はしないにゃ。`
+  )
+}
+
 // =============================================================================
 // 持ち駒を打つ
 // =============================================================================
@@ -277,9 +307,10 @@ export const utsuFu = rulePattern<{ e: PieceType }>({
   },
   correct: (m, ctx) => isDrop(m, 'fu') && movesTo(m, add(ctx.subject, 1, 0)),
   maxCorrect: 1,
+  check: (ctx, _p, correct) => dropIssue(ctx, correct[0]),
   instruction: (_ctx, p) => `持ち駒の歩を打って、相手の${label(p.e)}を取れるようにするにゃ！`,
-  explanation: (_ctx, p) =>
-    `歩は前に1マス進めるから、${label(p.e)}のすぐ下に打てば、次に${label(p.e)}を取れるにゃ。${crowdNote(p)}`,
+  explanation: (ctx, p, correct) =>
+    `歩は前に1マス進めるから、${label(p.e)}のすぐ下に打てば、次に${label(p.e)}を取れるにゃ。${dropNote(ctx, correct[0], ctx.subject, '歩')}`,
 })
 
 export const utsuKei = rulePattern<{ e: PieceType }>({
@@ -310,9 +341,10 @@ export const utsuKei = rulePattern<{ e: PieceType }>({
     isDrop(m, 'kei') &&
     m.move.to.row === ctx.subject.row + 2 &&
     Math.abs(m.move.to.col - ctx.subject.col) === 1,
+  check: (ctx, _p, correct) => correct.map((m) => dropIssue(ctx, m)).find((x) => x) ?? null,
   instruction: (_ctx, p) => `持ち駒の桂を打って、相手の${label(p.e)}を取れるようにするにゃ！`,
-  explanation: (_ctx, p) =>
-    `桂は2つ前の右か左にとぶから、${label(p.e)}の2つ下の、右か左に打てばいいにゃ。${crowdNote(p)}`,
+  explanation: (ctx, p, correct) =>
+    `桂は2つ前の右か左にとぶから、${label(p.e)}の2つ下の、右か左に打てばいいにゃ。${dropNote(ctx, correct[0], ctx.subject, '桂')}`,
 })
 
 // =============================================================================
@@ -549,17 +581,17 @@ export const nifuTarget = rulePattern<{ blocked: Position }>({
   },
   correct: (m, ctx) => isDrop(m, 'fu') && movesTo(m, add(ctx.subject, 1, 0)),
   maxCorrect: 1,
-  check: (ctx, p) => {
+  check: (ctx, p, correct) => {
     if (ctx.state.board[p.blocked.row + 1][p.blocked.col]) return '二歩になるマスがふさがっている'
     if (ctx.subject.col === p.blocked.col) return '2つの駒が同じ列'
-    return null
+    return dropIssue(ctx, correct[0])
   },
   instruction: () => '持ち駒の歩を打って、相手の駒を取れるようにするにゃ！二歩に気をつけるにゃ。',
-  explanation: (ctx, p) => {
+  explanation: (ctx, p, correct) => {
     // 2つの駒が同じ種類のときは、マスの名前で言い分ける
     const t = typeAt(ctx, p.blocked)
     const name = t === typeAt(ctx, ctx.subject) ? `${squareName(p.blocked)}の${label(t)}` : label(t)
-    return `${name}の下の列には、もう自分の歩がいるにゃ。そこに打つと二歩の反則になるにゃ。${crowdNote(p)}`
+    return `${name}の下の列には、もう自分の歩がいるにゃ。そこに打つと二歩の反則になるにゃ。${dropNote(ctx, correct[0], ctx.subject, '歩')}`
   },
 })
 

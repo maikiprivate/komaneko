@@ -13,6 +13,7 @@
  *   - まだ「成る」を習っていないレッスンで、成る／成らないの選択が出る手がある
  */
 
+import type { MoveHint } from '@komaneko/shared'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
 import { inBoard, samePos } from '../board'
 import type {
@@ -58,6 +59,10 @@ export interface RuleSpec<P extends Params = Params> {
   soundSample?(rng: Rng): Sampled & { params?: P }
   /** 問題の確かめに足す条件（generator.ts の Pattern.soundCheck） */
   soundCheck?(ctx: PatternContext, params: P, correct: LegalMove[]): string | null
+  /** ヒント（generator.ts の Pattern.hint。答えの駒・升は言わない） */
+  hint?(ctx: PatternContext, params: P, correct: LegalMove[]): MoveHint
+  /** 局面を作り直す回数の上限（generator.ts の Pattern.maxAttempts） */
+  maxAttempts?: number
 }
 
 function correctMoves<P extends Params>(
@@ -77,6 +82,11 @@ export function rulePattern<P extends Params>(spec: RuleSpec<P>): Pattern {
     ...(spec.material && { material: 'single' as const }),
     ...(spec.soundness !== undefined && { soundness: spec.soundness }),
     ...(spec.soundSample && { soundSample: spec.soundSample }),
+    ...(spec.maxAttempts !== undefined && { maxAttempts: spec.maxAttempts }),
+    ...(spec.hint && {
+      hint: (ctx, params) =>
+        spec.hint?.(ctx, asP(params), correctMoves(spec, ctx, asP(params))) ?? { text: '' },
+    }),
     ...(spec.soundCheck && {
       soundCheck: (ctx, params) =>
         spec.soundCheck?.(ctx, asP(params), correctMoves(spec, ctx, asP(params))) ?? null,
@@ -266,9 +276,4 @@ export function crowd<S extends Sampled>(
     }
   }
   return { ...base, placements, params: { ...base.params, sound: true } }
-}
-
-/** 作り直した局面（crowd で駒を足した）の解説に足す文 */
-export function crowdNote(params: Record<string, unknown>): string {
-  return params.sound ? '相手の駒が逃げようとしても、次に取れる形になっているにゃ。' : ''
 }

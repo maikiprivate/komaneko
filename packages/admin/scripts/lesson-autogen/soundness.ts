@@ -33,6 +33,7 @@
 
 import { type BoardResult, auditProblem, goalOf } from '../content-audit/auditCore'
 import { yaneuraouIssue } from '../content-audit/yaneuraou/cache'
+import { strictIssue } from '../content-audit/yaneuraou/strict'
 import type { Pattern, Step } from './generator'
 
 export type SoundCheck =
@@ -122,6 +123,9 @@ export function soundIssues(
   // やねうら王の判定（content-audit/yaneuraou の verdicts.json・decisions.json）で直すべきとなった問題
   const engine = yaneuraouIssue(p)
   if (engine) return [engine]
+  // 厳しい点検（content-audit/yaneuraou/strict.ts）: 正解が、正解でない手より150点以上よい・負けていない・成/不成の別解
+  const strict = strictIssue(p)
+  if (strict) return [strict]
   const checks = new Set(checksOf(pattern, p.instruction))
   if (checks.size === 0) return []
   const r = auditOf(p, checks.has('engineKing'))

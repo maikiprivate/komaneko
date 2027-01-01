@@ -19,11 +19,13 @@
 import { applyMove, getPossibleMoves } from '../../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../../src/lib/shogi/rules'
 import type { PieceType, Position } from '../../../src/lib/shogi/types'
+import { kifuLine } from '../../content-audit/yaneuraou/choice'
 import { type Placement, buildState, inBoard, legalMoves, samePos, squareName } from '../board'
 import type { LegalMove, Pattern, PatternContext } from '../generator'
 import { allowedTypes, isAllowedPiece } from '../pieces'
 import type { Rng } from '../rng'
 import { PIECE_VALUES } from '../tactics'
+import { escapeText } from './escapeText'
 import { cell, reach } from './pieceMoves'
 import {
   DIRS,
@@ -38,6 +40,7 @@ import {
   sq,
 } from './rule'
 import { type ReplyInfo, type Solved, moverType, seqPattern } from './seq'
+import { play } from './yose'
 
 const S = 'sente' as const
 const G = 'gote' as const
@@ -154,6 +157,28 @@ function typeAt(ctx: PatternContext, pos: Position): PieceType {
 
 const captures = (ctx: PatternContext) => ctx.legal.filter((m) => isCapture(m, ctx))
 const capValue = (ctx: PatternContext, m: LegalMove) => PIECE_VALUES[typeAt(ctx, m.move.to)]
+
+/** 取った駒 m を取り返されるときの差し引き（もらう駒の点 − 渡す駒の点） */
+function tradeNet(ctx: PatternContext, m: LegalMove): number {
+  const mover =
+    m.move.type === 'move' ? ctx.state.board[m.move.from.row][m.move.from.col]?.type : undefined
+  return capValue(ctx, m) - (mover ? PIECE_VALUES[mover] : 0)
+}
+
+/**
+ * 取り返される取り方の差し引きを、点数で言う（「取り返されてしまう」だけで終わらせない。取り返されても得な取り方もある）
+ * 例: 「銀（5点）を取ると、相手の歩に桂（4点）を取り返されて、差し引き1点の得にゃ。」
+ */
+export function tradeText(ctx: PatternContext, m: LegalMove, name?: string): string {
+  const got = typeAt(ctx, m.move.to)
+  const mover =
+    m.move.type === 'move' ? ctx.state.board[m.move.from.row][m.move.from.col]?.type : undefined
+  const guard = recapturer(ctx, m)
+  if (!mover) return ''
+  const net = tradeNet(ctx, m)
+  const res = net > 0 ? `${net}点の得` : net < 0 ? `${-net}点の損` : '損も得もなし'
+  return `${name ?? label(got)}（${PIECE_VALUES[got]}点）を取ると、相手の${label(guard ?? 'fu')}に${label(mover)}（${PIECE_VALUES[mover]}点）を取り返されて、差し引き${res}にゃ。`
+}
 
 /** 主役の駒が動ける所のうち、相手の陣地に入らないマス（走り駒は3段目まで） */
 function reachSafe(t: Own, pos: Position): Position[] {
@@ -314,22 +339,23 @@ export function freeCapture(t: Exclude<Own, 'ou'>): Pattern {
       const trap = caps.find((c) => canRecapture(ctx, c))
       if (!trap) return '取り返される駒がない'
       if (capValue(ctx, trap) < capValue(ctx, correct[0])) return '守られている駒の方が安い'
+      if (tradeNet(ctx, trap) >= capValue(ctx, correct[0]))
+        return '取り返されても、守られている駒を取るほうが得'
       return null
     },
     meta: (): SafeCaptureMeta => ({ kind: 'safe-capture' }),
     instruction: () =>
-      `${label(t)}で相手の駒を取るにゃ！でも、取ったあとに取り返される駒はやめておくにゃ。`,
+      `${label(t)}で相手の駒を取るにゃ！取り返されるかも数えて、いちばん得になる駒を取るにゃ。`,
     explanation: (ctx, _p, correct) => {
       const trap = captures(ctx).find((c) => canRecapture(ctx, c))
       const safe = typeAt(ctx, correct[0].move.to)
       if (!trap) return ''
-      const guard = recapturer(ctx, trap)
       const trapType = typeAt(ctx, trap.move.to)
       // 同じ種類の駒が2つのときは、マスの名前で言い分ける
       const same = trapType === safe
       const trapName = same ? `${squareName(trap.move.to)}の${label(trapType)}` : label(trapType)
       const safeName = same ? `${squareName(correct[0].move.to)}の${label(safe)}` : label(safe)
-      return `${trapName}を取ると、相手の${label(guard ?? 'kin')}に取り返されてしまうにゃ。${safeName}なら取り返されないから、タダで取れるにゃ。取る前に、取ったあとのことも考えるにゃ！`
+      return `${tradeText(ctx, trap, trapName)}${safeName}（${PIECE_VALUES[safe]}点）はタダで取れるから、${PIECE_VALUES[safe]}点まるまる得にゃ。だから${safeName}を取るほうが得にゃ。取る前に、取り返されるかも数えるにゃ！`
     },
   })
 }
@@ -416,15 +442,21 @@ export const takeBestSafe = rulePattern({
     if (unsafe.length !== 1) return '守られている駒が1つでない'
     if (capValue(ctx, unsafe[0]) <= capValue(ctx, correct[0])) return '守られている駒が一番強くない'
     if (caps.filter((c) => !canRecapture(ctx, c)).length !== 2) return 'タダの駒が2つでない'
+    if (tradeNet(ctx, unsafe[0]) >= capValue(ctx, correct[0]))
+      return '取り返されても、守られている駒を取るほうが得'
     return null
   },
   meta: (): BestSafeCaptureMeta => ({ kind: 'best-safe-capture' }),
   instruction: () =>
-    '取れる相手の駒が3つあるにゃ。取り返されない駒のうち、いちばん得な駒を取るにゃ！',
+    '取れる相手の駒が3つあるにゃ。取り返されるかも数えて、いちばん得になる駒を取るにゃ！',
   explanation: (ctx, _p, correct) => {
     const unsafe = captures(ctx).find((c) => canRecapture(ctx, c))
-    const name = unsafe ? label(typeAt(ctx, unsafe.move.to)) : '駒'
-    return `${name}がいちばん強いけど、取ると取り返されてしまうにゃ。取り返されない駒の中で強いのは${label(typeAt(ctx, correct[0].move.to))}にゃ。`
+    const best = typeAt(ctx, correct[0].move.to)
+    const other = captures(ctx).find((c) => !canRecapture(ctx, c) && c.sfen !== correct[0].sfen)
+    const otherText = other
+      ? `${label(typeAt(ctx, other.move.to))}（${capValue(ctx, other)}点）もタダだけど、${label(best)}（${PIECE_VALUES[best]}点）のほうが高いにゃ。`
+      : ''
+    return `${unsafe ? tradeText(ctx, unsafe) : ''}${otherText}だから、タダで取れる${label(best)}がいちばん得にゃ。`
   },
 })
 
@@ -445,12 +477,15 @@ export function dropAim(piece: 'gin' | 'kin'): Pattern {
       ]
       return { placements, subject: target, hand: { [piece]: 1 }, params: { target } }
     },
+    // ねらう駒と同じ種類の相手の駒が2枚あるときは、どちらをねらっても正解（指示文は駒の種類しか言わない）
     correct: (m, ctx, p) => {
       if (!isDrop(m, piece)) return false
       const next = applyMove(ctx.state, m.move)
-      const aims = getPossibleMoves(next.board, m.move.to, { type: piece, owner: S }).some((q) =>
-        samePos(q, p.target),
-      )
+      const tt = typeAt(ctx, p.target)
+      const aims = getPossibleMoves(next.board, m.move.to, { type: piece, owner: S }).some((q) => {
+        const x = ctx.state.board[q.row][q.col]
+        return x?.owner === G && x.type === tt
+      })
       return aims && !canRecapture(ctx, m)
     },
     maxCorrect: 3,
@@ -468,8 +503,22 @@ export function dropAim(piece: 'gin' | 'kin'): Pattern {
     meta: (_ctx, p): DropAimMeta => ({ kind: 'drop-aim', piece, target: p.target }),
     instruction: (ctx, p) =>
       `持ち駒の${label(piece)}を打って、相手の${label(typeAt(ctx, p.target))}をねらうにゃ！でも、打った${label(piece)}を取られない所に打つにゃ。`,
-    explanation: () =>
-      'ねらえるマスはいくつかあるけど、相手の駒が動ける所に打つと、すぐ取られてしまうにゃ。相手の駒が届かないマスから、ねらうにゃ。',
+    explanation: (ctx, p, correct) => {
+      const tt = typeAt(ctx, p.target)
+      const aimsAt = (m: LegalMove) => {
+        const next = applyMove(ctx.state, m.move)
+        return getPossibleMoves(next.board, m.move.to, { type: piece, owner: S }).some((q) => {
+          const x = ctx.state.board[q.row][q.col]
+          return x?.owner === G && x.type === tt
+        })
+      }
+      const traps = ctx.legal.filter(
+        (m) => isDrop(m, piece) && !correct.some((c) => c.sfen === m.sfen) && aimsAt(m),
+      )
+      const ok = correct.map((m) => squareName(m.move.to)).join('・')
+      const bad = traps.map((m) => `${squareName(m.move.to)}は${label(recapturer(ctx, m) ?? 'fu')}`)
+      return `${ok}に打つと、${label(tt)}をねらえて、打った${label(piece)}は取られないにゃ。${bad.length > 0 ? `${bad.join('、')}に取られてしまうにゃ。` : ''}相手の駒が届かないマスから、ねらうにゃ。`
+    },
   })
 }
 
@@ -612,6 +661,9 @@ export function chase(t: Own): Pattern {
     maxPaths: 6,
     check: (ctx, p, solved) => {
       if (t === 'ou' && isCheck(ctx.state.board, S)) return '最初から王手されている'
+      // 解説に「逃げ道がない」理由を書けること（どの1手目のあとも、ねらった駒は動けないか、動いた先で取れる）
+      if (solved.firsts.some((f) => escapeText(play(ctx.state, f), p.x) === null))
+        return 'ねらった駒に、取られずに逃げられる先がある'
       // 2手目の正解は、ねらった駒（逃げた先・取りに来た先にいる）を取る手だけ
       for (const [i, r] of solved.replies.entries()) {
         const fromX = r.move.type === 'move' && samePos(r.move.from, p.x)
@@ -642,8 +694,14 @@ export function chase(t: Own): Pattern {
       }
       return `相手は${mover}を動かしたにゃ。${label(p.tx)}を取るにゃ！`
     },
-    explanation: (_ctx, p) =>
-      `${label(t)}で${label(p.tx)}をねらうと、${label(p.tx)}は逃げても、こちらの駒を取りに来ても、次に取られてしまうにゃ。駒をねらうときは、相手の逃げ道まで考えるにゃ！`,
+    explanation: (ctx, p, solved) => {
+      const first = solved.firsts[0]
+      const why = first ? escapeText(play(ctx.state, first), p.x) : null
+      const path = solved.paths[0]?.map((x) => (typeof x === 'string' ? x : x.move)) ?? []
+      const [k1, k2, k3] = path.length >= 3 ? kifuLine(ctx.sfen, path) : []
+      const line = k1 && k2 && k3 ? `${k1}のあと、相手が${k2}と指しても、${k3}と取れるにゃ。` : ''
+      return `${label(t)}で${label(p.tx)}をねらったにゃ。${why ?? ''}${line}駒をねらうときは、相手の逃げ道まで考えるにゃ！`
+    },
   })
 }
 
@@ -664,6 +722,15 @@ function forkSecond(info: ReplyInfo, targets: Position[]): string {
  *   - 2手目の正解は、逃げなかった方の駒を取る手だけ
  */
 function forkShape(ctx: PatternContext, solved: Solved, targets: Position[]): string | null {
+  // 動かした（打った）駒が、2つの駒を直接ねらっていること（うしろの駒を線の先でねらうのは串刺し）
+  for (const m of solved.firsts) {
+    const next = applyMove(ctx.state, m.move)
+    const piece = next.board[m.move.to.row][m.move.to.col]
+    if (!piece) return '動かした駒がない'
+    const aims = getPossibleMoves(next.board, m.move.to, piece)
+    if (!targets.every((p) => aims.some((q) => samePos(q, p))))
+      return '動かした駒が2つの駒を直接ねらっていない（串刺し）'
+  }
   for (const [i, r] of solved.replies.entries()) {
     if (r.move.type !== 'move') return '相手の応手が、ねらった駒を逃がす手でない'
     const from = r.move.from
