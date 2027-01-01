@@ -3,7 +3,7 @@
  *
  * 使い方（packages/admin で）:
  *   npx tsx scripts/content-audit/yaneuraou/strict.ts            # 読んでいない局面だけ読み、章ごとの数を出す
- *   オプション: --jobs 4、--nodes 3000000、--chapters 第1章,第3章（既定は第2章のほかの全部と飛び級）
+ *   オプション: --jobs 4、--nodes 3000000、--chapters 第1章,第3章（既定は全部の章と飛び級）
  *
  * 自分の番の局面（moveTree の頭から、自分が指す所）ごとに、やねうら王で
  *   - 正解の手だけを読んだ点数（searchmoves）
@@ -403,10 +403,7 @@ function targets(chapters: string[] | null): Target[] {
   const out = new Map<string, Target>()
   for (const item of [...loadLessonItems(), ...loadSkipItems()]) {
     if (item.kind !== 'board' || item.problem.moveTree.length === 0) continue
-    if (
-      chapters ? !chapters.some((c) => item.chapter.includes(c)) : item.chapter.startsWith('第2章')
-    )
-      continue
+    if (chapters ? !chapters.some((c) => item.chapter.includes(c)) : false) continue
     const key = keyOf(item.problem)
     if (!out.has(key))
       out.set(key, {

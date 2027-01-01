@@ -695,12 +695,34 @@ export function chase(t: Own): Pattern {
       return `相手は${mover}を動かしたにゃ。${label(p.tx)}を取るにゃ！`
     },
     explanation: (ctx, p, solved) => {
-      const first = solved.firsts[0]
-      const why = first ? escapeText(play(ctx.state, first), p.x) : null
-      const path = solved.paths[0]?.map((x) => (typeof x === 'string' ? x : x.move)) ?? []
-      const [k1, k2, k3] = path.length >= 3 ? kifuLine(ctx.sfen, path) : []
-      const line = k1 && k2 && k3 ? `${k1}のあと、相手が${k2}と指しても、${k3}と取れるにゃ。` : ''
-      return `${label(t)}で${label(p.tx)}をねらったにゃ。${why ?? ''}${line}駒をねらうときは、相手の逃げ道まで考えるにゃ！`
+      // 正解が2つ以上でも、どの正解を指した人にも合うように、1手目ごとに理由と相手の手を書く
+      // （アプリは解説を1つしか持てない）
+      const parts = solved.firsts.map((first) => {
+        const why = escapeText(play(ctx.state, first), p.x)
+        const path =
+          solved.paths
+            .find((x) => (typeof x[0] === 'string' ? x[0] : x[0]?.move) === first.sfen)
+            ?.map((x) => (typeof x === 'string' ? x : x.move)) ?? []
+        const [k1, k2, k3] = path.length >= 3 ? kifuLine(ctx.sfen, path) : []
+        return { k1: k1 ?? kifuLine(ctx.sfen, [first.sfen])[0], why: why ?? '', k2, k3 }
+      })
+      const line = (x: (typeof parts)[number]) =>
+        x.k2 && x.k3 ? `${x.k1}のあと、相手が${x.k2}と指しても、${x.k3}と取れるにゃ。` : ''
+      const body =
+        parts.length === 1
+          ? `${parts[0].why}${line(parts[0])}`
+          : `${parts.map((x) => x.k1).join('と')}の、どちらでもいいにゃ。${
+              parts.every((x) => x.why === parts[0].why)
+                ? `${parts[0].why}${
+                    parts.every((x) => x.k2 && x.k2 === parts[0].k2 && x.k3 === parts[0].k3)
+                      ? `どちらのあとも、相手が${parts[0].k2}と指したら、${parts[0].k3}と取れるにゃ。`
+                      : parts.map(line).join('')
+                  }`
+                : parts
+                    .map((x) => `${x.k1}なら、${x.why}${line(x).replace(`${x.k1}のあと、`, '')}`)
+                    .join('')
+            }`
+      return `${label(t)}で${label(p.tx)}をねらったにゃ。${body}駒をねらうときは、相手の逃げ道まで考えるにゃ！`
     },
   })
 }
