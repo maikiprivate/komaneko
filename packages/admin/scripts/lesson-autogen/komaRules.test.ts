@@ -21,18 +21,35 @@ import { describe, expect, it } from 'vitest'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
 import type { PieceType } from '../../src/lib/shogi/types'
-import { allUiMoves, checkProblem, playerStates } from './appCheck'
+import {
+  type Intended,
+  allUiMoves,
+  appApply,
+  appLegal,
+  asTurn,
+  both,
+  checkProblem,
+  movesPiece,
+  playerStates,
+  toAppProblem,
+  usiOf,
+} from './appCheck'
 import { appParseSfen } from './appLogic'
+import { appGetStepInstruction, appMatchPlayerMove, appPickOpponentStep } from './appSequence'
 import {
   type GeneratedLesson,
+  type GeneratedProblem,
   type LessonFullExport,
+  type Pattern,
   generateCourse,
   isLectureStep,
+  isLeveled,
   lessonSteps,
 } from './generator'
 import { appReach, checkFact, pos } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
 import { LEARN_ORDER, komaRulesBaseCourse, komaRulesCourse } from './patterns/komaRules'
+import { type Concept, bankEntries } from './patterns/komaRulesBank'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { piecesIn } from './pieces'
 import { createRng } from './rng'
@@ -67,13 +84,81 @@ const UNITS: [string, 'L' | 'P'][] = [
   ['成る・成らない', 'L'],
   ['反則', 'L'],
   ['練習: ルール', 'P'],
+  ['応用練習とまとめテスト', 'P'],
 ]
+/** 応用・実戦の問題の数（seed 42） */
+const APPLIED_COUNT = 34
+const REAL_COUNT = 22
+/** 応用練習のユニット（要点スライド・おさらいのクイズがある練習ユニット） */
+const APPLIED_UNIT = '応用練習とまとめテスト'
+/** 応用練習のユニットに手で書いたおさらい */
+const CHAPTER_REVIEW = 'おさらい: 第1章'
 const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.sectionTitle)
+
+/** 第1章だけの駒の動きの練習（komaRulesDrills.ts）の「指示文どおりの手」。行が下がるのが後ろ */
+const step = (m: Parameters<Intended>[0]) =>
+  m.from ? { dr: m.to.row - m.from.row, dc: m.to.col - m.from.col } : { dr: -9, dc: -9 }
+const CH1_INTENDED: Record<string, Intended> = {
+  // 前に進まない（横と真後ろ）
+  'koma-kin-no-forward': both(movesPiece('kin'), (m) => step(m).dr >= 0),
+  // 金では行けない（斜め後ろ）
+  'koma-gin-not-kin': both(movesPiece('gin'), (m) => step(m).dr === 1 && step(m).dc !== 0),
+  // 銀では行けない（横と真後ろ）
+  'koma-to-not-gin': both(
+    movesPiece('to'),
+    (m) => step(m).dr === 0 || (step(m).dr === 1 && step(m).dc === 0),
+  ),
+}
 
 const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
   lessons.flatMap((l) =>
-    l.problems.flatMap((p, i) => checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i)),
+    l.problems.flatMap((p, i) => {
+      const label = `seed=${seed} ${l.lessonTitle} 問${i + 1}`
+      return isLeveled(p)
+        ? checkBankProblem(label, p)
+        : checkProblem(label, p, i, { intended: CH1_INTENDED })
+    }),
   )
+
+/** 応用・実戦の問題の考え方（patternId の koma-<考え方>-<段>-<段階> から） */
+const conceptOf = (p: GeneratedProblem) => p.patternId.split('-')[1] as Concept
+
+/**
+ * 応用・実戦（やねうら王で選んだ局面）を、レッスン画面と同じ進め方で確かめる。
+ * 正解の手はやねうら王の手順（komaRulesBank.json）の手だけ。相手の応手はアプリで指せる手。3手で終わり、3手目の前に相手の手を見せる
+ */
+function checkBankProblem(label: string, p: GeneratedProblem): string[] {
+  const errors: string[] = []
+  const entry = bankEntries(conceptOf(p)).find((e) => e.sfen === p.sfen)
+  if (!entry) return [`${label}: komaRulesBank.json にない局面`]
+  if (p.moveTree.length !== 1 || p.moveTree[0].length !== 3)
+    return [`${label}: 手順が1本・3手でない`]
+  const problem = toAppProblem(p)
+  const state = appParseSfen(p.sfen)
+  const first = allUiMoves(state).filter((m) => appMatchPlayerMove(problem, [0], 0, m).length > 0)
+  if (first.length !== 1 || usiOf(first[0]) !== entry.line[0])
+    errors.push(`${label}: 1手目の正解が ${entry.line[0]} だけでない（${first.map(usiOf)}）`)
+  if (!appLegal(state, 'sente').some((m) => usiOf(m) === entry.line[0]))
+    errors.push(`${label}: 正解の手 ${entry.line[0]} が合法手でない`)
+  if (first.length !== 1) return errors
+  const s1 = appApply(state, first[0])
+  const picked = appPickOpponentStep(problem, [0], 1)
+  if (!picked || picked.step.type === 'pass') return [...errors, `${label}: 相手の手がない`]
+  const replies = appLegal(asTurn(s1, 'gote'), 'gote')
+  const reply = replies.find((r) => usiOf(r) === entry.line[1])
+  if (!reply || usiOf(picked.step) !== entry.line[1])
+    return [...errors, `${label}: 相手の手 ${entry.line[1]} が合法手でない`]
+  const s2 = appApply(asTurn(s1, 'gote'), reply, 'gote')
+  const third = allUiMoves(s2).filter(
+    (m) => appMatchPlayerMove(problem, picked.activePathIndices, 2, m).length > 0,
+  )
+  if (third.length !== 1 || usiOf(third[0]) !== entry.line[2])
+    errors.push(`${label}: 3手目の正解が ${entry.line[2]} だけでない`)
+  const text = appGetStepInstruction(problem, picked.activePathIndices, 2)
+  if (!/^相手は△.+と指したにゃ。/.test(text))
+    errors.push(`${label}: 3手目の前に相手の手が出ない（${text}）`)
+  return errors
+}
 
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
 
@@ -117,12 +202,18 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    // 41レッスン ＋ おさらい7つ（解説ユニット7つに1つずつ）
-    expect(lessons).toHaveLength(48)
-    // 練習ユニットは指す問題だけ。解説ユニットは、どのレッスンにも説明かクイズがある
+    // 46レッスン ＋ おさらい8つ（解説ユニット7つに1つずつと、応用練習のユニットに1つ）
+    expect(lessons).toHaveLength(54)
+    // 練習ユニットは指す問題だけ（応用練習は最初の要点スライドだけ、おさらいはクイズも）。
+    // 解説ユニットは、どのレッスンにも説明かクイズがある
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
-      if (kind === 'P') expect(l.lecture, l.lessonTitle).toHaveLength(0)
+      if (kind === 'P' && l.sectionTitle === APPLIED_UNIT && l.kind !== 'review')
+        expect(
+          l.lecture.filter((s) => s.type === 'quiz'),
+          l.lessonTitle,
+        ).toHaveLength(0)
+      else if (kind === 'P' && l.kind !== 'review') expect(l.lecture, l.lessonTitle).toHaveLength(0)
       else if (l.kind !== 'review') expect(l.lecture.length, l.lessonTitle).toBeGreaterThan(0)
     }
   })
@@ -191,6 +282,7 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
       '反則ってなに？',
       'おさらい: 成る・成らない',
       '反則のまとめ',
+      'おさらい: 第1章',
     ])
   })
 
@@ -286,6 +378,9 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
             for (const step of path) {
               if (typeof step === 'string' || !step.instruction) continue
               expect(step.instruction).toMatch(/にゃ/)
+              // 応用・実戦の3手目の前は、相手の指した手を棋譜で見せる（答えは言わない）
+              if (isLeveled(p) && /^相手は△[^。]+と指したにゃ。続けて/.test(step.instruction))
+                continue
               expect(step.instruction).not.toMatch(COORD)
             }
           }
@@ -452,15 +547,21 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
 })
 
 describe('コース「駒とルール」のおさらい（復習）レッスン', () => {
-  const reviews = (seed: number) => generated(seed).lessons.filter((l) => l.kind === 'review')
+  /** 自動で作るおさらい（withReviewLessons）。応用練習のユニットの「おさらい: 第1章」は手で書いたもの */
+  const reviews = (seed: number) =>
+    generated(seed).lessons.filter((l) => l.kind === 'review' && l.lessonTitle !== CHAPTER_REVIEW)
 
   it('解説ユニットの3レッスン目のあとに1つずつ。練習ユニットにはない', () => {
     const { data } = generated(42)
     for (const [u, section] of data.items[0].sections.entries()) {
       const at = section.lessons.flatMap((l, i) => (l.kind === 'review' ? [i] : []))
-      expect(at, section.title).toEqual(UNITS[u][1] === 'L' ? [3] : [])
+      // 応用練習のユニットは、まとめテストの前に手で書いたおさらい（4つ目）
+      expect(at, section.title).toEqual(
+        UNITS[u][1] === 'L' || section.title === APPLIED_UNIT ? [3] : [],
+      )
     }
-    expect(reviews(42).map((l) => l.lessonTitle)).toEqual([
+    const all = generated(42).lessons.filter((l) => l.kind === 'review')
+    expect(all.map((l) => l.lessonTitle)).toEqual([
       'ここまでのおさらい',
       'おさらい: 将棋の基本と玉',
       'おさらい: 歩・香・桂',
@@ -468,6 +569,7 @@ describe('コース「駒とルール」のおさらい（復習）レッスン'
       'おさらい: 駒の動き',
       'おさらい: 取る・打つ',
       'おさらい: 成る・成らない',
+      'おさらい: 第1章',
     ])
   })
 
@@ -561,7 +663,7 @@ describe('コース「駒とルール」のおさらい（復習）レッスン'
       const all = generated(seed).lessons
       const normal = all.filter((l) => l.kind !== 'review')
       const originalSfens = new Set(normal.flatMap((l) => l.problems.map((p) => p.sfen)))
-      for (const l of all.filter((x) => x.kind === 'review')) {
+      for (const l of all.filter((x) => x.kind === 'review' && x.lessonTitle !== CHAPTER_REVIEW)) {
         const sources = l.sources ?? []
         expect(sources, l.lessonTitle).toHaveLength(l.order.length)
         for (const [i, o] of l.order.entries()) {
@@ -592,22 +694,92 @@ describe('コース「駒とルール」のおさらい（復習）レッスン'
     }
   })
 
+  it('「おさらい: 第1章」は、要点スライド1枚のあとに、クイズと応用の盤の問題を交互に4問ずつ', () => {
+    const l = generated(42).lessons.find((x) => x.lessonTitle === CHAPTER_REVIEW)
+    if (!l) throw new Error(`${CHAPTER_REVIEW} がない`)
+    expect(l.kind).toBe('review')
+    const first = l.lecture[0]
+    if (first.type !== 'slide') throw new Error('最初が説明でない')
+    expect(first.content.title).toBe('ここまでのおさらい')
+    expect(first.content.layout).toBe('points')
+    expect(l.order.slice(1).map((o) => (o.kind === 'move' ? 'M' : 'Q'))).toEqual([...'QMQMQMQM'])
+    for (const p of l.problems) expect(p.level, p.sfen).toBe('applied')
+  })
+
   it('おさらいを足しても、ほかのレッスンの問題は変わらない（同じシード）', () => {
     const base = generateCourse(komaRulesBaseCourse, createRng(42), EXPORTED_AT)
-    const withReview = generated(42).data.items[0].sections.map((s) => ({
-      ...s,
-      lessons: s.lessons.filter((l) => l.kind !== 'review').map((l, i) => ({ ...l, order: i + 1 })),
-    }))
-    expect(withReview).toEqual(base.data.items[0].sections)
+    const normal = (sections: LessonFullExport['items'][number]['sections']) =>
+      sections.map((s) => ({
+        ...s,
+        lessons: s.lessons
+          .filter((l) => l.kind !== 'review')
+          .map((l, i) => ({ ...l, order: i + 1 })),
+      }))
+    expect(normal(generated(42).data.items[0].sections)).toEqual(
+      normal(base.data.items[0].sections),
+    )
   })
 
   it('取り込みの形式に kind: review が入り、ほかのレッスンには kind を書かない', () => {
     const lessons = generated(42).data.items[0].sections.flatMap((s) => s.lessons)
-    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(7)
+    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(8)
     expect(lessons.filter((l) => 'kind' in l && l.kind !== 'review')).toHaveLength(0)
     const parsed = lessonFullExportSchema.parse(generated(42).data)
     expect(
       parsed.items[0].sections.flatMap((s) => s.lessons).filter((l) => l.kind === 'review'),
-    ).toHaveLength(7)
+    ).toHaveLength(8)
+  })
+})
+
+describe('コース「駒とルール」の応用・実戦（やねうら王で選んだ局面）', () => {
+  const leveled = (ls: GeneratedLesson[]) =>
+    ls.flatMap((l) => l.problems.filter((p) => isLeveled(p)).map((p) => ({ l, p })))
+
+  it('応用・実戦の問題は、コースの中で同じ局面を出さない（seed 42, 1〜3）', () => {
+    for (const seed of [42, 1, 2, 3]) {
+      const sfens = leveled(generated(seed).lessons).map(({ p }) => p.sfen)
+      expect(new Set(sfens).size, `seed=${seed}`).toBe(sfens.length)
+    }
+  })
+
+  it('ヒントがあり、解説に相手の手（△）と理由が書いてある。指示文は答えの駒を言わない', () => {
+    for (const { l, p } of leveled(generated(42).lessons)) {
+      const label = `${l.lessonTitle} ${p.sfen}`
+      expect(p.hint?.text, label).toMatch(/にゃ/)
+      expect(p.explanation, label).toMatch(/△/)
+      expect(p.explanation, label).toMatch(/[▲△][１-９同]/)
+      expect(p.instruction, label).not.toMatch(/(歩|香|桂|銀|金|角|飛車|龍|馬|と金)(を|で)/)
+    }
+  })
+
+  it('段の数: 応用・実戦を足した数', () => {
+    const count = (level: 'applied' | 'real') =>
+      generated(42).lessons.reduce(
+        (n, l) => n + l.problems.filter((p) => p.level === level).length,
+        0,
+      )
+    expect([count('applied'), count('real')]).toEqual([APPLIED_COUNT, REAL_COUNT])
+  })
+
+  it('応用・実戦を足しても、前からある問題（基本）は変わらない', () => {
+    const basicOnly = {
+      ...komaRulesCourse,
+      sections: komaRulesCourse.sections.map((s) => ({
+        ...s,
+        lessons: s.lessons.map((l) => ({
+          ...l,
+          steps: lessonSteps(l).filter((x) => isLectureStep(x) || !isLeveled(x as Pattern)),
+        })),
+      })),
+    }
+    const plain = generateCourse(basicOnly, createRng(42), EXPORTED_AT)
+    const key = (ls: GeneratedLesson[]) =>
+      ls
+        .filter((l) => l.kind !== 'review')
+        .map((l) => [
+          l.lessonTitle,
+          l.problems.filter((p) => !isLeveled(p)).map((p) => [p.sfen, p.moveTree]),
+        ])
+    expect(key(generated(42).lessons)).toEqual(key(plain.lessons))
   })
 })

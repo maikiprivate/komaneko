@@ -16,7 +16,7 @@
  *   <out>/winning-course.md
  *   <out>/castle-course.json    … コース「囲いを覚えよう」（13レッスン。座学42ステップ・指す問題29問。勝ち方の基本の次）
  *   <out>/castle-course.md
- *   <out>/koma-rules-course.json … コース「駒とルール」（入門 第1章。9ユニット・40レッスン。説明・クイズ・指す問題を混ぜる）
+ *   <out>/koma-rules-course.json … コース「駒とルール」（入門 第1章。10ユニット・54レッスン。説明・クイズ・指す問題を混ぜる。応用・実戦は patterns/komaRulesBank.json）
  *   <out>/koma-rules-course.md   … 中身の一覧（ユニット・レッスン・ステップ数・座学の文章・盤面図）
  *   <out>/oute-tsumi-course.json … コース「王手と詰み」（入門 第2章。5ユニット・25レッスン。説明・クイズ・指す問題を混ぜる）
  *   <out>/oute-tsumi-course.md
