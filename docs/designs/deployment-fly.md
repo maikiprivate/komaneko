@@ -72,8 +72,8 @@ APP=komaneko-api; ORG=personal; DB_NAME=komaneko-db; DB_CLUSTER=w76geop4g7noplk4
 | `JWT_SECRET` | secret | ○ | 本番で未設定だとログイン・登録が `MISSING_JWT_SECRET` で失敗する |
 | `ALLOWED_ORIGINS` | secret（または [env]） | 管理画面を使うなら○ | CORS で許すオリジン。カンマ区切り |
 | `JWT_EXPIRES_IN` | [env] | － | 既定 `30d` |
-| `MIN_APP_VERSION` | [env] | － | 強制アップデート。既定 `0.0.0`（無効） |
 | `BACKUP_STORAGE`・`BACKUP_DIR` | [env] | － | 管理画面のバックアップの保存先。既定は `local`・`packages/api/backups`（デプロイで消える）。本番は secret で `BACKUP_STORAGE=s3`（Tigris。`fly storage create` が `BUCKET_NAME`・`AWS_*` を入れる）。`docs/designs/admin-backup.md` の「本番の保存先（案）」 |
+| `SENTRY_DSN` | secret | － | エラー収集（Sentry）。あるときだけ、予期しないエラー（500）を送る（`shared/monitoring/errorReporter.ts`）。DSN は秘密ではないが、本番だけに入れたいので secret にする |
 | `FLY_APP_NAME` | Fly が自動で入れる | － | これがあるときだけ、利用回数の制限で `Fly-Client-IP` を利用者の IP として使う（`shared/utils/clientIp.ts`） |
 
 - `.env.example` の `SESSION_SECRET` はコードから読んでいないので不要。

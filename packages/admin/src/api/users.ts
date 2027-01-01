@@ -6,6 +6,8 @@ import { apiRequest, apiRequestJson } from './client'
 
 export type UserSortKey = 'createdAt' | 'lastActiveAt' | 'username'
 export type SortOrder = 'asc' | 'desc'
+/** 一覧の絞り込み（登録した人だけ・ゲストだけ。省略はすべて） */
+export type UserKindFilter = 'registered' | 'guest'
 
 export interface HeartsView {
   current: number
@@ -27,6 +29,8 @@ export interface UserListItem {
   username: string | null
   email: string | null
   role: string
+  /** ゲスト（ログインせずに始めた人） */
+  isAnonymous: boolean
   createdAt: string
   lastActiveAt: string | null
   hearts: HeartsView
@@ -44,6 +48,7 @@ export interface PagePagination {
 
 export interface UserListQuery {
   q?: string
+  kind?: UserKindFilter
   sort: UserSortKey
   order: SortOrder
   page: number
@@ -133,6 +138,7 @@ export interface UserDetail {
 export function buildUsersQuery(query: UserListQuery): string {
   const params = new URLSearchParams()
   if (query.q) params.set('q', query.q)
+  if (query.kind) params.set('kind', query.kind)
   params.set('sort', query.sort)
   params.set('order', query.order)
   params.set('page', String(query.page))

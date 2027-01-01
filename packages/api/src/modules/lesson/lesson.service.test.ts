@@ -44,6 +44,7 @@ describe('LessonService', () => {
             order: 1,
             title: '歩を前に進める',
             kind: 'normal',
+            heartCost: null,
             sectionId: 'section-1',
             createdAt: mockDate,
             updatedAt: mockDate,
@@ -76,6 +77,7 @@ describe('LessonService', () => {
     order: 1,
     title: '歩を前に進める',
     kind: 'normal',
+    heartCost: null,
     sectionId: 'section-1',
     createdAt: mockDate,
     updatedAt: mockDate,
@@ -208,7 +210,7 @@ describe('LessonService', () => {
       })
     })
   })
-  describe('lessonUsesHearts', () => {
+  describe('lessonHeartCost', () => {
     type Step = LessonWithProblems['problems'][number]
     const slide: Step = {
       ...(createMockLesson().problems[0] as Step),
@@ -221,33 +223,47 @@ describe('LessonService', () => {
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(
         createMockLesson({ problems: [slide, ...createMockLesson().problems] }),
       )
-      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(true)
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(1)
     })
 
     it('説明とクイズだけのレッスンはハートを使わない', async () => {
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(
         createMockLesson({ problems: [slide, { ...slide, id: 'quiz-1', type: 'quiz' }] }),
       )
-      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(0)
     })
 
     it('おさらいのレッスンは、指す問題があってもハートを使わない', async () => {
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(
         createMockLesson({ kind: 'review', problems: [slide, ...createMockLesson().problems] }),
       )
-      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(0)
     })
 
     it('非公開のコースのレッスンでも判断する', async () => {
       const lesson = createMockLesson({ problems: [slide] })
       lesson.section.course.status = 'draft'
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(lesson)
-      await expect(service.lessonUsesHearts('lesson-1')).resolves.toBe(false)
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(0)
+    })
+
+    it('管理画面で決めた数があればそれを使う（0・2）', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(createMockLesson({ heartCost: 2 }))
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(2)
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(createMockLesson({ heartCost: 0 }))
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(0)
+    })
+
+    it('座学だけのレッスンでも、決めた数があれば使う', async () => {
+      vi.mocked(mockRepository.findLessonById).mockResolvedValue(
+        createMockLesson({ heartCost: 1, problems: [slide] }),
+      )
+      await expect(service.lessonHeartCost('lesson-1')).resolves.toBe(1)
     })
 
     it('存在しないレッスンはLESSON_NOT_FOUND', async () => {
       vi.mocked(mockRepository.findLessonById).mockResolvedValue(null)
-      await expect(service.lessonUsesHearts('x')).rejects.toMatchObject({
+      await expect(service.lessonHeartCost('x')).rejects.toMatchObject({
         code: 'LESSON_NOT_FOUND',
       })
     })

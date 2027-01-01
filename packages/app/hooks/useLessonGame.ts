@@ -6,13 +6,14 @@
  * - 正解判定
  * - スコアリング
  * - 盤面状態管理
+ *
+ * 画面の移動（結果画面へ）は onShowResult で画面側が行う。フックは expo-router に頼らないので、
+ * 管理画面の「駒塾を解いて確かめる」（packages/admin）からも同じフックを使う。
  */
 
-import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { type MoveHighlight, useSolutionPlayback } from '@/hooks/useSolutionPlayback'
-import { movesMatch } from '@/lib/lesson/moveJudge'
 import { chooseRefutation } from '@/lib/lesson/refutation'
 import {
   allPathIndices,
@@ -76,11 +77,25 @@ export interface LessonCompletionData {
   completionSeconds: number // 完了時間（秒）
 }
 
+/** 結果画面に渡す値（app/lesson/result.tsx の params。すべて文字列） */
+export interface LessonResultParams {
+  correct: string
+  total: string
+  courseId: string
+  lessonId: string
+  /** かかった時間（「m:ss」） */
+  time: string
+  /** 間違えた問題の ID（カンマ区切り） */
+  incorrectIds: string
+}
+
 /** フックの引数 */
 interface UseLessonGameOptions {
   courseId: string
   lessonId: string
   lesson: SequenceLesson | undefined
+  /** 何番目のステップから始めるか（0 始まり。既定 0。範囲の外は端に寄せる） */
+  startIndex?: number
   /**
    * レッスン完了時のコールバック（ハート消費など）
    * 戻り値:
@@ -89,6 +104,11 @@ interface UseLessonGameOptions {
    * - 'streak': ストリーク画面へ遷移済み（結果画面への遷移は不要）
    */
   onComplete?: (data: LessonCompletionData) => Promise<boolean | 'streak'>
+  /**
+   * 結果画面へ移る（onComplete が false・'streak' のときは呼ばない）。
+   * アプリは router.replace で /lesson/result へ。渡さなければ何もしない
+   */
+  onShowResult?: (params: LessonResultParams) => void
 }
 
 /** フックの戻り値 */
@@ -212,13 +232,17 @@ export function useLessonGame({
   courseId,
   lessonId,
   lesson,
+  startIndex = 0,
   onComplete,
+  onShowResult,
 }: UseLessonGameOptions): UseLessonGameReturn {
   const problems = lesson?.problems ?? []
   const isReady = lesson !== undefined && problems.length > 0
 
   // 問題の状態
-  const [currentProblemIndex, setCurrentProblemIndex] = useState(0)
+  const [currentProblemIndex, setCurrentProblemIndex] = useState(() =>
+    Math.max(0, Math.min(Math.floor(startIndex) || 0, problems.length - 1)),
+  )
   const [correctCount, setCorrectCount] = useState(0)
   const totalProblems = problems.length
   const currentProblem = problems[currentProblemIndex]
@@ -417,20 +441,17 @@ export function useLessonGame({
         .join(',')
 
       // 結果画面へ遷移（ストリーク画面を経由しない場合）
-      router.replace({
-        pathname: '/lesson/result',
-        params: {
-          correct: String(finalCorrectCount),
-          total: String(totalMoveProblems),
-          courseId,
-          lessonId,
-          time: timeString,
-          incorrectIds: incorrectProblemIds,
-        },
+      onShowResult?.({
+        correct: String(finalCorrectCount),
+        total: String(totalMoveProblems),
+        courseId,
+        lessonId,
+        time: timeString,
+        incorrectIds: incorrectProblemIds,
       })
       return true
     },
-    [onComplete, totalMoveProblems, courseId, lessonId],
+    [onComplete, onShowResult, totalMoveProblems, courseId, lessonId],
   )
 
   // フィードバック完了時の処理

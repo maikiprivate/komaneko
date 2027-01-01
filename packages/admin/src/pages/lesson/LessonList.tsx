@@ -4,7 +4,12 @@
  * コース → セクション → レッスン のネスト型テーブル
  */
 
-import { type LessonKind, normalizeLessonKind } from '@komaneko/shared'
+import {
+  type LessonKind,
+  type LessonStepType,
+  normalizeLessonKind,
+  normalizeLessonStepType,
+} from '@komaneko/shared'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -27,6 +32,7 @@ import {
 } from '../../api/lesson'
 import { CourseDialog, CourseRow, ItemDialog } from '../../components/lesson'
 import { DeleteImpactDialog } from '../../components/lesson/DeleteImpactDialog'
+import type { ItemDialogResult } from '../../components/lesson/ItemDialog'
 import { formatApiError } from '../../lib/safety/apiError'
 // 公開状態は draft・published・archived（API・バックアップの形式と同じ。アプリに出すのは published だけ）
 import type { CourseStatus } from '../../mocks/lessonData'
@@ -39,6 +45,7 @@ import type { CourseStatus } from '../../mocks/lessonData'
 interface UiProblem {
   id: string
   order: number
+  type: LessonStepType
   sfen: string
   instruction: string
   correctMove: {
@@ -54,6 +61,8 @@ interface UiLesson {
   order: number
   title: string
   kind: LessonKind
+  /** 完了で使うハートの数。null は自動 */
+  heartCost: number | null
   problems: UiProblem[]
 }
 
@@ -86,10 +95,12 @@ function toUiLesson(apiLesson: ApiLesson): UiLesson {
     order: apiLesson.order,
     title: apiLesson.title,
     kind: normalizeLessonKind(apiLesson.kind),
-    // 問題は一覧では表示しないため簡易変換
+    heartCost: apiLesson.heartCost ?? null,
+    // 問題は一覧では表示しないため簡易変換（種類はハートの数の自動に使う）
     problems: apiLesson.problems.map((p) => ({
       id: p.id,
       order: p.order,
+      type: normalizeLessonStepType(p.type),
       sfen: p.sfen,
       instruction: p.instruction,
       correctMove: { from: { row: 0, col: 0 }, to: { row: 0, col: 0 } },
@@ -163,7 +174,15 @@ type DialogState =
   | { type: 'addSection'; courseId: string; courseName: string }
   | { type: 'editSection'; sectionId: string; title: string; courseName: string }
   | { type: 'addLesson'; sectionId: string; sectionName: string }
-  | { type: 'editLesson'; lessonId: string; title: string; sectionName: string; kind: LessonKind }
+  | {
+      type: 'editLesson'
+      lessonId: string
+      title: string
+      sectionName: string
+      kind: LessonKind
+      heartCost: number | null
+      steps: { type: LessonStepType }[]
+    }
   | { type: 'delete'; target: 'course' | 'section' | 'lesson'; id: string; title: string }
 
 // =============================================================================
@@ -223,12 +242,17 @@ export function LessonList() {
   }
 
   // レッスン追加
-  const handleAddLesson = async (data: { title: string; review?: boolean }) => {
+  const handleAddLesson = async (data: ItemDialogResult) => {
     if (dialog.type !== 'addLesson') return
     const { sectionId } = dialog
 
     try {
-      await createLesson({ title: data.title, kind: data.review ? 'review' : 'normal', sectionId })
+      await createLesson({
+        title: data.title,
+        kind: data.review ? 'review' : 'normal',
+        heartCost: data.heartCost ?? null,
+        sectionId,
+      })
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
@@ -269,12 +293,16 @@ export function LessonList() {
   }
 
   // レッスン編集
-  const handleEditLesson = async (data: { title: string; review?: boolean }) => {
+  const handleEditLesson = async (data: ItemDialogResult) => {
     if (dialog.type !== 'editLesson') return
     const { lessonId } = dialog
 
     try {
-      await updateLesson(lessonId, { title: data.title, kind: data.review ? 'review' : 'normal' })
+      await updateLesson(lessonId, {
+        title: data.title,
+        kind: data.review ? 'review' : 'normal',
+        heartCost: data.heartCost ?? null,
+      })
       await fetchCourses()
       setDialog({ type: 'none' })
     } catch (e) {
@@ -456,8 +484,16 @@ export function LessonList() {
             onEditSection={(sectionId, title, courseName) =>
               setDialog({ type: 'editSection', sectionId, title, courseName })
             }
-            onEditLesson={(lessonId, title, sectionName, kind) =>
-              setDialog({ type: 'editLesson', lessonId, title, sectionName, kind })
+            onEditLesson={(lesson, sectionName) =>
+              setDialog({
+                type: 'editLesson',
+                lessonId: lesson.id,
+                title: lesson.title,
+                sectionName,
+                kind: normalizeLessonKind(lesson.kind),
+                heartCost: lesson.heartCost ?? null,
+                steps: lesson.problems.map((p) => ({ type: normalizeLessonStepType(p.type) })),
+              })
             }
             onAddSection={(courseId, courseName) =>
               setDialog({ type: 'addSection', courseId, courseName })
@@ -562,6 +598,7 @@ export function LessonList() {
           inputLabel="レッスン名"
           placeholder="例: 歩の動き方"
           reviewOption={{ initial: false }}
+          heartOption={{ initial: null, steps: [] }}
           onSubmit={handleAddLesson}
           onCancel={() => setDialog({ type: 'none' })}
         />
@@ -575,6 +612,7 @@ export function LessonList() {
           placeholder="例: 歩の動き方"
           initialValue={dialog.title}
           reviewOption={{ initial: dialog.kind === 'review' }}
+          heartOption={{ initial: dialog.heartCost, steps: dialog.steps }}
           onSubmit={handleEditLesson}
           onCancel={() => setDialog({ type: 'none' })}
         />

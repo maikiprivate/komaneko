@@ -8,7 +8,7 @@
  * 指す問題を含まないレッスン（座学）はハートを使わない。詳細: docs/designs/lesson-lecture-steps.md
  */
 
-import { lessonUsesHearts, normalizeLessonKind } from '@komaneko/shared'
+import { normalizeLessonKind, normalizeLessonStepType } from '@komaneko/shared'
 
 import { BookIcon, CloseIcon, HeartIcon, ReviewIcon } from '@/components/icons/AppIcons'
 import { SegmentedProgress, Text } from '@/components/ui'
@@ -30,12 +30,17 @@ import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
 import Colors from '@/constants/Colors'
 import { useBoardLayout } from '@/hooks/useBoardLayout'
-import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
+import {
+  type LessonCompletionData,
+  type LessonResultParams,
+  useLessonGame,
+} from '@/hooks/useLessonGame'
 import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
 import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { convertApiProblemToSequenceProblem } from '@/lib/lesson/convertProblem'
+import { lessonDataHeartCost } from '@/lib/lesson/heartCost'
 import {
   LESSON_GONE_MESSAGE,
   LESSON_GONE_TITLE,
@@ -64,9 +69,6 @@ function convertApiLessonToSequenceLesson(lessonData: LessonData): SequenceLesso
     problems,
   }
 }
-
-// 消費ハート数（将来的にはlesson.heartCostから取得）
-const HEART_COST = 1
 
 export default function LessonPlayScreen() {
   const { colors, palette } = useTheme()
@@ -181,10 +183,13 @@ export default function LessonPlayScreen() {
 
   // おさらいのレッスン（前に習ったユニットの復習。ハートを使わない）
   const isReviewLesson = normalizeLessonKind(lessonData?.kind) === 'review'
-  // ハートを使うか（座学・おさらいは使わない。完了時もサーバーが同じ判断をする）
-  const usesHearts = lessonData
-    ? (lessonData.usesHearts ?? lessonUsesHearts(lessonData.problems, lessonData.kind))
-    : true
+  // 使うハートの数（レッスンごとに管理画面で決める。0 ならハートを見ない。完了時もサーバーが同じ数を使う）
+  const heartCost = lessonData ? lessonDataHeartCost(lessonData) : 1
+  const usesHearts = heartCost > 0
+  // 指す問題があるか（ハートを使わないときの印を「座学」と「ハートなし」で分ける）
+  const hasMoveSteps = lessonData
+    ? lessonData.problems.some((p) => normalizeLessonStepType(p.type) === 'move')
+    : false
 
   // 初回ロード完了時にハートチェック（復習モード・座学ではスキップ）
   useEffect(() => {
@@ -195,11 +200,11 @@ export default function LessonPlayScreen() {
     if (error || !usesHearts) return
 
     // ハートが足りない場合はアラート表示して戻る
-    if (!hasEnoughHearts(hearts, HEART_COST)) {
-      checkHeartsAvailable(hearts, HEART_COST)
+    if (!hasEnoughHearts(hearts, heartCost)) {
+      checkHeartsAvailable(hearts, heartCost)
       router.back()
     }
-  }, [isLoading, error, hearts, isReviewMode, usesHearts])
+  }, [isLoading, error, hearts, isReviewMode, usesHearts, heartCost])
 
   /**
    * レッスン完了時のコールバック
@@ -293,6 +298,14 @@ export default function LessonPlayScreen() {
     [lessonId, courseId, isReviewMode, updateFromConsumeResponse, showLessonGone],
   )
 
+  /** 結果画面へ（ストリーク画面を経由しない場合） */
+  const showResult = useCallback(
+    (params: LessonResultParams) => {
+      router.replace({ pathname: '/lesson/result', params: { ...params } })
+    },
+    [router],
+  )
+
   /**
    * ゲームロジックフック（条件分岐の前に呼び出す - Rules of Hooks）
    */
@@ -301,6 +314,7 @@ export default function LessonPlayScreen() {
     lessonId: lessonId ?? '',
     lesson,
     onComplete: handleComplete,
+    onShowResult: showResult,
   })
 
   // ローディング中
@@ -322,7 +336,9 @@ export default function LessonPlayScreen() {
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer} testID="lesson-gone">
-          <Text style={[styles.goneTitle, { color: colors.text.primary }]}>{LESSON_GONE_TITLE}</Text>
+          <Text style={[styles.goneTitle, { color: colors.text.primary }]}>
+            {LESSON_GONE_TITLE}
+          </Text>
           <Text style={[styles.goneMessage, { color: colors.text.secondary }]}>
             {LESSON_GONE_MESSAGE}
           </Text>
@@ -408,7 +424,16 @@ export default function LessonPlayScreen() {
               completed={game.problem.index}
               style={styles.progressBar}
             />
-            {isReviewLesson ? (
+            {usesHearts ? (
+              <View
+                style={styles.hearts}
+                accessible
+                accessibilityLabel={`ハート ${hearts?.current ?? '-'}`}
+              >
+                <HeartIcon size={20} />
+                <Text style={styles.heartsText}>{hearts?.current ?? '-'}</Text>
+              </View>
+            ) : isReviewLesson ? (
               <View
                 style={styles.lectureChip}
                 accessible
@@ -417,14 +442,14 @@ export default function LessonPlayScreen() {
                 <ReviewIcon size={14} color={palette.orangeText} strokeWidth={2.6} />
                 <Text style={styles.lectureChipText}>おさらい</Text>
               </View>
-            ) : usesHearts ? (
+            ) : hasMoveSteps ? (
+              // 指す問題はあるが、管理画面でハートを0にしたレッスン
               <View
-                style={styles.hearts}
+                style={styles.lectureChip}
                 accessible
-                accessibilityLabel={`ハート ${hearts?.current ?? '-'}`}
+                accessibilityLabel="ハートを使わないレッスン"
               >
-                <HeartIcon size={20} />
-                <Text style={styles.heartsText}>{hearts?.current ?? '-'}</Text>
+                <Text style={styles.lectureChipText}>ハートなし</Text>
               </View>
             ) : (
               <View

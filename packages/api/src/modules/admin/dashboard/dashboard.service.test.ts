@@ -51,12 +51,13 @@ describe('DashboardService.getStats', () => {
       since.getTime() === new Date('2026-12-30T15:00:00Z').getTime() ? 1 : 6,
     )
     const repo = makeRepository({
-      countUsers: vi.fn().mockResolvedValue(120),
+      // 全部で120人、そのうちゲストが45人
+      countUsers: vi.fn(async (_since?: Date, guest?: boolean) => (guest ? 45 : 120)),
       findSignupTimes: vi.fn().mockResolvedValue([
-        new Date('2026-12-31T01:00:00Z'), // 12/31 JST
-        new Date('2026-12-30T16:00:00Z'), // 12/31 01:00 JST
-        new Date('2026-12-30T14:00:00Z'), // 12/30 23:00 JST
-        new Date('2026-12-20T03:00:00Z'), // 12/20 JST（その前の7日）
+        { createdAt: new Date('2026-12-31T01:00:00Z'), isGuest: true }, // 12/31 JST
+        { createdAt: new Date('2026-12-30T16:00:00Z'), isGuest: false }, // 12/31 01:00 JST
+        { createdAt: new Date('2026-12-30T14:00:00Z'), isGuest: true }, // 12/30 23:00 JST
+        { createdAt: new Date('2026-12-20T03:00:00Z'), isGuest: false }, // 12/20 JST（その前の7日）
       ]),
       countActiveUsers,
       countActiveUsersByDate: vi.fn().mockResolvedValue(
@@ -95,7 +96,17 @@ describe('DashboardService.getStats', () => {
     expect(repo.countLessonUsers).toHaveBeenCalledWith('2026-12-31')
 
     expect(stats.today).toBe('2026-12-31')
-    expect(stats.users).toEqual({ total: 120, today: 2, yesterday: 1, last7Days: 3, prev7Days: 1 })
+    expect(repo.countUsers).toHaveBeenCalledWith(undefined, true)
+    expect(stats.users).toEqual({
+      total: 120,
+      today: 2,
+      yesterday: 1,
+      last7Days: 3,
+      prev7Days: 1,
+      registered: 75,
+      guests: 45,
+      guestsToday: 1,
+    })
     expect(stats.activeUsers).toEqual({ today: 40, yesterday: 35, last7Days: 80, prev7Days: 60 })
     expect(stats.daily).toEqual({
       attempts: 20,

@@ -5,7 +5,7 @@
  * 「待った」「投了」（終局後は演出のあと、結果と「もう一回」「強さを変える」）
  */
 
-import { Stack, router, useLocalSearchParams } from 'expo-router'
+import { Stack, router, useLocalSearchParams, usePreventRemove } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -129,6 +129,24 @@ export default function VsCpuPlayScreen() {
     if (router.canGoBack()) router.back()
     else router.replace({ pathname: '/vs-cpu', params: { level: level.id, side: playerSide } })
   }
+
+  // 対局の途中（1手でも指して、まだ終わっていない）で戻るときは確かめる。
+  // ヘッダーの戻る・Android の戻るボタン・iOS のスワイプのどれでも出る。終局後と、まだ指していないときは出さない
+  const [leaveConfirmed, setLeaveConfirmed] = useState(false)
+  const inProgress = !game.result && game.moves.length > 0 && !leaveConfirmed
+  usePreventRemove(inProgress, ({ repeat }) => {
+    Alert.alert('対局をやめますか？', 'この対局は消えるにゃ', [
+      { text: 'つづける', style: 'cancel' },
+      {
+        text: 'やめる',
+        style: 'destructive',
+        onPress: () => {
+          setLeaveConfirmed(true)
+          repeat()
+        },
+      },
+    ])
+  })
 
   const handleResign = () => {
     Alert.alert('投了しますか？', 'この対局は駒猫の勝ちになるにゃ', [

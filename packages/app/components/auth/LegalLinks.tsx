@@ -2,6 +2,7 @@
  * ログイン前の画面に出す、利用規約・プライバシーポリシーへのリンク
  *
  * - consent: 新規登録の画面用。「登録すると同意したことになる」旨を添える
+ * - start: はじめの画面用（ログインせずに始める）。「はじめると同意したことになる」旨を添える
  * - plain: ログインの画面用。リンクだけを並べる
  */
 
@@ -14,7 +15,7 @@ import { openLegalPage } from '@/lib/legal/openLegalPage'
 
 const { palette } = Colors
 
-export function LegalLinks({ variant }: { variant: 'consent' | 'plain' }) {
+export function LegalLinks({ variant }: { variant: 'consent' | 'start' | 'plain' }) {
   const terms = (
     <Text
       style={styles.link}
@@ -36,11 +37,12 @@ export function LegalLinks({ variant }: { variant: 'consent' | 'plain' }) {
     </Text>
   )
 
-  if (variant === 'consent') {
+  if (variant === 'consent' || variant === 'start') {
     return (
       <View style={styles.container}>
         <Text style={styles.text}>
-          登録すると、{terms}と{privacy}に同意したことになります。
+          {variant === 'start' ? 'はじめると' : '登録すると'}、{terms}と{privacy}
+          に同意したことになります。
         </Text>
       </View>
     )

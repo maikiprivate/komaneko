@@ -12,8 +12,10 @@ import {
   type BoardDiagram,
   type LessonStepType,
   countLessonSteps,
+  defaultLessonHeartCost,
+  isLessonHeartCost,
   isPassMove,
-  lessonUsesHearts,
+  lessonHeartCost,
   normalizeMoveTree,
 } from '@komaneko/shared'
 
@@ -241,29 +243,50 @@ export const STEP_TYPE_LABELS: Record<LessonStepType, string> = {
   move: '指す問題',
 }
 
-/** レッスンのまとめ（ステップ数・種類ごとの数・ハートを使うか） */
+/** レッスンのまとめ（ステップ数・種類ごとの数・ハートの数） */
 export function summarizeLesson(
   steps: ReadonlyArray<{ type?: unknown }>,
-  /** レッスンの種類（おさらい = review はハートを使わない） */
+  /** レッスンの種類（おさらい = review は、決めていなければハートを使わない） */
   kind?: unknown,
+  /** 管理画面で決めたハートの数（null・なしは自動） */
+  heartCost?: unknown,
 ): {
   total: number
   counts: Record<LessonStepType, number>
+  /** 完了で使うハートの数 */
+  heartCost: number
   usesHearts: boolean
   /** 「説明 3・クイズ 1・指す問題 2」（0 の種類は出さない） */
   countsText: string
 } {
   const counts = countLessonSteps(steps)
   const order: LessonStepType[] = ['slide', 'quiz', 'move']
+  const cost = lessonHeartCost(steps, kind, heartCost)
   return {
     total: steps.length,
     counts,
-    usesHearts: lessonUsesHearts(steps, kind),
+    heartCost: cost,
+    usesHearts: cost > 0,
     countsText: order
       .filter((t) => counts[t] > 0)
       .map((t) => `${STEP_TYPE_LABELS[t]} ${counts[t]}`)
       .join('・'),
   }
+}
+
+/**
+ * レッスンのハートの数の表示（一覧・ダイアログ）
+ *
+ * - 決めた数: 「ハート 2」
+ * - 自動: 「ハート 1（自動）」
+ */
+export function heartCostLabel(
+  steps: ReadonlyArray<{ type?: unknown }>,
+  kind: unknown,
+  heartCost: unknown,
+): string {
+  if (isLessonHeartCost(heartCost)) return `ハート ${heartCost}`
+  return `ハート ${defaultLessonHeartCost(steps, kind)}（自動）`
 }
 
 // =============================================================================

@@ -11,9 +11,17 @@ interface EditorHeaderProps {
   breadcrumb: string
   onSave: () => void
   saveStatus: SaveStatus
+  /** 解く画面の URL（そのステップから）。null ならプレビューできない */
+  previewPath: string | null
 }
 
-export function EditorHeader({ lessonTitle, breadcrumb, onSave, saveStatus }: EditorHeaderProps) {
+export function EditorHeader({
+  lessonTitle,
+  breadcrumb,
+  onSave,
+  saveStatus,
+  previewPath,
+}: EditorHeaderProps) {
   const getSaveButtonContent = () => {
     switch (saveStatus) {
       case 'saving':
@@ -109,10 +117,29 @@ export function EditorHeader({ lessonTitle, breadcrumb, onSave, saveStatus }: Ed
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <button className="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
-          プレビュー
-        </button>
+        {previewPath ? (
+          // 編集中の中身が消えないように、別のタブで開く。解く画面は保存した中身で解く
+          <Link
+            to={previewPath}
+            target="_blank"
+            rel="noopener"
+            title="このステップから、アプリと同じ画面で解く（保存した中身で。別のタブで開く）"
+            className="px-4 py-2 text-sm text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+          >
+            ▶ プレビュー
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            title="保存したステップがありません"
+            className="px-4 py-2 text-sm text-slate-300 border border-slate-200 rounded-lg cursor-not-allowed"
+          >
+            ▶ プレビュー
+          </button>
+        )}
         <button
+          type="button"
           onClick={onSave}
           disabled={saveStatus === 'saving'}
           className={getSaveButtonClass()}

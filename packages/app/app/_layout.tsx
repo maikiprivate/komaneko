@@ -4,7 +4,7 @@ import {
   ZenMaruGothic_900Black,
 } from '@expo-google-fonts/zen-maru-gothic'
 import { useFonts } from 'expo-font'
-import { Stack } from 'expo-router'
+import { type ErrorBoundaryProps, ErrorBoundary as RouterErrorBoundary, Stack } from 'expo-router'
 import { DefaultTheme, ThemeProvider } from 'expo-router/react-navigation'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect, useState } from 'react'
@@ -16,8 +16,10 @@ import Colors from '@/constants/Colors'
 import { fontFamily } from '@/constants/Theme'
 import { getStreak } from '@/lib/api/learning'
 import { AuthProvider, useAuth } from '@/lib/auth/AuthContext'
+import { initErrorReporting, reportError } from '@/lib/monitoring/errorReporting'
 import { preloadPieceImages } from '@/lib/shogi/preloadPieceImages'
 import { saveStreakData } from '@/lib/streak/streakStorage'
+import { useAppUpdateCheck } from '@/lib/version/useAppUpdateCheck'
 
 /** ナビゲーションの背景もクリームにそろえる（画面遷移中に白が見えないように） */
 const navigationTheme = {
@@ -32,10 +34,16 @@ const navigationTheme = {
   },
 }
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router'
+// 落ちたときのエラーを Sentry に送る（EXPO_PUBLIC_SENTRY_DSN がないときは何もしない）
+initErrorReporting()
+
+/** 画面で落ちたエラーを Sentry に送ってから、expo-router のエラー画面を出す */
+export function ErrorBoundary(props: ErrorBoundaryProps) {
+  useEffect(() => {
+    reportError(props.error)
+  }, [props.error])
+  return <RouterErrorBoundary {...props} />
+}
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync()
@@ -71,7 +79,11 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const { palette } = useTheme()
-  const { isLoading, isAuthenticated } = useAuth()
+  const { isLoading, isAuthenticated, user } = useAuth()
+  const userId = user?.userId
+
+  // 強制アップデート: 起動したとき・前面に戻ったときに確かめる（ログインの前・ゲストでも）
+  useAppUpdateCheck()
 
   // 認証状態の読み込みが完了したらスプラッシュを非表示
   useEffect(() => {
@@ -80,7 +92,7 @@ function RootLayoutNav() {
     }
   }, [isLoading])
 
-  // アプリ起動時にサーバーと同期（認証時1回のみ）
+  // アプリ起動時にサーバーと同期（認証時と、ゲストからほかのアカウントに切りかえたとき）
   useEffect(() => {
     const syncStreak = async () => {
       try {
@@ -95,10 +107,10 @@ function RootLayoutNav() {
         // オフライン時は何もしない（キャッシュを使用）
       }
     }
-    if (isAuthenticated) {
+    if (isAuthenticated && userId) {
       syncStreak()
     }
-  }, [isAuthenticated])
+  }, [isAuthenticated, userId])
 
   // 認証状態の読み込み中は何も表示しない（スプラッシュを維持）
   if (isLoading) {

@@ -10,8 +10,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // react-test-renderer の act を使う環境であることを React に伝える
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-vi.mock('expo-router', () => ({ router: { replace: vi.fn(), push: vi.fn() } }))
-
 import { convertApiProblemToSequenceProblem, parseSfenMove } from '@/lib/lesson/convertProblem'
 import type { BoardState } from '@/lib/shogi/types'
 import type { SequenceLesson, SequenceProblem } from '@/mocks/lessonData'
@@ -32,14 +30,17 @@ function problem(sfen: string, moveTree: unknown): SequenceProblem {
   return p
 }
 
+type GameOptions = Parameters<typeof useLessonGame>[0]
+
 function mount(
   problems: SequenceProblem[],
-  onComplete?: Parameters<typeof useLessonGame>[0]['onComplete'],
+  onComplete?: GameOptions['onComplete'],
+  options: Pick<GameOptions, 'startIndex' | 'onShowResult'> = {},
 ) {
   const lesson: SequenceLesson = { id: 'l1', title: 't', status: 'available' as never, problems }
   const ref: { current: Game | null } = { current: null }
   function Probe() {
-    ref.current = useLessonGame({ courseId: 'c1', lessonId: 'l1', lesson, onComplete })
+    ref.current = useLessonGame({ courseId: 'c1', lessonId: 'l1', lesson, onComplete, ...options })
     return null
   }
   act(() => {
@@ -390,5 +391,61 @@ describe('useLessonGame 説明・クイズのステップ', () => {
     })
     expect(game().problem.index).toBe(0)
     expect(onComplete).not.toHaveBeenCalled()
+  })
+
+  it('startIndex のステップから始まり、番号・「最後か」はレッスン全体で数える', async () => {
+    const onComplete = vi.fn().mockResolvedValue(true)
+    const { game } = mount([slide('s1'), quiz('q1'), slide('s2')], onComplete, { startIndex: 1 })
+    expect(game().problem.index).toBe(1)
+    expect(game().problem.total).toBe(3)
+    expect(game().step.kind).toBe('quiz')
+    expect(game().step.isLast).toBe(false)
+    await act(async () => {
+      await game().step.onNext()
+    })
+    expect(game().problem.index).toBe(2)
+    expect(game().step.isLast).toBe(true)
+  })
+
+  it('startIndex が範囲の外なら端に寄せる', () => {
+    expect(
+      mount([slide('s1'), slide('s2')], undefined, { startIndex: 9 }).game().problem.index,
+    ).toBe(1)
+    expect(
+      mount([slide('s1'), slide('s2')], undefined, { startIndex: -3 }).game().problem.index,
+    ).toBe(0)
+  })
+
+  it('startIndex の指す問題は、その問題の局面から始まる', () => {
+    const { game } = mount(
+      [slide('s1'), problem('9/9/9/9/9/9/4P4/9/9 b - 1', [['5g5f']])],
+      undefined,
+      { startIndex: 1 },
+    )
+    expect(game().step.kind).toBe('move')
+    expect(at(game().board.state, '5g')).toEqual({ type: 'fu', owner: 'sente' })
+  })
+
+  it('完了すると onShowResult に結果画面の値を渡す。onComplete が false なら渡さない', async () => {
+    const onShowResult = vi.fn()
+    const ok = mount([slide('s1')], vi.fn().mockResolvedValue(true), { onShowResult })
+    await act(async () => {
+      await ok.game().step.onNext()
+    })
+    expect(onShowResult).toHaveBeenCalledTimes(1)
+    expect(onShowResult.mock.calls[0]?.[0]).toMatchObject({
+      correct: '0',
+      total: '0',
+      courseId: 'c1',
+      lessonId: 'l1',
+      incorrectIds: '',
+    })
+
+    const failed = vi.fn()
+    const ng = mount([slide('s1')], vi.fn().mockResolvedValue(false), { onShowResult: failed })
+    await act(async () => {
+      await ng.game().step.onNext()
+    })
+    expect(failed).not.toHaveBeenCalled()
   })
 })

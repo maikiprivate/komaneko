@@ -59,6 +59,8 @@ export interface UserListItem {
   username: string | null
   email: string | null
   role: string
+  /** ゲスト（ログインせずに始めた人） */
+  isAnonymous: boolean
   createdAt: Date
   lastActiveAt: Date | null
   hearts: HeartsView
@@ -281,6 +283,7 @@ export class AdminUsersService {
         username: user.username,
         email: user.email,
         role: user.role,
+        isAnonymous: user.isAnonymous,
         createdAt: user.createdAt,
         lastActiveAt: user.lastActiveAt,
         hearts: computeHearts(user.hearts, now),

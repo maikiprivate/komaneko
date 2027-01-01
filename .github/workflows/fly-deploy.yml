@@ -53,4 +53,5 @@ jobs:
       # Docker イメージは Fly のリモートビルダーで作る。移行は fly.toml の release_command で流れる
       - name: Deploy
         if: steps.token.outputs.present == 'true'
-        run: flyctl deploy --remote-only
+        # Sentry の release をデプロイしたコミットにする（packages/api/src/shared/monitoring/errorReporter.ts）
+        run: flyctl deploy --remote-only --env SENTRY_RELEASE=komaneko-api@${{ github.sha }}

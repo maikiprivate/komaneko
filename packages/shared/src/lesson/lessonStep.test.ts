@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import {
   countLessonSteps,
+  isLessonHeartCost,
   isSquareInRange,
+  lessonHeartCost,
   lessonUsesHearts,
   moveStepHint,
   normalizeLessonKind,
@@ -40,6 +42,35 @@ describe('lessonUsesHearts', () => {
     expect(lessonUsesHearts([{ type: 'move' }], 'normal')).toBe(true)
     expect(lessonUsesHearts([{ type: 'move' }], undefined)).toBe(true)
     expect(lessonUsesHearts([{ type: 'move' }], 'unknown')).toBe(true)
+  })
+})
+
+describe('lessonHeartCost', () => {
+  it('決めていなければ自動（ふつう1・座学0・おさらい0）', () => {
+    expect(lessonHeartCost([{ type: 'move' }])).toBe(1)
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', null)).toBe(1)
+    expect(lessonHeartCost([{ type: 'slide' }, { type: 'quiz' }], 'normal', null)).toBe(0)
+    expect(lessonHeartCost([{ type: 'move' }], 'review', undefined)).toBe(0)
+  })
+  it('決めた数があればそれを使う（0・2 など。座学・おさらいでも）', () => {
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', 0)).toBe(0)
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', 2)).toBe(2)
+    expect(lessonHeartCost([{ type: 'slide' }], 'normal', 1)).toBe(1)
+    expect(lessonHeartCost([{ type: 'move' }], 'review', 3)).toBe(3)
+    expect(lessonUsesHearts([{ type: 'move' }], 'normal', 0)).toBe(false)
+    expect(lessonUsesHearts([{ type: 'slide' }], 'normal', 2)).toBe(true)
+  })
+  it('正しくない数は使わず自動にする', () => {
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', -1)).toBe(1)
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', 1.5)).toBe(1)
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', 11)).toBe(1)
+    expect(lessonHeartCost([{ type: 'move' }], 'normal', '2')).toBe(1)
+  })
+  it('isLessonHeartCost は 0〜10 の整数', () => {
+    expect(isLessonHeartCost(0)).toBe(true)
+    expect(isLessonHeartCost(10)).toBe(true)
+    expect(isLessonHeartCost(11)).toBe(false)
+    expect(isLessonHeartCost(null)).toBe(false)
   })
 })
 
