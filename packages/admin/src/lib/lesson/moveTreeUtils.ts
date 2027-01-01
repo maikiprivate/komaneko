@@ -162,13 +162,15 @@ function pieceToJapanese(piece: string): string {
  * 手順ツリーを全パス（シーケンス配列）に変換
  * API保存用
  *
- * 指示文のない手は文字列（既存の形と同じ）、指示文のある自分の手は { move, instruction }。
+ * 指示文・解説のない手は文字列（既存の形と同じ）、ある自分の手は { move, instruction?, explanation? }。
  */
 export function serializeMoveTree(tree: MoveTree): MoveTreeData {
   const result: MoveTreeData = []
 
   function traverse(node: MoveNode, path: MoveTreeData[number]) {
-    const step = serializeMoveStep(node.move, node.isPlayerMove ? node.instruction : undefined)
+    const step = node.isPlayerMove
+      ? serializeMoveStep(node.move, node.instruction, node.explanation)
+      : serializeMoveStep(node.move)
     const currentPath = [...path, step]
 
     if (node.children.length === 0) {
@@ -190,7 +192,7 @@ export function serializeMoveTree(tree: MoveTree): MoveTreeData {
 
 /**
  * シーケンス配列を手順ツリーに変換
- * API読み込み用（各手は文字列か { move, instruction }）
+ * API読み込み用（各手は文字列か { move, instruction?, explanation? }）
  */
 export function deserializeMoveTree(sequences: MoveTreeData, rootSfen: string): MoveTree {
   const tree: MoveTree = {
@@ -202,7 +204,7 @@ export function deserializeMoveTree(sequences: MoveTreeData, rootSfen: string): 
     let currentLevel = tree.branches
 
     for (let i = 0; i < sequence.length; i++) {
-      const { move, instruction } = sequence[i]
+      const { move, instruction, explanation } = sequence[i]
       const isPlayerMove = i % 2 === 0
 
       // 既存ノードを探す
@@ -214,6 +216,9 @@ export function deserializeMoveTree(sequences: MoveTreeData, rootSfen: string): 
       }
       if (isPlayerMove && instruction && !node.instruction) {
         node.instruction = instruction
+      }
+      if (isPlayerMove && explanation && !node.explanation) {
+        node.explanation = explanation
       }
 
       currentLevel = node.children
@@ -288,6 +293,7 @@ export function editorNodesToMoveTree(nodes: EditorMoveNode[], rootSfen: string)
       move: node.move,
       isPlayerMove: node.isPlayerMove,
       ...(node.instruction !== undefined && { instruction: node.instruction }),
+      ...(node.explanation !== undefined && { explanation: node.explanation }),
       children: currentNode ? [currentNode] : [],
     }
     currentNode = newNode
@@ -720,6 +726,7 @@ export function replayMoveTreeWithPath(tree: MoveTree, path: BranchPath[]): Edit
         move: node.move,
         isPlayerMove: node.isPlayerMove,
         ...(node.instruction !== undefined && { instruction: node.instruction }),
+        ...(node.explanation !== undefined && { explanation: node.explanation }),
         children: node.children,
         boardState: newBoardState,
       })
@@ -762,5 +769,27 @@ export function setInstructionAtPath(
 
   // 空なら指示文を持たない（直前の指示文のまま）
   node.instruction = instruction.trim() ? instruction : undefined
+  return newTree
+}
+
+/**
+ * パス上のノードの「正解ごとの解説」を書きかえる（最後の手段）
+ *
+ * 空文字（空白のみ）なら消す（問題の共通の解説を出す）。自分の手以外は何もしない。
+ * 詳細: docs/designs/lesson-per-answer-explanation.md
+ */
+export function setExplanationAtPath(
+  tree: MoveTree,
+  path: BranchPath[],
+  nodeIndex: number,
+  explanation: string,
+): MoveTree {
+  if (nodeIndex < 0 || nodeIndex >= path.length) return tree
+
+  const newTree: MoveTree = structuredClone(tree)
+  const node = getNodesAlongPath(newTree, path.slice(0, nodeIndex + 1))[nodeIndex]
+  if (!node || !node.isPlayerMove) return tree
+
+  node.explanation = explanation.trim() ? explanation : undefined
   return newTree
 }

@@ -29,6 +29,7 @@ import {
   describeHint,
   formatMoveTree,
   formatSquares,
+  listAnswerExplanations,
 } from '../../../lib/lesson/overview'
 import { lessonPlayPath } from '../../../lib/lesson/player'
 import { PreviewBoard } from './PreviewBoard'
@@ -389,6 +390,7 @@ function MoveChip({ move }: { move: KifuMove }) {
 function MovePreview({ problem }: { problem: ApiProblem }) {
   const sequences = formatMoveTree(problem.sfen, problem.playerTurn, problem.moveTree)
   const hint = describeHint(problem.sfen, problem.moveTree)
+  const answerExplanations = listAnswerExplanations(sequences)
   const singleMoves = sequences.length > 1 && sequences.every((seq) => seq.length === 1)
   return (
     <div className="space-y-3">
@@ -465,6 +467,25 @@ function MovePreview({ problem }: { problem: ApiProblem }) {
         </p>
       )}
       <Explanation>{problem.explanation}</Explanation>
+      {answerExplanations.length > 0 && (
+        <div className="space-y-1" data-testid="answer-explanations">
+          <div className="text-[11px] font-bold" style={{ color: koma.inkMute }}>
+            正解ごとの解説（この手で正解したときは、上の解説のかわりに出る）
+          </div>
+          {answerExplanations.map((a) => (
+            <p
+              key={a.moves}
+              className="text-[12.5px] leading-relaxed border-l-2 pl-2.5 whitespace-pre-wrap"
+              style={{ borderColor: koma.orangeMid, color: koma.inkSub }}
+            >
+              <span className="font-bold mr-1.5" style={{ color: koma.inkMute }}>
+                {a.moves}
+              </span>
+              {a.text}
+            </p>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

@@ -106,7 +106,7 @@ function convertPath(
 ): SequenceStep[] | null {
   const steps: SequenceStep[] = []
   for (let i = 0; i < path.length; i++) {
-    const { move, instruction } = path[i]
+    const { move, instruction, explanation } = path[i]
     const isPlayer = i % 2 === 0
 
     if (isPassMove(move)) {
@@ -127,8 +127,16 @@ function convertPath(
       )
       return null
     }
-    // 指示文は自分の手番だけ
-    steps.push(isPlayer && instruction ? { ...parsed, instruction } : parsed)
+    // 指示文・正解ごとの解説は自分の手番だけ
+    steps.push(
+      isPlayer
+        ? {
+            ...parsed,
+            ...(instruction && { instruction }),
+            ...(explanation && { explanation }),
+          }
+        : parsed,
+    )
   }
   return steps
 }

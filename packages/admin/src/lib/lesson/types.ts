@@ -24,6 +24,11 @@ export interface MoveNode {
    * 詳細: docs/designs/lesson-multimove.md
    */
   instruction?: string
+  /**
+   * この手を指して正解したときの解説（自分の手番だけ）。最後の手段: ふだんは問題の共通の解説だけを書く
+   * 詳細: docs/designs/lesson-per-answer-explanation.md
+   */
+  explanation?: string
   /** 続きの手（分岐可能） */
   children: MoveNode[]
 }

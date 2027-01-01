@@ -6,7 +6,7 @@
  * 詳細: docs/designs/lesson-multimove.md
  */
 
-import { findStepInstruction } from '@komaneko/shared'
+import { findPathExplanation, findStepInstruction } from '@komaneko/shared'
 
 import type { SequenceMove, SequenceProblem, SequenceStep } from '../../mocks/lessonData'
 
@@ -110,4 +110,22 @@ export function getStepInstruction(
     path.map((step) => ({ instruction: step.type === 'pass' ? undefined : step.instruction })),
   )
   return findStepInstruction(paths, activePathIndices, index, problem.instruction)
+}
+
+/**
+ * 正解したあとに出す解説
+ *
+ * 正解した手順（残っているパスのうち最初のもの）に正解ごとの解説があればそれ、なければ問題の共通の解説。
+ * 詳細: docs/designs/lesson-per-answer-explanation.md
+ */
+export function getSolvedExplanation(
+  problem: SequenceProblem,
+  activePathIndices: number[],
+): string {
+  const first = activePathIndices[0]
+  const path = first === undefined ? undefined : problem.correctSequences[first]
+  const steps = path?.map((step) => ({
+    explanation: step.type === 'pass' ? undefined : step.explanation,
+  }))
+  return findPathExplanation(steps, problem.explanation)
 }

@@ -48,6 +48,7 @@ import {
   positionToSfenMove,
   replayMoveTreeWithPath,
   serializeMoveTree,
+  setExplanationAtPath,
   setInstructionAtPath,
   switchBranchAtPath,
   truncatePathToIndex,
@@ -900,6 +901,15 @@ export function ProblemEdit() {
     [fullMoveTree, currentPath],
   )
 
+  // 正解ごとの解説（最後の手段。自分の手を選んでいるとき）
+  const handleStepExplanationChange = useCallback(
+    (nodeIndex: number, value: string) => {
+      if (!fullMoveTree) return
+      setFullMoveTree(setExplanationAtPath(fullMoveTree, currentPath, nodeIndex, value))
+    },
+    [fullMoveTree, currentPath],
+  )
+
   // 持ち駒クリック（手順設定モード：駒を打つために選択）
   const handleMovesHandPieceClick = useCallback(
     (pieceType: PieceType, owner: Player) => {
@@ -1232,6 +1242,7 @@ export function ProblemEdit() {
                 mode === 'moves' && currentTurn === 'gote' ? handleOpponentPass : undefined
               }
               onStepInstructionChange={handleStepInstructionChange}
+              onStepExplanationChange={handleStepExplanationChange}
             />
           )}
         </div>
