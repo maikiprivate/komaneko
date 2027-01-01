@@ -73,7 +73,7 @@
   - shared: 97 件すべて通った
   - app: 390 件通った（1 件は前から skip）
   - api: 599 件すべて通った（一時的な DB をマイグレーションから作って回し、消した）
-  - admin: `src` と `scripts/content-audit` の 261 件すべて通った。`scripts` のほかのテスト（lesson-autogen。今回は変えていない）は、下の「残り」に結果を書く
+  - admin: `src` と `scripts/content-audit` の 261 件すべて通った。`scripts` のほかのテスト（lesson-autogen など14ファイル、564件）もすべて通った。`outeTsumi.test.ts`（30シードで2時間近くかかるもの。今回は変えていない）だけは回していない
 - 型チェック: shared（build）・app・admin（`tsc -b` と `tsconfig.scripts.json`）・api（`pnpm typecheck`）すべて通った
 - biome: 変えたファイルに新しいエラーはない（残っている14件は、origin/main の同じファイルにもともとあるもの。数を比べて確かめた）
 
