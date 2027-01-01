@@ -40,6 +40,20 @@ describe('errorReporter', () => {
     expect(sentry.captureException).toHaveBeenCalledWith(error)
   })
 
+  it('release は SENTRY_RELEASE、なければ FLY_IMAGE_REF', async () => {
+    const { buildSentryOptions } = await import('./errorReporter.js')
+    const dsn = 'https://k@o1.ingest.sentry.io/1'
+    expect(
+      buildSentryOptions({
+        SENTRY_DSN: dsn,
+        SENTRY_RELEASE: 'komaneko-api@abc',
+        FLY_IMAGE_REF: 'img',
+      })?.release,
+    ).toBe('komaneko-api@abc')
+    expect(buildSentryOptions({ SENTRY_DSN: dsn, FLY_IMAGE_REF: 'img' })?.release).toBe('img')
+    expect(buildSentryOptions({ SENTRY_DSN: dsn })?.release).toBeUndefined()
+  })
+
   it('scrubEvent は user・ヘッダー・本文・クエリを消す', async () => {
     const { scrubEvent } = await import('./errorReporter.js')
     const event = scrubEvent({

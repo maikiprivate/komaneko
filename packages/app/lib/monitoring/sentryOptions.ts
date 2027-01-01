@@ -45,12 +45,14 @@ export function buildSentryOptions(params: {
   dsn: string | undefined
   isDev: boolean
   appVersion: string | undefined
+  /** ビルドの種類（eas.json の EXPO_PUBLIC_SENTRY_ENVIRONMENT）。なければ開発中かどうかで決める */
+  environment?: string | undefined
 }): SentryOptions | null {
   const dsn = params.dsn?.trim()
   if (!dsn) return null
   return {
     dsn,
-    environment: params.isDev ? 'development' : 'production',
+    environment: params.isDev ? 'development' : params.environment?.trim() || 'production',
     release: params.appVersion ? `komaneko-app@${params.appVersion}` : undefined,
     sendDefaultPii: false,
     tracesSampleRate: 0,

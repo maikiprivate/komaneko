@@ -31,6 +31,27 @@ describe('buildSentryOptions', () => {
   })
 })
 
+describe('buildSentryOptions の environment', () => {
+  const dsn = 'https://k@x/1'
+  it('ビルドの種類が渡されればそれを使う（preview・local など）', () => {
+    expect(
+      buildSentryOptions({ dsn, isDev: false, appVersion: '1.0.0', environment: 'preview' })
+        ?.environment,
+    ).toBe('preview')
+  })
+  it('開発中は、渡されても development', () => {
+    expect(
+      buildSentryOptions({ dsn, isDev: true, appVersion: '1.0.0', environment: 'preview' })
+        ?.environment,
+    ).toBe('development')
+  })
+  it('空なら production', () => {
+    expect(
+      buildSentryOptions({ dsn, isDev: false, appVersion: '1.0.0', environment: ' ' })?.environment,
+    ).toBe('production')
+  })
+})
+
 describe('scrubEvent', () => {
   it('user・リクエストのヘッダー・本文を消す', () => {
     const event = scrubEvent({

@@ -19,6 +19,7 @@ export function initErrorReporting(): boolean {
     dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
     isDev: __DEV__,
     appVersion: Constants.expoConfig?.version,
+    environment: process.env.EXPO_PUBLIC_SENTRY_ENVIRONMENT,
   })
   if (!options) return false
   Sentry.init(options)

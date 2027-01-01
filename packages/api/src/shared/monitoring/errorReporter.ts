@@ -35,8 +35,9 @@ export function buildSentryOptions(env: NodeJS.ProcessEnv) {
   return {
     dsn,
     environment: env.NODE_ENV || 'development',
-    // Fly のマシンのイメージ（デプロイごとに変わる）。なければ付けない
-    release: env.FLY_IMAGE_REF || undefined,
+    // デプロイのコミット（GitHub Actions が SENTRY_RELEASE=komaneko-api@<sha> を入れる）。
+    // なければ Fly のマシンのイメージ（デプロイごとに変わる）。どちらもなければ付けない
+    release: env.SENTRY_RELEASE?.trim() || env.FLY_IMAGE_REF || undefined,
     sendDefaultPii: false as const,
     tracesSampleRate: 0,
     beforeSend: scrubEvent,
