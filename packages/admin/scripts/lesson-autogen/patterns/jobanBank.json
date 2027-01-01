@@ -1,0 +1,5240 @@
+[
+  {
+    "concept": "bogin",
+    "sfen": "l2gk1snl/1r4gb1/psnp1pp+S1/2p1p3p/9/1P7/P1PPPPP1P/1BGKG2R1/LNS4NL b 2Pp 1",
+    "line": ["2c3b", "8b3b", "P*2d"],
+    "answer": 2022,
+    "other": {
+      "move": "P*2d",
+      "score": 1707
+    },
+    "answer2": 2113,
+    "other2": {
+      "move": "6h6i",
+      "score": 1413
+    },
+    "reply": {
+      "move": "8b3b",
+      "score": -1972,
+      "second": -2014
+    },
+    "pv": ["2c3b", "8b3b", "P*2d", "5d5e", "2d2c+", "3b5b"],
+    "decoy": {
+      "move": "2c3c",
+      "pv": ["2a3c", "7g7f", "8b5b", "4g4f"],
+      "score": -696
+    },
+    "threat": {
+      "move": "3b2c",
+      "pv": ["3b2c", "2h2c+", "5d5e", "G*4f"],
+      "gain": 847
+    },
+    "threat2": {
+      "move": "3b5b",
+      "pv": ["3b5b", "P*2d", "2b1c", "2d2c+"],
+      "gain": 662
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "1c1d",
+      "3i3h",
+      "8d8e",
+      "3h2g",
+      "8a7c",
+      "2g2f",
+      "5c5d",
+      "2f1e",
+      "8b8c",
+      "2e2d",
+      "8e8f",
+      "8g8f",
+      "2c2d",
+      "1e2d",
+      "8c8b",
+      "2d2c+",
+      "7b8c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "l2gk1snl/2s3gb1/prnppp1p1/2p3p1p/1p5PS/9/PPPPPPP1P/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2e2d", "2c2d", "1e2d"],
+    "answer": 0,
+    "other": {
+      "move": "1e2f",
+      "score": -418
+    },
+    "answer2": -48,
+    "other2": {
+      "move": "1e2f",
+      "score": -621
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -42,
+      "second": -187
+    },
+    "pv": ["2e2d", "2c2d", "1e2d", "P*2f", "2h2f", "2b4d"],
+    "decoy": {
+      "move": "1e1d",
+      "pv": ["1a1d", "1g1f", "2b3c", "2h2f"],
+      "score": -1028
+    },
+    "threat": {
+      "move": "1d1e",
+      "pv": ["1d1e", "2e2d", "2c2d", "2h2d"],
+      "gain": 1462
+    },
+    "threat2": {
+      "move": "1d1e",
+      "pv": ["1d1e", "2h2d", "8e8f", "8g8f"],
+      "gain": 1856
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "3c3d",
+      "3h2g",
+      "8a7c",
+      "2g2f",
+      "1c1d",
+      "2f1e",
+      "8b8c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "l2gk2nl/1rs4s1/p1npppbg1/2p3p1p/1p6S/9/PPPPPPP1P/1BGKG2R1/LNS4NL b Pp 1",
+    "line": ["P*2d", "2c1c", "1e1d"],
+    "answer": -28,
+    "other": {
+      "move": "1e2f",
+      "score": -311
+    },
+    "answer2": -47,
+    "other2": {
+      "move": "1e2f",
+      "score": -365
+    },
+    "reply": {
+      "move": "2c1c",
+      "score": 5,
+      "second": -187
+    },
+    "pv": ["P*2d", "2c1c", "1e1d", "1c2d", "1d2e", "2d2e"],
+    "decoy": {
+      "move": "2h2c+",
+      "pv": ["2b2c", "7g7f", "3c8h", "7i8h"],
+      "score": -2335
+    },
+    "threat": {
+      "move": "1d1e",
+      "pv": ["1d1e", "7g7f", "5a4b", "7f7e"],
+      "gain": 1229
+    },
+    "threat2": {
+      "move": "1d1e",
+      "pv": ["1d1e", "7g7f", "5a5b", "1g1f"],
+      "gain": 1126
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "1c1d",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "3c3d",
+      "3h2g",
+      "7c7d",
+      "2g2f",
+      "8a7c",
+      "2f1e",
+      "2b3c",
+      "2e2d",
+      "3a2b",
+      "2d2c+",
+      "3b2c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "l5snl/1rskg1gb1/2nppp1+P1/p1p3p1p/8S/1p3P3/PPPPP1P1P/1BGKG2R1/LNS4NL b P 1",
+    "line": ["2c3b", "8f8g+", "7h8g"],
+    "answer": 1632,
+    "other": {
+      "move": "8g8f",
+      "score": 1191
+    },
+    "answer2": 1707,
+    "other2": {
+      "move": "P*8f",
+      "score": 762
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -1583,
+      "second": -1834
+    },
+    "pv": ["2c3b", "8f8g+", "7h8g", "8b8g+", "3b2b", "8g8a"],
+    "decoy": {
+      "move": "1e1d",
+      "pv": ["8f8g+", "7h8g", "1a1d", "P*8f"],
+      "score": 591
+    },
+    "threat": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "7h8g", "3b2c", "P*8f"],
+      "gain": 1482
+    },
+    "threat2": {
+      "move": "8g7h",
+      "pv": ["8g7h", "6h7h", "G*8g", "7h6h"],
+      "gain": 2654
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "9c9d",
+      "3i3h",
+      "6a5b",
+      "4g4f",
+      "8d8e",
+      "3h2g",
+      "3c3d",
+      "2g2f",
+      "5a6b",
+      "2f1e",
+      "8a7c",
+      "2e2d",
+      "8e8f",
+      "2d2c+",
+      "1c1d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2s1l/1rs1k1gb1/2ppppn2/p5ppp/1P6S/9/PGPPPPP1P/1B1KG2R1/LNS4NL b Pp 1",
+    "line": ["1e2d", "8b8e", "P*2c"],
+    "answer": -315,
+    "other": {
+      "move": "P*2c",
+      "score": -916
+    },
+    "answer2": -348,
+    "other2": {
+      "move": "2d3c+",
+      "score": -754
+    },
+    "reply": {
+      "move": "8b8e",
+      "score": 415,
+      "second": 84
+    },
+    "pv": ["1e2d", "P*2g", "2h2g", "8b8e", "P*2c", "8e8g+"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["8b8e", "P*8f", "8e1e", "2d2h"],
+      "score": -2185
+    },
+    "threat": {
+      "move": "1d1e",
+      "pv": ["1d1e", "8g8f", "P*8g", "8f8g"],
+      "gain": 1284
+    },
+    "threat2": {
+      "move": "8e8g+",
+      "pv": ["8e8g+", "P*2c", "2b1c", "2d1c+"],
+      "gain": 1370
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "1c1d",
+      "4i5h",
+      "3c3d",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "5a5b",
+      "2g2f",
+      "8d8e",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "8f8g+",
+      "7h8g",
+      "2c2d",
+      "P*8f",
+      "P*8e",
+      "8f8e",
+      "2a3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2s1l/2s1k1gb1/2ppppn2/p2s2pP1/8p/2r5P/P2PPPP2/1BGKG2R1/LNS4NL b P3p 1",
+    "line": ["2d2c+", "P*2g", "2h2g"],
+    "answer": -277,
+    "other": {
+      "move": "1f1e",
+      "score": -801
+    },
+    "answer2": -274,
+    "other2": {
+      "move": "2c3b",
+      "score": -683
+    },
+    "reply": {
+      "move": "P*2g",
+      "score": 223,
+      "second": -156
+    },
+    "pv": ["2d2c+", "P*2g", "2h2g", "P*2f", "2c3b", "2f2g+"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "2d2c+", "P*2g", "2c3b"],
+      "score": -2167
+    },
+    "threat": {
+      "move": "P*2g",
+      "pv": ["P*2g", "2h2g", "P*2f", "2g2h"],
+      "gain": 973
+    },
+    "threat2": {
+      "move": "2g2h",
+      "pv": ["2g2h", "2c3b", "3a3b", "P*2c"],
+      "gain": 2694
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3c3d",
+      "4i5h",
+      "5a5b",
+      "3i3h",
+      "1c1d",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "9c9d",
+      "2f1e",
+      "1d1e",
+      "2e2d",
+      "2c2d",
+      "7g7f",
+      "S*6d",
+      "1g1f",
+      "2d2e",
+      "2h2e",
+      "8e8f",
+      "8g8f",
+      "2a3c",
+      "2e2h",
+      "8b8f",
+      "P*2d",
+      "8f7f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/1r2k1gb1/p1sppp1p1/1p4p1p/2p4PS/9/PPPPPPP1P/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2e2d", "2c2d", "1e2d"],
+    "answer": 337,
+    "other": {
+      "move": "1e2f",
+      "score": -514
+    },
+    "answer2": 237,
+    "other2": {
+      "move": "1e2f",
+      "score": -625
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -278,
+      "second": -688
+    },
+    "pv": ["2e2d", "2c2d", "1e2d", "P*2f", "2h2f", "2b4d"],
+    "decoy": {
+      "move": "1e1d",
+      "pv": ["1a1d", "2e2d", "2c2d", "1g1f"],
+      "score": -658
+    },
+    "threat": {
+      "move": "1d1e",
+      "pv": ["1d1e", "2e2d", "2c2d", "2h2d"],
+      "gain": 1696
+    },
+    "threat2": {
+      "move": "1d1e",
+      "pv": ["1d1e", "2h2d", "8d8e", "9g9f"],
+      "gain": 1866
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "5a5b",
+      "3i3h",
+      "7b7c",
+      "3h2g",
+      "7d7e",
+      "2g2f",
+      "3c3d",
+      "2f1e",
+      "1c1d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/1rs1k1g2/p3ppb2/2pp2ppp/1p6S/P8/1PPPPPP1P/1BGKG2R1/LNS4NL b p 1",
+    "line": ["1e2d", "3c2d", "2h2d"],
+    "answer": 527,
+    "other": {
+      "move": "1e2f",
+      "score": -545
+    },
+    "answer2": 553,
+    "other2": {
+      "move": "P*2b",
+      "score": 46
+    },
+    "reply": {
+      "move": "3c2d",
+      "score": -482,
+      "second": -501
+    },
+    "pv": ["1e2d", "8e8f", "8g8f", "3c5e", "2d2c", "8b8f"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["3c2d", "1e2d", "R*2h", "B*4f"],
+      "score": -2017
+    },
+    "threat": {
+      "move": "1d1e",
+      "pv": ["1d1e", "7g7f", "3a2b", "8h3c+"],
+      "gain": 1944
+    },
+    "threat2": {
+      "move": "P*2c",
+      "pv": ["P*2c", "7g7f", "3a2b", "8h7g"],
+      "gain": 1659
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "9g9f",
+      "7a7b",
+      "2f2e",
+      "5a5b",
+      "5i6h",
+      "8d8e",
+      "4i5h",
+      "7c7d",
+      "3i3h",
+      "1c1d",
+      "3h2g",
+      "3c3d",
+      "2g2f",
+      "6c6d",
+      "2f1e",
+      "2b3c",
+      "2e2d",
+      "2c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/1rs1ksB2/p1pppp3/6p1p/6g2/1PP4p1/P2PPPP1P/1SGKG2R1/LN5NL b Pbp 1",
+    "line": ["3b2a+", "B*2g", "2h4h"],
+    "answer": 0,
+    "other": {
+      "move": "3g3f",
+      "score": -1664
+    },
+    "answer2": 0,
+    "other2": {
+      "move": "N*2c",
+      "score": -197
+    },
+    "reply": {
+      "move": "B*2g",
+      "score": 88,
+      "second": 82
+    },
+    "pv": ["3b2a+", "B*2g", "N*2c", "2g4i+", "2c3a+", "4i3i"],
+    "decoy": {
+      "move": "3b4a+",
+      "pv": ["5b4a", "P*2d", "3a3b", "6h7g"],
+      "score": -3377
+    },
+    "threat": {
+      "move": "3a3b",
+      "pv": ["3a3b", "8h8g", "B*2g", "2h4h"],
+      "gain": 3153
+    },
+    "threat2": {
+      "move": "2g4i+",
+      "pv": ["2g4i+", "5h5i", "4i3i", "2h5h"],
+      "gain": 967
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "1c1d",
+      "4i5h",
+      "3c3d",
+      "2e2d",
+      "2c2d",
+      "3i3h",
+      "3b2c",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "5a5b",
+      "2f1e",
+      "8e8f",
+      "1e2d",
+      "2c2d",
+      "8g8f",
+      "P*2e",
+      "P*2f",
+      "2d3e",
+      "7g7f",
+      "S*4b",
+      "8h2b+",
+      "3a2b",
+      "7i8h",
+      "2e2f",
+      "B*3b",
+      "2b3a"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/1rs2kgb1/p2ppppp1/2p6/1p5Pp/7S1/PPPPPPP1P/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2f3e", "8e8f", "8g8f"],
+    "answer": 155,
+    "other": {
+      "move": "7g7f",
+      "score": -154
+    },
+    "answer2": 26,
+    "other2": {
+      "move": "2e2d",
+      "score": -1247
+    },
+    "reply": {
+      "move": "8e8f",
+      "score": -34,
+      "second": -146
+    },
+    "pv": ["2f3e", "8e8f", "8g8f", "8b8f", "2e2d", "2c2d"],
+    "decoy": {
+      "move": "2f1e",
+      "pv": ["8e8f", "8g8f", "1a1e", "1g1f"],
+      "score": -306
+    },
+    "threat": {
+      "move": "3c3d",
+      "pv": ["3c3d", "9g9f", "8a7c", "9f9e"],
+      "gain": 488
+    },
+    "threat2": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "7h8g", "8b8g+", "2e2d"],
+      "gain": 2261
+    },
+    "moves": [
+      "6i7h",
+      "8c8d",
+      "2g2f",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "1c1d",
+      "3i3h",
+      "5a4b",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "1d1e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/1rsk2gb1/2pppp1pp/p6P1/1p4p2/6S2/PPPPPPP1P/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2d2c+", "3b2c", "2h2c+"],
+    "answer": 1466,
+    "other": {
+      "move": "3f3e",
+      "score": 174
+    },
+    "answer2": 1565,
+    "other2": {
+      "move": "3f3e",
+      "score": 813
+    },
+    "reply": {
+      "move": "3b2c",
+      "score": -1457,
+      "second": -1614
+    },
+    "pv": ["2d2c+", "8e8f", "8g8f", "2b5e", "3f3e", "8b8f"],
+    "decoy": {
+      "move": "3f3e",
+      "pv": ["2c2d", "P*2c", "2b5e", "7g7f"],
+      "score": 191
+    },
+    "threat": {
+      "move": "2c2d",
+      "pv": ["2c2d", "3f3e", "8e8f", "8g8f"],
+      "gain": 1452
+    },
+    "threat2": {
+      "move": "P*2d",
+      "pv": ["P*2d", "3f3e", "2b3c", "7g7f"],
+      "gain": 1090
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a5b",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "5b6b",
+      "2g3f",
+      "3c3d",
+      "2e2d",
+      "3d3e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/2s1k1gb1/p1ppp1ps1/5p1P1/8p/Pr6P/2PPPPPp1/1BGKG2R1/LNS4NL b Pp 1",
+    "line": ["2h2g", "P*2f", "2g2h"],
+    "answer": -640,
+    "other": {
+      "move": "2h4h",
+      "score": -1244
+    },
+    "answer2": -621,
+    "other2": {
+      "move": "2d2c+",
+      "score": -1337
+    },
+    "reply": {
+      "move": "P*2f",
+      "score": 461,
+      "second": 237
+    },
+    "pv": ["2h2g", "P*2f", "2g2h", "2c2d", "1f1e", "3c3d"],
+    "decoy": {
+      "move": "1f1e",
+      "pv": ["2g2h+", "2d2c+", "3b2c", "7g7f"],
+      "score": -2725
+    },
+    "threat": {
+      "move": "2g2h+",
+      "pv": ["2g2h+", "2d2c+", "3b2c", "7g7f"],
+      "gain": 2382
+    },
+    "threat2": {
+      "move": "2f2g+",
+      "pv": ["2f2g+", "2d2c+", "3b2c", "P*2d"],
+      "gain": 2336
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a5b",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "1c1d",
+      "3h2g",
+      "4c4d",
+      "2g2f",
+      "8b8c",
+      "2f1e",
+      "1d1e",
+      "2e2d",
+      "S*3d",
+      "2d2c",
+      "3d2c",
+      "P*2d",
+      "2c1b",
+      "9g9f",
+      "8e8f",
+      "8g8f",
+      "8c8f",
+      "1g1f",
+      "P*2c",
+      "2d2c",
+      "1b2c",
+      "P*2d",
+      "P*2g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/2s2k3/p1pppp1gp/5bpS1/9/1rP6/P1NPPPPpP/1SG1K2R1/L4G1NL b BP2p 1",
+    "line": ["2h2g", "P*2f", "2g2f"],
+    "answer": -148,
+    "other": {
+      "move": "2d2c",
+      "score": -954
+    },
+    "answer2": -130,
+    "other2": {
+      "move": "2d2c",
+      "score": -938
+    },
+    "reply": {
+      "move": "P*2f",
+      "score": 124,
+      "second": -363
+    },
+    "pv": ["2h2g", "P*2f", "2g2f", "4d2f", "2d2c", "2f1e"],
+    "decoy": {
+      "move": "2d1c",
+      "pv": ["2g2h+", "P*2b", "2a1c", "P*8g"],
+      "score": -3707
+    },
+    "threat": {
+      "move": "2g2h+",
+      "pv": ["2g2h+", "2d2c", "2h1i", "2c3d+"],
+      "gain": 1433
+    },
+    "threat2": {
+      "move": "2f2g+",
+      "pv": ["2f2g+", "2d2c", "R*2h", "G*4h"],
+      "gain": 2086
+    },
+    "moves": [
+      "5i5h",
+      "8c8d",
+      "2g2f",
+      "4a3b",
+      "6i7h",
+      "7a7b",
+      "2f2e",
+      "8d8e",
+      "3i3h",
+      "5a4b",
+      "3h2g",
+      "8b8c",
+      "2g2f",
+      "3c3d",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "2c2d",
+      "8g8f",
+      "8c8f",
+      "P*2c",
+      "3b2c",
+      "7g7f",
+      "2b8h",
+      "7i8h",
+      "B*2b",
+      "8i7g",
+      "2b4d",
+      "1e2d",
+      "P*2g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/2s2kg2/p2ppp2p/2p2bpS1/9/1rP6/P2PPPPpP/1BG1K2R1/LNS2G1NL b 2Pp 1",
+    "line": ["2h2g", "P*2f", "2g2h"],
+    "answer": -346,
+    "other": {
+      "move": "2h4h",
+      "score": -806
+    },
+    "answer2": -457,
+    "other2": {
+      "move": "2d3c",
+      "score": -1970
+    },
+    "reply": {
+      "move": "P*2f",
+      "score": 367,
+      "second": 266
+    },
+    "pv": ["2h2g", "P*2f", "2g2h", "8f8e", "P*8c", "7b8c"],
+    "decoy": {
+      "move": "2d1c",
+      "pv": ["8f8h+", "2h2g", "P*2f", "2g2f"],
+      "score": -3966
+    },
+    "threat": {
+      "move": "2g2h+",
+      "pv": ["2g2h+", "P*8g", "8f7f", "8h4d"],
+      "gain": 3120
+    },
+    "threat2": {
+      "move": "2f2g+",
+      "pv": ["2f2g+", "4i3i", "8f7f", "8h4d"],
+      "gain": 3058
+    },
+    "moves": [
+      "5i5h",
+      "8c8d",
+      "2g2f",
+      "4a3b",
+      "6i7h",
+      "7a7b",
+      "2f2e",
+      "5a4b",
+      "3i3h",
+      "7c7d",
+      "3h2g",
+      "3c3d",
+      "2g2f",
+      "8d8e",
+      "2f1e",
+      "2b4d",
+      "2e2d",
+      "8e8f",
+      "8g8f",
+      "2c2d",
+      "7g7f",
+      "8b8f",
+      "1e2d",
+      "P*2g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/2s2kgb1/2ppppp1p/7p1/pr6S/9/PGPPPPP1P/1BK1G2R1/LNS4NL b P2p 1",
+    "line": ["1e2d", "P*8f", "8g8f"],
+    "answer": -374,
+    "other": {
+      "move": "P*2c",
+      "score": -628
+    },
+    "answer2": -363,
+    "other2": {
+      "move": "8g7f",
+      "score": -1078
+    },
+    "reply": {
+      "move": "P*8f",
+      "score": 346,
+      "second": -58
+    },
+    "pv": ["1e2d", "P*8f", "8g8f", "8e8f", "P*8g", "8f8d"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["P*8f", "8g8f", "8e8f", "P*8g"],
+      "score": -1430
+    },
+    "threat": {
+      "move": "8e1e",
+      "pv": ["8e1e", "2h2d", "1e8e", "P*8f"],
+      "gain": 764
+    },
+    "threat2": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "7h6i", "8g8h", "5h6h"],
+      "gain": 3990
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a5b",
+      "4i5h",
+      "5b4b",
+      "3i3h",
+      "8b8c",
+      "3h2g",
+      "9c9d",
+      "2g2f",
+      "8d8e",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "8f8g+",
+      "7h8g",
+      "2c2d",
+      "6h7h",
+      "9d9e",
+      "P*8f",
+      "P*8e",
+      "8f8e",
+      "8c8e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g2snl/2s2kgb1/p2ppp2p/2p3pp1/8S/1r7/PPPPPPP1P/1BK1G1gR1/LNS4NL b Pp 1",
+    "line": ["2h3h", "8f8e", "1g1f"],
+    "answer": -293,
+    "other": {
+      "move": "2h1h",
+      "score": -1356
+    },
+    "answer2": -331,
+    "other2": {
+      "move": "G*1f",
+      "score": -860
+    },
+    "reply": {
+      "move": "8f8e",
+      "score": 362,
+      "second": -268
+    },
+    "pv": ["2h3h", "8f8e", "1g1f", "8e2e", "P*2f", "2e7e"],
+    "decoy": {
+      "move": "1e2d",
+      "pv": ["3h2h", "8g8f", "2h2i", "R*2e"],
+      "score": -2983
+    },
+    "threat": {
+      "move": "3h2h",
+      "pv": ["3h2h", "8g8f", "2h1i", "P*2c"],
+      "gain": 2521
+    },
+    "threat2": {
+      "move": "8e1e",
+      "pv": ["8e1e", "3h2h", "1e2e", "P*2f"],
+      "gain": 1039
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a4a",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "7c7d",
+      "3h2g",
+      "4a4b",
+      "2g2f",
+      "3c3d",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "8f8g+",
+      "7h8g",
+      "2c2d",
+      "6h7h",
+      "P*8f",
+      "8g8f",
+      "8b8f",
+      "P*8g",
+      "G*3h"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g3nl/1r3kgs1/1sp1pp2p/pp1p1bpp1/8S/P8/1PPPPPP1P/1BGKG2R1/LNS4NL b p 1",
+    "line": ["1e2d", "P*2c", "2d1e"],
+    "answer": -76,
+    "other": {
+      "move": "7g7f",
+      "score": -296
+    },
+    "answer2": -114,
+    "other2": {
+      "move": "2d2c+",
+      "score": -553
+    },
+    "reply": {
+      "move": "P*2c",
+      "score": 56,
+      "second": -206
+    },
+    "pv": ["1e2d", "P*2c", "2d1e", "8c7d", "7g7f", "7d6e"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["1c1d", "1e1d", "8c7d", "7g7f"],
+      "score": -503
+    },
+    "threat": {
+      "move": "1c1d",
+      "pv": ["1c1d", "1e2f", "8c7d", "7g7f"],
+      "gain": 340
+    },
+    "threat2": {
+      "move": "2c2d",
+      "pv": ["2c2d", "2h2d", "8c7d", "7g7f"],
+      "gain": 799
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3c3d",
+      "4i5h",
+      "5a4b",
+      "3i3h",
+      "6c6d",
+      "3h2g",
+      "9c9d",
+      "2g2f",
+      "2b4d",
+      "9g9f",
+      "3a2b",
+      "2f1e",
+      "7b8c",
+      "2e2d",
+      "2c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g3nl/1rs1k1g2/2pppp1s1/p5p1p/1p2b3S/8P/PPPPPPP2/1BGKG2R1/LNS4NL b Pp 1",
+    "line": ["P*2d", "2c1b", "1e1d"],
+    "answer": 174,
+    "other": {
+      "move": "5g5f",
+      "score": -11
+    },
+    "answer2": 160,
+    "other2": {
+      "move": "1e2f",
+      "score": -11
+    },
+    "reply": {
+      "move": "2c1b",
+      "score": -227,
+      "second": -513
+    },
+    "pv": ["P*2d", "2c1b", "1e1d", "P*2b", "7g7f", "5e8h"],
+    "decoy": {
+      "move": "2h2c+",
+      "pv": ["3b2c", "P*2d", "2c2b", "5g5f"],
+      "score": -2661
+    },
+    "threat": {
+      "move": "1d1e",
+      "pv": ["1d1e", "P*2d", "2c1b", "1f1e"],
+      "gain": 1137
+    },
+    "threat2": {
+      "move": "1d1e",
+      "pv": ["1d1e", "1f1e", "P*2g", "2h2g"],
+      "gain": 1148
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a4b",
+      "4i5h",
+      "3c3d",
+      "3i3h",
+      "8d8e",
+      "3h2g",
+      "9c9d",
+      "1g1f",
+      "1c1d",
+      "2g2f",
+      "4b5b",
+      "2f1e",
+      "2b5e",
+      "2e2d",
+      "3a2b",
+      "2d2c+",
+      "2b2c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g3nl/2s1ks1b1/p2ppp1gp/2p3pp1/1r6S/9/PGPPPPP1P/1B1KG2R1/LNS4NL b 2Pp 1",
+    "line": ["1e2d", "2c2d", "2h2d"],
+    "answer": -98,
+    "other": {
+      "move": "P*2e",
+      "score": -1174
+    },
+    "answer2": -41,
+    "other2": {
+      "move": "7g7f",
+      "score": -1401
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": 350,
+      "second": 197
+    },
+    "pv": ["1e2d", "2c2d", "2h2d", "2b3c", "2d2a+", "8e8g+"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["2c2d", "1e2d", "8e8g+", "2d2c"],
+      "score": -4078
+    },
+    "threat": {
+      "move": "8e8g+",
+      "pv": ["8e8g+", "1e2d", "2c2d", "2h2d"],
+      "gain": 1163
+    },
+    "threat2": {
+      "move": "8e8g+",
+      "pv": ["8e8g+", "2h2d", "G*3a", "2d2c+"],
+      "gain": 1296
+    },
+    "moves": [
+      "6i7h",
+      "8c8d",
+      "2g2f",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3a4b",
+      "4i5h",
+      "5a5b",
+      "3i3h",
+      "7c7d",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "3c3d",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "8f8g+",
+      "2d2c+",
+      "P*2d",
+      "7h8g",
+      "3b2c",
+      "P*8f",
+      "P*8e",
+      "8f8e",
+      "8b8e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1g4l/1rs2ks2/3pppn+R1/p1p3p2/1p6p/2P6/PP1PPPP1P/2GKG4/LNS4NL b BGPbsp 1",
+    "line": ["2c2b", "S*3a", "2b1a"],
+    "answer": 1965,
+    "other": {
+      "move": "2c2h",
+      "score": 633
+    },
+    "answer2": 1961,
+    "other2": {
+      "move": "2b2h",
+      "score": 591
+    },
+    "reply": {
+      "move": "S*3a",
+      "score": -1932,
+      "second": -1960
+    },
+    "pv": ["2c2b", "S*3a", "2b1a", "B*2b", "1a1e", "6c6d"],
+    "decoy": {
+      "move": "2c3c",
+      "pv": ["3b3c", "3g3f", "6c6d", "P*2d"],
+      "score": -1956
+    },
+    "threat": {
+      "move": "3b2c",
+      "pv": ["3b2c", "P*2d", "2c3b", "3g3f"],
+      "gain": 4172
+    },
+    "threat2": {
+      "move": "3a2b",
+      "pv": ["3a2b", "P*2c", "2b2c", "8i7g"],
+      "gain": 4475
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "8d8e",
+      "4i5h",
+      "5a4b",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "1c1d",
+      "2g2f",
+      "3c3d",
+      "2f1e",
+      "2b3c",
+      "2e2d",
+      "7c7d",
+      "2d2c+",
+      "1d1e",
+      "7g7f",
+      "3b2c",
+      "2h2c+",
+      "3a3b",
+      "8h3c",
+      "2a3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1gk1snl/1rs3g2/4pp2p/p1pp2pp1/1p2B3b/2P4s1/PP1PPPP1P/2GKG2R1/LNS4NL b p 1",
+    "line": ["1g1f", "8e8f", "8g8f"],
+    "answer": 710,
+    "other": {
+      "move": "5e1a+",
+      "score": 58
+    },
+    "answer2": 806,
+    "other2": {
+      "move": "7i8h",
+      "score": 581
+    },
+    "reply": {
+      "move": "8e8f",
+      "score": -461,
+      "second": -770
+    },
+    "pv": ["1g1f", "8e8f", "8g8f", "8b8f", "1f1e", "8f8i+"],
+    "decoy": {
+      "move": "5e3c+",
+      "pv": ["2a3c", "6h7g", "B*5e", "6g6f"],
+      "score": -3142
+    },
+    "threat": {
+      "move": "2d2e",
+      "pv": ["2d2e", "7i8h", "3a2b", "5e6d"],
+      "gain": 926
+    },
+    "threat2": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "1f1e", "8g7h", "7i7h"],
+      "gain": 1095
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3c3d",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "2b3c",
+      "2g2f",
+      "7c7d",
+      "2f1e",
+      "3c1e",
+      "2e2d",
+      "2c2d",
+      "7g7f",
+      "S*2f",
+      "8h5e",
+      "6c6d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1gk1snl/1rs3gb1/3ppppp1/p1p6/1p5Pp/7S1/PPPPPPP1P/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2f3e", "8e8f", "8g8f"],
+    "answer": 232,
+    "other": {
+      "move": "7g7f",
+      "score": -115
+    },
+    "answer2": 223,
+    "other2": {
+      "move": "2e2d",
+      "score": -1271
+    },
+    "reply": {
+      "move": "8e8f",
+      "score": -324,
+      "second": -220
+    },
+    "pv": ["2f3e", "3c3d", "2e2d", "2c2d", "3e2d", "8e8f"],
+    "decoy": {
+      "move": "2f1e",
+      "pv": ["1a1e", "1g1f", "8e8f", "8g8f"],
+      "score": -231
+    },
+    "threat": {
+      "move": "3c3d",
+      "pv": ["3c3d", "7g7f", "8e8f", "8g8f"],
+      "gain": 533
+    },
+    "threat2": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "7h8g", "8b8g+", "9g9f"],
+      "gain": 2112
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "1c1d",
+      "4i5h",
+      "8d8e",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "7c7d",
+      "2g2f",
+      "1d1e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1gk2nl/1r4g2/p2ppp1s1/1p1s4p/2p1b1p1S/6P2/PPPPPP1RP/1BGKG4/LNS4NL b Pp 1",
+    "line": ["P*2d", "2c3d", "3f3e"],
+    "answer": -516,
+    "other": {
+      "move": "7g7f",
+      "score": -1072
+    },
+    "answer2": -531,
+    "other2": {
+      "move": "7g7f",
+      "score": -1306
+    },
+    "reply": {
+      "move": "2c3d",
+      "score": 531,
+      "second": 154
+    },
+    "pv": ["P*2d", "2c3d", "3f3e", "3d3e", "2g2e", "P*2b"],
+    "decoy": {
+      "move": "2g2c+",
+      "pv": ["3b2c", "1e2f", "5e1i+", "7g7f"],
+      "score": -2575
+    },
+    "threat": {
+      "move": "5e1i+",
+      "pv": ["5e1i+", "1e2d", "2c2d", "2g2d"],
+      "gain": 1073
+    },
+    "threat2": {
+      "move": "5e1i+",
+      "pv": ["5e1i+", "7g7f", "1i1h", "2g2f"],
+      "gain": 1241
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "3g3f",
+      "7b7c",
+      "4i5h",
+      "7d7e",
+      "3i3h",
+      "7c6d",
+      "3h2g",
+      "3c3d",
+      "2g2f",
+      "1c1d",
+      "2f1e",
+      "3d3e",
+      "2e2d",
+      "2b5e",
+      "2h2g",
+      "3a2b",
+      "2d2c+",
+      "2b2c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln1gk2nl/1rs3g1s/2ppppb2/6pPp/p7S/1G6P/P1PPPPP2/1B1KG2R1/LNS4NL b 2Pp 1",
+    "line": ["1e1d", "P*2g", "2h2g"],
+    "answer": -475,
+    "other": {
+      "move": "P*8e",
+      "score": -897
+    },
+    "answer2": -467,
+    "other2": {
+      "move": "P*8c",
+      "score": -1330
+    },
+    "reply": {
+      "move": "P*2g",
+      "score": 473,
+      "second": 445
+    },
+    "pv": ["1e1d", "P*2g", "2h2g", "8b8f", "P*8g", "8f8g+"],
+    "decoy": {
+      "move": "8f9e",
+      "pv": ["9a9e", "P*8g", "8b8g+", "1e1d"],
+      "score": -2773
+    },
+    "threat": {
+      "move": "8b8f",
+      "pv": ["8b8f", "P*8g", "8f8g+", "1e1d"],
+      "gain": 1800
+    },
+    "threat2": {
+      "move": "2g2h+",
+      "pv": ["2g2h+", "P*8e", "2h3h", "2d2c+"],
+      "gain": 2604
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3c3d",
+      "4i5h",
+      "2b3c",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "1c1d",
+      "1g1f",
+      "9d9e",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "8f8g+",
+      "7h8g",
+      "P*8f",
+      "8g8f",
+      "3a2b",
+      "2d2c+",
+      "2b2c",
+      "P*2d",
+      "2c1b"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln2g2nl/2s1k1gb1/p1pppps2/6pPs/8L/1rP6/P2PPPPp1/1BGKG2R1/LNS4N1 b 3Pp 1",
+    "line": ["2h2g", "P*2f", "2g2f"],
+    "answer": -375,
+    "other": {
+      "move": "1e1d",
+      "score": -1338
+    },
+    "answer2": -415,
+    "other2": {
+      "move": "2d2c+",
+      "score": -998
+    },
+    "reply": {
+      "move": "P*2f",
+      "score": 265,
+      "second": -30
+    },
+    "pv": ["2h2g", "P*2f", "2g2f", "1d1e", "2d2c+", "1e2f"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "P*8g", "8f8e", "2h1h"],
+      "score": -2361
+    },
+    "threat": {
+      "move": "2g2h+",
+      "pv": ["2g2h+", "1e1d", "1a1d", "S*2c"],
+      "gain": 1758
+    },
+    "threat2": {
+      "move": "2f2g+",
+      "pv": ["2f2g+", "1e1d", "1a1d", "S*2c"],
+      "gain": 1763
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a5b",
+      "4i5h",
+      "6a5a",
+      "3i3h",
+      "3a4b",
+      "3h2g",
+      "3c3d",
+      "2g2f",
+      "1c1d",
+      "2f1e",
+      "1d1e",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "8d8e",
+      "2d2h",
+      "4b3c",
+      "P*2d",
+      "8e8f",
+      "8g8f",
+      "S*1d",
+      "1g1f",
+      "8b8f",
+      "7g7f",
+      "1e1f",
+      "1i1f",
+      "P*1e",
+      "1f1e",
+      "P*2g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln2gksnl/1rs3gb1/p2ppp2p/2p3pp1/1p6S/9/PPPPPPP1P/1BGKG2R1/LNS4NL b p 1",
+    "line": ["1e2d", "P*2f", "2h2f"],
+    "answer": 452,
+    "other": {
+      "move": "1g1f",
+      "score": -38
+    },
+    "answer2": 482,
+    "other2": {
+      "move": "1g1f",
+      "score": 32
+    },
+    "reply": {
+      "move": "P*2f",
+      "score": -354,
+      "second": -473
+    },
+    "pv": ["1e2d", "2b4d", "7g7f", "8e8f", "8g8f", "8b8f"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["8e8f", "8g8f", "8b8f", "7g7f"],
+      "score": -745
+    },
+    "threat": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "8b8f", "P*8g"],
+      "gain": 505
+    },
+    "threat2": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "8b8f", "P*2c"],
+      "gain": 968
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a5b",
+      "4i5h",
+      "5b4a",
+      "3i3h",
+      "7c7d",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "6a5a",
+      "2f1e",
+      "3c3d",
+      "2e2d",
+      "2c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln2k1snl/1r2g1gb1/2spppppp/2p6/1p5PS/p8/1PPPPPP1P/1BGKG2R1/LNS4NL b p 1",
+    "line": ["2e2d", "2c2d", "1e2d"],
+    "answer": 201,
+    "other": {
+      "move": "7g7f",
+      "score": -154
+    },
+    "answer2": 175,
+    "other2": {
+      "move": "7g7f",
+      "score": -198
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -175,
+      "second": -292
+    },
+    "pv": ["2e2d", "2c2d", "1e2d", "9f9g+", "8i9g", "3c3d"],
+    "decoy": {
+      "move": "9i9f",
+      "pv": ["9a9f", "P*9g", "9f9g+", "8h9g"],
+      "score": -571
+    },
+    "threat": {
+      "move": "3c3d",
+      "pv": ["3c3d", "2e2d", "2c2d", "1e2d"],
+      "gain": 357
+    },
+    "threat2": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "P*8g", "7h8g"],
+      "gain": 663
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "7b7c",
+      "3i3h",
+      "9c9d",
+      "9g9f",
+      "6a5b",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "9d9e",
+      "2f1e",
+      "9e9f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln4snl/1rs1gk1g1/2p1ppb1p/p2p2S2/1p7/9/PPPPPPP1P/1BGKG2R1/LNS4NL b 2Pp 1",
+    "line": ["P*2d", "P*2g", "2h2g"],
+    "answer": 1446,
+    "other": {
+      "move": "3d3c+",
+      "score": 1004
+    },
+    "answer2": 1708,
+    "other2": {
+      "move": "3d3c+",
+      "score": 1114
+    },
+    "reply": {
+      "move": "P*2g",
+      "score": -1194,
+      "second": -1218
+    },
+    "pv": ["P*2d", "P*2g", "2h2g", "8e8f", "8g8f", "8b8f"],
+    "decoy": {
+      "move": "2h2b+",
+      "pv": ["3a2b", "P*2c", "2b3a", "3d3c+"],
+      "score": -880
+    },
+    "threat": {
+      "move": "P*2d",
+      "pv": ["P*2d", "3d3c+", "2b3c", "7g7f"],
+      "gain": 401
+    },
+    "threat2": {
+      "move": "2g2h+",
+      "pv": ["2g2h+", "2d2c+", "2b2c", "3d2c+"],
+      "gain": 3024
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3c3d",
+      "4i5h",
+      "5a4b",
+      "3i3h",
+      "6a5a",
+      "3h2g",
+      "8d8e",
+      "2g2f",
+      "6c6d",
+      "2f1e",
+      "5a5b",
+      "2e2d",
+      "2c2d",
+      "1e2d",
+      "9c9d",
+      "2d2c",
+      "2b3c",
+      "2c3d",
+      "3b2b"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "ln5nl/1rsg1kg2/p2pppbsp/1p4pP1/2p5S/9/PPPPPPPpP/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2d2c+", "2g2h+", "2c3c"],
+    "answer": 1383,
+    "other": {
+      "move": "2h2g",
+      "score": 503
+    },
+    "answer2": 1417,
+    "other2": {
+      "move": "2c3b",
+      "score": 603
+    },
+    "reply": {
+      "move": "2g2h+",
+      "score": -1328,
+      "second": -1465
+    },
+    "pv": ["2d2c+", "2g2h+", "2c3c", "2a3c", "S*7a", "2h2i"],
+    "decoy": {
+      "move": "2h2g",
+      "pv": ["2c1b", "7g7f", "4c4d", "7f7e"],
+      "score": 562
+    },
+    "threat": {
+      "move": "2g2h",
+      "pv": ["2g2h", "2d2c+", "3b2c", "S*7a"],
+      "gain": 2204
+    },
+    "threat2": {
+      "move": "3b2c",
+      "pv": ["3b2c", "S*7a", "2h3h", "7g7f"],
+      "gain": 2782
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "3c3d",
+      "4i5h",
+      "5a4b",
+      "3i3h",
+      "7c7d",
+      "3h2g",
+      "7d7e",
+      "2g2f",
+      "6a6b",
+      "2f1e",
+      "2b3c",
+      "2e2d",
+      "3a2b",
+      "2d2c",
+      "2b2c",
+      "P*2d",
+      "P*2g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "bogin",
+    "sfen": "lng3snl/2s1k2b1/2pppp1g1/p5pgp/9/1P7/P1PPPPP1P/1BK1G2R1/LNS4NL b R3Ps 1",
+    "line": ["P*2e", "2d2e", "2h2e"],
+    "answer": 1573,
+    "other": {
+      "move": "7g7f",
+      "score": 758
+    },
+    "answer2": 1662,
+    "other2": {
+      "move": "P*2d",
+      "score": 358
+    },
+    "reply": {
+      "move": "2d2e",
+      "score": -1563,
+      "second": -1817
+    },
+    "pv": ["P*2e", "2d2e", "2h2e", "P*2d", "2e2g", "2c3c"],
+    "decoy": {
+      "move": "R*4b",
+      "pv": ["5b4b", "P*2e", "2d2e", "2h2e"],
+      "score": -2073
+    },
+    "threat": {
+      "move": "3d3e",
+      "pv": ["3d3e", "7g7f", "5b4b", "5h6h"],
+      "gain": 769
+    },
+    "threat2": {
+      "move": "P*2f",
+      "pv": ["P*2f", "5h6h", "5b4b", "1g1f"],
+      "gain": 1457
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "5a5b",
+      "4i5h",
+      "6a7a",
+      "3i3h",
+      "8d8e",
+      "3h2g",
+      "3c3d",
+      "2g2f",
+      "9c9d",
+      "2f1e",
+      "8e8f",
+      "2e2d",
+      "8f8g+",
+      "7h8g",
+      "2c2d",
+      "6h7h",
+      "P*8f",
+      "8g8f",
+      "1c1d",
+      "1e2d",
+      "8b8f",
+      "P*8g",
+      "P*2c",
+      "2d2c+",
+      "3b2c",
+      "8g8f",
+      "G*2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "ln1g2snl/1rs1k1gb1/p1ppppppp/7P1/9/9/P+pPPPPP1P/1BGKGS1R1/LNS4NL b p 1",
+    "line": ["7h8g", "2c2d", "P*8f"],
+    "answer": -656,
+    "other": {
+      "move": "2d2c+",
+      "score": -2078
+    },
+    "answer2": -722,
+    "other2": {
+      "move": "7i7h",
+      "score": -1365
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": 554,
+      "second": 266
+    },
+    "pv": ["7h8g", "2c2d", "P*8f", "P*8e", "8f8e", "8b8e"],
+    "decoy": {
+      "move": "2d2c+",
+      "pv": ["8g7h", "6h7h", "G*8g", "7h6h"],
+      "score": -2115
+    },
+    "threat": {
+      "move": "8g7h",
+      "pv": ["8g7h", "6h7h", "G*8g", "7h6h"],
+      "gain": 2590
+    },
+    "threat2": {
+      "move": "8b8g+",
+      "pv": ["8b8g+", "7g7f", "8g7f", "2h2d"],
+      "gain": 1868
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "8d8e",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "4a3b",
+      "4i5h",
+      "5a5b",
+      "3i4h",
+      "8e8f",
+      "2e2d",
+      "8f8g+"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "ln1gk1snl/1rs3gb1/p1p1ppppp/3p3P1/9/2P6/P+p1PPPP1P/1BGKG2R1/LNS3SNL b p 1",
+    "line": ["7h8g", "2c2d", "P*8f"],
+    "answer": -453,
+    "other": {
+      "move": "2d2c+",
+      "score": -1661
+    },
+    "answer2": -356,
+    "other2": {
+      "move": "6h7h",
+      "score": -776
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": 450,
+      "second": 111
+    },
+    "pv": ["7h8g", "2c2d", "P*8f", "P*8e", "8f8e", "8b8e"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "P*8f", "8g7h", "7i7h"],
+      "score": -3968
+    },
+    "threat": {
+      "move": "8g7h",
+      "pv": ["8g7h", "6h7h", "G*8g", "7h6i"],
+      "gain": 2240
+    },
+    "threat2": {
+      "move": "8b8g+",
+      "pv": ["8b8g+", "2h2d", "P*2c", "2d2f"],
+      "gain": 1903
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "8d8e",
+      "6i7h",
+      "7a7b",
+      "2f2e",
+      "4a3b",
+      "5i6h",
+      "6c6d",
+      "2e2d",
+      "8e8f",
+      "4i5h",
+      "8f8g+"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "ln1gk1snl/2s3gb1/p1ppppp1p/1r5p1/9/1pP6/P2PPPP1P/1BGKGS1R1/LNS4NL b 2p 1",
+    "line": ["8h6f", "8d8b", "7i8h"],
+    "answer": -486,
+    "other": {
+      "move": "6h7g",
+      "score": -1701
+    },
+    "answer2": -614,
+    "other2": {
+      "move": "6h7g",
+      "score": -1041
+    },
+    "reply": {
+      "move": "8d8b",
+      "score": 513,
+      "second": 445
+    },
+    "pv": ["8h6f", "8d8b", "7i8h", "3b2c", "3g3f", "5a4b"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["8d2d", "5h5i", "2d2i", "P*8b"],
+      "score": -3902
+    },
+    "threat": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "8h6f", "8d8b", "2h2d"],
+      "gain": 1298
+    },
+    "threat2": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "2h2d", "8g7h", "6h7h"],
+      "gain": 1363
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "8d8e",
+      "2f2e",
+      "7a7b",
+      "6i7h",
+      "4a3b",
+      "5i6h",
+      "8e8f",
+      "8g8f",
+      "8b8f",
+      "4i5h",
+      "8f8b",
+      "2e2d",
+      "2c2d",
+      "3i4h",
+      "P*8f",
+      "P*8d",
+      "8b8d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "ln1gk1snl/2s3gb1/p1ppppp1p/1r5p1/9/2P6/PG1PPPP1P/1B1KGS1R1/LNS4NL b P2p 1",
+    "line": ["P*8f", "P*8e", "8h7g"],
+    "answer": -223,
+    "other": {
+      "move": "6h7h",
+      "score": -647
+    },
+    "answer2": -213,
+    "other2": {
+      "move": "8f8e",
+      "score": -497
+    },
+    "reply": {
+      "move": "P*8e",
+      "score": 266,
+      "second": 133
+    },
+    "pv": ["P*8f", "P*8e", "8h7g", "3c3d", "8f8e", "8d8e"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["8d2d", "7i7h", "2d2i", "P*8b"],
+      "score": -3644
+    },
+    "threat": {
+      "move": "8d8g+",
+      "pv": ["8d8g+", "2h2d", "3c3d", "8h2b+"],
+      "gain": 1982
+    },
+    "threat2": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8h6f", "8d8b", "8g8f"],
+      "gain": 1590
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "7g7f",
+      "8d8e",
+      "2f2e",
+      "7a7b",
+      "6i7h",
+      "4a3b",
+      "5i6h",
+      "8e8f",
+      "8g8f",
+      "8b8f",
+      "2e2d",
+      "2c2d",
+      "4i5h",
+      "8f8b",
+      "3i4h",
+      "P*8f",
+      "P*8d",
+      "8f8g+",
+      "7h8g",
+      "8b8d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "ln1gkg1nl/1r4sb1/p1ppppppp/9/7P1/1p1B5/PsGPPPP1P/3KGS1R1/LNS4NL b 2p 1",
+    "line": ["2e2d", "2c2d", "2h2d"],
+    "answer": -65,
+    "other": {
+      "move": "5h5i",
+      "score": -773
+    },
+    "answer2": 6,
+    "other2": {
+      "move": "3g3f",
+      "score": -843
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": 413,
+      "second": -258
+    },
+    "pv": ["2e2d", "2c2d", "2h2d", "P*2c", "2d2e", "8g9h+"],
+    "decoy": {
+      "move": "6f3c+",
+      "pv": ["2b3c", "P*8h", "B*5d", "6g6f"],
+      "score": -3101
+    },
+    "threat": {
+      "move": "8g9h+",
+      "pv": ["8g9h+", "9i9h", "8f8g+", "2e2d"],
+      "gain": 324
+    },
+    "threat2": {
+      "move": "3b2c",
+      "pv": ["3b2c", "5h5i", "8g9h", "9i9h"],
+      "gain": 881
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "8d8e",
+      "8h7g",
+      "7a7b",
+      "2f2e",
+      "3a3b",
+      "6i7h",
+      "7b8c",
+      "5i6h",
+      "8c7d",
+      "4i5h",
+      "7d6e",
+      "3i4h",
+      "6e7f",
+      "7g6f",
+      "7f8g",
+      "7h7g",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "ln4snl/2sgk1gb1/2pppp2p/pr4pp1/1p6S/9/PPPPPPP1P/1BGKG2R1/LNS4NL b p 1",
+    "line": ["1e2d", "P*2f", "2h2f"],
+    "answer": 337,
+    "other": {
+      "move": "1g1f",
+      "score": 3
+    },
+    "answer2": 393,
+    "other2": {
+      "move": "1g1f",
+      "score": 17
+    },
+    "reply": {
+      "move": "P*2f",
+      "score": -187,
+      "second": -216
+    },
+    "pv": ["1e2d", "P*2f", "2h2f", "2b4d", "2f2h", "8e8f"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["8e8f", "8g8f", "8d8f", "7g7f"],
+      "score": -586
+    },
+    "threat": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "8d8f", "P*8g"],
+      "gain": 561
+    },
+    "threat2": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "8d8f", "7g7f"],
+      "gain": 763
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "8d8e",
+      "2f2e",
+      "7a7b",
+      "5i6h",
+      "4a3b",
+      "4i5h",
+      "5a5b",
+      "3i3h",
+      "9c9d",
+      "3h2g",
+      "6a6b",
+      "2g2f",
+      "8b8d",
+      "2f1e",
+      "3c3d",
+      "2e2d",
+      "2c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "hachi",
+    "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6pP1/9/1p7/PPPPPPP1P/1BG4R1/LNS1KGSNL b - 1",
+    "line": ["2d2c+", "8f8g+", "7h8g"],
+    "answer": 937,
+    "other": {
+      "move": "8g8f",
+      "score": 156
+    },
+    "answer2": 1042,
+    "other2": {
+      "move": "P*8c",
+      "score": -23
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -854,
+      "second": -1205
+    },
+    "pv": ["2d2c+", "8f8g+", "7h8g", "2b4d", "P*8f", "P*8e"],
+    "decoy": {
+      "move": "8g8f",
+      "pv": ["2c2d", "2h2d", "4a3b", "7h8g"],
+      "score": 153
+    },
+    "threat": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "7h8g", "8b8g+", "2d2c+"],
+      "gain": 2044
+    },
+    "threat2": {
+      "move": "8g7h",
+      "pv": ["8g7h", "2h7h", "P*8g", "P*8c"],
+      "gain": 2344
+    },
+    "moves": ["2g2f", "8c8d", "6i7h", "8d8e", "2f2e", "3c3d", "2e2d", "8e8f"],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "1ng2g1nl/2s2k1s1/1p1ppp1p1/2p3p1p/p6P1/2P2+B3/PP1PPPP1P/2GKG1SR1/1+bS4NL b RLnl 1",
+    "line": ["2e2d", "2c2d", "4f2d"],
+    "answer": 2098,
+    "other": {
+      "move": "7h8h",
+      "score": 1668
+    },
+    "answer2": 2105,
+    "other2": {
+      "move": "L*2f",
+      "score": 1816
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -1881,
+      "second": -2013
+    },
+    "pv": ["2e2d", "2c2d", "4f2d", "4b5b", "L*4f", "2b3c"],
+    "decoy": {
+      "move": "R*5b",
+      "pv": ["4b5b", "7h8h", "8i9i", "4f5f"],
+      "score": -1661
+    },
+    "threat": {
+      "move": "2b3c",
+      "pv": ["2b3c", "2e2d", "2c2d", "4f2d"],
+      "gain": 535
+    },
+    "threat2": {
+      "move": "N*3b",
+      "pv": ["N*3b", "L*2g", "L*2c", "4f5e"],
+      "gain": 681
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "5a4b",
+      "2f2e",
+      "1c1d",
+      "6i7h",
+      "9c9d",
+      "5i6h",
+      "7a7b",
+      "3i3h",
+      "9d9e",
+      "4i5h",
+      "7c7d",
+      "8h2b+",
+      "3a2b",
+      "B*5e",
+      "B*4d",
+      "5e8b",
+      "4d9i+",
+      "8b9a",
+      "6a7a",
+      "9a4f+",
+      "9i8i"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "l2g2snl/1r1s1kgb1/p1nppp1pp/6p2/1pp4P1/P8/1P1PPPP1P/1BGKGS1R1/LNS4NL b p 1",
+    "line": ["2e2d", "2c2d", "2h2d"],
+    "answer": 4,
+    "other": {
+      "move": "4g4f",
+      "score": -228
+    },
+    "answer2": -35,
+    "other2": {
+      "move": "3g3f",
+      "score": -326
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -47,
+      "second": -256
+    },
+    "pv": ["2e2d", "2c2d", "2h2d", "7e7f", "P*7d", "7c6e"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "7i8h", "B*4d", "8h7g"],
+      "score": -2723
+    },
+    "threat": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "8b8f", "P*8g"],
+      "gain": 290
+    },
+    "threat2": {
+      "move": "3b2c",
+      "pv": ["3b2c", "3g3f", "6c6d", "4h3g"],
+      "gain": 550
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "8c8d",
+      "2f2e",
+      "5a4b",
+      "6i7h",
+      "4a3b",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "7a6b",
+      "9g9f",
+      "8a7c",
+      "3i4h",
+      "8d8e",
+      "7f7e",
+      "7d7e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln1g2snl/1rs1k1gb1/p2p1p2p/2p1p1pp1/1p7/P1P6/1P1PPPP1P/1BGKGS1R1/LNS4NL b p 1",
+    "line": ["2h2d", "8e8f", "8g8f"],
+    "answer": 55,
+    "other": {
+      "move": "3g3f",
+      "score": -128
+    },
+    "answer2": 183,
+    "other2": {
+      "move": "2d3d",
+      "score": -213
+    },
+    "reply": {
+      "move": "8e8f",
+      "score": -127,
+      "second": -201
+    },
+    "pv": ["2h2d", "8e8f", "8g8f", "8b8f", "2d3d", "2b8h"],
+    "decoy": {
+      "move": "8h2b+",
+      "pv": ["3a2b", "7i8h", "8e8f", "8g8f"],
+      "score": -128
+    },
+    "threat": {
+      "move": "3b2c",
+      "pv": ["3b2c", "8h2b", "3a2b", "7i8h"],
+      "gain": 350
+    },
+    "threat2": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "8h2b", "8g7h", "6h7h"],
+      "gain": 1823
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "6i7h",
+      "5a5b",
+      "9g9f",
+      "8c8d",
+      "5i6h",
+      "4a3b",
+      "2g2f",
+      "5c5d",
+      "2f2e",
+      "8d8e",
+      "4i5h",
+      "7a7b",
+      "3i4h",
+      "7c7d",
+      "2e2d",
+      "2c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln1g2snl/1rs1k1gb1/p2ppp1+Pp/2p3p2/9/2P6/PG1PPPPpP/1B1KGS1R1/LNS4NL b 2P 1",
+    "line": ["2h2g", "8b8g+", "2c2b"],
+    "answer": 722,
+    "other": {
+      "move": "P*8c",
+      "score": 477
+    },
+    "answer2": 711,
+    "other2": {
+      "move": "8h2b+",
+      "score": -268
+    },
+    "reply": {
+      "move": "8b8g+",
+      "score": -474,
+      "second": -506
+    },
+    "pv": ["2h2g", "8b8g", "2c2b", "8g8h+", "7i8h", "3a2b"],
+    "decoy": {
+      "move": "2c1c",
+      "pv": ["2b8h", "8g8h", "2g2h+", "1c2c"],
+      "score": -2783
+    },
+    "threat": {
+      "move": "2b8h",
+      "pv": ["2b8h", "7i8h", "2g2h+", "2c3b"],
+      "gain": 2501
+    },
+    "threat2": {
+      "move": "2b8h+",
+      "pv": ["2b8h+", "6h5i", "B*3h", "5h6h"],
+      "gain": 5504
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "4a3b",
+      "2f2e",
+      "5a5b",
+      "6i7h",
+      "8c8d",
+      "5i6h",
+      "7c7d",
+      "4i5h",
+      "8d8e",
+      "3i4h",
+      "7a7b",
+      "2e2d",
+      "8e8f",
+      "2d2c+",
+      "8f8g+",
+      "7h8g",
+      "P*2g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln1g3nl/1rs1k1+Ps1/p2ppp2p/2p2bp2/9/2P6/P+p1PPPP1P/2GKGS1R1/LNS4NL b BGPp 1",
+    "line": ["B*6f", "4d6f", "6g6f"],
+    "answer": 1546,
+    "other": {
+      "move": "P*8c",
+      "score": 1107
+    },
+    "answer2": 1612,
+    "other2": {
+      "move": "P*8c",
+      "score": 443
+    },
+    "reply": {
+      "move": "4d6f",
+      "score": -1077,
+      "second": -1181
+    },
+    "pv": ["B*6f", "4d6f", "6g6f", "B*4d", "G*4b", "5b6b"],
+    "decoy": {
+      "move": "3b2a",
+      "pv": ["4d9i+", "B*7g", "8g7g", "8i7g"],
+      "score": 500
+    },
+    "threat": {
+      "move": "4d9i+",
+      "pv": ["4d9i+", "P*8h", "L*2c", "B*5e"],
+      "gain": 1080
+    },
+    "threat2": {
+      "move": "6f9i+",
+      "pv": ["6f9i+", "6h6i", "8g7h", "7i7h"],
+      "gain": 3276
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "7g7f",
+      "3c3d",
+      "2f2e",
+      "4a3b",
+      "6i7h",
+      "5a5b",
+      "5i6h",
+      "8d8e",
+      "4i5h",
+      "7a7b",
+      "3i4h",
+      "7c7d",
+      "2e2d",
+      "8e8f",
+      "2d2c+",
+      "8f8g+",
+      "8h2b+",
+      "3a2b",
+      "2c3b",
+      "B*4d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln1gk2nl/1r3sgb1/p2pspp1p/2p4P1/1p2p4/2P4p1/PP1PPPP1P/1BGKGS1R1/LNS4NL b - 1",
+    "line": ["2h2f", "3c3d", "2d2c+"],
+    "answer": 2086,
+    "other": {
+      "move": "9g9f",
+      "score": 1457
+    },
+    "answer2": 2137,
+    "other2": {
+      "move": "2f2h",
+      "score": 1833
+    },
+    "reply": {
+      "move": "3c3d",
+      "score": -2053,
+      "second": -2123
+    },
+    "pv": ["2h2f", "3c3d", "2d2c+", "2b4d", "8h5e", "4d5e"],
+    "decoy": {
+      "move": "8h5e",
+      "pv": ["5c6d", "5e8h", "3c3d", "2h2f"],
+      "score": 1440
+    },
+    "threat": {
+      "move": "3c3d",
+      "pv": ["3c3d", "2h2f", "8e8f", "8g8f"],
+      "gain": 486
+    },
+    "threat2": {
+      "move": "8e8f",
+      "pv": ["8e8f", "8g8f", "2b4d", "2f2h"],
+      "gain": 530
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "3a4b",
+      "2f2e",
+      "4a3b",
+      "6i7h",
+      "7a6b",
+      "5i6h",
+      "5c5d",
+      "4i5h",
+      "6b5c",
+      "3i4h",
+      "8d8e",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "7c7d",
+      "2d2h",
+      "5d5e",
+      "P*2d",
+      "P*2f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln2kgsnl/1r1s1g1b1/2p1pppp1/pp1p5/7Pp/2P6/PP1PPPP2/1BGKG2R1/LNS3SNL b p 1",
+    "line": ["2e2d", "2c2d", "2h2d"],
+    "answer": 587,
+    "other": {
+      "move": "3i4h",
+      "score": 42
+    },
+    "answer2": 557,
+    "other2": {
+      "move": "9g9f",
+      "score": 81
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -425,
+      "second": -1638
+    },
+    "pv": ["2e2d", "2c2d", "2h2d", "4b3b", "P*2c", "2b1c"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "2e2d", "2c2d", "7i8h"],
+      "score": -1842
+    },
+    "threat": {
+      "move": "3c3d",
+      "pv": ["3c3d", "2e2d", "2c2d", "2h2d"],
+      "gain": 466
+    },
+    "threat2": {
+      "move": "4a3b",
+      "pv": ["4a3b", "2h2d", "3c3d", "2d3d"],
+      "gain": 457
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "9c9d",
+      "2f2e",
+      "1c1d",
+      "6i7h",
+      "6a5b",
+      "5i6h",
+      "6c6d",
+      "4i5h",
+      "7a6b",
+      "1g1f",
+      "5b4b",
+      "1f1e",
+      "1d1e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln3gsnl/1r2gk1b1/2p1pp1pp/p3s1p2/3p5/1pPPP3P/PPBG1PPP1/2GS1SKR1/LN5NL b - 1",
+    "line": ["8g8f", "6e6f", "6g6f"],
+    "answer": -160,
+    "other": {
+      "move": "7g8f",
+      "score": -901
+    },
+    "answer2": -172,
+    "other2": {
+      "move": "7g6f",
+      "score": -381
+    },
+    "reply": {
+      "move": "6e6f",
+      "score": 205,
+      "second": 138
+    },
+    "pv": ["8g8f", "6e6f", "6g6f", "8b6b", "4h5g", "5d6e"],
+    "decoy": {
+      "move": "6f6e",
+      "pv": ["8f8g+", "7g2b+", "3a2b", "7h7i"],
+      "score": -2004
+    },
+    "threat": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "7h7i", "P*8h", "6f6e"],
+      "gain": 2683
+    },
+    "threat2": {
+      "move": "6f6g",
+      "pv": ["6f6g", "7g2b+", "3a2b", "6h6g"],
+      "gain": 1642
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "6g6f",
+      "3c3d",
+      "6i7h",
+      "7a6b",
+      "5i4h",
+      "6c6d",
+      "4h3h",
+      "8d8e",
+      "4i5h",
+      "6a5b",
+      "1g1f",
+      "6b6c",
+      "8h7g",
+      "6c5d",
+      "5h6g",
+      "5a4b",
+      "5g5f",
+      "9c9d",
+      "7i6h",
+      "6d6e",
+      "3i4h",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "ln3gsnl/1rs1gk1b1/p1pppp1p1/6p2/8p/1pPP4P/PP2PPPP1/1B1RG1SK1/LNS2G1NL b - 1",
+    "line": ["8g8f", "1e1f", "8h7g"],
+    "answer": -468,
+    "other": {
+      "move": "6f6e",
+      "score": -1674
+    },
+    "answer2": -501,
+    "other2": {
+      "move": "7i7h",
+      "score": -771
+    },
+    "reply": {
+      "move": "1e1f",
+      "score": 414,
+      "second": 355
+    },
+    "pv": ["8g8f", "1e1f", "8h7g", "7c7d", "6h8h", "6c6d"],
+    "decoy": {
+      "move": "1f1e",
+      "pv": ["8f8g+", "8i7g", "P*8f", "1e1d"],
+      "score": -2118
+    },
+    "threat": {
+      "move": "8f8g+",
+      "pv": ["8f8g+", "1f1e", "P*8f", "1e1d"],
+      "gain": 1806
+    },
+    "threat2": {
+      "move": "8b8f",
+      "pv": ["8b8f", "6f6e", "1f1g+", "2i1g"],
+      "gain": 560
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "6g6f",
+      "7a7b",
+      "2h6h",
+      "1c1d",
+      "5i4h",
+      "6a5b",
+      "4h3h",
+      "5a4b",
+      "6i5h",
+      "3c3d",
+      "3h2h",
+      "1d1e",
+      "3i3h",
+      "8d8e",
+      "1g1f",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kakoi",
+    "sfen": "lnsg1g2l/5k3/p1ppppnp1/6p1p/7P1/1nP6/P2PPPP1P/2G1KS1R1/L+rSS1G1NL b BPbp 1",
+    "line": ["2e2d", "2c2d", "2h2d"],
+    "answer": 404,
+    "other": {
+      "move": "B*6f",
+      "score": -143
+    },
+    "answer2": 385,
+    "other2": {
+      "move": "4i5i",
+      "score": -65
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -95,
+      "second": -537
+    },
+    "pv": ["2e2d", "2c2d", "2h2d", "4a3a", "P*2b", "B*1c"],
+    "decoy": {
+      "move": "B*3a",
+      "pv": ["4a3a", "2e2d", "2c2d", "4h5i"],
+      "score": -3033
+    },
+    "threat": {
+      "move": "8f7h+",
+      "pv": ["8f7h+", "7i7h", "8i9i", "2e2d"],
+      "gain": 973
+    },
+    "threat2": {
+      "move": "4a3b",
+      "pv": ["4a3b", "B*6f", "8f7h+", "7i7h"],
+      "gain": 887
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "8c8d",
+      "2f2e",
+      "1c1d",
+      "6i7h",
+      "8d8e",
+      "5i5h",
+      "5a4b",
+      "3i4h",
+      "8e8f",
+      "8g8f",
+      "8b8f",
+      "8h2b",
+      "3a2b",
+      "B*7g",
+      "8f8i+",
+      "7g2b",
+      "N*8f",
+      "S*6i",
+      "B*3c",
+      "2b3c",
+      "2a3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "1k7/1sg6/ppS6/2gn2s2/5p3/4NGP2/6SPP/6GK1/9 b - 1",
+    "line": ["7c6d+", "7d6d", "5f6d"],
+    "answer": 1654,
+    "other": {
+      "move": "7c7b",
+      "score": 814
+    },
+    "answer2": 1621,
+    "other2": {
+      "move": "4f4e",
+      "score": 166
+    },
+    "reply": {
+      "move": "7d6d",
+      "score": -1578,
+      "second": -2060
+    },
+    "pv": ["7c6d+", "7d6d", "5f6d", "4e4f", "6d7b+", "8a7b"],
+    "decoy": {
+      "move": "7c8b",
+      "pv": ["8a8b", "5f6d", "7d6d", "4f4g"],
+      "score": 137
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "7k1/2n2ggs1/1p3p1pp/5Pp2/5s3/1P3N2B/PSG6/KG7/9 b - 1",
+    "line": ["4f3d", "4e3d", "1f3d"],
+    "answer": 1688,
+    "other": {
+      "move": "1f2g",
+      "score": 994
+    },
+    "answer2": 1846,
+    "other2": {
+      "move": "1f3h",
+      "score": 854
+    },
+    "reply": {
+      "move": "4e3d",
+      "score": -1070,
+      "second": -1756
+    },
+    "pv": ["4f3d", "4e3d", "1f3d", "4c4d", "P*2d", "N*7e"],
+    "decoy": {
+      "move": "4d4c+",
+      "pv": ["4b4c", "1f2g", "4c4d", "P*5c"],
+      "score": 834
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "7k1/2p3gs1/1Gs4pp/2g6/1N1p5/3S5/PP7/1SG4B1/1K7 b - 1",
+    "line": ["8e7c+", "7d7c", "6f6e"],
+    "answer": 1753,
+    "other": {
+      "move": "6f7g",
+      "score": 1275
+    },
+    "answer2": 1690,
+    "other2": {
+      "move": "6f7g",
+      "score": 1031
+    },
+    "reply": {
+      "move": "7d7c",
+      "score": -1800,
+      "second": -2267
+    },
+    "pv": ["8e7c+", "7d7c", "6f6e", "7c8c", "2h5e", "G*4c"],
+    "decoy": {
+      "move": "2h7c+",
+      "pv": ["7b7c", "6f7g", "7d8e", "8c7c"],
+      "score": -740
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "7k1/2s3gs1/3p2ppp/6s2/2N5l/4BN3/PP7/1SG6/1K7 b - 1",
+    "line": ["4f3d", "3c3d", "5f6e"],
+    "answer": 2467,
+    "other": {
+      "move": "7e8c+",
+      "score": 2008
+    },
+    "answer2": 2750,
+    "other2": {
+      "move": "5f3d",
+      "score": 2527
+    },
+    "reply": {
+      "move": "3c3d",
+      "score": -2506,
+      "second": -3483
+    },
+    "pv": ["4f3d", "3c3d", "5f6e", "N*3a", "8i9h", "1c1d"],
+    "decoy": {
+      "move": "5f3d",
+      "pv": ["3c3d", "4f3d", "2b3c", "P*2b"],
+      "score": -283
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "7k1/5pgs1/7pp/Sg7/pnp1l2R1/1P7/PS7/KG3NN2/9 b - 1",
+    "line": ["9d8e", "8d8e", "8f8e"],
+    "answer": 2888,
+    "other": {
+      "move": "8f8e",
+      "score": 2002
+    },
+    "answer2": 2871,
+    "other2": {
+      "move": "2e5e",
+      "score": 2466
+    },
+    "reply": {
+      "move": "8d8e",
+      "score": -2336,
+      "second": -3483
+    },
+    "pv": ["9d8e", "8d8e", "8f8e", "5e5g+", "2e7e", "5g4h"],
+    "decoy": {
+      "move": "2e2c+",
+      "pv": ["8e9g+", "9h9g", "3b2c", "P*2d"],
+      "score": -1511
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "7k1/6gs1/3p1s1pp/2pn5/1Sg6/1PN2B3/PS7/KG7/9 b - 1",
+    "line": ["7f6d", "6c6d", "4f6d"],
+    "answer": 1033,
+    "other": {
+      "move": "4f3e",
+      "score": 470
+    },
+    "answer2": 1177,
+    "other2": {
+      "move": "N*2e",
+      "score": 525
+    },
+    "reply": {
+      "move": "6c6d",
+      "score": -788,
+      "second": -841
+    },
+    "pv": ["7f6d", "6c6d", "N*2e", "7e8e", "2e1c", "2a1b"],
+    "decoy": {
+      "move": "4f1c+",
+      "pv": ["2b1c", "7f6d", "6c6d", "P*3c"],
+      "score": -1683
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "9/1kg3B2/pps6/2p4S1/3s3gp/3g5/4N2PP/6GS1/7K1 b - 1",
+    "line": ["5g6e", "6f6e", "3b6e+"],
+    "answer": 1822,
+    "other": {
+      "move": "3b4c+",
+      "score": 1028
+    },
+    "answer2": 1907,
+    "other2": {
+      "move": "3b4c+",
+      "score": 1590
+    },
+    "reply": {
+      "move": "6f6e",
+      "score": -1840,
+      "second": -1973
+    },
+    "pv": ["5g6e", "6f6e", "3b6e+", "2e2d", "2i1i", "S*6b"],
+    "decoy": {
+      "move": "2d1e",
+      "pv": ["6e5f", "1e1d", "2e3e", "P*5h"],
+      "score": -105
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "9/1kg4s1/pps5p/1gp1B4/2ng2PN1/4s2P1/2N4SP/7GK/9 b - 1",
+    "line": ["7g6e", "5f6e", "5d6e"],
+    "answer": 2021,
+    "other": {
+      "move": "5d3b+",
+      "score": 604
+    },
+    "answer2": 2020,
+    "other2": {
+      "move": "5d2a+",
+      "score": 1686
+    },
+    "reply": {
+      "move": "5f6e",
+      "score": -1504,
+      "second": -2186
+    },
+    "pv": ["7g6e", "5f6e", "5d6e", "N*1e", "6e5d", "1e2g+"],
+    "decoy": {
+      "move": "2e1c",
+      "pv": ["6e6d", "5d2a+", "2b1c", "2a1b"],
+      "score": -304
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "9/1kg6/pps6/2p4p1/2N1p1pg1/5s1G1/L4NNPP/6GS1/7K1 b - 1",
+    "line": ["3g2e", "2d2e", "2f3e"],
+    "answer": 811,
+    "other": {
+      "move": "7e6c+",
+      "score": 270
+    },
+    "answer2": 927,
+    "other2": {
+      "move": "2f2e",
+      "score": 521
+    },
+    "reply": {
+      "move": "2d2e",
+      "score": -571,
+      "second": -553
+    },
+    "pv": ["3g2e", "7d7e", "2f3e", "4f3e", "4g3e", "2d2e"],
+    "decoy": {
+      "move": "7e8c",
+      "pv": ["2e2f", "2g2f", "8b8c", "G*4e"],
+      "score": -1017
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "9/5g1gk/3sp2sp/2p1PG1p1/2S6/1P7/PS7/KG3L3/9 b - 1",
+    "line": ["5d5c+", "4b5c", "4d5c"],
+    "answer": 2151,
+    "other": {
+      "move": "4d5c",
+      "score": 1626
+    },
+    "answer2": 2287,
+    "other2": {
+      "move": "7e6f",
+      "score": 980
+    },
+    "reply": {
+      "move": "4b5c",
+      "score": -2126,
+      "second": -2606
+    },
+    "pv": ["5d5c+", "4b5c", "4d5c", "7d7e", "4h4c+", "P*3b"],
+    "decoy": {
+      "move": "4d5c",
+      "pv": ["4b5c", "5d5c+", "7d7e", "4h4c+"],
+      "score": 1614
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "9/kg3p3/ps3gs2/1p2GPp2/9/3n3N1/4lGPPP/6SK1/9 b - 1",
+    "line": ["4d4c+", "4b4c", "4g5g"],
+    "answer": 1622,
+    "other": {
+      "move": "5d4c",
+      "score": 377
+    },
+    "answer2": 1680,
+    "other2": {
+      "move": "G*5f",
+      "score": 414
+    },
+    "reply": {
+      "move": "4b4c",
+      "score": -1320,
+      "second": -1390
+    },
+    "pv": ["4d4c+", "5g5i+", "4c3c", "6f5h+", "G*2i", "5i4i"],
+    "decoy": {
+      "move": "2f3d",
+      "pv": ["4c5d", "4g5g", "6f7h+", "3d4b+"],
+      "score": -1905
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "kazu",
+    "sfen": "9/kg7/ps7/1pp2g3/2g1p4/7P1/1N3N1SP/7GK/6B2 b - 1",
+    "line": ["8g7e", "7d7e", "3i7e"],
+    "answer": 2092,
+    "other": {
+      "move": "4g5e",
+      "score": 838
+    },
+    "answer2": 2163,
+    "other2": {
+      "move": "1g1f",
+      "score": 1265
+    },
+    "reply": {
+      "move": "7d7e",
+      "score": -2024,
+      "second": -2431
+    },
+    "pv": ["8g7e", "7d7e", "3i7e", "N*1e", "7e5c+", "1e2g+"],
+    "decoy": {
+      "move": "3i7e",
+      "pv": ["7d7e", "8g7e", "8c7d", "P*8c"],
+      "score": -105
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "mamoru",
+    "sfen": "1k7/1sg4n1/pp7/4P4/9/1NgS3P1/7SP/2Gp3GK/9 b - 1",
+    "line": ["7h7g", "7f7g", "6f7g"],
+    "answer": 1484,
+    "other": {
+      "move": "6f7g",
+      "score": 1222
+    },
+    "answer2": 1524,
+    "other2": {
+      "move": "8f7d",
+      "score": 616
+    },
+    "reply": {
+      "move": "7f7g",
+      "score": -1126,
+      "second": -1275
+    },
+    "pv": ["7h7g", "7f7g", "8f7d", "7g7f", "5d5c+", "7f6f"],
+    "decoy": {
+      "move": "6f7e",
+      "pv": ["7f7e", "7h6h", "S*4d", "6h7g"],
+      "score": -872
+    },
+    "threat": {
+      "move": "7f6f",
+      "pv": ["7f6f", "5d5c+", "2b3d", "7h6h"],
+      "gain": 1077
+    },
+    "threat2": {
+      "move": "7g7f",
+      "pv": ["7g7f", "6f6e", "7f8f", "5d5c+"],
+      "gain": 1676
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "mamoru",
+    "sfen": "9/1G4gk1/6spp/2S3p2/1n4b2/1P7/PS2G4/KG7/2S6 b - 1",
+    "line": ["7i6h", "8e9g+", "9h9g"],
+    "answer": 591,
+    "other": {
+      "move": "7d8e",
+      "score": -670
+    },
+    "answer2": 518,
+    "other2": {
+      "move": "8h9g",
+      "score": 226
+    },
+    "reply": {
+      "move": "8e9g+",
+      "score": -785,
+      "second": -901
+    },
+    "pv": ["7i6h", "8e9g", "9h9g", "P*9e", "N*4e", "3e1g+"],
+    "decoy": {
+      "move": "5g4f",
+      "pv": ["3e4f", "7i7h", "8e9g+", "9h9g"],
+      "score": -1914
+    },
+    "threat": {
+      "move": "3e5g+",
+      "pv": ["3e5g+", "7i7h", "8e9g+", "9h9g"],
+      "gain": 1694
+    },
+    "threat2": null,
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/1n2p2gk/ll5sp/4n1Bp1/9/7P1/PP2N4/1SGl2L2/1K7 b - 1",
+    "line": ["3d4c+", "9c9g+", "8h9g"],
+    "answer": 1984,
+    "other": {
+      "move": "3d5b+",
+      "score": 1015
+    },
+    "answer2": 2237,
+    "other2": {
+      "move": "4c5d",
+      "score": 1436
+    },
+    "reply": {
+      "move": "9c9g+",
+      "score": -1547,
+      "second": -1641
+    },
+    "pv": ["3d4c+", "9c9g+", "8h9g", "P*3b", "4c5d", "5b5c"],
+    "decoy": {
+      "move": "3d2c+",
+      "pv": ["1b2c", "7h6h", "9c9g+", "S*3d"],
+      "score": -1034
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/3g3gk/7sp/6Bp1/9/s6n1/PP4Ls1/1SGP5/1K7 b - 1",
+    "line": ["3d4c+", "9f9g", "8h9g"],
+    "answer": 2247,
+    "other": {
+      "move": "3d6g",
+      "score": 1452
+    },
+    "answer2": 2350,
+    "other2": {
+      "move": "3g3c+",
+      "score": 2095
+    },
+    "reply": {
+      "move": "9f9g",
+      "score": -2520,
+      "second": -2468
+    },
+    "pv": ["3d4c+", "9f9g", "8h9g", "P*3f", "S*3a", "2c3b"],
+    "decoy": {
+      "move": "3d6a+",
+      "pv": ["6b6a", "9g9f", "2f3h+", "3g3a+"],
+      "score": -1765
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/3n2sk1/5gppp/1n7/2s1n4/l5B2/PPPG1G2L/1KSN5/9 b - 1",
+    "line": ["3f6c+", "9f9g+", "8h9g"],
+    "answer": 628,
+    "other": {
+      "move": "4g5g",
+      "score": 37
+    },
+    "answer2": 734,
+    "other2": {
+      "move": "8h7i",
+      "score": -3442
+    },
+    "reply": {
+      "move": "9f9g+",
+      "score": 188,
+      "second": -132
+    },
+    "pv": ["3f6c+", "5e6g+", "7h6g", "9f9g+", "8h9g"],
+    "decoy": {
+      "move": "3f7b+",
+      "pv": ["9f9g+", "8h9g", "P*8f", "7b6b"],
+      "score": -574
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/6gk1/3n2spp/6p1s/l1Bg2g1P/1L7/PPPG5/1KSl5/9 b - 1",
+    "line": ["7e5c+", "6c5e", "6g6h"],
+    "answer": 41,
+    "other": {
+      "move": "7e9c+",
+      "score": -283
+    },
+    "answer2": 158,
+    "other2": {
+      "move": "6g5g",
+      "score": -76
+    },
+    "reply": {
+      "move": "6c5e",
+      "score": -2,
+      "second": -50
+    },
+    "pv": ["7e5c+", "6c7e", "6g6h", "1d1e", "L*4i", "P*4f"],
+    "decoy": {
+      "move": "7e4b+",
+      "pv": ["3c4b", "1e1d", "1c1d", "6g6h"],
+      "score": -2662
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/6gk1/p3L1spp/2Bpg1p2/9/2P6/PPS2G1n1/1KGP1s3/9 b P 1",
+    "line": ["7d6c+", "5d5c", "6c5c"],
+    "answer": 2795,
+    "other": {
+      "move": "5c5b+",
+      "score": 2584
+    },
+    "answer2": 2867,
+    "other2": {
+      "move": "6c2g",
+      "score": 2281
+    },
+    "reply": {
+      "move": "5d5c",
+      "score": -2372,
+      "second": -2843
+    },
+    "pv": ["7d6c+", "5d5c", "6c5c", "L*4b", "4g4h", "4b4h+"],
+    "decoy": {
+      "move": "7d9b+",
+      "pv": ["5d5c", "4g4h", "2g3i+", "9b9c"],
+      "score": 2095
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/6sk1/5gppp/s8/9/4l4/PP2B4/1SG1P4/1K7 b - 1",
+    "line": ["5g9c+", "5f5h+", "9c9d"],
+    "answer": 2381,
+    "other": {
+      "move": "5g6f",
+      "score": 1354
+    },
+    "answer2": 2330,
+    "other2": {
+      "move": "8i9h",
+      "score": 1612
+    },
+    "reply": {
+      "move": "5f5h+",
+      "score": -2160,
+      "second": -2185
+    },
+    "pv": ["5g9c+", "9d9e", "9c9d", "4c4b", "9d9e", "5f5h+"],
+    "decoy": {
+      "move": "5g1c+",
+      "pv": ["2b1c", "7h6h", "B*5i", "8i7h"],
+      "score": -2125
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/7gk/1N1n3sp/5R1pL/9/9/PP1p3g1/1SG6/1K7 b P 1",
+    "line": ["4d4c+", "1c1d", "4c6c"],
+    "answer": 2286,
+    "other": {
+      "move": "P*3d",
+      "score": 1835
+    },
+    "answer2": 2464,
+    "other2": {
+      "move": "P*3d",
+      "score": 1948
+    },
+    "reply": {
+      "move": "1c1d",
+      "score": -1953,
+      "second": -2055
+    },
+    "pv": ["4d4c+", "6c7e", "P*3d", "2b3b", "4c7c", "1c1d"],
+    "decoy": {
+      "move": "4d4a+",
+      "pv": ["1c1d", "7h6g", "L*6d", "P*6f"],
+      "score": 1385
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "nari",
+    "sfen": "9/7gk/3ls2sp/5Lpp1/3B5/N1P6/PPS1l4/1KG6/9 b P 1",
+    "line": ["6e4c+", "5c4d", "4c4d"],
+    "answer": 1663,
+    "other": {
+      "move": "6e7d",
+      "score": 930
+    },
+    "answer2": 1520,
+    "other2": {
+      "move": "4c5d",
+      "score": 742
+    },
+    "reply": {
+      "move": "5c4d",
+      "score": -1647,
+      "second": -1908
+    },
+    "pv": ["6e4c+", "5c4d", "4c4d", "L*2a", "P*3c", "5g5h+"],
+    "decoy": {
+      "move": "6e3b+",
+      "pv": ["2b3b", "9f8d", "5c4d", "9g9f"],
+      "score": -3036
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "outehisha",
+    "sfen": "ln1g1g1nl/3s2s2/p2pppkpp/1rp3p2/3P5/2P2PPP1/P3P3P/2G1G1KR1/LNS3SNL b BPbp 1",
+    "line": ["B*6f", "B*4d", "6f8d"],
+    "answer": 1333,
+    "other": {
+      "move": "P*8h",
+      "score": -85
+    },
+    "answer2": 1311,
+    "other2": {
+      "move": "6f4d",
+      "score": -313
+    },
+    "reply": {
+      "move": "B*4d",
+      "score": -1175,
+      "second": -1407
+    },
+    "pv": ["B*6f", "B*4d", "6f8d", "4d9i+", "8i7g", "9i9h"],
+    "decoy": {
+      "move": "B*4b",
+      "pv": ["3c4b", "P*8h", "8a7c", "3i4h"],
+      "score": -2500
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "8d8e",
+      "6g6f",
+      "8e8f",
+      "8g8f",
+      "8b8f",
+      "5i4h",
+      "2b3c",
+      "4h3h",
+      "7a6b",
+      "4i5h",
+      "5a4b",
+      "4g4f",
+      "7c7d",
+      "3g3f",
+      "8f8d",
+      "6f6e",
+      "3a3b",
+      "8h3c",
+      "4b3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "outehisha",
+    "sfen": "lnsg1gsnl/9/p1p1ppkpp/3P2p2/9/1rP6/P3PPPPP/1SG1G1KR1/LN4SNL b B2Pbp 1",
+    "line": ["B*7g", "3c3b", "7g8f"],
+    "answer": 2174,
+    "other": {
+      "move": "6d6c+",
+      "score": 967
+    },
+    "answer2": 2270,
+    "other2": {
+      "move": "5h6h",
+      "score": 804
+    },
+    "reply": {
+      "move": "3c3b",
+      "score": -2036,
+      "second": -2164
+    },
+    "pv": ["B*7g", "3c3b", "7g8f", "B*4e", "5h6h", "2a3c"],
+    "decoy": {
+      "move": "B*4d",
+      "pv": ["4c4d", "6d6c+", "B*4e", "8h8g"],
+      "score": -1790
+    },
+    "moves": [
+      "6i7h",
+      "3c3d",
+      "7g7f",
+      "8c8d",
+      "6g6f",
+      "8d8e",
+      "5i4h",
+      "6c6d",
+      "4h3h",
+      "8e8f",
+      "8g8f",
+      "2b3c",
+      "4i5h",
+      "8b8f",
+      "6f6e",
+      "5a4b",
+      "6e6d",
+      "3c8h+",
+      "7i8h",
+      "4b3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "outehisha",
+    "sfen": "lnsgkgsnl/9/p2ppp1pp/2p3p2/7P1/1rP4R1/P2PPPP1P/1SG1KS3/LN3G1NL b BPbp 1",
+    "line": ["B*9e", "5a4b", "9e8f"],
+    "answer": 2383,
+    "other": {
+      "move": "B*7g",
+      "score": 1280
+    },
+    "answer2": 2492,
+    "other2": {
+      "move": "P*8g",
+      "score": 360
+    },
+    "reply": {
+      "move": "5a4b",
+      "score": -2152,
+      "second": -2326
+    },
+    "pv": ["B*9e", "5a4b", "9e8f", "B*4d", "2f4f", "7a7b"],
+    "decoy": {
+      "move": "B*6b",
+      "pv": ["7a6b", "P*8g", "B*4d", "2f2h"],
+      "score": -1965
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "6i7h",
+      "8c8d",
+      "5i5h",
+      "8d8e",
+      "2g2f",
+      "5a5b",
+      "2f2e",
+      "8e8f",
+      "8g8f",
+      "8b8f",
+      "3i4h",
+      "7c7d",
+      "2h2f",
+      "2b8h+",
+      "7i8h",
+      "5b5a"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "tasu",
+    "sfen": "1k7/1sg6/ppp6/4g4/2Gn5/8L/4SGPPP/3P2SK1/9 b - 1",
+    "line": ["5g6f", "6e7g", "6f7g"],
+    "answer": 1790,
+    "other": {
+      "move": "7e6e",
+      "score": 0
+    },
+    "answer2": 1894,
+    "other2": {
+      "move": "6f6e",
+      "score": 325
+    },
+    "reply": {
+      "move": "6e7g",
+      "score": -1533,
+      "second": -1554
+    },
+    "pv": ["5g6f", "6e7g+", "6f7g", "8a9a"],
+    "decoy": {
+      "move": "7e6e",
+      "pv": ["5d6e", "3g3f", "7c7d", "1f1c+"],
+      "score": 36
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "tasu",
+    "sfen": "7k1/6gs1/2s4pp/1n1p5/3P5/9/PPPG5/1KSB5/9 b - 1",
+    "line": ["6h4f", "3b4b", "6e6d"],
+    "answer": 1882,
+    "other": {
+      "move": "6h3e",
+      "score": 1023
+    },
+    "answer2": 2031,
+    "other2": {
+      "move": "8h7i",
+      "score": 1671
+    },
+    "reply": {
+      "move": "3b4b",
+      "score": -1348,
+      "second": -1196
+    },
+    "pv": ["6h4f", "2a1b", "6e6d", "7c7d", "8h9h", "3b4c"],
+    "decoy": {
+      "move": "6h1c+",
+      "pv": ["2b1c", "8g8f", "7c7d", "6e6d"],
+      "score": -2163
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "tasu",
+    "sfen": "9/5l1gk/7sp/5G1p1/6g2/1P4Ps1/PS7/KG7/9 b - 1",
+    "line": ["4d5c", "3e3f", "5c4b"],
+    "answer": -198,
+    "other": {
+      "move": "3f3e",
+      "score": -1072
+    },
+    "answer2": -153,
+    "other2": {
+      "move": "8f8e",
+      "score": -1250
+    },
+    "reply": {
+      "move": "3e3f",
+      "score": 214,
+      "second": 102
+    },
+    "pv": ["4d5c", "3e3f", "5c4b", "1c1d", "9g9f", "1b1c"],
+    "decoy": {
+      "move": "3f3e",
+      "pv": ["4b4d", "9g9f", "2f3e", "9h9g"],
+      "score": -974
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "tasu",
+    "sfen": "9/kg3s3/ps3p3/1p3P3/9/3R2P2/g5SPP/6GK1/9 b - 1",
+    "line": ["6f6b+", "4c4d", "6b4b"],
+    "answer": 2706,
+    "other": {
+      "move": "4d4c+",
+      "score": 2281
+    },
+    "answer2": 2881,
+    "other2": {
+      "move": "6b5b",
+      "score": 2081
+    },
+    "reply": {
+      "move": "4c4d",
+      "score": -2530,
+      "second": -2566
+    },
+    "pv": ["6f6b+", "4c4d", "6b4b", "9c9d", "S*7c", "P*7b"],
+    "decoy": {
+      "move": "4d4c+",
+      "pv": ["4b4c", "6f6c+", "4c4d", "6c5d"],
+      "score": 2446
+    },
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "l2gk1snl/1r4gb1/2n1ppp2/2pps2Pp/pp7/P1P2P1p1/1P1PPSP1P/1BGKG2R1/LNS4NL b - 1",
+    "line": ["2h2f", "3c3d", "2d2c+"],
+    "answer": 1403,
+    "other": {
+      "move": "9f9e",
+      "score": 1112
+    },
+    "answer2": 1496,
+    "other2": {
+      "move": "9f9e",
+      "score": 1255
+    },
+    "reply": {
+      "move": "3c3d",
+      "score": -1240,
+      "second": -1374
+    },
+    "pv": ["2h2f", "9e9f", "2d2c+", "3b2c", "2f2c", "9f9g+"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "7i8h", "9e9f", "7f7e"],
+      "score": -1885
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "7a6b",
+      "2f2e",
+      "4a3b",
+      "6i7h",
+      "1c1d",
+      "5i6h",
+      "6c6d",
+      "3i3h",
+      "7c7d",
+      "4i5h",
+      "9c9d",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "6b6c",
+      "9g9f",
+      "8a7c",
+      "4g4f",
+      "8d8e",
+      "3h4g",
+      "6c5d",
+      "2d2h",
+      "9d9e",
+      "P*2d",
+      "P*2f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln+Pgk1snl/6g2/p1ppppb+Pp/6p2/9/P8/2PPPPP1P/1BSKG2r1/LN4+pNL b RSPgs 1",
+    "line": ["7a6a", "5a6a", "7h6i"],
+    "answer": 1672,
+    "other": {
+      "move": "8h9g",
+      "score": -2
+    },
+    "answer2": 1835,
+    "other2": {
+      "move": "6g6f",
+      "score": 834
+    },
+    "reply": {
+      "move": "5a6a",
+      "score": -1003,
+      "second": -99990
+    },
+    "pv": ["7a6a", "5a6a", "7h6i", "2h2c+", "R*8b", "S*7b"],
+    "decoy": {
+      "move": "2c3c",
+      "pv": ["2h5h+", "6h5h", "S*4i", "5h6h"],
+      "score": -99993
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "3c3d",
+      "9g9f",
+      "4a3b",
+      "2f2e",
+      "8d8e",
+      "2e2d",
+      "8e8f",
+      "5i6h",
+      "2b3c",
+      "2d2c+",
+      "8f8g+",
+      "4i5h",
+      "P*2g",
+      "P*8c",
+      "2g2h+",
+      "8c8b+",
+      "8g7h",
+      "7i7h",
+      "2h3i",
+      "8b7a",
+      "R*2h"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1g1gknl/1r1s2s2/2pppp3/pp1P2pp1/4b3p/2P2P3/PP2P1PPP/1S1RG1SK1/LN1G3NL b B 1",
+    "line": ["6d6c+", "5e8h+", "6c6b"],
+    "answer": 1282,
+    "other": {
+      "move": "1g1f",
+      "score": -26
+    },
+    "answer2": 1374,
+    "other2": {
+      "move": "6c7c",
+      "score": 793
+    },
+    "reply": {
+      "move": "5e8h+",
+      "score": -521,
+      "second": -550
+    },
+    "pv": ["6d6c+", "5e8h+", "6c7b", "6a7b", "6h8h", "4a4b"],
+    "decoy": {
+      "move": "B*2b",
+      "pv": ["3a2b", "6d6c+", "5e8h+", "6c6b"],
+      "score": -1121
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "6g6f",
+      "2b3c",
+      "2h7h",
+      "3a3b",
+      "5i4h",
+      "7a6b",
+      "4h3h",
+      "9c9d",
+      "3h2h",
+      "8c8d",
+      "3i3h",
+      "5a4b",
+      "4i5h",
+      "2c2d",
+      "4g4f",
+      "1c1d",
+      "6f6e",
+      "3c8h+",
+      "7i8h",
+      "4b3a",
+      "7h6h",
+      "1d1e",
+      "6e6d",
+      "B*5e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1g2snl/1r1sk1gb1/p2p1pp1p/2p1p1R2/1p7/2P6/PP1PPPP1P/1BGKGS3/LNS4NL b 2P 1",
+    "line": ["3d5d", "6b5c", "5d2d"],
+    "answer": 1617,
+    "other": {
+      "move": "3d2d",
+      "score": 573
+    },
+    "answer2": 1701,
+    "other2": {
+      "move": "8h5e",
+      "score": 863
+    },
+    "reply": {
+      "move": "6b5c",
+      "score": -1278,
+      "second": -1632
+    },
+    "pv": ["3d5d", "5b4b", "P*2c", "3b2c", "P*2d", "P*5c"],
+    "decoy": {
+      "move": "3d3c+",
+      "pv": ["2a3c", "3g3f", "8e8f", "8g8f"],
+      "score": -2486
+    },
+    "moves": [
+      "6i7h",
+      "8c8d",
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "4a3b",
+      "2f2e",
+      "5a5b",
+      "5i6h",
+      "7a6b",
+      "4i5h",
+      "8d8e",
+      "3i4h",
+      "7c7d",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "5c5d",
+      "2d3d",
+      "P*3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1g2snl/1rs2kg2/2pppp1p1/p5pPp/9/1pP6/PPBPPPP1P/3KG1SR1/LNS4NL b Bg 1",
+    "line": ["2d2c+", "8f8g+", "7g1a+"],
+    "answer": 2478,
+    "other": {
+      "move": "8g8f",
+      "score": 1214
+    },
+    "answer2": 2854,
+    "other2": {
+      "move": "2c3b",
+      "score": 2467
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -2193,
+      "second": -2563
+    },
+    "pv": ["2d2c+", "8f8g+", "2c3b", "3a3b", "7g1a+", "2a3c"],
+    "decoy": {
+      "move": "7g3c+",
+      "pv": ["4b3c", "B*7g", "B*4d", "2d2c+"],
+      "score": -1252
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "4a3b",
+      "2f2e",
+      "3c3d",
+      "6i7h",
+      "5a4b",
+      "5i6h",
+      "1c1d",
+      "3i3h",
+      "9c9d",
+      "4i5h",
+      "7a7b",
+      "7h7g",
+      "8d8e",
+      "2e2d",
+      "2b7g",
+      "8h7g",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1g2snl/1rs2kgb1/p1p1pp1+P1/3p2p1p/9/6S1P/P+pPPPPP2/1BG1K2R1/LNS2G1NL b Pp 1",
+    "line": ["2c3b", "4b3b", "7h8g"],
+    "answer": 1421,
+    "other": {
+      "move": "P*8c",
+      "score": 1034
+    },
+    "answer2": 1793,
+    "other2": {
+      "move": "P*8c",
+      "score": 1097
+    },
+    "reply": {
+      "move": "4b3b",
+      "score": -1140,
+      "second": -1808
+    },
+    "pv": ["2c3b", "4b3b", "7h8g", "P*2g", "2h2g", "P*2f"],
+    "decoy": {
+      "move": "2c3c",
+      "pv": ["2a3c", "7h8g", "8b8g+", "P*2c"],
+      "score": -2148
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "1c1d",
+      "5i5h",
+      "7a7b",
+      "3i3h",
+      "8d8e",
+      "3h2g",
+      "5a4b",
+      "1g1f",
+      "3c3d",
+      "2g3f",
+      "6c6d",
+      "2e2d",
+      "8e8f",
+      "2d2c+",
+      "8f8g+"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1g3nl/1rs1ksg2/p1ppppb2/1p4pPp/5S3/9/PPPPPPPRP/1BGKG4/LNS4NL b p 1",
+    "line": ["2d2c+", "3b3a", "2c3c"],
+    "answer": 2206,
+    "other": {
+      "move": "4e3d",
+      "score": 1397
+    },
+    "answer2": 2271,
+    "other2": {
+      "move": "2g2h",
+      "score": 2003
+    },
+    "reply": {
+      "move": "3b3a",
+      "score": -1975,
+      "second": -2302
+    },
+    "pv": ["2d2c+", "3b3a", "2c3c", "2a3c", "4e3d", "8d8e"],
+    "decoy": {
+      "move": "4e3d",
+      "pv": ["P*2b", "2d2c+", "2b2c", "3d2c+"],
+      "score": 1492
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "3a4b",
+      "2f2e",
+      "5a5b",
+      "5i6h",
+      "6a5a",
+      "4i5h",
+      "7a7b",
+      "2e2d",
+      "2c2d",
+      "3i3h",
+      "1c1d",
+      "3h2g",
+      "5a6a",
+      "2g3f",
+      "3c3d",
+      "2h2d",
+      "4a3b",
+      "2d2g",
+      "8b8c",
+      "3f4e",
+      "8c8b",
+      "P*2d",
+      "2b3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1g3nl/2s1k1sb1/pr1ppp1gp/1pp3pp1/8S/9/PPPPPPP1P/1BGKG2R1/LNS4NL b p 1",
+    "line": ["1e2d", "2c2d", "2h2d"],
+    "answer": 692,
+    "other": {
+      "move": "7g7f",
+      "score": 101
+    },
+    "answer2": 741,
+    "other2": {
+      "move": "7g7f",
+      "score": -455
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -588,
+      "second": -1224
+    },
+    "pv": ["1e2d", "2c2d", "2h2d", "2b3c", "2d2h", "8d8e"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["2c2d", "1e2d", "R*2g", "P*2c"],
+      "score": -2517
+    },
+    "moves": [
+      "2g2f",
+      "3c3d",
+      "6i7h",
+      "4a3b",
+      "2f2e",
+      "7c7d",
+      "5i6h",
+      "8c8d",
+      "4i5h",
+      "5a5b",
+      "3i3h",
+      "7a7b",
+      "2e2d",
+      "2c2d",
+      "3h2g",
+      "3b2c",
+      "2g2f",
+      "8b8c",
+      "2f1e",
+      "3a3b"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1gk2nl/1r3gs2/p2ps1b+P1/1pp1p1p2/5p2p/5P2P/PPPPP1P2/1BGKG2R1/LNS4NL b Ps 1",
+    "line": ["2c3b", "4b3b", "2h2a+"],
+    "answer": 2126,
+    "other": {
+      "move": "2c3c",
+      "score": 1507
+    },
+    "answer2": 2175,
+    "other2": {
+      "move": "S*2c",
+      "score": 537
+    },
+    "reply": {
+      "move": "4b3b",
+      "score": -1896,
+      "second": -2295
+    },
+    "pv": ["2c3b", "4b3b", "2h2a+", "S*4a", "P*2d", "P*2b"],
+    "decoy": {
+      "move": "1f1e",
+      "pv": ["3b2c", "2h2c+", "P*2b", "2c3d"],
+      "score": 774
+    },
+    "moves": [
+      "2g2f",
+      "8c8d",
+      "6i7h",
+      "3c3d",
+      "2f2e",
+      "2b3c",
+      "5i6h",
+      "4c4d",
+      "4i5h",
+      "7a6b",
+      "3i3h",
+      "5c5d",
+      "4g4f",
+      "4a4b",
+      "3h2g",
+      "3a3b",
+      "2g2f",
+      "7c7d",
+      "1g1f",
+      "6b5c",
+      "2f1e",
+      "4d4e",
+      "2e2d",
+      "1c1d",
+      "2d2c+",
+      "1d1e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1gk2nl/5sgb1/ppspp4/2p3ppb/5p2p/2P5P/PP1PPPP2/1SG1KS1R1/LN3G1NL b RP 1",
+    "line": ["1f1e", "1d2c", "2h2d"],
+    "answer": 1691,
+    "other": {
+      "move": "2h2d",
+      "score": 1407
+    },
+    "answer2": 1731,
+    "other2": {
+      "move": "P*2e",
+      "score": 1408
+    },
+    "reply": {
+      "move": "1d2c",
+      "score": -1435,
+      "second": -1861
+    },
+    "pv": ["1f1e", "1d2c", "2h2d", "2b3c", "2d2h", "3d3e"],
+    "decoy": {
+      "move": "R*3a",
+      "pv": ["3b3a", "1f1e", "1d3b", "5h6h"],
+      "score": -1792
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "4a3b",
+      "5i5h",
+      "4c4d",
+      "2f2e",
+      "7c7d",
+      "2e2d",
+      "2c2d",
+      "6i7h",
+      "3a4b",
+      "8h5e",
+      "1c1d",
+      "5e8b",
+      "7a8b",
+      "3i4h",
+      "8b7c",
+      "2h2d",
+      "4d4e",
+      "2d2e",
+      "1d1e",
+      "7i8h",
+      "B*1d",
+      "2e2h",
+      "P*2c",
+      "1g1f",
+      "2c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1gkg1nl/1r3b3/p2psp2p/1pp1p1ps1/9/2P6/PP1PPPP1P/1BGKG2R1/LNS4NL b Psp 1",
+    "line": ["8h1a+", "4b3c", "1a2a"],
+    "answer": 802,
+    "other": {
+      "move": "8h2b+",
+      "score": 82
+    },
+    "answer2": 735,
+    "other2": {
+      "move": "P*2b",
+      "score": 232
+    },
+    "reply": {
+      "move": "4b3c",
+      "score": -613,
+      "second": -678
+    },
+    "pv": ["8h1a+", "4b3c", "1a2a", "3c9i+", "2h2d", "9i3c"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["4b2d", "8h1a+", "R*2h", "1a2a"],
+      "score": -2316
+    },
+    "moves": [
+      "2g2f",
+      "3c3d",
+      "6i7h",
+      "3a3b",
+      "7g7f",
+      "3b3c",
+      "2f2e",
+      "5c5d",
+      "5i6h",
+      "2b3a",
+      "4i5h",
+      "3a4b",
+      "3i3h",
+      "7a6b",
+      "3h2g",
+      "6b5c",
+      "2g2f",
+      "7c7d",
+      "2f1e",
+      "8c8d",
+      "2e2d",
+      "2c2d",
+      "1e2d",
+      "3c2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln1gkgsn1/1r7/p1sppp1p1/6pPp/9/1p7/PP+BPPPP1P/3K2SR1/LNS2G1NL b BLPgp 1",
+    "line": ["8g8f", "2c2d", "2h2d"],
+    "answer": 2077,
+    "other": {
+      "move": "L*8h",
+      "score": 1664
+    },
+    "answer2": 2115,
+    "other2": {
+      "move": "P*7d",
+      "score": 1817
+    },
+    "reply": {
+      "move": "2c2d",
+      "score": -2034,
+      "second": -2047
+    },
+    "pv": ["8g8f", "2c2d", "2h2d", "3a3b", "2d2b+", "G*7e"],
+    "decoy": {
+      "move": "7g3c",
+      "pv": ["2a3c", "P*7d", "7c7d", "B*5e"],
+      "score": -756
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "8h7g",
+      "7c7d",
+      "2g2f",
+      "7a6b",
+      "2f2e",
+      "6b7c",
+      "6i7h",
+      "3c3d",
+      "5i6h",
+      "2b7g",
+      "7h7g",
+      "8d8e",
+      "3i3h",
+      "B*4d",
+      "2e2d",
+      "7d7e",
+      "B*6f",
+      "1c1d",
+      "6f4d",
+      "7e7f",
+      "4d1a",
+      "7f7g+",
+      "1a7g+",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln2k1snl/1r1sg1gb1/p1pp1pppp/4p2P1/9/1pP6/PPBPPPP1P/2GK3R1/LNS2GSNL b - 1",
+    "line": ["2d2c+", "3b2c", "7g8f"],
+    "answer": 1615,
+    "other": {
+      "move": "7g8f",
+      "score": 361
+    },
+    "answer2": 1591,
+    "other2": {
+      "move": "8g8f",
+      "score": 1264
+    },
+    "reply": {
+      "move": "3b2c",
+      "score": -1434,
+      "second": -1932
+    },
+    "pv": ["2d2c+", "3b2c", "7g8f", "P*2d", "8f3a+", "2b3a"],
+    "decoy": {
+      "move": "7g3c+",
+      "pv": ["2b3c", "2d2c+", "8f8g+", "2c3c"],
+      "score": -1500
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "5i6h",
+      "8d8e",
+      "2g2f",
+      "6a5b",
+      "8h7g",
+      "7a6b",
+      "2f2e",
+      "5c5d",
+      "2e2d",
+      "8e8f",
+      "6i7h",
+      "4a3b"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln2k2nl/2srg1sg1/p3pp3/1ppp1bR1p/9/2PP2P2/PP2PPS1P/1BGSK4/LN3G1NL b 2Pp 1",
+    "line": ["P*2c", "2b3c", "3d4d"],
+    "answer": 847,
+    "other": {
+      "move": "3d4d",
+      "score": 274
+    },
+    "answer2": 825,
+    "other2": {
+      "move": "2c2b+",
+      "score": -172
+    },
+    "reply": {
+      "move": "2b3c",
+      "score": -798,
+      "second": -883
+    },
+    "pv": ["P*2c", "2b3c", "3d4d", "3c4d", "2c2b+", "3b4a"],
+    "decoy": {
+      "move": "3d1d",
+      "pv": ["1a1d", "4i3i", "7d7e", "1g1f"],
+      "score": -2306
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "5i5h",
+      "8c8d",
+      "6g6f",
+      "8b6b",
+      "3i3h",
+      "1c1d",
+      "3g3f",
+      "6a5b",
+      "2g2f",
+      "7c7d",
+      "2f2e",
+      "4a3b",
+      "6i7h",
+      "2b4d",
+      "3h3g",
+      "6c6d",
+      "7i6h",
+      "7a7b",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "3b2b",
+      "2d3d",
+      "3a3b"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln2kg2+B/1r1sg4/p1ppppns1/6ppp/1p7/2P3P2/PP1PPPS1P/2GKG2R1/+bNS4NL b Llp 1",
+    "line": ["7i8h", "9i8h", "7h8h"],
+    "answer": 752,
+    "other": {
+      "move": "L*2g",
+      "score": -1
+    },
+    "answer2": 733,
+    "other2": {
+      "move": "L*8d",
+      "score": -500
+    },
+    "reply": {
+      "move": "9i8h",
+      "score": -561,
+      "second": -965
+    },
+    "pv": ["7i8h", "9i8h", "7h8h", "L*2e", "L*2f", "2e2f"],
+    "decoy": {
+      "move": "2h2d",
+      "pv": ["2c2d", "P*2e", "2d2e", "7i8h"],
+      "score": -2586
+    },
+    "moves": [
+      "2g2f",
+      "3c3d",
+      "2f2e",
+      "2b3c",
+      "3i4h",
+      "8c8d",
+      "6i7h",
+      "3a3b",
+      "5i6h",
+      "7a6b",
+      "4i5h",
+      "6a5b",
+      "2e2d",
+      "2c2d",
+      "7g7f",
+      "8d8e",
+      "3g3f",
+      "3b2c",
+      "4h3g",
+      "1c1d",
+      "8h3c",
+      "2a3c",
+      "B*2b",
+      "B*4d",
+      "2b1a+",
+      "4d9i+"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln2kgsnl/3rg4/2pspp1p1/pp4p2/9/P1Pp3Pp/1PB1PPP2/1S1RG1SK1/LN1G3NL b b2p 1",
+    "line": ["7g6f", "1f1g+", "2i1g"],
+    "answer": -516,
+    "other": {
+      "move": "6h6f",
+      "score": -832
+    },
+    "answer2": -507,
+    "other2": {
+      "move": "1i1g",
+      "score": -1213
+    },
+    "reply": {
+      "move": "1f1g+",
+      "score": 440,
+      "second": 364
+    },
+    "pv": ["7g6f", "1f1g+", "2i1g", "B*4d", "6f4d", "4c4d"],
+    "decoy": {
+      "move": "1i1f",
+      "pv": ["1a1f", "6h6f", "B*1i", "2h3i"],
+      "score": -2190
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "6g6f",
+      "3c3d",
+      "2g2f",
+      "6a5b",
+      "2h6h",
+      "6c6d",
+      "5i4h",
+      "1c1d",
+      "4h3h",
+      "1d1e",
+      "3h2h",
+      "9c9d",
+      "6f6e",
+      "2b8h+",
+      "7i8h",
+      "7a7b",
+      "3i3h",
+      "6d6e",
+      "4i5h",
+      "7b6c",
+      "1g1f",
+      "1e1f",
+      "9g9f",
+      "8b6b",
+      "B*7g",
+      "6e6f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln3g1nl/3rgks2/1p1sp1bpp/3p1pp2/2p5P/2PPPPP2/pP1S1S1P1/1BG1G1KR1/LN5NL b p 1",
+    "line": ["9i9g", "P*9f", "9g9f"],
+    "answer": -258,
+    "other": {
+      "move": "8i9g",
+      "score": -578
+    },
+    "answer2": -296,
+    "other2": {
+      "move": "P*9h",
+      "score": -562
+    },
+    "reply": {
+      "move": "P*9f",
+      "score": 172,
+      "second": 168
+    },
+    "pv": ["9i9g", "9a9g", "8h9g", "6b9b", "2i3g", "9b9f"],
+    "decoy": {
+      "move": "7f7e",
+      "pv": ["9g9h+", "9i9h", "9a9h+", "8h7g"],
+      "score": -1356
+    },
+    "moves": [
+      "6i7h",
+      "3c3d",
+      "7g7f",
+      "9c9d",
+      "6g6f",
+      "3a3b",
+      "4i5h",
+      "6c6d",
+      "7i6h",
+      "9d9e",
+      "5i4h",
+      "2b3c",
+      "4g4f",
+      "7a7b",
+      "4h3h",
+      "7b6c",
+      "1g1f",
+      "6a5b",
+      "6h6g",
+      "8b6b",
+      "3i4h",
+      "4c4d",
+      "9g9f",
+      "9e9f",
+      "1f1e",
+      "5a4b",
+      "4h4g",
+      "7c7d",
+      "5g5f",
+      "7d7e",
+      "3g3f",
+      "9f9g"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln3gs+Rl/1rsk1g3/p1ppp1b2/5pp2/1p6p/2P3P2/PP1PPP2P/1BG1KS3/LNS2G1NL b NPp 1",
+    "line": ["N*2e", "3a3b", "2e3c"],
+    "answer": 2117,
+    "other": {
+      "move": "3f3e",
+      "score": 1940
+    },
+    "answer2": 2157,
+    "other2": {
+      "move": "2a4a",
+      "score": 1286
+    },
+    "reply": {
+      "move": "3a3b",
+      "score": -2040,
+      "second": -2403
+    },
+    "pv": ["N*2e", "3a3b", "2e3c", "3b2a", "3c4a+", "4b4a"],
+    "decoy": {
+      "move": "8h4d",
+      "pv": ["3c4d", "8i7g", "B*5e", "7i8h"],
+      "score": -811
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "3c3d",
+      "5i5h",
+      "4c4d",
+      "3i4h",
+      "6a5b",
+      "3g3f",
+      "1c1d",
+      "2f2e",
+      "8d8e",
+      "6i7h",
+      "7a7b",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "5b4b",
+      "2d2c",
+      "5a6b",
+      "2c2g+",
+      "2b3c",
+      "2g2a",
+      "1d1e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln4snl/3rggk2/p1p1pp1p1/1p3bp2/3P1s2p/2P1S1PP1/PPB1PP1KP/1R2G1S2/LN1G3NL b P 1",
+    "line": ["5f4e", "6b6e", "8h6h"],
+    "answer": 771,
+    "other": {
+      "move": "8h6h",
+      "score": 171
+    },
+    "answer2": 811,
+    "other2": {
+      "move": "4e4d",
+      "score": 356
+    },
+    "reply": {
+      "move": "6b6e",
+      "score": -166,
+      "second": -793
+    },
+    "pv": ["5f4e", "6b6e", "8h6h", "6e4e", "6h6a+", "S*3i"],
+    "decoy": {
+      "move": "7g4d",
+      "pv": ["4c4d", "8h6h", "4e5f", "5g5f"],
+      "score": 70
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "6g6f",
+      "7a7b",
+      "2g2f",
+      "6c6d",
+      "2h7h",
+      "5a4b",
+      "5i4h",
+      "2b4d",
+      "7i6h",
+      "8c8d",
+      "4h3h",
+      "4b3b",
+      "3h2g",
+      "6a5b",
+      "3i3h",
+      "7b6c",
+      "4i5h",
+      "6c5d",
+      "8h7g",
+      "1c1d",
+      "6h6g",
+      "1d1e",
+      "6g5f",
+      "4a4b",
+      "3g3f",
+      "8b6b",
+      "7h8h",
+      "6d6e",
+      "6f6e",
+      "5d4e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "ln6l/2rkg1gb1/pppspsn1p/3p1ppP1/9/P1P2P1R1/1P1PP1P1P/1BGSK1S2/LN3G1NL b p 1",
+    "line": ["2d2c+", "P*2e", "2c3b"],
+    "answer": 1395,
+    "other": {
+      "move": "2f2g",
+      "score": 380
+    },
+    "answer2": 1533,
+    "other2": {
+      "move": "2c2b",
+      "score": 745
+    },
+    "reply": {
+      "move": "P*2e",
+      "score": -1357,
+      "second": -1611
+    },
+    "pv": ["2d2c+", "P*2e", "2c3b", "4c3b", "2f3f", "5b4c"],
+    "decoy": {
+      "move": "8h4d",
+      "pv": ["4c4d", "2d2c+", "B*1d", "3g3f"],
+      "score": -1338
+    },
+    "moves": [
+      "5i5h",
+      "3c3d",
+      "7g7f",
+      "7a6b",
+      "2g2f",
+      "6c6d",
+      "3i3h",
+      "4c4d",
+      "2f2e",
+      "8b7b",
+      "4g4f",
+      "4a3b",
+      "6i7h",
+      "6b6c",
+      "9g9f",
+      "3a4b",
+      "2e2d",
+      "2c2d",
+      "2h2d",
+      "4b4c",
+      "7i6h",
+      "6a5b",
+      "2d2f",
+      "5a6b",
+      "P*2d",
+      "2a3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lns1k1snl/1r2g2g1/p1ppppb2/6pRp/9/1PP5P/P2PPPP2/2GKGS3/LNS4NL b B2Pp 1",
+    "line": ["2d3d", "P*2h", "2i1g"],
+    "answer": 306,
+    "other": {
+      "move": "2d2h",
+      "score": -257
+    },
+    "answer2": 315,
+    "other2": {
+      "move": "P*2c",
+      "score": -441
+    },
+    "reply": {
+      "move": "P*2h",
+      "score": -237,
+      "second": -280
+    },
+    "pv": ["2d3d", "8b8f", "7i8h", "8f8b", "P*8c", "8b8c"],
+    "decoy": {
+      "move": "B*4b",
+      "pv": ["5a4b", "2d2f", "3c9i+", "8i7g"],
+      "score": -2393
+    },
+    "moves": [
+      "7g7f",
+      "8c8d",
+      "2g2f",
+      "4a3b",
+      "2f2e",
+      "3c3d",
+      "2e2d",
+      "2c2d",
+      "6i7h",
+      "3b2c",
+      "5i6h",
+      "8d8e",
+      "4i5h",
+      "1c1d",
+      "3i4h",
+      "8e8f",
+      "8g8f",
+      "8b8f",
+      "P*8g",
+      "8f8b",
+      "1g1f",
+      "6a5b",
+      "8h2b",
+      "2c2b",
+      "2h2d",
+      "P*8f",
+      "8g8f",
+      "B*3c"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lns2k1nl/1r4gb1/p1gp1p1+Sp/1pp1ps1p1/9/P1P3p1P/1P1PPPP2/1BGKG2R1/LNS4NL b P 1",
+    "line": ["2h2d", "5d5e", "2c3b"],
+    "answer": 2150,
+    "other": {
+      "move": "2c3b",
+      "score": 1952
+    },
+    "answer2": 2260,
+    "other2": {
+      "move": "3g3f",
+      "score": 2050
+    },
+    "reply": {
+      "move": "5d5e",
+      "score": -1788,
+      "second": -2133
+    },
+    "pv": ["2h2d", "5d5e", "2c3b", "4a3b", "G*2c", "3b4a"],
+    "decoy": {
+      "move": "2c1c",
+      "pv": ["2b1c", "3g3f", "8d8e", "1f1e"],
+      "score": -285
+    },
+    "moves": [
+      "2g2f",
+      "3c3d",
+      "6i7h",
+      "3a4b",
+      "2f2e",
+      "3d3e",
+      "5i6h",
+      "4b3c",
+      "4i5h",
+      "5c5d",
+      "9g9f",
+      "8c8d",
+      "1g1f",
+      "6a6b",
+      "3i3h",
+      "4a3b",
+      "3h2g",
+      "3c4d",
+      "2g2f",
+      "7c7d",
+      "2f1e",
+      "5a4a",
+      "2e2d",
+      "2c2d",
+      "1e2d",
+      "3e3f",
+      "2d2c+",
+      "6b7c",
+      "7g7f",
+      "P*2d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lns4nl/1r1g1kg2/p3ppsp1/2pp2pP1/8S/1pPP5/PPG1PPP1P/2K1G2R1/LNS4NL b BPb 1",
+    "line": ["2d2c+", "8f8g+", "7g8g"],
+    "answer": 406,
+    "other": {
+      "move": "8g8f",
+      "score": -58
+    },
+    "answer2": 371,
+    "other2": {
+      "move": "7h6h",
+      "score": -82
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -468,
+      "second": -1170
+    },
+    "pv": ["2d2c+", "8f8g+", "7g8g", "P*2g", "2c3b", "4b3b"],
+    "decoy": {
+      "move": "B*3a",
+      "pv": ["4b3a", "8g8f", "2c2d", "5h6h"],
+      "score": -2217
+    },
+    "moves": [
+      "6i7h",
+      "8c8d",
+      "2g2f",
+      "3c3d",
+      "7g7f",
+      "4a3b",
+      "2f2e",
+      "8d8e",
+      "5i6h",
+      "5a5b",
+      "8h7g",
+      "2b7g+",
+      "7h7g",
+      "3a2b",
+      "6h7h",
+      "5b4b",
+      "4i5h",
+      "2b3c",
+      "3i3h",
+      "6a6b",
+      "3h2g",
+      "1c1d",
+      "6g6f",
+      "7c7d",
+      "2g2f",
+      "1d1e",
+      "2f1e",
+      "6c6d",
+      "2e2d",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lnsg1gsnl/1r3k1b1/2pppp1p1/p5pPp/9/1pP6/PP1PPPP1P/1BGK2SR1/LNS2G1NL b - 1",
+    "line": ["2d2c+", "8f8g+", "7h8g"],
+    "answer": 1572,
+    "other": {
+      "move": "8h2b+",
+      "score": 535
+    },
+    "answer2": 1612,
+    "other2": {
+      "move": "8h2b+",
+      "score": 528
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -1288,
+      "second": -1665
+    },
+    "pv": ["2d2c+", "8f8g+", "7h8g", "8b8g+", "2c2b", "G*7h"],
+    "decoy": {
+      "move": "8h3c+",
+      "pv": ["2b3c", "8g8f", "3c9i+", "2d2c+"],
+      "score": -2104
+    },
+    "moves": [
+      "2g2f",
+      "3c3d",
+      "7g7f",
+      "5a4b",
+      "2f2e",
+      "8c8d",
+      "6i7h",
+      "1c1d",
+      "5i6h",
+      "8d8e",
+      "3i3h",
+      "9c9d",
+      "2e2d",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lnsg2snl/1r2kg1b1/p2pp2pp/2p2ppP1/9/1pP6/PP1PPPP1P/1BGKGS1R1/LNS4NL b - 1",
+    "line": ["2d2c+", "8f8g+", "7h8g"],
+    "answer": 1663,
+    "other": {
+      "move": "8h5e",
+      "score": 638
+    },
+    "answer2": 1733,
+    "other2": {
+      "move": "8h5e",
+      "score": 1444
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -1377,
+      "second": -2111
+    },
+    "pv": ["2d2c+", "8f8g+", "7h8g", "8b8g+", "2c2b", "8g7f"],
+    "decoy": {
+      "move": "8h4d",
+      "pv": ["2b4d", "8g8f", "4d9i+", "2d2c+"],
+      "score": -2093
+    },
+    "moves": [
+      "6i7h",
+      "8c8d",
+      "7g7f",
+      "5a5b",
+      "2g2f",
+      "8d8e",
+      "2f2e",
+      "4a4b",
+      "5i6h",
+      "4c4d",
+      "4i5h",
+      "7c7d",
+      "2e2d",
+      "8e8f",
+      "3i4h",
+      "3c3d"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lnsgk3l/5g1r1/1ppppsn2/5p2p/p5Rp1/2P2P3/PP1PP3P/1BGKGS3/LNS4NL b B3p 1",
+    "line": ["4f4e", "2b2d", "4e4d"],
+    "answer": 1763,
+    "other": {
+      "move": "B*3a",
+      "score": 1343
+    },
+    "answer2": 1915,
+    "other2": {
+      "move": "B*3a",
+      "score": 1440
+    },
+    "reply": {
+      "move": "2b2d",
+      "score": -1572,
+      "second": -1780
+    },
+    "pv": ["4f4e", "2b2d", "4e4d", "4c4d", "8h4d", "2d4d"],
+    "decoy": {
+      "move": "3e2e",
+      "pv": ["2b2e", "B*5f", "5a6b", "4f4e"],
+      "score": -1035
+    },
+    "moves": [
+      "7g7f",
+      "3c3d",
+      "2g2f",
+      "4c4d",
+      "2f2e",
+      "9c9d",
+      "6i7h",
+      "2b3c",
+      "5i6h",
+      "9d9e",
+      "2h3h",
+      "3a3b",
+      "4i5h",
+      "3b4c",
+      "3g3f",
+      "8b2b",
+      "3i4h",
+      "2c2d",
+      "3f3e",
+      "3d3e",
+      "3h3e",
+      "1c1d",
+      "P*3d",
+      "4a4b",
+      "3d3c+",
+      "2a3c",
+      "4g4f",
+      "2d2e"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lnsgkg1nl/1r4sb1/p1ppp2pp/5ppP1/9/1p7/PPPPPPP1P/1BGK2SR1/LNS2G1NL b - 1",
+    "line": ["2d2c+", "3b2c", "2h2c+"],
+    "answer": 1071,
+    "other": {
+      "move": "8g8f",
+      "score": 343
+    },
+    "answer2": 1062,
+    "other2": {
+      "move": "P*2d",
+      "score": 637
+    },
+    "reply": {
+      "move": "3b2c",
+      "score": -1137,
+      "second": -1518
+    },
+    "pv": ["2d2c+", "3b2c", "2h2c+", "4a3b", "2c3b", "8b3b"],
+    "decoy": {
+      "move": "8g8f",
+      "pv": ["2c2d", "2h2d", "P*2c", "2d2f"],
+      "score": 303
+    },
+    "moves": [
+      "2g2f",
+      "3c3d",
+      "6i7h",
+      "3a3b",
+      "3i3h",
+      "8c8d",
+      "2f2e",
+      "4c4d",
+      "5i6h",
+      "8d8e",
+      "2e2d",
+      "8e8f"
+    ],
+    "nodes": 3000000
+  },
+  {
+    "concept": "togame",
+    "sfen": "lnsgkgsn1/1r5bl/2ppppppp/p6P1/9/1p7/PPPPPPP1P/1BGK3R1/LNS2GSNL b - 1",
+    "line": ["2d2c+", "8f8g+", "7h8g"],
+    "answer": 1202,
+    "other": {
+      "move": "8g8f",
+      "score": 552
+    },
+    "answer2": 1246,
+    "other2": {
+      "move": "P*8c",
+      "score": 922
+    },
+    "reply": {
+      "move": "8f8g+",
+      "score": -1144,
+      "second": -1500
+    },
+    "pv": ["2d2c+", "8f8g+", "7h8g", "8b8g", "2c2b", "8g8b+"],
+    "decoy": {
+      "move": "8g8f",
+      "pv": ["2c2d", "2h2d", "4a3b", "7h8g"],
+      "score": 485
+    },
+    "moves": ["2g2f", "8c8d", "2f2e", "8d8e", "6i7h", "1a1b", "5i6h", "9c9d", "2e2d", "8e8f"],
+    "nodes": 3000000
+  }
+]

@@ -22,7 +22,7 @@
  *   <out>/oute-tsumi-course.md
  *   <out>/son-wo-shinai-course.json … コース「損をしない」（入門 第3章。5ユニット・25レッスン＋おさらい3つ）
  *   <out>/son-wo-shinai-course.md
- *   <out>/joban-sakusen-course.json … コース「序盤と作戦」（入門 第4章。4ユニット・20レッスン＋おさらい3つ）
+ *   <out>/joban-sakusen-course.json … コース「序盤と作戦」（入門 第4章。7ユニット・35レッスン＋おさらい5つ）
  *   <out>/joban-sakusen-course.md
  *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。2ユニット・10レッスン＋おさらい1つ）
  *   <out>/chuban-course.md
