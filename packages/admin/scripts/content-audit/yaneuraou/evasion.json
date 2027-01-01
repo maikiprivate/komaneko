@@ -2617,6 +2617,17 @@
     },
     "nodes": 3000000
   },
+  "2k6/2sg5/2pp5/9/9/9/4Gn3/r4K1S1/4G4 b P 1|5i5h": {
+    "answer": {
+      "move": "5i5h",
+      "score": -664
+    },
+    "other": {
+      "move": "4h4g",
+      "score": -2543
+    },
+    "nodes": 3000000
+  },
   "2k6/2sg5/2pp5/9/9/9/5p1S1/3s1K2+r/9 b G 1|4h3g": {
     "answer": {
       "move": "4h3g",
@@ -5716,6 +5727,17 @@
     "other": {
       "move": "6h7g",
       "score": -3185
+    },
+    "nodes": 3000000
+  },
+  "8k/7gs/7pp/9/1B7/4Sn3/1+r2K4/9/9 b - 1|8e6g": {
+    "answer": {
+      "move": "8e6g",
+      "score": -2606
+    },
+    "other": {
+      "move": "5g4f",
+      "score": -4817
     },
     "nodes": 3000000
   },

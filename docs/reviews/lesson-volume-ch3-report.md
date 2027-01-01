@@ -12,7 +12,7 @@
 | 盤の問題（指す問題） | 109 | **213**（基本 110・応用 61・実戦 42） |
 | セクション | 5 | **8**（「取り合いを読む」「いろいろな両取りと受け」「応用練習とまとめテスト」を足した） |
 | `audit:yaneuraou`（全章） | 直すべき0・要確認0 | **直すべき0・要確認0** |
-| `audit:strict`（第3章） | ― | **0問**（見た 159問。詰みの問題など差を問えない型 54問は数から外す） |
+| `audit:strict`（第3章・飛び級「損をしない」） | ― | **0問**（第3章は見た 159問、飛び級は 17問。詰みの問題など差を問えない型は数から外す） |
 | `audit:text`（全章） | ― | **第3章 0問**（345問を点検） |
 
 オーナーの5つの決まりへの対応:
@@ -122,9 +122,15 @@
 
 - `pnpm --filter @komaneko/admin audit:yaneuraou`（全章 1002問）: **直すべき0・要確認0**（このままでよいと決めた 15問は前からのもの）。一覧 `packages/admin/scripts/content-audit/output/yaneuraou-audit.md`
   - 作っている途中で要確認・直すべきになった第3章の7問は、`decisions.json` に「直す（fix）」と理由を書いて作り直した（かぎ 6f5f8ade95298c1b・2feff4130f694251・fc95b6610317be69・155f3f11bcf36904・27af4728a7f02249・1eecce889c721d19・b6e99c2b9afc7b2d。どれもいまの出力にはない局面）
-- `audit:strict --chapters 第3章`: **0問**（盤の問題 213、差を問えない型 54、見た 159、負け0・正解が1つに決まらない0）。一覧 `packages/admin/scripts/content-audit/output/yaneuraou-strict.md`
+- `audit:strict --chapters 第3章,飛び級テスト「損をしない」`: **0問**（第3章: 盤の問題 213、差を問えない型 54、見た 159。飛び級「損をしない」: 36、19、17。負け0・正解が1つに決まらない0）。一覧 `packages/admin/scripts/content-audit/output/yaneuraou-strict.md`
+  - 参考: 全章で回したとき、第2章（別の作業者の担当）に1問出た（練習（中くらい）: かわし方を選ぶ 6、かぎ dc81c86cec66f179、正解でも -1502 で基準 -1500 をわずかに下回る）。第2章はさわっていないので、直していない
 - `audit:text`: **第3章 0問**（ほかの章も0）
-- テスト・型・biome: TEST_RESULTS
+- テスト（packages/admin）:
+  - `sonWoShinai.test.ts`（第3章。コミット済みの出力と一致・seed 1〜12・おさらい・段階の数・解説と指示文のテストを含む）: **31件 通過**（29分）
+  - `outeTsumi.test.ts`（第2章。`export` を足した型を使う。コミット済みの出力と一致を含む）・`stableKeys.test.ts`・`textCheck.test.ts`・`generator.test.ts`・`soundness.test.ts`: 通過
+  - `skipTest.test.ts`（飛び級テスト。コミット済みの出力と一致・seed 1〜3 を含む）: **15件 通過**（作り直した skip-test.json で）
+- 型: `npx tsc --noEmit -p tsconfig.scripts.json` 通過（2回目の merge のあと、`packages/shared` を build し直してから）
+- biome: 変えたファイル（28ファイルのうち biome が見る23ファイル）は通過。リポジトリ全体の `biome check .` は、この作業でさわっていないファイル（`docs/research/**/*.json`・`packages/*/tsconfig.json` など）の書式で前から失敗している
 
 ## 6. 共通のコードの変更（既定の動きは変えていない）
 
@@ -134,7 +140,7 @@
   - `content-audit/yaneuraou/son.json`: その読みの結果（約2400局面）
   - `patterns/sonApplied.ts`（応用・実戦の型）、`patterns/sonMate.ts`（囲いの中の玉の1手詰め）、`patterns/sonWoShinaiLecture2.ts`（新しい座学）
 - データ: `content-audit/yaneuraou/decisions.json` に第3章の7問の「直す」を足した。`verdicts.json`・`strict.json` は点検のキャッシュ（第3章の新しい問題のぶんが増えた。merge の衝突は両方を合わせた）
-- `output/skip-test.md`: 飛び級テスト「損をしない」の出どころのレッスン名が2か所変わった（「練習: 持ち駒で詰ます」→「練習: 持ち駒も使って詰ます」）。`skip-test.json` は1バイトも変わっていない（`cmp` で確認）
+- `output/skip-test.json`・`skip-test.md`（飛び級テスト）: 飛び級テストは第3章の練習のレッスンの型から問題を作るので、練習の指示文を答えを言わない形にしたのに合わせて、飛び級「損をしない」の **17問の指示文だけ** が変わった（局面・正解は同じ）。「駒とルール」「王手と詰み」の72問は1問も変わっていない。md は出どころのレッスン名（「練習: 持ち駒で詰ます」→「練習: 持ち駒も使って詰ます」）も変わった。飛び級テストは確認用の画面には取り込んでいない
 - `sonWoShinai.test.ts`（第3章のテスト）: seed をいくつも回すテストを 30 → 12 個にした（1つの seed が約30秒になったため）
 - generator.ts・soundness.ts・決まり文句・点検（audit.ts・strict.ts・textCheck.ts）は変えていない
 
