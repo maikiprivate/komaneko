@@ -16,6 +16,7 @@ import { KifuList } from './pages/kifu/KifuList'
 import { KifuView } from './pages/kifu/KifuView'
 import { LessonList } from './pages/lesson/LessonList'
 import { LessonOverview } from './pages/lesson/LessonOverview'
+import { LessonPlayer } from './pages/lesson/LessonPlayer'
 import { ProblemEdit } from './pages/lesson/ProblemEdit'
 import { TsumeshogiEdit } from './pages/tsumeshogi/TsumeshogiEdit'
 import { TsumeshogiList } from './pages/tsumeshogi/TsumeshogiList'
@@ -104,6 +105,10 @@ export const router = createBrowserRouter([
       {
         path: 'lessons/overview',
         element: <LessonOverview />,
+      },
+      {
+        path: 'lessons/play/:lessonId',
+        element: <LessonPlayer />,
       },
       {
         path: 'lessons/problems/:lessonId',

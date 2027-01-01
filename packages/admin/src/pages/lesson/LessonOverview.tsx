@@ -5,6 +5,7 @@
  * 1ページに出す。上の見出しはスクロールしても残り、左の目次は今見ている位置を強調する。
  * 文字の検索はブラウザの検索（⌘F / Ctrl+F）を使う。
  * データは管理用のコース一覧 API（GET /api/admin/lesson/courses）。中身まで入っている。
+ * 各レッスンの「解いて確かめる」・各ステップの「ここから解く」で、アプリと同じ画面で解ける（LessonPlayer）。
  */
 
 import type { LessonStepType } from '@komaneko/shared'
@@ -15,6 +16,7 @@ import { type ApiCourse, type CourseStatus, getCourses } from '../../api/lesson'
 import { StepPreview } from '../../components/lesson/overview/StepPreview'
 import { koma, roundedFont, stepAccents } from '../../components/lesson/overview/theme'
 import { summarizeLesson } from '../../lib/lesson/overview'
+import { lessonPlayPath } from '../../lib/lesson/player'
 
 /** 上の見出しの高さ（目次の sticky の位置と、飛び先の余白に使う） */
 const HEADER_HEIGHT = 72
@@ -432,13 +434,28 @@ export function LessonOverview() {
                             <HeartPill heartCost={summary.heartCost} />
                             <StatusPill status={course.status} />
                           </span>
-                          <Link
-                            to={`/lessons/problems/${lesson.id}`}
-                            className="ml-auto rounded-full border px-3 py-1 text-[12px] font-bold hover:brightness-95 bg-white print:hidden"
-                            style={{ borderColor: koma.line, color: koma.orangeInk }}
-                          >
-                            問題編集へ →
-                          </Link>
+                          <span className="ml-auto flex items-center gap-2 print:hidden">
+                            {lesson.problems.length > 0 && (
+                              <Link
+                                to={lessonPlayPath(lesson.id)}
+                                className="rounded-full px-3 py-1 text-[12px] font-extrabold text-white hover:brightness-105"
+                                style={{
+                                  background: koma.orange,
+                                  boxShadow: `0 2px 0 ${koma.orangeDeep}`,
+                                }}
+                                title="アプリと同じ画面で解いて確かめる（ハート・記録なし）"
+                              >
+                                ▶ 解いて確かめる
+                              </Link>
+                            )}
+                            <Link
+                              to={`/lessons/problems/${lesson.id}`}
+                              className="rounded-full border px-3 py-1 text-[12px] font-bold hover:brightness-95 bg-white"
+                              style={{ borderColor: koma.line, color: koma.orangeInk }}
+                            >
+                              問題編集へ →
+                            </Link>
+                          </span>
                         </div>
                         {lesson.problems.length === 0 ? (
                           <p className="text-sm" style={{ color: koma.inkMute }}>

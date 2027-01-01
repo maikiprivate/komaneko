@@ -1,0 +1,28 @@
+/*
+ * アプリの書体 Zen Maru Gothic（アプリの依存 @expo-google-fonts/zen-maru-gothic の中のファイルを使う）
+ * 「駒塾を解いて確かめる」のスマホの枠の中だけで使う（使うときに読み込まれる）。
+ */
+
+@font-face {
+  font-family: "Zen Maru Gothic App";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../../../app/node_modules/@expo-google-fonts/zen-maru-gothic/500Medium/ZenMaruGothic_500Medium.ttf")
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Zen Maru Gothic App";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../../../../app/node_modules/@expo-google-fonts/zen-maru-gothic/700Bold/ZenMaruGothic_700Bold.ttf")
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Zen Maru Gothic App";
+  font-weight: 800 900;
+  font-display: swap;
+  src: url("../../../../../app/node_modules/@expo-google-fonts/zen-maru-gothic/900Black/ZenMaruGothic_900Black.ttf")
+    format("truetype");
+}

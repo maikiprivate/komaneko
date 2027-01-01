@@ -18,7 +18,7 @@ import {
 } from '@komaneko/shared'
 
 import type { SequenceMove, SequenceProblem, SequenceStep } from '../../mocks/lessonData'
-import type { ProblemData } from '../api/lesson'
+import type { ProblemData } from '../api/lessonTypes'
 import { SFEN_TO_PIECE } from '../shogi/types'
 
 /** 開発中だけ警告を出す（テストでは __DEV__ がない） */

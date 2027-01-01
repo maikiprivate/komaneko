@@ -281,6 +281,8 @@ users ─────┬──── sessions（匿名対応）
 - **参考棋譜**（`feature/admin-kifu-collection`、段階1）: 管理画面「参考棋譜」で、Floodgate の 2025 年の棋譜（127,778 局）を戦型・囲い・手数・レーティング（両者とも。レーティングのない対局は指定すると出ない）・対局日・勝敗で絞り込み、盤で再生する。1局の貼り付け・ファイル取り込みも。**手元だけ**: 別の DB（`KIFU_DATABASE_URL`、スキーマは `packages/api/prisma/kifu/`）に置き、本番では API もメニューも出さない（本番の DB にテーブルも作らない）。棋譜を読むのは tsshogi。取り込みは `pnpm --filter @komaneko/api kifu:import-floodgate`。詳細 `docs/designs/kifu-collection.md`
   - **やねうら王で作る棋譜**（`feature/yaneuraou-opening-kifu`）: 戦法を1ファイルずつ決め（`packages/api/scripts/kifu/yaneuraou/strategies/`、14戦法）、やねうら王どうしで序盤を戦法の手にしぼって指させ、自動の判定（戦型・囲い・攻め方＝棒銀・斜め棒銀・早繰り銀・４五歩早仕掛け・腰掛け銀）で期待と違う局を捨てる。出典「やねうら王（自作）」で参考棋譜の DB に入れ、一覧で出典・戦法・攻め方で絞り、再生画面に戦法・作り方・エンジンを出す。エンジンと評価ファイル（水匠5）はリポジトリの外（`~/.komaneko/yaneuraou/`、`kifu:yaneuraou:setup`）。結果の表 `docs/research/yaneuraou-strategies.md`
 
+- **駒塾を解いて確かめる**（`feature/admin-lesson-player`）: 管理画面の「駒塾の中身」の「▶ 解いて確かめる」「▶ ここから解く」から、スマホの枠の中でアプリと同じように解く（`/lessons/play/:lessonId?step=N`）。動きはアプリの `useLessonGame` をそのまま使い（expo-router を外して `onShowResult`・`startIndex` を足した）、見た目は管理画面で描き直した（react-native-web は使わない）。前・次のステップ、解き直す、正解の手、アプリに出ないステップの印、前・次のレッスン。ハートも記録も使わない。詳細 `docs/designs/admin-lesson-player.md`
+
 - **管理画面の安全装置**（`feature/admin-safety`）: コースのアーカイブ（API に `archived`。アプリでは下書きと同じく出さない）、削除の確認に影響（`GET /api/admin/lesson/{courses|sections|lessons}/:id/impact`）、接続先の帯（本番なら赤。戻せない操作は「本番」と打って確認）、取り込みの差分（バックアップ・飛び級の取り込みに dry run）、取り込み直しで記録を戻す（コース・セクション・レッスンに変わらない `key`。消したレッスンは `lesson_tombstones` に ID を控え、同じ key で取り込むと同じ ID で作り直す）、アプリで消えたレッスンを案内（「このレッスンはなくなりました」→ 一覧へ）。詳細 `docs/designs/admin-safety.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ProblemData } from '../api/lesson'
+import type { ProblemData } from '../api/lessonTypes'
 import { lessonDataHeartCost } from './heartCost'
 
 const move = { type: 'move' } as ProblemData

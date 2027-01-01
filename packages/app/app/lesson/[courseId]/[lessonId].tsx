@@ -30,13 +30,17 @@ import { ShogiBoard } from '@/components/shogi/ShogiBoard'
 import { useTheme } from '@/components/useTheme'
 import Colors from '@/constants/Colors'
 import { useBoardLayout } from '@/hooks/useBoardLayout'
-import { type LessonCompletionData, useLessonGame } from '@/hooks/useLessonGame'
+import {
+  type LessonCompletionData,
+  type LessonResultParams,
+  useLessonGame,
+} from '@/hooks/useLessonGame'
 import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
 import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
-import { lessonDataHeartCost } from '@/lib/lesson/heartCost'
 import { convertApiProblemToSequenceProblem } from '@/lib/lesson/convertProblem'
+import { lessonDataHeartCost } from '@/lib/lesson/heartCost'
 import {
   LESSON_GONE_MESSAGE,
   LESSON_GONE_TITLE,
@@ -294,6 +298,14 @@ export default function LessonPlayScreen() {
     [lessonId, courseId, isReviewMode, updateFromConsumeResponse, showLessonGone],
   )
 
+  /** 結果画面へ（ストリーク画面を経由しない場合） */
+  const showResult = useCallback(
+    (params: LessonResultParams) => {
+      router.replace({ pathname: '/lesson/result', params: { ...params } })
+    },
+    [router],
+  )
+
   /**
    * ゲームロジックフック（条件分岐の前に呼び出す - Rules of Hooks）
    */
@@ -302,6 +314,7 @@ export default function LessonPlayScreen() {
     lessonId: lessonId ?? '',
     lesson,
     onComplete: handleComplete,
+    onShowResult: showResult,
   })
 
   // ローディング中
@@ -323,7 +336,9 @@ export default function LessonPlayScreen() {
           </TouchableOpacity>
         </View>
         <View style={styles.errorContainer} testID="lesson-gone">
-          <Text style={[styles.goneTitle, { color: colors.text.primary }]}>{LESSON_GONE_TITLE}</Text>
+          <Text style={[styles.goneTitle, { color: colors.text.primary }]}>
+            {LESSON_GONE_TITLE}
+          </Text>
           <Text style={[styles.goneMessage, { color: colors.text.secondary }]}>
             {LESSON_GONE_MESSAGE}
           </Text>

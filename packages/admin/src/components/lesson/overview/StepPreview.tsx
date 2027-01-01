@@ -30,6 +30,7 @@ import {
   formatMoveTree,
   formatSquares,
 } from '../../../lib/lesson/overview'
+import { lessonPlayPath } from '../../../lib/lesson/player'
 import { PreviewBoard } from './PreviewBoard'
 import { koma, stepAccents } from './theme'
 
@@ -497,13 +498,23 @@ export function StepPreview({ problem, index, lessonId }: StepPreviewProps) {
         <span className="text-[11.5px] font-bold" style={{ color: accent.ink }}>
           {accent.label}
         </span>
-        <Link
-          to={`/lessons/problems/${lessonId}?step=${index + 1}`}
-          className="ml-auto text-[11px] font-bold opacity-0 group-hover/step:opacity-100 focus:opacity-100 transition-opacity print:hidden"
-          style={{ color: koma.orangeInk }}
-        >
-          編集 →
-        </Link>
+        <span className="ml-auto flex items-center gap-3 opacity-0 group-hover/step:opacity-100 focus-within:opacity-100 transition-opacity print:hidden">
+          <Link
+            to={lessonPlayPath(lessonId, index + 1)}
+            className="text-[11px] font-bold"
+            style={{ color: koma.orangeInk }}
+            title="アプリと同じ画面で、このステップから解く"
+          >
+            ▶ ここから解く
+          </Link>
+          <Link
+            to={`/lessons/problems/${lessonId}?step=${index + 1}`}
+            className="text-[11px] font-bold"
+            style={{ color: koma.orangeInk }}
+          >
+            編集 →
+          </Link>
+        </span>
       </header>
       {type === 'slide' && <SlidePreview content={content as SlideStepContent} />}
       {type === 'quiz' && <QuizPreview content={content as QuizStepContent} />}

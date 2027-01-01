@@ -5,6 +5,7 @@
 import type { LessonKind, LessonStepType } from '@komaneko/shared'
 
 import { apiRequest } from './client'
+import type { LessonData } from './lessonTypes'
 
 // =============================================================================
 // 取得系の型定義
@@ -67,33 +68,8 @@ export interface CourseDetailData {
   skippedLessonIds?: string[]
 }
 
-/** 問題（レッスン詳細内のネスト） */
-export interface ProblemData {
-  id: string
-  sfen: string
-  playerTurn: 'black' | 'white'
-  moveTree: unknown // SfenMove[][]
-  instruction: string
-  explanation: string // 解説文（正解後に表示、空なら非表示）
-  /** ステップの種類（古いサーバーは返さない＝move） */
-  type?: LessonStepType
-  /** slide・quiz の中身（SlideStepContent / QuizStepContent）。move は null */
-  content?: unknown
-}
-
-/** レッスン詳細 */
-export interface LessonData {
-  id: string
-  title: string
-  /** レッスンの種類（古いサーバーは返さない＝normal） */
-  kind?: LessonKind | string
-  /** 完了で使うハートの数（古いサーバーは返さない＝usesHearts・ステップと種類から決める） */
-  heartCost?: number
-  /** ハートを使うか（古いサーバーは返さない＝ステップと種類から決める） */
-  usesHearts?: boolean
-  sectionId: string
-  problems: ProblemData[]
-}
+// 問題・レッスン詳細の型は lessonTypes.ts（通信のコードを読み込まずに使えるように）
+export type { LessonData, ProblemData } from './lessonTypes'
 
 // =============================================================================
 // 取得系API

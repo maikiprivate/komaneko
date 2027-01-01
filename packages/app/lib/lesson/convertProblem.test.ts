@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ProblemData } from '../api/lesson'
+import type { ProblemData } from '../api/lessonTypes'
 import { convertApiProblemToSequenceProblem, parseSfenMove } from './convertProblem'
 
 function problem(moveTree: unknown, instruction = '最初の指示'): ProblemData {
