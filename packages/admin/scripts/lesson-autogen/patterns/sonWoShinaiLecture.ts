@@ -33,7 +33,7 @@ const GAIN_LABELS = ['得をする', '損をする', '損得なし']
 const TRADE_LABELS = ['得をした', '損をした', '損得なし']
 
 /** 手（"5f5e" か "S*5d"）の図。動かす手は矢印、行き先を濃く光らせる */
-function moveDiagram(
+export function moveDiagram(
   pieces: DiagramPiece[],
   move: string,
   hand: CapturedPieces = {},
@@ -47,7 +47,7 @@ function moveDiagram(
 }
 
 /** 駒を置いただけの図 */
-const plain = (pieces: DiagramPiece[], hand: CapturedPieces = {}): BoardDiagram => ({
+export const plain = (pieces: DiagramPiece[], hand: CapturedPieces = {}): BoardDiagram => ({
   sfen: sfenOf(pieces, hand),
 })
 
@@ -104,7 +104,7 @@ function tradeQuiz(
 }
 
 /** 「この手で取ると、どうなる？」 */
-function resultQuiz(
+export function resultQuiz(
   question: string,
   pieces: DiagramPiece[],
   move: string,
@@ -118,7 +118,7 @@ function resultQuiz(
 }
 
 /** 選択肢が手のクイズ（fact は手の並びと同じ順） */
-function moveQuiz(
+export function moveQuiz(
   question: string,
   pieces: DiagramPiece[],
   choices: [string, string][],
@@ -138,7 +138,7 @@ function moveQuiz(
 }
 
 /** 選択肢が自分の駒のクイズ（ひも・浮き駒・ねらわれている駒） */
-function pieceQuiz(
+export function pieceQuiz(
   question: string,
   pieces: DiagramPiece[],
   squares: string[],
@@ -471,7 +471,7 @@ export const lookIntro: FactStep[] = [
   ),
   pieceQuiz(
     '相手の番だったら、取られて損をする駒はどれかにゃ？',
-    [me('gin', '4f'), me('kin', '4g'), me('kaku', '8f'), opp('hi', '4b'), opp('kei', '7d')],
+    [me('gin', '4f'), me('kin', '4g'), me('kaku', '8f'), opp('hi', '4a'), opp('kei', '7d')],
     ['4f', '8f', '4g'],
     1,
     '銀は飛車にねらわれているけど、金のひもが付いているにゃ。角は桂にねらわれていて、守りがないにゃ。',
@@ -482,16 +482,21 @@ export const lookIntro: FactStep[] = [
 // ---- 逃げる ----
 
 export const nigeIntro: FactStep[] = [
-  points('守り方は3つ', 'ねらわれた駒は、このどれかで守るにゃ。', 'ねらわれた駒は、すぐ守る', [
-    { icon: 'bolt', title: '逃げる', text: '取られない所へ動かす' },
-    { icon: 'shield', title: 'ひもを付ける', text: '味方の駒で守る' },
-    { icon: 'star', title: '取る', text: 'ねらってきた駒を取ってしまう' },
-  ]),
+  points(
+    '守り方',
+    'ねらわれた駒は、このどれかで守るにゃ。遠くの飛車・角・香には、間に駒を入れて利きを止める「合駒」もあるにゃ。',
+    'ねらわれた駒は、すぐ守る',
+    [
+      { icon: 'bolt', title: '逃げる', text: '取られない所へ動かす' },
+      { icon: 'shield', title: 'ひもを付ける', text: '味方の駒で守る' },
+      { icon: 'star', title: '取る', text: 'ねらってきた駒を取ってしまう' },
+    ],
+  ),
   quiz(
     '駒がねらわれたとき、守り方ではないのはどれかにゃ？',
     ['ほうっておく', '逃げる', 'ひもを付ける'],
     0,
-    'ほうっておくと、次に駒を取られてしまうにゃ。逃げるか、ひもを付けるか、ねらってきた駒を取るにゃ。',
+    'ほうっておくと、次に駒を取られてしまうにゃ。逃げるか、ひもを付けるか、ねらってきた駒を取るか、遠くからの利きなら間に駒を入れるにゃ。',
   ),
   quiz(
     '味方の駒で守ることを、何というかにゃ？',
@@ -564,7 +569,7 @@ export const himoGuard: FactStep[] = [
 
 export const himoWeak: FactStep[] = [
   slide(
-    '安い駒には逃げる',
+    '安い駒にねらわれたら逃げる',
     '歩が金をねらっているにゃ。ひもが付いていても、金と歩の交換は損にゃ。安い駒にねらわれたら、逃げるにゃ。',
     marksDiagram(sfenOf([me('kin', '5f'), me('gin', '5g'), opp('fu', '5e'), opp('gin', '5d')]), {
       strong: ['5f'],
@@ -653,8 +658,8 @@ export const mamoriReview: FactStep[] = [
     '指す前に、相手の番を考える',
     [
       { icon: 'check', title: 'ねらいを見る', text: '相手が次に取りたい駒はどれ？' },
-      { icon: 'bolt', title: '安い駒には逃げる', text: 'ひもを付けても、交換で損になる' },
-      { icon: 'shield', title: '高い駒にはひも', text: '取られても、取り返せば得になる' },
+      { icon: 'bolt', title: '安い駒にねらわれたら逃げる', text: 'ひもを付けても、交換で損になる' },
+      { icon: 'shield', title: '高い駒にねらわれたらひも', text: '取られても、取り返せば得になる' },
     ],
   ),
   pieceQuiz(
