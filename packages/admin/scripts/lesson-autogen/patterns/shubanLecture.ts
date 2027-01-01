@@ -729,7 +729,7 @@ export const nanteSuki: FactStep[] = [
 export const ikkenRyuIntro: FactStep[] = [
   show(
     '一間竜',
-    '龍を、玉と同じ段か筋の、1マスあけた所に置く形を「一間竜」というにゃ。玉は間のマスにも、龍のななめにも逃げられないにゃ。',
+    '龍を、玉と同じ段か筋の、1マスあけた所に置く形を「一間竜」というにゃ。玉は間のマスにも、龍のななめにも逃げられず、矢印の手で「詰み」にゃ。',
     IKKEN,
     '6c6a',
     { kind: 'yose-kind', move: '6c6a' },
