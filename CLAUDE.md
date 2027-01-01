@@ -283,6 +283,8 @@ users ─────┬──── sessions（匿名対応）
 
 - **駒塾を解いて確かめる**（`feature/admin-lesson-player`）: 管理画面の「駒塾の中身」の「▶ 解いて確かめる」「▶ ここから解く」と問題編集の「▶ プレビュー」から、スマホの枠の中でアプリと同じように解く（`/lessons/play/:lessonId?step=N`）。動きはアプリの `useLessonGame` をそのまま使い（expo-router を外して `onShowResult`・`startIndex` を足した）、見た目は管理画面で描き直した（react-native-web は使わない）。前・次のステップ、解き直す、正解の手、アプリに出ないステップの印、前・次のレッスン。ハートも記録も使わない。詳細 `docs/designs/admin-lesson-player.md`
 
+- **正解ごとの解説**（`feature/per-answer-explanation`、最後の手段）: 盤の問題の moveTree の自分の手に `explanation` を書くと、その正解を指した人にだけ共通の解説のかわりに出る（手順のいちばん後ろの解説が勝つ）。ふだんは問題の共通の解説だけを書く。moveTree の JSON の中なので migration なし。管理画面は手順ツリーの「この正解だけの解説（最後の手段）」（ふだんは閉じる）。audit:text は解説ごとに、その解説が出る手順だけを見る。詳細 `docs/designs/lesson-per-answer-explanation.md`
+
 - **管理画面の安全装置**（`feature/admin-safety`）: コースのアーカイブ（API に `archived`。アプリでは下書きと同じく出さない）、削除の確認に影響（`GET /api/admin/lesson/{courses|sections|lessons}/:id/impact`）、接続先の帯（本番なら赤。戻せない操作は「本番」と打って確認）、取り込みの差分（バックアップ・飛び級の取り込みに dry run）、取り込み直しで記録を戻す（コース・セクション・レッスンに変わらない `key`。消したレッスンは `lesson_tombstones` に ID を控え、同じ key で取り込むと同じ ID で作り直す）、アプリで消えたレッスンを案内（「このレッスンはなくなりました」→ 一覧へ）。詳細 `docs/designs/admin-safety.md`
 
 ### Phase 17（完了）- 管理画面バックアップ機能
