@@ -144,6 +144,22 @@ export function lessonPlayPath(lessonId: string, stepNumber?: number): string {
   return `/lessons/play/${lessonId}${stepNumber ? `?step=${stepNumber}` : ''}`
 }
 
+/**
+ * 問題編集で選んでいるステップを、解く画面の ?step= の番号にする（1 始まり）。
+ * 解く画面は保存した中身を読むので、まだ保存していない新しいステップは数えない。
+ * 選んでいるのが新しいステップなら、そのあとの保存したステップ（なければ最後のもの）から解く。
+ * 保存したステップが1つもなければ null。
+ */
+export function previewStepNumber(
+  problems: readonly { isNew?: boolean }[],
+  selectedIndex: number,
+): number | null {
+  const savedCount = problems.filter((p) => !p.isNew).length
+  if (savedCount === 0) return null
+  const before = problems.slice(0, Math.max(0, selectedIndex)).filter((p) => !p.isNew).length
+  return Math.min(before + 1, savedCount)
+}
+
 /** 問題の並びの中の、ステップの種類 */
 export function stepTypeOf(problem: ApiProblem): LessonStepType {
   return normalizeLessonStepType(problem.type)
