@@ -7,7 +7,7 @@
  * - オブジェクト: { move, instruction?, explanation? }。instruction・explanation は自分の手番だけに書ける
  *
  * explanation は「この手を指して正解したときの解説」。正解が2つ以上あって、どの正解にも合う
- * 共通の解説（問題の explanation）が書けないときの最後の手段。なければ共通の解説を出す。
+ * 共通の解説（問題の explanation）が書けないときだけ使う。なければ共通の解説を出す。
  *
  * 詳細: docs/designs/lesson-multimove.md、docs/designs/lesson-per-answer-explanation.md
  */
@@ -244,7 +244,7 @@ export function findStepInstruction(
 /**
  * 正解した手順で出す解説を求める
  *
- * 正解ごとの解説は「最後の手段」の上書き。手順の自分の手のうち、いちばん後ろ（最後に分かれたところ）に
+ * 正解ごとの解説は、共通の解説の上書き。手順の自分の手のうち、いちばん後ろ（最後に分かれたところ）に
  * 書かれた解説を使う。どこにもなければ fallback（問題の共通の解説）。
  *
  * - 1手目で分かれる問題: 1手目に書けば、その先の手順すべてに効く

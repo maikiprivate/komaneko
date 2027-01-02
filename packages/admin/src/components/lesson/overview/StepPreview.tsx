@@ -486,7 +486,7 @@ function MovePreview({ problem }: { problem: ApiProblem }) {
       {answerExplanations.length > 0 && (
         <div className="space-y-1" data-testid="answer-explanations">
           <div className="text-[11px] font-bold" style={{ color: koma.inkMute }}>
-            正解ごとの解説（この手で正解したときは、上の解説のかわりに出る）
+            この正解だけの解説（この手で正解したときは、上の解説のかわりに出る）
           </div>
           {answerExplanations.map((a) => (
             <p

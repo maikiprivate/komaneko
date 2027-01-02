@@ -773,7 +773,7 @@ export function setInstructionAtPath(
 }
 
 /**
- * パス上のノードの「正解ごとの解説」を書きかえる（最後の手段）
+ * パス上のノードの「正解ごとの解説」を書きかえる
  *
  * 空文字（空白のみ）なら消す（問題の共通の解説を出す）。自分の手以外は何もしない。
  * 詳細: docs/designs/lesson-per-answer-explanation.md

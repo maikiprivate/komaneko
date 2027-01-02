@@ -107,3 +107,11 @@
 ## 残り
 
 - origin/main にはまだ kojuku-fixes が入っていない。入ったら origin/main を merge する（rebase しない）。
+
+## 追記（2027-01-02）: 「最後の手段」の文言を外した
+
+- オーナーの声を受けて、管理画面の欄の名前を「この正解だけの解説」にし、説明を「空のときは、問題の解説が出ます。」だけにした（ふだんは閉じておくのはそのまま）。
+- 駒塾の中身の見出しも「この正解だけの解説（この手で正解したときは、上の解説のかわりに出る）」にそろえた。/lessons/play には欄の名前が出ないので変更なし。設計書・CLAUDE.md・コードのコメントからも外した（この報告の上の部分は、その時点の記録として残す）。
+- origin/main（b45fe0d 以降）を merge した（衝突は LessonOverview.tsx の先頭のコメントだけ。main 側に合わせた）。
+- テスト（shared 97・app 390・admin src と content-audit 261・api 599）・型チェック・biome（新しいエラーなし）を通した。
+- 撮り直した欄のスクリーンショット: `/Users/maikishinbo/orca/workspaces/komaneko/catshark/docs/designs/images/per-answer-explanation/admin-edit-field.png`（DB のコピーと 3041・5241 で撮り、止めて消した）

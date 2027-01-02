@@ -909,7 +909,7 @@ export function ProblemEdit() {
     [fullMoveTree, currentPath],
   )
 
-  // 正解ごとの解説（最後の手段。自分の手を選んでいるとき）
+  // この正解だけの解説（自分の手を選んでいるとき）
   const handleStepExplanationChange = useCallback(
     (nodeIndex: number, value: string) => {
       if (!fullMoveTree) return

@@ -29,7 +29,7 @@ interface MoveTreePanelProps {
   onOpponentPass?: () => void
   /** 手ごとの指示文の変更（自分の手を選んでいるとき） */
   onStepInstructionChange?: (nodeIndex: number, value: string) => void
-  /** 正解ごとの解説の変更（最後の手段。自分の手を選んでいるとき） */
+  /** 正解ごとの解説の変更（自分の手を選んでいるとき） */
   onStepExplanationChange?: (nodeIndex: number, value: string) => void
 }
 
@@ -267,7 +267,7 @@ export function MoveTreePanel({
 }
 
 /**
- * 正解ごとの解説（最後の手段）
+ * この正解だけの解説
  *
  * ふだんは閉じておく。書いてあるときだけ開いた状態で出す。
  * 詳細: docs/designs/lesson-per-answer-explanation.md
@@ -287,12 +287,10 @@ function StepExplanationField({
       open={value.trim() !== '' || undefined}
     >
       <summary className="cursor-pointer text-xs font-medium text-amber-800">
-        この正解だけの解説（最後の手段）
+        この正解だけの解説
       </summary>
       <p className="mt-1.5 text-[11px] leading-relaxed text-amber-900/80">
-        ふだんは問題の「解説」欄に、どの正解にも合う文を書いてください。どうしても正解ごとに分けたいときだけ使います。
-        書くと、{stepNumber}
-        手目にこの手を指して正解した人に、共通の解説のかわりに出ます（空なら共通の解説）。
+        空のときは、問題の解説が出ます。
       </p>
       <textarea
         id="step-explanation"

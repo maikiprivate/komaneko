@@ -1,5 +1,5 @@
 /**
- * 正解ごとの解説（最後の手段。docs/designs/lesson-per-answer-explanation.md）
+ * 正解ごとの解説（docs/designs/lesson-per-answer-explanation.md）
  */
 
 import { describe, expect, it } from 'vitest'

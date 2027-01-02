@@ -13,7 +13,7 @@
  *  5. 解説が「逃げ道がない」「逃げられない」と言う問題は、ねらわれた駒に安全な逃げ先がない（escapeText と同じ見方）
  *  6. 解説の「成らずのままだと、玉に届かなくて王手にもならない」は、成らない手が本当に王手でない
  *  7. 正解が2つ以上ある問題: どの正解も指示文に合い、解説が一部の正解だけを言わない。
- *     正解ごとの解説（最後の手段。docs/designs/lesson-per-answer-explanation.md）を書いた問題は、
+ *     正解ごとの解説（docs/designs/lesson-per-answer-explanation.md）を書いた問題は、
  *     解説ごとに、その解説が出る手順だけに合っていればよい（ほかの正解の手を言うと指摘する）
  *
  * 指摘があれば終了コード 1。
@@ -232,7 +232,7 @@ export function multiAnswerFindings(item: AuditItem): TextFinding[] {
       )
     }
   }
-  // b・b2 は、その解説が出る手順ごとに見る。正解ごとの解説（最後の手段）を書いた問題は、
+  // b・b2 は、その解説が出る手順ごとに見る。正解ごとの解説を書いた問題は、
   // 解説ごとに、その解説が出る手順だけに合っていればよい（書いていなければ、全部の手順と共通の解説）
   for (const g of explanationGroups(p)) {
     out.push(...explanationFindings(p.sfen, g.seqs, g.text, g.perAnswer, g.others))
