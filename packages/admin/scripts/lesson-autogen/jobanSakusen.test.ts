@@ -26,15 +26,19 @@ import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/ba
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
 import type { BoardState, Position } from '../../src/lib/shogi/types'
 import {
+  allUiMoves,
   appApply,
   appAttackers,
   appLegal,
   appMoveGain,
+  asTurn,
   checkProblem,
   pieceOf,
   toAppProblem,
+  usiOf,
 } from './appCheck'
 import { appGetPossibleMoves, appIsCheck, appParseSfen, movesMatch } from './appLogic'
+import { appGetStepInstruction, appMatchPlayerMove, appPickOpponentStep } from './appSequence'
 import { checkBuild, isBuild, senteKing } from './castleCheck'
 import {
   type GeneratedLesson,
@@ -42,6 +46,7 @@ import {
   type LessonFullExport,
   generateCourse,
   isLectureStep,
+  isLeveled,
   lessonSteps,
   stepMove,
 } from './generator'
@@ -58,6 +63,7 @@ import {
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
 import type { BuildMeta } from './patterns/castleBuild'
 import type { OpeningMeta } from './patterns/joban'
+import { bankEntries } from './patterns/jobanBank'
 import { jobanSakusenBaseCourse, jobanSakusenCourse } from './patterns/jobanSakusen'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { createRng } from './rng'
@@ -87,7 +93,9 @@ const UNITS: [string, 'L' | 'P'][] = [
   ['美濃囲いと舟囲い', 'L'],
   ['攻めと守りの考え方', 'L'],
   ['棒銀', 'L'],
+  ['相手の手に応じる', 'L'],
   ['練習: 序盤の次の一手', 'P'],
+  ['応用練習とまとめテスト', 'P'],
 ]
 const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.sectionTitle)
 
@@ -95,10 +103,62 @@ const metaOf = (p: GeneratedProblem) => p.meta as { kind?: string } | undefined
 const isOpening = (p: GeneratedProblem) => metaOf(p)?.kind === 'opening'
 const isBogin = (p: GeneratedProblem) => p.patternId.startsWith('joban-bogin-')
 const isKangae = (p: GeneratedProblem) => p.patternId.startsWith('kangae-')
+/** 応用・実戦（やねうら王で選んだ局面。patterns/jobanApplied.ts） */
+const isBank = (p: GeneratedProblem) => p.patternId.startsWith('joban4-bank-')
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
 
 const checkOne = (label: string, p: GeneratedProblem, i: number) =>
-  isBuild(p) ? checkBuild(label, p) : checkProblem(label, p, i)
+  isLeveled(p)
+    ? checkBankProblem(label, p)
+    : isBuild(p)
+      ? checkBuild(label, p)
+      : checkProblem(label, p, i)
+
+/** 応用・実戦の問題の考え方（patternId の joban4-bank-<考え方>-<段> から） */
+const conceptOf = (p: GeneratedProblem) =>
+  p.patternId.split('-')[2] as Parameters<typeof bankEntries>[0]
+
+/**
+ * 応用・実戦（やねうら王で選んだ局面）を、レッスン画面と同じ進め方で確かめる（第5章の chuban.test.ts と同じ）。
+ * 正解の手はやねうら王の手順（jobanBank.json）の手だけ。相手の応手はアプリで指せる手。3手で終わり、3手目の前に相手の手を見せる
+ */
+function checkBankProblem(label: string, p: GeneratedProblem): string[] {
+  const errors: string[] = []
+  const entry = bankEntries(conceptOf(p)).find((e) => e.sfen === p.sfen)
+  if (!entry) return [`${label}: jobanBank.json にない局面`]
+  if (p.moveTree.length !== 1 || p.moveTree[0].length !== 3)
+    return [`${label}: 手順が1本・3手でない`]
+  const problem = toAppProblem(p)
+  const state = appParseSfen(p.sfen)
+  const first = allUiMoves(state).filter((m) => appMatchPlayerMove(problem, [0], 0, m).length > 0)
+  if (first.length !== 1 || usiOf(first[0]) !== entry.line[0])
+    errors.push(`${label}: 1手目の正解が ${entry.line[0]} だけでない（${first.map(usiOf)}）`)
+  if (!appLegal(state, 'sente').some((m) => usiOf(m) === entry.line[0]))
+    errors.push(`${label}: 正解の手 ${entry.line[0]} が合法手でない`)
+  if (first.length !== 1) return errors
+  const s1 = appApply(state, first[0])
+  const picked = appPickOpponentStep(problem, [0], 1)
+  if (!picked || picked.step.type === 'pass') return [...errors, `${label}: 相手の手がない`]
+  const replies = appLegal(asTurn(s1, 'gote'), 'gote')
+  const reply = replies.find((r) => usiOf(r) === entry.line[1])
+  if (!reply || usiOf(picked.step) !== entry.line[1])
+    return [...errors, `${label}: 相手の手 ${entry.line[1]} が合法手でない`]
+  const s2 = appApply(asTurn(s1, 'gote'), reply, 'gote')
+  const third = allUiMoves(s2).filter(
+    (m) => appMatchPlayerMove(problem, picked.activePathIndices, 2, m).length > 0,
+  )
+  if (third.length !== 1 || usiOf(third[0]) !== entry.line[2])
+    errors.push(`${label}: 3手目の正解が ${entry.line[2]} だけでない`)
+  const text = appGetStepInstruction(problem, picked.activePathIndices, 2)
+  if (!/^相手は△.+と指したにゃ。/.test(text))
+    errors.push(`${label}: 3手目の前に相手の手が出ない（${text}）`)
+  // 両方の玉がある（オーナーの決まり2）
+  const kings = state.board.flat().filter((x) => x?.type === 'ou')
+  if (kings.length !== 2) errors.push(`${label}: 玉が2つない`)
+  // 解説は手順を棋譜で書く（オーナーの決まり5）
+  if (!/[▲△]/.test(p.explanation)) errors.push(`${label}: 解説に棋譜がない`)
+  return errors
+}
 const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
   lessons.flatMap((l) =>
     l.problems.flatMap((p, i) => checkOne(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i)),
@@ -143,7 +203,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
   })
 
-  it('コースの形: order 4・draft、5ユニット（練習は新24）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {
+  it('コースの形: order 4・draft、7ユニット（練習は新24と応用練習）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -152,7 +212,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     expect(course.status).toBe('draft')
     expect(course.sections.map((s) => s.title)).toEqual(UNITS.map(([t]) => t))
     for (const section of course.sections) {
-      expect(section.lessons.length, section.title).toBeGreaterThanOrEqual(5)
+      expect(section.lessons.length, section.title).toBeGreaterThanOrEqual(4)
       expect(section.lessons.length, section.title).toBeLessThanOrEqual(6)
       for (const lesson of section.lessons) {
         const label = `${section.title}/${lesson.title}`
@@ -164,13 +224,16 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    // 26レッスン ＋ おさらい4つ（解説ユニット4つに1つずつ）
-    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(26)
-    expect(lessons).toHaveLength(30)
+    // 35レッスン ＋ おさらい5つ（解説ユニット5つに1つずつ）
+    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(35)
+    expect(lessons).toHaveLength(40)
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
       if (kind === 'P') {
-        expect(l.lecture, l.lessonTitle).toHaveLength(0)
+        // 応用練習は、最初に要点スライドを1枚だけ置く（新しいことは教えない）
+        expect(l.lecture.length, l.lessonTitle).toBe(
+          l.lessonTitle.startsWith('練習（応用）') ? 1 : 0,
+        )
         expect(l.problems.length, l.lessonTitle).toBeGreaterThanOrEqual(5)
       } else expect(l.lecture.length, l.lessonTitle).toBeGreaterThan(0)
     }
@@ -206,6 +269,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       '矢倉と穴熊（紹介）',
       'おさらい: 囲いと考え方',
       'おさらい: 考え方と棒銀',
+      'おさらい: 棒銀と相手の手',
     ])
   })
 
@@ -225,7 +289,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
   })
 
   it('座学を中心にする: 解説ユニットでは、説明とクイズが指す問題より多い', () => {
-    for (const u of [0, 1, 2, 3]) {
+    for (const u of [0, 1, 2, 3, 4]) {
       const ls = generated(42).lessons.filter((l) => unitIndex(l) === u && l.kind !== 'review')
       const lecture = ls.reduce((n, l) => n + l.lecture.length, 0)
       const moves = ls.reduce((n, l) => n + l.problems.length, 0)
@@ -260,10 +324,17 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     expect(first(isOpening)).toBeLessThan(first(isBuild))
     expect(first(isBuild)).toBeLessThan(first(isKangae))
     expect(first(isKangae)).toBeLessThan(first(isBogin))
-    // 考え方のユニットの指す問題は、考え方の型だけ（棒銀などの形を使わない）
+    // 考え方のユニットの指す問題は、考え方の型と応用・実戦だけ（棒銀などの形を使わない）
     for (const l of lessons.filter((x) => unitIndex(x) === 2)) {
-      expect(l.problems.every(isKangae), l.lessonTitle).toBe(true)
+      expect(
+        l.problems.every((p) => isKangae(p) || isBank(p)),
+        l.lessonTitle,
+      ).toBe(true)
     }
+    // 応用・実戦は、考え方のレッスンの多くにある（歩で突破口・守りは、やねうら王で正解が1つに決まる局面が
+    // 見つからなかった・足りなかったので基本だけのことがある）
+    const withBank = lessons.filter((x) => unitIndex(x) === 2 && x.problems.some(isBank))
+    expect(withBank.length).toBeGreaterThanOrEqual(3)
     for (const l of lessons.filter((x) => unitIndex(x) < 3)) {
       expect(l.problems.some(isBogin), l.lessonTitle).toBe(false)
     }
@@ -428,7 +499,8 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       'pawn-break',
       'safe-promote',
     ])
-    expect(n).toBeGreaterThanOrEqual(6 * 21)
+    // 基本の問題（玉のない考え方の型）は、1つのシードで12問以上（ほかの枠は応用・実戦の局面）
+    expect(n).toBeGreaterThanOrEqual(6 * 12)
   })
 
   it('棒銀: 手順と正解の手が、別に書いた棒銀の棋譜（▲２六歩 … ▲同飛成）と同じ', () => {
@@ -453,9 +525,9 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
           if (!played) throw new Error(label)
           const m = parseMove(answer)
           seen.add(String(meta.step))
-          // 指示文に、動かす駒の名前がある
+          // 指示文は答えを言わない: 動かす駒の名前を書かない（オーナーの決まり1）
           const piece = pieceOf(played.state, m)
-          expect(p.instruction, label).toContain(LABEL[piece ?? 'fu'])
+          expect(p.instruction.replaceAll('棒銀', ''), label).not.toContain(LABEL[piece ?? 'fu'])
         }
       }
     }
@@ -592,6 +664,7 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       'capture-result',
       'castle',
       'check',
+      'fork-choice',
       'kifu',
       'king-side',
       'opening-choice',
@@ -741,6 +814,7 @@ describe('コース「序盤と作戦」のおさらい（復習）レッスン'
       'おさらい: 序盤と囲い',
       'おさらい: 囲いと考え方',
       'おさらい: 考え方と棒銀',
+      'おさらい: 棒銀と相手の手',
     ])
   })
 
@@ -796,6 +870,7 @@ describe('コース「序盤と作戦」のおさらい（復習）レッスン'
       [5, 0, 0, 3], // 新21: 前は1つだけ。足りない分はいまのユニットのそれまでから
       [5, 2, 0, 1], // 新22（考え方）: 1つ前（囲い）から5、2つ前（序盤の基本）から2、いまのユニットのそれまでから1
       [5, 2, 0, 1], // 新23（棒銀）: 1つ前（考え方）から5、2〜3つ前（囲い・序盤の基本）から2、いまのユニットのそれまでから1
+      [5, 2, 1, 0], // 相手の手に応じる: 1つ前（棒銀）から5、2〜3つ前から2、それより前（序盤の基本）から1
     ])
   })
 
@@ -845,11 +920,11 @@ describe('コース「序盤と作戦」のおさらい（復習）レッスン'
 
   it('取り込みの形式に kind: review が入り、ほかのレッスンには kind を書かない', () => {
     const lessons = generated(42).data.items[0].sections.flatMap((s) => s.lessons)
-    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(4)
+    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(5)
     expect(lessons.filter((l) => 'kind' in l && l.kind !== 'review')).toHaveLength(0)
     const parsed = lessonFullExportSchema.parse(generated(42).data)
     expect(
       parsed.items[0].sections.flatMap((s) => s.lessons).filter((l) => l.kind === 'review'),
-    ).toHaveLength(4)
+    ).toHaveLength(5)
   })
 })
