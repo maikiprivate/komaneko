@@ -3169,7 +3169,7 @@
                       "type": "capture",
                       "material": 3
                     },
-                    "maxMoves": 10,
+                    "maxMoves": 14,
                     "cpuLevel": "hajimete",
                     "hint": {
                       "text": "銀はななめ後ろにも動けるにゃ。８二の飛車と６二の金を、両方ねらえるマスはどこかにゃ？",

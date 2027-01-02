@@ -140,7 +140,8 @@ export const LESSON_MATCHES: readonly LessonMatchSpec[] = [
         '持ち駒の銀を使って、駒猫の駒をいっぺんにねらうにゃ！取ったあとに取り返されないかも見るにゃ。',
       playerSide: 'sente',
       goal: { type: 'capture', material: 3 },
-      maxMoves: 10,
+      // 10手では、はじめて役の達成が7割に届かなかった（67%）。14手で7割台（77%前後）
+      maxMoves: 14,
       cpuLevel: 'hajimete',
       hint: {
         text: '銀はななめ後ろにも動けるにゃ。８二の飛車と６二の金を、両方ねらえるマスはどこかにゃ？',
