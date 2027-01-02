@@ -3,14 +3,20 @@
  *
  * 使い方（packages/admin で）:
  *   npx tsx scripts/lesson-autogen/jobanMine.ts --concept kazu --count 10 --jobs 2
- *   npx tsx scripts/lesson-autogen/jobanMine.ts --kind bogin --count 20 --jobs 2   # 序盤の局面（下の OPENINGS）
+ *   npx tsx scripts/lesson-autogen/jobanMine.ts --concept bogin --count 20 --jobs 2   # 序盤の局面（下の OPENINGS）
+ * 掘ったあとは、厳しい点検（audit:strict）を通し、落ちた局面を jobanBank.json から外すこと
+ * （掘るときの読みと点検の読みが少しずれて、3手目の差が150点を切ることがある）
  *
  * 2つの作り方:
- *   - 駒を置いた局面（kazu・tasu・tsuki・mamoru・nari。攻めと守りの考え方）:
+ *   - 駒を置いた局面（kazu・tasu・tsuki・mamoru・nari・uchikomi・outehisha）:
  *     両方の玉を遠い隅に金・銀・歩で守って置き、考え方の形とまぎれの駒を盤のまん中に置く
+ *     （王手飛車は、相手を居玉にして角の筋を玉まで通す。打ち込みは、守りのない飛車と金・銀を角の筋に置く）
  *   - 初形から指した序盤の局面（uchikomi・outehisha・togame・uke・hachi・bogin・kakoi）:
- *     先手は決まった作戦（棒銀と舟囲い・四間飛車と美濃囲い など）の手を指し、相手はやねうら王の自然な手
- *     （ときどき、すきのある手）を指す。先手の番ごとに、次の一手の問題になるかを読む
+ *     先手は決まった作戦（棒銀と舟囲い・四間飛車と美濃囲い・相掛かり・角換わり・中飛車 など）の手を指し、
+ *     相手はやねうら王の自然な手（ときどき、すきのある手。後手の振り飛車の出だしも）を指す。
+ *     受けの問題（uke）は、先手もときどき少し悪い手を指して、相手にねらいができる局面を作る。
+ *     先手の番ごとに、次の一手の問題になるかを読む
+ *   uchikomi・outehisha は両方の作り方がある（--mode placed が既定、--mode opening で序盤から）
  * 読み方（第5章の chubanMine.ts と同じ基準）:
  *   1. 300,000局面の MultiPV 2 で、いちばんよい手が2番目より250点以上よい
  *   2. 手順は ▲正解 △相手の最善 ▲次の正解 の3手。3手目も、ほかのどの手より250点以上よい
@@ -49,7 +55,7 @@ const NODES = 3_000_000
 const SCREEN_NODES = 100_000
 /** 掘るときの差（点検の 150点に余裕をもたせる） */
 const MARGIN = 170
-const SCREEN_MARGIN = 200
+const SCREEN_MARGIN = 180
 const LOST = -1500
 const START = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1'
 
@@ -309,6 +315,71 @@ const SHAPES: Partial<Record<Concept, Shape>> = {
     b.noise([1, 3], G)
     b.noise([1, 2], S)
     return true
+  },
+  // 角の打ち込み: 持ち駒の角を打つと、相手の駒2枚（金・銀・飛車）を同時にねらえるマスがある
+  uchikomi(b) {
+    const d = b.center([2, 6], [0, 8])
+    if (!d) return false
+    b.hand.kaku = 1
+    const rays = sourcesOf('kaku', S, d, b.state()).filter(
+      (p) => Math.abs(p.row - d.row) >= 1 && p.row <= 5,
+    )
+    const dirs = new Map<string, Position[]>()
+    for (const p of rays) {
+      const k = `${Math.sign(p.row - d.row)},${Math.sign(p.col - d.col)}`
+      dirs.set(k, [...(dirs.get(k) ?? []), p])
+    }
+    const keys = [...dirs.keys()]
+    if (keys.length < 2) return false
+    const k1 = b.rng.pick(keys)
+    const k2 = b.rng.pick(keys.filter((k) => k !== k1))
+    const targets: Position[] = []
+    for (const [i, k] of [k1, k2].entries()) {
+      const p = b.rng.pick(dirs.get(k) as Position[])
+      if (b.nearKing(p)) return false
+      // 片方は飛車（飛車と金・銀の両取り）
+      b.put(i === 0 ? 'hi' : b.rng.pick<PieceType>(['kin', 'gin', 'kin']), G, p)
+      targets.push(p)
+    }
+    b.noise([1, 3], G)
+    b.noise([1, 3], S)
+    if (b.rng.next() < 0.5) b.hand.fu = 1
+    const st = b.state()
+    // 打つマスに相手の駒が利かず、ねらう2枚にも守りがない
+    return guards(st, d, G).length === 0 && targets.every((p) => guards(st, p, G).length === 0)
+  },
+  // 王手飛車: 持ち駒の角を打つと、相手の玉に王手をしながら、飛車もねらえるマスがある
+  outehisha(b) {
+    // 相手は居玉（角の筋が玉まで通っている）。囲いの駒は置き直す
+    b.placements = b.placements.filter((x) => x.owner !== G)
+    const open = b.rng.pick([2, 6])
+    b.put('ou', G, { row: 0, col: 4 })
+    b.put('kin', G, { row: 0, col: 3 })
+    b.put('kin', G, { row: b.rng.pick([0, 1]), col: 5 })
+    if (b.rng.next() < 0.7) b.put('gin', G, { row: 0, col: 2 })
+    if (b.rng.next() < 0.5) b.put('gin', G, { row: 0, col: 6 })
+    for (let c = 0; c < 9; c++) {
+      if (c === open) b.put('fu', G, { row: 3, col: c })
+      else if (b.rng.next() < 0.8) b.put('fu', G, { row: 2, col: c })
+    }
+    const king = b.placements.find((x) => x.type === 'ou' && x.owner === G)
+    if (!king) return false
+    b.hand.kaku = 1
+    const ds = sourcesOf('kaku', S, king.pos, b.state()).filter(
+      (p) => Math.abs(p.row - king.pos.row) >= 2 && p.row <= 6,
+    )
+    if (ds.length === 0) return false
+    const d = b.rng.pick(ds)
+    const rays = sourcesOf('kaku', S, d, b.state()).filter(
+      (p) =>
+        Math.sign(p.row - d.row) !== Math.sign(king.pos.row - d.row) ||
+        Math.sign(p.col - d.col) !== Math.sign(king.pos.col - d.col),
+    )
+    if (rays.length === 0) return false
+    if (!b.put('hi', G, b.rng.pick(rays))) return false
+    b.noise([1, 3], G)
+    b.noise([1, 3], S)
+    return guards(b.state(), d, G).length === 0
   },
   // 大駒を成りこむ: 飛車・角が相手の陣地に入れる（取られるマスと、取られないマス）
   nari(b) {
@@ -790,6 +861,32 @@ const PLANS: Record<string, string[][]> = {
   ],
   // 角交換（▲７六歩 △３四歩 ▲２二角成）のあと、居飛車で舟囲い。角の打ち込み・王手飛車が出やすい
   kakukoukan: [['7g7f'], ['8h2b+'], ['2g2f'], ['2f2e'], ['6i7h'], ['5i6h'], ['6h7h'], ['3i4h']],
+  // 相掛かり（飛車先の歩を伸ばし合う）と中住まい寄り
+  aigakari: [
+    ['2g2f'],
+    ['2f2e'],
+    ['6i7h'],
+    ['3i3h'],
+    ['9g9f'],
+    ['5i5h'],
+    ['3g3f'],
+    ['3h3g'],
+    ['4i4h'],
+  ],
+  // 角換わり（角道を止めずに組み、相手が角を換えてきたら取り返す）と腰掛け銀寄り
+  kakugawari: [
+    ['7g7f'],
+    ['2g2f'],
+    ['6i7h'],
+    ['2f2e'],
+    ['3i3h'],
+    ['7i6h'],
+    ['4g4f'],
+    ['5i6h'],
+    ['6h7i'],
+  ],
+  // 中飛車と美濃囲い
+  nakabisha: [['7g7f'], ['5g5f'], ['2h5h'], ['5i4h'], ['4h3h'], ['3h2h'], ['3i3h'], ['6i5i']],
   // 三間飛車と美濃囲い
   sanken: [['7g7f'], ['6g6f'], ['2h7h'], ['5i4h'], ['4h3h'], ['3h2h'], ['3i3h'], ['4i5h']],
 }
@@ -806,11 +903,13 @@ interface OpeningKind {
   to: number
   /** 先手が作戦の手でなく、やねうら王の自然な手を指す割合 */
   natural: number
+  /** 先手が、少し悪い手（最善より250点まで悪い手）を指す割合。相手にねらいができやすい */
+  sloppy?: number
 }
 
 const OPENINGS: Partial<Record<Concept, OpeningKind>> = {
   uchikomi: {
-    plans: ['kakukoukan', 'kakukoukan', 'ibisha'],
+    plans: ['kakukoukan', 'kakukoukan', 'ibisha', 'kakugawari'],
     goteStart: [['3c3d'], ['8c8d']],
     mistake: 0.5,
     from: 2,
@@ -818,7 +917,7 @@ const OPENINGS: Partial<Record<Concept, OpeningKind>> = {
     natural: 0.4,
   },
   outehisha: {
-    plans: ['kakukoukan', 'ibisha', 'shiken', 'sanken'],
+    plans: ['kakukoukan', 'ibisha', 'shiken', 'sanken', 'kakugawari', 'aigakari', 'nakabisha'],
     goteStart: [['3c3d'], ['8c8d'], ['8d8e']],
     mistake: 0.6,
     from: 2,
@@ -826,23 +925,30 @@ const OPENINGS: Partial<Record<Concept, OpeningKind>> = {
     natural: 0.4,
   },
   togame: {
-    plans: ['ibisha', 'shiken', 'sanken', 'bogin'],
-    goteStart: [['3c3d', '8c8d']],
+    plans: ['ibisha', 'shiken', 'sanken', 'bogin', 'aigakari', 'kakugawari', 'nakabisha'],
+    goteStart: [
+      ['3c3d', '8c8d'],
+      ['8b4b', '8b3b', '8c8d', '4c4d', '7c7d'],
+    ],
     mistake: 0.6,
     from: 3,
     to: 16,
     natural: 0.3,
   },
   uke: {
-    plans: ['ibisha', 'shiken', 'sanken', 'bogin'],
-    goteStart: [['3c3d', '8c8d']],
-    mistake: 0.1,
+    plans: ['ibisha', 'shiken', 'sanken', 'bogin', 'aigakari', 'kakugawari', 'nakabisha'],
+    goteStart: [
+      ['3c3d', '8c8d'],
+      ['8b4b', '8c8d', '8d8e', '7c7d'],
+    ],
+    mistake: 0.05,
     from: 4,
     to: 18,
-    natural: 0.2,
+    natural: 0.3,
+    sloppy: 0.35,
   },
   hachi: {
-    plans: ['ibisha', 'bogin', 'shiken'],
+    plans: ['ibisha', 'bogin', 'shiken', 'aigakari', 'kakugawari'],
     goteStart: [['8c8d'], ['8d8e'], ['3c3d', '7a7b']],
     mistake: 0.1,
     from: 2,
@@ -858,7 +964,7 @@ const OPENINGS: Partial<Record<Concept, OpeningKind>> = {
     natural: 0.05,
   },
   kakoi: {
-    plans: ['shiken', 'sanken', 'ibisha'],
+    plans: ['shiken', 'sanken', 'ibisha', 'nakabisha', 'kakugawari'],
     goteStart: [['3c3d', '8c8d']],
     mistake: 0.1,
     from: 3,
@@ -966,7 +1072,7 @@ async function playOpening(
           }
         }
       }
-      mv ??= await naturalMove(eng, moves, rng, 60)
+      mv ??= await naturalMove(eng, moves, rng, rng.next() < (k.sloppy ?? 0) ? 250 : 60)
       if (!mv) return
       moves.push(mv)
     } else {
@@ -997,6 +1103,8 @@ async function playOpening(
 // =============================================================================
 
 let bankPath = BANK_PATH
+/** 駒を置く作り方と序盤から指す作り方の両方がある考え方で、どちらを使うか */
+let mode: 'placed' | 'opening' = 'placed'
 
 export function loadBank(): BankEntry[] {
   return existsSync(bankPath) ? (JSON.parse(readFileSync(bankPath, 'utf8')) as BankEntry[]) : []
@@ -1019,8 +1127,10 @@ async function main() {
       seed: { type: 'string', default: '1' },
       tries: { type: 'string', default: '4000' },
       bank: { type: 'string' },
+      mode: { type: 'string', default: 'placed' },
     },
   })
+  mode = values.mode as 'placed' | 'opening'
   if (values.bank) bankPath = values.bank
   const missing = engineMissing()
   if (missing) {
@@ -1054,7 +1164,7 @@ async function main() {
       while (have() < want && tried < tries) {
         tried++
         try {
-          if (OPENINGS[concept]) {
+          if (OPENINGS[concept] && (!SHAPES[concept] || mode === 'opening')) {
             await playOpening(eng, concept, rng, seen, add)
           } else {
             const s = samplePlaced(concept, rng)

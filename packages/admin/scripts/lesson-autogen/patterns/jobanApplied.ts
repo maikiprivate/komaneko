@@ -26,7 +26,6 @@ import type { Rng } from '../rng'
 import {
   type BankEntry,
   type Concept,
-  OPENING_CONCEPTS,
   VALUE,
   applyUsi,
   bankEntries,
@@ -140,6 +139,9 @@ function decoyText(state: BoardState, e: BankEntry): string | null {
     return `${d.kifu}${d.captured ? 'で' : 'と'}${took}${r1.kifu}と指されて、${s2.kifu}のあと${r2.kifu}と${label(r2.captured)}を取られて、${end(v(d) + v(s2) - v(r2))}`
   if (r1 && /成$/.test(r1.kifu))
     return `${d.kifu}${d.captured ? 'で' : 'と'}${took}${r1.kifu}と相手の駒に成りこまれて、正解ほどよくならないにゃ`
+  // 駒の取り合いにならないときは、読み筋を書く（形勢は、やねうら王で正解より悪いと確かめてある）
+  if (r1 && s2 && r2)
+    return `${d.kifu}${d.captured ? 'で' : 'と'}${took}${r1.kifu}、${s2.kifu}、${r2.kifu}と進んで、正解ほどよくならないにゃ`
   return null
 }
 
@@ -196,7 +198,8 @@ function threatText(
   const line = playLine({ ...st, turn: 'gote' }, [threat.move], 'gote')
   if (!line) return null
   const [t] = line.moves
-  if (t.captured === 'fu' && noPawn) return null
+  if (t.captured === 'fu' && noPawn && !t.promote) return null
+  if (t.captured === 'fu' && t.promote) return `${t.kifu}と歩を取って成りこむ`
   if (t.captured) return `${t.kifu}と${label(t.captured)}を取る`
   if (t.promote) return `${t.kifu}と成りこむ`
   return null
@@ -210,9 +213,14 @@ function threatText(
 function thirdText(state: BoardState, e: BankEntry, z: Played): string | null {
   if (z.captured) return `${z.kifu}で${label(z.captured)}を取れるにゃ。`
   if (z.promote) return `${z.kifu}と成りこめるにゃ。`
-  const t2 = threatText(state, e.threat2 ?? null, e.line.slice(0, 2))
-  if (t2 && (e.threat2?.gain ?? 0) >= 250)
-    return `また${t2}ねらいがあるので、${z.kifu}と受けるにゃ。`
+  // 3手目が、相手の次のねらいを本当に止める手のときだけ「受ける」と書く
+  const before3 = playLine(state, e.line.slice(0, 2))?.state
+  if (!e.threat2 || !before3 || !stops(before3, e.line[2], e.threat2.move)) return null
+  const t2 = threatText(state, e.threat2, e.line.slice(0, 2))
+  if (t2 && e.threat2.gain >= 250) return `また${t2}ねらいがあるので、${z.kifu}と受けるにゃ。`
+  // 受けの考え方で、3手目が静かな受けの手（やねうら王で、ほかのどの手より170点以上よいと確かめてある）
+  if (['uke', 'hachi', 'kakoi', 'bogin'].includes(e.concept) && e.threat2.gain >= 250)
+    return `${z.kifu}と受けておけば、相手の攻めは続かないにゃ。`
   return null
 }
 
@@ -298,6 +306,14 @@ function gainText(state: BoardState, e: BankEntry, line: Played[]): string | nul
     return `${a.kifu}で${label(a.captured)}を取れるにゃ。${back}${third}`
   }
   if (a.promote) return `${a.kifu}と成りこむのが正解にゃ。${r.kifu}のあと、${third}`
+  // 駒を取らない手で、次に駒を取るねらいを作る（相手はその応手でも防げない）
+  if (z.captured) {
+    // 相手の応手でその駒が動いてきた（取り返しに来た）ときは、その流れを書く
+    if (same(r.to, z.to))
+      return `${a.kifu}と${a.drop ? '打つ' : '指す'}のが正解にゃ。${r.kifu}と${r.captured ? '取ってきたら' : '指してきたら'}、${third}`
+    const verb = a.drop ? '打って' : '指して'
+    return `${a.kifu}と${verb}、次に${squareName(z.to)}の${label(z.captured)}を取るねらいを作るのが正解にゃ。${r.kifu}と指されても、${third}`
+  }
   return null
 }
 
@@ -389,10 +405,10 @@ const TEXTS: Record<Concept, Texts> = {
     tip: '成る前に、そのマスが取られないかと、成ったあとのねらいを見るにゃ。',
   },
   uchikomi: {
-    instruction: '角を交換したあとの序盤にゃ。相手の陣形のすきを読んで、いちばんよい手を指すにゃ！',
+    instruction: '相手の陣形に、すきがあるにゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！',
     hint: '持ち駒は、盤のどこにでも打てるにゃ。相手の駒2つに同時に利くマスや、王手をしながら駒をねらえるマスがないかを見るにゃ。',
     reason: (state, line, e) => forkText(state, e, line),
-    tip: '角を交換したら、打ちこまれるすきがないか、おたがいに気をつけるにゃ。',
+    tip: '持ち駒の角は、2つの駒に同時に利くマスに打つと強いにゃ。打ちこまれるすきがないか、おたがいに気をつけるにゃ。',
   },
   outehisha: {
     instruction: '相手の玉と飛車の並びをよく見て、いちばんよい手を指すにゃ！',
@@ -490,15 +506,31 @@ const reasonable = (e: BankEntry) =>
   e.answer >= -400 &&
   e.answer2 >= -400 &&
   // 序盤の局面は、成駒が1つまでで、まだ勝ちが決まりきっていない（実戦に近い）ものにしぼる
-  (!OPENING_CONCEPTS.includes(e.concept) || (promoted(e) <= 1 && e.answer <= 2200))
+  (!e.moves || (promoted(e) <= 1 && e.answer <= 2200))
 
+/** 正解と、正解でないいちばんよい手の差（大きいほど、正解がはっきりしていてやさしい） */
+const marginOf = (e: BankEntry) => e.answer - (e.other?.score ?? e.answer - 3000)
+
+/**
+ * 応用と実戦の分け方（考え方ごとに、半分ずつ）:
+ *   - 駒を置いた局面: 駒の少ないほうが応用
+ *   - 初形から指した序盤の局面（moves がある）: 正解とほかの手の差が大きい（正解がはっきりしている）ほうが応用
+ */
 function usable(concept: Concept, level: Level): BankEntry[] {
-  const ok = bankEntries(concept)
-    .filter((e) => !overSet(parseSfen(e.sfen)) && reasonable(e) && !!explainEntry(e))
+  const ok = bankEntries(concept).filter(
+    (e) => !overSet(parseSfen(e.sfen)) && reasonable(e) && !!explainEntry(e) && !e.skip,
+  )
+  const split = (list: BankEntry[]) => {
+    const half = Math.ceil(list.length / 2)
+    return level === 'applied' ? list.slice(0, half) : list.slice(half)
+  }
+  const placed = ok
+    .filter((e) => !e.moves)
     .sort((a, b) => piecesOf(a) - piecesOf(b) || a.sfen.localeCompare(b.sfen))
-  if (OPENING_CONCEPTS.includes(concept)) return level === 'real' ? ok.filter((e) => !e.skip) : []
-  const half = Math.ceil(ok.length / 2)
-  return (level === 'applied' ? ok.slice(0, half) : ok.slice(half)).filter((e) => !e.skip)
+  const opening = ok
+    .filter((e) => !!e.moves)
+    .sort((a, b) => marginOf(b) - marginOf(a) || a.sfen.localeCompare(b.sfen))
+  return [...split(placed), ...split(opening)]
 }
 
 /**
