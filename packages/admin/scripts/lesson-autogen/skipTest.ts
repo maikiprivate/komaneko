@@ -33,13 +33,14 @@ import {
   generateCourse,
   generatePlainProblem,
   isLectureStep,
+  isLeveled,
   lessonSteps,
   replaceUnsound,
   stepMove,
 } from './generator'
 import { moveGain, seqGain } from './material'
 import { KOMA_RULES_UNITS, komaRulesCourse } from './patterns/komaRules'
-import { outeTsumiCourse } from './patterns/outeTsumi'
+import { OUTE_TSUMI_UNITS, outeTsumiCourse } from './patterns/outeTsumi'
 import { SON_WO_SHINAI_UNITS, sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { allowedTypes, withPieces } from './pieces'
 import type { UnitKind } from './review'
@@ -71,8 +72,8 @@ export interface SkipTestSpec {
   units: UnitKind[]
 }
 
-/** 第2章「王手と詰み」のユニット（練習は「練習: 1手詰め①」だけ） */
-export const OUTE_TSUMI_UNITS: UnitKind[] = ['L', 'L', 'P', 'L', 'L']
+/** 第2章「王手と詰み」のユニット（patterns/outeTsumi.ts。応用・実戦の型は飛び級テストに使わない） */
+export { OUTE_TSUMI_UNITS }
 
 /** 公開する章（第1〜3章） */
 export const SKIP_TEST_SPECS: SkipTestSpec[] = [
@@ -132,7 +133,7 @@ export function skipTestSources(spec: SkipTestSpec): SkipTestSource[] {
       : section.lessons.flatMap((lesson) =>
           lessonSteps(lesson)
             .filter((s): s is Pattern => !isLectureStep(s))
-            .filter((p) => p.difficulty !== 1)
+            .filter((p) => p.difficulty !== 1 && !isLeveled(p))
             .flatMap((pattern) => {
               const kind = skipTestKindOf(pattern)
               return kind ? [{ pattern, kind }] : []

@@ -2,7 +2,7 @@
  * 設定画面モーダル
  * - 下からスライドインで全画面表示
  * - ログアウト、退会機能を提供
- * - ゲストには「アカウントを登録」「ほかのアカウントでログイン」「アカウントを削除」を出す（ログアウトは出さない）
+ * - ゲストには「アカウントを登録」「ログイン」「アカウントを削除」を出す（ログアウトは出さない）
  * - プライバシーポリシー・利用規約へのリンク
  * - ご意見・ご要望のフォーム
  */
@@ -23,12 +23,8 @@ import { useAuth } from '@/lib/auth/AuthContext'
 import { GENERAL_FEEDBACK_TEXT } from '@/lib/feedback/feedback'
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/lib/legal/links'
 import { openLegalPage } from '@/lib/legal/openLegalPage'
+import { clearDemoToday, resetStreakData, setDemoStreakData } from '@/lib/streak/streakStorage'
 import { getAppVersionLabel } from '@/lib/version/versionUtils'
-import {
-  clearDemoToday,
-  resetStreakData,
-  setDemoStreakData,
-} from '@/lib/streak/streakStorage'
 
 const { palette } = Colors
 
@@ -97,7 +93,7 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
             }
           },
         },
-      ]
+      ],
     )
   }
 
@@ -117,7 +113,10 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
   const handleSetDemoData = async () => {
     try {
       await setDemoStreakData()
-      Alert.alert('デモデータ設定完了', '仮の今日を金曜日に設定し、月曜と木曜に学習したデータを設定しました')
+      Alert.alert(
+        'デモデータ設定完了',
+        '仮の今日を金曜日に設定し、月曜と木曜に学習したデータを設定しました',
+      )
     } catch (error) {
       console.error('[SettingsModal] Set demo data failed:', error)
       Alert.alert('エラー', 'デモデータの設定に失敗しました')
@@ -212,7 +211,7 @@ export function SettingsModal({ visible, onClose }: SettingsModalProps) {
                   onPress={() => openAuthScreen('/(auth)/signup')}
                 />
                 <SettingsRow
-                  label="ほかのアカウントでログイン"
+                  label="ログイン"
                   onPress={() => openAuthScreen('/(auth)/login')}
                   divider
                 />

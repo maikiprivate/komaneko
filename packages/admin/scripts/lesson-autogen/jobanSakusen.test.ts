@@ -440,9 +440,15 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
           n++
           const meta = p.meta as OpeningMeta
           const label = `seed=${seed} ${l.lessonTitle} ${p.sfen}`
-          expect(p.moveTree, label).toHaveLength(1)
-          const [answer] = answersOf(p)
+          // 成る手を先に（棋譜の手）。成らない手は別解
+          const sorted = [...answersOf(p)].sort(
+            (x, y) => Number(y.endsWith('+')) - Number(x.endsWith('+')),
+          )
+          const [answer, ...rest] = sorted
           expect(boginErrors(meta.line, answer), label).toEqual([])
+          // 別解は、棋譜の手（▲２三銀成）を成らずに指す手だけ（同じくらいよい手。やねうら王で確かめた）
+          expect(rest.length, label).toBeLessThanOrEqual(1)
+          for (const r of rest) expect(`${r}+`, label).toBe(answer)
           const played = replayApp(meta.line)
           if (!played) throw new Error(label)
           const m = parseMove(answer)
@@ -700,15 +706,24 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
     if (!p) throw new Error('棒銀の問題がない')
     const state = appParseSfen(p.sfen)
     const problem = toAppProblem(p)
-    // 同銀成が正解で、成らない同銀は正解でない
-    const good = parseMove(answersOf(p)[0])
+    // 同銀成も、成らない同銀も正解（どちらも同じくらいよい）。ほかの銀の手は正解でない
+    const good = parseMove(answersOf(p).find((x) => x.endsWith('+')) ?? answersOf(p)[0])
     expect(good.promote).toBe(true)
     const legal = appLegal(state, 'sente')
     const narazu = legal.find((m) => movesMatch(m, { ...good, promote: undefined }))
     expect(narazu).toBeDefined()
     expect(
       problem.correctSequences.some((seq) => movesMatch(seq[0] as never, narazu as never)),
-    ).toBe(false)
+    ).toBe(true)
+    const others = legal.filter(
+      (m) => m.from && good.from && m.from.row === good.from.row && m.from.col === good.from.col,
+    )
+    const wrong = others.filter((m) => m.to.row !== good.to.row || m.to.col !== good.to.col)
+    expect(wrong.length).toBeGreaterThan(0)
+    for (const w of wrong)
+      expect(problem.correctSequences.some((seq) => movesMatch(seq[0] as never, w as never))).toBe(
+        false,
+      )
   })
 })
 

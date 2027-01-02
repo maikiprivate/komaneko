@@ -491,7 +491,7 @@ export default function LessonPlayScreen() {
                   game.refutationMessage ??
                   (game.isOpponentThinking
                     ? getDialogueMessage('lesson_opponent')
-                    : game.instruction)
+                    : (game.hint.message ?? game.instruction))
                 }
               />
             </View>

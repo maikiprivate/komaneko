@@ -22,6 +22,8 @@ export interface MoveHighlight {
   to: Position
   /** 持ち駒のヒント表示用（打つ駒の種類） */
   piece?: PieceType
+  /** ヒントで見る場所として光らせるマス（問題のヒント。答えの駒ではない） */
+  area?: Position[]
 }
 
 /** 解答再生の設定 */
