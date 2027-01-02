@@ -282,7 +282,7 @@ export const BOGIN_KIFU = [
   '▲同飛成',
 ]
 /** 棒銀の手順の間に、先手がはさんでよい手 */
-export const BOGIN_ALLOWED_EXTRAS = new Set(['▲７八金', '▲６八玉', '▲９六歩'])
+export const BOGIN_ALLOWED_EXTRAS = new Set(['▲７八金', '▲６八玉', '▲７八玉', '▲５八金', '▲９六歩'])
 
 /** 局面 state で手 m を指したときの棋譜（「２六歩」。前の手と同じマスなら「同銀」。成るなら「成」） */
 export function kifuLabel(state: BoardState, m: SequenceMove, prevTo?: Position): string {
