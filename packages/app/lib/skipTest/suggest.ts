@@ -1,8 +1,9 @@
 /**
  * レッスンの結果画面で飛び級テストを勧めるか（連続で正解した人に）
  *
- * - 同じ章で、問題のあるレッスンを2つ続けて1問もまちがえずに終えた（「連続正解」）
- *   - 問題のない座学は数えない（続きを切らない）。まちがえたら0に戻る。章が変わったら数え直す
+ * - 同じ章で、問題（盤の問題・クイズ）のあるレッスンを2つ続けて1問もまちがえずに終えた（「連続正解」）
+ *   - 盤の問題は初回で正解、クイズは最初の答えが正解なら「まちがえず」
+ *   - スライドだけのレッスンは数えない（続きを切らない）。まちがえたら0に戻る。章が変わったら数え直す
  *   - 復習モード（間違えた問題の解き直し）は数えない
  * - その章が飛び級テストの対象で、まだ開いておらず、問題がそろっていて、今日まだ受けていない
  * - 残りのレッスンが少なすぎない（章の終わりが近いなら、ふつうに進めたほうが早い）
@@ -35,16 +36,23 @@ export interface PerfectRun {
 export interface LessonOutcome {
   courseId: string
   lessonId: string
+  /** 盤の問題で初回に正解した数 */
   correctCount: number
-  /** 指す問題の数（0 は座学） */
+  /** 盤の問題の数 */
   totalCount: number
+  /** クイズで正解した数（古い記録・わからないときは 0） */
+  quizCorrectCount?: number
+  /** クイズの数 */
+  quizTotalCount?: number
 }
 
 /** 終えたレッスンで、続きの記録を進める（純粋関数） */
 export function nextPerfectRun(run: PerfectRun | null, outcome: LessonOutcome): PerfectRun | null {
-  // 座学は数えない（続きはそのまま）
-  if (outcome.totalCount <= 0) return run
-  const perfect = outcome.correctCount >= outcome.totalCount
+  const quizTotal = outcome.quizTotalCount ?? 0
+  const quizCorrect = outcome.quizCorrectCount ?? 0
+  // スライドだけのレッスン（盤の問題もクイズもない）は数えない（続きはそのまま）
+  if (outcome.totalCount <= 0 && quizTotal <= 0) return run
+  const perfect = outcome.correctCount >= outcome.totalCount && quizCorrect >= quizTotal
   if (!perfect) return null
   if (!run || run.courseId !== outcome.courseId) {
     return { courseId: outcome.courseId, lessonIds: [outcome.lessonId] }

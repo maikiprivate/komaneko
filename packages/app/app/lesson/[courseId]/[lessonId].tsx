@@ -184,6 +184,13 @@ export default function LessonPlayScreen() {
     return { lesson: converted, hasNoReviewProblems: false }
   }, [lessonData, isReviewMode, reviewProblemIds])
 
+  // クイズの正誤（ステップの ID ごと。最初の答えだけ）。飛び級の勧めの「連続正解」に使う（サーバーには送らない）
+  const quizResultsRef = useRef(new Map<string, boolean>())
+  const handleQuizAnswer = useCallback((stepId: string | undefined, correct: boolean) => {
+    if (!stepId || quizResultsRef.current.has(stepId)) return
+    quizResultsRef.current.set(stepId, correct)
+  }, [])
+
   // ローディング状態の統合
   const isLoading = heartsLoading || isLoadingLesson
   const error = heartsError || lessonError
@@ -250,11 +257,16 @@ export default function LessonPlayScreen() {
         })
 
         // 続けて全問正解したかを端末に残す（結果画面で飛び級テストを勧めるか決める）
+        const quizTotal =
+          lessonData?.problems.filter((p) => normalizeLessonStepType(p.type) === 'quiz').length ?? 0
+        const quizCorrect = [...quizResultsRef.current.values()].filter(Boolean).length
         await recordLessonOutcome({
           courseId,
           lessonId,
           correctCount: data.correctCount,
           totalCount: data.totalCount,
+          quizCorrectCount: quizCorrect,
+          quizTotalCount: quizTotal,
         })
 
         // ハート状態を更新
@@ -309,7 +321,7 @@ export default function LessonPlayScreen() {
         return false
       }
     },
-    [lessonId, courseId, isReviewMode, updateFromConsumeResponse, showLessonGone],
+    [lessonId, courseId, isReviewMode, lessonData, updateFromConsumeResponse, showLessonGone],
   )
 
   /** 結果画面へ（ストリーク画面を経由しない場合） */
@@ -516,6 +528,7 @@ export default function LessonPlayScreen() {
             label={stepLabel}
             isLast={game.step.isLast}
             onNext={game.step.onNext}
+            onAnswer={(correct) => handleQuizAnswer(game.problem.current?.id, correct)}
           />
         ) : (
           <>

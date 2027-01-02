@@ -2,18 +2,7 @@
   "matchup": "yagura",
   "method": "C",
   "nodes": 300000,
-  "diverge": [
-    8,
-    8,
-    8,
-    8,
-    11,
-    10,
-    11,
-    10,
-    15,
-    10
-  ],
+  "diverge": [8, 8, 8, 8, 11, 10, 11, 10, 15, 10],
   "games": [
     {
       "file": "yagura/C-01.kif",

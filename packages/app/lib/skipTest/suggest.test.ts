@@ -54,9 +54,38 @@ describe('nextPerfectRun', () => {
     expect(run).toBeNull()
   })
 
-  it('座学（問題なし）は続きを切らず、数えもしない', () => {
+  it('スライドだけのレッスンは続きを切らず、数えもしない', () => {
     const before = { courseId: 'c1', lessonIds: ['l1'] }
     expect(nextPerfectRun(before, outcome('l2', 0, 0))).toBe(before)
+    expect(
+      nextPerfectRun(before, { ...outcome('l2', 0, 0), quizCorrectCount: 0, quizTotalCount: 0 }),
+    ).toBe(before)
+  })
+
+  it('クイズだけのレッスンも、全問正解なら数える', () => {
+    const run = nextPerfectRun(
+      { courseId: 'c1', lessonIds: ['l1'] },
+      { ...outcome('l2', 0, 0), quizCorrectCount: 6, quizTotalCount: 6 },
+    )
+    expect(run).toEqual({ courseId: 'c1', lessonIds: ['l1', 'l2'] })
+  })
+
+  it('クイズを1問でもまちがえたら消える（盤の問題が全問正解でも）', () => {
+    const before = { courseId: 'c1', lessonIds: ['l1'] }
+    expect(
+      nextPerfectRun(before, { ...outcome('l2', 0, 0), quizCorrectCount: 5, quizTotalCount: 6 }),
+    ).toBeNull()
+    expect(
+      nextPerfectRun(before, { ...outcome('l2', 3, 3), quizCorrectCount: 1, quizTotalCount: 2 }),
+    ).toBeNull()
+  })
+
+  it('盤の問題とクイズがどちらも全問正解なら伸びる', () => {
+    const run = nextPerfectRun(
+      { courseId: 'c1', lessonIds: ['l1'] },
+      { ...outcome('l2', 3, 3), quizCorrectCount: 2, quizTotalCount: 2 },
+    )
+    expect(run?.lessonIds).toEqual(['l1', 'l2'])
   })
 
   it('章が変わったら数え直す', () => {
