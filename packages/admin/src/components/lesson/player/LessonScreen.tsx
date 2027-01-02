@@ -202,9 +202,13 @@ function MoveStep({ game }: { game: LessonGame }) {
     game.board.state.capturedPieces.gote,
     perspective,
   )
+  // ヒントのボタンのあと、問題にヒントの文があれば駒猫が言う（アプリと同じ）
+  const showsHintText = !!game.hint.message && !game.refutationMessage && !game.isOpponentThinking
   const message =
     game.refutationMessage ??
-    (game.isOpponentThinking ? getDialogueMessage('lesson_opponent') : game.instruction)
+    (game.isOpponentThinking
+      ? getDialogueMessage('lesson_opponent')
+      : (game.hint.message ?? game.instruction))
 
   return (
     <>
@@ -222,6 +226,7 @@ function MoveStep({ game }: { game: LessonGame }) {
               }}
             >
               問題 {game.problem.index + 1} / {game.problem.total}
+              {showsHintText ? '・ヒント' : ''}
             </div>
             <SpeechBubble
               style={{

@@ -127,6 +127,8 @@ export interface RecordLessonResponse {
     consumed: number
     remaining: number
     recoveryStartedAt: string
+    /** サーバーの今の時刻（ISO8601）。古いサーバーは返さない */
+    serverTime?: string
   } | null
   streak: {
     currentCount: number

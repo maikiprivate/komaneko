@@ -6,6 +6,7 @@ import { Alert, Animated, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { KomanekoComment } from '@/components/KomanekoComment'
+import { HeartsShortage } from '@/components/hearts/HeartsShortage'
 import { FeedbackOverlay } from '@/components/shogi/FeedbackOverlay'
 import { PieceStand } from '@/components/shogi/PieceStand'
 import { PromotionDialog } from '@/components/shogi/PromotionDialog'
@@ -21,7 +22,7 @@ import {
   recordTsumeshogi,
 } from '@/lib/api/tsumeshogi'
 import { getDialogueMessage } from '@/lib/dialogue'
-import { checkHeartsAvailable } from '@/lib/hearts/checkHeartsAvailable'
+import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Perspective } from '@/lib/shogi/types'
@@ -131,11 +132,14 @@ export default function TsumeshogiPlayScreen() {
   // ハート不足状態（ローディング完了後にチェック）
   const [hasInsufficientHearts, setHasInsufficientHearts] = useState(false)
 
-  // ローディング完了時にハートチェック
+  // ローディング完了時に1回だけハートチェック
+  // （ハートは1秒ごとに数え直されるので、毎回見ると解いたあとの 0 でも画面が変わってしまう）
+  const hasCheckedHeartsRef = useRef(false)
   useEffect(() => {
-    if (heartsLoading || heartsError) return
-    // ハートが足りない場合は不足状態をセット
-    if (!checkHeartsAvailable(hearts, HEART_COST)) {
+    if (heartsLoading || heartsError || hasCheckedHeartsRef.current) return
+    hasCheckedHeartsRef.current = true
+    // ハートが足りない場合は不足状態をセット（回復までの時間を出す画面）
+    if (!hasEnoughHearts(hearts, HEART_COST)) {
       setHasInsufficientHearts(true)
     }
   }, [heartsLoading, heartsError, hearts])
@@ -347,19 +351,15 @@ export default function TsumeshogiPlayScreen() {
     )
   }
 
-  // ハート不足の場合
+  // ハート不足の場合（回復までの時間を見せる。足りたらそのまま解ける）
   if (hasInsufficientHearts) {
     return (
-      <View style={[styles.container, styles.centerContent, { backgroundColor: palette.cream }]}>
-        <HeartIcon size={48} />
-        <Text style={[styles.insufficientTitle, { color: colors.text.primary }]}>
-          ハートが足りません
-        </Text>
-        <Text style={[styles.insufficientMessage, { color: colors.text.secondary }]}>
-          ハートが回復するまでお待ちください
-        </Text>
-        <SecondaryButton label="戻る" onPress={() => router.back()} style={styles.errorButton} />
-      </View>
+      <HeartsShortage
+        hearts={hearts}
+        required={HEART_COST}
+        onStart={() => setHasInsufficientHearts(false)}
+        onBack={() => router.back()}
+      />
     )
   }
 
@@ -510,15 +510,5 @@ const styles = StyleSheet.create({
   },
   errorButton: {
     minWidth: 140,
-  },
-  insufficientTitle: {
-    fontSize: 20,
-    fontWeight: '900',
-    marginTop: 16,
-    marginBottom: 8,
-  },
-  insufficientMessage: {
-    fontSize: 14,
-    marginBottom: 24,
   },
 })

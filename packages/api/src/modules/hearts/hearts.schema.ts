@@ -27,4 +27,6 @@ export interface HeartsResponse {
   count: number
   maxCount: number
   recoveryStartedAt: string
+  /** サーバーの今の時刻（ISO8601）。アプリが端末の時計とのずれを直すのに使う */
+  serverTime: string
 }

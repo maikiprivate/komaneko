@@ -41,6 +41,8 @@ export async function heartsRouter(app: FastifyInstance) {
         count: hearts.count,
         maxCount: hearts.maxCount,
         recoveryStartedAt: hearts.recoveryStartedAt.toISOString(),
+        // サーバーの今の時刻（アプリが端末の時計とのずれを直して回復までの時間を出す）
+        serverTime: new Date().toISOString(),
       },
       meta: { timestamp: new Date().toISOString() },
     })
@@ -88,6 +90,8 @@ export async function heartsRouter(app: FastifyInstance) {
         consumed: result.hearts.consumed,
         remaining: result.hearts.remaining,
         recoveryStartedAt: result.hearts.recoveryStartedAt.toISOString(),
+        // サーバーの今の時刻（アプリが端末の時計とのずれを直して回復までの時間を出す）
+        serverTime: new Date().toISOString(),
         // ストリーク情報
         streak: {
           currentCount: result.streak.currentCount,

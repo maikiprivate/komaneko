@@ -3,8 +3,8 @@
  *
  * - 初回のみAPIからデータ取得、以降はキャッシュから再計算
  * - クライアント側で回復計算（APIコール削減）
- * - 1分ごとに残り時間をカウントダウン
- * - 回復タイミングでハート数を更新（満タン時は停止）
+ * - 1秒ごとに数え直し、表示が変わったとき（分が変わった・1つ回復した）だけ描き直す（満タン時は停止）
+ * - サーバーの時刻（serverTime）で端末の時計のずれを直す
  * - アプリがバックグラウンドから復帰時に即座に再計算
  * - グローバルキャッシュにより画面間でデータを共有（API呼び出し削減）
  */
@@ -13,14 +13,39 @@ import { useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AppState, type AppStateStatus } from 'react-native'
 
-import { getHearts, type HeartsResponse, type ConsumeHeartsResponse } from '../api/hearts'
-import { calculateHearts, DEFAULT_MAX_HEARTS, type HeartsCalculation } from './heartsUtils'
+import { type ConsumeHeartsResponse, type HeartsResponse, getHearts } from '../api/hearts'
+import {
+  DEFAULT_MAX_HEARTS,
+  type HeartsCalculation,
+  calculateHearts,
+  clockOffsetFrom,
+  sameHearts,
+} from './heartsUtils'
 
 /**
  * グローバルキャッシュ（モジュールレベル）
  * 全てのuseHeartsインスタンスで共有され、画面遷移時のAPI再取得を防ぐ
  */
 let globalCachedData: HeartsResponse | null = null
+
+/** サーバーの時刻 − 端末の時刻（ミリ秒）。最後に serverTime を受け取ったときの値 */
+let globalClockOffsetMs = 0
+
+/** サーバーの答えを受け取った。serverTime があれば時計のずれを覚え直す */
+function rememberClockOffset(serverTime: string | undefined): void {
+  const offset = clockOffsetFrom(serverTime, Date.now())
+  if (offset !== null) globalClockOffsetMs = offset
+}
+
+/** 今のハートを数える（時計のずれを直して） */
+function calculateNow(data: HeartsResponse): HeartsCalculation {
+  return calculateHearts(data, new Date(), globalClockOffsetMs)
+}
+
+/** 数え直した結果を入れる。画面に出すものが同じなら前のまま（描き直さない） */
+function keepIfSame(next: HeartsCalculation) {
+  return (prev: HeartsCalculation | null) => (sameHearts(prev, next) ? prev : next)
+}
 
 /** キャッシュの世代。ログイン・ログアウトなどで上がる（画面に残った前の人のハートを使わない） */
 let cacheGeneration = 0
@@ -32,6 +57,7 @@ let cacheGeneration = 0
  */
 export function clearHeartsCache(): void {
   globalCachedData = null
+  globalClockOffsetMs = 0
   cacheGeneration++
 }
 
@@ -65,39 +91,39 @@ export function useHearts(): UseHeartsResult {
   // 画面がフォーカスされているかどうか
   const isFocusedRef = useRef(false)
 
-  // 1分更新タイマーID
-  const minuteTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  // 1秒ごとの数え直しのタイマーID
+  const tickTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  /** 1分タイマーをクリア（依存なしで安定） */
-  const clearMinuteTimer = useCallback(() => {
-    if (minuteTimerRef.current) {
-      clearInterval(minuteTimerRef.current)
-      minuteTimerRef.current = null
+  /** 数え直しのタイマーをクリア（依存なしで安定） */
+  const clearTickTimer = useCallback(() => {
+    if (tickTimerRef.current) {
+      clearInterval(tickTimerRef.current)
+      tickTimerRef.current = null
     }
   }, [])
 
-  /** 1分ごとの更新タイマーを開始 */
-  const startMinuteTimer = useCallback(() => {
+  /** 1秒ごとの数え直しを始める（0 になったら、開き直さなくても数が1つ増える） */
+  const startTickTimer = useCallback(() => {
     // 既存タイマーをクリア
-    if (minuteTimerRef.current) {
-      clearInterval(minuteTimerRef.current)
+    if (tickTimerRef.current) {
+      clearInterval(tickTimerRef.current)
     }
 
-    // 1分ごとに再計算（満タンになったら自動停止）
-    minuteTimerRef.current = setInterval(() => {
+    // 1秒ごとに再計算（満タンになったら自動停止）
+    tickTimerRef.current = setInterval(() => {
       if (!cachedDataRef.current || !isFocusedRef.current) {
         return
       }
 
-      const newCalculated = calculateHearts(cachedDataRef.current)
-      setHearts(newCalculated)
+      const newCalculated = calculateNow(cachedDataRef.current)
+      setHearts(keepIfSame(newCalculated))
 
       // 満タンになったらタイマー停止
-      if (newCalculated.isFull && minuteTimerRef.current) {
-        clearInterval(minuteTimerRef.current)
-        minuteTimerRef.current = null
+      if (newCalculated.isFull && tickTimerRef.current) {
+        clearInterval(tickTimerRef.current)
+        tickTimerRef.current = null
       }
-    }, 60 * 1000)
+    }, 1000)
   }, [])
 
   /** APIからデータを取得し、回復計算を行う */
@@ -106,13 +132,13 @@ export function useHearts(): UseHeartsResult {
       // グローバルキャッシュがあればAPI呼び出しをスキップ
       if (globalCachedData) {
         cachedDataRef.current = globalCachedData
-        const calculated = calculateHearts(globalCachedData)
+        const calculated = calculateNow(globalCachedData)
         setHearts(calculated)
         setError(null)
         setIsLoading(false)
 
         if (!calculated.isFull && isFocusedRef.current) {
-          startMinuteTimer()
+          startTickTimer()
         }
         return
       }
@@ -125,17 +151,18 @@ export function useHearts(): UseHeartsResult {
       const data = await getHearts()
       // 読んでいるあいだにログインし直した（前のトークンの答え）なら使わない
       if (generation !== cacheGeneration) return
+      rememberClockOffset(data.serverTime)
       generationRef.current = generation
       // グローバルキャッシュとローカルキャッシュ両方に保存
       globalCachedData = data
       cachedDataRef.current = data
-      const calculated = calculateHearts(data)
+      const calculated = calculateNow(data)
       setHearts(calculated)
       setError(null)
 
-      // 満タンでなければ1分タイマー開始
+      // 満タンでなければ数え直しを開始
       if (!calculated.isFull && isFocusedRef.current) {
-        startMinuteTimer()
+        startTickTimer()
       }
     } catch (err) {
       console.error('[useHearts] エラー:', err)
@@ -143,16 +170,18 @@ export function useHearts(): UseHeartsResult {
       cachedDataRef.current = null
       setHearts(null)
       setError('ハート情報を取得できませんでした')
-      clearMinuteTimer()
+      clearTickTimer()
     } finally {
       setIsLoading(false)
     }
-  }, [startMinuteTimer, clearMinuteTimer])
+  }, [startTickTimer, clearTickTimer])
 
   /** 消費APIレスポンスからキャッシュを更新（APIコールなし） */
   const updateFromConsumeResponse = useCallback(
     (response: ConsumeHeartsResponse) => {
-      const maxCount = globalCachedData?.maxCount ?? cachedDataRef.current?.maxCount ?? DEFAULT_MAX_HEARTS
+      const maxCount =
+        globalCachedData?.maxCount ?? cachedDataRef.current?.maxCount ?? DEFAULT_MAX_HEARTS
+      rememberClockOffset(response.serverTime)
       const newData: HeartsResponse = {
         count: response.remaining,
         maxCount,
@@ -161,35 +190,35 @@ export function useHearts(): UseHeartsResult {
       // グローバルキャッシュとローカルキャッシュ両方を更新
       globalCachedData = newData
       cachedDataRef.current = newData
-      const calculated = calculateHearts(newData)
+      const calculated = calculateNow(newData)
       setHearts(calculated)
 
-      // 満タンでなければ1分タイマー開始
+      // 満タンでなければ数え直しを開始
       if (!calculated.isFull && isFocusedRef.current) {
-        startMinuteTimer()
+        startTickTimer()
       } else if (calculated.isFull) {
-        clearMinuteTimer()
+        clearTickTimer()
       }
     },
-    [startMinuteTimer, clearMinuteTimer],
+    [startTickTimer, clearTickTimer],
   )
 
   /** キャッシュから再計算（APIコールなし） */
   const recalculateFromCache = useCallback(() => {
     if (!cachedDataRef.current) return
 
-    const newCalculated = calculateHearts(cachedDataRef.current)
-    setHearts(newCalculated)
+    const newCalculated = calculateNow(cachedDataRef.current)
+    setHearts(keepIfSame(newCalculated))
     setIsLoading(false)
     setError(null)
 
     // 満タンでなければタイマー開始、満タンなら停止
     if (!newCalculated.isFull) {
-      startMinuteTimer()
+      startTickTimer()
     } else {
-      clearMinuteTimer()
+      clearTickTimer()
     }
-  }, [startMinuteTimer, clearMinuteTimer])
+  }, [startTickTimer, clearTickTimer])
 
   // 画面フォーカス時の処理
   useFocusEffect(
@@ -204,7 +233,7 @@ export function useHearts(): UseHeartsResult {
         fetchHearts()
         return () => {
           isFocusedRef.current = false
-          clearMinuteTimer()
+          clearTickTimer()
         }
       }
 
@@ -220,9 +249,9 @@ export function useHearts(): UseHeartsResult {
 
       return () => {
         isFocusedRef.current = false
-        clearMinuteTimer()
+        clearTickTimer()
       }
-    }, [fetchHearts, recalculateFromCache, clearMinuteTimer]),
+    }, [fetchHearts, recalculateFromCache, clearTickTimer]),
   )
 
   // アプリがバックグラウンドから復帰した時に即座に再計算
@@ -230,26 +259,26 @@ export function useHearts(): UseHeartsResult {
     const handleAppStateChange = (nextState: AppStateStatus) => {
       // バックグラウンドからアクティブに復帰した時
       if (nextState === 'active' && isFocusedRef.current && cachedDataRef.current) {
-        const newCalculated = calculateHearts(cachedDataRef.current)
-        setHearts(newCalculated)
+        const newCalculated = calculateNow(cachedDataRef.current)
+        setHearts(keepIfSame(newCalculated))
 
         // 満タンでなければタイマー再開、満タンなら停止
         if (!newCalculated.isFull) {
-          startMinuteTimer()
+          startTickTimer()
         } else {
-          clearMinuteTimer()
+          clearTickTimer()
         }
       }
     }
 
     const subscription = AppState.addEventListener('change', handleAppStateChange)
     return () => subscription.remove()
-  }, [startMinuteTimer, clearMinuteTimer])
+  }, [startTickTimer, clearTickTimer])
 
   // コンポーネントアンマウント時のクリーンアップ
   useEffect(() => {
-    return () => clearMinuteTimer()
-  }, [clearMinuteTimer])
+    return () => clearTickTimer()
+  }, [clearTickTimer])
 
   return {
     hearts,

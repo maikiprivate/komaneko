@@ -19,6 +19,7 @@ import {
   useWindowDimensions,
 } from 'react-native'
 
+import { HeartsBadge } from '@/components/hearts/HeartsBadge'
 import { CourseBanner } from '@/components/lesson/CourseBanner'
 import { JukuPath } from '@/components/lesson/JukuPath'
 import { NextChapterFooter } from '@/components/lesson/NextChapterFooter'
@@ -211,7 +212,7 @@ export default function JukuScreen() {
         right={
           <>
             <StatusBadge kind="streak" value={streakInfo.currentStreak} />
-            <StatusBadge kind="hearts" value={hearts?.current ?? null} />
+            <HeartsBadge hearts={hearts} />
           </>
         }
       />

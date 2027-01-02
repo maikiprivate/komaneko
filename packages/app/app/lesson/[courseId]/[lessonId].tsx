@@ -20,6 +20,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ExplanationOverlay } from '@/components/ExplanationOverlay'
 import { KomanekoComment } from '@/components/KomanekoComment'
 import { KomanekoCutIn } from '@/components/KomanekoCutIn'
+import { HeartsInfoSheet } from '@/components/hearts/HeartsInfoSheet'
+import { HeartsShortage } from '@/components/hearts/HeartsShortage'
 import { LectureQuizStep } from '@/components/lesson/LectureQuizStep'
 import { LectureSlideStep } from '@/components/lesson/LectureSlideStep'
 import { FeedbackOverlay } from '@/components/shogi/FeedbackOverlay'
@@ -37,7 +39,7 @@ import {
 } from '@/hooks/useLessonGame'
 import { type LessonData, getLesson, recordLesson } from '@/lib/api/lesson'
 import { getDialogueMessage } from '@/lib/dialogue'
-import { checkHeartsAvailable, hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
+import { hasEnoughHearts } from '@/lib/hearts/checkHeartsAvailable'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { convertApiProblemToSequenceProblem } from '@/lib/lesson/convertProblem'
 import { lessonDataHeartCost } from '@/lib/lesson/heartCost'
@@ -123,6 +125,10 @@ export default function LessonPlayScreen() {
 
   // 初回チェック済みフラグ
   const hasCheckedRef = useRef(false)
+  // はじめるときにハートが足りなかった（回復までの時間を見せる）
+  const [hasInsufficientHearts, setHasInsufficientHearts] = useState(false)
+  // ハートのシート（上のハートを押したとき）
+  const [isHeartsSheetVisible, setIsHeartsSheetVisible] = useState(false)
 
   // レッスンデータをAPIから取得
   useEffect(() => {
@@ -199,10 +205,9 @@ export default function LessonPlayScreen() {
     // エラー時・座学はチェックしない
     if (error || !usesHearts) return
 
-    // ハートが足りない場合はアラート表示して戻る
+    // ハートが足りない場合は、回復までの時間を出す画面にする
     if (!hasEnoughHearts(hearts, heartCost)) {
-      checkHeartsAvailable(hearts, heartCost)
-      router.back()
+      setHasInsufficientHearts(true)
     }
   }, [isLoading, error, hearts, isReviewMode, usesHearts, heartCost])
 
@@ -350,6 +355,25 @@ export default function LessonPlayScreen() {
     )
   }
 
+  // ハートが足りない（回復を待つ。足りたら、はじめから開き直す＝かかった時間に待ち時間を入れない）
+  if (hasInsufficientHearts) {
+    return (
+      <View style={[styles.container, { backgroundColor: palette.cream }]}>
+        <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+          <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
+            <CloseIcon />
+          </TouchableOpacity>
+        </View>
+        <HeartsShortage
+          hearts={hearts}
+          required={heartCost}
+          onStart={() => router.replace(`/lesson/${courseId}/${lessonId}` as never)}
+          onBack={() => router.back()}
+        />
+      </View>
+    )
+  }
+
   // エラー発生時
   if (error) {
     return (
@@ -392,6 +416,8 @@ export default function LessonPlayScreen() {
   // 視点（レッスンは常に先手視点）
   const perspective: Perspective = 'sente'
 
+  // ヒントの文を駒猫が言っているか（とがめる手の一言・相手の手番の文が出ているときは出さない）
+  const showsHintText = !!game.hint.message && !game.refutationMessage && !game.isOpponentThinking
   // 説明・クイズの見出しの上の文字（「美濃囲いの形と特徴 · 2 / 6」）
   const stepLabel = `${lessonData?.title ?? ''} · ${game.problem.index + 1} / ${game.problem.total}`
 
@@ -425,14 +451,16 @@ export default function LessonPlayScreen() {
               style={styles.progressBar}
             />
             {usesHearts ? (
-              <View
+              <TouchableOpacity
                 style={styles.hearts}
-                accessible
+                onPress={() => setIsHeartsSheetVisible(true)}
+                accessibilityRole="button"
                 accessibilityLabel={`ハート ${hearts?.current ?? '-'}`}
+                hitSlop={8}
               >
                 <HeartIcon size={20} />
                 <Text style={styles.heartsText}>{hearts?.current ?? '-'}</Text>
-              </View>
+              </TouchableOpacity>
             ) : isReviewLesson ? (
               <View
                 style={styles.lectureChip}
@@ -486,7 +514,7 @@ export default function LessonPlayScreen() {
             <View style={styles.commentArea}>
               <KomanekoComment
                 variant="peek"
-                label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
+                label={`問題 ${game.problem.index + 1} / ${game.problem.total}${showsHintText ? '・ヒント' : ''}`}
                 message={
                   game.refutationMessage ??
                   (game.isOpponentThinking
@@ -565,6 +593,11 @@ export default function LessonPlayScreen() {
         )}
         <View style={{ height: insets.bottom }} />
       </View>
+      <HeartsInfoSheet
+        visible={isHeartsSheetVisible}
+        hearts={hearts}
+        onClose={() => setIsHeartsSheetVisible(false)}
+      />
     </>
   )
 }

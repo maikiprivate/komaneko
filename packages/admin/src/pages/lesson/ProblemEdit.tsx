@@ -9,9 +9,8 @@
  */
 
 import {
+  LESSON_STEP_LIMITS,
   type LessonStepType,
-  type MoveHint,
-  moveStepHint,
   normalizeLessonStepType,
   validateLessonStepContent,
 } from '@komaneko/shared'
@@ -40,6 +39,12 @@ import {
   toggleArrow,
   toggleHighlight,
 } from '../../lib/lesson/lectureStep'
+import {
+  EMPTY_MOVE_HINT_DRAFT,
+  type MoveHintDraft,
+  buildMoveStepContent,
+  toMoveHintDraft,
+} from '../../lib/lesson/moveHintDraft'
 import {
   PASS_MOVE,
   addMoveAtPath,
@@ -87,8 +92,8 @@ interface UiProblem {
   type: LessonStepType
   /** 説明・クイズの下書き（指す問題はなし） */
   lecture?: LectureDraft
-  /** 指す問題のヒント（応用・実戦の自動生成の問題。保存のときにそのまま残す） */
-  moveHint?: MoveHint
+  /** 指す問題のヒント（content.hint）の下書き。空ならヒントなし（アプリは答えの駒を光らせる） */
+  moveHint?: MoveHintDraft
   /** 新規作成の問題かどうか（APIに未保存） */
   isNew?: boolean
 }
@@ -142,9 +147,7 @@ function toUiProblem(apiProblem: ApiProblem): UiProblem {
     explanation: apiProblem.explanation ?? '',
     moveTree,
     type,
-    ...(moveStepHint(apiProblem.content) && {
-      moveHint: moveStepHint(apiProblem.content) ?? undefined,
-    }),
+    moveHint: toMoveHintDraft(apiProblem.content),
   }
 }
 
@@ -411,6 +414,20 @@ export function ProblemEdit() {
     [problems, selectedIndex, selectedProblem],
   )
 
+  // ヒント変更
+  const handleMoveHintChange = useCallback(
+    (patch: Partial<MoveHintDraft>) => {
+      if (!selectedProblem) return
+      const newProblems = [...problems]
+      newProblems[selectedIndex] = {
+        ...selectedProblem,
+        moveHint: { ...(selectedProblem.moveHint ?? EMPTY_MOVE_HINT_DRAFT), ...patch },
+      }
+      setProblems(newProblems)
+    },
+    [problems, selectedIndex, selectedProblem],
+  )
+
   // 解説文変更
   const handleExplanationChange = useCallback(
     (value: string) => {
@@ -546,6 +563,8 @@ export function ProblemEdit() {
             errors: validateLessonStepContent(problem.type, content),
           }
         }
+        // ヒント（文と見る場所）。どちらも空なら null
+        const content = buildMoveStepContent(problem.moveHint ?? EMPTY_MOVE_HINT_DRAFT)
         return {
           problem,
           data: {
@@ -555,10 +574,9 @@ export function ProblemEdit() {
             instruction: problem.instruction,
             explanation: problem.explanation,
             type: 'move' as const,
-            // ヒント（応用・実戦）は残す。ないときは null
-            content: problem.moveHint ? { hint: problem.moveHint } : null,
+            content,
           },
-          errors: [] as string[],
+          errors: validateLessonStepContent('move', content),
         }
       })
       const invalid = payloads.flatMap(({ errors }, i) =>
@@ -1192,6 +1210,46 @@ export function ProblemEdit() {
                     onChange={(e) => handleInstructionChange(e.target.value)}
                     className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
                     placeholder="歩を前に進めてにゃ！"
+                  />
+                </div>
+
+                {/* ヒント（ヒントのボタンで駒猫が言う文と、光らせるマス） */}
+                <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+                  <label
+                    htmlFor="move-hint-text"
+                    className="block text-sm font-medium text-slate-700 mb-1"
+                  >
+                    ヒント（ヒントのボタンで駒猫が言う）
+                  </label>
+                  <p className="text-xs text-slate-400 mb-2">
+                    書くと、ヒントのボタンで答えの駒は光らせず、この文と見る場所を出す（1手目だけ。2手目からは答えの駒を光らせる）。空欄なら答えの駒を光らせる
+                  </p>
+                  <textarea
+                    id="move-hint-text"
+                    value={selectedProblem?.moveHint?.text ?? ''}
+                    onChange={(e) => handleMoveHintChange({ text: e.target.value })}
+                    rows={2}
+                    maxLength={LESSON_STEP_LIMITS.moveHintText}
+                    className="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-y"
+                    placeholder="答えは言わず、見る場所と考え方を言うにゃ（空欄なら答えの駒を光らせる）"
+                  />
+                  <div className="mt-1 text-right text-xs text-slate-400">
+                    {(selectedProblem?.moveHint?.text ?? '').length} /{' '}
+                    {LESSON_STEP_LIMITS.moveHintText}
+                  </div>
+                  <label
+                    htmlFor="move-hint-squares"
+                    className="block text-xs font-medium text-slate-600 mb-1"
+                  >
+                    見る場所（光らせるマス。SFEN のマスを空白で区切る。例: 5a 4b）
+                  </label>
+                  <input
+                    id="move-hint-squares"
+                    type="text"
+                    value={selectedProblem?.moveHint?.squares ?? ''}
+                    onChange={(e) => handleMoveHintChange({ squares: e.target.value })}
+                    className="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+                    placeholder="（なし）"
                   />
                 </div>
 
