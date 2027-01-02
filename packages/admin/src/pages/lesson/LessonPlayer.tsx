@@ -439,12 +439,16 @@ function PanelButton({
   )
 }
 
-/** 一覧に出す一言（説明は見出し、クイズは問い、指す問題は指示文） */
+/** 一覧に出す一言（説明・対局は見出し、クイズは問い、指す問題は指示文） */
 function stepSummary(problem: ApiProblem): string {
   const content = (problem.content ?? {}) as { title?: string; question?: string }
   const type = stepTypeOf(problem)
   const text =
-    type === 'slide' ? content.title : type === 'quiz' ? content.question : problem.instruction
+    type === 'slide' || type === 'match'
+      ? content.title
+      : type === 'quiz'
+        ? content.question
+        : problem.instruction
   return (text ?? '').replace(/\s+/g, ' ') || '（なし）'
 }
 

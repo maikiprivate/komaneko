@@ -9,7 +9,8 @@ import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 're
 
 import peekImage from '../../../../../app/assets/images/character/peek.png'
 import type { useLessonGame } from '../../../../../app/hooks/useLessonGame'
-import { getDialogueMessage } from '../../../../../app/lib/dialogue'
+// lib/dialogue の index は React Native のフックも読むので、セリフを選ぶ関数だけを読む
+import { getDialogueMessage } from '../../../../../app/lib/dialogue/getDialogueMessage'
 import { computeBoardLayout } from '../../../../../app/lib/shogi/boardLayout'
 import { getPieceStandOrder } from '../../../../../app/lib/shogi/perspective'
 import { PIECE_STAND_HEIGHT, PieceStand, PlayBoard } from './boards'

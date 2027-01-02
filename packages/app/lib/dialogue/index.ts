@@ -83,8 +83,8 @@ export { buildUserContext, getTimeOfDay } from './dialogueContext'
 export { selectDialogue, selectDialogueWithPriority } from './selectDialogue'
 
 // Reactフック
+export { getDialogueMessage } from './getDialogueMessage'
 export {
-  getDialogueMessage,
   useDialogue,
   useDialogueWithContext,
   useDialogueWithPriority,
