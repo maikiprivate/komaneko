@@ -8,25 +8,51 @@
  */
 
 import { Stack, router, useLocalSearchParams } from 'expo-router'
-import { useEffect, useState } from 'react'
-import { Image, StyleSheet, View, useWindowDimensions } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { Animated, Image, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 import { RegisterPromptModal } from '@/components/auth/RegisterPromptModal'
 import { LessonFeedbackCard } from '@/components/feedback/LessonFeedbackCard'
 import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
+import { SkipSuggestSheet } from '@/components/lesson/SkipSuggestSheet'
 import { PrimaryButton, ProgressBar, SecondaryButton, Text, TextButton } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
-import { type LessonSummary, getCourse } from '@/lib/api/lesson'
+import { type CourseDetailData, type LessonSummary, getCourse } from '@/lib/api/lesson'
+import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
+import { getJstDateString } from '@/lib/daily/dailyState'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { findNextLesson } from '@/lib/lesson/nextLesson'
+import {
+  type PerfectRun,
+  dismissSkipSuggest,
+  readPerfectRun,
+  readSkipSuggestDismissed,
+  skipSuggestion,
+} from '@/lib/skipTest/suggest'
+
+/** 結果を見せてから、飛び級テストを勧めるまで（紙吹雪と数字を先に見せる） */
+const SUGGEST_DELAY_MS = 900
 
 const confettiBackground = require('@/assets/images/background/confetti.png')
+
+/** 紙吹雪を見出しの少し上で消す（文字に重ならないように）。消えはじめてから消えきるまでの高さ */
+const CONFETTI_FADE = 56
+/** 見出しの上に空けるすきま */
+const CONFETTI_GAP = 4
+/** この高さより低い画面（SE など）では、駒猫の丸を小さくする */
+const COMPACT_HEIGHT = 720
 const characterImage = require('@/assets/images/character/sitting.png')
 
 export default function LessonResultScreen() {
   const { colors, palette } = useTheme()
-  const { width: screenWidth } = useWindowDimensions()
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions()
+  const compact = screenHeight < COMPACT_HEIGHT
+  // 見出し（レッスン完了！）の上の位置。紙吹雪はここで消えきるようにする（測るまでは出さない）
+  const [messageTop, setMessageTop] = useState<number | null>(null)
+  const scrollY = useRef(new Animated.Value(0)).current
+  const confettiShift = useRef(Animated.multiply(scrollY, -1)).current
   const insets = useSafeAreaInsets()
   const { hearts } = useHearts()
   const params = useLocalSearchParams<{
@@ -41,12 +67,15 @@ export default function LessonResultScreen() {
   // 次のレッスン（同じコースの並びで次。ユニットをまたぐ。最後のレッスンなら null）。
   // 読めなかったときも null にして「終了する」だけ出す
   const [nextLesson, setNextLesson] = useState<LessonSummary | null>(null)
+  const [course, setCourse] = useState<CourseDetailData | null>(null)
   useEffect(() => {
     if (!params.courseId || !params.lessonId) return
     let cancelled = false
     getCourse(params.courseId)
       .then((course) => {
-        if (!cancelled) setNextLesson(findNextLesson(course, params.lessonId))
+        if (cancelled) return
+        setCourse(course)
+        setNextLesson(findNextLesson(course, params.lessonId))
       })
       .catch((err) => {
         console.warn('[LessonResult] 次のレッスンを読めませんでした:', err)
@@ -55,6 +84,60 @@ export default function LessonResultScreen() {
       cancelled = true
     }
   }, [params.courseId, params.lessonId])
+
+  // 連続で正解した人に飛び級テストを勧める（lib/skipTest/suggest.ts）。
+  // 読めないとき（古いサーバー・通信できない）は勧めない
+  const [suggestData, setSuggestData] = useState<{
+    skip: SkipTestCourses | null
+    run: PerfectRun | null
+    dismissedDate: string | null
+  } | null>(null)
+  useEffect(() => {
+    if (!params.courseId) return
+    let cancelled = false
+    Promise.all([
+      getSkipTestCourses().catch(() => null),
+      readPerfectRun(),
+      readSkipSuggestDismissed(params.courseId),
+    ]).then(([skip, run, dismissedDate]) => {
+      if (!cancelled) setSuggestData({ skip, run, dismissedDate })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [params.courseId])
+
+  const skipCourse = suggestData?.skip?.courses.find((c) => c.courseId === params.courseId) ?? null
+  // 一度決めたら、ハートが回復しても「受ける」に変わるだけで、出す・出さないは変えない
+  const [suggestion, setSuggestion] = useState<'ready' | 'no_hearts' | null | undefined>(undefined)
+  const [suggestOpen, setSuggestOpen] = useState(false)
+  // ゲストに登録を勧めるモーダルが出たら、重ねて出さない
+  const registerShownRef = useRef(false)
+  const heartsCurrent = hearts?.current ?? null
+  useEffect(() => {
+    if (suggestion !== undefined || !suggestData || !course || heartsCurrent === null) return
+    if (!params.courseId || !params.lessonId) return
+    setSuggestion(
+      skipSuggestion({
+        courseId: params.courseId,
+        lessonId: params.lessonId,
+        run: suggestData.run,
+        skipCourse,
+        rules: suggestData.skip?.rules ?? null,
+        course,
+        hearts: heartsCurrent,
+        dismissedDate: suggestData.dismissedDate,
+        today: getJstDateString(),
+      }),
+    )
+  }, [suggestion, suggestData, course, heartsCurrent, skipCourse, params.courseId, params.lessonId])
+  useEffect(() => {
+    if (!suggestion) return
+    const timer = setTimeout(() => {
+      if (!registerShownRef.current) setSuggestOpen(true)
+    }, SUGGEST_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [suggestion])
 
   // 必須パラメータの検証
   if (!params.courseId || !params.lessonId) {
@@ -105,6 +188,21 @@ export default function LessonResultScreen() {
     )
   }
 
+  // 飛び級テストへ（決まりの画面で、もう一度「はじめる」を押してからハートを使う）
+  // 押したらその日はこの章で勧めない（決まりの画面でやめても、またすぐには出さない）
+  const handleStartSkip = () => {
+    setSuggestOpen(false)
+    dismissSkipSuggest(params.courseId, getJstDateString())
+    router.dismissAll()
+    router.push(`/skip-test/${params.courseId}`)
+  }
+
+  // あとで: その日はこの章で出さない
+  const handleSkipLater = () => {
+    setSuggestOpen(false)
+    dismissSkipSuggest(params.courseId, getJstDateString())
+  }
+
   // 次のレッスンへ
   const handleNextLesson = () => {
     if (nextLesson) {
@@ -122,35 +220,93 @@ export default function LessonResultScreen() {
         }}
       />
       {/* ゲストには、何回か終えたあとに1回だけ登録を勧める */}
-      <RegisterPromptModal />
+      <RegisterPromptModal
+        onShown={() => {
+          registerShownRef.current = true
+        }}
+      />
+      {suggestion && suggestData?.skip && (
+        <SkipSuggestSheet
+          visible={suggestOpen}
+          courseTitle={course?.title ?? ''}
+          rules={suggestData.skip.rules}
+          hearts={hearts}
+          onStart={handleStartSkip}
+          onLater={handleSkipLater}
+        />
+      )}
       <View style={[styles.background, { backgroundColor: palette.cream }]}>
-        <View style={styles.confettiContainer}>
-          <Image
-            source={confettiBackground}
-            style={{ width: screenWidth, height: screenWidth * 1.5 }}
-            resizeMode="cover"
-          />
-        </View>
-        <View
-          style={[
+        {/* 紙吹雪は駒猫のまわりだけ。見出しの少し上でクリーム色に溶かして、文字に重ねない。
+            スクロールの外に置いて、スクロールに合わせて動かす。スクロールはステータスバーの下から
+            （iOS のスクロールのふちのぼかしが、ステータスバーのところの紙吹雪にかからないように） */}
+        {messageTop !== null && messageTop > CONFETTI_FADE && (
+          <Animated.View
+            style={[
+              styles.confettiContainer,
+              {
+                height: insets.top + messageTop - CONFETTI_GAP,
+                transform: [{ translateY: confettiShift }],
+              },
+            ]}
+            pointerEvents="none"
+          >
+            <Image
+              source={confettiBackground}
+              style={{ width: screenWidth, height: screenWidth * 1.5 }}
+              resizeMode="cover"
+            />
+            <View style={styles.confettiFade} pointerEvents="none">
+              <Svg width={screenWidth} height={CONFETTI_FADE} pointerEvents="none">
+                <Defs>
+                  <LinearGradient id="confettiFade" x1="0" y1="0" x2="0" y2="1">
+                    <Stop offset="0" stopColor={palette.cream} stopOpacity="0" />
+                    <Stop offset="1" stopColor={palette.cream} stopOpacity="1" />
+                  </LinearGradient>
+                </Defs>
+                <Rect width={screenWidth} height={CONFETTI_FADE} fill="url(#confettiFade)" />
+              </Svg>
+            </View>
+          </Animated.View>
+        )}
+        <Animated.ScrollView
+          style={[styles.scroll, { marginTop: insets.top }]}
+          contentContainerStyle={[
             styles.container,
             {
-              paddingTop: insets.top,
               paddingBottom: insets.bottom + 24,
             },
           ]}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+          scrollEventThrottle={16}
+          onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], {
+            useNativeDriver: true,
+          })}
         >
           <View style={styles.spacerTop} />
 
           {/* 駒猫キャラクター（丸フレーム付き） */}
           <View style={styles.characterSection}>
-            <View style={[styles.characterFrame, { backgroundColor: palette.greenSoft }]}>
-              <Image source={characterImage} style={styles.characterImage} resizeMode="contain" />
+            <View
+              style={[
+                styles.characterFrame,
+                compact && styles.characterFrameCompact,
+                { backgroundColor: palette.greenSoft },
+              ]}
+            >
+              <Image
+                source={characterImage}
+                style={[styles.characterImage, compact && styles.characterImageCompact]}
+                resizeMode="contain"
+              />
             </View>
           </View>
 
           {/* タイトルとメッセージ */}
-          <View style={styles.messageSection}>
+          <View
+            style={[styles.messageSection, compact && styles.messageSectionCompact]}
+            onLayout={(e) => setMessageTop(e.nativeEvent.layout.y)}
+          >
             <Text style={[styles.title, { color: palette.orange }]}>レッスン完了！</Text>
             <Text style={[styles.comment, { color: colors.text.secondary }]}>{getMessage()}</Text>
           </View>
@@ -243,7 +399,7 @@ export default function LessonResultScreen() {
               <PrimaryButton label="終了する" onPress={handleGoHome} />
             )}
           </View>
-        </View>
+        </Animated.ScrollView>
       </View>
     </>
   )
@@ -260,6 +416,9 @@ const styles = StyleSheet.create({
   background: {
     flex: 1,
   },
+  scroll: {
+    flex: 1,
+  },
   confettiContainer: {
     position: 'absolute',
     top: 0,
@@ -267,8 +426,13 @@ const styles = StyleSheet.create({
     right: 0,
     overflow: 'hidden',
   },
+  confettiFade: {
+    position: 'absolute',
+    left: 0,
+    bottom: 0,
+  },
   container: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: 24,
   },
   spacerTop: {
@@ -291,9 +455,22 @@ const styles = StyleSheet.create({
     height: 200,
     marginTop: 30,
   },
+  characterFrameCompact: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+  },
+  characterImageCompact: {
+    width: 150,
+    height: 150,
+    marginTop: 22,
+  },
   messageSection: {
     alignItems: 'center',
     marginBottom: 32,
+  },
+  messageSectionCompact: {
+    marginBottom: 20,
   },
   title: {
     fontSize: 32,
@@ -371,5 +548,7 @@ const styles = StyleSheet.create({
   },
   actions: {
     gap: 12,
+    // 感想のカードとのあいだ（下の余白が縮んで0になっても、カードの上と同じだけ空ける）
+    marginTop: 16,
   },
 })

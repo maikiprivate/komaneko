@@ -4,15 +4,8 @@
  * - ログイン/ログアウト時に状態を更新
  */
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react'
+import { type ReactNode, createContext, useContext, useEffect, useState } from 'react'
 
-import { ApiError } from '../api/client'
 import {
   createGuestApi,
   deleteAccountApi,
@@ -23,20 +16,22 @@ import {
   registerApi,
   upgradeGuestApi,
 } from '../api/auth'
+import { ApiError } from '../api/client'
 import { clearDailyCache } from '../daily/dailyCache'
 import { clearHeartsCache } from '../hearts/useHearts'
 import { markExperienceQuestionPending } from '../skipTest/experience'
+import { clearSkipSuggest } from '../skipTest/suggest'
 import { clearLocalData } from '../storage/localData'
 import { resetStreakData } from '../streak/streakStorage'
-import { clearToken, getToken, saveToken } from './tokenStorage'
 import {
-  getAuthState,
-  setAuthState,
-  clearAuthState,
   type AuthState,
   type SignupParams,
+  clearAuthState,
+  getAuthState,
+  setAuthState,
 } from './authStorage'
 import { isInvalidSessionError, toAuthState } from './session'
+import { clearToken, getToken, saveToken } from './tokenStorage'
 
 export interface AuthContextType {
   /** 認証済みかどうか（ゲストも true） */
@@ -171,6 +166,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     clearDailyCache()
     clearHeartsCache()
     await resetStreakData()
+    await clearSkipSuggest()
     // 最初に「将棋はどのくらい知ってる？」を聞く（(tabs)/_layout が開く）
     await markExperienceQuestionPending()
 
@@ -210,6 +206,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     clearDailyCache()
     clearHeartsCache()
     await resetStreakData()
+    await clearSkipSuggest()
     await clearToken()
     await clearAuthState()
     setAuthStateLocal({ isAuthenticated: false })

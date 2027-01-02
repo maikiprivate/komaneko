@@ -81,6 +81,9 @@ export function PrimaryButton({
                   styles.primaryText,
                 ]}
                 numberOfLines={1}
+                // 幅の狭い画面（SE など）で長い文が「…」で切れないよう、少しだけ小さくして収める
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
               >
                 {label}
               </Text>

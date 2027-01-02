@@ -1,16 +1,88 @@
 [
- {"id":"1A","sfen":"9/9/9/2s6/3g1n3/4S4/1P7/7G1/9 b - 1","instruction":"タダで取れる相手の駒を取るにゃ！","moveTree":[["5f4e"]]},
- {"id":"1B","sfen":"9/9/g1s1g4/3p5/9/9/2N6/6G2/9 b - 1","instruction":"桂で、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。","moveTree":[["7g8e","9c8c","8e7c+"]]},
- {"id":"2A","sfen":"2nk5/2g6/2SS1p3/9/9/9/9/9/9 b G 1","instruction":"1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。","moveTree":[["G*5b"]]},
- {"id":"2B","sfen":"3p1ksp1/9/5SS2/9/9/9/9/9/9 b S 1","instruction":"1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。","moveTree":[["S*5b"]]},
- {"id":"3A","sfen":"9/9/3s5/4g4/5S3/9/1B7/3G5/9 b - 1","instruction":"相手の金を取るにゃ。取り合いになっても、いちばん得をする取り方を選ぶにゃ！","moveTree":[["4e5d"]]},
- {"id":"3B","sfen":"b1k6/1R7/p8/9/9/9/9/9/9 b R 1","instruction":"1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。","moveTree":[["R*8a"]]},
- {"id":"4A","sfen":"9/9/2sg2g2/3p2p2/4S2S1/2N6/9/6R2/9 b - 1","instruction":"相手の歩が2つ取れるにゃ。それぞれのマスに利いている駒の数をくらべて、得をする取り方を選ぶにゃ！","moveTree":[["2e3d"]]},
- {"id":"4B","sfen":"lnsgk1snl/1r4gb1/1pppppppp/p8/9/P1PPPP3/1PB3PPP/2SRG2K1/LN3GSNL b - 1","instruction":"美濃囲いを完成させる手を指すにゃ！","moveTree":[["3i3h"]]},
- {"id":"5A","sfen":"3l5/9/7n1/9/3n2p2/3G2S2/9/9/9 b - 1","instruction":"相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！","moveTree":[["3f2e"],["3f4e"],["3f2g"]]},
- {"id":"5B","sfen":"9/1b7/9/8p/9/5G3/9/8R/9 b - 1","instruction":"相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！","moveTree":[["4f4e"],["4f3e"],["4f5f"],["4f3f"],["4f4g"]]},
- {"id":"6A","sfen":"ln1g5/1ks1g4/pp7/1S1p5/9/9/9/9/9 b GN 1","instruction":"3手詰めにゃ。王手をして、相手が応じたあと、もう一度王手して詰ませるにゃ！持ち駒も使えるにゃ。","moveTree":[["N*7d","8b9b","G*8b"]],"addKing":true},
- {"id":"6B","sfen":"ln7/1k1S5/p1p6/2+Bp5/3+R5/9/9/9/9 b R 1","instruction":"3手詰めにゃ。王手をして、相手が応じたあと、もう一度王手して詰ませるにゃ！持ち駒も使えるにゃ。","moveTree":[["6e8e","8b7b","R*8b"]],"addKing":true},
- {"id":"7A","sfen":"lnsg1gsnl/1r3k1b1/2pppppp1/p7p/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1","instruction":"相手が飛車先の歩を８五まで伸ばしてきたにゃ。次に８六歩とぶつけてくるにゃ。どう備えるかを考えるにゃ！","moveTree":[["8h7g"],["7i7h"]]},
- {"id":"7B","sfen":"l1sgkgsnl/1r5b1/2n1p1p2/p1pp1p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1","instruction":"中飛車の飛車を、いちばん働かせる手を考えるにゃ！","moveTree":[["5e5d","5c5d","5h5d"]]}
+  {
+    "id": "1A",
+    "sfen": "9/9/9/2s6/3g1n3/4S4/1P7/7G1/9 b - 1",
+    "instruction": "タダで取れる相手の駒を取るにゃ！",
+    "moveTree": [["5f4e"]]
+  },
+  {
+    "id": "1B",
+    "sfen": "9/9/g1s1g4/3p5/9/9/2N6/6G2/9 b - 1",
+    "instruction": "桂で、相手の駒2つを一度にねらうにゃ！これを「両取り」というにゃ。",
+    "moveTree": [["7g8e", "9c8c", "8e7c+"]]
+  },
+  {
+    "id": "2A",
+    "sfen": "2nk5/2g6/2SS1p3/9/9/9/9/9/9 b G 1",
+    "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+    "moveTree": [["G*5b"]]
+  },
+  {
+    "id": "2B",
+    "sfen": "3p1ksp1/9/5SS2/9/9/9/9/9/9 b S 1",
+    "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+    "moveTree": [["S*5b"]]
+  },
+  {
+    "id": "3A",
+    "sfen": "9/9/3s5/4g4/5S3/9/1B7/3G5/9 b - 1",
+    "instruction": "相手の金を取るにゃ。取り合いになっても、いちばん得をする取り方を選ぶにゃ！",
+    "moveTree": [["4e5d"]]
+  },
+  {
+    "id": "3B",
+    "sfen": "b1k6/1R7/p8/9/9/9/9/9/9 b R 1",
+    "instruction": "1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。",
+    "moveTree": [["R*8a"]]
+  },
+  {
+    "id": "4A",
+    "sfen": "9/9/2sg2g2/3p2p2/4S2S1/2N6/9/6R2/9 b - 1",
+    "instruction": "相手の歩が2つ取れるにゃ。それぞれのマスに利いている駒の数をくらべて、得をする取り方を選ぶにゃ！",
+    "moveTree": [["2e3d"]]
+  },
+  {
+    "id": "4B",
+    "sfen": "lnsgk1snl/1r4gb1/1pppppppp/p8/9/P1PPPP3/1PB3PPP/2SRG2K1/LN3GSNL b - 1",
+    "instruction": "美濃囲いを完成させる手を指すにゃ！",
+    "moveTree": [["3i3h"]]
+  },
+  {
+    "id": "5A",
+    "sfen": "3l5/9/7n1/9/3n2p2/3G2S2/9/9/9 b - 1",
+    "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+    "moveTree": [["3f2e"], ["3f4e"], ["3f2g"]]
+  },
+  {
+    "id": "5B",
+    "sfen": "9/1b7/9/8p/9/5G3/9/8R/9 b - 1",
+    "instruction": "相手の駒が、自分の駒をねらっているにゃ。タダで取れそうな相手の駒もあるにゃ。相手の狙いを読んで、守るか攻めるかを決めるにゃ！",
+    "moveTree": [["4f4e"], ["4f3e"], ["4f5f"], ["4f3f"], ["4f4g"]]
+  },
+  {
+    "id": "6A",
+    "sfen": "ln1g5/1ks1g4/pp7/1S1p5/9/9/9/9/9 b GN 1",
+    "instruction": "3手詰めにゃ。王手をして、相手が応じたあと、もう一度王手して詰ませるにゃ！持ち駒も使えるにゃ。",
+    "moveTree": [["N*7d", "8b9b", "G*8b"]],
+    "addKing": true
+  },
+  {
+    "id": "6B",
+    "sfen": "ln7/1k1S5/p1p6/2+Bp5/3+R5/9/9/9/9 b R 1",
+    "instruction": "3手詰めにゃ。王手をして、相手が応じたあと、もう一度王手して詰ませるにゃ！持ち駒も使えるにゃ。",
+    "moveTree": [["6e8e", "8b7b", "R*8b"]],
+    "addKing": true
+  },
+  {
+    "id": "7A",
+    "sfen": "lnsg1gsnl/1r3k1b1/2pppppp1/p7p/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
+    "instruction": "相手が飛車先の歩を８五まで伸ばしてきたにゃ。次に８六歩とぶつけてくるにゃ。どう備えるかを考えるにゃ！",
+    "moveTree": [["8h7g"], ["7i7h"]]
+  },
+  {
+    "id": "7B",
+    "sfen": "l1sgkgsnl/1r5b1/2n1p1p2/p1pp1p1pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+    "instruction": "中飛車の飛車を、いちばん働かせる手を考えるにゃ！",
+    "moveTree": [["5e5d", "5c5d", "5h5d"]]
+  }
 ]

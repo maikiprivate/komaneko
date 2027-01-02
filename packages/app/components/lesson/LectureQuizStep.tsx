@@ -4,7 +4,7 @@
  * 問い、任意の盤の図、選択肢 2〜4。選ぶと正誤と解説のシートを出す。
  * - 正解: 選んだ答えを緑で示し、シートは緑の「正解！」
  * - 間違い: 選んだ答えは赤い枠、正解の答えを緑で示す。シートはオレンジの「おしい！」
- * 間違えてもハートは減らない。点数も記録しない。
+ * 間違えてもハートは減らない。点数はサーバーに送らない（正誤は onAnswer で知らせる。飛び級の勧めの「連続正解」に使う）。
  *
  * 詳細: docs/designs/lesson-lecture-steps.md
  */
@@ -36,11 +36,19 @@ interface LectureQuizStepProps {
   label: string
   isLast: boolean
   onNext: () => void
+  /** 答えたとき（1回だけ。正解なら true） */
+  onAnswer?: (correct: boolean) => void
 }
 
 type ChoiceState = 'idle' | 'correct' | 'wrong' | 'dimmed'
 
-export function LectureQuizStep({ content, label, isLast, onNext }: LectureQuizStepProps) {
+export function LectureQuizStep({
+  content,
+  label,
+  isLast,
+  onNext,
+  onAnswer,
+}: LectureQuizStepProps) {
   const { width, height } = useWindowDimensions()
   const [picked, setPicked] = useState<number | null>(null)
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -95,7 +103,11 @@ export function LectureQuizStep({ content, label, isLast, onNext }: LectureQuizS
                 text={choice}
                 state={stateOf(index)}
                 disabled={answered}
-                onPress={() => setPicked(index)}
+                onPress={() => {
+                  if (answered) return
+                  setPicked(index)
+                  onAnswer?.(index === content.answerIndex)
+                }}
               />
             ))}
           </View>

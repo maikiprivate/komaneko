@@ -5,7 +5,7 @@
  */
 
 import { router } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Image, Modal, StyleSheet, View } from 'react-native'
 
 import { PrimaryButton, Text, TextButton } from '@/components/ui'
@@ -21,9 +21,12 @@ const { palette } = Colors
 /**
  * レッスン結果の画面に置く。ゲストのときだけ、終えたレッスンを数えて、決めた回数で1回だけ出す
  */
-export function RegisterPromptModal() {
+export function RegisterPromptModal({ onShown }: { onShown?: () => void } = {}) {
   const { isGuest } = useAuth()
   const [visible, setVisible] = useState(false)
+  // 出すと決めたときに知らせる（変わっても数え直さないよう ref で持つ）
+  const onShownRef = useRef(onShown)
+  onShownRef.current = onShown
 
   useEffect(() => {
     if (!isGuest) return
@@ -32,6 +35,7 @@ export function RegisterPromptModal() {
       if (cancelled || !show) return
       setVisible(true)
       markRegisterPromptShown()
+      onShownRef.current?.()
     })
     return () => {
       cancelled = true
