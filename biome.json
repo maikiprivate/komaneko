@@ -38,6 +38,8 @@
       "packages/admin/scripts/lesson-autogen/output",
       "packages/admin/scripts/content-audit/yaneuraou/strict.json",
       "packages/admin/scripts/content-audit/yaneuraou/choice.json",
+      "packages/admin/scripts/lesson-autogen/patterns/senpoBank.json",
+      "packages/admin/scripts/lesson-autogen/patterns/senpoReads.json",
       "packages/api/generated",
       "packages/api/scripts/kifu/yaneuraou/output"
     ]

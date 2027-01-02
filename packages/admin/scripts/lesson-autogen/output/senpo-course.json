@@ -193,26 +193,26 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1gkgsnl/1r1s3b1/ppp1ppppp/3p5/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/pppppp3/6ppp/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6g6f"
                     ]
                   ],
-                  "instruction": "四間飛車の始まりにゃ。角の通り道（角道）を、歩で止めるにゃ！",
+                  "instruction": "四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！",
                   "explanation": "６六歩で角道を止めたにゃ。角を交換されにくくなって、まずはしっかり守る形にゃ。四間飛車は、守ってから戦う作戦にゃ。"
                 },
                 {
                   "order": 9,
-                  "sfen": "ln1gkgsnl/1r1s3b1/pp1ppppp1/2p5p/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/pppppp1p1/6p1p/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h6h"
                     ]
                   ],
-                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "instruction": "角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。",
                   "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
                 }
               ]
@@ -391,38 +391,38 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsg1gsnl/1r3k1b1/2pppppp1/p7p/1p7/P1PP4P/1P2PPPP1/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1p1pp1pp/3p2p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "8h7g"
                     ]
                   ],
-                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！",
                   "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1g1gsnl/1r1s1k1b1/3pppppp/p1p6/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/2pppp1pp/p5p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5i4h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組んでいくにゃ。"
                 },
                 {
                   "order": 9,
-                  "sfen": "ln2kgsnl/1r1sg2b1/2p1ppppp/p2p5/1p7/P1PP5/1PB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/3ppp1pp/p1p3p2/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "4h3h"
                     ]
                   ],
-                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "instruction": "玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！",
                   "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
                 }
               ]
@@ -607,38 +607,38 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "l2g1gsnl/1r1s1k1b1/2npppppp/p1p6/1p7/2PP4P/PPB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "ln2kgsnl/1r1sg2b1/p1p1pp1p1/3p2p1p/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3h2h"
                     ]
                   ],
-                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "instruction": "玉を、美濃囲いの玉の場所に入れるにゃ！",
                   "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
                 },
                 {
                   "order": 8,
-                  "sfen": "ln1g1gsnl/1r1s2kb1/2p1ppp1p/p2p3p1/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+                  "sfen": "l1sg1gsnl/1r3k1b1/2n1pp2p/p1pp2pp1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "instruction": "玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！",
                   "explanation": "３八銀で「片美濃囲い」ができたにゃ。玉２八・銀３八・金４九の形にゃ。玉のすぐ横を銀が守るにゃ。"
                 },
                 {
                   "order": 9,
-                  "sfen": "ln3gsnl/1r1sgk1b1/2p1ppp2/p2p3pp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "lns2gsnl/1r2gk1b1/2p1pp3/p2p2ppp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6i5h"
                     ]
                   ],
-                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "instruction": "片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！",
                   "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
                 }
               ]
@@ -706,14 +706,14 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "l1sgkgsnl/1r5b1/ppnpppppp/2p6/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h6h"
                     ]
                   ],
-                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "instruction": "角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。",
                   "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
                 },
                 {
@@ -740,14 +740,14 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsgkgsnl/1r5b1/2ppppppp/p8/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1p1/6p1p/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "8h7g"
                     ]
                   ],
-                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！",
                   "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
                 },
                 {
@@ -780,14 +780,14 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppp1p/7p1/1p7/2PP5/PPB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/3ppp1pp/p1p3p2/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5i4h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組んでいくにゃ。"
                 },
                 {
@@ -820,14 +820,14 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lns2gsnl/1r2g1kb1/2p1pppp1/p2p4p/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3h2h"
                     ]
                   ],
-                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "instruction": "玉を、美濃囲いの玉の場所に入れるにゃ！",
                   "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
                 }
               ]
@@ -987,26 +987,26 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "l2g1gsnl/1r1s2kb1/2n1ppp2/p1pp3pp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/2nppp3/p1p3ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "4g4f"
                     ]
                   ],
-                  "instruction": "高美濃にしていくにゃ。上の段の金の、右斜め前にいる歩を突くにゃ！金の上がる場所を空けるにゃ。",
+                  "instruction": "本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！",
                   "explanation": "４六歩で、金の上がる場所を空けたにゃ。次は金を斜め前へ上がるにゃ。"
                 },
                 {
                   "order": 8,
-                  "sfen": "ln3gsnl/1r1sgk1b1/4ppp2/p1pp3pp/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sg1kb1/2nppp3/p1p3ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5h4g"
                     ]
                   ],
-                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "instruction": "あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、上のほうの守りが厚くなったにゃ。"
                 }
               ]
@@ -1124,51 +1124,91 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lns1kgsnl/1r2g2b1/ppp1ppppp/3p5/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/ppp1pp1pp/3p2p2/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h6h"
                     ]
                   ],
-                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "instruction": "角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。",
                   "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
                 },
                 {
                   "order": 6,
-                  "sfen": "lnsgkgsnl/1r5b1/p1ppppp1p/7p1/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/p1pppp1pp/6p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "8h7g"
                     ]
                   ],
-                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！",
                   "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
                 },
                 {
                   "order": 7,
-                  "sfen": "l4gsnl/1r1sgk1b1/2nppppp1/p1p5p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s2kb1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6i5h"
                     ]
                   ],
-                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "instruction": "片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！",
                   "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
                 },
                 {
                   "order": 8,
-                  "sfen": "ln3gsnl/1r1sg1kb1/4ppp1p/p1pp3p1/1p7/2PP1P3/PPB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5h4g"
                     ]
                   ],
-                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "instruction": "あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、上のほうの守りが厚くなったにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln4gnl/3rg1ks1/3spp3/p1pp2ppp/1p1PB4/2P1PP3/PP3GPPP/2SR2SK1/LN3G1NL b b 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e6d",
+                      "6c7b"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６四歩が正解にゃ。相手の駒を取る手にゃ。相手は△７二銀と応じるにゃ。そこで▲６三歩と指せば、歩を取って、駒得にゃ。▲２二角成 △同玉と進むと、銀を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "l6nl/4ggks1/2nspp3/p1pp1Pppp/9/P1PPP2PP/1+rBR1GP2/6SK1/LN3G1NL b BPsp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f6e",
+                      "4c4d",
+                      {
+                        "move": "6e6d",
+                        "instruction": "相手は△４四歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６五歩が正解にゃ。止めていた角道を開けて、角を働かせる手にゃ（さばき）。四間飛車は、守ってから大駒をさばいて戦うにゃ。相手が△４四歩と指したら、▲６四歩にゃ。歩の交換にゃ。▲４一角打 △同金と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "止めている角道を開けたら、角がどこまで利くかを見るにゃ。"
+                    }
+                  }
                 }
               ]
             }
@@ -1354,26 +1394,26 @@
                 },
                 {
                   "order": 8,
-                  "sfen": "lnsgkgsnl/1r5b1/pppppppp1/8p/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/ppppppp1p/7p1/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5g5f"
                     ]
                   ],
-                  "instruction": "中飛車の始まりにゃ。まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "instruction": "中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！",
                   "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。中飛車は、この５筋の歩と飛車で、まん中から戦う作戦にゃ。"
                 },
                 {
                   "order": 9,
-                  "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/P1P1P4/1P1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "8h7g"
                     ]
                   ],
-                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！",
                   "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
                 }
               ]
@@ -1540,14 +1580,14 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "ln2kgsnl/1r1sg2b1/p1pppppp1/8p/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/p1pppppp1/8p/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h5h"
                     ]
                   ],
-                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "instruction": "中飛車の形にするにゃ！",
                   "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
                 },
                 {
@@ -1559,7 +1599,7 @@
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
+                  "instruction": "まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
@@ -1571,7 +1611,7 @@
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
+                  "instruction": "まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 }
               ]
@@ -1753,7 +1793,7 @@
                       "5i4h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組むにゃ。"
                 },
                 {
@@ -1765,7 +1805,7 @@
                       "3h2h"
                     ]
                   ],
-                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "instruction": "玉を、美濃囲いの玉の場所に入れるにゃ！",
                   "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
                 },
                 {
@@ -1777,7 +1817,7 @@
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "instruction": "玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！",
                   "explanation": "３八銀で「片美濃囲い」ができたにゃ。中飛車は飛車が５八にいるので、この片美濃囲いで戦うことが多いにゃ。"
                 }
               ]
@@ -1843,14 +1883,14 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "l2gkgsnl/1r1s3b1/p1n1ppp1p/2pp3p1/1p7/P1PP4P/1PB1PPPP1/3R1K3/LNSG1GSNL b - 1",
+                  "sfen": "ln2kgsnl/1r1sg2b1/p2ppp2p/2p3pp1/1p7/P1PP4P/1PB1PPPP1/3R1K3/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "4h3h"
                     ]
                   ],
-                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "instruction": "玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！",
                   "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
                 },
                 {
@@ -1883,14 +1923,14 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "l2g1gsnl/1r1s2kb1/2npppp1p/p1p4p1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
+                  "sfen": "lns2gsnl/1r2g1kb1/2p1pp1p1/p2p2p1p/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "instruction": "玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！",
                   "explanation": "３八銀で「片美濃囲い」ができたにゃ。玉２八・銀３八・金４九の形にゃ。玉のすぐ横を銀が守るにゃ。"
                 },
                 {
@@ -1923,14 +1963,14 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/p2pppppp/2p6/1p7/P1P1P4/1P1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P3P/PP1P1PPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "8h7g"
                     ]
                   ],
-                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！",
                   "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
                 },
                 {
@@ -1957,14 +1997,14 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppp1p/7p1/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h5h"
                     ]
                   ],
-                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "instruction": "中飛車の形にするにゃ！",
                   "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
                 }
               ]
@@ -2128,7 +2168,7 @@
                       "7i6h"
                     ]
                   ],
-                  "instruction": "左の銀を、右斜め前に上がるにゃ！まん中へ銀を出していくにゃ。",
+                  "instruction": "使っていない駒を、まん中の戦いに使うにゃ。まん中へ出ていく1手目を指すにゃ！",
                   "explanation": "６八銀で、左の銀が動き出したにゃ。次は５筋へ、銀を進めるにゃ。"
                 },
                 {
@@ -2140,7 +2180,7 @@
                       "6h5g"
                     ]
                   ],
-                  "instruction": "左から上がった銀を、もう1つ右斜め前に進めるにゃ！５筋に銀が来るにゃ。",
+                  "instruction": "まん中の攻めの数を、1つ足すにゃ！",
                   "explanation": "５七銀で、銀が５筋に来たにゃ。歩と飛車と銀で、まん中に攻めの駒を足していくにゃ。数の攻めにゃ。"
                 },
                 {
@@ -2152,7 +2192,7 @@
                       "6h5g"
                     ]
                   ],
-                  "instruction": "左から上がった銀を、もう1つ右斜め前に進めるにゃ！５筋に銀が来るにゃ。",
+                  "instruction": "まん中の攻めの数を、1つ足すにゃ！",
                   "explanation": "５七銀で、銀が５筋に来たにゃ。歩と飛車と銀で、まん中に攻めの駒を足していくにゃ。数の攻めにゃ。"
                 }
               ]
@@ -2270,14 +2310,14 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/2p1ppppp/p2p5/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h5h"
                     ]
                   ],
-                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "instruction": "中飛車の形にするにゃ！",
                   "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
                 },
                 {
@@ -2289,7 +2329,7 @@
                       "4h3h"
                     ]
                   ],
-                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "instruction": "玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！",
                   "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
                 },
                 {
@@ -2301,7 +2341,7 @@
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
+                  "instruction": "まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
@@ -2313,8 +2353,44 @@
                       "7i6h"
                     ]
                   ],
-                  "instruction": "左の銀を、右斜め前に上がるにゃ！まん中へ銀を出していくにゃ。",
+                  "instruction": "使っていない駒を、まん中の戦いに使うにゃ。まん中へ出ていく1手目を指すにゃ！",
                   "explanation": "６八銀で、左の銀が動き出したにゃ。次は５筋へ、銀を進めるにゃ。"
+                },
+                {
+                  "order": 9,
+                  "sfen": "l4gsnl/3rg1kb1/3s1p3/p1pp2ppp/1p1np4/P1P2P1PP/1P1P1SP2/4R1SK1/LN1GBG1NL b p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g6f",
+                      "6c5d"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６六歩が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手は△５四銀と応じるにゃ。そこで▲９七香と指せば、攻めが続くにゃ。▲５五飛 △同角と進むと、歩を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "ln5nl/2r2gks1/3spgb2/p1pp1ppp1/Pp2P3p/2P1SPPPP/1PBP2N2/4RGSK1/LN3G2L b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1f1e",
+                      "7d7e"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲１五歩が正解にゃ。相手の駒を取る手にゃ。相手は△７五歩と応じるにゃ。そこで▲９四歩と指せば、歩を取って、駒得にゃ。▲９四歩は、△１六歩と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             }
@@ -2486,7 +2562,7 @@
                       "2g2f"
                     ]
                   ],
-                  "instruction": "居飛車で戦うにゃ。飛車の前の歩（飛車先の歩）を、1つ前に進めるにゃ！",
+                  "instruction": "居飛車は、飛車先の歩を伸ばして攻めていくにゃ。その1手目を指すにゃ！",
                   "explanation": "２六歩で、飛車先の歩を伸ばしたにゃ。２筋から、相手の角の頭をねらっていくにゃ。"
                 },
                 {
@@ -2498,7 +2574,7 @@
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！棒銀の準備にゃ。",
+                  "instruction": "棒銀の準備の1手を指すにゃ！",
                   "explanation": "３八銀で、右の銀が上がったにゃ。第4章の棒銀と同じように、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
                 }
               ]
@@ -2683,7 +2759,7 @@
                       "5i6h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の左斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。居飛車の舟囲いの玉の場所は、飛車から遠い左のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "６八玉で、玉が飛車から離れたにゃ。居飛車は右で戦うから、玉は左に囲うにゃ。"
                 },
                 {
@@ -2695,7 +2771,7 @@
                       "6h7h"
                     ]
                   ],
-                  "instruction": "玉を、もう1つ左へ寄せるにゃ！舟囲いの玉の場所にゃ。",
+                  "instruction": "玉を、舟囲いの玉の場所に入れるにゃ！",
                   "explanation": "７八玉で、玉が舟囲いの場所に入ったにゃ。あとは金を寄せて囲いを完成させるにゃ。"
                 },
                 {
@@ -2707,7 +2783,7 @@
                       "4i5h"
                     ]
                   ],
-                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "instruction": "あと1手で「舟囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
                 }
               ]
@@ -2907,7 +2983,7 @@
                       "2f2e"
                     ]
                   ],
-                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先から攻めを進める1手を指すにゃ！",
                   "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。少ない手数で囲えたぶん、相手が囲いを固める前に早く攻める（急戦）にゃ。"
                 },
                 {
@@ -2919,19 +2995,19 @@
                       "3h2g"
                     ]
                   ],
-                  "instruction": "上がった右の銀を、右斜め前に進めるにゃ！棒銀の始まりにゃ。",
+                  "instruction": "棒銀を始めるにゃ！第4章で学んだ棒銀の、はじめの1手を指すにゃ！",
                   "explanation": "２七銀で、銀が飛車の前に出てきたにゃ。第4章で学んだ棒銀と同じ道すじにゃ。"
                 },
                 {
                   "order": 10,
-                  "sfen": "lnsg2snl/1k2gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PPS1/1BK1G2R1/LNSG3NL b - 1",
+                  "sfen": "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2g2f"
                     ]
                   ],
-                  "instruction": "銀を、まっすぐ前に進めるにゃ！飛車先の歩のすぐうしろにゃ。",
+                  "instruction": "棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！",
                   "explanation": "２六銀で、棒銀の形ができたにゃ。ここから３五歩などで、相手の角の頭をねらって仕掛けるにゃ。"
                 }
               ]
@@ -3000,14 +3076,14 @@
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsg1gsnl/1r3k1b1/2p1pppp1/p2p4p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
+                  "instruction": "まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
@@ -3033,14 +3109,14 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "ln1gkgsnl/1r1s3b1/4ppppp/p1pp5/1p2P4/P1P6/1PBP1PPPP/4R4/LNSGKGSNL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/3ppppp1/p1p5p/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5i4h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組むにゃ。"
                 },
                 {
@@ -3067,14 +3143,14 @@
                 },
                 {
                   "order": 7,
-                  "sfen": "lnsgkgsnl/1r5b1/ppp1pppp1/3p4p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！棒銀の準備にゃ。",
+                  "instruction": "棒銀の準備の1手を指すにゃ！",
                   "explanation": "３八銀で、右の銀が上がったにゃ。第4章の棒銀と同じように、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
                 },
                 {
@@ -3097,14 +3173,14 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "ln3gsnl/1r1sg1kb1/p1p1ppp1p/3p3p1/1p7/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "lns2gsnl/1r2g1kb1/p3pp1p1/2pp2p1p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6i5h"
                     ]
                   ],
-                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "instruction": "片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！",
                   "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
                 }
               ]
@@ -3272,7 +3348,7 @@
                       "5i6h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の左斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。居飛車の舟囲いの玉の場所は、飛車から遠い左のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "６八玉で、玉が飛車から離れたにゃ。居飛車は右で戦うから、玉は左に囲うにゃ。"
                 },
                 {
@@ -3284,7 +3360,7 @@
                       "4i5h"
                     ]
                   ],
-                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "instruction": "あと1手で「舟囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
                 },
                 {
@@ -3296,8 +3372,26 @@
                       "2f2e"
                     ]
                   ],
-                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先から攻めを進める1手を指すにゃ！",
                   "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。少ない手数で囲えたぶん、相手が囲いを固める前に早く攻める（急戦）にゃ。"
+                },
+                {
+                  "order": 10,
+                  "sfen": "ln1g3nl/2srg1s2/1kp1p1b2/pp1p1ppp1/6P2/P1P1P2Sp/1P1P1P3/1BKSG2R1/LN1G3NL b 2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "3c5a"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手は△５一角と応じるにゃ。そこで▲２二歩打と指せば、歩を取って、駒得にゃ。▲４四角 △同角と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             },
@@ -3480,14 +3574,14 @@
                 },
                 {
                   "order": 9,
-                  "sfen": "lnsg1gsnl/2k2r3/1pppp1bp1/p4pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
+                  "sfen": "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PP2/1BK1G1SR1/LNSG3NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3h2g"
                     ]
                   ],
-                  "instruction": "上がった右の銀を、右斜め前に進めるにゃ！棒銀の始まりにゃ。",
+                  "instruction": "棒銀を始めるにゃ！第4章で学んだ棒銀の、はじめの1手を指すにゃ！",
                   "explanation": "２七銀で、銀が飛車の前に出てきたにゃ。第4章で学んだ棒銀と同じ道すじにゃ。"
                 },
                 {
@@ -3499,7 +3593,7 @@
                       "2g2f"
                     ]
                   ],
-                  "instruction": "銀を、まっすぐ前に進めるにゃ！飛車先の歩のすぐうしろにゃ。",
+                  "instruction": "棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！",
                   "explanation": "２六銀で、棒銀の形ができたにゃ。ここから３五歩などで、相手の角の頭をねらって仕掛けるにゃ。"
                 }
               ]
@@ -3518,75 +3612,137 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "ln1gkgsnl/1r1s3b1/1pp1ppppp/p2p5/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/1ppppp1pp/p5p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6g6f"
                     ]
                   ],
-                  "instruction": "四間飛車の始まりにゃ。角の通り道（角道）を、歩で止めるにゃ！",
+                  "instruction": "四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！",
                   "explanation": "６六歩で角道を止めたにゃ。角を交換されにくくなって、まずはしっかり守る形にゃ。四間飛車は、守ってから戦う作戦にゃ。"
                 },
                 {
                   "order": 2,
-                  "sfen": "lnsg1gsnl/1r3k1b1/pp1pppppp/2p6/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h6h"
                     ]
                   ],
-                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "instruction": "角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。",
                   "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
                 },
                 {
                   "order": 3,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppppp/9/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "8h7g"
                     ]
                   ],
-                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。角を斜め前に上がって、守りを足すにゃ！",
+                  "instruction": "相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！",
                   "explanation": "７七角で、相手の飛車がねらう８筋に守りを足したにゃ。攻められた所に守りの駒を足すにゃ。"
                 },
                 {
                   "order": 4,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p3ppp1p/2pp3p1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/p1p1pp2p/3p2pp1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "4h3h"
                     ]
                   ],
-                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "instruction": "玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！",
                   "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
                 },
                 {
                   "order": 5,
-                  "sfen": "ln1g1gsnl/1r1s1k1b1/2p1ppp2/p2p3pp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+                  "sfen": "ln1g1gsnl/1r1s1k1b1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "instruction": "玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！",
                   "explanation": "３八銀で「片美濃囲い」ができたにゃ。玉２八・銀３八・金４九の形にゃ。玉のすぐ横を銀が守るにゃ。"
                 },
                 {
                   "order": 6,
-                  "sfen": "ln1g1gsnl/1r1s2kb1/4ppp2/p1pp3pp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "4g4f"
                     ]
                   ],
-                  "instruction": "高美濃にしていくにゃ。上の段の金の、右斜め前にいる歩を突くにゃ！金の上がる場所を空けるにゃ。",
+                  "instruction": "本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！",
                   "explanation": "４六歩で、金の上がる場所を空けたにゃ。次は金を斜め前へ上がるにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln3gsnl/1r2g1kb1/3spp1p1/p2p2p1p/1ppP5/2P2P3/PPB1PGPPP/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e6d",
+                      "6c5d",
+                      {
+                        "move": "7f7e",
+                        "instruction": "相手は△５四銀と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６四歩が正解にゃ。相手の駒を取る手にゃ。相手が△５四銀と指したら、▲７五歩にゃ。歩を取って、駒得にゃ。▲３三角成 △同角と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "+B5gnl/2r2g1s1/3sp2k1/p1pp1pppp/3n5/P1P1PPP1P/1P3G1P1/2S3SK1/LN1R1G1NL b LPbp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "P*6f",
+                      "6e5g+",
+                      {
+                        "move": "4g5g",
+                        "instruction": "相手は△５七桂成と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６六歩打が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手が△５七桂成と指したら、▲同金にゃ。桂を取って、駒得にゃ。▲８一馬 △４五歩 ▲６六歩打 △４六歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln3g1nl/2r1g1ks1/3spp3/p2p2pp1/1ppP5/P1P1PPP1p/1PS2G1P1/6SK1/LN1R1G1NL b Bbp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e6d",
+                      "6c5d"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６四歩が正解にゃ。相手の駒を取る手にゃ。相手は△５四銀と応じるにゃ。そこで▲５五歩と指せば、歩を取って、駒得にゃ。▲１六香 △同香と進むと、歩を取っても香を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             },
@@ -3604,7 +3760,7 @@
                       "5g5f"
                     ]
                   ],
-                  "instruction": "中飛車の始まりにゃ。まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "instruction": "中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！",
                   "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。中飛車は、この５筋の歩と飛車で、まん中から戦う作戦にゃ。"
                 },
                 {
@@ -3616,7 +3772,7 @@
                       "2h5h"
                     ]
                   ],
-                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "instruction": "中飛車の形にするにゃ！",
                   "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
                 },
                 {
@@ -3628,7 +3784,7 @@
                       "5f5e"
                     ]
                   ],
-                  "instruction": "まん中の歩を、もう1つ前に進めるにゃ！歩を前に出して、まん中を広くするにゃ。",
+                  "instruction": "まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。",
                   "explanation": "５五歩で「５筋の位」を取ったにゃ。うしろの飛車が歩を支えていて、まん中を広く使えるにゃ。"
                 },
                 {
@@ -3640,19 +3796,19 @@
                       "4h3h"
                     ]
                   ],
-                  "instruction": "玉を、もう1つ右へ寄せるにゃ！",
+                  "instruction": "玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！",
                   "explanation": "３八玉で、玉が美濃囲いの場所に近づいたにゃ。あと1つ右へ行くにゃ。"
                 },
                 {
                   "order": 5,
-                  "sfen": "l1sg1gsnl/1r4kb1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R2K1/LNSG1GSNL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/p1npppp2/2p4pp/1p2P4/2P5P/PPBP1PPP1/4R2K1/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！玉のすぐ横にゃ。",
+                  "instruction": "玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！",
                   "explanation": "３八銀で「片美濃囲い」ができたにゃ。中飛車は飛車が５八にいるので、この片美濃囲いで戦うことが多いにゃ。"
                 },
                 {
@@ -3664,8 +3820,70 @@
                       "6h5g"
                     ]
                   ],
-                  "instruction": "左から上がった銀を、もう1つ右斜め前に進めるにゃ！５筋に銀が来るにゃ。",
+                  "instruction": "まん中の攻めの数を、1つ足すにゃ！",
                   "explanation": "５七銀で、銀が５筋に来たにゃ。歩と飛車と銀で、まん中に攻めの駒を足していくにゃ。数の攻めにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln4s1l/2r1ggk2/3sppn1b/p1p3ppp/1p1SP4/P1P2PPPP/1PBP5/4R1SK1/LN1G1G1NL b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3f3e",
+                      "2d2e",
+                      {
+                        "move": "3e3d",
+                        "instruction": "相手は△２五歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３五歩が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手が△２五歩と指したら、▲３四歩にゃ。歩を取って、駒得にゃ。▲７四銀 △同飛と進むと、歩を取っても銀を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln4g1l/4rgsb1/3s2nk1/p2ppPppp/2P1PS3/P3R3P/1PBP2PP1/2G3SK1/LN3G1NL b 3P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4e5d",
+                      "6c5d",
+                      {
+                        "move": "5e5d",
+                        "instruction": "相手は△同銀と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲５四銀が正解にゃ。相手の駒を取る手にゃ。相手が△同銀と指したら、▲同歩にゃ。銀を渡しても、歩と銀を取って駒得にゃ。▲３六銀 △５五歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "l6nl/1r2ggks1/2nsp1b2/P1pp1pppp/4P4/1BP1SP1PP/1P1P2P2/2G1R1SK1/LN3G1NL b 2P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9d9c+",
+                      "8b8e"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９三歩成が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手は△８五飛と応じるにゃ。そこで▲７七桂と指せば、攻めが続くにゃ。▲６四角 △同銀と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             },
@@ -3676,14 +3894,14 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsg1gsnl/1rk4b1/ppppppppp/9/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2g2f"
                     ]
                   ],
-                  "instruction": "居飛車で戦うにゃ。飛車の前の歩（飛車先の歩）を、1つ前に進めるにゃ！",
+                  "instruction": "居飛車は、飛車先の歩を伸ばして攻めていくにゃ。その1手目を指すにゃ！",
                   "explanation": "２六歩で、飛車先の歩を伸ばしたにゃ。２筋から、相手の角の頭をねらっていくにゃ。"
                 },
                 {
@@ -3695,7 +3913,7 @@
                       "3i3h"
                     ]
                   ],
-                  "instruction": "右の銀を、まっすぐ前に上がるにゃ！棒銀の準備にゃ。",
+                  "instruction": "棒銀の準備の1手を指すにゃ！",
                   "explanation": "３八銀で、右の銀が上がったにゃ。第4章の棒銀と同じように、この銀をあとで前へ進めて、攻めの数を足すにゃ。"
                 },
                 {
@@ -3707,7 +3925,7 @@
                       "5g5f"
                     ]
                   ],
-                  "instruction": "まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "instruction": "左の銀を、あとでまん中へ出していけるように、銀の通り道を空けるにゃ！",
                   "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。左の銀を、まん中へ出していく道ができたにゃ。"
                 },
                 {
@@ -3719,7 +3937,7 @@
                       "2f2e"
                     ]
                   ],
-                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先から攻めを進める1手を指すにゃ！",
                   "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。少ない手数で囲えたぶん、相手が囲いを固める前に早く攻める（急戦）にゃ。"
                 },
                 {
@@ -3731,20 +3949,82 @@
                       "3h2g"
                     ]
                   ],
-                  "instruction": "上がった右の銀を、右斜め前に進めるにゃ！棒銀の始まりにゃ。",
+                  "instruction": "棒銀を始めるにゃ！第4章で学んだ棒銀の、はじめの1手を指すにゃ！",
                   "explanation": "２七銀で、銀が飛車の前に出てきたにゃ。第4章で学んだ棒銀と同じ道すじにゃ。"
                 },
                 {
                   "order": 6,
-                  "sfen": "lnsg2snl/1k2gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PPS1/1BK1G2R1/LNSG3NL b - 1",
+                  "sfen": "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2g2f"
                     ]
                   ],
-                  "instruction": "銀を、まっすぐ前に進めるにゃ！飛車先の歩のすぐうしろにゃ。",
+                  "instruction": "棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！",
                   "explanation": "２六銀で、棒銀の形ができたにゃ。ここから３五歩などで、相手の角の頭をねらって仕掛けるにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsg3nl/5rsb1/1ppkp4/3p1pg1p/p6p1/2P1P2SP/PP1P1P3/1BK1G2R1/LNSG3NL b 3p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f2e",
+                      "3d2e",
+                      {
+                        "move": "2h2e",
+                        "instruction": "相手は△同金と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲２五銀が正解にゃ。相手の駒を取る手にゃ。相手が△同金と指したら、▲同飛にゃ。銀を渡しても、歩と金を取って駒得にゃ。▲４四角 △同角と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g3nl/1ks4r1/1pp1pg1s1/p2p1bPpp/5p3/P1P1P2SP/1PSP1P3/2K1G2R1/LNBG3NL b Pp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2f3e",
+                      "4d3e",
+                      {
+                        "move": "7i3e",
+                        "instruction": "相手は△同角と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３五銀が正解にゃ。相手が△同角と指したら、▲同角にゃ。銀を渡しても、角を取って駒得にゃ。▲４六歩 △５四金 ▲３八飛 △２六角と進むと、銀を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsg3nl/1k3r1b1/1pp1pg1p1/p2p1ps2/7P1/P1P1PP1Sp/1P1P5/1BKSG2R1/LN1G3NL b P2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "P*3e",
+                      "1f1g+"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３五歩打が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手は△１七歩成と応じるにゃ。そこで▲同桂と指せば、歩を取って、駒得にゃ。▲４四角 △同金と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             },
@@ -3755,75 +4035,129 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "lnsg1gsnl/1r3k1b1/2p1ppppp/p2p5/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/2p1pp1pp/p2p2p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5i4h"
                     ]
                   ],
-                  "instruction": "玉を囲いにいくにゃ。玉を、飛車と反対の右斜め前へ動かすにゃ！",
+                  "instruction": "玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
                   "explanation": "４八玉で、玉が飛車から離れたにゃ。ここから右の端のほうへ、美濃囲いを組んでいくにゃ。"
                 },
                 {
                   "order": 2,
-                  "sfen": "ln3gsnl/1r1sgk1b1/p3ppp1p/2pp3p1/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+                  "sfen": "ln1gkgsnl/1r1s3b1/3ppp2p/p1p3pp1/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3h2h"
                     ]
                   ],
-                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "instruction": "玉を、美濃囲いの玉の場所に入れるにゃ！",
                   "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
                 },
                 {
                   "order": 3,
-                  "sfen": "l1s2gsnl/1r2gk1b1/2npppp2/p1p4pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+                  "sfen": "ln3gsnl/1r1sgk1b1/p1ppppp2/7pp/1p2P4/2P6/PPBP1PPPP/4R1K2/LNSG1GSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "3h2h"
                     ]
                   ],
-                  "instruction": "玉を、さらに1つ右へ寄せるにゃ！美濃囲いの玉の場所にゃ。",
+                  "instruction": "玉を、美濃囲いの玉の場所に入れるにゃ！",
                   "explanation": "２八玉で、玉が美濃囲いの場所に入ったにゃ。次は銀で、玉のふたをするにゃ。"
                 },
                 {
                   "order": 4,
-                  "sfen": "ln3gsnl/1r1sg1kb1/2p1pppp1/p2p4p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "6i5h"
                     ]
                   ],
-                  "instruction": "左の金を、右斜め前に上がるにゃ！囲いに金を足すにゃ。",
+                  "instruction": "片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！",
                   "explanation": "５八金で「本美濃囲い」ができたにゃ。金が2枚になって、守りの駒が増えたにゃ。玉の守りは金銀3枚にゃ。"
                 },
                 {
                   "order": 5,
-                  "sfen": "lnsg2snl/3kgr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2PP/1P1P1PP2/1BK3SR1/LNSG1G1NL b - 1",
+                  "sfen": "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2P1/1P1P1PP1P/1BK3SR1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "4i5h"
                     ]
                   ],
-                  "instruction": "右の金を、左斜め前に上がるにゃ！舟囲いを完成させるにゃ。",
+                  "instruction": "あと1手で「舟囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "５八金で舟囲いができたにゃ。玉７八・金６九・金５八の形にゃ。少ない手数で組めるから、早く攻められるにゃ。"
                 },
                 {
                   "order": 6,
-                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "ln3gsnl/1r1sg1kb1/4pp1p1/p1pp2p1p/1p7/2PP1P2P/PPB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5h4g"
                     ]
                   ],
-                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "instruction": "あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、上のほうの守りが厚くなったにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln3gsnl/1r1sg1kb1/5p3/p1p1p1pp1/1p1p4p/2PPPPP1P/PPB2G1P1/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "1f1e",
+                      "6e6f"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲１五歩が正解にゃ。相手の駒を取る手にゃ。相手は△６六歩と応じるにゃ。そこで▲１四歩と指せば、歩の交換にゃ。▲３五歩 △１六歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "l4g1nl/1r2g1ks1/2nsp1b2/p1pp1pp1p/Pp2P2p1/2P1SP1PP/1PBP2P2/2G1R1SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9e9d",
+                      "7c6e"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９四歩が正解にゃ。相手の駒を取る手にゃ。相手は△６五桂と応じるにゃ。そこで▲６八角と指せば、歩を取って、駒得にゃ。▲２五歩は、△９五歩と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsg3n1/1k3r1b1/1pp1pg1p1/p2p1ps2/6PP1/P1P1PP1S1/1P1P4+l/1BKSG2R1/LN1G3N1 b Pl2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2i1g",
+                      "4d4e"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲１七桂が正解にゃ。相手の駒を取る手にゃ。相手は△４五歩と応じるにゃ。そこで▲２二角と指せば、香と角を取って、駒得にゃ。▲３四歩 △２八成香と進むと、銀を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             },
@@ -3834,75 +4168,1833 @@
               "problems": [
                 {
                   "order": 1,
-                  "sfen": "ln2kgsnl/1r1sg2b1/ppp1ppppp/3p5/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "sfen": "lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h6h"
                     ]
                   ],
-                  "instruction": "飛車を左へ振って、四間飛車にするにゃ！飛車は、角道を止めた歩のうしろにゃ。",
+                  "instruction": "角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。",
                   "explanation": "６八飛で四間飛車になったにゃ。飛車が６筋に来たので、玉は反対の右に囲えるにゃ。玉と飛車は離すのが基本にゃ。"
                 },
                 {
                   "order": 2,
-                  "sfen": "ln1gkgsnl/1r1s3b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
+                  "sfen": "lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2h5h"
                     ]
                   ],
-                  "instruction": "飛車を、まん中の筋（５筋）へ振るにゃ！",
+                  "instruction": "中飛車の形にするにゃ！",
                   "explanation": "５八飛で中飛車になったにゃ。飛車と５筋の歩が、たてに並んだにゃ。玉は右に囲うにゃ。"
                 },
                 {
                   "order": 3,
-                  "sfen": "lnsg2snl/2k1gr1b1/1pppp2p1/p4pp1p/9/P1P1P2P1/1P1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
+                  "sfen": "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "2f2e"
                     ]
                   ],
-                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先の歩を、もう1つ前に進めるにゃ！",
+                  "instruction": "囲いができたら、すぐ攻めるにゃ。飛車先から攻めを進める1手を指すにゃ！",
                   "explanation": "２五歩で、２筋の攻めの準備ができたにゃ。少ない手数で囲えたぶん、相手が囲いを固める前に早く攻める（急戦）にゃ。"
                 },
                 {
                   "order": 4,
-                  "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+                  "sfen": "l4gsnl/1r1sgk1b1/2npppp2/p1p4pp/1p2P4/2P5P/PPBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "7i6h"
                     ]
                   ],
-                  "instruction": "左の銀を、右斜め前に上がるにゃ！まん中へ銀を出していくにゃ。",
+                  "instruction": "使っていない駒を、まん中の戦いに使うにゃ。まん中へ出ていく1手目を指すにゃ！",
                   "explanation": "６八銀で、左の銀が動き出したにゃ。次は５筋へ、銀を進めるにゃ。"
                 },
                 {
                   "order": 5,
-                  "sfen": "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p7/P1PP1P3/1PB1P1PPP/3RG1SK1/LNS2G1NL b - 1",
+                  "sfen": "l2g1gsnl/1r1s2kb1/2n1pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5h4g"
                     ]
                   ],
-                  "instruction": "上の段の金を、右斜め前に上がるにゃ！",
+                  "instruction": "あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！",
                   "explanation": "４七金で「高美濃囲い」ができたにゃ。金が上がって、上のほうの守りが厚くなったにゃ。"
                 },
                 {
                   "order": 6,
-                  "sfen": "lnsgk1snl/4gr1b1/1pppp2p1/p4pp1p/9/2P4PP/PP1PPPP2/1BK3SR1/LNSG1G1NL b - 1",
+                  "sfen": "lnsg2snl/3kgr1b1/1pppp2p1/p4pp1p/9/P1P4PP/1P1PPPP2/1BK3SR1/LNSG1G1NL b - 1",
                   "playerTurn": "black",
                   "moveTree": [
                     [
                       "5g5f"
                     ]
                   ],
-                  "instruction": "まん中の歩（５筋の歩）を、1つ前に突くにゃ！",
+                  "instruction": "左の銀を、あとでまん中へ出していけるように、銀の通り道を空けるにゃ！",
                   "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。左の銀を、まん中へ出していく道ができたにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln4gnl/2r1g1ks1/3sBp3/p2pP1ppp/1pp6/P1P2P1PP/1P1PS1P2/4R1SK1/LN1G1G1NL b Pb 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g6f",
+                      "3a4a"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６六銀が正解にゃ。相手は△４一金と応じるにゃ。そこで▲７五銀と指せば、歩を取って、駒得にゃ。▲３一角成 △同銀と進むと、金を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln5nl/1r2ggks1/4ppb2/p2ps3p/2P3p2/Pp1PPP1SP/1PBS1G3/3R2GK1/LN5NL b 2P2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "3c4d"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手は△４四角と応じるにゃ。そこで▲５五歩と指せば、歩を取って、駒得にゃ。▲３五銀 △８七歩成 ▲８五歩打 △７七とと進むと、歩を取っても歩と角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lns4n1/3g1r3/1p1kpgsp1/p1pp2p2/5pPPS/P1P1P4/1P1P1P3/2KSG2R1/LN1G3N1 b BLPblp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e2d",
+                      "2c2d",
+                      {
+                        "move": "1e2d",
+                        "instruction": "相手は△同歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲２四歩が正解にゃ。歩をぶつけて交換する手にゃ。取り合いのあと、飛車や銀が前に出て、持ち駒に歩も入るにゃ。相手が△同歩と指したら、▲同銀にゃ。歩の交換にゃ。▲３四歩 △同銀 ▲３五歩打 △同銀と進むと、歩を取っても歩を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "飛車や銀の前の歩をぶつけると、どう取り合いになるかを読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ag:戦法/仕掛けと相手への応じ方",
+          "order": 5,
+          "title": "仕掛けと相手への応じ方",
+          "lessons": [
+            {
+              "key": "ag:戦法/仕掛けと相手への応じ方/四間飛車のさばき",
+              "order": 1,
+              "title": "四間飛車のさばき",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "角道を開けて、さばく",
+                    "body": "四間飛車は、守ってから戦うにゃ。囲いができたら６五歩と突いて角道を開けると、止めていた角が働き出すにゃ。大駒が働くように動かすことを「さばく」というにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6e",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "6f",
+                          "to": "6e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "図で６五歩と突くと、通り道が開くのはどの駒かにゃ？",
+                    "choices": [
+                      "６八の飛車",
+                      "７七の角",
+                      "３八の銀"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "７七の角にゃ。６六の歩が角道をふさいでいたので、歩を突くと、角の斜めの道が開くにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6e",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "6f",
+                          "to": "6e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "大駒（飛車・角）が働くように動かすことを、何というかにゃ？",
+                    "choices": [
+                      "囲う",
+                      "成る",
+                      "さばく"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "「さばく」というにゃ。四間飛車は、守ってから大駒をさばいて戦うにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/4g1kb1/1r2pp3/2pps1ppp/pp7/P1PPPP1PP/1PB2GP2/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9f9e",
+                      "8c8d"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９五歩が正解にゃ。相手の駒を取る手にゃ。相手は△８四飛と応じるにゃ。そこで▲３六歩と指せば、歩を取って、駒得にゃ。▲９五角 △同香と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "l5gnl/1r3gks1/2nspp3/p1pp2ppp/3P5/P1P1PPP1P/1Pb2G1P1/2S3SK1/LN1R1G1NL b Pb 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8i7g",
+                      "6d6e"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲７七桂が正解にゃ。相手の駒を取る手にゃ。相手は△６五歩と応じるにゃ。そこで▲５一角打と指せば、歩を渡しても、角を取って駒得にゃ。▲７七銀は、△６五桂と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/仕掛けと相手への応じ方/中飛車の５筋の歩交換",
+              "order": 2,
+              "title": "中飛車の５筋の歩交換",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "５筋の歩を交換する",
+                    "body": "中飛車は、５四歩と歩をぶつけて、相手が取ったら飛車で取り返すにゃ。歩が持ち駒に入り、飛車が前に出て働くにゃ。これを「歩の交換」というにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5e",
+                          "to": "5d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "５四歩に、相手が△同歩と取ったにゃ。次はどうするのがよいかにゃ？",
+                    "choices": [
+                      "５筋の歩を飛車で取り返す",
+                      "何もしないで玉を囲う",
+                      "別の筋の歩を突く"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "飛車で取り返すにゃ。歩を交換して、持ち駒に歩が入り、飛車が５筋の前に出るにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5e",
+                          "to": "5d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "歩の交換をすると、持ち駒に何が入るかにゃ？",
+                    "choices": [
+                      "金",
+                      "歩",
+                      "何も入らない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "歩にゃ。取り合うと、自分も相手の歩を取れるにゃ。持ち駒の歩は、攻めにも受けにも使えるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "l4gsnl/1r2g2b1/3spp1k1/p1pp2ppp/3nP4/PpP1SP1PP/1P1P2P2/4R1SK1/LN1GBG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i8f",
+                      "7d7e"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六角が正解にゃ。相手の駒を取る手にゃ。相手は△７五歩と応じるにゃ。そこで▲同歩と指せば、歩を取って、駒得にゃ。▲８六歩は、△５四歩と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "l6nl/3sg1kg1/1rns1p3/p1p1P1ppp/1p1p1S3/P1P2PP1P/1PNP3P1/4R1SK1/L2G1G1NL b Bbp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "B*6a",
+                      "8c8b"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６一角打が正解にゃ。相手は△８二飛と応じるにゃ。そこで▲５二角成と指せば、金を取って、駒得にゃ。▲６五桂 △同桂と進むと、歩を取っても桂を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/仕掛けと相手への応じ方/棒銀の仕掛け",
+              "order": 3,
+              "title": "棒銀の仕掛け",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln1g1gsnl/1ks2r3/1pp1p1bpp/p2p1pp2/7P1/2P1P2S1/PP1P1PP1P/1BK1G2R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "棒銀で仕掛ける",
+                    "body": "棒銀の銀が２六に来たら、２四歩・３五歩・１五歩と歩をぶつけて仕掛けるにゃ。攻める所の利きを数えて、攻めの数が多くなってから仕掛けるにゃ（数の攻め）。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r3/1pp1p1bpp/p2p1pp2/7P1/2P1P2S1/PP1P1PP1P/1BK1G2R1/LNSG3NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "2d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "2e",
+                          "to": "2d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g1gsnl/1ks2r3/1pp1p1bpp/p2p1pp2/7P1/2P1P2S1/PP1P1PP1P/1BK1G2R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "図の局面で、２六の銀の前にある３五・１五に歩を突く手は、何のためかにゃ？",
+                    "choices": [
+                      "玉を囲うため",
+                      "角道を止めるため",
+                      "銀が前へ進む道を作るため"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "銀が前へ進む道を作るためにゃ。歩をぶつけて取り合ったあと、銀を前に出して角の頭をねらうにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r3/1pp1p1bpp/p2p1pp2/7P1/2P1P2S1/PP1P1PP1P/1BK1G2R1/LNSG3NL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いのうすい所で、１五歩などの端の歩でねらうのはどこかにゃ？",
+                    "choices": [
+                      "端",
+                      "まん中の５筋",
+                      "飛車のうしろ"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "端にゃ。美濃囲いは、端と玉の頭がうすいといわれるにゃ。端の歩をぶつけて攻める手もあるにゃ。"
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "４五歩早仕掛け",
+                    "body": "急戦には、棒銀のほかに「４五歩早仕掛け」もあるにゃ。右の銀を４六に出して、４五歩と突いて早く仕掛ける戦い方にゃ。ここでは名前だけ覚えるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "右の銀を４六に出して、４五歩で仕掛ける急戦を、何というかにゃ？",
+                    "choices": [
+                      "棒銀",
+                      "４五歩早仕掛け",
+                      "穴熊"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "４五歩早仕掛けにゃ。棒銀は、銀を２筋で進めて攻める戦い方にゃ。"
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "棒銀で、銀を進めていくのは何筋かにゃ？",
+                    "choices": [
+                      "４筋",
+                      "８筋",
+                      "２筋"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "２筋にゃ。２七・２六と銀を出して、飛車先から相手の角の頭をねらうにゃ。"
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsg3nl/2k1grs2/1pp1p1bp1/p2p1pp1p/7P1/2P1P1PS1/PP1P1P2P/1BK1G2R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3f3e",
+                      "3d3e",
+                      {
+                        "move": "2f3e",
+                        "instruction": "相手は△同歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３五歩が正解にゃ。歩をぶつけて交換する手にゃ。取り合いのあと、飛車や銀が前に出て、持ち駒に歩も入るにゃ。相手が△同歩と指したら、▲同銀にゃ。歩の交換にゃ。▲４四角 △同角と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "飛車や銀の前の歩をぶつけると、どう取り合いになるかを読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g4l/1ks1grs2/1pp1p1n2/3p2ppp/p4p3/P1P1P1P1P/1P1P1PS2/2KSG2R1/LN1G3NL b Bbp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9f9e",
+                      "3b2c"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９五歩が正解にゃ。相手の駒を取る手にゃ。相手は△２三銀と応じるにゃ。そこで▲６六角打と指せば、歩を取って、駒得にゃ。▲９三角打 △同桂と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lns4nl/1k1g1r1b1/1ppg3s1/p2pp4/4PppSp/P1P5P/1P1PSP3/1BK1G2R1/LN1G3NL b P2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2e2d",
+                      "2c2d",
+                      {
+                        "move": "2h2d",
+                        "instruction": "相手は△同銀と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲２四銀が正解にゃ。相手が△同銀と指したら、▲同飛にゃ。銀の交換にゃ。▲５四歩 △８八角と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/仕掛けと相手への応じ方/おさらい: 仕掛け",
+              "order": 4,
+              "title": "おさらい: 仕掛け",
+              "kind": "review",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "ここまでのおさらい",
+                    "body": "「練習: 戦法の狙い」「居飛車で振り飛車と戦う」「四間飛車」「仕掛けと相手への応じ方」から出すにゃ。思い出しながら解いてみるにゃ！",
+                    "layout": "points",
+                    "points": {
+                      "headline": "戦法の狙いを、手順の中で思い出す",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "四間飛車",
+                          "text": "角道を止め、美濃囲いに組む"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "中飛車",
+                          "text": "５筋の位を取って、銀を５筋へ"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "うすい所",
+                          "text": "飛車先の２筋から角の頭をねらう"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B4SR1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が飛車を振ったにゃ。相手の飛車は、何筋にいるかにゃ？",
+                    "choices": [
+                      "２筋",
+                      "８筋",
+                      "４筋"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "４筋にゃ。相手から見て、左の端から4つ目の筋なので、相手は四間飛車にゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B4SR1/LNSGKG1NL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4f"
+                    ]
+                  ],
+                  "instruction": "本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！",
+                  "explanation": "４六歩で、金の上がる場所を空けたにゃ。次は金を斜め前へ上がるにゃ。"
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "図で６五歩と突くと、通り道が開くのはどの駒かにゃ？",
+                    "choices": [
+                      "６八の飛車",
+                      "７七の角",
+                      "３八の銀"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "７七の角にゃ。６六の歩が角道をふさいでいたので、歩を突くと、角の斜めの道が開くにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3p1p1p1/p1p1p1p1p/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "6e",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "6f",
+                          "to": "6e"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "lnsgkgsnl/5r1b1/1pppp2pp/p4pp2/9/P1P4P1/1P1PPPP1P/1B4SR1/LNSGKG1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5i6h"
+                    ]
+                  ],
+                  "instruction": "玉を囲いにいくにゃ。居飛車の舟囲いの玉の場所は、飛車から遠い左のほうにゃ。玉を、その場所へ1つ近づけるにゃ！",
+                  "explanation": "６八玉で、玉が飛車から離れたにゃ。居飛車は右で戦うから、玉は左に囲うにゃ。"
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "５四歩に、相手が△同歩と取ったにゃ。次はどうするのがよいかにゃ？",
+                    "choices": [
+                      "５筋の歩を飛車で取り返す",
+                      "何もしないで玉を囲う",
+                      "別の筋の歩を突く"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "飛車で取り返すにゃ。歩を交換して、持ち駒に歩が入り、飛車が５筋の前に出るにゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/3pp1pp1/p1p2p2p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "5d",
+                          "tone": "strong"
+                        }
+                      ],
+                      "arrows": [
+                        {
+                          "from": "5e",
+                          "to": "5d"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/1r5b1/1ppppp1pp/p5p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6g6f"
+                    ]
+                  ],
+                  "instruction": "四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！",
+                  "explanation": "６六歩で角道を止めたにゃ。角を交換されにくくなって、まずはしっかり守る形にゃ。四間飛車は、守ってから戦う作戦にゃ。"
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g1gsnl/1ks2r3/1pp1p1bpp/p2p1pp2/7P1/2P1P2S1/PP1P1PP1P/1BK1G2R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "図の局面で、２六の銀の前にある３五・１五に歩を突く手は、何のためかにゃ？",
+                    "choices": [
+                      "玉を囲うため",
+                      "角道を止めるため",
+                      "銀が前へ進む道を作るため"
+                    ],
+                    "answerIndex": 2,
+                    "explanation": "銀が前へ進む道を作るためにゃ。歩をぶつけて取り合ったあと、銀を前に出して角の頭をねらうにゃ。",
+                    "diagram": {
+                      "sfen": "ln1g1gsnl/1ks2r3/1pp1p1bpp/p2p1pp2/7P1/2P1P2S1/PP1P1PP1P/1BK1G2R1/LNSG3NL b - 1"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lnsgkgsnl/1r5b1/1pppppppp/p8/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f"
+                    ]
+                  ],
+                  "instruction": "中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！",
+                  "explanation": "５六歩で、まん中の歩を伸ばしたにゃ。中飛車は、この５筋の歩と飛車で、まん中から戦う作戦にゃ。"
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/仕掛けと相手への応じ方/相手が違う手を指したら",
+              "order": 5,
+              "title": "相手が違う手を指したら",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "相手が違う手を指したら",
+                    "body": "相手が定跡と違う手を指したら、手順をなぞるのをやめるにゃ。「相手は次に何をねらっているか」「ただで取れる駒や、うすい所がないか」を確かめるにゃ。",
+                    "layout": "character"
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "相手が８五歩と伸ばしてきたにゃ。８六に利きを足す手はどれかにゃ？",
+                    "choices": [
+                      "７七角",
+                      "４八玉",
+                      "１六歩"
+                    ],
+                    "answerIndex": 0,
+                    "explanation": "７七角にゃ。角が斜めに８六へ利くにゃ。左の銀を７八に上がって、８七を守る形もよく指すにゃ。",
+                    "diagram": {
+                      "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+                      "highlights": [
+                        {
+                          "square": "8f",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1p1/4p1p1p/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "quiz",
+                  "content": {
+                    "question": "美濃囲いで、相手が１四歩と端の歩を突いてきたにゃ。端を守るのによく指すのはどれかにゃ？",
+                    "choices": [
+                      "９六歩と反対の端を突く",
+                      "１六歩と突き返す",
+                      "何もしない"
+                    ],
+                    "answerIndex": 1,
+                    "explanation": "１六歩と突き返すにゃ。端は美濃囲いのうすい所なので、端歩を突かれたら、突き返して受けるのが基本にゃ。",
+                    "diagram": {
+                      "sfen": "ln3gsnl/1r1sg1kb1/p1pp1p1p1/4p1p1p/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                      "highlights": [
+                        {
+                          "square": "1d",
+                          "tone": "strong"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2pp1/3P4p/1pP1PP3/PPB2GPPP/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "6d6e",
+                      {
+                        "move": "6h6e",
+                        "instruction": "相手は△６五歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手が△６五歩と指したら、▲同飛にゃ。歩を渡しても、歩を取って駒得にゃ。▲８六角 △９九角成と進むと、歩を取っても香を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2ppp/4P4/PpP5P/1PBPSPPP1/4R1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "8a7c"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手は△７三桂と応じるにゃ。そこで▲４六銀と指せば、歩を取って、駒得にゃ。▲８六角は、△５五角と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln4snl/1r2ggkb1/4pp3/2sp2ppp/4P1P2/1PpP1P2P/+pS3G1P1/1B1R2SK1/LN3G1NL b P2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9i9g",
+                      "P*9f",
+                      {
+                        "move": "9g9f",
+                        "instruction": "相手は△９六歩打と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９七香が正解にゃ。相手の駒を取る手にゃ。相手が△９六歩打と指したら、▲同香にゃ。歩を取って、駒得にゃ。▲９七角 △７七歩成 ▲同桂 △９七香と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/仕掛けと相手への応じ方/仕掛けのまとめ",
+              "order": 6,
+              "title": "仕掛けのまとめ",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "仕掛けのまとめ",
+                    "body": "戦法ごとの仕掛けの手を、ふり返るにゃ。どれも、取り合いのあとまで読んでから指すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "組んだら、仕掛けて大駒を働かせる",
+                      "items": [
+                        {
+                          "icon": "bolt",
+                          "title": "四間飛車",
+                          "text": "６五歩で角道を開けてさばく"
+                        },
+                        {
+                          "icon": "star",
+                          "title": "中飛車",
+                          "text": "５四歩で５筋の歩を交換する"
+                        },
+                        {
+                          "icon": "check",
+                          "title": "棒銀",
+                          "text": "２四歩・３五歩・１五歩で仕掛ける"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r2gk3/3spp3/p1pp2ppp/1p1P5/2P2P3/PPb1PGPPP/2SR2SK1/LN3G1NL b b 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7h7g",
+                      "8b6b",
+                      {
+                        "move": "6e6d",
+                        "instruction": "相手は△６二飛と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲７七銀が正解にゃ。相手の駒を取る手にゃ。相手が△６二飛と指したら、▲６四歩にゃ。角と歩を取って、駒得にゃ。▲６四歩 △６八角成と進むと、歩を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "l4gsnl/1r2gk1b1/2nspp3/p1pp2ppp/4P4/PpP4PP/1PBPSPP2/4R1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g8f",
+                      "2b5e"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六角が正解にゃ。相手の駒を取る手にゃ。相手は△５五角と応じるにゃ。そこで▲６六銀と指せば、歩の交換にゃ。▲８六歩は、△６五桂と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln1g3nl/1ks4r1/1pp2gs2/p2pP1p1p/5pPS1/P1P5P/1PbPSP3/2K1G2R1/LN1G3NL b 2Pbp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8i7g",
+                      "B*5e"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲７七桂が正解にゃ。相手の駒を取る手にゃ。相手は△５五角打と応じるにゃ。そこで▲４六歩と指せば、角を取って、駒得にゃ。▲７七玉 △５五角打 ▲７八玉 △２八角成と進むと、角を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln4gnl/1r2g1ks1/3spp3/p1pP2ppp/9/PpP1PPP1P/1P+b2G1P1/2SR2SK1/LN3G1NL b Pb 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7h7g",
+                      "6c7b"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲７七銀が正解にゃ。相手の駒を取る手にゃ。相手は△７二銀と応じるにゃ。そこで▲８六歩と指せば、角と歩を取って、駒得にゃ。▲６三歩成 △６八馬と進むと、銀を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ag:戦法/応用練習とまとめテスト",
+          "order": 6,
+          "title": "応用練習とまとめテスト",
+          "lessons": [
+            {
+              "key": "ag:戦法/応用練習とまとめテスト/練習（応用）: 四間飛車",
+              "order": 1,
+              "title": "練習（応用）: 四間飛車",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "応用練習: 四間飛車",
+                    "body": "四間飛車の実戦の局面にゃ。どの問題も、相手の応手まで読んで、いちばんよい手を指すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "取り合いのあとまで読む",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "角道",
+                          "text": "角道を開けたら、どこまで利くか見る"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "ただの駒",
+                          "text": "取る前に、取り返されないか読む"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "相手のねらい",
+                          "text": "相手が次に何をしたいかを先に見る"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln2kgsnl/1r2g2b1/3spp3/p1pp2ppp/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f6e",
+                      "2b7g",
+                      {
+                        "move": "8i7g",
+                        "instruction": "相手は△７七角と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６五歩が正解にゃ。止めていた角道を開けて、角を働かせる手にゃ（さばき）。四間飛車は、守ってから大駒をさばいて戦うにゃ。相手が△７七角と指したら、▲同桂にゃ。角の交換にゃ。▲５六歩 △５四歩 ▲６五歩 △同歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "止めている角道を開けたら、角がどこまで利くかを見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "l2r3nl/4gg1s1/2n1pp1k1/P1p1s1ppp/Bp1p5/2PbPPPPP/1P3G1S1/2S3GK1/LN1R3NL b Pp 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7h7g",
+                      "5b6b"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲７七銀が正解にゃ。相手は△６二金と応じるにゃ。そこで▲６六銀と指せば、角を取って、駒得にゃ。▲６六飛 △同歩と進むと、角を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2pp1/1p1P4p/2P2P3/PPB1PGPPP/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e6d",
+                      "9d9e"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６四歩が正解にゃ。相手の駒を取る手にゃ。相手は△９五歩と応じるにゃ。そこで▲５六歩と指せば、歩を取って、駒得にゃ。▲３三角成 △同角と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln2gg1nl/3r1skb1/4p4/4spppp/P1PP5/1P2PPPPP/2B2GN2/2SR2SK1/LN3G2L b 4P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6e6d",
+                      "4a5b"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６四歩が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手は△５二金と応じるにゃ。そこで▲５五歩と指せば、攻めが続くにゃ。▲２五歩 △同歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln3gsnl/1r2g1kb1/3spp3/p2p2ppp/2p6/PpPPPP2P/1PB2GPP1/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g8f",
+                      "7e7f",
+                      {
+                        "move": "7h6g",
+                        "instruction": "相手は△７六歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六角が正解にゃ。相手の駒を取る手にゃ。相手が△７六歩と指したら、▲６七銀にゃ。歩の交換にゃ。▲８六歩 △７六歩 ▲８八角 △８六飛と進むと、歩を取っても歩を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "l5gnl/1r3gks1/2+B1pp3/p1p1s1pp1/3P4p/P1P1PPP1P/1P+b2G1P1/2SR2SK1/L4G1NL b N2Pn 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7h7g",
+                      "8b8g+"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲７七銀が正解にゃ。相手の駒を取る手にゃ。相手は△８七飛成と応じるにゃ。そこで▲６六角打と指せば、歩を渡しても、角を取って駒得にゃ。▲１五歩 △６八馬と進むと、歩を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln2kgsnl/1r2g2b1/pp1spp3/2pp2ppp/9/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f6e",
+                      "8b6b"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６五歩が正解にゃ。止めていた角道を開けて、角を働かせる手にゃ（さばき）。四間飛車は、守ってから大駒をさばいて戦うにゃ。相手は△６二飛と応じるにゃ。そこで▲２二角と指せば、角を取って、駒得にゃ。▲９五角は、△４二玉と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "止めている角道を開けたら、角がどこまで利くかを見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "ln4gnl/1r2g1ks1/4pp3/p1pPs1pp1/8p/1PP1PP2P/P4GPP1/2SR2SK1/LN3G1NL b B2Pb 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5f5e",
+                      "B*7i"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲５五歩が正解にゃ。歩を突いて、相手の陣地に仕掛ける手にゃ。相手は△７九角打と応じるにゃ。そこで▲５八飛と指せば、攻めが続くにゃ。▲１四角打 △同香と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手の陣地のうすい所はどこかにゃ？歩を突いて、取られたらどう取り返すかまで読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/応用練習とまとめテスト/練習（応用）: 中飛車",
+              "order": 2,
+              "title": "練習（応用）: 中飛車",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "応用練習: 中飛車",
+                    "body": "中飛車の実戦の局面にゃ。どの問題も、相手の応手まで読んで、いちばんよい手を指すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "まん中の利きを数える",
+                      "items": [
+                        {
+                          "icon": "star",
+                          "title": "５筋",
+                          "text": "５筋の利きを数えてから歩をぶつける"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "ただの駒",
+                          "text": "取る前に、取り返されないか読む"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "相手のねらい",
+                          "text": "相手が次に何をしたいかを先に見る"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln3gsnl/1r2g1kb1/3spp3/p1pp2ppp/4P4/PpP2P2P/1PBPS1PP1/4R1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "8a7c"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手は△７三桂と応じるにゃ。そこで▲４八銀と指せば、歩を取って、駒得にゃ。▲８六角は、△５五角と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "ln4g1l/r3gskb1/3sppn2/p2p3p1/2p1PSP1p/PpP2P2P/1PBP2NP1/2G3SK1/LN2RG2L b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4e3f",
+                      "8f8g+",
+                      {
+                        "move": "7h8g",
+                        "instruction": "相手は△８七歩成と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３六銀が正解にゃ。相手が△８七歩成と指したら、▲同金にゃ。歩の交換にゃ。▲３四銀 △８七歩成と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/2r1g1kb1/3spp3/3p2ppp/pp2PS3/P1p2P2P/1P1P2PP1/4R1SK1/LN1GBG1NL b p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9f9e",
+                      "8e8f"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９五歩が正解にゃ。相手の駒を取る手にゃ。相手は△８六歩と応じるにゃ。そこで▲７八金と指せば、歩を取って、駒得にゃ。▲９五角 △同香と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln4snl/1r1g1g1b1/3s3k1/p1ppPpppp/1p2S4/P1P2PP1P/1PBP3P1/4R1SK1/LN1G1G1NL b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5e4d",
+                      "6c5b",
+                      {
+                        "move": "2i3g",
+                        "instruction": "相手は△５二銀と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲４四銀が正解にゃ。相手の駒を取る手にゃ。相手が△５二銀と指したら、▲３七桂にゃ。歩を取って、駒得にゃ。▲６四銀 △同銀と進むと、歩を取っても銀を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "ln3gsnl/1r2g1kb1/3spp3/p1pp2ppp/4P4/PpP4PP/1PBPSPP2/4R1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "8a7c"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手は△７三桂と応じるにゃ。そこで▲４六銀と指せば、歩を取って、駒得にゃ。▲８六角は、△５五角と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln4snl/1r3gkb1/4gp3/p2ps1ppp/4RS3/PPpB1P2P/3P2PP1/1p4SK1/LN2GG1NL b 3p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4e5d",
+                      "5c4d"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲５四銀が正解にゃ。相手の駒を取る手にゃ。相手は△４四金と応じるにゃ。そこで▲７五飛と指せば、銀を取って、駒得にゃ。▲５四飛 △同金と進むと、銀を取っても飛車を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln4gnl/1r2gskb1/3spp3/2pp2ppp/P3P4/1pP2PP1P/1PBP3P1/4RSSK1/LN1G1G1NL b P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "7d7e",
+                      {
+                        "move": "7f7e",
+                        "instruction": "相手は△７五歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手が△７五歩と指したら、▲同歩にゃ。歩を取って、駒得にゃ。▲８六角は、△５四歩と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lr4gnl/4g1ks1/2nspp3/p2pP1ppp/1pp6/P1P2PPPP/1PbP1SN2/4R1SK1/LN2GG2L b b 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5d5c+",
+                      "7g9i+",
+                      {
+                        "move": "5c6c",
+                        "instruction": "相手は△９九角成と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲５三歩成が正解にゃ。相手の駒を取る手にゃ。相手が△９九角成と指したら、▲６三とにゃ。香を渡しても、歩と銀を取って駒得にゃ。▲７七桂は、△５四歩と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/応用練習とまとめテスト/練習（応用）: 居飛車の急戦",
+              "order": 3,
+              "title": "練習（応用）: 居飛車の急戦",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "slide",
+                  "content": {
+                    "title": "応用練習: 居飛車の急戦",
+                    "body": "居飛車で四間飛車と戦う実戦の局面にゃ。どの問題も、相手の応手まで読んで、いちばんよい手を指すにゃ。",
+                    "layout": "points",
+                    "points": {
+                      "headline": "攻めの数を数えて仕掛ける",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "title": "角の頭",
+                          "text": "相手の角のまわりの利きを数える"
+                        },
+                        {
+                          "icon": "shield",
+                          "title": "ただの駒",
+                          "text": "取る前に、取り返されないか読む"
+                        },
+                        {
+                          "icon": "bolt",
+                          "title": "端",
+                          "text": "美濃囲いの端もねらい目"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln1g3nl/1ks2r3/1ppgpsbp1/p2p1pp1p/6PP1/P1P1P2SP/1P1P1P3/1BKSG2R1/LN1G3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "4c3d",
+                      {
+                        "move": "2h3h",
+                        "instruction": "相手は△同銀と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手が△同銀と指したら、▲３八飛にゃ。歩の交換にゃ。▲３八飛 △３五歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "lnsg3nl/1k3r1b1/1pp1pgsp1/p2p1pp2/6PP1/P1P1PP1Sp/1P1P5/1BKSG2R1/LN1G3NL b p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "3c3d",
+                      {
+                        "move": "P*3e",
+                        "instruction": "相手は△同銀と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手が△同銀と指したら、▲３五歩打にゃ。歩の交換にゃ。▲１六香 △同香と進むと、歩を取っても香を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "lnsg1r1nl/2k1g1s2/1pp1p1bp1/p2p1pp1p/6PP1/2P1P2S1/PP1P1P2P/1BK1G2R1/LNSG3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "3c5a"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手は△５一角と応じるにゃ。そこで▲３五銀と指せば、歩を取って、駒得にゃ。▲４四角 △同角と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln5nl/1kgg1r3/1pp3sp1/p1s3pPp/3Ppp3/P1P1P1P1P/1PN1SP3/2K1GS1R1/L2G3NL b BPb 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2d2c+",
+                      "5e5f"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲２三歩成が正解にゃ。相手の駒を取る手にゃ。相手は△５六歩と応じるにゃ。そこで▲６八銀と指せば、歩の交換にゃ。▲７一角打 △同金と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "lnsg3nl/2k1grs2/1pp1p1b2/p5ppp/3p1pP2/2P1P2SP/PP1P1P3/1BK1G2R1/LNSG3NL b p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "3c8h"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手は△８八角と応じるにゃ。そこで▲同玉と指せば、角を渡しても、歩と角を取って駒得にゃ。▲３三角成は、△同銀と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "ln2gr1nl/1kgs2B2/1pp3sp1/p3pbpPp/3p1pP2/P1PPP2SP/1P2SP3/2KGG2R1/LN5NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "2d2c+",
+                      "6e6f"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲２三歩成が正解にゃ。相手の駒を取る手にゃ。相手は△６六歩と応じるにゃ。そこで▲７七桂と指せば、歩の交換にゃ。▲６五歩 △９九角成と進むと、歩を取っても香を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "lns4nl/1k1g1rs2/1pp1pgbp1/p2p1pp1p/6PP1/P1P1PP1SP/1P1P5/1BKSG2R1/LN1G3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "4c3d"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手は△同金と応じるにゃ。そこで▲３八飛と指せば、歩の交換にゃ。▲４四角 △同金と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "lns4nl/1k1g3r1/1ppg3s1/p2p2S2/5pP1p/P1P1p3P/1P1PSP3/2K1G2R1/LN1G3NL b B2Pb2p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5g5f",
+                      "B*3i"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲５六銀が正解にゃ。相手の駒を取る手にゃ。相手は△３九角打と応じるにゃ。そこで▲２七飛と指せば、歩を取って、駒得にゃ。▲９三角打 △同玉と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "key": "ag:戦法/応用練習とまとめテスト/第7章のまとめテスト",
+              "order": 4,
+              "title": "第7章のまとめテスト",
+              "problems": [
+                {
+                  "order": 1,
+                  "sfen": "ln3gsnl/1r2g1kb1/3spp3/p2p2ppp/2p6/1pPPPPP1P/PPB2G1P1/2SR2SK1/LN3G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "7g8f",
+                      "7e7f",
+                      {
+                        "move": "7h6g",
+                        "instruction": "相手は△７六歩と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六角が正解にゃ。相手の駒を取る手にゃ。相手が△７六歩と指したら、▲６七銀にゃ。歩の交換にゃ。▲８六歩 △７六歩 ▲８八角 △８六飛と進むと、歩を取っても歩を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 2,
+                  "sfen": "ln2kgsnl/1r2g2b1/p2spp2p/2pp2pp1/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "6f6e",
+                      "6c7b"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲６五歩が正解にゃ。止めていた角道を開けて、角を働かせる手にゃ（さばき）。四間飛車は、守ってから大駒をさばいて戦うにゃ。相手は△７二銀と応じるにゃ。そこで▲２二角と指せば、角を取って、駒得にゃ。▲５六歩 △８三飛 ▲６五歩 △同歩と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "止めている角道を開けたら、角がどこまで利くかを見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 3,
+                  "sfen": "l3g1snl/5gkb1/1rns1p3/2ppp1ppp/5P3/pPPPP1PPP/LSBR1GN2/6SK1/1N3G2L b 2P 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "9g9f",
+                      "9a9f"
+                    ]
+                  ],
+                  "instruction": "四間飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲９六香が正解にゃ。相手の駒を取る手にゃ。相手は△同香と応じるにゃ。そこで▲同銀と指せば、香を渡しても、歩と香を取って駒得にゃ。▲９六銀 △同香と進むと、歩を取っても銀を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 4,
+                  "sfen": "ln3gsnl/1r2gk1b1/3spp3/2pp2ppp/pp2P4/2P2S2P/PPBP1PPP1/4R1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4f4e",
+                      "4b3b"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲４五銀が正解にゃ。相手は△３二玉と応じるにゃ。そこで▲３四銀と指せば、歩を取って、駒得にゃ。▲９五角 △同香と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "相手が次にねらっている手と、自分の駒が働いていない所を見るにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 5,
+                  "sfen": "ln3gsnl/1r2gk1b1/3spp3/p1pp2ppp/4P4/1pP2P2P/PPBPS1PP1/4R1SK1/LN1G1G1NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "8g8f",
+                      "4b3b"
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲８六歩が正解にゃ。相手の駒を取る手にゃ。相手は△３二玉と応じるにゃ。そこで▲４五歩と指せば、歩を取って、駒得にゃ。▲８六角は、△５五角と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 6,
+                  "sfen": "l5snl/1r2gg3/2ns+Pp3/p1pp2kpp/1p7/P1P2P2P/1P+bP2PP1/4R1SK1/LN1G1G1NL b 2Pbs 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "5c4b",
+                      "7g6g",
+                      {
+                        "move": "4b3a",
+                        "instruction": "相手は△６七馬と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "中飛車の局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲４二とが正解にゃ。相手の駒を取る手にゃ。相手が△６七馬と指したら、▲３一とにゃ。歩を渡しても、金と銀を取って駒得にゃ。▲５四飛 △同銀と進むと、飛車を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 7,
+                  "sfen": "l2g3nl/2s2rs2/nppk1gbp1/p2pppp1p/6PP1/P1P1P2SP/1PBP1P3/2KSG2R1/LN1G3NL b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "4c3d",
+                      {
+                        "move": "2h3h",
+                        "instruction": "相手は△同金と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手が△同金と指したら、▲３八飛にゃ。歩の交換にゃ。▲４四角 △同角と進むと、歩を取っても角を取られて、損をしてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln1g3nl/1k1sgrs2/1pp1p1b2/p2p2ppp/5pP2/P1P1P2SP/1P1P1P3/1BK1G2R1/LNSG3NL b p 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3e3d",
+                      "3c8h",
+                      {
+                        "move": "7i8h",
+                        "instruction": "相手は△８八角と指したにゃ。続けて、いちばんよい手を指すにゃ！"
+                      }
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３四歩が正解にゃ。相手の駒を取る手にゃ。相手が△８八角と指したら、▲同銀にゃ。角を渡しても、歩と角を取って駒得にゃ。▲３三角成は、△同銀と指されて、正解より悪くなるにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 9,
+                  "sfen": "1ns4nl/lkgg1r3/1pp1p1sp1/p2p4p/5ppP1/P1PPP1P1P/1P2GPN2/2KS1S1R1/LN1G4L b Bb 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "3f3e",
+                      "8b9a"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲３五歩が正解にゃ。相手の駒を取る手にゃ。相手は△９一玉と応じるにゃ。そこで▲３四歩と指せば、歩を取って、駒得にゃ。▲２四歩 △同銀と進むと、歩を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
+                },
+                {
+                  "order": 10,
+                  "sfen": "ln1g3nl/1k1s1r3/1ppgp2p1/p2p1spPp/9/P1P1Pp1SP/1P1PGPPR1/1BK6/LN1G3NL b Bs 1",
+                  "playerTurn": "black",
+                  "moveTree": [
+                    [
+                      "4g4f",
+                      "2c2d"
+                    ]
+                  ],
+                  "instruction": "居飛車で四間飛車と戦う局面にゃ。相手の応手まで読んで、いちばんよい手を指すにゃ！",
+                  "explanation": "▲４六歩が正解にゃ。相手の駒を取る手にゃ。相手は△２四歩と応じるにゃ。そこで▲３六歩と指せば、歩の交換にゃ。▲９三角打 △同香と進むと、角を取られてしまうにゃ。",
+                  "content": {
+                    "hint": {
+                      "text": "取れる駒を取ったあと、取り返されないか、次に何をされるかまで読むにゃ。"
+                    }
+                  }
                 }
               ]
             }
