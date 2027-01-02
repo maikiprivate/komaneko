@@ -114,9 +114,7 @@ export default function SignupScreen() {
           <Text style={styles.greeting}>
             {isGuest ? 'アカウントを登録するにゃ' : '駒猫へようこそにゃ！'}
           </Text>
-          {isGuest && (
-            <Text style={styles.note}>いまの進み具合は、そのまま残ります</Text>
-          )}
+          {isGuest && <Text style={styles.note}>いまの進み具合は、そのまま残ります</Text>}
         </View>
 
         <View style={styles.formContainer}>
@@ -127,9 +125,9 @@ export default function SignupScreen() {
               {...form.fieldProps('username')}
               placeholder="例）将棋みけねこ"
               placeholderTextColor={palette.inkFaint}
-              // 表示名なので username にしない（username はログインに使うメールアドレスの欄）
-              textContentType="nickname"
-              autoComplete="nickname"
+              // アプリの中の表示名。自動入力の候補は出さない（連絡先の名前・ログインのユーザー名と取りちがえない）
+              textContentType="none"
+              autoComplete="off"
               autoCapitalize="none"
               autoCorrect={false}
               maxLength={MAX_USERNAME_LENGTH}
@@ -146,7 +144,10 @@ export default function SignupScreen() {
               placeholder="例）komaneko@shogi.com"
               placeholderTextColor={palette.inkFaint}
               keyboardType="email-address"
-              textContentType="username"
+              // 登録ではメールアドレスとして扱う。username にすると、iOS がキーボードの上に
+              // 「ユーザ名候補」と持ち主のメールアドレスを2段の大きな字で出す（TestFlight で崩れて見えた）。
+              // ログインの画面は、保存したパスワードを出せるよう username のまま
+              textContentType="emailAddress"
               autoComplete="email"
               autoCapitalize="none"
               autoCorrect={false}
