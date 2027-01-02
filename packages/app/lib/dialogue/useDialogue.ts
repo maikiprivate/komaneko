@@ -2,9 +2,12 @@
  * 駒猫セリフシステム - Reactフック
  */
 
+import { useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AppState } from 'react-native'
 
 import { buildUserContext } from './dialogueContext'
+import { getDialogueSlotKey, shouldReselectDialogue } from './dialogueSlot'
 import { selectDialogue, selectDialogueWithPriority } from './selectDialogue'
 import type { DialogueCategory, UserContext } from './types'
 
@@ -32,7 +35,7 @@ export function useDialogue(
     recentAccuracy?: number
     currentHearts?: number
     maxHearts?: number
-  } = {}
+  } = {},
 ): {
   message: string
   dialogueId: string | null
@@ -43,13 +46,7 @@ export function useDialogue(
   const recentlyShownRef = useRef<string[]>([])
 
   // 依存配列用に個別プロパティを展開（オブジェクト参照変更による不要な再計算を防止）
-  const {
-    streakDays,
-    lastVisitDate,
-    recentAccuracy,
-    currentHearts,
-    maxHearts,
-  } = contextParams
+  const { streakDays, lastVisitDate, recentAccuracy, currentHearts, maxHearts } = contextParams
 
   const selectNewDialogue = useCallback(() => {
     const context = buildUserContext({
@@ -76,6 +73,7 @@ export function useDialogue(
   }, [category, streakDays, lastVisitDate, recentAccuracy, currentHearts, maxHearts])
 
   // 初回マウント時に選択
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 最初の1回だけ選ぶ
   useEffect(() => {
     selectNewDialogue()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -109,7 +107,7 @@ export function useDialogueWithPriority(
     recentAccuracy?: number
     currentHearts?: number
     maxHearts?: number
-  } = {}
+  } = {},
 ): {
   message: string
   dialogueId: string | null
@@ -118,22 +116,18 @@ export function useDialogueWithPriority(
 } {
   const [dialogueId, setDialogueId] = useState<string | null>(null)
   const [message, setMessage] = useState<string>('')
-  const [selectedCategory, setSelectedCategory] =
-    useState<DialogueCategory | null>(null)
+  const [selectedCategory, setSelectedCategory] = useState<DialogueCategory | null>(null)
   const recentlyShownRef = useRef<string[]>([])
+  /** いま出しているセリフを選んだときの区切り（日付＋時間帯） */
+  const slotKeyRef = useRef<string | null>(null)
 
   // 依存配列用に個別プロパティを展開（オブジェクト参照変更による不要な再計算を防止）
-  const {
-    streakDays,
-    lastVisitDate,
-    recentAccuracy,
-    currentHearts,
-    maxHearts,
-  } = contextParams
+  const { streakDays, lastVisitDate, recentAccuracy, currentHearts, maxHearts } = contextParams
 
   // categories配列を文字列化して比較（配列参照変更による不要な再計算を防止）
   const categoriesKey = categories.join(',')
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: categories は categoriesKey で比べる
   const selectNewDialogue = useCallback(() => {
     const context = buildUserContext({
       streakDays,
@@ -150,6 +144,7 @@ export function useDialogueWithPriority(
       setDialogueId(result.entry.id)
       setMessage(result.entry.message)
       setSelectedCategory(result.category)
+      slotKeyRef.current = getDialogueSlotKey()
 
       // 履歴に追加
       recentlyShownRef.current = [
@@ -157,13 +152,33 @@ export function useDialogueWithPriority(
         ...recentlyShownRef.current.slice(0, MAX_RECENT_HISTORY - 1),
       ]
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoriesKey, streakDays, lastVisitDate, recentAccuracy, currentHearts, maxHearts])
 
   // 初回マウント時に選択
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 最初の1回だけ選ぶ
   useEffect(() => {
     selectNewDialogue()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 画面は裏に回っても残るので、戻ってきたとき・前に出たときに
+  // 日付か時間帯が変わっていれば選び直す（同じ時間帯の中ではそのまま）
+  const selectRef = useRef(selectNewDialogue)
+  selectRef.current = selectNewDialogue
+  const reselectIfStale = useCallback(() => {
+    if (slotKeyRef.current !== null && shouldReselectDialogue(slotKeyRef.current)) {
+      selectRef.current()
+    }
+  }, [])
+
+  useFocusEffect(reselectIfStale)
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') reselectIfStale()
+    })
+    return () => subscription.remove()
+  }, [reselectIfStale])
 
   return {
     message,
@@ -180,7 +195,7 @@ export function useDialogueWithPriority(
  */
 export function useDialogueWithContext(
   category: DialogueCategory,
-  context: UserContext
+  context: UserContext,
 ): {
   message: string
   dialogueId: string | null
@@ -201,6 +216,7 @@ export function useDialogueWithContext(
     maxHearts,
   } = context
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: context は中の値で比べる
   const selectNewDialogue = useCallback(() => {
     const entry = selectDialogue(category, context, {
       recentlyShown: recentlyShownRef.current,
@@ -215,9 +231,19 @@ export function useDialogueWithContext(
         ...recentlyShownRef.current.slice(0, MAX_RECENT_HISTORY - 1),
       ]
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, timeOfDay, streakDays, daysAbsent, isFirstVisitToday, recentAccuracy, currentHearts, maxHearts])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    category,
+    timeOfDay,
+    streakDays,
+    daysAbsent,
+    isFirstVisitToday,
+    recentAccuracy,
+    currentHearts,
+    maxHearts,
+  ])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 最初の1回だけ選ぶ
   useEffect(() => {
     selectNewDialogue()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -260,7 +286,7 @@ export function getDialogueMessage(
     recentAccuracy?: number
     currentHearts?: number
     maxHearts?: number
-  } = {}
+  } = {},
 ): string {
   const context = buildUserContext(contextParams)
   const entry = selectDialogue(category, context)
