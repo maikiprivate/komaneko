@@ -1,7 +1,7 @@
 /**
  * ログイン画面
  * - メールアドレスとパスワードでログイン
- * - ゲストのときは、ログインする前に「ゲストの記録は消える」ことを確かめる
+ * - ゲストのときは、ログインする前に「ゲストの記録は引きつがれず消える」ことを確かめる（新規登録へも行ける）
  */
 
 import { LegalLinks } from '@/components/auth/LegalLinks'
@@ -48,13 +48,16 @@ export default function LoginScreen() {
     if (!form.trySubmit()) return
 
     if (isGuest) {
+      // ログインすると、ゲストのアカウントはサーバーから消える（AuthContext.login）。
+      // 新規登録なら同じアカウントのまま本物になり、記録が残る（POST /api/auth/upgrade）
       Alert.alert(
-        'ゲストの記録は消えます',
-        'ログインすると、いまのゲストの記録（進み具合・連続記録など）は消えて、ログインしたアカウントに切りかわります。\n\n記録を残したいときは、先に「アカウントを登録」をしてください。',
+        'ゲストの記録は引きつがれません',
+        'ゲストで進めた記録（進み具合・連続記録など）は、このアカウントには引きつがれず、消えます。よろしいですか？\n\n記録を残したいときは、新規登録すると、いまの記録を引きつげます。',
         [
           { text: 'やめる', style: 'cancel' },
+          { text: '新規登録する', onPress: handleSignup },
           { text: 'ログインする', style: 'destructive', onPress: () => void doLogin() },
-        ]
+        ],
       )
       return
     }
@@ -110,9 +113,7 @@ export default function LoginScreen() {
             style={styles.character}
             resizeMode="contain"
           />
-          <Text style={styles.greeting}>
-            {isGuest ? 'ほかのアカウントでログイン' : 'おかえりにゃ！'}
-          </Text>
+          <Text style={styles.greeting}>{isGuest ? 'アカウントにログイン' : 'おかえりにゃ！'}</Text>
         </View>
 
         <View style={styles.formContainer}>
