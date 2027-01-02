@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 
 import { HeartsBadge } from '@/components/hearts/HeartsBadge'
+import { ComingSoonPathEnd } from '@/components/lesson/ComingSoonCourses'
 import { CourseBanner } from '@/components/lesson/CourseBanner'
 import { JukuPath } from '@/components/lesson/JukuPath'
 import { NextChapterFooter } from '@/components/lesson/NextChapterFooter'
@@ -39,6 +40,7 @@ import {
 import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
 import { useHearts } from '@/lib/hearts/useHearts'
 import { chapterDoneState, nextChapter } from '@/lib/lesson/chapterDone'
+import { isLastChapter } from '@/lib/lesson/comingSoon'
 import { pickCourseToContinue } from '@/lib/lesson/continueLesson'
 import { readSelectedCourseId, storeSelectedCourseId } from '@/lib/lesson/selectedCourse'
 import { dismissSkipGuide, readExperience, readSkipGuideDismissed } from '@/lib/skipTest/experience'
@@ -161,6 +163,8 @@ export default function JukuScreen() {
   // 章が終わったら（飛び級で合格・ぜんぶクリア）、下に「次の章へ」を出す
   const chapterDone = courseSummary ? chapterDoneState(courseSummary) : null
   const next = chapterDone && course ? nextChapter(courses, course.id) : null
+  // 最後の章では、道の下に「近日公開」のコースを出し、終えたら「次のコースは準備中」と出す
+  const lastChapter = course ? isLastChapter(courses, course.id) : false
   const handleNextChapter = useCallback(() => {
     if (!next) return
     scrollRef.current?.scrollTo({ y: 0, animated: false })
@@ -277,6 +281,7 @@ export default function JukuScreen() {
                 />
               )}
             </View>
+            {lastChapter && <ComingSoonPathEnd />}
           </ScrollView>
           {skipShortcut && skipState && (
             <Animated.View
@@ -290,10 +295,10 @@ export default function JukuScreen() {
               />
             </Animated.View>
           )}
-          {chapterDone && next && (
+          {chapterDone && (next || lastChapter) && (
             <NextChapterFooter
               done={chapterDone}
-              nextTitle={next.title}
+              nextTitle={next ? next.title : null}
               onPress={handleNextChapter}
             />
           )}

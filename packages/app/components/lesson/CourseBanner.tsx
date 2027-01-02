@@ -2,6 +2,7 @@
  * 駒塾のヘッダー下のコースのボタンと、コースを切り替えるシート
  *
  * コースが2つ以上あるときだけ ⌄ を出して押せるようにする。
+ * シートの本物のコースの下には「近日公開」のコースを押せない見た目で並べる（lib/lesson/comingSoon.ts）。
  * 飛び級テストに合格した章は、進み具合のバーの代わりに「飛び級で合格」と出し、レッスンの数を「クリア」で数える
  * （飛び級ではレッスンは完了の扱いにしないので、バーが 0 のままだと何も進んでいないように見えるため）。
  */
@@ -11,6 +12,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { BookIcon, CheckIcon, ChevronIcon } from '@/components/icons/AppIcons'
+import { ComingSoonRows } from '@/components/lesson/ComingSoonCourses'
 import { ProgressBar, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { borderWidth, radius, spacing } from '@/constants/Theme'
@@ -144,6 +146,7 @@ function CoursePicker({ visible, courses, selectedId, onClose, onSelect }: Cours
               </Pressable>
             )
           })}
+          <ComingSoonRows />
         </ScrollView>
       </View>
     </Modal>
