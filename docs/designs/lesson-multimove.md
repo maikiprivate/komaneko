@@ -77,6 +77,7 @@ API・アプリ・管理画面で同じ規則を使うため、shared に置く�
 | `normalizeMoveTree(value)` | 文字列とオブジェクトが混ざった形を `{ move, instruction? }[][]` にそろえる（空の指示文は「なし」） |
 | `serializeMoveStep(move, instruction)` | 指示文がなければ文字列、あれば `{ move, instruction }` を返す |
 | `findStepInstruction(paths, activePaths, index, fallback)` | いまの手番で出す指示文を求める（直前の指示文を引き継ぐ） |
+| `findPathExplanation(path, fallback)` | 正解した手順で出す解説（正解ごとの解説。`docs/designs/lesson-per-answer-explanation.md`） |
 | `isPassMove(move)` / `PASS_MOVE` | `"pass"` の判定 |
 
 API の Zod スキーマは `z.unknown().superRefine(validateMoveTree)` で、エラー文をそのまま返す。

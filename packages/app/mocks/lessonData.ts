@@ -44,11 +44,14 @@ export interface SequencePass {
  * 正解手順の1ステップ
  *
  * - 自分・相手の手（instruction は自分の手番だけ。その手番になったら吹き出しを切り替える）
+ *   explanation も自分の手番だけ。その手を指して正解したときの解説（正解ごとの解説。なければ問題の解説）
  * - 相手の pass（相手は指さず、自分が続けて指す）
  *
  * 詳細: docs/designs/lesson-multimove.md
  */
-export type SequenceStep = (SequenceMove & { instruction?: string }) | SequencePass
+export type SequenceStep =
+  | (SequenceMove & { instruction?: string; explanation?: string })
+  | SequencePass
 
 /**
  * 問題（複数手順対応）
@@ -75,7 +78,7 @@ export interface SequenceProblem {
   /** 最初の指示文（手ごとの指示文がない手番ではこれ、または直前の指示文を出す） */
   instruction: string
   correctSequences: SequenceStep[][]
-  /** 解説文（正解後に表示、空文字の場合は表示しない） */
+  /** 共通の解説文（正解後に表示、空文字の場合は表示しない）。正解ごとの解説があればそちらを出す */
   explanation: string
   /**
    * ヒント（応用・実戦の指す問題）。あれば、ヒントのボタンで答えの駒を光らせる代わりに、

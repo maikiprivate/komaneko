@@ -104,4 +104,37 @@ describe('正解が2つ以上ある問題の点検', () => {
       ),
     ).toEqual([])
   })
+
+  describe('正解ごとの解説を書いた問題', () => {
+    const sfen = '8k/7sg/9/5R1P1/9/9/9/9/9 b 2G 1'
+    const common = '△３一銀と間に駒を入れても、▲３一飛成で詰みにゃ。'
+
+    it('片方の手を言う共通の解説でも、もう片方に正解ごとの解説があれば、それぞれ合っていればよい', () => {
+      const moveTree = [
+        ['4d4a', '2b3a', '4a3a+'],
+        [
+          { move: '4d4a+', explanation: '飛車を成って王手。△３一銀には▲３一龍で詰みにゃ。' },
+          '2b3a',
+          '4a3a',
+        ],
+      ]
+      expect(rules(item({ sfen, moveTree, explanation: common }))).toEqual([])
+    })
+
+    it('正解ごとの解説が、その手順にない手（ほかの正解の手）を言うと指摘する', () => {
+      const moveTree = [
+        ['4d4a', '2b3a', '4a3a+'],
+        [{ move: '4d4a+', explanation: '▲３一飛成で詰みにゃ。' }, '2b3a', '4a3a'],
+      ]
+      expect(rules(item({ sfen, moveTree, explanation: common }))).toEqual(['正解ごとの解説'])
+    })
+
+    it('正解ごとの解説を書いていない問題は、今までどおり', () => {
+      const moveTree = [
+        ['4d4a', '2b3a', '4a3a+'],
+        ['4d4a+', '2b3a', '4a3a'],
+      ]
+      expect(rules(item({ sfen, moveTree, explanation: common }))).toEqual(['正解と解説'])
+    })
+  })
 })

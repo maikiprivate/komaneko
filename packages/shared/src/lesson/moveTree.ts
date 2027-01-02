@@ -4,9 +4,12 @@
  * moveTree は正解手順の全パスの配列。1パス = [自分, 相手, 自分, ...]（位置の偶奇で手番が決まる）。
  * 1手（ステップ）は次のどちらか:
  * - 文字列: SFEN の手（例: "7g7f", "P*5e"）。相手の手番では "pass"（相手は指さない）も書ける
- * - オブジェクト: { move, instruction? }。instruction は自分の手番だけに書ける
+ * - オブジェクト: { move, instruction?, explanation? }。instruction・explanation は自分の手番だけに書ける
  *
- * 詳細: docs/designs/lesson-multimove.md
+ * explanation は「この手を指して正解したときの解説」。正解が2つ以上あって、どの正解にも合う
+ * 共通の解説（問題の explanation）が書けないときだけ使う。なければ共通の解説を出す。
+ *
+ * 詳細: docs/designs/lesson-multimove.md、docs/designs/lesson-per-answer-explanation.md
  */
 
 /** 相手が指さない（自分が続けて指す）ことを表す手 */
@@ -16,7 +19,7 @@ export const PASS_MOVE = 'pass'
 const SFEN_MOVE_PATTERN = /^([1-9][a-i][1-9][a-i]\+?|[PLNSGBR]\*[1-9][a-i])$/
 
 /** 保存・取り込みの形式の1手 */
-export type MoveTreeStep = string | { move: string; instruction?: string }
+export type MoveTreeStep = string | { move: string; instruction?: string; explanation?: string }
 
 /** 保存・取り込みの形式の moveTree */
 export type MoveTreeData = MoveTreeStep[][]
@@ -27,6 +30,8 @@ export interface NormalizedMoveStep {
   move: string
   /** この手番になったときに出す指示文（なければ直前の指示文のまま） */
   instruction?: string
+  /** この手を指して正解したときの解説（自分の手番だけ。なければ共通の解説） */
+  explanation?: string
 }
 
 /** 相手が指さない手か */
@@ -47,11 +52,17 @@ export function isPlayerStepIndex(index: number): boolean {
 /**
  * 1手を保存の形式にする
  *
- * 指示文がなければ文字列（既存のデータと同じ形）、あればオブジェクト。
+ * 指示文・解説がなければ文字列（既存のデータと同じ形）、あればオブジェクト。
  */
-export function serializeMoveStep(move: string, instruction?: string): MoveTreeStep {
+export function serializeMoveStep(
+  move: string,
+  instruction?: string,
+  explanation?: string,
+): MoveTreeStep {
   const text = instruction?.trim()
-  return text ? { move, instruction: text } : move
+  const note = explanation?.trim()
+  if (!text && !note) return move
+  return { move, ...(text && { instruction: text }), ...(note && { explanation: note }) }
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -71,6 +82,8 @@ export function validateMoveTree(value: unknown): string[] {
   const errors: string[] = []
   // 同じ局面（そこまでの手順）の自分の手番に書かれた指示文
   const instructionsByPosition = new Map<string, string>()
+  // 同じ手（そこまでの手順 + その手）に書かれた解説
+  const explanationsByMove = new Map<string, string>()
 
   value.forEach((path, pathIndex) => {
     const pathLabel = `手順${pathIndex + 1}`
@@ -85,11 +98,14 @@ export function validateMoveTree(value: unknown): string[] {
       const isPlayer = isPlayerStepIndex(stepIndex)
       let move: string | undefined
       let instruction: string | undefined
+      let explanation: string | undefined
 
       if (typeof step === 'string') {
         move = step
       } else if (isPlainObject(step)) {
-        const extraKeys = Object.keys(step).filter((k) => k !== 'move' && k !== 'instruction')
+        const extraKeys = Object.keys(step).filter(
+          (k) => k !== 'move' && k !== 'instruction' && k !== 'explanation',
+        )
         if (extraKeys.length > 0) {
           errors.push(`${label}: 使えない項目があります（${extraKeys.join(', ')}）`)
         }
@@ -105,8 +121,15 @@ export function validateMoveTree(value: unknown): string[] {
             instruction = step.instruction.trim()
           }
         }
+        if (step.explanation !== undefined) {
+          if (typeof step.explanation !== 'string') {
+            errors.push(`${label}: explanation は文字列で指定してください`)
+          } else if (step.explanation.trim() !== '') {
+            explanation = step.explanation.trim()
+          }
+        }
       } else {
-        errors.push(`${label}: 手は文字列か { move, instruction } で指定してください`)
+        errors.push(`${label}: 手は文字列か { move, instruction, explanation } で指定してください`)
       }
 
       if (move !== undefined) {
@@ -131,6 +154,20 @@ export function validateMoveTree(value: unknown): string[] {
             errors.push(`${label}: 同じ局面の指示文がほかの手順と違います`)
           } else {
             instructionsByPosition.set(positionKey, instruction)
+          }
+        }
+      }
+
+      if (explanation !== undefined) {
+        if (!isPlayer) {
+          errors.push(`${label}: 正解ごとの解説は自分の手番にだけ書けます`)
+        } else {
+          const moveKey = [...moves, move ?? '?'].join(' ')
+          const existing = explanationsByMove.get(moveKey)
+          if (existing !== undefined && existing !== explanation) {
+            errors.push(`${label}: 同じ手の解説がほかの手順と違います`)
+          } else {
+            explanationsByMove.set(moveKey, explanation)
           }
         }
       }
@@ -161,7 +198,15 @@ export function normalizeMoveTree(value: unknown): NormalizedMoveStep[][] {
           typeof step.instruction === 'string' && step.instruction.trim() !== ''
             ? step.instruction.trim()
             : undefined
-        return instruction ? { move, instruction } : { move }
+        const explanation =
+          typeof step.explanation === 'string' && step.explanation.trim() !== ''
+            ? step.explanation.trim()
+            : undefined
+        return {
+          move,
+          ...(instruction && { instruction }),
+          ...(explanation && { explanation }),
+        }
       }
       return { move: '' }
     })
@@ -192,6 +237,31 @@ export function findStepInstruction(
       const text = paths[pathIndex]?.[i]?.instruction
       if (text) return text
     }
+  }
+  return fallback
+}
+
+/**
+ * 正解した手順で出す解説を求める
+ *
+ * 正解ごとの解説は、共通の解説の上書き。手順の自分の手のうち、いちばん後ろ（最後に分かれたところ）に
+ * 書かれた解説を使う。どこにもなければ fallback（問題の共通の解説）。
+ *
+ * - 1手目で分かれる問題: 1手目に書けば、その先の手順すべてに効く
+ * - 3手目で分かれる問題: 3手目に書けば、その手を指した人だけに出る
+ *
+ * @param path 正解した手順（各手に explanation を持てる）
+ * @param fallback 問題の共通の解説
+ */
+export function findPathExplanation(
+  path: ReadonlyArray<{ explanation?: string }> | undefined,
+  fallback: string,
+): string {
+  if (!path) return fallback
+  for (let i = path.length - 1; i >= 0; i--) {
+    if (!isPlayerStepIndex(i)) continue
+    const text = path[i]?.explanation?.trim()
+    if (text) return text
   }
   return fallback
 }

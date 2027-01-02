@@ -29,6 +29,8 @@ interface MoveTreePanelProps {
   onOpponentPass?: () => void
   /** 手ごとの指示文の変更（自分の手を選んでいるとき） */
   onStepInstructionChange?: (nodeIndex: number, value: string) => void
+  /** 正解ごとの解説の変更（自分の手を選んでいるとき） */
+  onStepExplanationChange?: (nodeIndex: number, value: string) => void
 }
 
 export function MoveTreePanel({
@@ -42,6 +44,7 @@ export function MoveTreePanel({
   onBranchSwitch,
   onOpponentPass,
   onStepInstructionChange,
+  onStepExplanationChange,
 }: MoveTreePanelProps) {
   // 選んでいる自分の手（手ごとの指示文を書ける）
   const selectedNode = selectedNodeIndex >= 0 ? nodes[selectedNodeIndex] : undefined
@@ -134,6 +137,15 @@ export function MoveTreePanel({
                         指示文
                       </span>
                     )}
+                    {/* 正解ごとの解説がある手 */}
+                    {node.isPlayerMove && node.explanation?.trim() && (
+                      <span
+                        className="px-1.5 rounded bg-amber-100 text-[10px] text-amber-700"
+                        title={node.explanation}
+                      >
+                        解説
+                      </span>
+                    )}
                     {/* 分岐バッジ */}
                     {branchCount > 1 && (
                       <button
@@ -220,6 +232,15 @@ export function MoveTreePanel({
           <p className="mt-1 text-[11px] text-slate-400">
             この手番になったら吹き出しを切り替えます
           </p>
+          {onStepExplanationChange && (
+            <StepExplanationField
+              // 手を選びなおしたら、書いてあるかどうかで開き直す
+              key={selectedPlayerNode.id}
+              stepNumber={selectedNodeIndex + 1}
+              value={selectedPlayerNode.explanation ?? ''}
+              onChange={(value) => onStepExplanationChange(selectedNodeIndex, value)}
+            />
+          )}
         </div>
       )}
       <div className="px-4 py-3 border-t border-slate-100 flex justify-between">
@@ -242,5 +263,45 @@ export function MoveTreePanel({
         )}
       </div>
     </div>
+  )
+}
+
+/**
+ * この正解だけの解説
+ *
+ * ふだんは閉じておく。書いてあるときだけ開いた状態で出す。
+ * 詳細: docs/designs/lesson-per-answer-explanation.md
+ */
+function StepExplanationField({
+  stepNumber,
+  value,
+  onChange,
+}: {
+  stepNumber: number
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <details
+      className="mt-3 rounded-lg border border-amber-200 bg-amber-50/60 px-2 py-1.5"
+      open={value.trim() !== '' || undefined}
+    >
+      <summary className="cursor-pointer text-xs font-medium text-amber-800">
+        この正解だけの解説
+      </summary>
+      <p className="mt-1.5 text-[11px] leading-relaxed text-amber-900/80">
+        空のときは、問題の解説が出ます。
+      </p>
+      <textarea
+        id="step-explanation"
+        aria-label={`${stepNumber}手目の正解だけの解説`}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        rows={3}
+        maxLength={2000}
+        className="mt-1.5 w-full px-2 py-1.5 border border-amber-200 bg-white rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-amber-300/40 focus:border-amber-400 transition-colors resize-y"
+        placeholder="空なら共通の解説を出す"
+      />
+    </details>
   )
 }

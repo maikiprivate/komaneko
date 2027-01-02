@@ -59,6 +59,12 @@ describe('lessonFullExportSchema の moveTree', () => {
     expect(result.items[0]?.sections[0]?.lessons[0]?.problems[0]?.moveTree).toEqual(moveTree)
   })
 
+  it('正解ごとの解説を取り込める（書き出したまま戻る）', () => {
+    const moveTree = [['3f3e'], [{ move: '7f7e', explanation: '７六角の解説にゃ' }]]
+    const result = lessonFullExportSchema.parse(exportData(moveTree))
+    expect(result.items[0]?.sections[0]?.lessons[0]?.problems[0]?.moveTree).toEqual(moveTree)
+  })
+
   it('規則に合わない手順は、どの問題かが分かるエラーにする', () => {
     const result = lessonFullExportSchema.safeParse(
       exportData([['7g7f', { move: '3c3d', instruction: 'x' }, '2g2f']]),
