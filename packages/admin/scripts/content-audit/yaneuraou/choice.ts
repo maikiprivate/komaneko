@@ -26,19 +26,32 @@ export interface ChoiceRead {
   nodes: number
 }
 
-let cache: Record<string, ChoiceRead> | null = null
-const load = () => {
-  cache ??= existsSync(CHOICE_PATH)
-    ? (JSON.parse(readFileSync(CHOICE_PATH, 'utf8')) as Record<string, ChoiceRead>)
-    : {}
-  return cache
+/** 読みのキャッシュ（ファイルごと） */
+const caches = new Map<string, Record<string, ChoiceRead>>()
+const load = (path: string) => {
+  let c = caches.get(path)
+  if (!c) {
+    c = existsSync(path)
+      ? (JSON.parse(readFileSync(path, 'utf8')) as Record<string, ChoiceRead>)
+      : {}
+    caches.set(path, c)
+  }
+  return c
 }
 const keyOf = (sfen: string, answers: readonly string[]) =>
   `${sfen}|${[...answers].sort().join(',')}`
 
-/** 読んだ結果（なければ、やねうら王で読む。やねうら王もなければ null） */
-export function readChoice(sfen: string, answers: readonly string[]): ChoiceRead | null {
-  const c = load()
+/**
+ * 読んだ結果（なければ、やねうら王で読む。やねうら王もなければ null）。
+ * path: 読みを残すファイル（既定 choice.json。章ごとにファイルを分けると、同時に作業してもぶつからない）
+ */
+export function readChoice(
+  sfen: string,
+  answers: readonly string[],
+  opts: { path?: string } = {},
+): ChoiceRead | null {
+  const path = opts.path ?? CHOICE_PATH
+  const c = load(path)
   const key = keyOf(sfen, answers)
   if (c[key]) return c[key]
   if (engineMissing()) return null
@@ -58,7 +71,7 @@ export function readChoice(sfen: string, answers: readonly string[]): ChoiceRead
   const read = JSON.parse(r.stdout.trim().split('\n').pop() ?? '') as ChoiceRead
   c[key] = read
   const sorted = Object.fromEntries(Object.entries(c).sort(([a], [b]) => a.localeCompare(b)))
-  writeFileSync(CHOICE_PATH, `${JSON.stringify(sorted, null, 2)}\n`)
+  writeFileSync(path, `${JSON.stringify(sorted, null, 2)}\n`)
   return read
 }
 

@@ -19,13 +19,14 @@
  * クイズの正解の位置は balanceAnswers でコース全体をならす。
  */
 
+import { findKing } from '../../../src/lib/shogi/rules'
 import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
 import { balanceAnswers } from '../lectureRules'
 import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
+import { type FactStep, points } from './komaRulesDiagram'
 import {
   mateAtamaKinDrop,
   mateAtamaKinMove,
-  mateFromMate3,
   mateGin,
   mateHaraKin,
   mateHi,
@@ -34,6 +35,21 @@ import {
   mateKyoDrop,
 } from './mateTemplates'
 import { level } from './rule'
+import {
+  apHayasa,
+  apHisshi,
+  apMate1,
+  apMate1Castle,
+  apMate1Piece,
+  apShita,
+  apTsumero,
+  haraGin,
+  hashiFu,
+  ikkenRyu,
+  kinTodome,
+  realMate3,
+  realMate3Aigoma,
+} from './shubanApplied'
 import * as L from './shubanLecture'
 import {
   hayasaHi,
@@ -47,12 +63,31 @@ import {
   tsumeroHisshi,
   uke,
 } from './shubanPatterns'
+import { apJigyoku, apUke } from './shubanUkeApplied'
 import { mateKinDrop, mateRyu, mateShiriKin, mateUma, withinSet } from './winningPatterns'
 
+/**
+ * ヒントのない型（第2章と同じ1手詰めの型 mateTemplates・winningPatterns）には、詰みのヒントを付ける
+ * （レビューの指摘: 第6章はヒントが0。答えの駒・マスは言わず、相手の玉だけを光らせる）
+ */
+const withHint = (p: Pattern): Pattern =>
+  p.hint
+    ? p
+    : {
+        ...p,
+        hint: (ctx) => {
+          const king = findKing(ctx.state.board, 'gote')
+          return {
+            text: '玉が逃げられるマスを全部数えて、それを全部ふさげる王手をさがすにゃ。',
+            ...(king && { squares: [`${9 - king.col}${'abcdefghi'[king.row]}`] }),
+          }
+        },
+      }
+
 // どの問題も、駒1組（飛車2枚・角2枚…）より多い駒を出さない
-const easy = (p: Pattern) => level(withinSet(p), 1)
-const mid = (p: Pattern) => level(withinSet(p), 2)
-const hard = (p: Pattern) => level(withinSet(p), 3)
+const easy = (p: Pattern) => level(withinSet(withHint(p)), 1)
+const mid = (p: Pattern) => level(withinSet(withHint(p)), 2)
+const hard = (p: Pattern) => level(withinSet(withHint(p)), 3)
 
 const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
 
@@ -64,8 +99,56 @@ const nige = mate3('nige')
 /** 駒の多い3手詰め（難しい） */
 const anyMate3Big = mate3('any', { defenders: [2, 3], attackers: [2, 3], hand: [1, 2] })
 
+// ---- 応用・実戦（patterns/shubanApplied.ts・shubanUkeApplied.ts。コースの乱数を進めない） ----
+const real3 = realMate3()
+const real3Sute = realMate3(['sute'], 'ch6-real-mate3-sute')
+const real3Nige = realMate3(['nige'], 'ch6-real-mate3-nige')
+const kinTodomeBasic = kinTodome('basic')
+const kinTodomeReal = kinTodome('real')
+const ikkenBasic = ikkenRyu('basic')
+const ikkenAp = ikkenRyu('applied')
+const haraBasic = haraGin('basic')
+const haraAp = haraGin('applied')
+const hashiBasic = hashiFu('basic')
+const hashiAp = hashiFu('applied')
+const ukeAny = apUke()
+const minoAp = apMate1Castle('美濃囲い')
+const funeAp = apMate1Castle('舟囲い')
+const kinGinAp = apMate1Piece(
+  '金・銀',
+  ['kin', 'gin'],
+  [{ kin: 1 }, { gin: 1 }, { kin: 1, gin: 1 }, { gin: 2 }],
+)
+const taigomaAp = apMate1Piece(
+  '飛車・角・龍・馬',
+  ['hi', 'kaku', 'ryu', 'uma'],
+  [{ hi: 1 }, { kaku: 1 }, {}, { fu: 1 }],
+  ['ryu', 'uma', 'hi', 'kaku', 'to', 'gin', 'kin'],
+)
+const keiKyoAp = apMate1Piece(
+  '桂・香',
+  ['kei', 'kyo'],
+  [{ kei: 1 }, { kyo: 1 }, { kei: 1, kyo: 1 }, { kei: 1, fu: 1 }],
+  ['kei', 'kei', 'kyo', 'to', 'gin', 'kin', 'fu'],
+)
+
+/** 応用練習の最初の要点スライド（新しいことは教えないので wrap） */
+const appliedIntro = (
+  title: string,
+  headline: string,
+  items: { icon: 'bolt' | 'shield' | 'check' | 'clock' | 'star'; title: string; text: string }[],
+): FactStep => ({
+  ...points(
+    title,
+    'ここからは実戦に近い問題にゃ。まぎれの手に気をつけて、相手の応手まで読むにゃ！',
+    headline,
+    items,
+  ),
+  role: 'wrap',
+})
+
 /** ユニットの種類（sections と同じ順。L = 解説、P = 練習） */
-export const SHUBAN_UNITS: UnitKind[] = ['L', 'P', 'L', 'P', 'P']
+export const SHUBAN_UNITS: UnitKind[] = ['L', 'P', 'L', 'P', 'L', 'P', 'P']
 
 export const shubanBaseCourse: CourseSpec = balanceAnswers({
   // 入門の第6章なので order 6（第5章「中盤の戦い方」の次）。
@@ -85,12 +168,14 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           easy(hayasaHi),
           mid(hayasaKaku),
           hard(hayasaHi),
+          apHayasa,
         ]),
         lesson('玉は下から攻める', [
           ...L.shitaIntro,
           easy(shita),
           mid(shita),
           hard(shita),
+          apShita,
           ...L.shitaAfter,
         ]),
         lesson('王手より逃げ道をふさぐ', [
@@ -99,14 +184,22 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           easy(tsumero),
           mid(tsumero),
           hard(tsumero),
+          apTsumero,
         ]),
-        lesson('詰めろと必至', [...L.hisshiIntro, ...L.hisshiChoice, mid(hisshi), hard(hisshi)]),
+        lesson('詰めろと必至', [
+          ...L.hisshiIntro,
+          ...L.hisshiChoice,
+          mid(hisshi),
+          hard(hisshi),
+          apHisshi,
+        ]),
         lesson('自玉の安全度を数える', [
           ...L.anzendoIntro,
           ...L.hayaiHou,
           mid(hayasaJigyoku),
           mid(uke),
           hard(uke),
+          ukeAny,
         ]),
       ],
     },
@@ -120,6 +213,9 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           mid(fune),
           hard(mino),
           hard(fune),
+          minoAp,
+          funeAp,
+          apMate1,
         ]),
         lesson('練習: 金と銀', [
           mid(mateAtamaKinMove),
@@ -128,6 +224,9 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           mid(mateShiriKin),
           hard(mateKinDrop),
           hard(mateAtamaKinDrop),
+          kinGinAp,
+          kinGinAp,
+          kinGinAp,
         ]),
         lesson('練習: 大駒', [
           mid(mateHi),
@@ -136,43 +235,69 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           mid(mateUma),
           hard(mateRyu),
           hard(mateUma),
+          taigomaAp,
+          taigomaAp,
+          taigomaAp,
         ]),
+        // レビューの指摘: 「桂と香」なのに美濃・舟の問題（飛車・金で詰む）が入っていた → 桂・香の問題にそろえる
         lesson('練習: 桂と香', [
           mid(mateKei),
           mid(mateKyoDrop),
           mid(mateKei),
           hard(mateKyoDrop),
-          hard(mino),
-          hard(fune),
+          hard(mateKei),
+          hard(mateKyoDrop),
+          keiKyoAp,
+          keiKyoAp,
+          keiKyoAp,
         ]),
+        // レビューの指摘: 「実戦の1手詰め」なのに駒2〜4枚の形が入っていた → 囲いの形と、両方の玉がある実戦の形にそろえる
         lesson('練習: 実戦の1手詰め', [
-          mid(mateFromMate3),
           mid(mino),
           mid(fune),
-          hard(mateFromMate3),
-          hard(mateFromMate3),
-          hard(mateRyu),
+          hard(mino),
+          hard(fune),
+          apMate1,
+          apShita,
+          apHayasa,
+          apMate1,
+          minoAp,
         ]),
       ],
     },
     {
       title: '3手詰め入門',
       lessons: [
-        lesson('3手詰めとは', [...L.mate3Intro, ...L.outeZenbu, easy(anyMate3), mid(anyMate3)]),
-        lesson('捨て駒', [...L.suteIntro, ...L.suteDokasu, mid(sute), mid(sute), hard(sute)]),
-        lesson('逃げた玉を詰ます', [...L.nigeIntro, easy(nige), mid(nige), hard(nige)]),
+        lesson('3手詰めとは', [
+          ...L.mate3Intro,
+          ...L.outeZenbu,
+          easy(anyMate3),
+          mid(anyMate3),
+          real3,
+        ]),
+        lesson('捨て駒', [
+          ...L.suteIntro,
+          ...L.suteDokasu,
+          mid(sute),
+          mid(sute),
+          hard(sute),
+          real3Sute,
+        ]),
+        lesson('逃げた玉を詰ます', [...L.nigeIntro, easy(nige), mid(nige), hard(nige), real3Nige]),
         lesson('3手詰めの見つけ方', [
           ...L.mitsukekata,
           mid(anyMate3),
           mid(sute),
           mid(nige),
           hard(anyMate3),
+          real3,
         ]),
         lesson('3手詰めのまとめ', [
           ...L.nariOute,
           mid(anyMate3),
           hard(sute),
           hard(nige),
+          realMate3Aigoma,
           ...L.tsumeshogiE,
         ]),
       ],
@@ -180,14 +305,38 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
     {
       title: '練習: 3手詰め',
       lessons: [
-        lesson('練習: 3手詰め①', [easy(anyMate3), easy(nige), mid(anyMate3), mid(sute), mid(nige)]),
-        lesson('練習: 3手詰め②', [mid(sute), mid(anyMate3), mid(nige), hard(anyMate3), hard(sute)]),
+        lesson('練習: 3手詰め①', [
+          easy(anyMate3),
+          easy(nige),
+          mid(anyMate3),
+          mid(sute),
+          mid(nige),
+          mid(kinTodomeBasic),
+          real3,
+          real3Nige,
+          real3Sute,
+        ]),
+        lesson('練習: 3手詰め②', [
+          mid(sute),
+          mid(anyMate3),
+          mid(nige),
+          mid(kinTodomeBasic),
+          hard(anyMate3),
+          hard(sute),
+          real3Sute,
+          realMate3Aigoma,
+          real3,
+        ]),
         lesson('練習: 3手詰め③', [
           mid(nige),
           mid(sute),
           hard(anyMate3),
           hard(nige),
           hard(anyMate3Big),
+          real3Nige,
+          kinTodomeReal,
+          realMate3Aigoma,
+          real3,
         ]),
         lesson('練習: 3手詰め④', [
           mid(anyMate3),
@@ -195,6 +344,10 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           hard(nige),
           hard(anyMate3Big),
           hard(anyMate3Big),
+          real3,
+          real3Sute,
+          kinTodomeReal,
+          realMate3Aigoma,
         ]),
         lesson('練習: 3手詰め⑤', [
           hard(anyMate3),
@@ -202,7 +355,22 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           hard(nige),
           hard(anyMate3Big),
           hard(sute),
+          real3Nige,
+          real3,
+          realMate3Aigoma,
+          kinTodomeReal,
         ]),
+      ],
+    },
+    {
+      // レビューの「足りない概念」: 何手すきの数え方・寄せの手筋（一間竜・腹銀・端玉には端歩）・受けの手筋
+      title: '寄せの手筋',
+      lessons: [
+        lesson('何手すき', [...L.nanteSuki, mid(hayasaJigyoku), mid(uke), apJigyoku]),
+        lesson('一間竜', [...L.ikkenRyuIntro, easy(ikkenBasic), mid(ikkenBasic), ikkenAp]),
+        lesson('腹銀', [...L.haraGinIntro, easy(haraBasic), mid(haraBasic), haraAp]),
+        lesson('端玉には端歩', [...L.hashiFuIntro, easy(hashiBasic), mid(hashiBasic), hashiAp]),
+        lesson('受けの手筋', [...L.ukeTesuji, mid(uke), hard(uke), ukeAny]),
       ],
     },
     {
@@ -214,13 +382,22 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           mid(hayasaKaku),
           hard(shita),
           hard(hayasaKaku),
+          apHayasa,
+          apShita,
+          apJigyoku,
+          apHayasa,
         ]),
+        // レビューの指摘: 「詰めろをかける」に1手詰め（玉は下から）が入っていた → 詰めろの問題にそろえる
         lesson('練習: 詰めろをかける', [
           mid(tsumero),
           mid(tsumero),
-          mid(shita),
+          mid(haraBasic),
           hard(tsumero),
           hard(tsumero),
+          apTsumero,
+          haraAp,
+          hashiAp,
+          apTsumero,
         ]),
         lesson('練習: 必至をかける', [
           mid(hisshi),
@@ -228,6 +405,10 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           mid(hisshi),
           hard(tsumeroHisshi),
           hard(hisshi),
+          apHisshi,
+          apHisshi,
+          apHisshi,
+          apHisshi,
         ]),
         lesson('練習: 受けるか攻めるか', [
           mid(uke),
@@ -235,6 +416,10 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           mid(uke),
           hard(hayasaJigyoku),
           hard(uke),
+          ukeAny,
+          apJigyoku,
+          ukeAny,
+          apJigyoku,
         ]),
         lesson('練習: 終盤のまとめ', [
           mid(hayasaKaku),
@@ -243,6 +428,56 @@ export const shubanBaseCourse: CourseSpec = balanceAnswers({
           hard(hisshi),
           hard(anyMate3),
           hard(hayasaJigyoku),
+          apTsumero,
+          ukeAny,
+          real3,
+        ]),
+      ],
+    },
+    {
+      title: '応用練習とまとめテスト',
+      lessons: [
+        lesson('練習（応用）: 寄せの手筋', [
+          appliedIntro('寄せの手筋', '王手で追わず、形で寄せる', [
+            { icon: 'star', title: '一間竜', text: '龍を玉から1マスあけて置く' },
+            { icon: 'check', title: '腹銀・端歩', text: '王手をせずに逃げ道をふさぐ' },
+            { icon: 'bolt', title: '金はとどめに', text: '金は最後の詰みに残す' },
+          ]),
+          ikkenAp,
+          haraAp,
+          kinTodomeReal,
+          hashiAp,
+          apTsumero,
+          ikkenAp,
+          apHisshi,
+          real3,
+        ]),
+        lesson('練習（応用）: 受けと攻めの速さ', [
+          appliedIntro('受けと攻めの速さ', 'どちらの玉が先に詰むかを数える', [
+            { icon: 'clock', title: '何手すき', text: '自分の玉と相手の玉をくらべる' },
+            { icon: 'shield', title: '受けの手筋', text: '早逃げ・取る・打って守る' },
+            { icon: 'bolt', title: '速ければ攻める', text: '詰みがあれば受けずに詰ます' },
+          ]),
+          ukeAny,
+          apJigyoku,
+          apHayasa,
+          ukeAny,
+          apTsumero,
+          apJigyoku,
+          apShita,
+          real3Sute,
+        ]),
+        lesson('第6章のまとめテスト', [
+          apHayasa,
+          apShita,
+          apTsumero,
+          apHisshi,
+          ukeAny,
+          minoAp,
+          real3Sute,
+          real3Nige,
+          realMate3Aigoma,
+          kinTodomeReal,
         ]),
       ],
     },
@@ -283,6 +518,25 @@ const SHUBAN_SUMMARIES: Record<number, UnitSummary> = {
       { icon: 'star', title: '桂と香', text: '桂は飛び越え、香はまっすぐ遠くから', lesson: 3 },
     ],
   },
+  3: {
+    headline: '3手詰めは、相手のどの応手にも詰むかを読む',
+    items: [
+      { icon: 'check', title: '捨て駒', text: '取らせて、玉を呼びこむ', lesson: 0 },
+      { icon: 'bolt', title: '追いこみ', text: '逃げた先で詰ませる', lesson: 0 },
+      { icon: 'shield', title: '合駒', text: '間に駒を打たれても詰むか', lesson: 1 },
+      { icon: 'star', title: '金はとどめに', text: '金は最後の詰みに残す', lesson: 1 },
+    ],
+  },
+  4: {
+    headline: '何手すきを数えて、形で寄せる',
+    items: [
+      { icon: 'clock', title: '何手すき', text: 'あと何手で詰むかを数える', lesson: 0 },
+      { icon: 'star', title: '一間竜', text: '龍を玉から1マスあけて置く', lesson: 1 },
+      { icon: 'check', title: '腹銀', text: '玉の真横に銀を置いて詰めろ', lesson: 2 },
+      { icon: 'bolt', title: '端玉には端歩', text: '端の歩で玉の頭をおさえる', lesson: 3 },
+      { icon: 'shield', title: '受けの手筋', text: '早逃げ・取る・打って守る', lesson: 4 },
+    ],
+  },
   2: {
     headline: '王手を全部さがして、相手の応手を全部読む',
     items: [
@@ -300,6 +554,7 @@ export const shubanCourse: CourseSpec = withReviewLessons(shubanBaseCourse, {
   titles: {
     0: 'ここまでのおさらい',
     2: 'おさらい: 1手詰めと3手詰め',
+    4: 'おさらい: 寄せの手筋',
   },
   summaries: SHUBAN_SUMMARIES,
 })
