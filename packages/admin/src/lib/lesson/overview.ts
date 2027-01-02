@@ -42,6 +42,8 @@ export interface KifuMove {
   isPass: boolean
   /** その手番で出す指示文（自分の手だけ） */
   instruction?: string
+  /** この手を指して正解したときの解説（自分の手だけ。正解ごとの解説） */
+  explanation?: string
   /** 盤に合わない手（駒がない・持ち駒がない・形が違う）。label は元の SFEN をそのまま出す */
   invalid?: boolean
 }
@@ -126,7 +128,7 @@ function applyKifuMove(
 export function formatMoveSequence(
   sfen: string,
   playerTurn: 'black' | 'white',
-  sequence: ReadonlyArray<{ move: string; instruction?: string }>,
+  sequence: ReadonlyArray<{ move: string; instruction?: string; explanation?: string }>,
 ): KifuMove[] {
   const player: Player = playerTurn === 'white' ? 'gote' : 'sente'
   let state: BoardState | null = parseSfen(sfen)
@@ -138,6 +140,7 @@ export function formatMoveSequence(
     const base = {
       isPlayer,
       ...(isPlayer && step.instruction && { instruction: step.instruction }),
+      ...(isPlayer && step.explanation && { explanation: step.explanation }),
     }
     const current = mover
     mover = otherPlayer(mover)
@@ -171,6 +174,37 @@ export function formatMoveTree(
   return normalizeMoveTree(moveTree)
     .filter((path) => path.length > 0)
     .map((path) => formatMoveSequence(sfen, playerTurn, path))
+}
+
+/** 正解ごとの解説（1つ） */
+export interface AnswerExplanation {
+  /** その解説が出る手までの手順（例: "▲4一飛成 △3一銀 ▲同龍"） */
+  moves: string
+  text: string
+}
+
+/**
+ * 正解ごとの解説を並べる（同じ手は1つにまとめる）
+ *
+ * 書いてある手までの手順を添える。どの手順で出るかは findPathExplanation と同じ
+ * （手順のいちばん後ろの解説が勝つ）。
+ */
+export function listAnswerExplanations(sequences: ReadonlyArray<ReadonlyArray<KifuMove>>) {
+  const seen = new Set<string>()
+  const result: AnswerExplanation[] = []
+  for (const seq of sequences) {
+    seq.forEach((m, j) => {
+      if (!m.isPlayer || !m.explanation) return
+      const moves = seq
+        .slice(0, j + 1)
+        .map((x) => x.label)
+        .join(' ')
+      if (seen.has(moves)) return
+      seen.add(moves)
+      result.push({ moves, text: m.explanation })
+    })
+  }
+  return result
 }
 
 /**

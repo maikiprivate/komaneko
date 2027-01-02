@@ -19,7 +19,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isSquareInRange, lessonUsesHearts, validateLessonStepContent } from '@komaneko/shared'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
 import type { BoardState } from '../../src/lib/shogi/types'
@@ -39,12 +39,16 @@ import {
   checkProblem,
 } from './appCheck'
 import { appGetPossibleMoves, appParseSfen, movesMatch } from './appLogic'
+import { instructionTellsMove } from './difficulty'
 import {
+  type CourseSpec,
   type GeneratedLesson,
   type GeneratedProblem,
   type LessonFullExport,
+  type Pattern,
   generateCourse,
   isLectureStep,
+  isLeveled,
   lessonSteps,
   stepMove,
 } from './generator'
@@ -60,16 +64,45 @@ import { validateExport } from './validate'
 const EXPORTED_AT = '2026-01-01T00:00:00.000Z'
 const generate = (seed: number) => generateCourse(shubanCourse, createRng(seed), EXPORTED_AT)
 
+/**
+ * 応用・実戦の型（とそれだけのユニット）を除いた定義。おさらいのレッスンはそのまま。
+ * 応用・実戦の問題は1シードの生成に数分かかるので、ほかのシード（SEEDS）ではこちらで基本の問題だけを確かめる
+ */
+function basicOnly(spec: CourseSpec): CourseSpec {
+  return {
+    ...spec,
+    sections: spec.sections
+      .filter((s) => s.title !== APPLIED_UNIT)
+      .map((s) => ({
+        ...s,
+        lessons: s.lessons.map((l) =>
+          l.kind === 'review'
+            ? l
+            : {
+                ...l,
+                steps: lessonSteps(l).filter((x) => isLectureStep(x) || !isLeveled(x as Pattern)),
+              },
+        ),
+      })),
+  }
+}
+const APPLIED_UNIT = '応用練習とまとめテスト'
+
 const cache = new Map<number, ReturnType<typeof generate>>()
+/** seed=42 はコース全体（コミットする出力と同じもの）、ほかのシードは基本の問題だけ（basicOnly） */
 const generated = (seed: number) => {
   const hit = cache.get(seed)
   if (hit) return hit
-  const g = generate(seed)
+  const g =
+    seed === 42
+      ? // 出力と同じく、問題の確かめ（soundness.ts）つきで作る（やねうら王の読みは verdicts.json などに残っている）
+        withSoundness(() => generate(seed))
+      : generateCourse(basicOnly(shubanCourse), createRng(seed), EXPORTED_AT)
   cache.set(seed, g)
   return g
 }
 
-/** いくつかのシードで確かめる（1シードの生成に約20秒かかるので、数を絞る） */
+/** いくつかのシードで確かめる（基本の問題だけ。応用・実戦は seed=42 で確かめる） */
 const SEEDS = [1, 2, 3, 4]
 
 const COORD = /[１２３４５６７８９][一二三四五六七八九]|[1-9][a-i]/
@@ -82,14 +115,30 @@ const UNITS: [string, 'L' | 'P'][] = [
   ['練習: 1手詰め③（実戦の形）', 'P'],
   ['3手詰め入門', 'L'],
   ['練習: 3手詰め', 'P'],
+  ['寄せの手筋', 'L'],
   ['練習: 終盤の次の一手', 'P'],
+  ['応用練習とまとめテスト', 'P'],
 ]
+/** 応用練習のレッスン（最初に要点スライドが1枚） */
+const isAppliedPractice = (title: string) => title.startsWith('練習（応用）')
 const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.sectionTitle)
 
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
+/**
+ * アプリの判定で確かめる。受けの問題は、やねうら王でほかの受けより100点以上悪い受けを正解から外す（choice.json）ので、
+ * 「受けだが正解でない」手はあってよい（出力と同じ、確かめつきの生成の seed=42）。正解が受けでない・受けでない手を正解にする、は見つける
+ */
 const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
   lessons.flatMap((l) =>
-    l.problems.flatMap((p, i) => checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i)),
+    l.problems.flatMap((p, i) =>
+      checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i).filter(
+        (e) =>
+          !(
+            (p.meta as { kind?: string } | undefined)?.kind === 'uke' &&
+            e.endsWith('の判定が false（期待 true）')
+          ),
+      ),
+    ),
   )
 
 /** 正解の手（1手目。アプリの手の形） */
@@ -115,20 +164,27 @@ const stateOf = (p: GeneratedProblem): BoardState => appParseSfen(p.sfen)
 // =============================================================================
 
 describe('コース「終盤の勝ち方」（入門 第6章）の自動生成', () => {
+  // コース全体の生成（応用・実戦の問題を含む）は数分かかるので、先に1回だけ作る
+  beforeAll(() => {
+    generated(42)
+  }, 1_800_000)
+
   it('同じシードなら同じ結果、違うシードなら違う結果になる', () => {
-    expect(JSON.stringify(generate(42).data)).toBe(JSON.stringify(generated(42).data))
-    expect(JSON.stringify(generated(42).data)).not.toBe(JSON.stringify(generated(1).data))
-  }, 120_000)
+    // コース全体の生成は数分かかるので、同じシードでの再生成は基本の問題だけのコースで確かめる
+    const again = generateCourse(basicOnly(shubanCourse), createRng(1), EXPORTED_AT)
+    expect(JSON.stringify(again.data)).toBe(JSON.stringify(generated(1).data))
+    expect(JSON.stringify(generated(2).data)).not.toBe(JSON.stringify(generated(1).data))
+  }, 300_000)
 
   it('コミット済みの出力（seed=42）と、いま生成した結果が一致する', { timeout: 600_000 }, () => {
     const committed = JSON.parse(
       readFileSync(join(__dirname, 'output', 'shuban-course.json'), 'utf-8'),
     ) as LessonFullExport
-    // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ。generated(42) も同じ作り方）
+    expect(withStableKeys(generated(42).data)).toEqual(committed)
   })
 
-  it('コースの形: order 6・draft、5ユニット（解説2・練習3）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {
+  it('コースの形: order 6・draft、7ユニット（解説3・練習4）、1ユニット5〜6レッスン（応用練習とまとめテストは3）、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -137,7 +193,9 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
     expect(course.status).toBe('draft')
     expect(course.sections.map((s) => s.title)).toEqual(UNITS.map(([t]) => t))
     for (const section of course.sections) {
-      expect(section.lessons.length, section.title).toBeGreaterThanOrEqual(5)
+      expect(section.lessons.length, section.title).toBeGreaterThanOrEqual(
+        section.title === '応用練習とまとめテスト' ? 3 : 5,
+      )
       expect(section.lessons.length, section.title).toBeLessThanOrEqual(6)
       for (const lesson of section.lessons) {
         const label = `${section.title}/${lesson.title}`
@@ -149,13 +207,14 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    // 25レッスン ＋ おさらい2つ（解説ユニット2つに1つずつ）
-    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(25)
-    expect(lessons).toHaveLength(27)
+    // 33レッスン ＋ おさらい3つ（解説ユニット3つに1つずつ）
+    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(33)
+    expect(lessons).toHaveLength(36)
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
       if (kind === 'P') {
-        expect(l.lecture, l.lessonTitle).toHaveLength(0)
+        // 練習ユニットは指す問題だけ。応用練習だけ、最初に要点スライド（新しいことを教えない wrap）が1枚
+        expect(l.lecture, l.lessonTitle).toHaveLength(isAppliedPractice(l.lessonTitle) ? 1 : 0)
         expect(l.problems.length, l.lessonTitle).toBeGreaterThanOrEqual(5)
       } else expect(l.lecture.length, l.lessonTitle).toBeGreaterThan(0)
     }
@@ -185,7 +244,11 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
         if (!uses) noHearts.push(l.title)
       }
     }
-    expect(noHearts).toEqual(['ここまでのおさらい', 'おさらい: 1手詰めと3手詰め'])
+    expect(noHearts).toEqual([
+      'ここまでのおさらい',
+      'おさらい: 1手詰めと3手詰め',
+      'おさらい: 寄せの手筋',
+    ])
   })
 
   it('座学の決まり: 新しいことの説明の直後にクイズが2〜3問（同じクイズをくり返さない）', () => {
@@ -204,7 +267,7 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
   })
 
   it('解説ユニットでは、説明とクイズが指す問題と同じくらいある', () => {
-    for (const u of [0, 2]) {
+    for (const u of [0, 2, 4]) {
       const ls = generated(42).lessons.filter((l) => unitIndex(l) === u && l.kind !== 'review')
       const lecture = ls.reduce((n, l) => n + l.lecture.length, 0)
       const moves = ls.reduce((n, l) => n + l.problems.length, 0)
@@ -453,8 +516,9 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
         }
       }
     }
+    // SEEDS は基本の問題だけのコース（basicOnly）なので、どのシードも問題の数は同じ
     expect(problems).toBe(
-      SEEDS.length * generated(42).lessons.reduce((n, l) => n + l.problems.length, 0),
+      SEEDS.length * generated(SEEDS[0]).lessons.reduce((n, l) => n + l.problems.length, 0),
     )
     expect(errors).toEqual([])
   }, 900_000)
@@ -614,6 +678,7 @@ describe('コース「終盤の勝ち方」のおさらい（復習）レッス�
     expect(reviews(42).map((l) => l.lessonTitle)).toEqual([
       'ここまでのおさらい',
       'おさらい: 1手詰めと3手詰め',
+      'おさらい: 寄せの手筋',
     ])
   })
 
@@ -685,10 +750,12 @@ describe('コース「終盤の勝ち方」のおさらい（復習）レッス�
           const label = `seed=${seed} ${l.lessonTitle} ${i + 1}`
           if (o.kind === 'move') {
             const p = l.problems[o.index]
-            expect(
-              from.problems.map((x) => x.patternId),
-              label,
-            ).toContain(p.patternId)
+            // SEEDS（basicOnly）では元のレッスンから応用・実戦を除いているので、応用・実戦の型は seed=42 で確かめる
+            if (seed === 42 || !p.level)
+              expect(
+                from.problems.map((x) => x.patternId),
+                label,
+              ).toContain(p.patternId)
             expect(originalSfens.has(p.sfen), `${label}: 元の問題と同じ局面`).toBe(false)
           } else {
             const step = l.lecture[o.index]
@@ -703,8 +770,9 @@ describe('コース「終盤の勝ち方」のおさらい（復習）レッス�
   })
 
   it('おさらいを足しても、ほかのレッスンの問題は変わらない（同じシード）', () => {
-    const base = generateCourse(shubanBaseCourse, createRng(42), EXPORTED_AT)
-    const withReview = generated(42).data.items[0].sections.map((s) => ({
+    // コース全体の生成は数分かかるので、基本の問題だけのコース（seed=1）で確かめる
+    const base = generateCourse(basicOnly(shubanBaseCourse), createRng(1), EXPORTED_AT)
+    const withReview = generated(1).data.items[0].sections.map((s) => ({
       ...s,
       lessons: s.lessons.filter((l) => l.kind !== 'review').map((l, i) => ({ ...l, order: i + 1 })),
     }))
@@ -713,12 +781,12 @@ describe('コース「終盤の勝ち方」のおさらい（復習）レッス�
 
   it('取り込みの形式に kind: review が入り、ほかのレッスンには kind を書かない', () => {
     const lessons = generated(42).data.items[0].sections.flatMap((s) => s.lessons)
-    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(2)
+    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(3)
     expect(lessons.filter((l) => 'kind' in l && l.kind !== 'review')).toHaveLength(0)
     const parsed = lessonFullExportSchema.parse(generated(42).data)
     expect(
       parsed.items[0].sections.flatMap((s) => s.lessons).filter((l) => l.kind === 'review'),
-    ).toHaveLength(2)
+    ).toHaveLength(3)
   })
 })
 
@@ -728,4 +796,92 @@ const EXPECTED_REVIEW_SOURCES = [
   // 3手詰め入門: 1つ前（1手詰め③）は練習ユニットでクイズがないので盤の問題2つだけ。2つ前（寄せの考え方）から2、
   // 足りない分（クイズ）はいまのユニットのそれまでのレッスンから
   [2, 2, 0, 4],
+  // 寄せの手筋: 1つ前（練習: 3手詰め）は練習ユニットでクイズがないので盤の問題2つだけ。2〜3つ前から2、それより前から1、
+  // 足りない分（クイズ）はいまのユニットのそれまでのレッスンから
+  [2, 2, 1, 3],
 ]
+
+describe('少し難しく・数を多く（docs/plans/lesson-volume-up.md。第2章と同じやり方）', () => {
+  const normal = () => generated(42).lessons.filter((l) => l.kind !== 'review')
+  const count = (ls: GeneratedLesson[], lv: 'applied' | 'real') =>
+    ls.reduce((n, l) => n + l.problems.filter((p) => p.level === lv).length, 0)
+
+  it('指す問題は全問にヒントがある（レビューの指摘: 第6章はヒントが0）', () => {
+    for (const seed of [42, ...SEEDS]) {
+      for (const l of generated(seed).lessons) {
+        for (const [i, p] of l.problems.entries()) {
+          expect(p.hint?.text, `seed=${seed} ${l.lessonTitle} 問${i + 1}`).toMatch(/にゃ/)
+          expect(p.hint?.text ?? '', `seed=${seed} ${l.lessonTitle} 問${i + 1}`).not.toMatch(COORD)
+        }
+      }
+    }
+  })
+
+  it('応用・実戦: 両方の玉があり、指示文は手を言わず、解説に棋譜（▲△）で手を書く', () => {
+    for (const seed of [42, ...SEEDS]) {
+      for (const l of generated(seed).lessons) {
+        for (const [i, p] of l.problems.entries()) {
+          if (!p.level) continue
+          const label = `seed=${seed} ${l.lessonTitle} 問${i + 1}`
+          const board = p.sfen.split(' ')[0]
+          expect(board, label).toContain('K')
+          expect(board, label).toContain('k')
+          expect(instructionTellsMove(p.instruction), label).toBe(false)
+          expect(p.explanation, label).toMatch(/[▲△]/)
+          expect(p.difficulty, label).toBe(3)
+        }
+      }
+    }
+  })
+
+  it('段の数: 解説レッスンに応用、練習は9問、応用練習2つ（要点＋8問）と章末テスト（10問。応用6・実戦4）', () => {
+    const ls = normal()
+    const lecture = ls.filter((l) => UNITS[unitIndex(l)][1] === 'L')
+    const practice = ls.filter(
+      (l) => UNITS[unitIndex(l)][1] === 'P' && l.sectionTitle !== '応用練習とまとめテスト',
+    )
+    for (const l of practice) expect(l.problems, l.lessonTitle).toHaveLength(9)
+    const applied = ls.filter((l) => isAppliedPractice(l.lessonTitle))
+    expect(applied).toHaveLength(2)
+    for (const l of applied) {
+      expect(l.lecture, l.lessonTitle).toHaveLength(1)
+      expect(l.problems, l.lessonTitle).toHaveLength(8)
+      expect(
+        l.problems.every((p) => p.level),
+        l.lessonTitle,
+      ).toBe(true)
+    }
+    const test = ls.find((l) => l.lessonTitle === '第6章のまとめテスト')
+    if (!test) throw new Error('章末テストがない')
+    expect(test.lecture).toHaveLength(0)
+    expect([count([test], 'applied'), count([test], 'real')]).toEqual([6, 4])
+    // 解説レッスン（寄せの手筋の座学だけの何手すきも含めて）の最後に、応用か実戦が1問以上
+    for (const l of lecture) {
+      expect(
+        l.problems.some((p) => p.level),
+        l.lessonTitle,
+      ).toBe(true)
+    }
+    const boards = generated(42).lessons.reduce((n, l) => n + l.problems.length, 0)
+    expect(boards).toBeGreaterThanOrEqual(200)
+  })
+
+  it('3手詰め: 解説に、アプリが指さないほかの応手と詰め方も書く（ほかの応手があるとき）', () => {
+    for (const l of generated(42).lessons) {
+      for (const [i, p] of l.problems.entries()) {
+        if ((p.meta as { kind?: string } | undefined)?.kind !== 'mate3') continue
+        expect(p.explanation, `${l.lessonTitle} 問${i + 1}`).toMatch(/▲.+△.+▲/)
+      }
+    }
+  })
+
+  it('応用の詰めろ・必至の解説は、次に何で詰むか（▲の手）を書く', () => {
+    for (const l of generated(42).lessons) {
+      for (const [i, p] of l.problems.entries()) {
+        const kind = (p.meta as { kind?: string } | undefined)?.kind
+        if (!p.level || (kind !== 'tsumero' && kind !== 'hisshi')) continue
+        expect(p.explanation, `${l.lessonTitle} 問${i + 1}`).toMatch(/▲[^。]*で詰/)
+      }
+    }
+  })
+})

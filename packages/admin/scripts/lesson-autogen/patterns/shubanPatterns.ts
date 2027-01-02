@@ -18,7 +18,8 @@
  * 相手の持ち駒は、自分の玉に詰めろをかける型（hayasaJigyoku・uke）だけに持たせる。
  */
 
-import { isCheck } from '../../../src/lib/shogi/rules'
+import type { MoveHint } from '@komaneko/shared'
+import { findKing, isCheck } from '../../../src/lib/shogi/rules'
 import type { BoardState, CapturedPieces, PieceType, Position } from '../../../src/lib/shogi/types'
 import {
   type ChoiceRead,
@@ -26,13 +27,14 @@ import {
   kifuLine,
   readChoice,
 } from '../../content-audit/yaneuraou/choice'
-import { type Placement, inBoard, legalMoves, samePos, squareName } from '../board'
+import { type Placement, inBoard, legalMoves, samePos, squareName, toSfen } from '../board'
 import type { LegalMove, Pattern, PatternContext, Sampled, Step } from '../generator'
 import { moveGain } from '../material'
 import type { Rng } from '../rng'
 import { soundnessEnabled } from '../soundness'
 import { reach } from './pieceMoves'
 import { PIECE_LABEL, add, isDrop, rulePattern, sq } from './rule'
+import { mate3Story } from './shubanApplied'
 import { overSet } from './winningPatterns'
 import {
   defends,
@@ -316,6 +318,94 @@ const hasHand = (ctx: PatternContext) =>
 /** 相手の大駒（取れる駒） */
 const MAJOR: PieceType[] = ['hi', 'kaku']
 
+/** ヒント: 相手の玉だけを光らせて、考え方を言う（答えの駒・マスは言わない） */
+function kingHint(ctx: PatternContext, text: string): MoveHint {
+  const king = findKing(ctx.state.board, G)
+  return { text, ...(king && { squares: [`${9 - king.col}${'abcdefghi'[king.row]}`] }) }
+}
+
+/** 棋譜の言い方（▲２二金）。player が state で m を指す */
+function kifuOn(state: BoardState, m: LegalMove, player: 'sente' | 'gote' = S): string {
+  return kifuLine(toSfen({ ...state, turn: player }), [m.sfen])[0]
+}
+
+/** 詰めろのあと、相手が受けなければ次に何で詰むか（どの正解でも同じ手で詰むときだけ手を言う） */
+function nextMateText(state: BoardState, correct: LegalMove[]): string {
+  const texts = new Set(
+    correct.map((m) => {
+      const s1 = withTurn(play(state, m), S)
+      const mate = mateMoves(s1)[0]
+      return mate ? kifuOn(s1, mate) : ''
+    }),
+  )
+  const t = [...texts][0]
+  return texts.size === 1 && t
+    ? `相手が受けなければ、次に${t}で詰むにゃ。`
+    : '相手が受けなければ、次に詰ませられるにゃ。'
+}
+
+/** 必至のあと、相手の受け（玉が動く手を先に）と、そのあとの詰み */
+function hisshiReplyText(state: BoardState, m: LegalMove): string {
+  const s1 = play(state, m)
+  const replies = legalMoves(s1, G).sort((a, b) => {
+    const ka =
+      s1.board[a.move.type === 'move' ? a.move.from.row : 0][
+        a.move.type === 'move' ? a.move.from.col : 0
+      ]?.type === 'ou' && a.move.type === 'move'
+        ? 0
+        : 1
+    const kb =
+      s1.board[b.move.type === 'move' ? b.move.from.row : 0][
+        b.move.type === 'move' ? b.move.from.col : 0
+      ]?.type === 'ou' && b.move.type === 'move'
+        ? 0
+        : 1
+    return ka - kb || a.sfen.localeCompare(b.sfen)
+  })
+  const r = replies[0]
+  if (!r) return ''
+  const s2 = play(s1, r, G)
+  const mate = mateMoves(s2)[0]
+  return mate
+    ? `たとえば${kifuOn(s1, r, G)}と逃げても（受けても）、${kifuOn(s2, mate)}で詰みにゃ。`
+    : ''
+}
+
+/** 受けのある詰めろ（わな）が、どう受けられるか */
+function trapRefuteText(state: BoardState, trap: LegalMove): string {
+  const s1 = play(state, trap)
+  const r = legalMoves(s1, G).find((x) => !hasMate1(play(s1, x, G)))
+  return r
+    ? `${kifuOn(state, trap)}も詰めろだけど、${kifuOn(s1, r, G)}と受けられると詰まないにゃ。`
+    : 'ただの詰めろは、受けられると詰まないにゃ。'
+}
+
+/** 詰まない王手（まぎれ）を1つ選んで、どう防がれるかを言う */
+function checkRefuteText(ctx: PatternContext): string {
+  const check = checksOf(ctx).find((m) => !matesBy(ctx.state, m))
+  if (!check) return ''
+  const s1 = play(ctx.state, check)
+  const replies = legalMoves(s1, G)
+  const flee = replies.find(
+    (r) => r.move.type === 'move' && s1.board[r.move.from.row][r.move.from.col]?.type === 'ou',
+  )
+  const r = flee ?? replies[0]
+  return r
+    ? `${kifuOn(ctx.state, check)}と王手しても、${kifuOn(s1, r, G)}とかわされてしまうにゃ。`
+    : ''
+}
+
+/** 囲いの金・銀が、玉のまわり（2マス以内）に1枚は残っている */
+function castleMetalLeft(state: BoardState, _castle: 'mino' | 'fune', king: Position): boolean {
+  for (let r = king.row - 2; r <= king.row + 2; r++)
+    for (let c = king.col - 2; c <= king.col + 2; c++) {
+      if (r < 0 || r > 8 || c < 0 || c > 8) continue
+      const p = state.board[r][c]
+      if (p?.owner === G && (p.type === 'kin' || p.type === 'gin')) return true
+    }
+  return false
+}
+
 // =============================================================================
 // 駒得より速さ
 // =============================================================================
@@ -357,6 +447,8 @@ const hayasaOf = (type: 'hi' | 'kaku') =>
       return null
     },
     meta: (_ctx, p): YoseMateMeta => ({ kind: 'mate', idea: 'hayasa', king: p.king }),
+    hint: (ctx) =>
+      kingHint(ctx, '駒を取る手より先に、王手を全部ならべて、詰む手がないかさがすにゃ。'),
     instruction: (ctx, p) => {
       const t = ctx.state.board[p.major.row][p.major.col]?.type ?? 'hi'
       return `相手の${label(t)}がタダで取れるにゃ。でも、終盤は駒得より速さが大事にゃ。いちばん速く勝てる手を指すにゃ！`
@@ -410,6 +502,8 @@ export const shita = rulePattern<{ king: Position }>({
     '玉の前（頭のほう）から王手をしても、玉に逃げられる。玉の横か、うしろ（上の段）から王手をすると詰む（挟み撃ち）',
   promotion: 'allow',
   maxCorrect: 2,
+  // 確かめ（soundness）で作り直すときに 3000 回では足りないことがある（見つかる局面は同じ）
+  maxAttempts: 30_000,
   sample: (rng) => toSampled(sampleYose(rng, { kingRows: [0, 1], hand: [1, 2] })),
   correct: (m, ctx, p) => matesBy(ctx.state, m) && m.move.to.row <= p.king.row,
   check: (ctx, p, correct) => {
@@ -422,8 +516,10 @@ export const shita = rulePattern<{ king: Position }>({
     return null
   },
   meta: (_ctx, p): YoseMateMeta => ({ kind: 'mate', idea: 'shita', king: p.king }),
+  // 指示文で答えの向き（横・うしろ）を言わない（オーナーの決まり1）
   instruction: () =>
-    '玉の前から王手をすると、逃げられてしまうにゃ。玉の横か、うしろから攻めて詰ませるにゃ！',
+    '玉の前から攻めると、逃げられてしまうにゃ。どこから攻めれば挟み撃ちにできるか考えて、1手で詰ませるにゃ！',
+  hint: (ctx) => kingHint(ctx, '玉が逃げたいマスを数えて、前の駒と挟めるところから王手するにゃ。'),
   explanation: (ctx, p, correct) => {
     const side = correct[0].move.to.row === p.king.row ? '横' : 'うしろ'
     return `${how(ctx.state, correct[0])}と詰みにゃ！玉の${side}から攻めると、前にいる駒と挟み撃ちになって、玉は逃げられないにゃ。`
@@ -493,8 +589,11 @@ export const tsumero = rulePattern<{ king: Position }>({
   meta: (): TsumeroMeta => ({ kind: 'tsumero' }),
   instruction: () =>
     '王手をしても、玉に逃げられてしまうにゃ。王手をしないで、玉の逃げ道をふさいで、詰めろをかけるにゃ！',
+  hint: (ctx) =>
+    kingHint(ctx, '王手で追うと、玉は広いほうへ逃げるにゃ。玉の逃げ道を先にふさぐ手を考えるにゃ。'),
+  // 詰めろの解説には、次に何で詰むかを書く（レビューの指摘: 1-4[7] ▲３四桂 は ▲４二金 の詰みを作る手）
   explanation: (ctx, _p, correct) =>
-    `${howAll(ctx.state, correct, 'その手を指す')}と、玉の逃げ道がふさがって詰めろになったにゃ。相手が受けなければ、次に詰ませられるにゃ。王手で追いかけるより、逃げ道をふさぐほうが強いにゃ。`,
+    `${howAll(ctx.state, correct, 'その手を指す')}と、玉の逃げ道がふさがって詰めろになったにゃ。${nextMateText(ctx.state, correct)}王手で追いかけるより、逃げ道をふさぐほうが強いにゃ。${checkRefuteText(ctx)}`,
 })
 
 /**
@@ -509,8 +608,12 @@ export const tsumeroHisshi: Pattern = {
     const correct = ctx.legal.filter((m) => moveTree.some((seq) => seq[0] === m.sfen))
     return correct.every((m) => isHisshi(ctx.state, m)) ? null : '正解の詰めろが必至になっていない'
   },
-  explanation: (ctx, params, moveTree) =>
-    `${tsumero.explanation(ctx, params, moveTree)}しかもこの形は、相手がどう受けても次に詰む「必至」にゃ。`,
+  // レッスン「必至をかける」の問題なので、指示文も必至にそろえる（レビューの指摘: 指示文は詰めろ、解説は必至）
+  instruction: () => '王手をしないで、相手がどう受けても次に詰む形（必至）を作るにゃ！',
+  explanation: (ctx, params, moveTree) => {
+    const correct = ctx.legal.filter((m) => moveTree.some((seq) => seq[0] === m.sfen))
+    return `${tsumero.explanation(ctx, params, moveTree)}しかもこの形は、相手がどう受けても次に詰む「必至」にゃ。${correct[0] ? hisshiReplyText(ctx.state, correct[0]) : ''}`
+  },
 }
 
 // =============================================================================
@@ -539,8 +642,18 @@ export const hisshi = rulePattern<{ king: Position }>({
   meta: (): HisshiMeta => ({ kind: 'hisshi' }),
   instruction: () =>
     '詰めろになる手はいくつかあるにゃ。その中で、相手がどう受けても次に詰む「必至」をかけるにゃ！',
-  explanation: (ctx, _p, correct) =>
-    `${how(ctx.state, correct[0])}と必至にゃ！相手がどこへ逃げても、どの駒で守っても、次に詰ませられるにゃ。ただの詰めろは、受けられると詰まないにゃ。`,
+  hint: (ctx) =>
+    kingHint(ctx, '詰めろになる手を全部ならべて、それぞれ相手がどう受けられるかを読むにゃ。'),
+  // 必至の解説には、相手の受けと、そのあとの詰みを書く。受けのある詰めろ（わな）がどう受けられるかも書く
+  explanation: (ctx, _p, correct) => {
+    const trap = ctx.legal.find(
+      (m) => tsumeroMove(ctx, m) && !correct.some((c) => c.sfen === m.sfen),
+    )
+    const trapText = trap
+      ? trapRefuteText(ctx.state, trap)
+      : 'ただの詰めろは、受けられると詰まないにゃ。'
+    return `${how(ctx.state, correct[0])}と必至にゃ！相手がどこへ逃げても、どの駒で守っても、次に詰ませられるにゃ。${hisshiReplyText(ctx.state, correct[0])}${trapText}`
+  },
 })
 
 // =============================================================================
@@ -567,27 +680,38 @@ const UKE_KEEP = 100
  */
 const ukeAnswers = (() => {
   const cache = new WeakMap<PatternContext, { keep: Set<string>; read: ChoiceRead | null }>()
-  return (ctx: PatternContext) => {
+  return (
+    ctx: PatternContext,
+    choicePath?: string,
+    maxBase = 6,
+    /** 正解に残す幅（既定 UKE_KEEP）。応用は受けの手を全部正解にするので広くし、どの受けでも負けない局面だけ使う */
+    keepWithin = UKE_KEEP,
+  ) => {
     const hit = cache.get(ctx)
     if (hit) return hit
     const base = ctx.legal.filter((m) => ukeMove(m, ctx))
     let out = { keep: new Set(base.map((m) => m.sfen)), read: null as ChoiceRead | null }
     const cheap =
       base.length > 0 &&
-      base.length <= 6 &&
+      base.length <= maxBase &&
       ctx.legal.some((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m)) &&
       !overSet(ctx.state)
     if (soundnessEnabled() && cheap) {
       const read = readChoice(
         ctx.sfen,
         base.map((m) => m.sfen),
+        choicePath ? { path: choicePath } : {},
       )
       const v = read
-        ? choiceVerdict(read, { margin: UKE_MARGIN, minScore: UKE_MIN_SCORE, keepWithin: UKE_KEEP })
+        ? choiceVerdict(read, { margin: UKE_MARGIN, minScore: UKE_MIN_SCORE, keepWithin })
         : null
-      out = v?.ok
-        ? { keep: new Set(v.answers.map((a) => a.move)), read }
-        : { keep: new Set(), read }
+      // 幅を広げたとき（応用）は、残したどの受けでも負けないこと（既定の幅では、いままでどおり）
+      const allSound =
+        keepWithin === UKE_KEEP || (!!v?.ok && v.answers.every((a) => a.score >= UKE_MIN_SCORE))
+      out =
+        v?.ok && allSound
+          ? { keep: new Set(v.answers.map((a) => a.move)), read }
+          : { keep: new Set(), read }
     }
     cache.set(ctx, out)
     return out
@@ -621,82 +745,148 @@ function ukeReason(ctx: PatternContext, m: LegalMove, threat: LegalMove): string
   return `${squareName(t)}に打たれても詰まない形になったにゃ`
 }
 
-export const uke = rulePattern<{ king: Position }>({
-  id: 'yose-uke',
-  description:
-    '自分の玉に詰めろがかかっている。相手の玉には詰めろはかけられるが、王手の連続では詰まない（相手のほうが速い）。王手をせずに、自玉の詰めろを消す。やねうら王で、正しく受ければ負けでなく、ほかのどの手より150点以上よい局面だけを使う（choice.json）',
-  promotion: 'allow',
-  maxCorrect: 6,
-  maxAttempts: 200_000,
-  sample: (rng) =>
-    toSampled(sampleYose(rng, { senteKing: 'threat', hand: [0, 0], attackers: [2, 3] })),
-  correct: (m, ctx) => ukeMove(m, ctx) && ukeAnswers(ctx).keep.has(m.sfen),
-  check: (ctx) => {
-    // 自玉の詰めろ・相手の玉が詰まないこと・王手が受けにならないことは ukeGate で確かめた（そうでなければ正解の手がない）
-    if (!ukeGate(ctx)) return '受けの問題にならない'
-    // わな: 相手の玉に詰めろをかけるが、受けになっていない手
-    const traps = ctx.legal.filter((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
-    if (traps.length === 0) return '受けない詰めろがない'
-    if (overSet(ctx.state)) return '駒1組より多い駒がある'
-    if (!threatMove(ctx.state)) return '相手の詰ませる手がない'
-    if (soundnessEnabled() && !ukeAnswers(ctx).read) return 'やねうら王で読めない'
-    return null
-  },
-  soundness: ['mated', 'coop', 'mate', 'engine'],
-  meta: (): UkeMeta => ({ kind: 'uke' }),
-  instruction: () => UKE_OR_ATTACK,
-  hint: () => ({
-    text: '相手が次に指すと詰む手をさがして、自分の王手で先に詰むかもくらべるにゃ。',
-  }),
-  explanation: (ctx, _p, correct) => {
-    const threat = threatMove(ctx.state)
-    const goteTurn = ctx.sfen.replace(' b ', ' w ')
-    const threatText = threat ? kifuLine(goteTurn, [threat.sfen])[0] : ''
-    const head = `相手は次に${threatText}で詰ませる形にゃ（詰めろ）。相手の玉は王手を続けても詰まないから、先に受けるにゃ。`
-    // 正解が2つ以上なら、どの正解を指した人にも合うように全部の受けを書く（アプリは解説を1つしか持てない）
-    const labels = correct.map((c) => kifuLine(ctx.sfen, [c.sfen])[0])
-    const reasons = correct.map((c) => (threat ? ukeReason(ctx, c, threat) : '詰めろが消えるにゃ'))
-    const kingOnly =
-      threat &&
-      correct.every(
-        (c) =>
-          c.move.type === 'move' &&
-          ctx.state.board[c.move.from.row][c.move.from.col]?.type === 'ou',
+/** 受けの手の種類（受けの手筋）: 早逃げ（玉が逃げる）・取って受ける・駒を打って受ける（金打ち・合駒）・そのほか */
+export type UkeKind = 'nige' | 'toru' | 'utsu' | 'other'
+
+export function ukeKindOf(state: BoardState, m: LegalMove): UkeKind {
+  const moving = m.move.type === 'move' ? state.board[m.move.from.row][m.move.from.col] : null
+  if (moving?.type === 'ou') return 'nige'
+  if (state.board[m.move.to.row][m.move.to.col]?.owner === G) return 'toru'
+  if (m.move.type === 'drop') return 'utsu'
+  return 'other'
+}
+
+const UKE_KIND_TEXT: Record<UkeKind, string> = {
+  nige: '玉が先に逃げる「早逃げ」にゃ。',
+  toru: '攻めてくる駒を取って受ける手にゃ。',
+  utsu: '駒を打って受ける手にゃ。',
+  other: '',
+}
+
+export interface UkeOpts {
+  id?: string
+  description?: string
+  sample?: (rng: Rng) => Sampled & { params: { king: Position } }
+  /** 正解の受けの種類（省略はどれでも） */
+  kinds?: UkeKind[]
+  level?: 'applied' | 'real'
+  /** 盤の駒の下限 */
+  minPieces?: number
+  /** 解説の頭に受けの種類を書く */
+  kindText?: boolean
+  /** やねうら王の読みを残すファイル（既定 choice.json） */
+  choicePath?: string
+  maxAttempts?: number
+  /** 受けの手（正解）の数の上限（既定なし） */
+  maxDefenses?: number
+  /** 正解に残す幅（既定 100 点）。応用は受けの手を全部正解にするので広げる（どの受けでも負けない局面だけ） */
+  keepWithin?: number
+}
+
+/** 受けの型を作る（uke はいままでの基本の型。応用は sample と kinds を変える） */
+export function ukeOf(opts: UkeOpts = {}): Pattern {
+  const p = rulePattern<{ king: Position }>({
+    id: opts.id ?? 'yose-uke',
+    description:
+      opts.description ??
+      '自分の玉に詰めろがかかっている。相手の玉には詰めろはかけられるが、王手の連続では詰まない（相手のほうが速い）。王手をせずに、自玉の詰めろを消す。やねうら王で、正しく受ければ負けでなく、ほかのどの手より150点以上よい局面だけを使う（choice.json）',
+    promotion: 'allow',
+    maxCorrect: 6,
+    maxAttempts: opts.maxAttempts ?? 200_000,
+    sample:
+      opts.sample ??
+      ((rng) =>
+        toSampled(sampleYose(rng, { senteKing: 'threat', hand: [0, 0], attackers: [2, 3] }))),
+    correct: (m, ctx) =>
+      ukeMove(m, ctx) &&
+      ukeAnswers(ctx, opts.choicePath, opts.maxDefenses, opts.keepWithin).keep.has(m.sfen),
+    check: (ctx, _p, correct) => {
+      // 自玉の詰めろ・相手の玉が詰まないこと・王手が受けにならないことは ukeGate で確かめた（そうでなければ正解の手がない）
+      if (!ukeGate(ctx)) return '受けの問題にならない'
+      // わな: 相手の玉に詰めろをかけるが、受けになっていない手
+      const traps = ctx.legal.filter((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
+      if (traps.length === 0) return '受けない詰めろがない'
+      if (overSet(ctx.state)) return '駒1組より多い駒がある'
+      if (!threatMove(ctx.state)) return '相手の詰ませる手がない'
+      if (opts.kinds && !correct.every((m) => opts.kinds?.includes(ukeKindOf(ctx.state, m))))
+        return '受けの種類が型どおりでない'
+      if (opts.maxDefenses && correct.length > opts.maxDefenses) return '受けの手が多い'
+      if (opts.minPieces && ctx.state.board.flat().filter(Boolean).length < opts.minPieces)
+        return '盤の駒が少ない'
+      if (
+        soundnessEnabled() &&
+        !ukeAnswers(ctx, opts.choicePath, opts.maxDefenses, opts.keepWithin).read
       )
-    const answer =
-      correct.length === 1
-        ? `${labels[0]}と受けると、${reasons[0]}。`
-        : kingOnly
-          ? `${labels.join('か')}と受けるにゃ。玉が${correct.map((c) => squareName(c.move.to)).join('か')}へ逃げるので、${squareName(threat.move.to)}に駒を打たれても詰まないにゃ。`
-          : `${labels.join('か')}と受けるにゃ。${correct.map((_, i) => `${labels[i]}なら、${reasons[i]}。`).join('')}`
-    // やねうら王の読み筋から、相手の次の手（正解ごと）
-    const read = ukeAnswers(ctx).read
-    const nexts = correct.map((c) => {
-      const pv = read?.answers.find((a) => a.move === c.sfen)?.pv ?? []
-      return pv.length >= 2 ? kifuLine(ctx.sfen, pv.slice(0, 2))[1] : ''
-    })
-    const after =
-      correct.length === 1
-        ? nexts[0]
-          ? `相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
-          : ''
-        : nexts.every((x) => x && x === nexts[0])
-          ? `どちらのあとに相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
-          : nexts.every(Boolean)
-            ? `${correct.map((_, i) => `${labels[i]}には${nexts[i]}`).join('、')}と指してきても、自分の玉は詰まないにゃ。`
+        return 'やねうら王で読めない'
+      // アプリの判定（受けの手すべて）と合わせるため、応用では受けの手を全部正解に残す局面だけ使う
+      if (opts.level && correct.length !== ctx.legal.filter((m) => ukeMove(m, ctx)).length)
+        return '受けの手の中に差がある'
+      return null
+    },
+    soundness: ['mated', 'coop', 'mate', 'engine'],
+    meta: (): UkeMeta => ({ kind: 'uke' }),
+    instruction: () => UKE_OR_ATTACK,
+    hint: () => ({
+      text: '相手が次に指すと詰む手をさがして、自分の王手で先に詰むかもくらべるにゃ。',
+    }),
+    explanation: (ctx, _p, correct) => {
+      const threat = threatMove(ctx.state)
+      const goteTurn = ctx.sfen.replace(' b ', ' w ')
+      const threatText = threat ? kifuLine(goteTurn, [threat.sfen])[0] : ''
+      const head = `相手は次に${threatText}で詰ませる形にゃ（詰めろ）。相手の玉は王手を続けても詰まないから、先に受けるにゃ。`
+      // 正解が2つ以上なら、どの正解を指した人にも合うように全部の受けを書く（アプリは解説を1つしか持てない）
+      const labels = correct.map((c) => kifuLine(ctx.sfen, [c.sfen])[0])
+      const reasons = correct.map((c) =>
+        threat ? ukeReason(ctx, c, threat) : '詰めろが消えるにゃ',
+      )
+      const kingOnly =
+        threat &&
+        correct.every(
+          (c) =>
+            c.move.type === 'move' &&
+            ctx.state.board[c.move.from.row][c.move.from.col]?.type === 'ou',
+        )
+      const answer =
+        correct.length === 1
+          ? `${labels[0]}と受けると、${reasons[0]}。`
+          : kingOnly
+            ? `${labels.join('か')}と受けるにゃ。玉が${correct.map((c) => squareName(c.move.to)).join('か')}へ逃げるので、${squareName(threat.move.to)}に駒を打たれても詰まないにゃ。`
+            : `${labels.join('か')}と受けるにゃ。${correct.map((_, i) => `${labels[i]}なら、${reasons[i]}。`).join('')}`
+      // 受けの種類（早逃げ・取る・打つ）。正解がみな同じ種類のときだけ書く
+      const kinds = new Set(correct.map((c) => ukeKindOf(ctx.state, c)))
+      const kind = opts.kindText && kinds.size === 1 ? UKE_KIND_TEXT[[...kinds][0]] : ''
+      // やねうら王の読み筋から、相手の次の手（正解ごと）
+      const read = ukeAnswers(ctx, opts.choicePath, opts.maxDefenses, opts.keepWithin).read
+      const nexts = correct.map((c) => {
+        const pv = read?.answers.find((a) => a.move === c.sfen)?.pv ?? []
+        return pv.length >= 2 ? kifuLine(ctx.sfen, pv.slice(0, 2))[1] : ''
+      })
+      const after =
+        correct.length === 1
+          ? nexts[0]
+            ? `相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
             : ''
-    const trap = ctx.legal.find((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
-    const trapThreat = trap ? threatAfter(ctx.state, trap) : null
-    const trapText =
-      trap && trapThreat
-        ? (() => {
-            const [t1, t2] = kifuLine(ctx.sfen, [trap.sfen, trapThreat.sfen])
-            return `${t1}と詰めろをかけ返しても、${t2}で先に詰まされてしまうにゃ。`
-          })()
-        : ''
-    return `${head}${answer}${after}${trapText}`
-  },
-})
+          : nexts.every((x) => x && x === nexts[0])
+            ? `どちらのあとに相手が${nexts[0]}と指してきても、自分の玉は詰まないにゃ。`
+            : nexts.every(Boolean)
+              ? `${correct.map((_, i) => `${labels[i]}には${nexts[i]}`).join('、')}と指してきても、自分の玉は詰まないにゃ。`
+              : ''
+      const trap = ctx.legal.find((m) => tsumeroMove(ctx, m) && !defends(ctx.state, m))
+      const trapThreat = trap ? threatAfter(ctx.state, trap) : null
+      const trapText =
+        trap && trapThreat
+          ? (() => {
+              const [t1, t2] = kifuLine(ctx.sfen, [trap.sfen, trapThreat.sfen])
+              return `${t1}と詰めろをかけ返しても、${t2}で先に詰まされてしまうにゃ。`
+            })()
+          : ''
+      return `${head}${answer}${kind}${after}${trapText}`
+    },
+  })
+  return opts.level ? { ...p, level: opts.level, difficulty: 3 } : p
+}
+
+export const uke = ukeOf()
 
 // =============================================================================
 // 1手詰め③（実戦の形）: 美濃囲い・舟囲いの弱点
@@ -763,14 +953,17 @@ export function mateCastle(castle: 'mino' | 'fune'): Pattern {
       }
     },
     correct: (m, ctx) => matesBy(ctx.state, m),
-    check: (ctx, _p, correct) => {
+    check: (ctx, p, correct) => {
       if (!senteSafeNow(ctx)) return '自分の玉が王手されている'
       if (ideas(correct) !== 1) return '詰ませ方が1つでない'
       if (checksOf(ctx).length <= correct.length + 1) return '王手になる手が少ない'
       if (overSet(ctx.state)) return '駒1組より多い駒がある'
+      // 囲いの名前で呼ぶので、囲いの金か銀が1枚は残っている形だけ（レビューの指摘: 2-1[5] 金銀のない形を「美濃」と呼んでいた）
+      if (!castleMetalLeft(ctx.state, castle, p.king)) return '囲いの金・銀が残っていない'
       return null
     },
     meta: (_ctx, p): YoseMateMeta => ({ kind: 'mate', idea: 'castle', king: p.king }),
+    hint: (ctx) => kingHint(ctx, '囲いの駒が守っていないマスと、玉の逃げ道を数えるにゃ。'),
     instruction: (ctx) =>
       hasHand(ctx)
         ? `実戦の形にゃ。相手の玉は${name}にいるにゃ。1手で詰ませるにゃ！持ち駒も使えるにゃ。`
@@ -851,6 +1044,8 @@ export function mate3(
         : shape === 'nige'
           ? '3手詰め。1手目の王手で玉が逃げる。逃げた先で詰ます'
           : '3手詰め。王手 → 相手の応手 → 詰み',
+    // 捨て駒の形は見つかりにくい（3000回では足りない乱数がある）。見つかる局面は同じ
+    maxAttempts: shape === 'sute' ? 30_000 : undefined,
     sample: (rng) =>
       toSampled(
         sampleYose(rng, {
@@ -887,14 +1082,20 @@ export function mate3(
       hasHand(ctx)
         ? '3手詰めにゃ。王手をして、相手が応じたあと、もう一度王手して詰ませるにゃ！持ち駒も使えるにゃ。'
         : '3手詰めにゃ。王手をして、相手が応じたあと、もう一度王手して詰ませるにゃ！',
+    // 解説は、手順を棋譜で言い、アプリが指さないほかの応手と詰め方も書く（レビューの指摘: 3-1[7] は △９一玉 もある）
     explanation: (ctx) => {
       const { lines } = solveMate3(ctx)
       const line = lines[0]
-      const first = `最初に${how(ctx.state, line.first)}王手がポイントにゃ。`
-      if (captureFirst(line))
-        return `${first}駒を捨てて取らせると、玉の逃げ道がなくなるにゃ。取らせてから詰ませるのが3手詰めのコツにゃ。`
-      return `${first}玉を逃げ道の少ない所へ追いこんでから、詰ませたにゃ。王手を全部考えて、相手の応手も読むにゃ。`
+      const tip = captureFirst(line)
+        ? '駒を捨てて取らせてから詰ませるのが、3手詰めのコツにゃ。'
+        : '玉を逃げ道の少ない所へ追いこんでから詰ませるにゃ。'
+      return `${mate3Story(ctx.state, lines)}${tip}`
     },
+    hint: (ctx) =>
+      kingHint(
+        ctx,
+        '1手では詰まないにゃ。王手を全部ならべて、相手のどの応手にも詰ませられる王手をさがすにゃ。',
+      ),
     meta: (): Mate3Meta => ({ kind: 'mate3', shape }),
     marks: (ctx) => {
       const { lines } = solveMate3(ctx)

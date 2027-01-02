@@ -28,8 +28,11 @@ import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
 import { balanceAnswers } from '../lectureRules'
 import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
 import { level } from './rule'
+import { type SenpoIdea, ideaOf, senpoApplied } from './senpoApplied'
+import type { SenpoBankEntry } from './senpoBank'
 import * as L from './senpoLecture'
-import { senpoStep } from './senpoPatterns'
+import * as L2 from './senpoLecture2'
+import { type Senpo, senpoStep } from './senpoPatterns'
 
 const easy = (p: Pattern) => level(p, 1)
 const mid = (p: Pattern) => level(p, 2)
@@ -37,12 +40,28 @@ const hard = (p: Pattern) => level(p, 3)
 
 const lesson = (title: string, steps: LessonStepSpec[]) => ({ title, steps })
 
+/**
+ * 応用・実戦の問題（局面集 senpoBank.json から。patterns/senpoApplied.ts）。
+ * senpo を省くと3つの戦法のどれでも。ideas を渡すと、その考え方の手の局面をなるべく選ぶ（足りなければ、その戦法のほかの局面）
+ */
+const bankPattern =
+  (level: 'applied' | 'real') =>
+  (senpo?: Senpo, ideas?: SenpoIdea[]): Pattern =>
+    senpoApplied({
+      id: `senpo-${level}-${senpo ?? 'any'}${ideas ? `-${ideas.join('+')}` : ''}`,
+      level,
+      filter: (e: SenpoBankEntry) => !senpo || e.senpo === senpo,
+      ...(ideas && { prefer: (e: SenpoBankEntry) => ideas.includes(ideaOf(e)) }),
+    })
+const ap = bankPattern('applied')
+const rl = bankPattern('real')
+
 const shiken = (step: number) => senpoStep('shiken', step)
 const naka = (step: number) => senpoStep('naka', step)
 const kyusen = (step: number) => senpoStep('kyusen', step)
 
 /** ユニットの種類（sections と同じ順。L = 解説、P = 練習） */
-export const SENPO_UNITS: UnitKind[] = ['L', 'L', 'L', 'P']
+export const SENPO_UNITS: UnitKind[] = ['L', 'L', 'L', 'P', 'L', 'P']
 
 export const senpoBaseCourse: CourseSpec = balanceAnswers({
   // 入門の第7章なので order 7（第6章「終盤の勝ち方」の次）。
@@ -90,6 +109,8 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(shiken(3)),
           hard(shiken(8)),
           hard(shiken(10)),
+          ap('shiken'),
+          rl('shiken'),
         ]),
       ],
     },
@@ -125,6 +146,8 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           mid(naka(6)),
           hard(naka(4)),
           hard(naka(9)),
+          ap('naka'),
+          rl('naka'),
         ]),
       ],
     },
@@ -157,6 +180,7 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           mid(kyusen(3)),
           hard(kyusen(6)),
           hard(kyusen(7)),
+          ap('kyusen'),
         ]),
         lesson('振り飛車と戦うまとめ', [
           ...L.kyusenKazu,
@@ -178,6 +202,9 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(shiken(5)),
           hard(shiken(7)),
           hard(shiken(9)),
+          ap('shiken'),
+          rl('shiken'),
+          rl('shiken'),
         ]),
         lesson('練習: 中飛車', [
           mid(naka(1)),
@@ -186,6 +213,9 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(naka(6)),
           hard(naka(8)),
           hard(naka(10)),
+          ap('naka'),
+          rl('naka'),
+          rl('naka'),
         ]),
         lesson('練習: 居飛車の急戦', [
           mid(kyusen(1)),
@@ -194,6 +224,9 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(kyusen(7)),
           hard(kyusen(8)),
           hard(kyusen(9)),
+          ap('kyusen'),
+          rl('kyusen'),
+          rl('kyusen'),
         ]),
         lesson('練習: 戦法の囲い', [
           mid(shiken(4)),
@@ -202,6 +235,9 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(shiken(8)),
           hard(kyusen(6)),
           hard(shiken(10)),
+          ap('shiken'),
+          ap('naka'),
+          rl('kyusen'),
         ]),
         lesson('練習: 戦法のまとめ', [
           mid(shiken(2)),
@@ -210,6 +246,74 @@ export const senpoBaseCourse: CourseSpec = balanceAnswers({
           hard(naka(9)),
           hard(shiken(10)),
           hard(kyusen(5)),
+          ap('naka'),
+          rl('shiken'),
+          rl('kyusen'),
+        ]),
+      ],
+    },
+    {
+      // レビューで足りないと言われた、仕掛け・さばき・相手が違う手を指したとき（patterns/senpoLecture2.ts）
+      title: '仕掛けと相手への応じ方',
+      lessons: [
+        lesson('四間飛車のさばき', [
+          ...L2.shikakeSabaki,
+          ap('shiken', ['sabaki']),
+          rl('shiken', ['sabaki']),
+        ]),
+        lesson('中飛車の５筋の歩交換', [
+          ...L2.shikakeGoFu,
+          ap('naka', ['fu-koukan', 'shikake']),
+          rl('naka', ['fu-koukan', 'shikake']),
+        ]),
+        lesson('棒銀の仕掛け', [
+          ...L2.shikakeBogin,
+          ap('kyusen', ['fu-koukan', 'shikake']),
+          ap('kyusen'),
+          rl('kyusen'),
+        ]),
+        lesson('相手が違う手を指したら', [
+          ...L2.shikakeOuji,
+          ap('shiken', ['toru', 'other']),
+          ap('naka', ['toru', 'other']),
+          rl(undefined, ['toru', 'other']),
+        ]),
+        lesson('仕掛けのまとめ', [
+          ...L2.shikakeMatome,
+          ap('shiken'),
+          ap('naka'),
+          rl('kyusen'),
+          rl(),
+        ]),
+      ],
+    },
+    {
+      title: '応用練習とまとめテスト',
+      lessons: [
+        lesson('練習（応用）: 四間飛車', [
+          ...L2.appliedShikenPoint,
+          ...[ap, rl, ap, rl, ap, rl, ap, rl].map((f) => f('shiken')),
+        ]),
+        lesson('練習（応用）: 中飛車', [
+          ...L2.appliedNakaPoint,
+          ...[ap, rl, ap, rl, ap, rl, ap, rl].map((f) => f('naka')),
+        ]),
+        lesson('練習（応用）: 居飛車の急戦', [
+          ...L2.appliedKyusenPoint,
+          ...[ap, rl, ap, rl, ap, rl, ap, rl].map((f) => f('kyusen')),
+        ]),
+        // 章末テスト（ハートを使う）。応用6・実戦に近い4。戦法の順に出す
+        lesson('第7章のまとめテスト', [
+          ap('shiken'),
+          ap('shiken'),
+          rl('shiken'),
+          ap('naka'),
+          ap('naka'),
+          rl('naka'),
+          ap('kyusen'),
+          ap('kyusen'),
+          rl('kyusen'),
+          rl(),
         ]),
       ],
     },
@@ -258,6 +362,23 @@ const SENPO_SUMMARIES: Record<number, UnitSummary> = {
       { icon: 'clock', title: '美濃の弱点', text: '端と玉の頭がうすい', lesson: 3 },
     ],
   },
+  3: {
+    headline: '戦法の狙いを、手順の中で思い出す',
+    items: [
+      { icon: 'check', title: '四間飛車', text: '角道を止め、美濃囲いに組む', lesson: 0 },
+      { icon: 'star', title: '中飛車', text: '５筋の位を取って、銀を５筋へ', lesson: 1 },
+      { icon: 'bolt', title: '急戦', text: '舟囲いを組んで、棒銀で攻める', lesson: 2 },
+    ],
+  },
+  4: {
+    headline: '組んだら、仕掛けて大駒を働かせる',
+    items: [
+      { icon: 'bolt', title: 'さばき', text: '６五歩で角道を開けて、角を働かせる', lesson: 0 },
+      { icon: 'star', title: '歩の交換', text: '５四歩とぶつけて、飛車で取り返す', lesson: 1 },
+      { icon: 'check', title: '棒銀の仕掛け', text: '２四歩・３五歩・１五歩で攻める', lesson: 2 },
+      { icon: 'shield', title: '違う手には', text: '相手のねらいと、すきを確かめる', lesson: 3 },
+    ],
+  },
 }
 
 /** コース「戦法」（おさらいのレッスン入り） */
@@ -267,6 +388,7 @@ export const senpoCourse: CourseSpec = withReviewLessons(senpoBaseCourse, {
     0: 'ここまでのおさらい',
     1: 'おさらい: 四間飛車と中飛車',
     2: 'おさらい: 中飛車と急戦',
+    4: 'おさらい: 仕掛け',
   },
   summaries: SENPO_SUMMARIES,
 })

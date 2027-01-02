@@ -17,6 +17,7 @@ import { type MoveHighlight, useSolutionPlayback } from '@/hooks/useSolutionPlay
 import { chooseRefutation } from '@/lib/lesson/refutation'
 import {
   allPathIndices,
+  getSolvedExplanation,
   getStepInstruction,
   isSequenceComplete,
   matchPlayerMove,
@@ -358,6 +359,12 @@ export function useLessonGame({
     [currentProblem, activeVariationIndices, sequenceIndex],
   )
 
+  // 正解したあとの解説（指した正解に解説があればそれ、なければ共通の解説）
+  const explanationText = useMemo(
+    () => (currentProblem ? getSolvedExplanation(currentProblem, activeVariationIndices) : ''),
+    [currentProblem, activeVariationIndices],
+  )
+
   // アンマウント時のクリーンアップ
   useEffect(() => {
     return () => {
@@ -477,7 +484,7 @@ export function useLessonGame({
 
       // 解説がある場合は解説表示に切り替え
       // 解説がない場合は次の問題へ or レッスン完了
-      if (currentProblem?.explanation) {
+      if (explanationText) {
         setShowExplanation(true)
         setPendingAction(null)
         setFeedback('none')
@@ -524,6 +531,7 @@ export function useLessonGame({
     currentProblemIndex,
     totalProblems,
     currentProblem,
+    explanationText,
     problemAttempts,
     advanceToNextProblem,
     handleLessonComplete,
@@ -968,8 +976,9 @@ export function useLessonGame({
 
     const expectedMove = firstVariation[sequenceIndex]
 
-    // 問題にヒントがあるとき（応用・実戦）: 答えの駒は光らせず、見る場所を光らせて考え方を言う
-    if (currentProblem.hint) {
+    // 問題にヒントがあるとき（応用・実戦）: 答えの駒は光らせず、見る場所を光らせて考え方を言う。
+    // ヒントは1手目の考え方なので、何手も続く問題の2手目（自分の3手目）からは今までどおり駒を光らせる
+    if (currentProblem.hint && sequenceIndex === 0) {
       const area = (currentProblem.hint.squares ?? []).flatMap((s) => {
         const pos = sfenSquareToPosition(s)
         return pos ? [pos] : []
@@ -1094,7 +1103,7 @@ export function useLessonGame({
     },
     explanation: {
       visible: showExplanation,
-      text: currentProblem?.explanation ?? '',
+      text: explanationText,
       isLastProblem: currentProblemIndex >= totalProblems - 1,
       pieceType: solvedPiece,
       onDismiss: handleExplanationDismiss,

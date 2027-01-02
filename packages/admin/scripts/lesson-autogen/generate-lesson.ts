@@ -16,7 +16,7 @@
  *   <out>/winning-course.md
  *   <out>/castle-course.json    … コース「囲いを覚えよう」（13レッスン。座学42ステップ・指す問題29問。勝ち方の基本の次）
  *   <out>/castle-course.md
- *   <out>/koma-rules-course.json … コース「駒とルール」（入門 第1章。9ユニット・40レッスン。説明・クイズ・指す問題を混ぜる）
+ *   <out>/koma-rules-course.json … コース「駒とルール」（入門 第1章。10ユニット・54レッスン。説明・クイズ・指す問題を混ぜる。応用・実戦は patterns/komaRulesBank.json）
  *   <out>/koma-rules-course.md   … 中身の一覧（ユニット・レッスン・ステップ数・座学の文章・盤面図）
  *   <out>/oute-tsumi-course.json … コース「王手と詰み」（入門 第2章。5ユニット・25レッスン。説明・クイズ・指す問題を混ぜる）
  *   <out>/oute-tsumi-course.md
@@ -24,11 +24,11 @@
  *   <out>/son-wo-shinai-course.md
  *   <out>/joban-sakusen-course.json … コース「序盤と作戦」（入門 第4章。7ユニット・35レッスン＋おさらい5つ）
  *   <out>/joban-sakusen-course.md
- *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。2ユニット・10レッスン＋おさらい1つ）
+ *   <out>/chuban-course.json … コース「中盤の戦い方」（入門 第5章。5ユニット・21レッスン＋おさらい3つ）
  *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
- *   <out>/senpo-course.json … コース「戦法」（入門 第7章。4ユニット・20レッスン＋おさらい3つ）
+ *   <out>/senpo-course.json … コース「戦法」（入門 第7章。6ユニット・29レッスン＋おさらい4つ）
  *   <out>/senpo-course.md
  *   <out>/skip-test.json … 飛び級テストの問題（第1〜3章。1章36問）。管理画面の「飛び級」から取り込む skipTestExport
  *   <out>/skip-test.md

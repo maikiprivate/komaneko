@@ -56,7 +56,7 @@ const position = unwrap(positionNs, 'SearchPosition')
 const moveToSq = (m: number) => position.moveTo(m)
 
 /** 筋・段 → マス */
-const at = (file: number, rank: number): Position => ({ row: rank - 1, col: 9 - file })
+export const at = (file: number, rank: number): Position => ({ row: rank - 1, col: 9 - file })
 
 // =============================================================================
 // 共通
@@ -81,7 +81,7 @@ function pieceOf(ctx: PatternContext, m: LegalMove): PieceType {
     : (ctx.state.board[m.move.from.row][m.move.from.col]?.type ?? 'fu')
 }
 
-function findKing(ctx: PatternContext, owner: 'sente' | 'gote'): Position | null {
+export function findKing(ctx: PatternContext, owner: 'sente' | 'gote'): Position | null {
   for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
       const p = ctx.state.board[row][col]
@@ -91,7 +91,7 @@ function findKing(ctx: PatternContext, owner: 'sente' | 'gote'): Position | null
   return null
 }
 
-const chebyshev = (a: Position, b: Position) =>
+export const chebyshev = (a: Position, b: Position) =>
   Math.max(Math.abs(a.row - b.row), Math.abs(a.col - b.col))
 
 /** 玉の頭（すぐ前。後手の玉なので1つ下の段） */
@@ -119,7 +119,7 @@ export function moveText(ctx: PatternContext, m: LegalMove): string {
 }
 
 /** 相手の駒の言い方（同じ種類が2枚以上なら、マスの名前を付ける） */
-interface Extra {
+export interface Extra {
   types: PieceType[]
   rows: [number, number]
   cols: [number, number]
@@ -127,7 +127,7 @@ interface Extra {
 }
 
 /** base のまわりに駒を足す（空いたマスが見つからなければ置かない） */
-function addAround(
+export function addAround(
   rng: Rng,
   base: Position,
   extra: Extra,
@@ -151,7 +151,7 @@ function addAround(
 }
 
 /** 置き場所の候補から、ある確率で置く駒（囲いの駒） */
-interface Slot {
+export interface Slot {
   type: PieceType
   /** 筋・段 */
   square: [number, number]
@@ -173,7 +173,7 @@ function placeSlots(rng: Rng, slots: Slot[], owner: 'sente' | 'gote', placements
 // =============================================================================
 
 /** 相手（後手）の囲い。king は玉のマス（筋・段）。守りの駒は、いくつかはがれている（もう取られた） */
-const GOTE_CASTLES: { name: string; king: [number, number]; slots: Slot[] }[] = [
+export const GOTE_CASTLES: { name: string; king: [number, number]; slots: Slot[] }[] = [
   {
     name: '美濃囲い',
     king: [8, 2],
@@ -231,7 +231,7 @@ const GOTE_CASTLES: { name: string; king: [number, number]; slots: Slot[] }[] = 
 ]
 
 /** 自分（先手）の囲い（下の段。王手される問題では、いくつかの駒がはがれている） */
-const SENTE_CASTLES: { name: string; king: [number, number]; slots: Slot[] }[] = [
+export const SENTE_CASTLES: { name: string; king: [number, number]; slots: Slot[] }[] = [
   {
     name: '美濃囲い',
     king: [2, 8],
@@ -276,7 +276,7 @@ const SENTE_CASTLES: { name: string; king: [number, number]; slots: Slot[] }[] =
 ]
 
 /** 囲いを置く（玉と、はがれずに残った守りの駒） */
-function placeCastle(
+export function placeCastle(
   rng: Rng,
   castle: { king: [number, number]; slots: Slot[] },
   owner: 'sente' | 'gote',
@@ -289,7 +289,7 @@ function placeCastle(
 }
 
 /** 自分の玉が王手されていない（1手詰めの問題で使う） */
-function senteSafe(ctx: PatternContext): boolean {
+export function senteSafe(ctx: PatternContext): boolean {
   return !isCheck(ctx.state.board, S)
 }
 
@@ -306,7 +306,7 @@ export function sfenSquare(p: Position): string {
  * 詰みのヒント: 相手の玉だけを光らせて、考え方を言う。
  * 玉のまわりのマスを光らせると、隅の玉では空いたマスが答えの升だけになることがある（答えを言ってしまう）
  */
-function mateHint(ctx: PatternContext, text: string): MoveHint {
+export function mateHint(ctx: PatternContext, text: string): MoveHint {
   const king = findKing(ctx, G)
   return { text, ...(king && { squares: [sfenSquare(king)] }) }
 }
@@ -317,7 +317,7 @@ function goteEscapes(ctx: PatternContext): number {
 }
 
 /** 盤の上の駒の数（両方の玉を含む） */
-function pieceCount(ctx: PatternContext): number {
+export function pieceCount(ctx: PatternContext): number {
   return ctx.state.board.flat().filter(Boolean).length
 }
 
@@ -345,7 +345,7 @@ export function checkMoves(ctx: PatternContext): LegalMove[] {
 
 /** 王手 m が詰まないとき、相手のいちばん分かりやすい応手（取る → 玉が逃げる → 合駒） */
 /** 棋譜の言い方（「▲８八玉」「△７二金」）。player が state で sfenMove を指す */
-function kifuOf(state: BoardState, sfenMove: string, player: 'sente' | 'gote'): string {
+export function kifuOf(state: BoardState, sfenMove: string, player: 'sente' | 'gote'): string {
   const pos = fromState({ ...parseAppSfen(toSfen(state)), turn: player })
   return `${player === S ? '▲' : '△'}${toJapanese(pos, encodeUsi(sfenMove))}`
 }
@@ -360,7 +360,7 @@ function movedName(state: BoardState, to: Position): string {
  * 詰まない王手のあと、相手がどう防ぐか（相手の手を棋譜で言う）。
  * 例: 「△７二玉と金を取られてしまう」「玉に△６二玉と逃げられてしまう」「△５二歩と間に打たれてしまう」
  */
-function refuteCheck(ctx: PatternContext, m: LegalMove): string {
+export function refuteCheck(ctx: PatternContext, m: LegalMove): string {
   const next = after(ctx, m)
   const replies = legalMoves({ ...next, turn: G }, G)
   const name = movedName(next, m.move.to)
@@ -389,7 +389,7 @@ function refuteCheck(ctx: PatternContext, m: LegalMove): string {
  * 1手詰めの正解が、なぜ詰みか（初心者向けに2つ: 王手した駒を取れない・玉の逃げるマスがない）。
  * 例: 「８四の桂がささえているので、玉で金を取れないにゃ。はじめ玉が逃げられた６二・８二も、全部ふさがるにゃ。」
  */
-function mateReason(ctx: PatternContext, m: LegalMove): string {
+export function mateReason(ctx: PatternContext, m: LegalMove): string {
   const next = after(ctx, m)
   const nctx = { ...ctx, state: next }
   const king = findKing(ctx, G)
@@ -427,7 +427,7 @@ function mateReason(ctx: PatternContext, m: LegalMove): string {
   return `${take}${run}`
 }
 
-interface AppliedMateSpec {
+export interface AppliedMateSpec {
   id: string
   description: string
   level: Level
@@ -467,11 +467,11 @@ export interface AppliedMateMeta {
   trapLabel: string
 }
 
-function hasHand(ctx: PatternContext): boolean {
+export function hasHand(ctx: PatternContext): boolean {
   return Object.values(ctx.state.capturedPieces.sente).some((n) => (n ?? 0) > 0)
 }
 
-function appliedMate(spec: AppliedMateSpec): Pattern {
+export function appliedMate(spec: AppliedMateSpec): Pattern {
   const kingOf = (ctx: PatternContext) => findKing(ctx, G) ?? sq(0, 0)
   // まぎれ: 詰まない王手のうち、型の「自然な王手」に当たるもの（詰む手の成る・成らないちがいは除く）
   const trapsOf = (ctx: PatternContext) => {
@@ -588,7 +588,7 @@ const CLUTTER_SENTE: Extra = {
 }
 
 /** 1段目か2段目の玉と、まわりの駒（持ち駒は hands から1つ選ぶ） */
-function mateSample(
+export function mateSample(
   hands: CapturedPieces[],
   own: Extra,
   opts: { kingRows?: [number, number]; defenders?: Extra; guards?: Extra } = {},
@@ -614,12 +614,12 @@ const OWN_KIN_GIN: Extra = {
   count: [1, 3],
 }
 
-const isAdjacent = (m: LegalMove, king: Position) => chebyshev(m.move.to, king) === 1
+export const isAdjacent = (m: LegalMove, king: Position) => chebyshev(m.move.to, king) === 1
 const isHead = (m: LegalMove, king: Position) => samePos(m.move.to, headOf(king))
 const capturesPiece = (ctx: PatternContext, m: LegalMove) =>
   ctx.state.board[m.move.to.row][m.move.to.col]?.owner === G
 
-const MATE_INSTRUCTION = (ctx: PatternContext) =>
+export const MATE_INSTRUCTION = (ctx: PatternContext) =>
   hasHand(ctx)
     ? '1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。'
     : '1手で相手の玉を詰ませるにゃ！'

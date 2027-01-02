@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   PASS_MOVE,
+  findPathExplanation,
   findStepInstruction,
   isPassMove,
   normalizeMoveTree,
@@ -163,5 +164,66 @@ describe('findStepInstruction', () => {
   it('残っているパスのうち最初に書かれた指示文を返す', () => {
     expect(findStepInstruction(paths, [0, 1], 0, '問題')).toBe('1手目')
     expect(findStepInstruction(paths, [1], 2, '問題')).toBe('1手目')
+  })
+})
+
+describe('正解ごとの解説（explanation）', () => {
+  it('自分の手番に書ける。今までの形もそのまま通る', () => {
+    expect(validateMoveTree([['7g7f'], [{ move: '2g2f', explanation: '飛車先にゃ' }]])).toEqual([])
+    expect(validateMoveTree([['7g7f', '8c8d', '2g2f']])).toEqual([])
+  })
+
+  it('相手の手番には書けない', () => {
+    expect(validateMoveTree([['7g7f', { move: '8c8d', explanation: 'x' }, '2g2f']])).toEqual([
+      '手順1の2手目: 正解ごとの解説は自分の手番にだけ書けます',
+    ])
+  })
+
+  it('文字列でないとエラー', () => {
+    expect(validateMoveTree([[{ move: '7g7f', explanation: 1 }]])).toEqual([
+      '手順1の1手目: explanation は文字列で指定してください',
+    ])
+  })
+
+  it('同じ手の解説は、手順どうしで同じにする（片方だけ書くのは可）', () => {
+    expect(
+      validateMoveTree([
+        [{ move: '7g7f', explanation: 'A' }, '8c8d', '2g2f'],
+        [{ move: '7g7f', explanation: 'B' }, '8c8d', '6g6f'],
+      ]),
+    ).toEqual(['手順2の1手目: 同じ手の解説がほかの手順と違います'])
+    expect(
+      validateMoveTree([
+        [{ move: '7g7f', explanation: 'A' }, '8c8d', '2g2f'],
+        ['7g7f', '8c8d', '6g6f'],
+      ]),
+    ).toEqual([])
+  })
+
+  it('そろえた形と保存の形で、解説を持つ', () => {
+    expect(normalizeMoveTree([[{ move: '7g7f', explanation: ' 角道にゃ ' }]])).toEqual([
+      [{ move: '7g7f', explanation: '角道にゃ' }],
+    ])
+    expect(serializeMoveStep('7g7f', undefined, '角道にゃ')).toEqual({
+      move: '7g7f',
+      explanation: '角道にゃ',
+    })
+    expect(serializeMoveStep('7g7f', '指示', '解説')).toEqual({
+      move: '7g7f',
+      instruction: '指示',
+      explanation: '解説',
+    })
+    expect(serializeMoveStep('7g7f', ' ', ' ')).toBe('7g7f')
+  })
+
+  it('findPathExplanation: いちばん後ろの自分の手の解説、なければ共通の解説', () => {
+    expect(findPathExplanation([{}, {}, {}], '共通')).toBe('共通')
+    expect(findPathExplanation([{ explanation: '1手目' }, {}, {}], '共通')).toBe('1手目')
+    expect(
+      findPathExplanation([{ explanation: '1手目' }, {}, { explanation: '3手目' }], '共通'),
+    ).toBe('3手目')
+    // 相手の手番の解説は見ない
+    expect(findPathExplanation([{}, { explanation: '相手' }, {}], '共通')).toBe('共通')
+    expect(findPathExplanation(undefined, '共通')).toBe('共通')
   })
 })

@@ -2,8 +2,11 @@
  * コース「駒とルール」（駒塾 入門 第1章。docs/content-plan/content-plan.md の新1〜9）
  *
  * 章を1つのコース、ユニットをセクション、レッスンをレッスンにする。
- * 9ユニット（解説7・練習2）。解説ユニットは 説明・クイズ・指す問題を混ぜる（座学は patterns/komaRulesLecture.ts）。
- * 練習ユニット（新5・新9）は指す問題だけ。
+ * 10ユニット（解説7・練習3）。解説ユニットは 説明・クイズ・指す問題を混ぜる（座学は patterns/komaRulesLecture.ts）。
+ * 練習ユニット（新5・新9）は指す問題だけ。最後のユニット「応用練習とまとめテスト」は、要点スライド1枚と
+ * 応用・実戦の問題の練習3つ、手で書いたおさらい（ハートなし）、まとめテスト（ハートを使う）。
+ * 応用・実戦（level）は、やねうら王で選んだ両方の玉がある局面（patterns/komaRulesApplied.ts・komaRulesBank.json。
+ * 掘り方は komaRulesMine.ts）。金・銀を習うまで（歩・香・桂だけ）は、基準に合う局面がほとんどないので基本だけ。
  *
  * 指す問題は、最小コース「駒の動かし方」（patterns/minimum.ts）の型を並べ直して使う。
  * 駒は 玉 → 歩 → 香 → 桂 → 金 → 銀 → 飛車 → 角 の順に習う（まだ習っていない駒は盤に出さない）。
@@ -16,7 +19,7 @@
  */
 
 import type { PieceType } from '../../../src/lib/shogi/types'
-import type { CourseSpec, LessonStepSpec, Pattern } from '../generator'
+import { type CourseSpec, type LessonStepSpec, type Pattern, isLectureStep } from '../generator'
 import { balanceAnswers } from '../lectureRules'
 import { type UnitKind, type UnitSummary, withReviewLessons } from '../review'
 import {
@@ -25,7 +28,6 @@ import {
   naruFu,
   naruGinNarazu,
   naruHi,
-  naruTo,
   nifuAll,
   nifuTarget,
   outeCapture,
@@ -38,12 +40,15 @@ import {
   utsuFu,
   utsuKei,
 } from './basicRules'
+import { komaPattern } from './komaRulesApplied'
+import type { Concept, Stage } from './komaRulesBank'
+import { type FactStep, points } from './komaRulesDiagram'
+import { ginNotKin, kinNoForward, toNotGin } from './komaRulesDrills'
 import * as L from './komaRulesLecture'
 import {
   fuCapture,
   fuFree,
   fuSafe,
-  ginBack,
   ginCapture,
   ginFree,
   hiBack,
@@ -59,7 +64,6 @@ import {
   keiJump,
   kinCapture,
   kinFree,
-  kinTarget,
   kinVsGin,
   kyoCapture,
   kyoFree,
@@ -92,15 +96,101 @@ const easy = (p: Pattern) => level(p, 1)
 const mid = (p: Pattern) => level(p, 2)
 const hard = (p: Pattern) => level(p, 3)
 
+/**
+ * 型の解説の言い直し（型のファイルはほかのコースと共用なので、第1章のここで直す。レビューの指摘）
+ * - 「玉を取られたら負け」→「玉が捕まったら負け」（勝ち負けは詰みで決まる）
+ * - 金の問題の「銀は横に行けなかったけど」は、銀を習う前に出るので消す
+ */
+const RETEXT: [string, string][] = [
+  ['玉を取られたら負け', '玉が捕まったら負け'],
+  ['銀は横に行けなかったけど、金なら行けるにゃ。', ''],
+]
+/**
+ * 指示文の言い直し（答えの向き・どちらを取るかを言わない。レビューの指摘「指示文が答えを言う」）
+ * 駒の動きの練習で、盤の駒が1種類だけのものは駒の名前を残す（どの駒かは迷わない）
+ */
+const INSTRUCTION_RETEXT: [string, string][] = [
+  [
+    '歩は前に1マスだけ進める駒にゃ。歩を1つ前に進めてみるにゃ！',
+    '歩を動かしてみるにゃ！歩が行けるマスはどこかにゃ？',
+  ],
+  [
+    '相手の駒に取られない方の歩を、1マス進めるにゃ！',
+    '歩が2枚あるにゃ。相手の駒に取られないように、歩を動かすにゃ！',
+  ],
+  [
+    '歩が3枚あるにゃ。相手の駒に取られない歩を、1マス進めるにゃ！',
+    '歩が3枚あるにゃ。相手の駒に取られないように、歩を動かすにゃ！',
+  ],
+  [
+    '香を動かしてみるにゃ！香はまっすぐ前なら、何マスでも進めるにゃ。',
+    '香を動かしてみるにゃ！行けるマスなら、どこでも正解にゃ。',
+  ],
+  ['歩を1マス進めて、「成る」にゃ！', '歩を相手の陣地に入れて、「成る」にゃ！'],
+  ['得になるのはどっちかな？強い方を取るにゃ！', '得になるのはどっちかな？考えて取るにゃ！'],
+  [
+    '取れる相手の駒が2つあるにゃ。強い方の駒を取るにゃ！',
+    '取れる相手の駒が2つあるにゃ。得になる方を取るにゃ！',
+  ],
+  [
+    '相手の金が2つあるにゃ。取り返されない方の金を、金で取るにゃ！',
+    '相手の金が2つあるにゃ。取ったあとに取り返されないかも見て、得になる取り方を選ぶにゃ！',
+  ],
+]
+/**
+ * 練習ユニットの基本の問題は、飛び級テスト（skipTest.ts）の問題にもなる。飛び級テストは変えないので、
+ * 練習ユニットでは「どちらを取るか」の言い直し（飛び級テストに出る型）をしない
+ */
+const SKIP_TEST_KEEP = new Set([
+  '得になるのはどっちかな？強い方を取るにゃ！',
+  '取れる相手の駒が2つあるにゃ。強い方の駒を取るにゃ！',
+  '相手の金が2つあるにゃ。取り返されない方の金を、金で取るにゃ！',
+])
+const PRACTICE_INSTRUCTION_RETEXT = INSTRUCTION_RETEXT.filter(([a]) => !SKIP_TEST_KEEP.has(a))
+
+const replaceAll = (t: string, table: [string, string][]) =>
+  table.reduce((x, [a, b]) => x.replaceAll(a, b), t)
+const retext = (p: Pattern, table = INSTRUCTION_RETEXT): Pattern => ({
+  ...p,
+  instruction: (ctx, params) => replaceAll(p.instruction(ctx, params), table),
+  explanation: (ctx, params, tree) => replaceAll(p.explanation(ctx, params, tree), RETEXT),
+})
+
 /** 座学だけ・混ぜたレッスン */
-const lesson = (title: string, steps: LessonStepSpec[], pieces?: PieceType[]) => ({
+const lesson = (
+  title: string,
+  steps: LessonStepSpec[],
+  pieces?: PieceType[],
+  table = INSTRUCTION_RETEXT,
+) => ({
   title,
-  steps,
+  steps: steps.map((s) => (isLectureStep(s) ? s : retext(s as Pattern, table))),
   ...(pieces && { pieces }),
+})
+/** 練習ユニットのレッスン（飛び級テストの問題を変えない言い直しだけ） */
+const practiceLesson = (title: string, steps: LessonStepSpec[], pieces?: PieceType[]) =>
+  lesson(title, steps, pieces, PRACTICE_INSTRUCTION_RETEXT)
+
+// 応用・実戦（やねうら王で選んだ局面。patterns/komaRulesApplied.ts）
+const ap = (c: Concept, s: Stage) => komaPattern(c, 'applied', s)
+const re = (c: Concept, s: Stage) => komaPattern(c, 'real', s)
+/** 練習・まとめテスト用（指示文で考え方を言わない） */
+const apx = (c: Concept, s: Stage) => komaPattern(c, 'applied', s, true)
+const rex = (c: Concept, s: Stage) => komaPattern(c, 'real', s, true)
+
+/** 応用練習の最初の要点スライド（新しいことは教えないので wrap） */
+const appliedIntro = (
+  title: string,
+  headline: string,
+  items: { icon: 'bolt' | 'shield' | 'check' | 'clock' | 'star'; title: string; text: string }[],
+  text = 'ここからは少しむずかしい問題にゃ。相手の応手まで読んで、まぎれの手に気をつけるにゃ！',
+): FactStep => ({
+  ...points(title, text, headline, items),
+  role: 'wrap',
 })
 
 /** ユニットの種類（L = 解説、P = 練習。docs/content-plan/content-plan.md の新1〜9） */
-export const KOMA_RULES_UNITS: UnitKind[] = ['L', 'L', 'L', 'L', 'P', 'L', 'L', 'L', 'P']
+export const KOMA_RULES_UNITS: UnitKind[] = ['L', 'L', 'L', 'L', 'P', 'L', 'L', 'L', 'P', 'P']
 
 /** おさらいのレッスンを入れる前のコース */
 export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
@@ -156,7 +246,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
         ),
         lesson(
           '前に進む駒のまとめ',
-          [...L.forwardSummary, hard(chase('kyo')), hard(fork('kei'))],
+          [...L.forwardSummary, ...L.enemyDirection, hard(chase('kyo')), hard(fork('kei'))],
           upTo('kei'),
         ),
       ],
@@ -169,7 +259,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
           [
             ...L.kinLecture,
             easy(kinFree),
-            mid(kinTarget),
+            mid(kinNoForward),
             mid(kinCapture),
             mid(bestCapture('kin')),
           ],
@@ -177,17 +267,37 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
         ),
         lesson(
           '銀の動き',
-          [...L.ginLecture, easy(ginFree), mid(ginBack), mid(ginCapture), mid(bestCapture('gin'))],
+          [
+            ...L.ginLecture,
+            easy(ginFree),
+            mid(ginNotKin),
+            mid(ginCapture),
+            mid(bestCapture('gin')),
+            ap('tada', 'B'),
+          ],
           upTo('gin'),
         ),
         lesson(
           '金と銀のちがい',
-          [...L.kinGinLecture, mid(kinVsGin), mid(whichPiece('gin')), hard(freeCapture('gin'))],
+          [
+            ...L.kinGinLecture,
+            mid(kinVsGin),
+            mid(whichPiece('gin')),
+            hard(freeCapture('gin')),
+            ap('nigeru', 'B'),
+          ],
           upTo('gin'),
         ),
         lesson(
           '金・銀で両取り',
-          [...L.forkLecture, mid(freeCapture('kin')), hard(fork('kin')), hard(fork('gin'))],
+          [
+            ...L.forkLecture,
+            mid(freeCapture('kin')),
+            hard(fork('kin')),
+            hard(fork('gin')),
+            ap('ryoutori', 'B'),
+            re('ryoutori', 'B'),
+          ],
           upTo('gin'),
         ),
       ],
@@ -197,7 +307,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
       lessons: [
         lesson(
           '飛車の動き',
-          [...L.hiLecture, easy(hiFree), mid(hiSide), mid(hiBlocked), mid(hiBack)],
+          [...L.hiLecture, easy(hiFree), mid(hiSide), mid(hiBlocked), mid(hiBack), ap('tada', 'C')],
           upTo('hi'),
         ),
         lesson(
@@ -213,6 +323,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             hard(chase('kaku')),
             hard(fork('hi')),
             hard(fork('kaku')),
+            ap('ryoutori', 'C'),
           ],
           upTo('kaku'),
         ),
@@ -222,7 +333,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
     {
       title: '練習: 駒の動き',
       lessons: [
-        lesson(
+        practiceLesson(
           '練習: 歩・香・桂',
           [
             mid(bestCapture('kyo')),
@@ -234,7 +345,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
           ],
           BASE,
         ),
-        lesson(
+        practiceLesson(
           '練習: 金・銀',
           [
             mid(whichPiece('gin')),
@@ -243,10 +354,12 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             hard(freeCapture('gin')),
             hard(fork('gin')),
             hard(fork('kin')),
+            apx('ryoutori', 'B'),
+            apx('tada', 'B'),
           ],
           BASE,
         ),
-        lesson(
+        practiceLesson(
           '練習: 飛車・角',
           [
             mid(bestCapture('hi')),
@@ -255,10 +368,11 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             hard(chase('hi')),
             hard(fork('hi')),
             hard(fork('kaku')),
+            rex('ryoutori', 'C'),
           ],
           BASE,
         ),
-        lesson(
+        practiceLesson(
           '練習: 玉',
           [
             mid(ouSafe),
@@ -266,10 +380,11 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             mid(bestCapture('ou')),
             hard(chase('ou')),
             hard(fork('ou')),
+            rex('nigeru', 'C'),
           ],
           BASE,
         ),
-        lesson(
+        practiceLesson(
           '練習: 全部の駒',
           [
             mid(whichPiece('kin')),
@@ -278,6 +393,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             hard(chase('kaku')),
             hard(fork('gin')),
             hard(fork('kei')),
+            apx('ryoutori', 'C'),
           ],
           BASE,
         ),
@@ -288,12 +404,26 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
       lessons: [
         lesson(
           '駒を取る',
-          [...L.takeLecture, easy(takeToHand), mid(takeValue), ...L.takeAfter, mid(takeSafe)],
+          [
+            ...L.takeLecture,
+            easy(takeToHand),
+            mid(takeValue),
+            ...L.takeAfter,
+            mid(takeSafe),
+            ap('tada', 'D'),
+          ],
           BASE,
         ),
         lesson(
           '持ち駒を打つ',
-          [...L.dropLecture, easy(utsuFree), ...L.dropAfter, mid(utsuFu), mid(utsuKei)],
+          [
+            ...L.dropLecture,
+            easy(utsuFree),
+            ...L.dropAfter,
+            mid(utsuFu),
+            mid(utsuKei),
+            ap('uchiFork', 'D'),
+          ],
           BASE,
         ),
         lesson(
@@ -304,12 +434,24 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             mid(dropAim('kin')),
             hard(dropFork('gin')),
             hard(dropFork('kei')),
+            ap('uchiFork', 'D'),
           ],
           BASE,
         ),
         lesson(
           'タダの駒を取る',
-          [...L.freePieceLecture, mid(bestCapture('hi')), hard(takeBestSafe), hard(chase('hi'))],
+          [
+            ...L.freePieceLecture,
+            mid(bestCapture('hi')),
+            hard(takeBestSafe),
+            hard(chase('hi')),
+            ap('tada', 'D'),
+          ],
+          BASE,
+        ),
+        lesson(
+          '駒の点数と取り合い',
+          [...L.komaPointsLecture, ...L.tradeLecture, ap('koukan', 'D'), re('koukan', 'D')],
           BASE,
         ),
       ],
@@ -319,27 +461,35 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
       lessons: [
         lesson(
           '成るとは',
-          [...L.naruLecture, ...L.naruPoints, easy(naruFu), mid(naruHi)],
+          [...L.naruLecture, ...L.naruPoints, easy(naruFu), mid(naruHi), ap('nari', 'E')],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '成った駒の動き',
-          [...L.promotedLecture, mid(naruTo), mid(naruFu)],
+          [...L.promotedLecture, mid(toNotGin), mid(naruFu), ...L.tokinLecture, ap('tokin', 'E')],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '龍と馬',
-          [...L.ryuLecture, ...L.umaLecture, mid(ryuDiagonal)],
+          [...L.ryuLecture, ...L.umaLecture, mid(ryuDiagonal), ap('uma', 'E'), re('nari', 'E')],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '成らないこともできる',
-          [...L.narazuLecture, mid(naruGinNarazu), ...L.narazuAfter],
+          [...L.narazuLecture, mid(naruGinNarazu), ...L.narazuAfter, ...L.naruOutLecture],
           [...BASE, ...PROMOTED],
         ),
         lesson(
           '成って攻める',
-          [...L.naruAttackLecture, mid(naruHi), mid(ryuDiagonal), hard(naruFork)],
+          [
+            ...L.naruAttackLecture,
+            mid(naruHi),
+            mid(ryuDiagonal),
+            hard(naruFork),
+            re('uma', 'E'),
+            re('tokin', 'E'),
+            ap('nari', 'E'),
+          ],
           [...BASE, ...PROMOTED],
         ),
       ],
@@ -369,13 +519,17 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
           ],
           [...BASE, ...PROMOTED],
         ),
-        lesson('反則のまとめ', L.foulsReview),
+        lesson('反則のまとめ', [
+          ...L.foulsReview.slice(0, -1),
+          ...L.pinLecture,
+          ...L.foulsReview.slice(-1),
+        ]),
       ],
     },
     {
       title: '練習: ルール',
       lessons: [
-        lesson(
+        practiceLesson(
           '練習: 取る',
           [
             mid(takeValue),
@@ -384,10 +538,12 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             hard(takeBestSafe),
             hard(chase('hi')),
             hard(chase('kaku')),
+            apx('koukan', 'F'),
+            rex('tada', 'F'),
           ],
           BASE,
         ),
-        lesson(
+        practiceLesson(
           '練習: 打つ',
           [
             mid(utsuFu),
@@ -396,22 +552,26 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             mid(dropAim('kin')),
             hard(dropFork('gin')),
             hard(dropFork('kin')),
+            apx('uchiFork', 'F'),
+            rex('uchiFork', 'F'),
           ],
           BASE,
         ),
-        lesson(
+        practiceLesson(
           '練習: 成る',
           [
             mid(naruFu),
             mid(naruHi),
             mid(naruGinNarazu),
-            mid(naruTo),
+            mid(toNotGin),
             mid(ryuDiagonal),
             hard(naruFork),
+            apx('nari', 'F'),
+            apx('tokin', 'F'),
           ],
           [...BASE, ...PROMOTED],
         ),
-        lesson(
+        practiceLesson(
           '練習: 反則に気をつける',
           [
             easy(nifuAll),
@@ -423,7 +583,7 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
           ],
           [...BASE, ...PROMOTED],
         ),
-        lesson(
+        practiceLesson(
           '練習: ルールのまとめ',
           [
             mid(outeGive),
@@ -432,6 +592,108 @@ export const komaRulesBaseCourse: CourseSpec = balanceAnswers({
             hard(takeBestSafe),
             hard(dropFork('kei')),
             hard(naruFork),
+            apx('tokin', 'F'),
+            rex('joban', 'F'),
+          ],
+          [...BASE, ...PROMOTED],
+        ),
+      ],
+    },
+    {
+      title: '応用練習とまとめテスト',
+      lessons: [
+        lesson(
+          '練習（応用）: 駒を取る',
+          [
+            appliedIntro('駒を取る', '取る前に、取られたあとまで数える', [
+              { icon: 'check', title: 'タダの駒？', text: '取ったあとに、取り返されないか見る' },
+              {
+                icon: 'star',
+                title: '点数をくらべる',
+                text: '取り返されるなら、点数で得か損か数える',
+              },
+              {
+                icon: 'shield',
+                title: 'ねらわれていない？',
+                text: '自分の駒が取られそうなら、先に逃げる',
+              },
+            ]),
+            apx('koukan', 'F'),
+            apx('nigeru', 'F'),
+            rex('tada', 'F'),
+            rex('joban', 'F'),
+          ],
+          [...BASE, ...PROMOTED],
+        ),
+        lesson(
+          '練習（応用）: 両取りと打つ',
+          [
+            appliedIntro('両取りと打つ', '1つの駒で、2つをねらう', [
+              { icon: 'bolt', title: '動かして両取り', text: '相手の駒2つに利くマスをさがす' },
+              { icon: 'star', title: '打って両取り', text: '持ち駒は、空いているどこにでも打てる' },
+              { icon: 'shield', title: '打った駒は安全？', text: '打ったマスで取られないか見る' },
+            ]),
+            apx('ryoutori', 'F'),
+            apx('uchiFork', 'F'),
+            rex('ryoutori', 'F'),
+            rex('joban', 'F'),
+          ],
+          [...BASE, ...PROMOTED],
+        ),
+        lesson(
+          '練習（応用）: 成る',
+          [
+            appliedIntro('成る', '成る前に、取られないマスか見る', [
+              { icon: 'star', title: 'どこで成る？', text: '成ったあとに、取られないマスを選ぶ' },
+              { icon: 'check', title: 'と金は得', text: '取られても、相手は歩しかもらえない' },
+              { icon: 'shield', title: '成ったあと', text: '次に何をねらえるかも見る' },
+            ]),
+            apx('nari', 'F'),
+            rex('uma', 'F'),
+            apx('tokin', 'F'),
+            rex('nari', 'F'),
+          ],
+          [...BASE, ...PROMOTED],
+        ),
+        {
+          title: 'おさらい: 第1章',
+          kind: 'review' as const,
+          steps: [
+            {
+              ...points(
+                'ここまでのおさらい',
+                '第1章で習ったことを、むずかしい問題で思い出すにゃ！',
+                '取る前に、取られたあとまで見る',
+                [
+                  { icon: 'check', title: 'タダの駒', text: '取り返されない駒は、取るチャンス' },
+                  { icon: 'bolt', title: '両取り', text: '1つの駒で、2つの駒をねらう' },
+                  { icon: 'star', title: '成る', text: '取られないマスで成って、強くする' },
+                ],
+              ),
+              role: 'wrap',
+            } as FactStep,
+            L.chapterReviewQuizzes[0],
+            apx('tada', 'F'),
+            L.chapterReviewQuizzes[1],
+            apx('ryoutori', 'F'),
+            L.chapterReviewQuizzes[2],
+            apx('koukan', 'F'),
+            L.chapterReviewQuizzes[3],
+            apx('nari', 'F'),
+          ].map((x) => (isLectureStep(x) ? x : retext(x as Pattern))),
+          pieces: [...BASE, ...PROMOTED],
+        },
+        lesson(
+          '第1章のまとめテスト',
+          [
+            rex('tada', 'F'),
+            rex('koukan', 'F'),
+            rex('ryoutori', 'F'),
+            rex('nigeru', 'F'),
+            rex('nari', 'F'),
+            apx('nigeru', 'F'),
+            apx('koukan', 'F'),
+            rex('joban', 'F'),
           ],
           [...BASE, ...PROMOTED],
         ),

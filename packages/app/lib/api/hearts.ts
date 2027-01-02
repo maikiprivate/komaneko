@@ -9,6 +9,8 @@ export interface HeartsResponse {
   count: number
   maxCount: number
   recoveryStartedAt: string // ISO8601
+  /** サーバーの今の時刻（ISO8601）。古いサーバーは返さない */
+  serverTime?: string
 }
 
 /** ハート消費レスポンス */
@@ -16,6 +18,8 @@ export interface ConsumeHeartsResponse {
   consumed: number
   remaining: number
   recoveryStartedAt: string // ISO8601
+  /** サーバーの今の時刻（ISO8601）。古いサーバーは返さない */
+  serverTime?: string
 }
 
 /**

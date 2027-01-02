@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react'
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 
 import { WeeklyStreakProgress } from '@/components/WeeklyStreakProgress'
+import { HeartsBadge } from '@/components/hearts/HeartsBadge'
 import { ChevronIcon, GearIcon } from '@/components/icons/AppIcons'
 import { SettingsModal } from '@/components/settings/SettingsModal'
 import {
@@ -84,7 +85,7 @@ export default function HomeScreen() {
         right={
           <>
             <StatusBadge kind="streak" value={streakInfo.currentStreak} />
-            <StatusBadge kind="hearts" value={hearts?.current ?? null} />
+            <HeartsBadge hearts={hearts} />
             <IconButton accessibilityLabel="設定" onPress={() => setIsSettingsVisible(true)}>
               <GearIcon />
             </IconButton>

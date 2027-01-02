@@ -90,6 +90,8 @@ export async function skipTestRouter(app: FastifyInstance) {
           consumed: started.hearts.consumed,
           remaining: started.hearts.remaining,
           recoveryStartedAt: started.hearts.recoveryStartedAt.toISOString(),
+          // サーバーの今の時刻（アプリが端末の時計とのずれを直して回復までの時間を出す）
+          serverTime: new Date().toISOString(),
         },
       },
       meta: { timestamp: new Date().toISOString() },
