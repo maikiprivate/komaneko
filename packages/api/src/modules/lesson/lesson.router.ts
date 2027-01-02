@@ -220,6 +220,8 @@ export async function lessonRouter(app: FastifyInstance) {
               consumed: result.hearts.consumed,
               remaining: result.hearts.remaining,
               recoveryStartedAt: result.hearts.recoveryStartedAt.toISOString(),
+              // サーバーの今の時刻（アプリが端末の時計とのずれを直して回復までの時間を出す）
+              serverTime: new Date().toISOString(),
             }
           : null,
         streak: result.streak,

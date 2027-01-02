@@ -57,7 +57,7 @@ export interface StartedSkipTest {
   startedAt: string
   rules: SkipTestRules
   problems: SkipTestQuestion[]
-  hearts: { consumed: number; remaining: number; recoveryStartedAt: string }
+  hearts: { consumed: number; remaining: number; recoveryStartedAt: string; serverTime?: string }
 }
 
 /** テストの結果 */
