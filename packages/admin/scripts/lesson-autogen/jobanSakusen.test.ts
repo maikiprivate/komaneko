@@ -499,7 +499,8 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       'pawn-break',
       'safe-promote',
     ])
-    expect(n).toBeGreaterThanOrEqual(6 * 21)
+    // 基本の問題（玉のない考え方の型）は、1つのシードで12問以上（ほかの枠は応用・実戦の局面）
+    expect(n).toBeGreaterThanOrEqual(6 * 12)
   })
 
   it('棒銀: 手順と正解の手が、別に書いた棒銀の棋譜（▲２六歩 … ▲同飛成）と同じ', () => {
