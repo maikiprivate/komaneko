@@ -2,7 +2,7 @@
  * 章が終わったときの「次の章へ」（駒塾の画面の下に固定）
  *
  * 飛び級テストに合格した章と、レッスンをぜんぶクリアした章で出す。
- * 次の章がないとき（最後の章）は出さない。
+ * 最後の章（次の章がない）では、ボタンを出さずに「次のコースは準備中」の一言だけにする。
  */
 
 import { StyleSheet, View } from 'react-native'
@@ -11,12 +11,14 @@ import { PrimaryButton, Text } from '@/components/ui'
 import Colors from '@/constants/Colors'
 import { spacing } from '@/constants/Theme'
 import type { ChapterDone } from '@/lib/lesson/chapterDone'
+import { NEXT_COURSE_COMING_SOON } from '@/lib/lesson/comingSoon'
 
 const { palette } = Colors
 
 interface Props {
   done: ChapterDone
-  nextTitle: string
+  /** 次の章の名前（最後の章なら null: 次のコースは準備中と出す） */
+  nextTitle: string | null
   onPress: () => void
 }
 
@@ -31,7 +33,18 @@ export function NextChapterFooter({ done, nextTitle, onPress }: Props) {
       <Text style={styles.message} numberOfLines={1}>
         {MESSAGES[done]}
       </Text>
-      <PrimaryButton label={`次の章へ：${nextTitle}`} size="small" showChevron onPress={onPress} />
+      {nextTitle !== null ? (
+        <PrimaryButton
+          label={`次の章へ：${nextTitle}`}
+          size="small"
+          showChevron
+          onPress={onPress}
+        />
+      ) : (
+        <Text style={styles.comingSoon} numberOfLines={1}>
+          {NEXT_COURSE_COMING_SOON}
+        </Text>
+      )}
     </View>
   )
 }
@@ -50,6 +63,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     color: palette.inkSub,
+    textAlign: 'center',
+  },
+  comingSoon: {
+    fontSize: 14,
+    fontWeight: '900',
+    color: palette.orangeInk,
     textAlign: 'center',
   },
 })
