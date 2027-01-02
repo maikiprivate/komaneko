@@ -63,6 +63,7 @@ import {
   pos,
 } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { outeTsumiBaseCourse, outeTsumiCourse } from './patterns/outeTsumi'
 import {
@@ -234,7 +235,8 @@ describe('コース「王手と詰み」（入門 第2章）の自動生成', ()
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
     const g = withSoundness(() => generate(42))
-    expect(withStableKeys(g.data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(withMatches('oute-tsumi-course', withStableKeys(g.data))).toEqual(committed)
     // 王手のかわし方（応用・実戦）は、やねうら王で読んでも正解がはっきり1つ（読んだ結果が evasion.json にある）
     let n = 0
     for (const l of g.lessons) {

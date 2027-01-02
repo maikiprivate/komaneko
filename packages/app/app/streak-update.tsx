@@ -37,6 +37,7 @@ export default function StreakUpdateScreen() {
     lessonId?: string
     time?: string
     incorrectIds?: string
+    matchWon?: string
   }>()
   const streakCount = Number(params.count) || 1
 
@@ -126,6 +127,7 @@ export default function StreakUpdateScreen() {
           lessonId: params.lessonId,
           time: params.time ?? '0:00',
           incorrectIds: params.incorrectIds ?? '',
+          ...(params.matchWon === '1' && { matchWon: '1' }),
         },
       })
       return

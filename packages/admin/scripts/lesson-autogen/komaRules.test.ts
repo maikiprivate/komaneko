@@ -48,6 +48,7 @@ import {
 } from './generator'
 import { appReach, checkFact, pos } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import { LEARN_ORDER, komaRulesBaseCourse, komaRulesCourse } from './patterns/komaRules'
 import { type Concept, bankEntries } from './patterns/komaRulesBank'
 import type { FactStep } from './patterns/komaRulesDiagram'
@@ -177,7 +178,10 @@ describe('コース「駒とルール」（入門 第1章）の自動生成', ()
       readFileSync(join(__dirname, 'output', 'koma-rules-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(
+      withMatches('koma-rules-course', withStableKeys(withSoundness(() => generate(42)).data)),
+    ).toEqual(committed)
   })
 
   it('コースの形: order 1・draft、9ユニット（練習は新5・新9）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {

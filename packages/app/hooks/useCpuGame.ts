@@ -57,16 +57,30 @@ const samePos = (a: Position, b: Position) => a.row === b.row && a.col === b.col
 
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameReturn {
+export interface UseCpuGameOptions {
+  /** 始める局面（省略 = 平手）。レッスンの対局で、途中の局面から始める */
+  initialState?: BoardState
+  /** 駒猫の手のしぼり（その手番で指してよい手。undefined ならしぼらない）。lib/lesson/match/cpu.ts */
+  cpuMoveFilter?: (game: GameRecord) => ((move: Move) => boolean) | undefined
+  /** true のあいだは、駒猫も指さず、盤のタップも受けない（対局のステップで目的が決まったとき） */
+  paused?: boolean
+}
+
+export function useCpuGame(
+  levelId: CpuLevelId,
+  playerSide: Player,
+  options: UseCpuGameOptions = {},
+): UseCpuGameReturn {
+  const { initialState, cpuMoveFilter, paused = false } = options
   const cpuSide = opponentOf(playerSide)
-  const [game, setGame] = useState<GameRecord>(() => createGame())
+  const [game, setGame] = useState<GameRecord>(() => createGame(initialState))
   const [selectedPosition, setSelectedPosition] = useState<Position | null>(null)
   const [selectedCaptured, setSelectedCaptured] = useState<PieceType | null>(null)
   const [pendingPromotion, setPendingPromotion] = useState<PendingPromotion | null>(null)
 
   const boardState = currentState(game)
-  const isPlayerTurn = !game.result && boardState.turn === playerSide
-  const isCpuThinking = !game.result && boardState.turn === cpuSide
+  const isPlayerTurn = !paused && !game.result && boardState.turn === playerSide
+  const isCpuThinking = !paused && !game.result && boardState.turn === cpuSide
   const isInCheck = isCheck(boardState.board, boardState.turn)
 
   // プレイヤーの合法手（禁じ手はここで除かれる）
@@ -106,12 +120,13 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
 
   // CPU の手番: 考えて指す（UI を止めないよう chooseMoveAsync で少しずつ考える）
   useEffect(() => {
-    if (game.result || currentState(game).turn !== cpuSide) return
+    if (paused || game.result || currentState(game).turn !== cpuSide) return
     let cancelled = false
     const state = currentState(game)
+    const allowMove = cpuMoveFilter?.(game)
     const think = async () => {
       const [move] = await Promise.all([
-        chooseMoveAsync(state, levelId, { isCancelled: () => cancelled, game }),
+        chooseMoveAsync(state, levelId, { isCancelled: () => cancelled, game, allowMove }),
         delay(CPU_MIN_DELAY_MS),
       ])
       if (cancelled || !move) return
@@ -122,7 +137,7 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
     return () => {
       cancelled = true
     }
-  }, [game, cpuSide, levelId])
+  }, [game, cpuSide, levelId, paused, cpuMoveFilter])
 
   const selectBoardPiece = useCallback((pos: Position) => {
     setSelectedCaptured(null)
@@ -207,7 +222,10 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
   const undoCount = undoCountForPlayer(game, playerSide)
   // 投了・千日手のあとは戻さない（詰みのあとは、最後の手を考え直せるように戻せる）
   const canUndo =
-    undoCount > 0 && (!game.result || game.result.reason === 'checkmate') && !pendingPromotion
+    !paused &&
+    undoCount > 0 &&
+    (!game.result || game.result.reason === 'checkmate') &&
+    !pendingPromotion
 
   const undo = useCallback(() => {
     if (!canUndo) return
@@ -224,8 +242,8 @@ export function useCpuGame(levelId: CpuLevelId, playerSide: Player): UseCpuGameR
   const restart = useCallback(() => {
     clearSelection()
     setPendingPromotion(null)
-    setGame(createGame())
-  }, [clearSelection])
+    setGame(createGame(initialState))
+  }, [clearSelection, initialState])
 
   const last = game.moves[game.moves.length - 1]
   const lastMove = last

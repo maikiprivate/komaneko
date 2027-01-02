@@ -5628,6 +5628,40 @@
                       "text": "かけてきた駒を取れないか、1つを逃がしながらもう1つを守れないか、全部くらべるにゃ。"
                     }
                   }
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgs1l/1r5b1/ppppppppp/9/9/9/PPPPPP1PP/1B3G1R1/LNSGK1SNL w Pn 1",
+                  "playerTurn": "white",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "match",
+                  "content": {
+                    "title": "桂の両取りで駒得しよう",
+                    "intro": "あなたは後手にゃ。持ち駒の桂で両取りをかけて、駒得してみるにゃ！",
+                    "playerSide": "gote",
+                    "goal": {
+                      "type": "capture",
+                      "material": 2
+                    },
+                    "maxMoves": 8,
+                    "cpuLevel": "hajimete",
+                    "hint": {
+                      "text": "桂は2つ先のマスに跳ぶにゃ。２八の飛車と４八の金に、いっぺんに跳べるマスはどこかにゃ？",
+                      "squares": [
+                        "2h",
+                        "4h"
+                      ]
+                    },
+                    "solution": [
+                      "N*3f",
+                      "2h3h",
+                      "3f4h+",
+                      "3i4h"
+                    ],
+                    "review": "飛車と金の両取りで、どちらかは取れるにゃ。取り返されても、桂より金のほうが高いから駒得にゃ。"
+                  }
                 }
               ]
             }

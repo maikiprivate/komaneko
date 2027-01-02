@@ -18,12 +18,14 @@ const TYPE_LABELS: Record<LessonStepType, { label: string; className: string }> 
   move: { label: '指す', className: 'bg-slate-100 text-slate-600' },
   slide: { label: '説明', className: 'bg-amber-100 text-amber-800' },
   quiz: { label: 'クイズ', className: 'bg-sky-100 text-sky-800' },
+  match: { label: '対局', className: 'bg-green-100 text-green-800' },
 }
 
 const ADD_BUTTONS: { type: LessonStepType; label: string }[] = [
   { type: 'move', label: '＋ 指す問題' },
   { type: 'slide', label: '＋ 説明' },
   { type: 'quiz', label: '＋ クイズ' },
+  { type: 'match', label: '＋ 対局' },
 ]
 
 interface ProblemListPanelProps {

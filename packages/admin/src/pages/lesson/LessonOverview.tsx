@@ -63,7 +63,7 @@ function saveBaseline(baseline: Baseline | null) {
 
 /** 上の見出しの高さ（目次の sticky の位置と、飛び先の余白に使う） */
 const HEADER_HEIGHT = 72
-const STEP_TYPES: LessonStepType[] = ['slide', 'quiz', 'move']
+const STEP_TYPES: LessonStepType[] = ['slide', 'quiz', 'move', 'match']
 
 function sectionAnchor(id: string) {
   return `section-${id}`

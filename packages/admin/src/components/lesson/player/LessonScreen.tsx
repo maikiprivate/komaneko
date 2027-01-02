@@ -14,6 +14,7 @@ import { computeBoardLayout } from '../../../../../app/lib/shogi/boardLayout'
 import { getPieceStandOrder } from '../../../../../app/lib/shogi/perspective'
 import { PIECE_STAND_HEIGHT, PieceStand, PlayBoard } from './boards'
 import { QuizStep, SlideStep } from './lectureSteps'
+import { MatchStep } from './matchStep'
 import { ExplanationSheet, FeedbackOverlay, KomanekoCutIn, PromotionDialog } from './overlays'
 import {
   BookIcon,
@@ -100,6 +101,15 @@ export function LessonScreen({
           label={stepLabel}
           isLast={game.step.isLast}
           onNext={game.step.onNext}
+          screen={SCREEN}
+        />
+      ) : game.step.kind === 'match' && game.step.match ? (
+        <MatchStep
+          key={game.problem.current?.id}
+          sfen={game.step.match.sfen}
+          content={game.step.match.content}
+          label={`駒猫と対局 · ${game.problem.index + 1} / ${game.problem.total}`}
+          onFinish={game.step.onMatchFinish}
           screen={SCREEN}
         />
       ) : game.step.kind === 'quiz' && game.step.quiz ? (
@@ -344,6 +354,7 @@ export function LessonDoneScreen({
   correct,
   total,
   time,
+  matchWon = false,
   hasNext,
   onRestart,
   onNextLesson,
@@ -352,6 +363,8 @@ export function LessonDoneScreen({
   correct: number
   total: number
   time: string
+  /** 対局のステップで目的を果たした（アプリの結果画面の「駒猫に勝った！」） */
+  matchWon?: boolean
   hasNext: boolean
   onRestart: () => void
   onNextLesson: () => void
@@ -380,6 +393,21 @@ export function LessonDoneScreen({
     >
       <img src={peekImage} alt="" style={{ width: 120, height: 141, objectFit: 'contain' }} />
       <div style={{ fontSize: 26, fontWeight: 900, color: palette.ink }}>レッスン完了！</div>
+      {matchWon && (
+        <div
+          data-testid="lesson-done-match-won"
+          style={{
+            background: palette.orangeSoft,
+            color: palette.orangeText,
+            fontSize: 14,
+            fontWeight: 900,
+            borderRadius: 999,
+            padding: '5px 14px',
+          }}
+        >
+          駒猫に勝った！
+        </div>
+      )}
       <div
         style={{
           width: '100%',

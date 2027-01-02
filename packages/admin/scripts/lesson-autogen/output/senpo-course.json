@@ -3595,6 +3595,51 @@
                   ],
                   "instruction": "棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！",
                   "explanation": "２六銀で、棒銀の形ができたにゃ。ここから３五歩などで、相手の角の頭をねらって仕掛けるにゃ。"
+                },
+                {
+                  "order": 11,
+                  "sfen": "ln3gsnl/1r2g1kb1/p1ppppppp/9/9/1s3P3/PPPPP1PPP/1BSRG1SK1/LN3G1NL w p 1",
+                  "playerTurn": "white",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "match",
+                  "content": {
+                    "title": "棒銀で龍を作ろう",
+                    "intro": "あなたは後手で、居飛車の棒銀で攻めているところにゃ。飛車を敵陣に成りこませて、龍を作るにゃ！",
+                    "playerSide": "gote",
+                    "goal": {
+                      "type": "reach",
+                      "piece": "hi",
+                      "squares": [
+                        "9i",
+                        "8i",
+                        "7i",
+                        "9h",
+                        "8h",
+                        "7h",
+                        "9g",
+                        "8g",
+                        "7g"
+                      ],
+                      "promote": true
+                    },
+                    "maxMoves": 10,
+                    "cpuLevel": "hajimete",
+                    "hint": {
+                      "text": "銀で８七の歩を取ると、駒猫は取り返すにゃ。そのあとの飛車の通り道を見るにゃ",
+                      "squares": [
+                        "8g"
+                      ]
+                    },
+                    "solution": [
+                      "8f8g",
+                      "7h8g",
+                      "8b8g+",
+                      "1g1f"
+                    ],
+                    "review": "銀を捨てても、飛車が成りこめば大きな得にゃ。棒銀のねらいはこれにゃ。"
+                  }
                 }
               ]
             }

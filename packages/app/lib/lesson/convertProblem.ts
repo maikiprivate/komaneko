@@ -6,9 +6,13 @@
  *
  * 説明（slide）・クイズ（quiz）のステップは、中身（content）をそのまま渡す（盤は指さない）。
  * 詳細: docs/designs/lesson-lecture-steps.md
+ *
+ * 対局（match）のステップは、中身と局面（sfen）を渡す。中身が正しくなければ、ほかと同じく黙ってとばす。
+ * 詳細: docs/designs/lesson-match.md
  */
 
 import {
+  type MatchStepContent,
   type QuizStepContent,
   type SlideStepContent,
   isPassMove,
@@ -182,7 +186,10 @@ const EMPTY_SFEN = '9/9/9/9/9/9/9/9/9 b - 1'
 /**
  * 説明・クイズのステップを変換する。中身が正しくなければ null（そのステップは出さない）
  */
-function convertLectureStep(problem: ProblemData, kind: 'slide' | 'quiz'): SequenceProblem | null {
+function convertLectureStep(
+  problem: ProblemData,
+  kind: 'slide' | 'quiz' | 'match',
+): SequenceProblem | null {
   const errors = validateLessonStepContent(kind, problem.content)
   if (errors.length > 0) {
     warn(`[convertProblem] ${kind} の中身が正しくありません: problem ${problem.id}: ${errors[0]}`)
@@ -195,6 +202,11 @@ function convertLectureStep(problem: ProblemData, kind: 'slide' | 'quiz'): Seque
     instruction: '',
     correctSequences: [],
     explanation: '',
+  }
+  if (kind === 'match') {
+    // 対局: 局面は問題の sfen（手番はあなたの側）。盤は指すが、正解の手順はない
+    const match = problem.content as MatchStepContent
+    return { ...base, match, sfen: problem.sfen }
   }
   if (kind === 'slide') {
     const slide = problem.content as SlideStepContent

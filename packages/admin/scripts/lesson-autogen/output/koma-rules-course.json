@@ -10943,6 +10943,45 @@
                       "text": "相手が最後に動かした駒のまわりを見るにゃ。守られていない駒や、取れる駒がないかをさがすにゃ。"
                     }
                   }
+                },
+                {
+                  "order": 6,
+                  "sfen": "9/9/2p1p1p2/9/9/9/9/1B5R1/9 b - 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "match",
+                  "content": {
+                    "title": "駒を3つ取ろう",
+                    "intro": "飛車と角で、駒猫の歩を3つ取ってみるにゃ！駒猫は歩を動かして逃げるにゃ。",
+                    "playerSide": "sente",
+                    "goal": {
+                      "type": "capture",
+                      "count": 3
+                    },
+                    "maxMoves": 8,
+                    "cpuLevel": "hajimete",
+                    "cpuPieces": [
+                      "fu"
+                    ],
+                    "hint": {
+                      "text": "角はななめにどこまでも進めるにゃ。まず３三の歩をねらってみるにゃ",
+                      "squares": [
+                        "3c"
+                      ]
+                    },
+                    "solution": [
+                      "8h3c+",
+                      "7c7d",
+                      "2h7h",
+                      "5c5d",
+                      "7h7d",
+                      "5d5e",
+                      "3c5e"
+                    ],
+                    "review": "大駒は遠くの駒も取れるにゃ。取ったあとの位置から、次にねらう駒も見ておくにゃ。"
+                  }
                 }
               ]
             },

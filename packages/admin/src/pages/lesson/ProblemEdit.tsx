@@ -6,17 +6,20 @@
  * - 右パネル: 指す問題は手順ツリー、説明・クイズは盤の図の設定（範囲・強調・矢印）
  *
  * 説明・クイズ: docs/designs/lesson-lecture-steps.md
+ * 対局: docs/designs/lesson-match.md（盤で局面を作り、下で目的・駒猫のしぼり、右で自動の確かめ）
  */
 
 import {
   LESSON_STEP_LIMITS,
   type LessonStepType,
+  matchSideToPlayerTurn,
   normalizeLessonStepType,
   validateLessonStepContent,
 } from '@komaneko/shared'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { checkMatch } from '../../../../app/lib/lesson/match/check'
 import {
   type ApiCourse,
   type ApiProblem,
@@ -39,6 +42,13 @@ import {
   toggleArrow,
   toggleHighlight,
 } from '../../lib/lesson/lectureStep'
+import {
+  type MatchDraft,
+  buildMatchContent,
+  createEmptyMatchDraft,
+  toMatchDraft,
+  withTurn,
+} from '../../lib/lesson/matchDraft'
 import {
   EMPTY_MOVE_HINT_DRAFT,
   type MoveHintDraft,
@@ -92,6 +102,8 @@ interface UiProblem {
   type: LessonStepType
   /** 説明・クイズの下書き（指す問題はなし） */
   lecture?: LectureDraft
+  /** 対局の下書き（対局だけ） */
+  match?: MatchDraft
   /** 指す問題のヒント（content.hint）の下書き。空ならヒントなし（アプリは答えの駒を光らせる） */
   moveHint?: MoveHintDraft
   /** 新規作成の問題かどうか（APIに未保存） */
@@ -99,13 +111,14 @@ interface UiProblem {
 }
 
 function isLectureType(type: LessonStepType): type is LectureStepType {
-  return type !== 'move'
+  return type === 'slide' || type === 'quiz'
 }
 
 /** 一覧に出す文 */
 function summaryOf(problem: UiProblem): string {
   if (problem.type === 'slide') return problem.lecture?.title ?? ''
   if (problem.type === 'quiz') return problem.lecture?.question ?? ''
+  if (problem.type === 'match') return problem.match?.title ?? ''
   return problem.instruction
 }
 
@@ -124,6 +137,18 @@ function toUiProblem(apiProblem: ApiProblem): UiProblem {
       ? deserializeMoveTree(apiProblem.moveTree, apiProblem.sfen)
       : undefined
   const type = normalizeLessonStepType(apiProblem.type)
+  if (type === 'match') {
+    return {
+      id: apiProblem.id,
+      order: apiProblem.order,
+      sfen: apiProblem.sfen,
+      playerTurn: apiProblem.playerTurn,
+      instruction: '',
+      explanation: '',
+      type,
+      match: toMatchDraft(apiProblem.content),
+    }
+  }
   if (isLectureType(type)) {
     const content = apiProblem.content as { diagram?: { sfen?: string } } | null
     return {
@@ -180,6 +205,8 @@ import {
   EditorPanel,
   LectureDiagramPanel,
   LectureFieldsPanel,
+  MatchCheckPanel,
+  MatchFieldsPanel,
   MoveTreePanel,
   ProblemListPanel,
   PromotionDialog,
@@ -207,6 +234,8 @@ export function ProblemEdit() {
   const [problems, setProblems] = useState<UiProblem[]>([])
   const [deletedProblemIds, setDeletedProblemIds] = useState<string[]>([])
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle')
+  // 対局を保存のあとで変えたか（「解いて確かめる」は保存したものを指す）
+  const [matchEdited, setMatchEdited] = useState(false)
 
   // 初回データ取得
   useEffect(() => {
@@ -307,10 +336,29 @@ export function ProblemEdit() {
   const selectedType = selectedProblem?.type
   // biome-ignore lint/correctness/useExhaustiveDependencies: 問題を切り替えたときだけ戻す
   useEffect(() => {
-    if (selectedType && isLectureType(selectedType)) setMode('setup')
+    if (selectedType && selectedType !== 'move') setMode('setup')
     setDiagramTool('pieces')
     setPendingArrowFrom(null)
   }, [selectedIndex, selectedType])
+
+  // 対局の下書きを変える
+  const handleMatchChange = useCallback(
+    (draft: MatchDraft) => {
+      if (!selectedProblem || selectedProblem.type !== 'match') return
+      const newProblems = [...problems]
+      newProblems[selectedIndex] = { ...selectedProblem, match: draft }
+      setProblems(newProblems)
+      setMatchEdited(true)
+    },
+    [selectedProblem, problems, selectedIndex],
+  )
+
+  // 対局の確かめに出す中身（局面の手番はあなたの側にそろえる）
+  const selectedMatch = useMemo(() => {
+    if (selectedProblem?.type !== 'match' || !selectedProblem.match) return null
+    const content = buildMatchContent(selectedProblem.match)
+    return { content, sfen: withTurn(selectedProblem.sfen, content.playerSide) }
+  }, [selectedProblem])
 
   // 説明・クイズの下書きを変える
   const handleLectureChange = useCallback(
@@ -478,6 +526,7 @@ export function ProblemEdit() {
         explanation: '',
         type,
         ...(isLectureType(type) && { lecture: createEmptyDraft(type) }),
+        ...(type === 'match' && { match: createEmptyMatchDraft() }),
         isNew: true,
       }
       setProblems([...current, newProblem])
@@ -543,6 +592,32 @@ export function ProblemEdit() {
 
       // 送る中身を作り、説明・クイズは先に検査する（1つでも正しくなければ何も保存しない）
       const payloads = updatedProblems.map((problem) => {
+        if (problem.type === 'match') {
+          // 対局: 局面の手番をあなたの側にそろえ、形の検査のあとで局面とお手本を確かめる
+          const content = buildMatchContent(problem.match ?? createEmptyMatchDraft())
+          const sfen = withTurn(problem.sfen, content.playerSide)
+          const shapeErrors = validateLessonStepContent('match', content)
+          const ruleErrors =
+            shapeErrors.length === 0
+              ? checkMatch(sfen, content)
+                  .filter((item) => item.level === 'error')
+                  .map((item) => `${item.label}: ${item.detail}`)
+              : []
+          return {
+            problem,
+            data: {
+              sfen,
+              playerTurn: matchSideToPlayerTurn(content.playerSide),
+              // 古いアプリは知らない種類を「指す」として読み、手順がないのでとばす
+              moveTree: [],
+              instruction: '',
+              explanation: '',
+              type: 'match' as const,
+              content,
+            },
+            errors: [...shapeErrors, ...ruleErrors],
+          }
+        }
         if (isLectureType(problem.type)) {
           const content = buildLectureContent(
             problem.type,
@@ -615,6 +690,7 @@ export function ProblemEdit() {
       // 保存結果を反映
       setProblems(savedProblems)
       setDeletedProblemIds([]) // 削除リストをクリア
+      setMatchEdited(false)
 
       setSaveStatus('saved')
       setTimeout(() => setSaveStatus('idle'), 3000)
@@ -1160,7 +1236,7 @@ export function ProblemEdit() {
               onPieceSelect={handlePaletteSelect}
               onReset={handleBoardReset}
               onSetInitialPosition={handleSetInitialPosition}
-              hideMovesMode={!!selectedLecture}
+              hideMovesMode={!!selectedLecture || selectedProblem?.type === 'match'}
             />
 
             {/* 将棋盤 */}
@@ -1193,7 +1269,9 @@ export function ProblemEdit() {
               </div>
             </div>
 
-            {selectedProblem && selectedLecture && isLectureType(selectedProblem.type) ? (
+            {selectedProblem?.type === 'match' && selectedProblem.match ? (
+              <MatchFieldsPanel draft={selectedProblem.match} onChange={handleMatchChange} />
+            ) : selectedProblem && selectedLecture && isLectureType(selectedProblem.type) ? (
               <LectureFieldsPanel
                 type={selectedProblem.type}
                 draft={selectedLecture}
@@ -1284,7 +1362,18 @@ export function ProblemEdit() {
 
         {/* 右パネル: 手順ツリー（説明・クイズは盤の図の設定） */}
         <div className="w-[260px] flex-shrink-0 bg-white border-l border-slate-200">
-          {selectedLecture ? (
+          {selectedMatch ? (
+            <MatchCheckPanel
+              sfen={selectedMatch.sfen}
+              content={selectedMatch.content}
+              playPath={
+                lessonId && previewStep !== null && !selectedProblem?.isNew
+                  ? lessonPlayPath(lessonId, previewStep)
+                  : null
+              }
+              dirty={matchEdited}
+            />
+          ) : selectedLecture ? (
             <LectureDiagramPanel
               draft={selectedLecture}
               onChange={handleLectureChange}

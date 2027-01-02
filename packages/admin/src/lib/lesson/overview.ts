@@ -275,6 +275,7 @@ export const STEP_TYPE_LABELS: Record<LessonStepType, string> = {
   slide: '説明',
   quiz: 'クイズ',
   move: '指す問題',
+  match: '対局',
 }
 
 /** レッスンのまとめ（ステップ数・種類ごとの数・ハートの数） */
@@ -294,7 +295,7 @@ export function summarizeLesson(
   countsText: string
 } {
   const counts = countLessonSteps(steps)
-  const order: LessonStepType[] = ['slide', 'quiz', 'move']
+  const order: LessonStepType[] = ['slide', 'quiz', 'move', 'match']
   const cost = lessonHeartCost(steps, kind, heartCost)
   return {
     total: steps.length,

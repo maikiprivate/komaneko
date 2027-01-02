@@ -110,6 +110,8 @@ const BoardCell = memo(function BoardCell({
       ]}
       onPress={() => onPress(displayRow, displayCol)}
       activeOpacity={0.7}
+      // 表示の座標（左上が 0-0）。自動で画面を動かして確かめるときに使う
+      testID={`board-cell-${displayRow}-${displayCol}`}
     >
       {possible && !pieceType && <View style={styles.possibleDot} />}
       {pieceType && <Piece type={pieceType} isOpponent={isOpponent} size={cellSize - 4} />}

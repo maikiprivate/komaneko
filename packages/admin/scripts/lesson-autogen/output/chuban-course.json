@@ -3152,6 +3152,40 @@
                       "text": "ねらわれた駒に守りがあるか、ねらっている駒の点数が高いかを見るにゃ。取られても取り返せるなら、相手は得をしないにゃ。"
                     }
                   }
+                },
+                {
+                  "order": 8,
+                  "sfen": "ln3gsnl/1rsg1k1b1/ppp1ppppp/3p5/9/9/PPPPPPPPP/1B5R1/LNSGKG1NL b S 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "match",
+                  "content": {
+                    "title": "持ち駒の銀で両取り",
+                    "intro": "持ち駒の銀を使って、駒猫の駒をいっぺんにねらうにゃ！取ったあとに取り返されないかも見るにゃ。",
+                    "playerSide": "sente",
+                    "goal": {
+                      "type": "capture",
+                      "material": 3
+                    },
+                    "maxMoves": 10,
+                    "cpuLevel": "hajimete",
+                    "hint": {
+                      "text": "銀はななめ後ろにも動けるにゃ。８二の飛車と６二の金を、両方ねらえるマスはどこかにゃ？",
+                      "squares": [
+                        "8b",
+                        "6b"
+                      ]
+                    },
+                    "solution": [
+                      "S*7a",
+                      "8b9b",
+                      "7a6b+",
+                      "4b3b"
+                    ],
+                    "review": "銀のななめ後ろの利きで両取りにゃ。飛車が逃げても、金がただで取れたにゃ。"
+                  }
                 }
               ]
             }

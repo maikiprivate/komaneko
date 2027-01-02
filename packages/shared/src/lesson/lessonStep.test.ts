@@ -87,7 +87,7 @@ describe('countLessonSteps', () => {
   it('種類ごとに数える', () => {
     expect(
       countLessonSteps([{ type: 'slide' }, { type: 'slide' }, { type: 'quiz' }, { type: 'move' }]),
-    ).toEqual({ move: 1, slide: 2, quiz: 1 })
+    ).toEqual({ move: 1, slide: 2, quiz: 1, match: 0 })
   })
 })
 

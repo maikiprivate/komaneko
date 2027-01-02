@@ -43,6 +43,11 @@ export interface ChooseMoveOptions {
    * 連続王手の千日手で負けになる手を指さない
    */
   game?: GameRecord
+  /**
+   * 指してよい手（レッスンの対局で駒猫の手をしぼる。lib/lesson/match/cpu.ts）。
+   * 渡すと、これが false の手は読まない。指してよい手が1つもなければ、しぼらない
+   */
+  allowMove?: (move: Move) => boolean
 }
 
 /** 考えた結果（テスト・計測用） */
@@ -115,6 +120,13 @@ function prepare(state: BoardState, level: CpuLevel, options: ChooseMoveOptions)
       if (!repeats) continue
       const after = playMoveUnchecked(game, pos.toMove(m))
       if (after.result && after.result.winner === opponentOf(state.turn)) excluded.push(m)
+    }
+  }
+  // 指してよい手だけを読む（しぼった手が1つもなければ、探索がしぼらずに読む）
+  const allowMove = options.allowMove
+  if (allowMove) {
+    for (const m of searcher.legalRootMoves()) {
+      if (!allowMove(pos.toMove(m))) excluded.push(m)
     }
   }
   const rng = options.rng ?? Math.random

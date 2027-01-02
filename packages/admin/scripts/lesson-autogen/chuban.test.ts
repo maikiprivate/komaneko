@@ -60,6 +60,7 @@ import {
 } from './generator'
 import { key, parseMove, pos } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import { chubanBaseCourse, chubanCourse } from './patterns/chuban'
 import { type Concept, bankEntries } from './patterns/chubanBank'
 import type { ActivateMeta, OpenLineMeta } from './patterns/chubanPatterns'
@@ -279,7 +280,10 @@ describe('コース「中盤の戦い方」（入門 第5章）の自動生成',
       readFileSync(join(__dirname, 'output', 'chuban-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(
+      withMatches('chuban-course', withStableKeys(withSoundness(() => generate(42)).data)),
+    ).toEqual(committed)
   })
 
   it('コースの形: order 5・draft、5ユニット（解説・練習・解説・解説・練習）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {

@@ -4,7 +4,13 @@
  * Note: モックデータは削除済み。APIから取得したデータを使用する。
  */
 
-import type { LessonStepType, MoveHint, QuizStepContent, SlideStepContent } from '@komaneko/shared'
+import type {
+  LessonStepType,
+  MatchStepContent,
+  MoveHint,
+  QuizStepContent,
+  SlideStepContent,
+} from '@komaneko/shared'
 
 import type { PieceType, Position } from '@/lib/shogi/types'
 
@@ -74,6 +80,8 @@ export interface SequenceProblem {
   slide?: SlideStepContent
   /** クイズの中身（kind = quiz） */
   quiz?: QuizStepContent
+  /** 対局の中身（kind = match）。局面は sfen（手番はあなたの側）。docs/designs/lesson-match.md */
+  match?: MatchStepContent
   sfen: string
   /** 最初の指示文（手ごとの指示文がない手番ではこれ、または直前の指示文を出す） */
   instruction: string

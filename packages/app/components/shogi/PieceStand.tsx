@@ -96,6 +96,7 @@ export const PieceStand = memo(function PieceStand({
               ]}
               onPress={() => isTappable && onPiecePress(pieceType)}
               disabled={!isTappable}
+              testID={`hand-${isOpponent ? 'opponent' : 'mine'}-${pieceType}`}
               activeOpacity={isTappable ? 0.7 : 1}
             >
               <Piece type={pieceType} isOpponent={isOpponent} size={pieceSize} />

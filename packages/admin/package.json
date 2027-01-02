@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "generate:lesson": "tsx scripts/lesson-autogen/generate-lesson.ts",
+    "add:matches": "tsx scripts/lesson-autogen/add-matches.ts",
     "audit:yaneuraou": "tsx scripts/content-audit/yaneuraou/audit.ts",
     "audit:strict": "tsx scripts/content-audit/yaneuraou/strict.ts",
     "audit:text": "tsx scripts/content-audit/textCheck.ts",

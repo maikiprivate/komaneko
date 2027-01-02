@@ -24,6 +24,7 @@ import { HeartsInfoSheet } from '@/components/hearts/HeartsInfoSheet'
 import { HeartsShortage } from '@/components/hearts/HeartsShortage'
 import { LectureQuizStep } from '@/components/lesson/LectureQuizStep'
 import { LectureSlideStep } from '@/components/lesson/LectureSlideStep'
+import { MatchStep } from '@/components/lesson/MatchStep'
 import { FeedbackOverlay } from '@/components/shogi/FeedbackOverlay'
 import { GameFooter } from '@/components/shogi/GameFooter'
 import { PieceStand } from '@/components/shogi/PieceStand'
@@ -202,7 +203,10 @@ export default function LessonPlayScreen() {
   const usesHearts = heartCost > 0
   // 指す問題があるか（ハートを使わないときの印を「座学」と「ハートなし」で分ける）
   const hasMoveSteps = lessonData
-    ? lessonData.problems.some((p) => normalizeLessonStepType(p.type) === 'move')
+    ? lessonData.problems.some((p) => {
+        const type = normalizeLessonStepType(p.type)
+        return type === 'move' || type === 'match'
+      })
     : false
 
   // 初回ロード完了時にハートチェック（復習モード・座学ではスキップ）
@@ -305,6 +309,7 @@ export default function LessonPlayScreen() {
               lessonId,
               time: timeString,
               incorrectIds,
+              ...(data.matchWon > 0 && { matchWon: '1' }),
             },
           })
           return 'streak'
@@ -520,6 +525,14 @@ export default function LessonPlayScreen() {
             label={stepLabel}
             isLast={game.step.isLast}
             onNext={game.step.onNext}
+          />
+        ) : game.step.kind === 'match' && game.step.match ? (
+          <MatchStep
+            key={game.problem.current?.id}
+            sfen={game.step.match.sfen}
+            content={game.step.match.content}
+            label={`駒猫と対局 · ${game.problem.index + 1} / ${game.problem.total}`}
+            onFinish={game.step.onMatchFinish}
           />
         ) : game.step.kind === 'quiz' && game.step.quiz ? (
           <LectureQuizStep

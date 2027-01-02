@@ -292,3 +292,24 @@ describe('考える時間', () => {
     expect(Date.now() - start).toBeLessThan(300)
   })
 })
+
+describe('指してよい手のしぼり（allowMove）', () => {
+  it('しぼった手だけから選ぶ', () => {
+    // 後手: 玉 5a・金 4a  先手: 玉 5i・飛 5e（後手の番）
+    const state = parseSfen('4kg3/9/9/9/4R4/9/9/9/4K4 w - 1')
+    for (const seed of seeds.slice(0, 8)) {
+      const move = chooseMove(state, 'hajimete', {
+        rng: createSeededRng(seed),
+        allowMove: (m) => m.piece === 'ou',
+      })
+      expect(move?.piece).toBe('ou')
+    }
+  })
+
+  it('しぼった手が1つもなければ、ふつうに選ぶ', () => {
+    const state = parseSfen('4kg3/9/9/9/4R4/9/9/9/4K4 w - 1')
+    const move = chooseMove(state, 'hajimete', { rng: createSeededRng(1), allowMove: () => false })
+    expect(move).not.toBeNull()
+    if (move) expect(isLegalMove(state, move)).toBe(true)
+  })
+})

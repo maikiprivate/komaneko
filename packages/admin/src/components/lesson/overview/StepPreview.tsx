@@ -16,13 +16,16 @@ import {
   type SlidePointIcon,
   type SlidePoints,
   type SlideStepContent,
+  describeMatchGoal,
   moveStepHint,
   normalizeLessonStepType,
+  parseMatchContent,
   resolveSlideLayout,
 } from '@komaneko/shared'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
+import { matchRules } from '../../../../../app/lib/lesson/match/text'
 import type { ApiProblem } from '../../../api/lesson'
 import {
   type KifuMove,
@@ -388,6 +391,38 @@ function MoveChip({ move }: { move: KifuMove }) {
   )
 }
 
+/** 対局のステップ: 駒猫の一言・目的・決まり・はじめの局面 */
+function MatchPreview({ problem }: { problem: ApiProblem }) {
+  const content = parseMatchContent(problem.content)
+  if (!content) {
+    return (
+      <p className="text-[13px] font-bold" style={{ color: koma.red }}>
+        対局の中身が正しくありません（アプリには出ません）
+      </p>
+    )
+  }
+  return (
+    <div className="space-y-3">
+      <CatSays>{content.intro}</CatSays>
+      <p
+        className="rounded-[12px] px-3 py-2 text-[13px] font-extrabold"
+        style={{ background: stepAccents.match.soft, color: stepAccents.match.ink }}
+      >
+        {content.title}：{describeMatchGoal(content.goal, content.maxMoves)}
+      </p>
+      <div className="flex justify-center">
+        <PreviewBoard sfen={problem.sfen} perspective={content.playerSide} showHands />
+      </div>
+      <ul className="text-[12px] font-bold space-y-0.5" style={{ color: koma.inkSub }}>
+        {matchRules(problem.sfen, content).map((rule) => (
+          <li key={rule}>・{rule}</li>
+        ))}
+        <li>・お手本: {content.solution.join(' ')}</li>
+      </ul>
+    </div>
+  )
+}
+
 function MovePreview({ problem }: { problem: ApiProblem }) {
   const sequences = formatMoveTree(problem.sfen, problem.playerTurn, problem.moveTree)
   // 問題にヒント（応用・実戦）があれば、アプリはそれを出す（答えの駒は光らせない）
@@ -576,6 +611,7 @@ export function StepPreview({ problem, index, lessonId, isNew = false }: StepPre
       {type === 'slide' && <SlidePreview content={content as SlideStepContent} />}
       {type === 'quiz' && <QuizPreview content={content as QuizStepContent} />}
       {type === 'move' && <MovePreview problem={problem} />}
+      {type === 'match' && <MatchPreview problem={problem} />}
     </article>
   )
 }

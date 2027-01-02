@@ -256,6 +256,7 @@ function PlayerSession({
               correct={Number(result.correct)}
               total={Number(result.total)}
               time={result.time}
+              matchWon={result.matchWon === '1'}
               hasNext={!!next}
               onRestart={() => onJump(0)}
               onNextLesson={() => next && onOpenLesson(next.lesson.id)}

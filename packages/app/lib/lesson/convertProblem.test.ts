@@ -133,3 +133,52 @@ describe('convertApiProblemToSequenceProblem（説明・クイズ）', () => {
     ).toBeNull()
   })
 })
+
+describe('convertApiProblemToSequenceProblem（対局）', () => {
+  const content = {
+    title: '頭金で詰ませよう',
+    intro: '駒猫の玉を詰ましてみるにゃ',
+    playerSide: 'sente',
+    goal: { type: 'mate' },
+    maxMoves: 5,
+    cpuLevel: 'hajimete',
+    hint: { text: '玉の頭を見るにゃ' },
+    solution: ['G*5b'],
+  }
+  const sfen = '4k4/9/4P4/9/9/9/9/9/4K4 b G 1'
+
+  it('対局は中身と局面を渡す', () => {
+    const result = convertApiProblemToSequenceProblem({
+      ...problem([]),
+      sfen,
+      type: 'match',
+      content,
+    })
+    expect(result).toMatchObject({ kind: 'match', sfen, match: { goal: { type: 'mate' } } })
+  })
+
+  it('中身が正しくない対局は出さない', () => {
+    expect(
+      convertApiProblemToSequenceProblem({
+        ...problem([]),
+        type: 'match',
+        content: { ...content, maxMoves: 0 },
+      }),
+    ).toBeNull()
+  })
+
+  it('古いアプリのように知らない種類を指す問題として読んでも、手順が空なのでとばす', () => {
+    // 古いアプリは 'match' を知らず move として読む。対局は moveTree: [] で保存するので出ない
+    expect(
+      convertApiProblemToSequenceProblem({ ...problem([]), sfen, type: 'move', content }),
+    ).toBeNull()
+    expect(
+      convertApiProblemToSequenceProblem({
+        ...problem([]),
+        sfen,
+        type: 'future-kind' as unknown as 'move',
+        content,
+      }),
+    ).toBeNull()
+  })
+})

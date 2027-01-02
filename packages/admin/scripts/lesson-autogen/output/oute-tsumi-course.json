@@ -7099,16 +7099,33 @@
                 },
                 {
                   "order": 5,
-                  "sfen": "9/9/9/9/9/9/9/9/9 b - 1",
+                  "sfen": "4k4/9/9/9/9/9/9/9/4K4 b R2G 1",
                   "playerTurn": "black",
                   "moveTree": [],
                   "instruction": "",
                   "explanation": "",
-                  "type": "slide",
+                  "type": "match",
                   "content": {
-                    "title": "駒猫と対局してみよう",
-                    "body": "さあ、駒猫と対局してみるにゃ！負けても大丈夫にゃ。「お願いします」で始めて、最後は「ありがとうございました」にゃ。",
-                    "layout": "character"
+                    "title": "駒猫の玉を詰まそう",
+                    "intro": "さあ、駒猫と対局するにゃ！持ち駒の飛車と金で、駒猫の玉を詰ましてみるにゃ。駒猫は玉だけ動かすにゃ。",
+                    "playerSide": "sente",
+                    "goal": {
+                      "type": "mate"
+                    },
+                    "maxMoves": 12,
+                    "cpuLevel": "hajimete",
+                    "cpuPieces": [
+                      "ou"
+                    ],
+                    "hint": {
+                      "text": "飛車を打って玉の逃げ道をふさいでから、金を玉の前に打つにゃ"
+                    },
+                    "solution": [
+                      "R*7b",
+                      "5a4a",
+                      "G*4b"
+                    ],
+                    "review": "飛車で逃げ道をふさぎ、金で詰ましたにゃ。本当の対局も、最後はこうして玉を詰ますにゃ。「ありがとうございました」にゃ！"
                   }
                 }
               ]

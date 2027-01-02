@@ -1251,6 +1251,39 @@
                       ]
                     }
                   }
+                },
+                {
+                  "order": 10,
+                  "sfen": "lk7/9/pp7/9/9/9/9/9/K8 b RGS 1",
+                  "playerTurn": "black",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "match",
+                  "content": {
+                    "title": "逃げ道をふさいで寄せよう",
+                    "intro": "駒猫の玉は隅にいるにゃ。王手ばかりでなく、逃げ道をふさいでから詰ますにゃ！こんどの駒猫は「やさしい」にゃ。",
+                    "playerSide": "sente",
+                    "goal": {
+                      "type": "mate"
+                    },
+                    "maxMoves": 10,
+                    "cpuLevel": "yasashii",
+                    "hint": {
+                      "text": "王手をかけなくてもいいにゃ。飛車を打って、玉のまわりのマスをふさいでみるにゃ",
+                      "squares": [
+                        "8b",
+                        "7b",
+                        "7a"
+                      ]
+                    },
+                    "solution": [
+                      "R*4b",
+                      "8a7a",
+                      "G*7b"
+                    ],
+                    "review": "飛車で逃げ道をふさぐと、王手でなくても次に詰む形（詰めろ）になるにゃ。寄せは逃げ道から考えるにゃ。"
+                  }
                 }
               ]
             },

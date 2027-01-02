@@ -19,6 +19,7 @@ import { CheckIcon, ClockIcon, HeartIcon } from '@/components/icons/AppIcons'
 import { SkipSuggestSheet } from '@/components/lesson/SkipSuggestSheet'
 import { PrimaryButton, ProgressBar, SecondaryButton, Text, TextButton } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
+import Colors from '@/constants/Colors'
 import { type CourseDetailData, type LessonSummary, getCourse } from '@/lib/api/lesson'
 import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
 import { getJstDateString } from '@/lib/daily/dailyState'
@@ -62,6 +63,8 @@ export default function LessonResultScreen() {
     lessonId: string
     time: string
     incorrectIds?: string
+    /** 対局のステップで目的を果たした（'1'） */
+    matchWon?: string
   }>()
 
   // 次のレッスン（同じコースの並びで次。ユニットをまたぐ。最後のレッスンなら null）。
@@ -161,8 +164,12 @@ export default function LessonResultScreen() {
   // 指す問題のない「座学」のレッスン（正答率は出さない）
   const isLecture = totalCount === 0
 
+  // 対局のステップで目的を果たした（「駒猫に勝った！」を出す）
+  const matchWon = params.matchWon === '1'
+
   // 正答率に応じたメッセージ
   const getMessage = () => {
+    if (isLecture && matchWon) return '駒猫に勝ったにゃ！習ったことが使えたにゃ〜'
     if (isLecture) return '最後まで読めたにゃ！えらいにゃ〜'
     if (percentage === 100) return 'パーフェクトにゃ！すごいにゃ〜！'
     if (percentage >= 80) return 'よくできたにゃ！その調子にゃ〜'
@@ -309,6 +316,11 @@ export default function LessonResultScreen() {
           >
             <Text style={[styles.title, { color: palette.orange }]}>レッスン完了！</Text>
             <Text style={[styles.comment, { color: colors.text.secondary }]}>{getMessage()}</Text>
+            {matchWon && (
+              <View style={styles.matchBadge} testID="result-match-won">
+                <Text style={styles.matchBadgeText}>駒猫に勝った！</Text>
+              </View>
+            )}
           </View>
 
           {/* 正答率プログレスバー（座学は出さない） */}
@@ -482,6 +494,19 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '500',
     letterSpacing: 0.5,
+  },
+  matchBadge: {
+    marginTop: 10,
+    alignSelf: 'center',
+    backgroundColor: Colors.palette.orangeSoft,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+  },
+  matchBadgeText: {
+    fontSize: 14,
+    fontWeight: '900',
+    color: Colors.palette.orangeText,
   },
   progressSection: {
     alignItems: 'center',

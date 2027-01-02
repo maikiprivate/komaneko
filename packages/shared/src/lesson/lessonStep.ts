@@ -5,6 +5,7 @@
  * - move: 盤で正しい手を指す問題（今までの問題。sfen・moveTree・instruction・explanation を使う）
  * - slide: 説明。駒猫のせりふと、任意の盤の図。「次へ」で進む
  * - quiz: 選択クイズ。問い、任意の盤の図、選択肢 2〜4、正解の番号、解説
+ * - match: 駒猫との対局。決まった局面から目的を手数の上限までに果たす（matchStep.ts）
  *
  * slide・quiz の中身は LessonProblem.content（JSON）に入れる。move の content は null か、
  * ヒントだけ（MoveStepContent。応用・実戦の問題で、答えの駒を光らせる代わりに見る場所と考え方を出す）。
@@ -14,11 +15,13 @@
  * 詳細: docs/designs/lesson-lecture-steps.md
  */
 
+import { type MatchStepContent, validateMatchContent } from './matchStep.js'
+
 // =============================================================================
 // 型
 // =============================================================================
 
-export const LESSON_STEP_TYPES = ['move', 'slide', 'quiz'] as const
+export const LESSON_STEP_TYPES = ['move', 'slide', 'quiz', 'match'] as const
 
 /** ステップの種類 */
 export type LessonStepType = (typeof LESSON_STEP_TYPES)[number]
@@ -132,7 +135,7 @@ export interface QuizStepContent {
   explanation: string
 }
 
-export type LessonStepContent = SlideStepContent | QuizStepContent
+export type LessonStepContent = SlideStepContent | QuizStepContent | MatchStepContent
 
 /**
  * 指す問題のヒント（答えの駒・升は言わず、見る場所と考え方だけ）
@@ -236,7 +239,7 @@ export function isLessonHeartCost(value: unknown): value is number {
  * 決めていないときのハートの数（自動）
  *
  * - おさらい（kind = review）のレッスンは 0
- * - 指す問題を1つも含まないレッスン（座学だけ）は 0
+ * - 指す問題も対局も1つも含まないレッスン（座学だけ）は 0
  * - ほかは 1
  */
 export function defaultLessonHeartCost(
@@ -244,7 +247,12 @@ export function defaultLessonHeartCost(
   kind?: unknown,
 ): number {
   if (normalizeLessonKind(kind) === 'review') return 0
-  return steps.some((step) => normalizeLessonStepType(step.type) === 'move') ? 1 : 0
+  return steps.some((step) => {
+    const type = normalizeLessonStepType(step.type)
+    return type === 'move' || type === 'match'
+  })
+    ? 1
+    : 0
 }
 
 /**
@@ -276,7 +284,7 @@ export function lessonUsesHearts(
 export function countLessonSteps(
   steps: ReadonlyArray<{ type?: unknown }>,
 ): Record<LessonStepType, number> {
-  const counts: Record<LessonStepType, number> = { move: 0, slide: 0, quiz: 0 }
+  const counts: Record<LessonStepType, number> = { move: 0, slide: 0, quiz: 0, match: 0 }
   for (const step of steps) {
     counts[normalizeLessonStepType(step.type)]++
   }
@@ -600,6 +608,7 @@ export function validateLessonStepContent(type: LessonStepType, content: unknown
   if (type === 'move') {
     return content === null || content === undefined ? [] : validateMoveContent(content)
   }
+  if (type === 'match') return validateMatchContent(content)
   if (!isPlainObject(content)) {
     return [`${type === 'slide' ? '説明' : 'クイズ'}の中身はオブジェクトで指定してください`]
   }

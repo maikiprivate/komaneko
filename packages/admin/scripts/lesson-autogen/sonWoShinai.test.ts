@@ -47,6 +47,7 @@ import {
   pos,
 } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { sonWoShinaiBaseCourse, sonWoShinaiCourse } from './patterns/sonWoShinai'
 import { createRng } from './rng'
@@ -185,7 +186,10 @@ describe('コース「損をしない」（入門 第3章）の自動生成', ()
       readFileSync(join(__dirname, 'output', 'son-wo-shinai-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(
+      withMatches('son-wo-shinai-course', withStableKeys(withSoundness(() => generate(42)).data)),
+    ).toEqual(committed)
   })
 
   it('コースの形: order 3・draft、8ユニット、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {

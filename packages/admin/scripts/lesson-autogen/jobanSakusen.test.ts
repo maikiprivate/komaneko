@@ -56,6 +56,7 @@ import {
   replayApp,
 } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import type { BuildMeta } from './patterns/castleBuild'
 import type { OpeningMeta } from './patterns/joban'
 import { jobanSakusenBaseCourse, jobanSakusenCourse } from './patterns/jobanSakusen'
@@ -140,7 +141,10 @@ describe('コース「序盤と作戦」（入門 第4章）の自動生成', ()
       readFileSync(join(__dirname, 'output', 'joban-sakusen-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(
+      withMatches('joban-sakusen-course', withStableKeys(withSoundness(() => generate(42)).data)),
+    ).toEqual(committed)
   })
 
   it('コースの形: order 4・draft、5ユニット（練習は新24）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {

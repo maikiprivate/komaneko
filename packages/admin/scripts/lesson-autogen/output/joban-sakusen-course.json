@@ -2120,6 +2120,63 @@
                   ],
                   "instruction": "舟囲いを組むにゃ！玉と金を動かして、あと3手で舟囲いを完成させるにゃ。相手も1手ずつ指してくるにゃ。",
                   "explanation": "舟囲いの完成にゃ！玉を７八に寄せて、６九・５八の金で守る形にゃ。居飛車で、少ない手数で組めるから、早く攻めたいときに使う囲いにゃ。ただし玉の上（７七や８七のあたり）があいていて、上からの攻めには弱いにゃ。"
+                },
+                {
+                  "order": 7,
+                  "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL w - 1",
+                  "playerTurn": "white",
+                  "moveTree": [],
+                  "instruction": "",
+                  "explanation": "",
+                  "type": "match",
+                  "content": {
+                    "title": "美濃囲いを作ろう",
+                    "intro": "あなたは後手で、四間飛車にしたところにゃ。玉を８二、銀を７二に動かして、片美濃囲いを作るにゃ！",
+                    "playerSide": "gote",
+                    "goal": {
+                      "type": "shape",
+                      "placements": [
+                        {
+                          "piece": "ou",
+                          "square": "8b"
+                        },
+                        {
+                          "piece": "gin",
+                          "square": "7b"
+                        },
+                        {
+                          "piece": "kin",
+                          "square": "6a"
+                        }
+                      ]
+                    },
+                    "maxMoves": 12,
+                    "cpuLevel": "hajimete",
+                    "cpuPieces": [
+                      "fu",
+                      "gin",
+                      "kin",
+                      "ou"
+                    ],
+                    "hint": {
+                      "text": "玉は５一→６二→７一→８二と動かすにゃ。銀は玉の通り道をあけるように７二へ",
+                      "squares": [
+                        "8b",
+                        "7b",
+                        "6a"
+                      ]
+                    },
+                    "solution": [
+                      "5a6b",
+                      "2f2e",
+                      "7a7b",
+                      "9g9f",
+                      "6b7a",
+                      "2e2d",
+                      "7a8b"
+                    ],
+                    "review": "玉８二・銀７二・金６一が片美濃囲いにゃ。飛車と玉が離れて、玉が固くなったにゃ。"
+                  }
                 }
               ]
             },

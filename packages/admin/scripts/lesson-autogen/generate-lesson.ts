@@ -38,6 +38,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { generateCourse, generateLesson } from './generator'
+import { withMatches } from './matches'
 import { advancedCourse } from './patterns/advanced'
 import { castleCourse } from './patterns/castleCourse'
 import { chubanCourse } from './patterns/chuban'
@@ -142,7 +143,11 @@ writeFileSync(join(outDir, 'kin-lesson.md'), renderReport(kinLesson, problems, s
 /** コースの JSON と中身の一覧を書く（--only で作らなかったコースは書かない） */
 const write = (name: string, file: string, json: unknown, md: () => string) => {
   if (!want(name)) return
-  writeFileSync(join(outDir, `${file}.json`), `${JSON.stringify(json, null, 2)}\n`)
+  // 駒猫との対局（手で決めたもの。matches.ts）を足す
+  writeFileSync(
+    join(outDir, `${file}.json`),
+    `${JSON.stringify(withMatches(file, json), null, 2)}\n`,
+  )
   writeFileSync(join(outDir, `${file}.md`), md())
 }
 write('advanced', 'advanced-lesson', withStableKeys(advanced.data), () =>

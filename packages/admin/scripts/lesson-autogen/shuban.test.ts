@@ -54,6 +54,7 @@ import {
 } from './generator'
 import { checkFact, key, parseMove, pos } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import type { FactStep, LectureFact } from './patterns/komaRulesDiagram'
 import { shubanBaseCourse, shubanCourse } from './patterns/shuban'
 import { createRng } from './rng'
@@ -181,7 +182,8 @@ describe('コース「終盤の勝ち方」（入門 第6章）の自動生成',
       readFileSync(join(__dirname, 'output', 'shuban-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ。generated(42) も同じ作り方）
-    expect(withStableKeys(generated(42).data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(withMatches('shuban-course', withStableKeys(generated(42).data))).toEqual(committed)
   })
 
   it('コースの形: order 6・draft、7ユニット（解説3・練習4）、1ユニット5〜6レッスン（応用練習とまとめテストは3）、1レッスン5〜10ステップ', () => {

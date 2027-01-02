@@ -13,6 +13,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import type { MatchFinish } from '@/hooks/useMatchGame'
 import { type MoveHighlight, useSolutionPlayback } from '@/hooks/useSolutionPlayback'
 import { chooseRefutation } from '@/lib/lesson/refutation'
 import {
@@ -35,6 +36,7 @@ import { parseSfen } from '@/lib/shogi/sfen'
 import type { BoardState, PieceType, Position } from '@/lib/shogi/types'
 import {
   type LessonStepType,
+  type MatchStepContent,
   type QuizStepContent,
   type SlideStepContent,
   parseDiagramSquare,
@@ -76,6 +78,9 @@ export interface LessonCompletionData {
   totalCount: number // 指す問題の数（説明・クイズは数えない）
   problems: ProblemAttemptState[] // 問題ごとの詳細
   completionSeconds: number // 完了時間（秒）
+  /** 対局のステップの数と、目的を果たした数（対局のないレッスンは 0）。正答数には入れない */
+  matchTotal: number
+  matchWon: number
 }
 
 /** 結果画面に渡す値（app/lesson/result.tsx の params。すべて文字列） */
@@ -88,6 +93,8 @@ export interface LessonResultParams {
   time: string
   /** 間違えた問題の ID（カンマ区切り） */
   incorrectIds: string
+  /** 対局のステップで目的を果たした（'1'）。対局がない・果たせなかったときは書かない */
+  matchWon?: string
 }
 
 /** フックの引数 */
@@ -207,6 +214,10 @@ interface UseLessonGameReturn {
     kind: LessonStepType
     slide: SlideStepContent | null
     quiz: QuizStepContent | null
+    /** 対局の中身と局面（kind = match） */
+    match: { content: MatchStepContent; sfen: string } | null
+    /** 対局のステップを終えた（記録に入れて次へ。最後ならレッスン完了） */
+    onMatchFinish: (result: MatchFinish) => void
     /** 最後のステップか（ボタンを「完了」にする） */
     isLast: boolean
     /** 説明・クイズを終えて次へ（最後ならレッスン完了） */
@@ -253,6 +264,9 @@ export function useLessonGame({
     () => problems.filter((p) => (p.kind ?? 'move') === 'move').length,
     [problems],
   )
+  // 対局のステップの数（正答数には入れない）と、目的を果たした数
+  const totalMatches = useMemo(() => problems.filter((p) => p.kind === 'match').length, [problems])
+  const [matchWon, setMatchWon] = useState(0)
   // 説明・クイズの「次へ」の二度押しで二重に進まないように
   const lectureAdvancingRef = useRef(false)
 
@@ -415,7 +429,11 @@ export function useLessonGame({
 
   // レッスン完了処理
   const handleLessonComplete = useCallback(
-    async (finalCorrectCount: number, allAttempts: ProblemAttemptState[]): Promise<boolean> => {
+    async (
+      finalCorrectCount: number,
+      allAttempts: ProblemAttemptState[],
+      finalMatchWon = matchWon,
+    ): Promise<boolean> => {
       // 完了時間を計算
       const elapsedMs = Date.now() - startTimeRef.current
       const totalSeconds = Math.floor(elapsedMs / 1000)
@@ -430,6 +448,8 @@ export function useLessonGame({
           totalCount: totalMoveProblems,
           problems: allAttempts,
           completionSeconds: totalSeconds,
+          matchTotal: totalMatches,
+          matchWon: finalMatchWon,
         })
         if (result === false) {
           // 失敗時は遷移しない
@@ -455,10 +475,11 @@ export function useLessonGame({
         lessonId,
         time: timeString,
         incorrectIds: incorrectProblemIds,
+        ...(finalMatchWon > 0 && { matchWon: '1' }),
       })
       return true
     },
-    [onComplete, onShowResult, totalMoveProblems, courseId, lessonId],
+    [onComplete, onShowResult, totalMoveProblems, totalMatches, matchWon, courseId, lessonId],
   )
 
   // フィードバック完了時の処理
@@ -919,7 +940,7 @@ export function useLessonGame({
 
   // 説明・クイズを終えて次へ（最後ならレッスン完了）
   const handleLectureNext = useCallback(async () => {
-    if (currentKind === 'move' || lectureAdvancingRef.current) return
+    if (currentKind === 'move' || currentKind === 'match' || lectureAdvancingRef.current) return
     lectureAdvancingRef.current = true
     try {
       if (currentProblemIndex < totalProblems - 1) {
@@ -939,6 +960,46 @@ export function useLessonGame({
     advanceToNextProblem,
     handleLessonComplete,
   ])
+
+  // 対局のステップを終えた: 問題ごとの記録に入れて次へ（最後ならレッスン完了）。
+  // 正答数（correctCount）には入れない（飛び級の勧めの「連続正解」にも数えない）
+  const handleMatchFinish = useCallback(
+    async (result: MatchFinish) => {
+      if (currentKind !== 'match' || lectureAdvancingRef.current) return
+      lectureAdvancingRef.current = true
+      try {
+        const attempt: ProblemAttemptState = {
+          problemId: currentProblem?.id ?? '',
+          problemIndex: currentProblemIndex,
+          isCorrect: result.firstTry,
+          usedHint: result.usedHint,
+          usedSolution: result.usedSolution,
+        }
+        const newAttempts = [...problemAttempts, attempt]
+        setProblemAttempts(newAttempts)
+        const newMatchWon = result.cleared ? matchWon + 1 : matchWon
+        setMatchWon(newMatchWon)
+        if (currentProblemIndex < totalProblems - 1) {
+          advanceToNextProblem()
+        } else {
+          await handleLessonComplete(correctCount, newAttempts, newMatchWon)
+        }
+      } finally {
+        lectureAdvancingRef.current = false
+      }
+    },
+    [
+      currentKind,
+      currentProblem,
+      currentProblemIndex,
+      totalProblems,
+      correctCount,
+      problemAttempts,
+      matchWon,
+      advanceToNextProblem,
+      handleLessonComplete,
+    ],
+  )
 
   // やり直し
   const handleReset = useCallback(() => {
@@ -1123,6 +1184,11 @@ export function useLessonGame({
       kind: currentKind,
       slide: currentKind === 'slide' ? (currentProblem?.slide ?? null) : null,
       quiz: currentKind === 'quiz' ? (currentProblem?.quiz ?? null) : null,
+      match:
+        currentKind === 'match' && currentProblem?.match
+          ? { content: currentProblem.match, sfen: currentProblem.sfen }
+          : null,
+      onMatchFinish: handleMatchFinish,
       isLast: currentProblemIndex >= totalProblems - 1,
       onNext: handleLectureNext,
     },

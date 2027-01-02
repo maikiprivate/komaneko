@@ -17,6 +17,9 @@ export * from './lesson/moveTree.js'
 // レッスンのステップ（指す問題・説明・クイズ）
 export * from './lesson/lessonStep.js'
 
+// レッスンの対局のステップ（駒猫とのミニ対局）
+export * from './lesson/matchStep.js'
+
 // ご意見（フィードバック）
 export * from './feedback/feedback.js'
 

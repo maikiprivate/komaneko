@@ -39,6 +39,7 @@ import {
 import { buildContext } from './generator'
 import { key, parseMove, pos, replayApp } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
+import { withMatches } from './matches'
 import type { OpeningMeta } from './patterns/joban'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { senpoBaseCourse, senpoCourse } from './patterns/senpo'
@@ -148,7 +149,10 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
       readFileSync(join(__dirname, 'output', 'senpo-course.json'), 'utf-8'),
     ) as LessonFullExport
     // 出力は問題の確かめ（soundness.ts）つきで作る（generate-lesson.ts と同じ）
-    expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
+    // 駒猫との対局（matches.ts）も generate-lesson.ts と同じく足す
+    expect(
+      withMatches('senpo-course', withStableKeys(withSoundness(() => generate(42)).data)),
+    ).toEqual(committed)
   })
 
   it('コースの形: order 7・draft、6ユニット（練習は新35と応用練習）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {

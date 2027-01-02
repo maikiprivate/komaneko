@@ -116,6 +116,36 @@ describe('lessonFullExportSchema のステップの種類', () => {
     expect(quiz?.type).toBe('quiz')
   })
 
+  it('対局（後手番も）を受け入れ、中身の正しくない対局は取り込まない', () => {
+    const content = {
+      title: '頭金で詰ませよう',
+      intro: '駒猫の玉を詰ましてみるにゃ',
+      playerSide: 'gote',
+      goal: { type: 'mate' },
+      maxMoves: 5,
+      cpuLevel: 'hajimete',
+      cpuPieces: ['ou'],
+      hint: { text: '玉の頭を見るにゃ' },
+      solution: ['G*5h'],
+    }
+    const match = problemOf(
+      exportData([], {
+        type: 'match',
+        playerTurn: 'white',
+        sfen: '9/9/9/9/9/9/9/9/4K4 w g 1',
+        content,
+      }),
+    )
+    expect(match?.type).toBe('match')
+    expect(match?.playerTurn).toBe('white')
+    expect(match?.content).toMatchObject({ goal: { type: 'mate' } })
+
+    const bad = lessonFullExportSchema.safeParse(
+      exportData([], { type: 'match', content: { ...content, maxMoves: 0 } }),
+    )
+    expect(bad.success).toBe(false)
+  })
+
   it('中身の正しくないステップは、どの問題かが分かるエラーにする', () => {
     const result = lessonFullExportSchema.safeParse(
       exportData([], { type: 'quiz', content: { question: 'q', choices: ['a'], answerIndex: 0 } }),

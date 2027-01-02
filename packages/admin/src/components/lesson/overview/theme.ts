@@ -56,6 +56,7 @@ export const stepAccents: Record<
   slide: { label: '説明', main: koma.orange, soft: koma.orangeSoft, ink: koma.orangeText },
   quiz: { label: 'クイズ', main: '#8456CF', soft: '#EFE7FB', ink: '#5B3596' },
   move: { label: '指す問題', main: '#2E7DB8', soft: '#E2EFF8', ink: '#1D5682' },
+  match: { label: '対局', main: '#3F9B4B', soft: '#E6F4E1', ink: '#2B6E34' },
 }
 
 /** 丸ゴシック（アプリの Zen Maru Gothic。なければ macOS のヒラギノ丸ゴ） */

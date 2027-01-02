@@ -287,6 +287,8 @@ users ─────┬──── sessions（匿名対応）
 
 - **管理画面の安全装置**（`feature/admin-safety`）: コースのアーカイブ（API に `archived`。アプリでは下書きと同じく出さない）、削除の確認に影響（`GET /api/admin/lesson/{courses|sections|lessons}/:id/impact`）、接続先の帯（本番なら赤。戻せない操作は「本番」と打って確認）、取り込みの差分（バックアップ・飛び級の取り込みに dry run）、取り込み直しで記録を戻す（コース・セクション・レッスンに変わらない `key`。消したレッスンは `lesson_tombstones` に ID を控え、同じ key で取り込むと同じ ID で作り直す）、アプリで消えたレッスンを案内（「このレッスンはなくなりました」→ 一覧へ）。詳細 `docs/designs/admin-safety.md`
 
+- **レッスンの中の対局**（`feature/lesson-match`）: レッスンのステップ「対局」（`type = 'match'`、migration なし）。途中の局面・後手番から、駒猫（動かしてよい駒・はじめの決まった手でしぼる）と短く指し、目的（詰ます／駒を取る／守りきる／マスへ・成る／形を作る）を手数の上限までに果たす。やり直しでハートは減らない、1回失敗でヒント・2回でお手本・3回でとばす。記録は問題ごとの記録、飛び級の勧めには数えない、完了画面に「駒猫に勝った！」。古いアプリは `moveTree: []` なのでとばす。管理画面の問題編集で作り、保存の前に局面・お手本・CPU 同士の達成率を確かめる。入門の各章に1本（`packages/admin/scripts/lesson-autogen/matches.ts`、`pnpm add:matches`）。詳細 `docs/designs/lesson-match.md`
+
 ### Phase 17（完了）- 管理画面バックアップ機能
 
 **目標**: 管理画面にデータのインポート/エクスポート機能を実装
