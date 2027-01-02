@@ -232,7 +232,7 @@ export const kyoFree = rulePattern({
   minCorrect: 2,
   instruction: () => '香を動かしてみるにゃ！香はまっすぐ前なら、何マスでも進めるにゃ。',
   explanation: () =>
-    '香はまっすぐ前に、何マスでも進めるにゃ。でも味方の金をとびこえることはできないにゃ。後ろや横には動けないにゃ。',
+    `香はまっすぐ前に、何マスでも進めるにゃ。でも味方の${isAllowedPiece('kin') ? '金' : '歩'}をとびこえることはできないにゃ。後ろや横には動けないにゃ。`,
 })
 
 export const kyoCapture = rulePattern<{ e: PieceType; f: PieceType }>({

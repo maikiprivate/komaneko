@@ -193,9 +193,9 @@ const BOGIN_TEXT: BoginStep[] = [
       '同銀で、銀が２四まで進んだにゃ。うしろの飛車も銀を支えていて、次は２三に銀を成りこめるにゃ。',
   },
   {
-    instruction: '相手は歩を打って守ったにゃ。銀でその歩を取って、成るにゃ！',
+    instruction: '相手は歩を打って守ったにゃ。銀でその歩を取るにゃ！',
     explanation:
-      '同銀成で、銀を捨てて突っこんだにゃ。相手が金で取ったら、飛車で取り返して成れるにゃ。',
+      '同銀成で、銀を捨てて突っこんだにゃ（成らずに同銀不成と取っても、同じくらいよい手にゃ）。相手が△同金と取ったら、▲同飛成と飛車で取り返して龍を作れるにゃ。',
   },
   {
     instruction: '相手が金で取ったにゃ。飛車で金を取って、成るにゃ！',
@@ -208,12 +208,15 @@ const BOGIN_TEXT: BoginStep[] = [
 export function bogin(step: number): Pattern {
   const text = BOGIN_TEXT[step]
   const next = BOGIN_LINE[step].move
+  // ▲２三銀成と ▲２三銀不成は、どちらも △同金 ▲同飛成 で同じになるので、両方を正解にする
+  const both = next === '2d2c+'
   return openingPattern({
     id: `joban-bogin-${step + 1}`,
     description: `棒銀の手順の${step + 1}手目（先手の手で数える）`,
     line: boginLine(step),
     rule: step <= 1 ? 'hishasaki' : 'plan',
-    next,
+    next: both ? [next, '2d2c'] : next,
+    ...(both && { maxAnswers: 2 }),
     instruction: text.instruction,
     explanation: text.explanation,
     step,

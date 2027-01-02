@@ -73,7 +73,7 @@ function whichPieceQuiz(
     if (key(t) === key(answer)) throw new Error(`${t} と ${answer} の動ける先が同じ`)
   }
   return quiz(
-    '光っているマスに動ける駒はどれかにゃ？',
+    '光っているマスにだけ動ける駒はどれかにゃ？（光っていないマスには動けない駒にゃ）',
     pieces.map((t) => PIECE_LABEL[t]),
     0,
     explanation,

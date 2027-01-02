@@ -5,6 +5,8 @@
  */
 
 export interface Rng {
+  /** 作ったときのシード（ほかの乱数を、この乱数を進めずに作るため。createRng の乱数だけが持つ） */
+  readonly seed?: number
   /** [0, 1) の乱数 */
   next(): number
   /** [min, max] の整数 */
@@ -23,6 +25,7 @@ export function createRng(seed: number): Rng {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
   return {
+    seed: seed >>> 0,
     next,
     int: (min, max) => min + Math.floor(next() * (max - min + 1)),
     pick: (items) => {

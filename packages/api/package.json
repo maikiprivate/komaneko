@@ -16,6 +16,7 @@
     "import:tsumeshogi": "tsx scripts/import-tsumeshogi.ts",
     "guests:cleanup": "tsx scripts/cleanup-guests.ts",
     "seed:lecture-sample": "tsx scripts/seed-lecture-sample.ts",
+    "account:review": "tsx scripts/create-review-account.ts",
     "kifu:generate": "prisma generate --config prisma/kifu/prisma.config.ts",
     "kifu:migrate": "prisma migrate dev --config prisma/kifu/prisma.config.ts",
     "kifu:import-floodgate": "tsx scripts/kifu/import-floodgate.ts",

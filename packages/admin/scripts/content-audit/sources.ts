@@ -39,7 +39,9 @@ export interface AuditItem {
   problem: RawProblem
 }
 
-const OUTPUT = join(import.meta.dirname, '../lesson-autogen/output')
+// LESSON_OUTPUT_DIR で、ほかの場所の出力（直す前の控えなど）を読める
+const OUTPUT =
+  process.env.LESSON_OUTPUT_DIR ?? join(import.meta.dirname, '../lesson-autogen/output')
 
 interface Source {
   chapter: string

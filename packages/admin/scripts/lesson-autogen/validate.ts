@@ -6,7 +6,8 @@
  * 3. moveTree の手がすべて合法手か（初期局面から順に再生して確認）
  * 4. アプリの手のパーサーで読めるか
  * 説明・クイズのステップ（type が slide / quiz）は、2 と中身の検査（validateLessonStepContent）だけ行う。
- * 5. コースの定義を渡したとき: レッスンで置いてよい駒（CourseSpec の pieces）だけか
+ * 5. 1レッスンは10ステップまで（MAX_LESSON_STEPS。応用の問題を足しても超えないように）
+ * 6. コースの定義を渡したとき: レッスンで置いてよい駒（CourseSpec の pieces）だけか
  *    （初期局面の盤・両方の持ち駒と、moveTree を進めたあとの局面のすべて）
  */
 
@@ -29,6 +30,9 @@ import { piecesIn } from './pieces'
 
 const problemInputSchema = createProblemObjectSchema.omit({ lessonId: true })
 
+/** 1レッスンのステップの上限 */
+export const MAX_LESSON_STEPS = 10
+
 export function validateExport(data: unknown, course?: CourseSpec): string[] {
   const errors: string[] = []
 
@@ -50,6 +54,11 @@ export function validateExport(data: unknown, course?: CourseSpec): string[] {
     const ours = item.title === course?.courseTitle
     for (const section of item.sections) {
       for (const lesson of section.lessons) {
+        if (lesson.problems.length > MAX_LESSON_STEPS) {
+          errors.push(
+            `${section.title}/${lesson.title}: ${lesson.problems.length}ステップある（${MAX_LESSON_STEPS}ステップまで）`,
+          )
+        }
         const pieces = ours ? allowed.get(`${section.title}/${lesson.title}`) : undefined
         for (const problem of lesson.problems) {
           const label = `${lesson.title} 問${problem.order}`

@@ -31,7 +31,7 @@ import {
   movesPiece,
 } from './appCheck'
 import { appGetPossibleMoves, appParseSfen, movesMatch, parseSfenMove } from './appLogic'
-import { generateCourse, stepMove } from './generator'
+import { generateCourse, isLectureStep, isLeveled, lessonSteps, stepMove } from './generator'
 import { createRng } from './rng'
 import {
   SKIP_TEST_MIN_DECOYS,
@@ -155,8 +155,14 @@ describe('飛び級テストの問題（第1〜3章）', () => {
         expect(practiceSections).toContain(p.source.sectionTitle)
         expect(p.difficulty).not.toBe(1)
       }
-      // 練習のどのユニットからも出る。練習のレッスンの8割以上から出る
-      expect(new Set(problems.map((p) => p.source.sectionTitle))).toEqual(new Set(practiceSections))
+      // 練習のどのユニットからも出る（応用・実戦の型だけのユニット、例: 第2章「応用練習とまとめテスト」は除く）。
+      // 練習のレッスンの8割以上から出る
+      const basicSections = practiceSections.filter((title) =>
+        spec.course.sections
+          .find((s) => s.title === title)
+          ?.lessons.some((l) => lessonSteps(l).some((st) => !isLectureStep(st) && !isLeveled(st))),
+      )
+      expect(new Set(problems.map((p) => p.source.sectionTitle))).toEqual(new Set(basicSections))
       const lessons = new Set(sources.map((s) => `${s.sectionTitle}/${s.lessonTitle}`))
       const used = new Set(problems.map((p) => `${p.source.sectionTitle}/${p.source.lessonTitle}`))
       expect(used.size).toBeGreaterThanOrEqual(Math.ceil(lessons.size * 0.8))

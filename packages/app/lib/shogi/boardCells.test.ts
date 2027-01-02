@@ -40,6 +40,21 @@ describe('getCellHighlight', () => {
     expect(getCellHighlight(6, 2, 'gote', h)).toEqual(none)
   })
 
+  it('問題のヒントの見る場所（area）のマスを光らせる', () => {
+    const h = {
+      hintHighlight: {
+        to: { row: 0, col: 4 },
+        area: [
+          { row: 0, col: 4 },
+          { row: 1, col: 3 },
+        ],
+      },
+    }
+    expect(getCellHighlight(0, 4, 'sente', h)).toEqual({ ...none, hint: true })
+    expect(getCellHighlight(1, 3, 'sente', h)).toEqual({ ...none, hint: true })
+    expect(getCellHighlight(2, 2, 'sente', h)).toEqual(none)
+  })
+
   it('駒打ちの最後の手（移動元なし）は移動先だけ', () => {
     const h = { lastMove: { to: { row: 4, col: 4 } } }
     expect(getCellHighlight(4, 4, 'sente', h)).toEqual({ ...none, lastTo: true })

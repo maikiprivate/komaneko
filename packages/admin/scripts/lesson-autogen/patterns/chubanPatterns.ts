@@ -9,8 +9,8 @@
  *                    mamoru: ねらいが本物（取られると損）→ 守る（逃げる）のが正解。歩を取ると、ねらわれた駒を取られて損
  *                    semeru: ねらいは見せかけ（取られても取り返せて、相手が得をしない）→ タダの駒を取るのが正解
  *
- * 「戦いの場所」は、相手の歩を自分と相手の駒が1枚ずつでねらい合っているマス。「近づける」は、そのマスとの距離
- * （縦・横の差の大きいほう）が縮まること。
+ * 「戦いの場所」は、相手の歩を自分と相手の駒が1枚ずつでねらい合っているマス。「近づける」は、そのマスとの
+ * 縦の差も横の差も広がらず、どちらかが縮まること。
  * 正解は利き・距離・駒の損得の浅い読み（material.ts）で決める。手で書かない。
  * 型の意図は meta に書き、テスト（appCheck.ts の BY_META の activate・open-line・defend・best-gain）が生成とは別にアプリ側のルールで確かめる。
  */
@@ -68,6 +68,15 @@ const occupied = (placements: Placement[], p: Position) => placements.some((x) =
 /** 縦・横の差の大きいほう（王様の歩数） */
 export const distance = (a: Position, b: Position) =>
   Math.max(Math.abs(a.row - b.row), Math.abs(a.col - b.col))
+
+/** 近づく: 縦の差も横の差も広がらず、どちらかが縮まる（９八→９七のように縦だけ縮むのも近づく） */
+export const approaches = (from: Position, to: Position, b: Position) => {
+  const dr0 = Math.abs(from.row - b.row)
+  const dc0 = Math.abs(from.col - b.col)
+  const dr1 = Math.abs(to.row - b.row)
+  const dc1 = Math.abs(to.col - b.col)
+  return dr1 <= dr0 && dc1 <= dc0 && (dr1 < dr0 || dc1 < dc0)
+}
 
 /** 先手の手を指した局面 */
 const after = (ctx: PatternContext, m: LegalMove): BoardState =>
@@ -149,7 +158,7 @@ function placeBattle(rng: Rng, placements: Placement[], battle: Position): Posit
 /** 遊び駒を動かして、戦いの場所に近づき、取らずに、相手が取り合いで得をできない */
 function activates(ctx: PatternContext, m: LegalMove, battle: Position, idle: Position): boolean {
   if (!movesFrom(m, idle) || isCapture(m, ctx)) return false
-  return distance(m.move.to, battle) < distance(idle, battle) && goteGain(after(ctx, m)) === 0
+  return approaches(idle, m.move.to, battle) && goteGain(after(ctx, m)) === 0
 }
 
 export const activateIdle = rulePattern<{ battle: Position; idle: Position }>({
@@ -292,7 +301,7 @@ export const openLine = rulePattern<{ major: Position; blocker: Position }>({
     `${label(typeAt(ctx.state, p.major))}の道を、自分の駒がふさいでいるにゃ。ふさいでいる駒をどかして、${label(typeAt(ctx.state, p.major))}の筋を通すにゃ！`,
   explanation: (ctx, p) => {
     const t = typeAt(ctx.state, p.major)
-    return `ふさいでいた${label(typeAt(ctx.state, p.blocker))}がどいて、${label(t)}が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。まっすぐ前に出るだけでは、${label(t)}の道はふさがったままにゃ。`
+    return `ふさいでいた${label(typeAt(ctx.state, p.blocker))}がどいて、${label(t)}が敵陣まで利くようになったにゃ。大駒は、筋が通ってはじめて働くにゃ。${t === 'kaku' || t === 'uma' ? `${label(t)}の斜めの線の上を動くだけでは、道はふさがったままにゃ。` : `${label(t)}のたての線の上を動くだけでは、道はふさがったままにゃ。`}`
   },
 })
 

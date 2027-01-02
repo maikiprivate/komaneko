@@ -148,7 +148,9 @@ export function renderCourseReport(
 function renderProblem(heading: string, p: GeneratedProblem, pattern: Pattern): string[] {
   const lines: string[] = []
   const stars = p.difficulty ? ` ${'★'.repeat(p.difficulty)}` : ''
-  lines.push(`### ${heading}: ${p.patternId}${stars}`)
+  // 段階（docs/plans/lesson-volume-up.md）。ブラウザの検索（⌘F）で「【応用】」「【実戦】」を探せる
+  const stage = p.level === 'applied' ? '【応用】' : p.level === 'real' ? '【実戦】' : ''
+  lines.push(`### ${heading}: ${stage}${p.patternId}${stars}`)
   lines.push('')
   lines.push(`型: ${pattern.description}`)
   lines.push('')
@@ -214,6 +216,13 @@ export function renderMixedCourseReport(
   if (reviews.length > 0) {
     lines.push(
       `- おさらいのレッスン（ハートを使わない。指す問題は元と同じ型で局面を作り直す）: ${reviews.length}`,
+    )
+  }
+  const byLevel = (lv?: string) =>
+    total((l) => l.problems.filter((p) => (p.level ?? 'basic') === (lv ?? 'basic')).length)
+  if (byLevel('applied') + byLevel('real') > 0) {
+    lines.push(
+      `- 指す問題の段階: 基本 ${byLevel()}・【応用】 ${byLevel('applied')}・【実戦】 ${byLevel('real')}（見出しに【応用】【実戦】と書く）`,
     )
   }
   lines.push('- 文はすべて下書き（オーナーがあとで直す）')
