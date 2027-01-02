@@ -20,10 +20,11 @@ import { SkipSuggestSheet } from '@/components/lesson/SkipSuggestSheet'
 import { PrimaryButton, ProgressBar, SecondaryButton, Text, TextButton } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
 import Colors from '@/constants/Colors'
-import { type CourseDetailData, type LessonSummary, getCourse } from '@/lib/api/lesson'
+import { type CourseDetailData, type LessonSummary, getCourse, getCourses } from '@/lib/api/lesson'
 import { type SkipTestCourses, getSkipTestCourses } from '@/lib/api/skipTest'
 import { getJstDateString } from '@/lib/daily/dailyState'
 import { useHearts } from '@/lib/hearts/useHearts'
+import { NEXT_COURSE_COMING_SOON, isLastChapter } from '@/lib/lesson/comingSoon'
 import { findNextLesson } from '@/lib/lesson/nextLesson'
 import {
   type PerfectRun,
@@ -71,14 +72,22 @@ export default function LessonResultScreen() {
   // 読めなかったときも null にして「終了する」だけ出す
   const [nextLesson, setNextLesson] = useState<LessonSummary | null>(null)
   const [course, setCourse] = useState<CourseDetailData | null>(null)
+  // 最後の章の最後のレッスンなら「次のコースは準備中」と出す（読めなければ出さない）
+  const [isFinalLesson, setIsFinalLesson] = useState(false)
   useEffect(() => {
     if (!params.courseId || !params.lessonId) return
     let cancelled = false
-    getCourse(params.courseId)
-      .then((course) => {
+    const courseId = params.courseId
+    const lessonId = params.lessonId
+    getCourse(courseId)
+      .then(async (course) => {
         if (cancelled) return
         setCourse(course)
-        setNextLesson(findNextLesson(course, params.lessonId))
+        const next = findNextLesson(course, lessonId)
+        setNextLesson(next)
+        if (next) return
+        const courses = await getCourses().catch(() => null)
+        if (!cancelled && courses) setIsFinalLesson(isLastChapter(courses, courseId))
       })
       .catch((err) => {
         console.warn('[LessonResult] 次のレッスンを読めませんでした:', err)
@@ -408,7 +417,14 @@ export default function LessonResultScreen() {
               </>
             ) : (
               // コースの最後のレッスン: 駒塾の一覧に戻る（章が終わっていれば「次の章へ」が出る）
-              <PrimaryButton label="終了する" onPress={handleGoHome} />
+              <>
+                {isFinalLesson && (
+                  <Text style={[styles.comingSoon, { color: palette.orangeInk }]}>
+                    {NEXT_COURSE_COMING_SOON}
+                  </Text>
+                )}
+                <PrimaryButton label="終了する" onPress={handleGoHome} />
+              </>
             )}
           </View>
         </Animated.ScrollView>
@@ -575,5 +591,10 @@ const styles = StyleSheet.create({
     gap: 12,
     // 感想のカードとのあいだ（下の余白が縮んで0になっても、カードの上と同じだけ空ける）
     marginTop: 16,
+  },
+  comingSoon: {
+    fontSize: 14,
+    fontWeight: '900',
+    textAlign: 'center',
   },
 })

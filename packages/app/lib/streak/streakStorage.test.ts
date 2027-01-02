@@ -15,6 +15,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }))
 
 import {
+  calculateWeeklyProgress,
   getStreakData,
   resetStreakData,
   saveStreakData,
@@ -58,5 +59,34 @@ describe('連続記録のキャッシュ', () => {
     unsubscribe()
     await saveStreakData(data)
     expect(listener).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('calculateWeeklyProgress の今日と最長', () => {
+  it('今日学習したか・いちばん長い記録', () => {
+    const info = calculateWeeklyProgress(
+      {
+        currentCount: 2,
+        longestCount: 5,
+        lastActiveDate: '2027-01-06',
+        completedDates: ['2027-01-05', '2027-01-06'],
+      },
+      '2027-01-06',
+    )
+    expect(info.completedToday).toBe(true)
+    expect(info.longestStreak).toBe(5)
+
+    const notYet = calculateWeeklyProgress(
+      {
+        currentCount: 1,
+        longestCount: 0,
+        lastActiveDate: '2027-01-05',
+        completedDates: ['2027-01-05'],
+      },
+      '2027-01-06',
+    )
+    expect(notYet.completedToday).toBe(false)
+    // 最長が古いキャッシュで 0 でも、今の連続より短くはしない
+    expect(notYet.longestStreak).toBe(1)
   })
 })

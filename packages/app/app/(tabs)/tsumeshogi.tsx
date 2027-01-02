@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
 } from 'react-native'
 
+import { StreakBadge } from '@/components/streak/StreakBadge'
 import { ProblemTile, tileStateOf } from '@/components/tsumeshogi/ProblemTile'
 import {
   Card,
@@ -18,7 +19,6 @@ import {
   ProgressBar,
   ScreenHeader,
   Segment,
-  StatusBadge,
   Text,
 } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
@@ -257,10 +257,7 @@ export default function TsumeshogiScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
-      <ScreenHeader
-        title="詰将棋"
-        right={<StatusBadge kind="streak" value={streakInfo.currentStreak} />}
-      />
+      <ScreenHeader title="詰将棋" right={<StreakBadge streak={streakInfo} />} />
 
       {/* 手数 */}
       <Segment
