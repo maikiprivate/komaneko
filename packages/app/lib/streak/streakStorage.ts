@@ -240,6 +240,10 @@ export interface WeeklyStreakInfo {
   weeklyProgress: DayProgress[]
   todayIndex: number
   currentStreak: number
+  /** いちばん長い連続記録（わからなければ 0） */
+  longestStreak?: number
+  /** 今日もう学習したか */
+  completedToday?: boolean
 }
 
 /**
@@ -284,5 +288,7 @@ export function calculateWeeklyProgress(
     weeklyProgress,
     todayIndex,
     currentStreak: streakData.currentCount,
+    longestStreak: Math.max(streakData.longestCount, streakData.currentCount),
+    completedToday: completedDatesSet.has(todayString),
   }
 }

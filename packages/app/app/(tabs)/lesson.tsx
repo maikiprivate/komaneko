@@ -26,7 +26,8 @@ import { JukuPath } from '@/components/lesson/JukuPath'
 import { NextChapterFooter } from '@/components/lesson/NextChapterFooter'
 import { SkipTestBar, SkipTestEntry, SkipTestGuide } from '@/components/lesson/SkipTestEntry'
 import { SkipTestSheet } from '@/components/lesson/SkipTestSheet'
-import { PrimaryButton, ScreenHeader, StatusBadge, Text } from '@/components/ui'
+import { StreakBadge } from '@/components/streak/StreakBadge'
+import { PrimaryButton, ScreenHeader, Text } from '@/components/ui'
 import { useTheme } from '@/components/useTheme'
 import { spacing } from '@/constants/Theme'
 import {
@@ -215,7 +216,7 @@ export default function JukuScreen() {
         title="駒塾"
         right={
           <>
-            <StatusBadge kind="streak" value={streakInfo.currentStreak} />
+            <StreakBadge streak={streakInfo} />
             <HeartsBadge hearts={hearts} />
           </>
         }
