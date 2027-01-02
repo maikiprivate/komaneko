@@ -17,7 +17,7 @@ import { REFUTATION_SHOW_MS, useLessonGame } from './useLessonGame'
 
 type Game = ReturnType<typeof useLessonGame>
 
-function problem(sfen: string, moveTree: unknown): SequenceProblem {
+function problem(sfen: string, moveTree: unknown, content?: unknown): SequenceProblem {
   const p = convertApiProblemToSequenceProblem({
     id: 'p1',
     sfen,
@@ -25,6 +25,7 @@ function problem(sfen: string, moveTree: unknown): SequenceProblem {
     moveTree,
     instruction: '最初の指示',
     explanation: '',
+    ...(content !== undefined && { content }),
   })
   if (!p) throw new Error('bad problem')
   return p
@@ -234,6 +235,82 @@ describe('useLessonGame 相手が自動で指す手順', () => {
     waitOpponent()
     play('5d5c')
     expect(game().feedback.type).toBe('correct')
+  })
+})
+
+const HINT_TEXT = '銀の逃げ道を先に考えるにゃ。'
+
+describe('useLessonGame ヒント', () => {
+  beforeEach(FAKE_TIMERS.beforeEach)
+  afterEach(FAKE_TIMERS.afterEach)
+
+  const waitOpponent = () => act(() => vi.runAllTimers())
+
+  it('ヒントの文がない問題は、答えの駒を光らせるだけ（文は出さない）', () => {
+    const { game } = mount([problem(REPLY_SFEN, REPLY_TREE)])
+    act(() => game().footer.onHint())
+    expect(game().hint.message).toBeNull()
+    expect(game().hint.highlight).toEqual({ from: { row: 8, col: 4 }, to: { row: 3, col: 4 } })
+  })
+
+  it('ヒントの文がある問題は、文を出して見る場所を光らせる（答えの駒は光らせない）', () => {
+    const { game } = mount([
+      problem(REPLY_SFEN, REPLY_TREE, { hint: { text: HINT_TEXT, squares: ['5c'] } }),
+    ])
+    expect(game().hint.message).toBeNull()
+    act(() => game().footer.onHint())
+    expect(game().hint.message).toBe(HINT_TEXT)
+    expect(game().hint.highlight).toEqual({
+      to: { row: 2, col: 4 },
+      area: [{ row: 2, col: 4 }],
+    })
+  })
+
+  it('見る場所のないヒントは、文だけ出す', () => {
+    const { game } = mount([problem(REPLY_SFEN, REPLY_TREE, { hint: { text: HINT_TEXT } })])
+    act(() => game().footer.onHint())
+    expect(game().hint.message).toBe(HINT_TEXT)
+    expect(game().hint.highlight).toBeNull()
+  })
+
+  it('指すと文は消え、応手のあとのヒントは今までどおり答えの駒を光らせる（1手目の文は出さない）', () => {
+    const { game, play } = mount([
+      problem(REPLY_SFEN, REPLY_TREE, { hint: { text: HINT_TEXT, squares: ['5c'] } }),
+    ])
+    act(() => game().footer.onHint())
+    play('5i5d')
+    expect(game().hint.message).toBeNull()
+    waitOpponent()
+    act(() => game().footer.onHint())
+    expect(game().hint.message).toBeNull()
+    expect(game().hint.highlight).toEqual({ from: { row: 3, col: 4 }, to: { row: 2, col: 4 } })
+  })
+
+  it('形のくずれたヒント（文がない）は、ないものとして答えの駒を光らせる', () => {
+    const { game } = mount([problem(REPLY_SFEN, REPLY_TREE, { hint: { squares: ['5c'] } })])
+    act(() => game().footer.onHint())
+    expect(game().hint.message).toBeNull()
+    expect(game().hint.highlight).toEqual({ from: { row: 8, col: 4 }, to: { row: 3, col: 4 } })
+  })
+
+  it('ヒントを使うと、正解しても「ヒントを使った」と記録する（今までどおり）', async () => {
+    const onComplete = vi.fn(async () => true)
+    const { game, play, dismissFeedback } = mount(
+      [problem(REPLY_SFEN, REPLY_TREE, { hint: { text: HINT_TEXT } })],
+      onComplete,
+    )
+    act(() => game().footer.onHint())
+    play('5i5d')
+    waitOpponent()
+    play('5d5c')
+    expect(game().feedback.type).toBe('correct')
+    await dismissFeedback()
+    await act(async () => {
+      await game().explanation.onDismiss()
+    })
+    expect(onComplete).toHaveBeenCalled()
+    const arg = JSON.stringify(onComplete.mock.calls[0])
+    expect(arg).toContain('"usedHint":true')
   })
 })
 

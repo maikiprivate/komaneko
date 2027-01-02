@@ -968,8 +968,9 @@ export function useLessonGame({
 
     const expectedMove = firstVariation[sequenceIndex]
 
-    // 問題にヒントがあるとき（応用・実戦）: 答えの駒は光らせず、見る場所を光らせて考え方を言う
-    if (currentProblem.hint) {
+    // 問題にヒントがあるとき（応用・実戦）: 答えの駒は光らせず、見る場所を光らせて考え方を言う。
+    // ヒントは1手目の考え方なので、何手も続く問題の2手目（自分の3手目）からは今までどおり駒を光らせる
+    if (currentProblem.hint && sequenceIndex === 0) {
       const area = (currentProblem.hint.squares ?? []).flatMap((s) => {
         const pos = sfenSquareToPosition(s)
         return pos ? [pos] : []

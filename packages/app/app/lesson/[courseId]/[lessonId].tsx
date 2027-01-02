@@ -392,6 +392,8 @@ export default function LessonPlayScreen() {
   // 視点（レッスンは常に先手視点）
   const perspective: Perspective = 'sente'
 
+  // ヒントの文を駒猫が言っているか（とがめる手の一言・相手の手番の文が出ているときは出さない）
+  const showsHintText = !!game.hint.message && !game.refutationMessage && !game.isOpponentThinking
   // 説明・クイズの見出しの上の文字（「美濃囲いの形と特徴 · 2 / 6」）
   const stepLabel = `${lessonData?.title ?? ''} · ${game.problem.index + 1} / ${game.problem.total}`
 
@@ -486,7 +488,7 @@ export default function LessonPlayScreen() {
             <View style={styles.commentArea}>
               <KomanekoComment
                 variant="peek"
-                label={`問題 ${game.problem.index + 1} / ${game.problem.total}`}
+                label={`問題 ${game.problem.index + 1} / ${game.problem.total}${showsHintText ? '・ヒント' : ''}`}
                 message={
                   game.refutationMessage ??
                   (game.isOpponentThinking
