@@ -51,6 +51,7 @@ import {
 } from '@/lib/lesson/lessonGone'
 import { getPieceStandOrder } from '@/lib/shogi/perspective'
 import type { Perspective } from '@/lib/shogi/types'
+import { recordLessonOutcome } from '@/lib/skipTest/suggest'
 import { getTodayDateString, saveStreakFromApi } from '@/lib/streak/streakStorage'
 import type { SequenceLesson, SequenceProblem } from '@/mocks/lessonData'
 
@@ -246,6 +247,14 @@ export default function LessonPlayScreen() {
             usedSolution: p.usedSolution,
           })),
           completionSeconds: data.completionSeconds,
+        })
+
+        // 続けて全問正解したかを端末に残す（結果画面で飛び級テストを勧めるか決める）
+        await recordLessonOutcome({
+          courseId,
+          lessonId,
+          correctCount: data.correctCount,
+          totalCount: data.totalCount,
         })
 
         // ハート状態を更新
