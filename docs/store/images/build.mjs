@@ -22,7 +22,9 @@ const H = 2868
 // アプリと同じ書体（Zen Maru Gothic）と色（packages/app/constants/Colors.ts）
 const appRequire = createRequire(join(root, 'packages/app/package.json'))
 const font = (name) =>
-  pathToFileURL(appRequire.resolve(`@expo-google-fonts/zen-maru-gothic/${name}/ZenMaruGothic_${name}.ttf`)).href
+  pathToFileURL(
+    appRequire.resolve(`@expo-google-fonts/zen-maru-gothic/${name}/ZenMaruGothic_${name}.ttf`),
+  ).href
 const color = {
   orange: '#E8691E',
   orangeInk: '#B4520F',
@@ -32,7 +34,8 @@ const color = {
   ink: '#4A2E1F',
   inkSub: '#7D5D47',
 }
-const character = (name) => pathToFileURL(join(root, `packages/app/assets/images/character/${name}.png`)).href
+const character = (name) =>
+  pathToFileURL(join(root, `packages/app/assets/images/character/${name}.png`)).href
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const titleHtml = (t) =>
@@ -46,9 +49,7 @@ const SCREEN_H = Math.round((SCREEN_W * H) / W) // 撮った画面と同じ縦�
 const BEZEL = 26
 
 function slideHtml(s) {
-  const peek = s.character
-    ? `<img class="peek" src="${character(s.character)}" alt="">`
-    : ''
+  const peek = s.character ? `<img class="peek" src="${character(s.character)}" alt="">` : ''
   return `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <style>

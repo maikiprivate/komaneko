@@ -2,18 +2,7 @@
   "matchup": "naka-vs-ibisha",
   "method": "A",
   "nodes": 300000,
-  "diverge": [
-    21,
-    21,
-    21,
-    21,
-    27,
-    23,
-    28,
-    23,
-    27,
-    23
-  ],
+  "diverge": [21, 21, 21, 21, 27, 23, 28, 23, 27, 23],
   "games": [
     {
       "file": "naka-vs-ibisha/A-01.kif",

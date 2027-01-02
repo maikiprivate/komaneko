@@ -2,18 +2,7 @@
   "matchup": "shiken-vs-bougin",
   "method": "B",
   "nodes": 300000,
-  "diverge": [
-    2,
-    2,
-    2,
-    2,
-    2,
-    3,
-    6,
-    2,
-    2,
-    3
-  ],
+  "diverge": [2, 2, 2, 2, 2, 3, 6, 2, 2, 3],
   "games": [
     {
       "file": "shiken-vs-bougin/B-01.kif",
