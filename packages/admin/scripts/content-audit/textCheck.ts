@@ -12,10 +12,14 @@
  *  4. 解説が「両取り」と言う問題は、1手目の駒が相手の駒2つに直接利いている
  *  5. 解説が「逃げ道がない」「逃げられない」と言う問題は、ねらわれた駒に安全な逃げ先がない（escapeText と同じ見方）
  *  6. 解説の「成らずのままだと、玉に届かなくて王手にもならない」は、成らない手が本当に王手でない
+ *  7. 正解が2つ以上ある問題: どの正解も指示文に合い、解説が一部の正解だけを言わない。
+ *     正解ごとの解説（docs/designs/lesson-per-answer-explanation.md）を書いた問題は、
+ *     解説ごとに、その解説が出る手順だけに合っていればよい（ほかの正解の手を言うと指摘する）
  *
  * 指摘があれば終了コード 1。
  */
 import { parseArgs } from 'node:util'
+import { findPathExplanation } from '@komaneko/shared'
 import { applyMove, getPossibleMoves } from '../../src/lib/shogi/moveGenerator'
 import { isCheck } from '../../src/lib/shogi/rules'
 import { parseSfen } from '../../src/lib/shogi/sfen'
@@ -228,12 +232,61 @@ export function multiAnswerFindings(item: AuditItem): TextFinding[] {
       )
     }
   }
+  // b・b2 は、その解説が出る手順ごとに見る。正解ごとの解説を書いた問題は、
+  // 解説ごとに、その解説が出る手順だけに合っていればよい（書いていなければ、全部の手順と共通の解説）
+  for (const g of explanationGroups(p)) {
+    out.push(...explanationFindings(p.sfen, g.seqs, g.text, g.perAnswer, g.others))
+  }
+  return out
+}
+
+/** 解説（共通か、正解ごと）と、その解説が出る手順 */
+interface ExplanationGroup {
+  text: string
+  seqs: string[][]
+  /** 正解ごとの解説か */
+  perAnswer: boolean
+  /** ほかの解説が出る手順 */
+  others: string[][]
+}
+
+/** 手順を、出る解説ごとに分ける（findPathExplanation と同じ決め方） */
+export function explanationGroups(p: AuditItem['problem']): ExplanationGroup[] {
+  const common = p.explanation ?? ''
+  const groups = new Map<string, { perAnswer: boolean; seqs: string[][] }>()
+  for (const seq of p.moveTree) {
+    const text = findPathExplanation(
+      seq.map((st) => ({ explanation: typeof st === 'string' ? undefined : st.explanation })),
+      '',
+    )
+    const key = text ? `answer:${text}` : 'common'
+    const g = groups.get(key) ?? { perAnswer: !!text, seqs: [] }
+    g.seqs.push(seq.map(stepMove))
+    groups.set(key, g)
+  }
+  const all = p.moveTree.map((s) => s.map(stepMove))
+  return [...groups.entries()].map(([key, g]) => ({
+    text: key === 'common' ? common : key.slice('answer:'.length),
+    seqs: g.seqs,
+    perAnswer: g.perAnswer,
+    others: all.filter((ms) => !g.seqs.some((x) => x.join(' ') === ms.join(' '))),
+  }))
+}
+
+/** b・b2（と、正解ごとの解説の b3）: 1つの解説と、それが出る手順 */
+function explanationFindings(
+  sfen: string,
+  seqs: string[][],
+  expl: string,
+  perAnswer: boolean,
+  others: string[][],
+): TextFinding[] {
+  const out: TextFinding[] = []
+  const label = perAnswer ? '正解ごとの解説' : '正解と解説'
   // b. 解説が、一部の正解の手順にしかない手を名前で言う（囲いの「玉を７八に寄せて」のように、
   //    どの順で指しても最後に指す手は、全部の手順にあるので数えない）
-  const expl = p.explanation ?? ''
-  const seqs = p.moveTree.map((s) => s.map(stepMove))
-  for (const c of points) {
-    const labels = c.moves.map((u) => kifuLine(p.sfen, [...c.prefix, u]).at(-1) ?? u)
+  for (const c of choicePoints(seqs)) {
+    const labels = c.moves.map((u) => kifuLine(sfen, [...c.prefix, u]).at(-1) ?? u)
     const said = labels.map((l, i) => moveNames(l, c.moves[i]).some((re) => re.test(expl)))
     // 全部の正解を書いていれば、よい
     if (said.every(Boolean)) continue
@@ -245,14 +298,14 @@ export function multiAnswerFindings(item: AuditItem): TextFinding[] {
     })
     if (partial.length > 0)
       out.push({
-        rule: '正解と解説',
+        rule: label,
         text: `正解は ${labels.join('・')} なのに、解説は ${partial.map((u) => labels[c.moves.indexOf(u)]).join('・')} だけを言う`,
       })
   }
   // b2. 解説が棋譜の形（▲３一飛成・３一龍）で言う手は、どの正解の手順にもある（1手目の成・不成で、あとの手の名前が
   //     変わる問題: ▲４一飛 → ▲３一飛成 と ▲４一飛成 → ▲３一龍）
   const cores = seqs.map((ms) => {
-    const labels = kifuLine(p.sfen, ms)
+    const labels = kifuLine(sfen, ms)
     return new Set(
       ms.flatMap((u, j) => (j % 2 === 0 ? [kifuCore(labels[j] ?? '', u)] : [])).filter(Boolean),
     )
@@ -267,11 +320,30 @@ export function multiAnswerFindings(item: AuditItem): TextFinding[] {
       new RegExp(`${core}(?![成一二三四五六七八九])`).test(expl),
   )
   const missing = cores.findIndex((x) => said.length > 0 && !said.some((core) => hasCore(x, core)))
-  if (missing >= 0 && !out.some((f) => f.rule === '正解と解説'))
+  if (missing >= 0 && !out.some((f) => f.rule === label))
     out.push({
-      rule: '正解と解説',
-      text: `解説の「${said.join('・')}」が、正解の手順「${kifuLine(p.sfen, seqs[missing]).join(' ')}」にない`,
+      rule: label,
+      text: `解説の「${said.join('・')}」が、正解の手順「${kifuLine(sfen, seqs[missing]).join(' ')}」にない`,
     })
+  // b3. 正解ごとの解説が、その解説の出ない手順にしかない手を棋譜の形で言う
+  if (perAnswer && others.length > 0) {
+    const otherCores = others.map((ms) => {
+      const labels = kifuLine(sfen, ms)
+      return ms
+        .flatMap((u, j) => (j % 2 === 0 ? [kifuCore(labels[j] ?? '', u)] : []))
+        .filter(Boolean)
+    })
+    const foreign = [...new Set(otherCores.flat())].filter(
+      (core) =>
+        !cores.some((x) => hasCore(x, core)) &&
+        new RegExp(`${core}(?![成一二三四五六七八九])`).test(expl),
+    )
+    if (foreign.length > 0 && !out.some((f) => f.rule === label))
+      out.push({
+        rule: label,
+        text: `正解ごとの解説が、ほかの正解の手「${foreign.join('・')}」を言う（出るのは「${kifuLine(sfen, seqs[0]).join(' ')}」の手順）`,
+      })
+  }
   return out
 }
 

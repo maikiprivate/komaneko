@@ -26,6 +26,16 @@ describe('moveTreeSchema', () => {
     expect(result.success).toBe(true)
   })
 
+  it('正解ごとの解説（自分の手番）を受け入れ、相手の手番なら拒否する', () => {
+    const moveTree = [['3f3e'], [{ move: '7f7e', explanation: '７六角の解説にゃ' }]]
+    expect(moveTreeSchema.parse(moveTree)).toEqual(moveTree)
+    const result = moveTreeSchema.safeParse([['7g7f', { move: '3c3d', explanation: 'x' }, '2g2f']])
+    expect(result.success).toBe(false)
+    expect(result.error?.issues[0]?.message).toBe(
+      '手順1の2手目: 正解ごとの解説は自分の手番にだけ書けます',
+    )
+  })
+
   it('規則に合わない手順のエラー文を返す', () => {
     const result = moveTreeSchema.safeParse([['pass']])
     expect(result.success).toBe(false)
