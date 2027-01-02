@@ -70,8 +70,9 @@ export const SENPO_EXTRAS = new Set(['▲９六歩', '▲１六歩'])
 
 /** 相手のふつうの手（戦法ごと。棋譜の△の手のほかに、相手が指してよい手） */
 export const SENPO_GOTE: Record<SenpoKey, Set<string>> = {
-  // 相手は居飛車: 飛車先・玉の囲い・端歩など（角道は開けない）
+  // 相手は居飛車: 角道を開ける・飛車先・玉の囲い・端歩など
   shiken: new Set([
+    '△３四歩',
     '△８四歩',
     '△４二玉',
     '△３二玉',

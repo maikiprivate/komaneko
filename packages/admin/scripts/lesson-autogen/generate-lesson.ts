@@ -28,7 +28,7 @@
  *   <out>/chuban-course.md
  *   <out>/shuban-course.json … コース「終盤の勝ち方」（入門 第6章。5ユニット・25レッスン＋おさらい2つ）
  *   <out>/shuban-course.md
- *   <out>/senpo-course.json … コース「戦法」（入門 第7章。4ユニット・20レッスン＋おさらい3つ）
+ *   <out>/senpo-course.json … コース「戦法」（入門 第7章。6ユニット・29レッスン＋おさらい4つ）
  *   <out>/senpo-course.md
  *   <out>/skip-test.json … 飛び級テストの問題（第1〜3章。1章36問）。管理画面の「飛び級」から取り込む skipTestExport
  *   <out>/skip-test.md

@@ -22,8 +22,11 @@ import { isSquareInRange, lessonUsesHearts, validateLessonStepContent } from '@k
 import { describe, expect, it } from 'vitest'
 import { lessonFullExportSchema } from '../../../api/src/modules/admin/backup/backup.schema'
 import { deserializeMoveTree, serializeMoveTree } from '../../src/lib/lesson/moveTreeUtils'
-import { appApply, appLegal, appMoveGain, checkProblem, pieceOf, toAppProblem } from './appCheck'
+import { parseSfen } from '../../src/lib/shogi/sfen'
+import { appApply, appLegal, appMoveGain, checkProblem, toAppProblem } from './appCheck'
 import { appGetPossibleMoves, appIsCheck, appParseSfen, movesMatch } from './appLogic'
+import type { Placement } from './board'
+import { difficultyIssues, instructionTellsMove, measure } from './difficulty'
 import {
   type GeneratedLesson,
   type GeneratedProblem,
@@ -33,11 +36,14 @@ import {
   lessonSteps,
   stepMove,
 } from './generator'
-import { LABEL, key, parseMove, pos, replayApp } from './lectureFactCheck'
+import { buildContext } from './generator'
+import { key, parseMove, pos, replayApp } from './lectureFactCheck'
 import { MAX_STEPS, MIN_STEPS, checkAnswerBalance, checkLessonSteps } from './lectureRules'
 import type { OpeningMeta } from './patterns/joban'
 import type { FactStep } from './patterns/komaRulesDiagram'
 import { senpoBaseCourse, senpoCourse } from './patterns/senpo'
+import { loadSenpoBank } from './patterns/senpoBank'
+import { goalMoves } from './patterns/senpoGoals'
 import { SENPO_LINES, SENPO_STEPS, type Senpo } from './patterns/senpoPatterns'
 import { createRng } from './rng'
 import {
@@ -74,17 +80,41 @@ const UNITS: [string, 'L' | 'P'][] = [
   ['中飛車', 'L'],
   ['居飛車で振り飛車と戦う', 'L'],
   ['練習: 戦法の狙い', 'P'],
+  ['仕掛けと相手への応じ方', 'L'],
+  ['応用練習とまとめテスト', 'P'],
 ]
 const unitIndex = (l: GeneratedLesson) => UNITS.findIndex(([t]) => t === l.sectionTitle)
 
-/** 型 ID（senpo-shiken-3 など）の戦法 */
-const senpoOf = (p: GeneratedProblem) => p.patternId.split('-')[1] as Senpo
-const isSenpo = (p: GeneratedProblem) => p.patternId.startsWith('senpo-')
+/** 戦法の手順の問題（基本。型 ID は senpo-shiken-3 など） */
+const isSenpo = (p: GeneratedProblem) => /^senpo-(shiken|naka|kyusen)-\d+$/.test(p.patternId)
+/** 局面集（senpoBank.json）から作った応用・実戦の問題 */
+const isBank = (p: GeneratedProblem) => (p.meta as { kind?: string })?.kind === 'senpo-bank'
+/** 問題の戦法（基本は型 ID、応用・実戦は局面集の戦法） */
+const senpoOf = (p: GeneratedProblem) =>
+  (isBank(p) ? (p.meta as { senpo: Senpo }).senpo : p.patternId.split('-')[1]) as Senpo
+function ctxOf(sfen: string) {
+  const state = parseSfen(sfen)
+  const placements: Placement[] = []
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      const p = state.board[row][col]
+      if (p) placements.push({ type: p.type, owner: p.owner, pos: { row, col } })
+    }
+  }
+  return buildContext(
+    placements,
+    { row: 0, col: 0 },
+    state.capturedPieces.sente,
+    state.capturedPieces.gote,
+  )
+}
 const lectureOf = (l: GeneratedLesson) => l.lecture as FactStep[]
 
 const checkLessons = (seed: number, lessons: GeneratedLesson[]) =>
   lessons.flatMap((l) =>
-    l.problems.flatMap((p, i) => checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i)),
+    l.problems.flatMap((p, i) =>
+      isSenpo(p) ? checkProblem(`seed=${seed} ${l.lessonTitle} 問${i + 1}`, p, i) : [],
+    ),
   )
 
 /** 正解の手（1手目） */
@@ -121,7 +151,7 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
     expect(withStableKeys(withSoundness(() => generate(42)).data)).toEqual(committed)
   })
 
-  it('コースの形: order 7・draft、4ユニット（練習は新35）、1ユニット5〜6レッスン、1レッスン5〜10ステップ', () => {
+  it('コースの形: order 7・draft、6ユニット（練習は新35と応用練習）、1ユニット4〜6レッスン、1レッスン5〜10ステップ', () => {
     const { data, lessons } = generated(42)
     expect(data.items).toHaveLength(1)
     const course = data.items[0]
@@ -130,7 +160,7 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
     expect(course.status).toBe('draft')
     expect(course.sections.map((s) => s.title)).toEqual(UNITS.map(([t]) => t))
     for (const section of course.sections) {
-      expect(section.lessons.length, section.title).toBeGreaterThanOrEqual(5)
+      expect(section.lessons.length, section.title).toBeGreaterThanOrEqual(4)
       expect(section.lessons.length, section.title).toBeLessThanOrEqual(6)
       for (const lesson of section.lessons) {
         const label = `${section.title}/${lesson.title}`
@@ -142,14 +172,15 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
         ).toEqual(lesson.problems.map((_, i) => i + 1))
       }
     }
-    // 20レッスン ＋ おさらい3つ（解説ユニット3つに1つずつ）
-    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(20)
-    expect(lessons).toHaveLength(23)
+    // 29レッスン ＋ おさらい4つ（解説ユニット4つに1つずつ）
+    expect(lessons.filter((l) => l.kind !== 'review')).toHaveLength(29)
+    expect(lessons).toHaveLength(33)
     for (const l of lessons) {
       const kind = UNITS[unitIndex(l)][1]
       if (kind === 'P') {
-        expect(l.lecture, l.lessonTitle).toHaveLength(0)
-        expect(l.problems.length, l.lessonTitle).toBeGreaterThanOrEqual(5)
+        // 練習は指す問題だけ（応用練習は、最初に要点スライドを1枚）
+        expect(l.lecture.length, l.lessonTitle).toBeLessThanOrEqual(1)
+        expect(l.problems.length, l.lessonTitle).toBeGreaterThanOrEqual(8)
       } else expect(l.lecture.length, l.lessonTitle).toBeGreaterThan(0)
     }
   })
@@ -182,7 +213,13 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
       'ここまでのおさらい',
       'おさらい: 四間飛車と中飛車',
       'おさらい: 中飛車と急戦',
+      'おさらい: 仕掛け',
     ])
+    // 章末テストはハートを使う
+    const test = data.items[0].sections
+      .flatMap((x) => x.lessons)
+      .find((l) => l.title === '第7章のまとめテスト')
+    expect(test && lessonUsesHearts(test.problems, test.kind)).toBe(true)
   })
 
   it('座学の決まり: 新しいことの説明の直後にクイズが2〜3問（同じクイズをくり返さない）', () => {
@@ -201,7 +238,7 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
   })
 
   it('座学を中心にする: 解説ユニットでは、説明とクイズが指す問題より多い。どのレッスンにも指す問題がある', () => {
-    for (const u of [0, 1, 2]) {
+    for (const u of [0, 1, 2, 4]) {
       const ls = generated(42).lessons.filter((l) => unitIndex(l) === u && l.kind !== 'review')
       const lecture = ls.reduce((n, l) => n + l.lecture.length, 0)
       const moves = ls.reduce((n, l) => n + l.problems.length, 0)
@@ -237,7 +274,7 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
       const ls = lessons.filter((l) => unitIndex(l) === u && l.kind !== 'review')
       for (const l of ls) {
         expect(
-          l.problems.every((p) => isSenpo(p) && senpoOf(p) === senpo),
+          l.problems.every((p) => (isSenpo(p) || isBank(p)) && senpoOf(p) === senpo),
           l.lessonTitle,
         ).toBe(true)
       }
@@ -269,7 +306,9 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
     }
     // 練習ユニットは、3つの戦法を全部使う
     const practice = new Set(
-      lessons.filter((l) => unitIndex(l) === 3).flatMap((l) => l.problems.map(senpoOf)),
+      lessons
+        .filter((l) => unitIndex(l) === 3)
+        .flatMap((l) => l.problems.filter(isSenpo).map(senpoOf)),
     )
     expect([...practice].sort()).toEqual(['kyusen', 'naka', 'shiken'])
   })
@@ -280,6 +319,7 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
     for (const seed of [42, 1, 2, 3, 4, 5]) {
       for (const l of generated(seed).lessons) {
         for (const p of l.problems) {
+          if (isBank(p)) continue
           n++
           const label = `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}`
           expect(isSenpo(p), label).toBe(true)
@@ -306,8 +346,9 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
           expect(appMoveGain(state, m), `${label}: ${answer} で駒を損する`).toBeGreaterThanOrEqual(
             0,
           )
-          // 指示文に、動かす駒の名前がある
-          expect(p.instruction, label).toContain(LABEL[pieceOf(state, m) ?? 'fu'])
+          // 指示文は答えの駒と向きを言わない（目的だけ）。目的に合う手は、定跡の手1つだけ
+          expect(instructionTellsMove(p.instruction), label).toBe(false)
+          expect(goalMoves(senpo, meta.step ?? -1, parseSfen(p.sfen)), label).toEqual([answer])
           seen.add(p.patternId)
           // 間違える手がある（1手目に指せる手のほとんどは正解でない）
           expect(appLegal(state, 'sente').length, label).toBeGreaterThan(20)
@@ -349,8 +390,8 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
     expect(senpoErrors('shiken', sh, '8h7g')).not.toEqual([]) // 手順をとばした
     // ▲６八飛のあと、相手が８五歩でない手を指した
     expect(senpoErrors('shiken', [...sh, '2h6h', '5a4b'], '8h7g')).not.toEqual([])
-    // 相手が角道を開けた（問題の局面では、相手は角道を開けない）
-    expect(senpoErrors('shiken', ['7g7f', '3c3d', '6g6f', '8c8d'], '2h6h')).not.toEqual([])
+    // 相手が、ふつうでない手（△５四歩。四間飛車の相手の居飛車は、まん中の歩を突かない）
+    expect(senpoErrors('shiken', ['7g7f', '5c5d', '6g6f', '8c8d'], '2h6h')).not.toEqual([])
     // 中飛車: ５五歩を飛車より先に突いた
     expect(
       senpoErrors('naka', ['7g7f', '8c8d', '5g5f', '8d8e', '8h7g', '7a6b'], '5f5e'),
@@ -668,6 +709,107 @@ describe('コース「戦法」（入門 第7章）の自動生成', () => {
   })
 })
 
+describe('コース「戦法」の応用・実戦の問題（やねうら王で掘った局面集 senpoBank.json から）', () => {
+  const bank = loadSenpoBank()
+  const entryOf = (p: GeneratedProblem) => {
+    const e = bank.find((x) => x.sfen === (p.meta as { sfen: string }).sfen)
+    if (!e) throw new Error(`${p.patternId}: 局面集にない局面 ${p.sfen}`)
+    return e
+  }
+  const bankProblems = (seed: number) =>
+    generated(seed).lessons.flatMap((l) =>
+      l.problems
+        .filter(isBank)
+        .map((p) => ({ l, p, label: `seed=${seed} ${l.lessonTitle} ${p.patternId} ${p.sfen}` })),
+    )
+
+  it('どの章末テスト・応用練習にも、3つの戦法の応用・実戦がある。問題は応用・実戦の段（difficulty 3）', () => {
+    const xs = bankProblems(42)
+    expect(xs.length).toBeGreaterThanOrEqual(40)
+    for (const senpo of ['shiken', 'naka', 'kyusen'] as Senpo[]) {
+      for (const level of ['applied', 'real']) {
+        expect(
+          xs.some(({ p }) => senpoOf(p) === senpo && p.patternId.startsWith(`senpo-${level}`)),
+          `${senpo} ${level}`,
+        ).toBe(true)
+      }
+    }
+    for (const { p, label } of xs) expect(p.difficulty, label).toBe(3)
+  })
+
+  it('局面は局面集のまま、正解は局面集の手順（相手の応手つき）。やねうら王で正解がほかのどの手より180点以上よく、正解で負けない', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const { p, label } of bankProblems(seed)) {
+        const e = entryOf(p)
+        expect(p.sfen.split(' ')[0], label).toBe(e.sfen.split(' ')[0])
+        expect(
+          p.moveTree.map((path) => path.map(stepMove)),
+          label,
+        ).toEqual([e.moves])
+        expect(e.moves.length, label).toBeGreaterThanOrEqual(2)
+        expect(e.first.answer.score - e.first.other.score, label).toBeGreaterThanOrEqual(180)
+        expect(e.first.answer.score, label).toBeGreaterThanOrEqual(-300)
+        expect(e.skip, label).toBeFalsy()
+      }
+    }
+  })
+
+  it('アプリの判定で、正解の手だけが正解になる。相手の応手もアプリで指せる', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const { p, label } of bankProblems(seed)) {
+        const state = appParseSfen(p.sfen)
+        const problem = toAppProblem(p)
+        const answer = parseMove(stepMove(p.moveTree[0][0]))
+        const legal = appLegal(state, 'sente')
+        expect(
+          legal.some((m) => movesMatch(m, answer)),
+          label,
+        ).toBe(true)
+        const ok = legal.filter((m) =>
+          problem.correctSequences.some((seq) => movesMatch(seq[0] as never, m as never)),
+        )
+        expect(ok, label).toHaveLength(1)
+        // 相手の応手（と3手目）を、アプリのルールで指せる
+        let st = state
+        for (const [i, step] of p.moveTree[0].entries()) {
+          const side = i % 2 === 0 ? 'sente' : 'gote'
+          const m = parseMove(stepMove(step))
+          expect(
+            appLegal(st, side).some((x) => movesMatch(x, m)),
+            `${label} ${i + 1}手目`,
+          ).toBe(true)
+          st = appApply(st, m, side)
+        }
+      }
+    }
+  })
+
+  it('難しさ: 候補が12手以上、取る手・王手のまぎれがある。指示文は手を言わない。ヒントと解説（相手の手を棋譜で）がある', () => {
+    for (const seed of [42, 1, 2]) {
+      for (const { p, label } of bankProblems(seed)) {
+        const ctx = ctxOf(p.sfen)
+        expect(difficultyIssues(ctx, p.moveTree, p.instruction, 12), label).toEqual([])
+        const m = measure(ctx, p.moveTree, p.instruction)
+        expect(m.decoys, label).toBeGreaterThanOrEqual(1)
+        expect(instructionTellsMove(p.instruction), label).toBe(false)
+        expect(p.instruction, label).not.toMatch(COORD)
+        expect(p.hint?.text, label).toMatch(/にゃ/)
+        expect(p.explanation, label).toMatch(/▲/)
+        expect(p.explanation, label).toMatch(/△/)
+        // 3手の問題は、3手目の指示で相手の手を棋譜で言う
+        const third = p.moveTree[0][2]
+        if (third) expect(typeof third === 'object' && third.instruction, label).toMatch(/相手は△/)
+      }
+    }
+  })
+
+  it('同じレッスンに同じ局面を出さない。章末テストと応用練習で同じ局面を出さない（seed 42）', () => {
+    const ls = generated(42).lessons.filter((l) => l.sectionTitle === '応用練習とまとめテスト')
+    const sfens = ls.flatMap((l) => l.problems.filter(isBank).map((p) => p.sfen))
+    expect(new Set(sfens).size).toBe(sfens.length)
+  })
+})
+
 describe('コース「戦法」のおさらい（復習）レッスン', () => {
   const reviews = (seed: number) => generated(seed).lessons.filter((l) => l.kind === 'review')
 
@@ -681,6 +823,7 @@ describe('コース「戦法」のおさらい（復習）レッスン', () => {
       'ここまでのおさらい',
       'おさらい: 四間飛車と中飛車',
       'おさらい: 中飛車と急戦',
+      'おさらい: 仕掛け',
     ])
   })
 
@@ -735,6 +878,7 @@ describe('コース「戦法」のおさらい（復習）レッスン', () => {
       [0, 0, 0, 8], // 新32（四間飛車）: コースの最初のユニットなので、そのユニットのそれまでのレッスンから
       [5, 0, 0, 3], // 新33（中飛車）: 前は1つだけ。足りない分はいまのユニットのそれまでから
       [5, 2, 0, 1], // 新34（急戦）: 1つ前（中飛車）から5、2つ前（四間飛車）から2、いまのユニットのそれまでから1
+      [2, 2, 1, 3], // 仕掛け: 1つ前（練習）から2、2〜3つ前から2、それより前から1、いまのユニットのそれまでから3
     ])
   })
 
@@ -784,11 +928,11 @@ describe('コース「戦法」のおさらい（復習）レッスン', () => {
 
   it('取り込みの形式に kind: review が入り、ほかのレッスンには kind を書かない', () => {
     const lessons = generated(42).data.items[0].sections.flatMap((s) => s.lessons)
-    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(3)
+    expect(lessons.filter((l) => l.kind === 'review')).toHaveLength(4)
     expect(lessons.filter((l) => 'kind' in l && l.kind !== 'review')).toHaveLength(0)
     const parsed = lessonFullExportSchema.parse(generated(42).data)
     expect(
       parsed.items[0].sections.flatMap((s) => s.lessons).filter((l) => l.kind === 'review'),
-    ).toHaveLength(3)
+    ).toHaveLength(4)
   })
 })

@@ -111,6 +111,14 @@
     "where": "第1章「駒とルール」 / 金・銀 / 金の動き / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "0187e9b024fec774": {
+    "sfen": "lns1kgsnl/1r2g2b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ここまでのおさらい / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "0194f699dbda2b0c": {
     "sfen": "9/9/3s4p/3p4r/9/7N1/9/3R5/9 b - 1",
     "level": "ok",
@@ -191,6 +199,22 @@
     "sfen": "9/9/9/2r6/4s4/9/9/9/9 b G 1",
     "where": "飛び級テスト「駒とルール」 / 飛び級テスト / drop-fork-kin / 12"
   },
+  "025f8399a08002db": {
+    "sfen": "ln3gsnl/1r2g1kb1/3spp3/p1pp2ppp/4P4/PpP4PP/1PBPSPP2/4R1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "0265d43fe2b3d72b": {
+    "sfen": "ln3gsnl/1r1sgk1b1/4ppp1p/p1pp3p1/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 中飛車の美濃囲い / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "028c5ce43d99ac37": {
     "sfen": "5nkl1/5p1p1/7S1/9/9/9/9/9/9 b LP 1",
     "level": "fix",
@@ -213,6 +237,14 @@
     "level": "ok",
     "sfen": "3ks4/2lng1S2/9/2P6/4R4/9/9/9/9 b R 1",
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 飛車で詰ます / 2"
+  },
+  "02c447d00317504d": {
+    "sfen": "ln3gsnl/1r1sg1kb1/2p1pppp1/p2p4p/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 中飛車の美濃囲い / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "0301d1e42bfd93fe": {
     "findings": [],
@@ -254,6 +286,22 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 3手詰め / 練習: 3手詰め② / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "04694d3bc818d09b": {
+    "sfen": "ln4g1l/4rgsb1/3s2nk1/p2ppPppp/2P1PS3/P3R3P/1PBP2PP1/2G3SK1/LN3G1NL b 3P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "048d6d397cf3defb": {
+    "sfen": "lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ここまでのおさらい / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "04af9d5b21cdd0dd": {
     "sfen": "7nl/7k1/5gspp/5+P1N1/9/9/2SG1+p1s1/1KG6/1N7 b GN2p 1",
     "level": "ok",
@@ -276,6 +324,14 @@
     "kings": "both",
     "findings": [],
     "where": "第3章「損をしない」 / 応用練習とまとめテスト / 練習（応用）: 損得を読む / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "058b2b4bcbbc9942": {
+    "sfen": "l1s2gsnl/1r2gk1b1/2n1ppp1p/p1pp3p1/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 銀を５筋に出す / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "059a4748075e5015": {
@@ -357,6 +413,14 @@
     "level": "ok",
     "sfen": "7nk/7l1/8S/9/9/9/9/9/9 b S 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-gin / 33"
+  },
+  "0764927b4e814ea3": {
+    "sfen": "l1sg1gsnl/1r3k1b1/2n1pp2p/p1pp2pp1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 片美濃から本美濃へ / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "0780fbabfc97ca91": {
     "sfen": "6g1k/8l/3pp1G+B1/5+P3/9/9/PPSGP1P2/1KG6/1N7 b Pp 1",
@@ -451,6 +515,14 @@
     "kings": "both",
     "findings": [],
     "where": "第3章「損をしない」 / 応用練習とまとめテスト / 練習（応用）: 受けを選ぶ / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "0941f42a140df0e3": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2pp1/3P4p/1pP1PP3/PPB2GPPP/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 相手が違う手を指したら / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "097573643d751d6e": {
@@ -548,6 +620,14 @@
     "level": "ok",
     "sfen": "4gkp2/4l1n2/4S4/9/9/9/9/9/9 b N 1",
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / mate-kei / 31"
+  },
+  "0a9dfc701a814955": {
+    "sfen": "lnsgkgsnl/1r5b1/2p1pp1pp/p2p2p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "0acbb48c83d6cf7e": {
     "sfen": "4l4/9/9/9/9/3rr4/1n7/9/3K5 b - 1",
@@ -717,6 +797,14 @@
     "where": "第1章「駒とルール」 / 練習: ルール / 練習: ルールのまとめ / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "0d2c66dd5ca5b02e": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4pp1p1/p1pp2p1p/1p7/2PP1P2P/PPB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "0d3c0f9691fd5b3b": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -731,6 +819,14 @@
     "kings": "one-added",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 終盤のまとめ / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "0db1f11cc9ea9a50": {
+    "sfen": "l1sg1gsnl/1r3k1b1/p1npppp2/2p4pp/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 中飛車の美濃囲い / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "0dbc64c8ef152036": {
@@ -1103,6 +1199,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 受けるか攻めるか / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "1413b4113ddca38e": {
+    "sfen": "lnsg3nl/1k3r1b1/1pp1pgsp1/p2p1pp2/6PP1/P1P1PP1Sp/1P1P5/1BKSG2R1/LN1G3NL b p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "142b166268d1edd9": {
     "sfen": "4lkn2/4s1p2/3SS1rbB/9/9/9/9/9/9 b RP 1",
     "level": "ok",
@@ -1118,6 +1222,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/9/3K5/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 歩・香・桂 / おさらい: 将棋の基本と玉 / 3"
+  },
+  "147e592d3f7dd868": {
+    "sfen": "l5gnl/1r3gks1/2+B1pp3/p1p1s1pp1/3P4p/P1P1PPP1P/1P+b2G1P1/2SR2SK1/L4G1NL b N2Pn 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "14f15734ef986b86": {
     "findings": [],
@@ -1203,6 +1315,14 @@
     "kings": "none",
     "findings": [],
     "where": "第3章「損をしない」 / 駒の価値と損得の数え方 / ここまでのおさらい / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "1612a37d59a7bec9": {
+    "sfen": "ln1gkgsnl/1r1s3b1/3ppppp1/p1p5p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / ５筋の位を取る / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "16363b47c2e1d6a2": {
@@ -1316,6 +1436,14 @@
     "where": "第2章「王手と詰み」 / いろいろな王手とかわし方 / 両王手・開き王手・移動合 / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "1804167e3363eff9": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 銀を５筋に出す / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "1816ee3a7312fdcf": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1324,12 +1452,28 @@
     "sfen": "9/9/9/9/2P6/9/2R6/9/9 b - 1",
     "where": "第1章「駒とルール」 / 飛車・角 / 飛車の動き / 4"
   },
+  "18562f6d07f977a0": {
+    "sfen": "l4gsnl/1r1sg1kb1/2nppp3/p1p3ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 高美濃と美濃の弱点 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "18be9b5ffad94179": {
     "sfen": "2k6/2sg5/2pp5/9/4gP3/r4KB2/8B/9/9 b P 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / いろいろな王手とかわし方 / 両王手・開き王手・移動合 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "18e90ea697b4595a": {
+    "sfen": "l4gsnl/1r1sgk1b1/p1npppp2/2p4pp/1p2P4/2P5P/PPBP1PPP1/4R2K1/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "18f166a2909497b1": {
@@ -1435,6 +1579,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 3手詰め / 練習: 3手詰め① / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "1b6e74bde2b75620": {
+    "sfen": "lns2gsnl/1r2g1kb1/2p1pp1p1/p2p2p1p/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / おさらい: 四間飛車と中飛車 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "1b7cf322202f7e87": {
     "sfen": "7k1/6gs1/4g2pp/n2s5/3P5/3l5/PPPG5/1KSpN4/9 b - 1",
     "level": "ok",
@@ -1499,6 +1651,22 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 終盤のまとめ / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "1cda099c7db3b9a7": {
+    "sfen": "ln3gsnl/1r1sg1kb1/3pppppp/p1p6/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 角交換と中飛車のまとめ / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "1d128080eec924da": {
+    "sfen": "lnsgk1snl/1r2g2b1/1pppppppp/p8/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 振り飛車と戦う方針 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "1d16a7fc4d1be148": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1506,6 +1674,14 @@
     "level": "ok",
     "sfen": "6lk1/9/9/7P1/9/9/9/9/9 b G 1",
     "where": "第6章「終盤の勝ち方」 / 寄せの考え方 / 王手より逃げ道をふさぐ / 8"
+  },
+  "1d1e1226a014f604": {
+    "sfen": "l4gsnl/1r2g2b1/3spp1k1/p1pp2ppp/3nP4/PpP1SP1PP/1P1P2P2/4R1SK1/LN1GBG1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 中飛車の５筋の歩交換 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "1d27b17d310aadb9": {
     "findings": [
@@ -1696,6 +1872,14 @@
     "where": "第1章「駒とルール」 / 飛車・角 / 飛車の動き / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "1f36d52170e60908": {
+    "sfen": "lnsgkgsnl/1r5b1/1ppppp1pp/p5p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / おさらい: 仕掛け / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "1f5ee68c55361268": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -1866,6 +2050,14 @@
     "level": "ok",
     "sfen": "9/9/9/2l6/9/5p3/2P6/2L6/5L3 b - 1",
     "where": "第1章「駒とルール」 / 金・銀 / おさらい: 歩・香・桂 / 7"
+  },
+  "214053f4cd684ec8": {
+    "sfen": "ln2gg1nl/3r1skb1/4p4/4spppp/P1PP5/1P2PPPPP/2B2GN2/2SR2SK1/LN3G2L b 4P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "216b923b249d02a2": {
     "sfen": "1k7/1sg5l/pp7/9/3p3R1/2P2L1P1/7SP/7GK/9 b P 1",
@@ -2114,12 +2306,28 @@
     "where": "第6章「終盤の勝ち方」 / 応用練習とまとめテスト / 第6章のまとめテスト / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "266171013ba852ba": {
+    "sfen": "ln4gnl/3rg1ks1/3spp3/p1pp2ppp/1p1PB4/2P1PP3/PP3GPPP/2SR2SK1/LN3G1NL b b 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "26b2ad2df61c35b5": {
     "sfen": "9/9/9/9/9/9/4r4/5P3/4K4 b G 1",
     "level": "ok",
     "kings": "one-added",
     "findings": [],
     "where": "第2章「王手と詰み」 / いろいろな王手とかわし方 / おさらい: いろいろな王手 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "26cb963af1bb1527": {
+    "sfen": "ln1g3nl/1k1sgrs2/1pp1p1b2/p2p2ppp/5pP2/P1P1P2SP/1P1P1P3/1BK1G2R1/LNSG3NL b p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "27184e59e1094eea": {
@@ -2201,6 +2409,14 @@
     "sfen": "lns2gsnl/1r2g1kb1/2ppppp2/p6pp/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1",
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 4"
   },
+  "284e7ffd37f23f4b": {
+    "sfen": "lr4gnl/4g1ks1/2nspp3/p2pP1ppp/1pp6/P1P2PPPP/1PbP1SN2/4R1SK1/LN2GG2L b b 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "289b693cd7cc5fbd": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2223,6 +2439,21 @@
     "kings": "both",
     "findings": [],
     "where": "第1章「駒とルール」 / 応用練習とまとめテスト / 第1章のまとめテスト / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "29389815139fac4a": {
+    "sfen": "lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "worse",
+        "level": "check",
+        "ply": 0,
+        "text": "最善 ▲７八金(69)（+112）が、正解 ▲６六歩(67)（-73）より 185点よい"
+      }
+    ],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / おさらい: 仕掛け / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "296d22e43d189aff": {
@@ -2265,6 +2496,14 @@
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 取られないように / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "29bfa5be941b74ba": {
+    "sfen": "ln4snl/1r2ggkb1/4pp3/2sp2ppp/4P1P2/1PpP1P2P/+pS3G1P1/1B1R2SK1/LN3G1NL b P2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 相手が違う手を指したら / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "29e87c94a2b3e74d": {
     "sfen": "9/9/9/9/9/9/6r2/9/5GK2 b G 1",
     "level": "fix",
@@ -2280,6 +2519,14 @@
     "where": "第2章「王手と詰み」 / はじめての一局 / おさらい: 勝負の決まり方と棋譜 / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "2a4429bec7f4c589": {
+    "sfen": "lnsg3n1/1k3r1b1/1pp1pg1p1/p2p1ps2/6PP1/P1P1PP1S1/1P1P4+l/1BKSG2R1/LN1G3N1 b Pl2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "2a7922a901feff34": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -2287,6 +2534,14 @@
     "level": "ok",
     "sfen": "1k7/l8/4R4/9/9/9/9/9/9 b GS 1",
     "where": "第6章「終盤の勝ち方」 / 3手詰め入門 / 3手詰めの見つけ方 / 4"
+  },
+  "2b7c742d599c8d9e": {
+    "sfen": "lns1kgsnl/1r2g2b1/1ppppp1pp/p5p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "2b865bc075b5990f": {
     "sfen": "5k3/4pll1R/6SB1/4B1g2/2+P6/9/9/9/9 b - 1",
@@ -2383,6 +2638,14 @@
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / good-trade / 23",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "2d419b6b39148973": {
+    "sfen": "lns2gsnl/1r2gk1b1/2p1pp3/p2p2ppp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 片美濃から本美濃へ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "2d4bbaf9662cdaf2": {
     "sfen": "8k/7gs/4lnppp/9/B3N4/l8/1G5PP/7GS/8K b - 1",
     "level": "ok",
@@ -2461,6 +2724,14 @@
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 寄せの手筋 / 受けの手筋 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "2e9e6e0aa848b986": {
+    "sfen": "ln3gsnl/1r2gk1b1/3spp3/2pp2ppp/pp2P4/2P2S2P/PPBP1PPP1/4R1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "2f592587e1ed85a9": {
@@ -2574,6 +2845,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 速さの勝負 / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "30cea7b6696fe0d7": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2ppp/4P4/PpP5P/1PBPSPPP1/4R1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 相手が違う手を指したら / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "3123fb409624c5b1": {
     "sfen": "9/9/9/1+P7/9/9/9/9/9 b - 1",
     "level": "ok",
@@ -2638,6 +2917,14 @@
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 持ち駒も使って詰ます / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "32b9bd4b40c793f3": {
+    "sfen": "ln1g1gsnl/1r1s1k1b1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "32bd6ee210ba135c": {
     "sfen": "9/9/9/9/9/9/4s4/4S4/5S3 b - 1",
     "level": "ok",
@@ -2692,6 +2979,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 取る・打つ（持ち駒） / タダの駒を取る / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "344136b9e0d4b158": {
+    "sfen": "lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / おさらい: 中飛車と急戦 / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "346de5d98823de57": {
@@ -2869,6 +3164,14 @@
     "sfen": "9/9/9/8s/5P3/9/7B1/4s4/9 b - 1",
     "where": "第1章「駒とルール」 / 飛車・角 / 大駒の使い方 / 7"
   },
+  "37b72b84bc84a77e": {
+    "sfen": "ln2kgsnl/1r2g2b1/p2spp2p/2pp2pp1/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 四間飛車のさばき / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "37bfaf0464c1ca16": {
     "sfen": "4kp3/9/1+P1P5/9/9/9/9/9/9 b GP 1",
     "level": "ok",
@@ -2956,6 +3259,14 @@
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 練習（応用）: かわし方を選ぶ / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "3938f0dc6cca7687": {
+    "sfen": "lnsg1gsnl/1rk4b1/ppppppppp/9/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "393ba6640f5ddde5": {
     "sfen": "1l7/k8/plN6/9/2G6/R3b4/9/9/6K2 b gp 1",
     "level": "ok",
@@ -2978,6 +3289,14 @@
     "kings": "none",
     "findings": [],
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 次の一手のまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "3a31c819d461df55": {
+    "sfen": "ln3gsnl/1r2gk3/3spp3/p1pp2ppp/1p1P5/2P2P3/PPb1PGPPP/2SR2SK1/LN3G1NL b b 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 仕掛けのまとめ / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "3a471c7c4aee77df": {
@@ -3209,6 +3528,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 大駒 / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "3d79395eb62f6297": {
+    "sfen": "l4gsnl/1r1sgk1b1/2nppp3/p1p3ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 高美濃と美濃の弱点 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "3e74f059158cb586": {
     "sfen": "k8/l8/+B8/S2L5/9/9/3s5/9/4K4 b gp 1",
     "level": "check",
@@ -3431,12 +3758,28 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 終盤のまとめ / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "43708ca31577b310": {
+    "sfen": "lnsgkgsnl/1r5b1/pppppp3/6ppp/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車ってなに？ / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "43a906a0ddb2c5bc": {
     "sfen": "l2g5/1k2g4/1pp1N4/4+B4/3ss4/1R7/3P5/2K6/LN1G5 b GNsp 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 囲いの弱点 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "43bcd58b163bb79f": {
+    "sfen": "lns4nl/1k1g3r1/1ppg3s1/p2p2S2/5pP1p/P1P1p3P/1P1PSP3/2K1G2R1/LN1G3NL b B2Pb2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "43e8acc786990d6d": {
@@ -3495,6 +3838,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 大駒 / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "44accde9aeb27d7d": {
+    "sfen": "lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P3P/PP1P1PPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / おさらい: 四間飛車と中飛車 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "44c9987215a69ee0": {
     "sfen": "9/6gk1/6spp/6pb1/1l7/1P6r/PS7/KGG6/9 b SP 1",
     "level": "ok",
@@ -3542,6 +3893,14 @@
     "where": "第6章「終盤の勝ち方」 / 寄せの考え方 / 玉は下から攻める / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "45a2202ae23e8aac": {
+    "sfen": "lnsg2snl/3kgr1b1/ppp1p2p1/3p1pp1p/9/2P1P2PP/PP1P1PP2/1BK3SR1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 美濃囲いのうすい所 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "45bca465b1fbf5aa": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -3566,6 +3925,14 @@
     "where": "第1章「駒とルール」 / 歩・香・桂 / 香の動き / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "4616ce797cadbeb4": {
+    "sfen": "ln3gsnl/1r2g1kb1/3spp3/p2p2ppp/2p6/1pPPPPP1P/PPB2G1P1/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "4662f0afd7629d51": {
     "sfen": "9/9/9/1s1b5/2S6/9/9/9/9 b - 1",
     "level": "ok",
@@ -3588,6 +3955,14 @@
     "kings": "both",
     "findings": [],
     "where": "第4章「序盤と作戦」 / 棒銀 / 棒銀のまとめ / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "473cf64a01b4ae17": {
+    "sfen": "ln3gsnl/1r2g1kb1/3spp3/p2p2ppp/2p6/PpPPPP2P/1PB2GPP1/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 1",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "478a0fb625f702c6": {
@@ -3799,6 +4174,22 @@
     "kings": "none",
     "findings": [],
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 取られないように / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "4c7517003d4296a2": {
+    "sfen": "lns4nl/1k1g1rs2/1pp1pgbp1/p2p1pp1p/6PP1/P1P1PP1SP/1P1P5/1BKSG2R1/LN1G3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "4c8578417efa94c4": {
+    "sfen": "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / おさらい: 中飛車と急戦 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "4cdfd827b7bb8da6": {
@@ -4015,6 +4406,14 @@
     "sfen": "ln2k1snl/1rs1g1gb1/3pp1p1p/ppp2p1p1/8S/9/PPPPPPP1P/1BG4R1/LNS1KG1NL b p 1",
     "where": "第4章「序盤と作戦」 / 練習: 序盤の次の一手 / 練習: 次の一手のまとめ / 5"
   },
+  "51f66f9caea7abb9": {
+    "sfen": "lns2gsnl/1r2g1kb1/2ppppp2/p6pp/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "5204d834ab345ea9": {
     "sfen": "l2g5/1k2g4/p1p6/3+R5/1N1sP4/9/PPb6/2K1G4/LNSG5 b R 1",
     "level": "ok",
@@ -4114,6 +4513,14 @@
       }
     ],
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 受けるか攻めるか / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "542210d58485faed": {
+    "sfen": "lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "54892ba438215857": {
@@ -4298,6 +4705,22 @@
     "sfen": "5+R3/3k1S3/9/2P6/9/9/9/9/9 b G 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 実戦の1手詰め / 4"
   },
+  "598a2d96f0129248": {
+    "sfen": "l4gsnl/1r2gk1b1/2nspp3/p1pp2ppp/4P4/PpP4PP/1PBPSPP2/4R1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 仕掛けのまとめ / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "59913d20d898935a": {
+    "sfen": "l6nl/3sg1kg1/1rns1p3/p1p1P1ppp/1p1p1S3/P1P2PP1P/1PNP3P1/4R1SK1/L2G1G1NL b Bbp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 中飛車の５筋の歩交換 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "59998968c8178e60": {
     "sfen": "2lkl4/rrn1p4/1L5g1/P6p1/9/9/7S1/9/9 b GL 1",
     "level": "ok",
@@ -4440,6 +4863,14 @@
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / take-attacker / 24",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "5c328ca11a549c3f": {
+    "sfen": "l2g1gsnl/1r1s2kb1/2n1pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "5c553a904e9a4556": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -4520,6 +4951,14 @@
     "where": "第6章「終盤の勝ち方」 / 応用練習とまとめテスト / 第6章のまとめテスト / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "5e4f616972a75eb6": {
+    "sfen": "lns1kgsnl/1r2g2b1/ppppppp1p/7p1/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 中飛車ってなに？ / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "5ea3f01d9729e36c": {
     "sfen": "9/9/9/b8/9/5s3/3gG4/9/9 b - 1",
     "level": "ok",
@@ -4534,6 +4973,14 @@
     "kings": "none",
     "findings": [],
     "where": "第3章「損をしない」 / 駒の価値と損得の数え方 / ひもと浮き駒 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "5f54772c864d2585": {
+    "sfen": "lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 1",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "5fa49266b1d8623b": {
@@ -4621,6 +5068,14 @@
       }
     ],
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 受けるか攻めるか / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "61217c1e46ce1fdf": {
+    "sfen": "lnsgkgsnl/1r5b1/3pppppp/p1p6/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / ５筋の位を取る / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "61896ac49dcec59c": {
@@ -5022,6 +5477,14 @@
     "sfen": "2pkn4/9/3N5/3N5/9/9/9/9/9 b G 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 頭金 / 5"
   },
+  "68759384e928ef07": {
+    "sfen": "lnsgkgsnl/5r1b1/ppp1p2p1/3p1pp1p/9/P1P4PP/1P1PPPP2/1B4SR1/LNSGKG1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 美濃囲いのうすい所 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "688d9f8664ddc27a": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5068,6 +5531,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 成る・成らない / おさらい: 取る・打つ / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "69446e5c7efc0670": {
+    "sfen": "1ns4nl/lkgg1r3/1pp1p1sp1/p2p4p/5ppP1/P1PPP1P1P/1P2GPN2/2KS1S1R1/LN1G4L b Bb 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "69abf14b38da09d9": {
@@ -5125,6 +5596,14 @@
     "sfen": "9/9/9/9/9/2l6/1N7/1N7/9 b - 1",
     "where": "第1章「駒とルール」 / 歩・香・桂 / 桂の動き / 7"
   },
+  "6a8d3ccd88483305": {
+    "sfen": "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "6a99d1c6728c9017": {
     "sfen": "9/9/9/4r4/9/9/2s6/3rR4/9 b - 1",
     "level": "ok",
@@ -5163,6 +5642,14 @@
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 大駒 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "6aee1aed29b390f7": {
+    "sfen": "ln1g3nl/2srg1s2/1kp1p1b2/pp1p1ppp1/6P2/P1P1P2Sp/1P1P1P3/1BKSG2R1/LN1G3NL b 2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "6b5b2e88204eb093": {
@@ -5235,6 +5722,14 @@
     "kings": "none",
     "findings": [],
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / good-trade / 36",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "6cd60baa72bb669e": {
+    "sfen": "ln1gkgsnl/1r1s3b1/ppp1pp1pp/3p2p2/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "6d325ea8061043a5": {
@@ -5388,6 +5883,14 @@
     "where": "第3章「損をしない」 / 取られない・守る / おさらい: 駒の損得 / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "6f6cc6e7eb003ab9": {
+    "sfen": "l2g3nl/2s2rs2/nppk1gbp1/p2pppp1p/6PP1/P1P1P2SP/1PBP1P3/2KSG2R1/LN1G3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "6fc8263ee41b83d4": {
     "sfen": "1k7/1sg6/1ppp5/6n2/3g5/3gB4/PP2P4/SG7/K5B2 b - 1",
     "level": "ok",
@@ -5475,6 +5978,14 @@
     "where": "第4章「序盤と作戦」 / 攻めと守りの考え方 / 守りの考え方 / 10",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "720f5493c79b6a46": {
+    "sfen": "l5snl/1r2gg3/2ns+Pp3/p1pp2kpp/1p7/P1P2P2P/1P+bP2PP1/4R1SK1/LN1G1G1NL b 2Pbs 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "7217c65f502890cd": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5482,6 +5993,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/9/9/r4K3/9/3g5 b - 1",
     "where": "第2章「王手と詰み」 / 王手と3つのかわし方 / 逃げる / 4"
+  },
+  "7222e95a18daf942": {
+    "sfen": "lnsgkgsnl/5r1b1/1pppp2pp/p4pp2/9/P1P4P1/1P1PPPP1P/1B4SR1/LNSGKG1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / おさらい: 仕掛け / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "723b94feb83b1737": {
     "findings": [],
@@ -5555,6 +6074,14 @@
     "sfen": "9/9/9/4+P4/9/9/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 反則 / おさらい: 成る・成らない / 9"
   },
+  "7432c0975cd04cd2": {
+    "sfen": "ln3gsnl/1r1sg1kb1/5p3/p1p1p1pp1/1p1p4p/2PPPPP1P/PPB2G1P1/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "74415bf453579f51": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5626,6 +6153,14 @@
     "where": "第3章「損をしない」 / 応用練習とまとめテスト / 練習（応用）: 損得を読む / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "75de4ffb6e674b9a": {
+    "sfen": "ln1gkgsnl/1r1s3b1/p1p1pp2p/3p2pp1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "75e49aed7e4ccdf9": {
     "sfen": "9/9/7b1/9/5S3/9/3N2S2/9/9 b - 1",
     "level": "ok",
@@ -5681,6 +6216,22 @@
     "level": "ok",
     "sfen": "9/9/9/9/9/2b6/1B7/4K4/9 b - 1",
     "where": "第2章「王手と詰み」 / 王手と3つのかわし方 / 取る / 5"
+  },
+  "779bbe16e126770d": {
+    "sfen": "lnsgkgsnl/1r5b1/p1p1pp1pp/3p2p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ８筋を守って玉を囲う / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "77acb061ecbc4b73": {
+    "sfen": "ln1g3nl/1ks4r1/1pp1pg1s1/p2p1bPpp/5p3/P1P1P2SP/1PSP1P3/2K1G2R1/LNBG3NL b Pp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "77b5d6f7a170df02": {
     "findings": [],
@@ -5743,6 +6294,14 @@
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 終盤のまとめ / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "78cce137503ae39f": {
+    "sfen": "ln1g3nl/1k1s1r3/1ppgp2p1/p2p1spPp/9/P1P1Pp1SP/1P1PGPPR1/1BK6/LN1G3NL b Bs 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "7903cee4a50f0c6f": {
@@ -5872,6 +6431,14 @@
     "sfen": "5pkp1/5n1l1/5G3/9/9/9/9/9/9 b S 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 銀 / 6"
   },
+  "7b241725dab9b52b": {
+    "sfen": "lnsg2snl/3kgr1b1/1pppp2p1/p4pp1p/9/P1P4PP/1P1PPPP2/1BK3SR1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "7b34c37b162f646a": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -5886,6 +6453,14 @@
     "kings": "both",
     "findings": [],
     "where": "第1章「駒とルール」 / 応用練習とまとめテスト / 第1章のまとめテスト / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "7ba2736d97a5c978": {
+    "sfen": "ln2kgsnl/1r2g2b1/pp1spp3/2pp2ppp/9/2PP5/PPB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "7bb8ab6c837f0aea": {
@@ -6077,6 +6652,14 @@
     "sfen": "k8/nlR6/9/P2R5/S8/9/9/9/9 b - 1",
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 飛車で詰ます / 4"
   },
+  "7eae0f72f5997251": {
+    "sfen": "ln4gnl/1r2g1ks1/4pp3/p1pPs1pp1/8p/1PP1PP2P/P4GPP1/2SR2SK1/LN3G1NL b B2Pb 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "7f569ad44f310ebf": {
     "sfen": "2gk5/2s2l3/s1GGb4/2P6/4P4/9/2S6/9/9 b SP 1",
     "level": "ok",
@@ -6140,6 +6723,21 @@
     "sfen": "2k6/9/6b2/6b2/9/9/9/6P2/9 b L 1",
     "where": "第3章「損をしない」 / 両取り・串刺し・王手飛車 / 串刺し / 4"
   },
+  "80d1edcdba8674e5": {
+    "sfen": "ln4gnl/1r2g1ks1/3spp3/p1pP2ppp/9/PpP1PPP1P/1Pb2G1P1/2SR2SK1/LN3G1NL b Pb 1",
+    "level": "fix",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "fix",
+        "ply": 1,
+        "text": "相手の応手 △５四銀(63)（-1203）より、△７二銀(63)（-895）が 308点よい（相手から見て）"
+      }
+    ],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "80e9bdf73d5d7d23": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -6162,6 +6760,14 @@
     "kings": "none",
     "findings": [],
     "where": "飛び級テスト「駒とルール」 / 飛び級テスト / chase-kaku / 34",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "81a297fda72e1527": {
+    "sfen": "ln2gr1nl/1kgs2B2/1pp3sp1/p3pbpPp/3p1pP2/P1PPP2SP/1P2SP3/2KGG2R1/LN5NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "81d7791bec64d33a": {
@@ -6275,6 +6881,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/3g5/3l5/3G5/S1s6/9 b - 1",
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 取られないように / 5"
+  },
+  "8417cd59a6a23351": {
+    "sfen": "ln1g1gsnl/1r1s1k1b1/3ppppp1/p1p5p/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / おさらい: 中飛車と急戦 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "84280de0504a9c90": {
     "findings": [],
@@ -6484,6 +7098,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 金と銀 / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "875e97c53afd78e3": {
+    "sfen": "ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "876a0c32c7983199": {
     "sfen": "9/9/9/9/5N1bp/9/5L3/9/3N2S2 b - 1",
     "level": "ok",
@@ -6650,6 +7272,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 囲いの弱点 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8a2bd654321e112c": {
+    "sfen": "l6nl/1r2ggks1/2nsp1b2/P1pp1pppp/4P4/1BP1SP1PP/1P1P2P2/2G1R1SK1/LN3G1NL b 2P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8a431acc8a610057": {
     "sfen": "8l/6gk1/2p2gs1p/2gl2pp1/2R2p3/2R2b3/6PPP/6SK1/5G1NL b - 1",
     "level": "ok",
@@ -6666,12 +7296,28 @@
     "where": "第6章「終盤の勝ち方」 / 3手詰め入門 / おさらい: 1手詰めと3手詰め / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8a7cd938bdc1e590": {
+    "sfen": "lnsg1gsnl/3k1r1b1/ppppp2p1/5pp1p/9/2P4P1/PP1PPPP1P/1BK3SR1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8aaced8d0999f639": {
     "sfen": "1k7/1sg6/1pp3g2/3p2s2/5pG2/8B/6PPP/7GS/8K b - 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第3章「損をしない」 / 取り合いを読む / 取り合いのまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "8acd2497d9c75066": {
+    "sfen": "l4gsnl/1r1sgk1b1/2npppp2/p1p4pp/1p2P4/2P5P/PPBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "8b148e531eef0dfc": {
@@ -6705,6 +7351,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 囲いの弱点 / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8b668c41403d5127": {
+    "sfen": "lnsg3nl/2k1grs2/1pp1p1bp1/p2p1pp1p/7P1/2P1P1PS1/PP1P1P2P/1BK1G2R1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 棒銀の仕掛け / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8b98d260d4f8c7b5": {
     "sfen": "9/9/9/2n6/3p5/1pK6/9/9/9 b - 1",
     "level": "ok",
@@ -6727,6 +7381,14 @@
     "kings": "none",
     "findings": [],
     "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 中盤の次の一手のまとめ / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "8bf68afdc2fd5e4d": {
+    "sfen": "lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 2",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "8c31612096f358b8": {
@@ -6761,6 +7423,14 @@
     "where": "第6章「終盤の勝ち方」 / 寄せの手筋 / 腹銀 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8cd302f2a68f1f4c": {
+    "sfen": "lns1kgsnl/1r2g2b1/p1pppp1pp/6p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8ce444ab21468a10": {
     "sfen": "9/9/9/9/rb7/9/S8/9/9 b - 1",
     "level": "ok",
@@ -6792,12 +7462,28 @@
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8d8fb46b0bea7ba9": {
+    "sfen": "ln1gkgsnl/1r1s3b1/3ppp2p/p1p3pp1/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8da61f3cb9a4f930": {
     "sfen": "nkl1r4/p1s6/4l4/N1R6/2G6/9/9/9/9 b LP 1",
     "level": "ok",
     "kings": "one-added",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 練習（応用）: 詰みのまとめ / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "8dc5ecb764be91a6": {
+    "sfen": "+B5gnl/2r2g1s1/3sp2k1/p1pp1pppp/3n5/P1P1PPP1P/1P3G1P1/2S3SK1/LN1R1G1NL b LPbp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "8dc6b1051b156b79": {
@@ -6867,6 +7553,14 @@
     "sfen": "ln1g2snl/1rs2kgb1/3pppppp/ppp6/7P1/P8/1PPPPPPSP/1BG4R1/LNS1KG1NL b - 1",
     "where": "第4章「序盤と作戦」 / 棒銀 / 銀を前に出す / 6"
   },
+  "8e774737096d3f35": {
+    "sfen": "ln2kgsnl/1r1sg2b1/p2ppp2p/2p3pp1/1p7/P1PP4P/1PB1PPPP1/3R1K3/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / おさらい: 四間飛車と中飛車 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8e83018c88f6d97a": {
     "sfen": "7k1/3l2gs1/p3L2pp/2R2lG1g/n8/1P3P3/PS7/KG7/9 b P 1",
     "level": "ok",
@@ -6907,6 +7601,14 @@
     "where": "第6章「終盤の勝ち方」 / 応用練習とまとめテスト / 練習（応用）: 受けと攻めの速さ / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "8f3c28b0d92f4a37": {
+    "sfen": "lns1kgsnl/1r2g2b1/3ppp1pp/p1p3p2/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ここまでのおさらい / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "8fc75344e8717069": {
     "sfen": "4l1kb1/4bp1p1/4p3S/5+R1S1/9/3N1L3/9/9/9 b P 1",
     "level": "ok",
@@ -6929,6 +7631,14 @@
     "kings": "none",
     "findings": [],
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / free-capture-gin / 15",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "9001d68a7be8cbd2": {
+    "sfen": "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 棒銀で角の頭をねらう / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "9066fc6270e009b1": {
@@ -7003,6 +7713,14 @@
     "sfen": "4k4/9/9/9/r8/9/9/9/9 b B 1",
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 串刺しと王手飛車 / 2"
   },
+  "917cfac9831dbbfb": {
+    "sfen": "ln3gsnl/1r1sg1kb1/2p1ppp2/p2p3pp/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "919c2f3bf9514d49": {
     "sfen": "p8/1k7/9/+B8/9/9/9/9/9 b SP 1",
     "level": "ok",
@@ -7059,6 +7777,37 @@
     "where": "第6章「終盤の勝ち方」 / 寄せの手筋 / 端玉には端歩 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "92f3911f32d44d6c": {
+    "sfen": "ln3g1nl/2r1g1ks1/3spp3/p2p2pp1/1ppP5/P1P1PPP1p/1PS2G1P1/6SK1/LN1R1G1NL b Bbp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "930500c3e6088ddc": {
+    "sfen": "lnr4nl/3gg1ks1/4pp3/p2PsbpPp/1pP6/P3PPP1P/1PB2G3/2SR2SK1/LN3G1NL b 3P 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "check",
+        "ply": 1,
+        "text": "相手の応手 △７五飛(71)（-1593）より、△５五銀(54)（-1351）が 242点よい（相手から見て）"
+      }
+    ],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "9309ddbcaf34343d": {
+    "sfen": "ln3gsnl/1r2g1kb1/3spp1p1/p2p2p1p/1ppP5/2P2P3/PPB1PGPPP/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "931efe39da5361f1": {
     "sfen": "9/3Ss2gk/4p1gsp/7p1/2p1P4/9/PPPG5/1KS1R4/9 b - 1",
     "level": "ok",
@@ -7073,6 +7822,14 @@
     "kings": "both",
     "findings": [],
     "where": "第1章「駒とルール」 / 応用練習とまとめテスト / 練習（応用）: 駒を取る / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "93accf2105174463": {
+    "sfen": "lnsgk1snl/4gr1b1/1pp1p2pp/p2p1pp2/9/P1P4PP/1P1PPPP2/1B1K2SR1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 舟囲いを組む / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "93cf80a825d0b2a0": {
@@ -7306,6 +8063,14 @@
     "sfen": "9/7lk/7Ns/6GS1/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-shiri-kin / 13"
   },
+  "96b8bc23fdced0a2": {
+    "sfen": "lns4nl/1k1g1r1b1/1ppg3s1/p2pp4/4PppSp/P1P5P/1P1PSP3/1BK1G2R1/LN1G3NL b P2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 棒銀の仕掛け / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "96c16a0a07ae4dc8": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7337,6 +8102,21 @@
     "level": "ok",
     "sfen": "lnsg2snl/1r3kgb1/1p2p1ppp/p1pp1p3/7P1/7S1/PPPPPPP1P/1BG4R1/LNS1KG1NL b - 1",
     "where": "第4章「序盤と作戦」 / 棒銀 / 攻めの数と２四歩 / 7"
+  },
+  "9718ce9a891e5acd": {
+    "sfen": "ln3g1nl/1r2g1ks1/3Bpp3/p1pPs1ppp/9/1pP2P2P/PPS1PGPP1/3R2SK1/LN3G1NL b Pb 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "reply",
+        "level": "check",
+        "ply": 1,
+        "text": "相手の応手 △１五歩(14)（-916）より、△６三銀(54)（-763）が 153点よい（相手から見て）"
+      }
+    ],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 仕掛けのまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "978a4948e2ad407c": {
     "findings": [
@@ -7733,6 +8513,14 @@
     "sfen": "lnsg2snl/3kgr1b1/ppp1p2p1/3p1pp1p/9/2P1P2PP/PP1P1PP2/1BK3SR1/LNSG1G1NL b - 1",
     "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 美濃囲いのうすい所 / 8"
   },
+  "9c8366c57928a075": {
+    "sfen": "lnsg2snl/3kgr1b1/1pp1p2pp/p2p1pp2/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 美濃囲いのうすい所 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "9ce51c60f59fc649": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7781,6 +8569,14 @@
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 串刺しと王手飛車 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "9d9071514fb5540b": {
+    "sfen": "ln1g3nl/1ks2r3/1ppgpsbp1/p2p1pp1p/6PP1/P1P1P2SP/1P1P1P3/1BKSG2R1/LN1G3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "9d91d42eae1d65c7": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7805,6 +8601,22 @@
     "sfen": "4k4/3pBsS2/5G3/9/9/9/9/9/9 b S 1",
     "where": "第2章「王手と詰み」 / 練習: 1手詰め① / 練習: 銀 / 1"
   },
+  "9de7b524ff87c7de": {
+    "sfen": "ln5nl/1r2ggks1/4ppb2/p2ps3p/2P3p2/Pp1PPP1SP/1PBS1G3/3R2GK1/LN5NL b 2P2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "9e2f4695681dbc3d": {
+    "sfen": "lns1kgsnl/1r2g2b1/2p1pppp1/p2p4p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "9e5dc005f6ea19bb": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -7812,6 +8624,14 @@
     "level": "ok",
     "sfen": "lnsgkgsnl/1r5b1/ppp1pppp1/3p4p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
     "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / おさらい: 中飛車と急戦 / 7"
+  },
+  "9e7e99d0e9926db3": {
+    "sfen": "ln1gkgsnl/1r1s3b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / おさらい: 四間飛車と中飛車 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "9e86975d95225019": {
     "sfen": "8k/7pg/8N/9/1r7/2G6/9/9/9 b G 1",
@@ -7901,6 +8721,14 @@
     "sfen": "ln1g1gsnl/1r1s2kb1/2p1ppp1p/p2p3p1/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1",
     "where": "第7章「戦法」 / 四間飛車 / 片美濃から本美濃へ / 8"
   },
+  "9f9275cb6fc5e078": {
+    "sfen": "ln3gsnl/1r1sg1kb1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "9fa24d454a17e213": {
     "sfen": "k6l1/sg7/ppp6/9/7Gp/7N1/1PP2N3/1SG6/1K7 b P 1",
     "level": "ok",
@@ -7973,6 +8801,14 @@
     "sfen": "1p7/1l7/9/9/1Sp6/P8/9/9/9 b - 1",
     "where": "第3章「損をしない」 / 取られない・守る / 逃げる / 7"
   },
+  "a06e5ee21f059ad1": {
+    "sfen": "lns4n1/3g1r3/1p1kpgsp1/p1pp2p2/5pPPS/P1P1P4/1P1P1P3/2KSG2R1/LN1G3N1 b BLPblp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a07bb2f7d90026e9": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -8005,12 +8841,28 @@
     "where": "第6章「終盤の勝ち方」 / 応用練習とまとめテスト / 練習（応用）: 受けと攻めの速さ / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "a0dece838d56750b": {
+    "sfen": "ln3gsnl/4g1kb1/1r2pp3/2pps1ppp/pp7/P1PPPP1PP/1PB2GP2/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a13ad60cfc8b5c3d": {
     "sfen": "9/9/9/9/3n5/4P1s2/4R2s1/9/9 b - 1",
     "level": "ok",
     "kings": "none",
     "findings": [],
     "where": "飛び級テスト「駒とルール」 / 飛び級テスト / chase-hi / 29",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "a17f837723386878": {
+    "sfen": "ln1gkgsnl/1r1s3b1/pppppp1p1/6p1p/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車ってなに？ / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "a198d319e4f4a9a3": {
@@ -8189,6 +9041,14 @@
     "sfen": "9/9/9/9/9/6l2/7Gs/6Ss1/9 b - 1",
     "where": "飛び級テスト「損をしない」 / 飛び級テスト / take-attacker / 9"
   },
+  "a40d6b5f31e48dad": {
+    "sfen": "ln1g1gsnl/1ks2r3/ppp1p1bp1/3p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 振り飛車と戦うまとめ / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a43082f92f07c9aa": {
     "sfen": "9/4k4/r2Rpl3/3gB1N2/2G4B1/9/9/5N3/9 b GP 1",
     "level": "ok",
@@ -8269,6 +9129,14 @@
     "sfen": "9/9/2r6/9/9/2R6/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 反則 / おさらい: 成る・成らない / 7"
   },
+  "a64cc35ef9f1ca65": {
+    "sfen": "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PP2/1BK1G1SR1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 振り飛車と戦うまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a6791845f66e2509": {
     "findings": [
       {
@@ -8347,6 +9215,14 @@
     "where": "第2章「王手と詰み」 / はじめての一局 / おさらい: 勝負の決まり方と棋譜 / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "a80c6e0d143a8115": {
+    "sfen": "l5gnl/1r3gks1/2nspp3/p1pp2ppp/3P5/P1P1PPP1P/1Pb2G1P1/2S3SK1/LN1R1G1NL b Pb 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 四間飛車のさばき / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "a82e70cfb3a5c47e": {
     "findings": [
       {
@@ -8416,6 +9292,14 @@
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / 応用練習とまとめテスト / 練習（応用）: 詰みのまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "a90e279e3535141a": {
+    "sfen": "ln1g3nl/1ks4r1/1pp2gs2/p2pP1p1p/5pPS1/P1P5P/1PbPSP3/2K1G2R1/LN1G3NL b 2Pbp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 仕掛けのまとめ / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "a90e462554bc5004": {
@@ -8678,6 +9562,29 @@
     "where": "第5章「中盤の戦い方」 / 駒得の技 / 取る順番 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "aebd946de7f35163": {
+    "sfen": "lnsgkgsnl/1r5b1/1pp1pp1pp/p2p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "worse",
+        "level": "check",
+        "ply": 0,
+        "text": "最善 ▲２二角成(88)（+128）が、正解 ▲６六歩(67)（-83）より 211点よい"
+      }
+    ],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / おさらい: 仕掛け / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "aefc295138173a2e": {
+    "sfen": "ln3gsnl/1r2g1kb1/3spp3/p1pp2ppp/4P4/PpP2P2P/1PBPS1PP1/4R1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "af025181141986e2": {
     "sfen": "6gnk/8l/5+R+Pp1/5+B3/3s3R1/9/4s2PP/4G1SK1/5G1N1 b SN2p 1",
     "level": "ok",
@@ -8887,6 +9794,14 @@
     "sfen": "9/9/2p5g/9/9/9/9/3S5/2NRN4 b - 1",
     "where": "第5章「中盤の戦い方」 / 中盤の考え方 / 大駒を働かせる / 9"
   },
+  "b26a0537996f309c": {
+    "sfen": "lns2gsnl/1r2g1kb1/p3pp1p1/2pp2p1p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / おさらい: 中飛車と急戦 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "b29046491a266993": {
     "sfen": "9/3p1P1gk/pG2l2sp/N6p1/5N1ns/3R5/PP6g/1SG1l4/1K7 b - 1",
     "level": "ok",
@@ -8901,6 +9816,14 @@
     "kings": "both",
     "findings": [],
     "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 攻めるか守るか / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "b36ed24d6b6c09ec": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2pp1/1p1P4p/2P2P3/PPB1PGPPP/2SR2SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "b3a100fda38d63e4": {
@@ -9093,6 +10016,14 @@
     "sfen": "4nk3/9/5P3/9/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-atama-kin-drop / 27"
   },
+  "b6dd4ae92a6814a3": {
+    "sfen": "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2P1/1P1P1PP1P/1BK3SR1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 舟囲いを組む / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "b6e99c2b9afc7b2d": {
     "sfen": "6p2/1p2g3k/3pr4/9/9/4P4/9/9/9 b L 1",
     "level": "check",
@@ -9147,6 +10078,14 @@
     "level": "ok",
     "sfen": "ln3gsnl/1r1sgk1b1/4ppp1p/p1pp3p1/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1",
     "where": "第7章「戦法」 / 中飛車 / 中飛車の美濃囲い / 9"
+  },
+  "b7c8e3229e7281f4": {
+    "sfen": "l4gsnl/3rg1kb1/3s1p3/p1pp2ppp/1p1np4/P1P2P1PP/1P1P1SP2/4R1SK1/LN1GBG1NL b p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "b7d147f96c9e9afc": {
     "findings": [],
@@ -9264,12 +10203,28 @@
     "where": "第5章「中盤の戦い方」 / 駒得の技 / 取る順番 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "ba3b75aaea9c8871": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 銀を５筋に出す / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "ba8908bbd407269f": {
     "sfen": "9/9/6s2/7p1/6G2/5P3/G8/9/9 b - 1",
     "level": "ok",
     "kings": "none",
     "findings": [],
     "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 遊び駒を働かせる / 1",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "bab44552a58472dd": {
+    "sfen": "lnsg3nl/2k1grs2/1pp1p1b2/p5ppp/3p1pP2/2P1P2SP/PP1P1P3/1BK1G2R1/LNSG3NL b p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "bad0c53532e15fff": {
@@ -9348,6 +10303,14 @@
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 寄せの考え方 / 終盤は速さ / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "bbb2a4a4b9a0d1d6": {
+    "sfen": "lnsg1gsnl/1r3k1b1/2pppp1pp/p5p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ８筋を守って玉を囲う / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "bbbdf6a1c4659365": {
@@ -9847,6 +10810,14 @@
     "sfen": "9/9/9/9/5l1l1/9/5S3/9/9 b - 1",
     "where": "第1章「駒とルール」 / 金・銀 / 金・銀で両取り / 6"
   },
+  "c3d40b454ea823a5": {
+    "sfen": "ln4gnl/2r1g1ks1/3sBp3/p2pP1ppp/1pp6/P1P2P1PP/1P1PS1P2/4R1SK1/LN1G1G1NL b Pb 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 中飛車 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "c3d992221f29fc55": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -9877,6 +10848,14 @@
     "kings": "both",
     "findings": [],
     "where": "第5章「中盤の戦い方」 / 応用練習とまとめテスト / 第5章のまとめテスト / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "c46f7bdecabe7353": {
+    "sfen": "ln4s1l/2r1ggk2/3sppn1b/p1p3ppp/1p1SP4/P1P2PPPP/1PBP5/4R1SK1/LN1G1G1NL b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 中飛車の５筋の歩交換 / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "c478eb8c48af209f": {
@@ -10117,6 +11096,14 @@
     "where": "第3章「損をしない」 / 練習: 1手詰め② / 練習: 飛車で詰ます / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "c80bfa168c6c013d": {
+    "sfen": "l4g1nl/1r2g1ks1/2nsp1b2/p1pp1pp1p/Pp2P2p1/2P1SP1PP/1PBP2P2/2G1R1SK1/LN3G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 角交換と中飛車のまとめ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "c80debeb2818f06b": {
     "findings": [
       {
@@ -10155,6 +11142,14 @@
     "level": "ok",
     "sfen": "9/b1k6/9/9/9/9/9/9/9 b N 1",
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 串刺しと王手飛車 / 4"
+  },
+  "c8e9b293878f50d4": {
+    "sfen": "ln4snl/1r1g1g1b1/3s3k1/p1ppPpppp/1p2S4/P1P2PP1P/1PBP3P1/4R1SK1/LN1G1G1NL b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "c8eee87446445828": {
     "sfen": "2kg5/1ns6/9/9/1L+R6/9/6Gs1/9/8K b gp 1",
@@ -10217,6 +11212,14 @@
     "where": "第6章「終盤の勝ち方」 / 応用練習とまとめテスト / 第6章のまとめテスト / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "c99516d12ff9f462": {
+    "sfen": "ln4gnl/1r2g1ks1/3spp3/p1pP2ppp/9/PpP1PPP1P/1P+b2G1P1/2SR2SK1/LN3G1NL b Pb 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 仕掛けのまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "c99e4b5a6dd50a5b": {
     "sfen": "8l/7k1/5gspp/5+P1N1/6+R2/2n2R3/1+p4PPP/6SK1/7NL b GSp 1",
     "level": "ok",
@@ -10256,6 +11259,14 @@
     "level": "ok",
     "sfen": "9/9/9/3n5/3Gp4/9/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 金・銀 / 金の動き / 7"
+  },
+  "ca38998149b30a7d": {
+    "sfen": "lnsg1r1nl/2k1g1s2/1pp1p1bp1/p2p1pp1p/6PP1/2P1P2S1/PP1P1P2P/1BK1G2R1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "ca6b4b20055d7ca8": {
     "sfen": "k8/1n1+P5/9/9/9/9/9/9/9 b GP 1",
@@ -10329,6 +11340,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 速さの勝負 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "cbdad952cc62a5c8": {
+    "sfen": "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 角交換と中飛車のまとめ / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "cc0f458c8238b000": {
     "sfen": "9/8k/6Nln/5+B3/5L3/9/3s5/9/4K4 b g 1",
     "level": "fix",
@@ -10350,6 +11369,14 @@
     "kings": "none",
     "findings": [],
     "where": "第3章「損をしない」 / 取られない・守る / 守りのまとめ / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "cc29290656572cdc": {
+    "sfen": "ln3gsnl/1r1sg1kb1/4pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "cc48b8cdd7422193": {
@@ -10407,6 +11434,14 @@
     "level": "ok",
     "sfen": "9/9/9/9/9/3g5/4Gb3/9/9 b - 1",
     "where": "第1章「駒とルール」 / 成る・成らない / おさらい: 取る・打つ / 7"
+  },
+  "cdcb9909b1b6f25d": {
+    "sfen": "lnsgkgsnl/1r5b1/p1pppp1p1/6p1p/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ここまでのおさらい / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "cdd245a1421b3b64": {
     "sfen": "7g1/8k/6+B1g/8B/9/9/9/9/9 b G 1",
@@ -10520,6 +11555,14 @@
     "sfen": "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/2P4P1/PP1PPPP1P/1BG4R1/LNS1KGSNL b - 1",
     "where": "第4章「序盤と作戦」 / 序盤の基本と玉を囲う理由 / 玉と飛車は離す / 7"
   },
+  "d025ff93b1966081": {
+    "sfen": "l6nl/4ggks1/2nspp3/p1pp1Pppp/9/P1PPP2PP/1+rBR1GP2/6SK1/LN3G1NL b BPsp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "d070039ea6a56406": {
     "sfen": "1k7/plg6/R8/1+BB6/9/9/9/9/9 b SN 1",
     "level": "ok",
@@ -10534,6 +11577,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 金・銀 / 金・銀で両取り / 4",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "d099157e9c133fd1": {
+    "sfen": "ln3gsnl/1r2gk1b1/3spp3/p1pp2ppp/4P4/1pP2P2P/PPBPS1PP1/4R1SK1/LN1G1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d0cffdaa1d480544": {
@@ -10655,6 +11706,14 @@
     "sfen": "9/9/9/n8/9/1p7/9/4p4/5B3 b - 1",
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 全部の駒 / 4"
   },
+  "d2d473462120ae56": {
+    "sfen": "lnsg3nl/1k3r1b1/1pp1pg1p1/p2p1ps2/7P1/P1P1PP1Sp/1P1P5/1BKSG2R1/LN1G3NL b P2p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "d301f51e554170cd": {
     "sfen": "1k7/1sg6/1pp6/9/5gpg1/4P4/2PP1PPP1/6GS1/7K1 b S 1",
     "level": "ok",
@@ -10717,6 +11776,14 @@
     "kings": "both",
     "findings": [],
     "where": "第1章「駒とルール」 / 応用練習とまとめテスト / 練習（応用）: 両取りと打つ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "d4168472b21927aa": {
+    "sfen": "ln2kgsnl/1r1sg2b1/p1p1pp1p1/3p2p1p/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 片美濃から本美濃へ / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d45d3167f9138cbe": {
@@ -10951,6 +12018,22 @@
     "where": "第5章「中盤の戦い方」 / 練習: 中盤の次の一手 / 練習: 数の攻めと駒得 / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "d7f30c089136bd59": {
+    "sfen": "l2r3nl/4gg1s1/2n1pp1k1/P1p1s1ppp/Bp1p5/2PbPPPPP/1P3G1S1/2S3GK1/LN1R3NL b Pp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "d81662484954edea": {
+    "sfen": "ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / おさらい: 仕掛け / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "d81a0cd93e8a00f6": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -11028,6 +12111,14 @@
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 囲いの弱点 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "d8ffa8dcf1441966": {
+    "sfen": "ln3gsnl/2r1g1kb1/3spp3/3p2ppp/pp2PS3/P1p2P2P/1P1P2PP1/4R1SK1/LN1GBG1NL b p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 4",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "d9c5dc7bba506ea9": {
@@ -11126,6 +12217,14 @@
     "where": "第6章「終盤の勝ち方」 / 寄せの手筋 / 受けの手筋 / 6",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "dbb71a0279fb7afe": {
+    "sfen": "l3g1snl/5gkb1/1rns1p3/2ppp1ppp/5P3/pPPPP1PPP/LSBR1GN2/6SK1/1N3G2L b 2P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 第7章のまとめテスト / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "dbd15e491926a209": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -11133,6 +12232,29 @@
     "level": "ok",
     "sfen": "7kl/8p/8S/9/9/9/9/9/9 b G 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-kin-drop / 20"
+  },
+  "dbe218fe8cee4a16": {
+    "sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 四間飛車 / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "dbf92947fbde61fa": {
+    "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "check",
+    "kings": "both",
+    "findings": [
+      {
+        "kind": "worse",
+        "level": "check",
+        "ply": 0,
+        "text": "最善 ▲２六歩(27)（+122）が、正解 ▲６六歩(67)（-38）より 160点よい"
+      }
+    ],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車ってなに？ / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "dc039766be89d178": {
     "sfen": "5s3/9/3k5/g3n4/9/9/P5PPP/G1S4GS/8K b B 1",
@@ -11394,6 +12516,14 @@
     "sfen": "9/9/9/9/6+P2/9/9/9/9 b - 1",
     "where": "第1章「駒とルール」 / 練習: ルール / 練習: 成る / 4"
   },
+  "e0e30f5cd42fa8af": {
+    "sfen": "ln5nl/2r2gks1/3spgb2/p1pp1ppp1/Pp2P3p/2P1SPPPP/1PBP2N2/4RGSK1/LN3G2L b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 角交換と中飛車のまとめ / 10",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "e0ec137fd5278bbd": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -11649,6 +12779,14 @@
     "where": "第1章「駒とルール」 / 取る・打つ（持ち駒） / おさらい: 駒の動き / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "e5ed2cfefb6a46e1": {
+    "sfen": "ln2kgsnl/1r1sg2b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 角交換と中飛車のまとめ / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "e5f09efe45a11e07": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -11836,12 +12974,36 @@
     "sfen": "lnsg1gsnl/1r3k1b1/1pppppppp/p8/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1",
     "where": "第4章「序盤と作戦」 / 序盤の基本と玉を囲う理由 / 序盤の基本のまとめ / 6"
   },
+  "e91e82e54e0ee55d": {
+    "sfen": "ln3gsnl/1r1sgk1b1/p1ppppp2/7pp/1p2P4/2P6/PPBP1PPPP/4R1K2/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法の囲い / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "e93281e1473ade4b": {
+    "sfen": "ln5nl/1kgg1r3/1pp3sp1/p1s3pPp/3Ppp3/P1P1P1P1P/1PN1SP3/2K1GS1R1/L2G3NL b BPb 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 居飛車の急戦 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "e94da70b42e8e143": {
     "sfen": "2k6/2sg5/2pp5/9/9/4B4/5gR2/r4K3/2B3g2 b P 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第2章「王手と詰み」 / いろいろな王手とかわし方 / 両王手・開き王手・移動合 / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "e95426f2d1262606": {
+    "sfen": "ln1g1gsnl/1r1s2kb1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R2SK1/LNSG1G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / 四間飛車のまとめ / 7",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "e9b1b3b26c91c2bb": {
@@ -11992,6 +13154,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 取る・打つ（持ち駒） / おさらい: 駒の動き / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "ec4f17d39e5a998d": {
+    "sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4PP/PP1PPPP2/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 振り飛車と戦う方針 / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "ec5fe1b7d6b8ef54": {
@@ -12188,6 +13358,14 @@
     "sfen": "ln2kgsnl/1r1sg2b1/ppp1ppppp/3p5/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1",
     "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 戦法のまとめ / 1"
   },
+  "ee9a5fe43482f417": {
+    "sfen": "lns1kgsnl/1r2g2b1/p1pppppp1/8p/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / ５筋の位を取る / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "ef2c6e228ee945ce": {
     "sfen": "9/kg7/ps7/1pS6/nn1Gb4/3S5/4P2PP/l5GS1/7K1 b - 1",
     "level": "ok",
@@ -12252,6 +13430,14 @@
     "sfen": "6kl1/4Bg1g1/7S1/9/5L3/9/9/9/9 b G 1",
     "where": "第6章「終盤の勝ち方」 / 練習: 3手詰め / 練習: 3手詰め④ / 5"
   },
+  "efeb95c61bd9b358": {
+    "sfen": "lnsgkgsnl/1r5b1/2p1ppppp/p2p5/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 角交換と中飛車のまとめ / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f03896bf6e2e3985": {
     "sfen": "9/kn7/3+R5/9/9/3N5/9/9/9 b N 1",
     "level": "ok",
@@ -12275,6 +13461,14 @@
     "level": "ok",
     "sfen": "lnsgkgsnl/1r5b1/ppppp1ppp/5p3/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
     "where": "第4章「序盤と作戦」 / 攻めと守りの考え方 / おさらい: 囲いと考え方 / 3"
+  },
+  "f0ca19d4e8daa4da": {
+    "sfen": "ln4gnl/1r2gskb1/3spp3/2pp2ppp/P3P4/1pP2PP1P/1PBP3P1/4RSSK1/LN1G1G1NL b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 8",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "f0daf886875f81fe": {
     "sfen": "9/9/9/1p7/2P1p4/1P7/4P4/9/9 b - 1",
@@ -12442,12 +13636,28 @@
     "sfen": "9/9/9/9/9/2PPP4/3N5/9/9 b - 1",
     "where": "第1章「駒とルール」 / 歩・香・桂 / 桂の動き / 5"
   },
+  "f2eeffcc377ee17d": {
+    "sfen": "lnsgkgsnl/1r5b1/3ppp1pp/p1p3p2/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 四間飛車 / ８筋を守って玉を囲う / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f2f5c28f0aedd979": {
     "sfen": "9/9/9/9/1b1b5/9/9/9/1N7 b - 1",
     "level": "ok",
     "kings": "none",
     "findings": [],
     "where": "第3章「損をしない」 / 練習: 駒得と受けの次の一手 / 練習: 両取り / 6",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "f3125c32ef7ec73c": {
+    "sfen": "ln4g1l/r3gskb1/3sppn2/p2p3p1/2p1PSP1p/PpP2P2P/1PBP2NP1/2G3SK1/LN2RG2L b P 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 3",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "f316e8a27b395efb": {
@@ -12522,6 +13732,14 @@
     "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL b - 1",
     "where": "第2章「王手と詰み」 / はじめての一局 / 棋譜どおりに指す / 6"
   },
+  "f3d8353fced5642f": {
+    "sfen": "ln2kgsnl/1r2g2b1/3spp3/p1pp2ppp/1p7/2PP1P3/PPB1PGPPP/3R2SK1/LNS2G1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 四間飛車 / 2",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f3efcb7643943a02": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -12537,6 +13755,14 @@
     "level": "ok",
     "sfen": "5gk2/5n3/4NBB2/9/9/9/9/9/9 b S 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-gin / 26"
+  },
+  "f40c7afeb1a99d26": {
+    "sfen": "ln4snl/1r3gkb1/4gp3/p2ps1ppp/4RS3/PPpB1P2P/3P2PP1/1p4SK1/LN2GG1NL b 3p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 応用練習とまとめテスト / 練習（応用）: 中飛車 / 5",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "f428c2a4c6faa50b": {
     "findings": [],
@@ -12690,6 +13916,14 @@
     "sfen": "9/9/9/1b1g5/9/9/9/3N5/9 b - 1",
     "where": "第1章「駒とルール」 / 練習: 駒の動き / 練習: 全部の駒 / 6"
   },
+  "f774cc0ba91039d4": {
+    "sfen": "lnsg3nl/5rsb1/1ppkp4/3p1pg1p/p6p1/2P1P2SP/PP1P1P3/1BK1G2R1/LNSG3NL b 3p 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 練習: 戦法の狙い / 練習: 居飛車の急戦 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f7c786ddf3744ded": {
     "sfen": "6k2/5s1n1/3R5/8R/9/9/9/9/9 b G 1",
     "level": "ok",
@@ -12730,6 +13964,14 @@
     "where": "第5章「中盤の戦い方」 / 駒得の技 / 守りがあっても本物の狙い / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "f845b433af66c080": {
+    "sfen": "lnsgk1snl/4gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 棒銀で角の頭をねらう / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f87939a8a0f6ea2f": {
     "findings": [],
     "how": "水匠5 FV_SCALE=24 3000000局面",
@@ -12738,12 +13980,28 @@
     "sfen": "3k5/9/3GG4/9/9/9/9/9/9 b - 1",
     "where": "飛び級テスト「王手と詰み」 / 飛び級テスト / mate-atama-kin-move / 29"
   },
+  "f8847cb51d118163": {
+    "sfen": "lnsg2snl/3kgr1b1/ppppp2pp/5pp2/9/P1P4PP/1P1PPPP2/1B4SR1/LNSGKG1NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 舟囲いを組む / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "f8dfdf9860fcf7f6": {
     "sfen": "ln7/1k2g4/1pR6/9/3B5/6+p2/6PPP/4G1SK1/5G1NL b Bsp 1",
     "level": "ok",
     "kings": "both",
     "findings": [],
     "where": "第6章「終盤の勝ち方」 / 練習: 1手詰め③（実戦の形） / 練習: 大駒 / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "f8e84df9ed21856b": {
+    "sfen": "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 居飛車で振り飛車と戦う / 棒銀で角の頭をねらう / 10",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "f9042070e3b8037d": {
@@ -12792,6 +14050,14 @@
     "kings": "none",
     "findings": [],
     "where": "第1章「駒とルール」 / 反則 / おさらい: 成る・成らない / 3",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "fa041d27782b5654": {
+    "sfen": "ln1g4l/1ks1grs2/1pp1p1n2/3p2ppp/p4p3/P1P1P1P1P/1P1P1PS2/2KSG2R1/LN1G3NL b Bbp 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / 棒銀の仕掛け / 8",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "fa20963214d77943": {
@@ -13068,6 +14334,14 @@
     "where": "第6章「終盤の勝ち方」 / 練習: 終盤の次の一手 / 練習: 終盤のまとめ / 5",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
+  "fcaadf5952dcdd64": {
+    "sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 中飛車 / 中飛車ってなに？ / 9",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
   "fcc2e7b7dcaff095": {
     "sfen": "2l4k1/6gs1/3n3pp/4bl3/9/2P6/PPS2l3/1KG1N4/9 b R 1",
     "level": "ok",
@@ -13137,6 +14411,14 @@
       }
     ],
     "where": "第1章「駒とルール」 / 成る・成らない / 成って攻める / 7",
+    "how": "水匠5 FV_SCALE=24 3000000局面"
+  },
+  "fdec88ea0572f607": {
+    "sfen": "lnsgkgsnl/1r5b1/1pppppppp/p8/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1",
+    "level": "ok",
+    "kings": "both",
+    "findings": [],
+    "where": "第7章「戦法」 / 仕掛けと相手への応じ方 / おさらい: 仕掛け / 9",
     "how": "水匠5 FV_SCALE=24 3000000局面"
   },
   "fdefe9ccc1093b08": {

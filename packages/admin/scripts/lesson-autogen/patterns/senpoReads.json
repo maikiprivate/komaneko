@@ -1,0 +1,5185 @@
+{
+  "judge|l1s1kgsnl/1r2g2b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲９五歩(96)（+496）が、正解 ▲２八玉(38)（+107）より 389点よい"
+    ]
+  },
+  "judge|l1s2gsnl/1r2g1kb1/2n1pp2p/p1pp2pp1/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l1s2gsnl/1r2g1kb1/2n1pppp1/p1pp4p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲６六歩(67)（-67）が、正解 ▲５七銀(68)（-637）より 570点よい"
+    ]
+  },
+  "judge|l1s2gsnl/1r2gk1b1/2n1ppp1p/p1pp3p1/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1|7i6h|使っていない駒を、まん中の戦いに使うにゃ。まん中へ出ていく1手目を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l1s2gsnl/1r2gk1b1/2npppp2/p1p4pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲７五歩(76)（+195）が、正解 ▲２八玉(38)（+5）より 190点よい"
+    ]
+  },
+  "judge|l1sg1gsnl/1r3k1b1/2n1pp2p/p1pp2pp1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l1sg1gsnl/1r3k1b1/p1npppp2/2p4pp/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5i4h|玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l1sg1gsnl/1r4kb1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R2K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l2g1gsnl/1r1s1k1b1/2n1pp3/p1pp2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲６五歩(66)（+150）が、正解 ▲４六歩(47)（-11）より 161点よい"
+    ]
+  },
+  "judge|l2g1gsnl/1r1s2kb1/2n1pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l2g1gsnl/1r1s2kb1/2n1ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲６六歩(67)（+82）が、正解 ▲５七銀(68)（-397）より 479点よい"
+    ]
+  },
+  "judge|l4gsnl/1r1sg1kb1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲６六歩(67)（+37）が、正解 ▲５七銀(68)（-437）より 474点よい"
+    ]
+  },
+  "judge|l4gsnl/1r1sg1kb1/2nppp3/p1p3ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l4gsnl/1r1sg1kb1/2npppp2/p1p4pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲１六歩(17)（+15）が、正解 ▲５七銀(68)（-461）より 476点よい"
+    ]
+  },
+  "judge|l4gsnl/1r1sg1kb1/p1n1ppp2/2pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲５九飛(58)（+31）が、正解 ▲５七銀(68)（-473）より 504点よい"
+    ]
+  },
+  "judge|l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲６六歩(67)（+68）が、正解 ▲５七銀(68)（-428）より 496点よい"
+    ]
+  },
+  "judge|l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1|7i6h|使っていない駒を、まん中の戦いに使うにゃ。まん中へ出ていく1手目を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲１六歩(17)（+38）が、正解 ▲５七銀(68)（-427）より 465点よい"
+    ]
+  },
+  "judge|l4gsnl/1r1sgk1b1/2nppp3/p1p3ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l4gsnl/1r1sgk1b1/2npppp2/p1p4pp/1p2P4/2P5P/PPBP1PPP1/4R1SK1/LNSG1G1NL b - 1|7i6h|使っていない駒を、まん中の戦いに使うにゃ。まん中へ出ていく1手目を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|l4gsnl/1r1sgk1b1/p1npppp2/2p4pp/1p2P4/2P5P/PPBP1PPP1/4R2K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1g1gsnl/1ks2r3/ppp1p1bp1/3p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1|2g2f|棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1g1gsnl/1r1s1k1b1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1g1gsnl/1r1s1k1b1/3ppppp1/p1p5p/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5i4h|玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1g1gsnl/1r1s1k1b1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+168）が、正解 ▲６六歩(67)（-91）より 259点よい"
+    ]
+  },
+  "judge|ln1g1gsnl/1r1s2kb1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R2SK1/LNSG1G1NL b - 1|6i5h|片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/3ppp2p/p1p3pp1/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/3ppppp1/p1p5p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1|2h5h|中飛車の形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/4pp3/p1pp2ppp/1p7/2PP5/PPB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲６五歩(66)（+506）が、正解 ▲４六歩(47)（+160）より 346点よい"
+    ]
+  },
+  "judge|ln1gkgsnl/1r1s3b1/p1p1pp2p/3p2pp1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1|4h3h|玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pp1ppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pp1pppp1p/2p4p1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|5g5f|中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/ppp1pp1pp/3p2p2/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1|2h6h|角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/ppp1pp1pp/3p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+135）が、正解 ▲６六歩(67)（-112）より 247点よい"
+    ]
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pppppp1p1/6p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲３八銀(39)（+104）が、正解 ▲６六歩(67)（-52）より 156点よい"
+    ]
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pppppp1p1/6p1p/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pppppp1pp/6p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+88）が、正解 ▲６六歩(67)（-74）より 162点よい"
+    ]
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pppppp1pp/6p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pppppp2p/6pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+335）が、正解 ▲６六歩(67)（+128）より 207点よい"
+    ]
+  },
+  "judge|ln1gkgsnl/1r1s3b1/pppppp2p/6pp1/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+184）が、正解 ▲６八飛(28)（-36）より 220点よい"
+    ]
+  },
+  "judge|ln2kgsnl/1r1sg2b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln2kgsnl/1r1sg2b1/4pp3/p1pp2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲６五歩(66)（+285）が、正解 ▲４六歩(47)（-38）より 323点よい"
+    ]
+  },
+  "judge|ln2kgsnl/1r1sg2b1/p1p1pp1p1/3p2p1p/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln2kgsnl/1r1sg2b1/p2ppp2p/2p3pp1/1p7/P1PP4P/1PB1PPPP1/3R1K3/LNSG1GSNL b - 1|4h3h|玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln2kgsnl/1r1sg2b1/p3pp2p/2pp2pp1/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲６五歩(66)（+155）が、正解 ▲２八玉(38)（-25）より 180点よい"
+    ]
+  },
+  "judge|ln2kgsnl/1r1sg2b1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/2p1ppp2/p2p3pp/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/2p1pppp1/p2p4p/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/3pppppp/p1p6/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1|4h3h|玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/4pp1p1/p1pp2p1p/1p7/2PP1P2P/PPB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/4pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|あと1手で「高美濃囲い」ができるにゃ。完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|まん中の攻めの数を、1つ足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sgk1b1/4pp3/p1pp2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲６五歩(66)（+122）が、正解 ▲４六歩(47)（-105）より 227点よい"
+    ]
+  },
+  "judge|ln3gsnl/1r1sgk1b1/4ppp1p/p1pp3p1/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sgk1b1/p1ppppp2/7pp/1p2P4/2P6/PPBP1PPPP/4R1K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|ln3gsnl/1r1sgk1b1/p3pp3/2pp2ppp/1p7/P1PP4P/1PB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/1ppppp1pp/p5p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/2p1pppp1/p2p4p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/3ppp1pp/p1p3p2/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1|5i4h|玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/3pppp1p/p1p4p1/1p2P4/2P5P/PPBP1PPP1/4R4/LNSGKGSNL b - 1|5i4h|玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/p1pppp1pp/6p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1|8h7g|相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/p1pppppp1/8p/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1|2h5h|中飛車の形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1|2h5h|中飛車の形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/p3pp1p1/2pp2p1p/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1|3h2h|玉を、美濃囲いの玉の場所に入れるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲６五歩(66)（+212）が、正解 ▲２八玉(38)（-13）より 225点よい"
+    ]
+  },
+  "judge|lns1kgsnl/1r2g2b1/pp1ppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２二角(88)（+232）が、正解 ▲６六歩(67)（-66）より 298点よい"
+    ]
+  },
+  "judge|lns1kgsnl/1r2g2b1/ppp1pp1pp/3p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+86）が、正解 ▲６六歩(67)（-85）より 171点よい"
+    ]
+  },
+  "judge|lns1kgsnl/1r2g2b1/pppppp1p1/6p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+75）が、正解 ▲６六歩(67)（-95）より 170点よい"
+    ]
+  },
+  "judge|lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns1kgsnl/1r2g2b1/pppppp2p/6pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲７八金(69)（+345）が、正解 ▲６六歩(67)（+111）より 234点よい"
+    ]
+  },
+  "judge|lns1kgsnl/1r2g2b1/ppppppp1p/7p1/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|5g5f|中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns2gsnl/1r2g1kb1/2p1pp1p1/p2p2p1p/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns2gsnl/1r2g1kb1/2ppppp2/p6pp/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1|4h3h|玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns2gsnl/1r2g1kb1/p3pp1p1/2pp2p1p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns2gsnl/1r2gk1b1/2p1pp3/p2p2ppp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|片美濃囲いを、もっと固い「本美濃囲い」にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns2gsnl/1r2gk1b1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1|3i3h|玉のすぐ横に駒を足して、「片美濃囲い」を完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lns2gsnl/1r2gk1b1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+157）が、正解 ▲６六歩(67)（-77）より 234点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r3k1b1/2pppp1pp/p5p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1|5i4h|玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1|5f5e|まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/P1P1P4/1PBP1PPPP/7R1/LNSGKGSNL b - 1|2h5h|中飛車の形にするにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+220）が、正解 ▲５八飛(28)（+16）より 204点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r3k1b1/p2pppp2/2p4pp/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。": {
+    "level": "check",
+    "texts": [
+      "最善 ▲５五角(77)（+200）が、正解 ▲５五歩(56)（-67）より 267点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r3k1b1/pp1ppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２二角(88)（+103）が、正解 ▲６六歩(67)（-94）より 197点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r3k1b1/ppp1pp1pp/3p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲７八金(69)（+113）が、正解 ▲６六歩(67)（-98）より 211点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg1gsnl/1r3k1b1/pppppp2p/6pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+285）が、正解 ▲６六歩(67)（+93）より 192点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r4kb1/4pp3/p1pp2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|本美濃囲いを「高美濃囲い」にしていくにゃ。まず、高美濃に組むためのマスを空けるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲６五歩(66)（+238）が、正解 ▲４六歩(47)（-25）より 263点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1r4kb1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲６八玉(59)（+161）が、正解 ▲６六歩(67)（-77）より 238点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/1rk4b1/ppppppppp/9/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|2g2f|居飛車は、飛車先の歩を伸ばして攻めていくにゃ。その1手目を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg1gsnl/2k2r3/1pppp1bp1/p4pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|3h2g|棒銀を始めるにゃ！第4章で学んだ棒銀の、はじめの1手を指すにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲９六歩(97)（+130）が、正解 ▲２七銀(38)（-24）より 154点よい"
+    ]
+  },
+  "judge|lnsg1gsnl/3k1r1b1/ppppp2p1/5pp1p/9/2P4P1/PP1PPPP1P/1BK3SR1/LNSG1G1NL b - 1|5g5f|左の銀を、あとでまん中へ出していけるように、銀の通り道を空けるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/1k2gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PPS1/1BK1G2R1/LNSG3NL b - 1|2g2f|棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1|2g2f|棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PP2/1BK1G1SR1/LNSG3NL b - 1|3h2g|棒銀を始めるにゃ！第4章で学んだ棒銀の、はじめの1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/3kgr1b1/1pp1p2pp/p2p1pp2/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|2f2e|囲いができたら、すぐ攻めるにゃ。飛車先から攻めを進める1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/3kgr1b1/1pppp2p1/p4pp1p/9/P1P4PP/1P1PPPP2/1BK3SR1/LNSG1G1NL b - 1|5g5f|左の銀を、あとでまん中へ出していけるように、銀の通り道を空けるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/3kgr1b1/ppp1p2p1/3p1pp1p/9/2P1P2PP/PP1P1PP2/1BK3SR1/LNSG1G1NL b - 1|4i5h|あと1手で「舟囲い」ができるにゃ。完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/3kgr1b1/ppppp2pp/5pp2/9/P1P4PP/1P1PPPP2/1B4SR1/LNSGKG1NL b - 1|5i6h|玉を囲いにいくにゃ。居飛車の舟囲いの玉の場所は、飛車から遠い左のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsg2snl/3kgr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P4/PP1P1PPSP/1BK1G2R1/LNSG3NL b - 1|2g2f|棒銀の形は、銀が飛車先の歩のすぐうしろに来た形にゃ。その形にするにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲３六歩(37)（+297）が、正解 ▲２六銀(27)（+138）より 159点よい"
+    ]
+  },
+  "judge|lnsgk1snl/1r2g2b1/1pppppppp/p8/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|2g2f|居飛車は、飛車先の歩を伸ばして攻めていくにゃ。その1手目を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgk1snl/1r2g2b1/ppp1ppppp/3p5/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1|3i3h|棒銀の準備の1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|2f2e|囲いができたら、すぐ攻めるにゃ。飛車先から攻めを進める1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2P1/1P1P1PP1P/1BK3SR1/LNSG1G1NL b - 1|4i5h|あと1手で「舟囲い」ができるにゃ。完成させるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgk1snl/4gr1b1/1pp1p2pp/p2p1pp2/9/P1P4PP/1P1PPPP2/1B1K2SR1/LNSG1G1NL b - 1|6h7h|玉を、舟囲いの玉の場所に入れるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgk1snl/4gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|3h2g|棒銀を始めるにゃ！第4章で学んだ棒銀の、はじめの1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1p1ppp1pp/p1p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1pp1pp1pp/p2p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２二角成(88)（+132）が、正解 ▲６六歩(67)（-48）より 180点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/1ppppp1p1/p5p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1ppppp1pp/p5p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1ppppp2p/p5pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1|3i3h|棒銀の準備の1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|5g5f|中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/1pppppppp/p8/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1|5g5f|中飛車は、まん中の筋を使って戦う作戦にゃ。その作戦の、はじめの1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/2p1pp1pp/p2p2p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1|5i4h|玉を囲いにいくにゃ。美濃囲いの玉の場所は、飛車から遠い右の端のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/2p1ppppp/p2p5/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1|2h5h|中飛車の形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/3ppp1pp/p1p3p2/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1|4h3h|玉を、美濃囲いの玉の場所へ、もう1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/3pppppp/p1p6/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1|5f5e|まん中を広く使える「５筋の位」の形にするにゃ！うしろの飛車が歩を支えるにゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/p1p1pp1pp/3p2p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1|8h7g|相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P3P/PP1P1PPP1/1B5R1/LNSGKGSNL b - 1|8h7g|相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1|2h5h|中飛車の形にするにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/p1pppp1p1/6p1p/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1|8h7g|相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1|8h7g|相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1|8h7g|相手が飛車先の歩を伸ばしてきたにゃ。次は歩をぶつけて、８筋を破りにくるにゃ。角を使って、ぶつけてくるマスに利きを足すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+125）が、正解 ▲６六歩(67)（-31）より 156点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|角道を止めたら、四間飛車の形にするにゃ！玉と飛車は離すのが基本にゃ。": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲７八金(69)（+127）が、正解 ▲６六歩(67)（-36）より 163点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/pp1ppp2p/2p3pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+301）が、正解 ▲６六歩(67)（+106）より 195点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/pp2pp1pp/2pp2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "fix",
+    "texts": [
+      "最善 ▲２二角(88)（+307）が、正解 ▲６六歩(67)（-8）より 315点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/ppp1pp1p1/3p2p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+144）が、正解 ▲６六歩(67)（-33）より 177点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/ppp1pp1pp/3p2p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２二角(88)（+171）が、正解 ▲６六歩(67)（-18）より 189点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/ppp1pp1pp/3p2p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲７八金(69)（+134）が、正解 ▲６六歩(67)（-50）より 184点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/ppp1pp2p/3p2pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２二角成(88)（+326）が、正解 ▲６六歩(67)（+123）より 203点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/pppppp1p1/6p1p/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/pppppp1p1/6p1p/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+135）が、正解 ▲６六歩(67)（-17）より 152点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "check",
+    "texts": [
+      "最善 ▲２六歩(27)（+122）が、正解 ▲６六歩(67)（-38）より 160点よい"
+    ]
+  },
+  "judge|lnsgkgsnl/1r5b1/pppppp2p/6pp1/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/pppppp2p/6pp1/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/1r5b1/pppppp3/6ppp/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|四間飛車の始まりにゃ。相手の角と、自分の角がにらみ合っているにゃ。この角の通り道（角道）を止めるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/5r1b1/1pppp2pp/p4pp2/9/P1P4P1/1P1PPPP1P/1B4SR1/LNSGKG1NL b - 1|5i6h|玉を囲いにいくにゃ。居飛車の舟囲いの玉の場所は、飛車から遠い左のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/5r1b1/ppp1p2p1/3p1pp1p/9/P1P4PP/1P1PPPP2/1B4SR1/LNSGKG1NL b - 1|5i6h|玉を囲いにいくにゃ。居飛車の舟囲いの玉の場所は、飛車から遠い左のほうにゃ。玉を、その場所へ1つ近づけるにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4PP/PP1PPPP2/1B5R1/LNSGKGSNL b - 1|3i3h|棒銀の準備の1手を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "judge|lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|2g2f|居飛車は、飛車先の歩を伸ばして攻めていくにゃ。その1手目を指すにゃ！": {
+    "level": "ok",
+    "texts": []
+  },
+  "l1s1kgsnl/1r2g2b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": 134,
+        "pv": [
+          "3h2h",
+          "5a4b",
+          "9f9e",
+          "9d9e",
+          "9i9e",
+          "P*9d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9f9e",
+      "score": 538,
+      "pv": [
+        "9f9e",
+        "7c6e",
+        "7g6h",
+        "9d9e",
+        "6g6f",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1s2gsnl/1r2g1kb1/2n1pp2p/p1pp2pp1/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -17,
+        "pv": [
+          "4g4f",
+          "7a6b",
+          "1f1e",
+          "2b3c",
+          "7i7h",
+          "3a2b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9f9e",
+      "score": 88,
+      "pv": [
+        "9f9e",
+        "9d9e",
+        "6f6e",
+        "6d6e",
+        "7g2b+",
+        "3a2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1s2gsnl/1r2g1kb1/2n1pppp1/p1pp4p/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -545,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g5i",
+          "6e5g",
+          "5h5g",
+          "1d1e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": -47,
+      "pv": [
+        "6g6f",
+        "1d1e",
+        "6h6g",
+        "7a6b",
+        "6g5f",
+        "6b6c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1s2gsnl/1r2gk1b1/2n1ppp1p/p1pp3p1/1p2P4/2P6/PPBP1PPPP/4R1SK1/LNSG1G1NL b - 1|7i6h|3000000": {
+    "answers": [
+      {
+        "move": "7i6h",
+        "score": 70,
+        "pv": [
+          "7i6h",
+          "7a6b",
+          "1g1f",
+          "3a3b",
+          "6g6f",
+          "1c1d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5e5d",
+      "score": 106,
+      "pv": [
+        "5e5d",
+        "5c5d",
+        "5h5d",
+        "5b6c",
+        "5d2d",
+        "4b3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1s2gsnl/1r2gk1b1/2npppp2/p1p4pp/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": 7,
+        "pv": [
+          "3h2h",
+          "7a6b",
+          "3i3h",
+          "6c6d",
+          "2g2f",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9f9e",
+      "score": 157,
+      "pv": [
+        "9f9e",
+        "9d9e",
+        "7f7e",
+        "7d7e",
+        "9i9e",
+        "P*9d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1sg1gsnl/1r3k1b1/2n1pp2p/p1pp2pp1/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": -8,
+        "pv": [
+          "3i3h",
+          "6a7b",
+          "6i5h",
+          "7a6b",
+          "6f6e",
+          "6d6e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 64,
+      "pv": [
+        "6f6e",
+        "7c6e",
+        "7g2b+",
+        "3a2b",
+        "4i5h",
+        "6a7b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1sg1gsnl/1r3k1b1/p1npppp2/2p4pp/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5i4h|3000000": {
+    "answers": [
+      {
+        "move": "5i4h",
+        "score": -15,
+        "pv": [
+          "5i4h",
+          "7a6b",
+          "5e5d",
+          "6a5b",
+          "4h3h",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5e5d",
+      "score": 0,
+      "pv": [
+        "5e5d",
+        "7a6b",
+        "7f7e",
+        "5c5d",
+        "5h5d",
+        "7c6e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1sg1gsnl/1r4kb1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R2K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": 18,
+        "pv": [
+          "3i3h",
+          "7a6b",
+          "7i7h",
+          "6a5b",
+          "3g3f",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7f7e",
+      "score": 187,
+      "pv": [
+        "7f7e",
+        "7d7e",
+        "5e5d",
+        "5c5d",
+        "5h5d",
+        "6a5b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l1sgkgsnl/1r5b1/ppnppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 293,
+        "pv": [
+          "6g6f",
+          "8b7b",
+          "2h7h",
+          "8c8d",
+          "7f7e",
+          "7d7e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2h7h",
+      "score": 423,
+      "pv": [
+        "2h7h",
+        "5a4b",
+        "7f7e",
+        "7d7e",
+        "7h7e",
+        "2b8h+"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l2g1gsnl/1r1s1k1b1/2n1pp3/p1pp2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -12,
+        "pv": [
+          "4g4f",
+          "4b3b",
+          "7i7h",
+          "3b2c",
+          "2g2f",
+          "6a5b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 172,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "9f9e",
+        "8e8f",
+        "7g2b+",
+        "3a2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l2g1gsnl/1r1s2kb1/2n1pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|3000000": {
+    "answers": [
+      {
+        "move": "5h4g",
+        "score": -3,
+        "pv": [
+          "5h4g",
+          "3b2c",
+          "7i7h",
+          "6a5b",
+          "3g3f",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": -7,
+      "pv": [
+        "3g3f",
+        "6a5b",
+        "7i7h",
+        "3b2c",
+        "2g2f",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l2g1gsnl/1r1s2kb1/2n1ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -400,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g6h",
+          "6e5g+",
+          "5h5g",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": 77,
+      "pv": [
+        "6g6f",
+        "3c3d",
+        "6h6g",
+        "6a5b",
+        "6g5f",
+        "6b6c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sg1kb1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -483,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g6h",
+          "6e5g",
+          "5h5g",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": 20,
+      "pv": [
+        "6g6f",
+        "6d6e",
+        "6f6e",
+        "7c6e",
+        "7g8h",
+        "8e8f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sg1kb1/2nppp3/p1p3ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|3000000": {
+    "answers": [
+      {
+        "move": "5h4g",
+        "score": -61,
+        "pv": [
+          "5h4g",
+          "3b2c",
+          "3g3f",
+          "3a3b",
+          "2g2f",
+          "2c1b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": -35,
+      "pv": [
+        "3g3f",
+        "5c5d",
+        "5h4g",
+        "3b2c",
+        "5g5f",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sg1kb1/2npppp2/p1p4pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -501,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g6h",
+          "6e5g",
+          "5h5g",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": 32,
+      "pv": [
+        "1g1f",
+        "6c6d",
+        "6g6f",
+        "3c3d",
+        "6h6g",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sg1kb1/p1n1ppp2/2pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -477,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g6h",
+          "6e5g+",
+          "5h5g",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6i7h",
+      "score": 16,
+      "pv": [
+        "6i7h",
+        "3c3d",
+        "6g6f",
+        "2b3c",
+        "6h6g",
+        "3b2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -420,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g6h",
+          "6e5g",
+          "5h5g",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": 77,
+      "pv": [
+        "6g6f",
+        "3a3b",
+        "6h6g",
+        "3c3d",
+        "6g5f",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P5P/1PBP1PPP1/4R1SK1/LNSG1G1NL b - 1|7i6h|3000000": {
+    "answers": [
+      {
+        "move": "7i6h",
+        "score": 30,
+        "pv": [
+          "7i6h",
+          "3a3b",
+          "6g6f",
+          "3c3d",
+          "6h6g",
+          "3b2c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": 35,
+      "pv": [
+        "7i7h",
+        "3a3b",
+        "6g6f",
+        "3c3d",
+        "7h6g",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sgk1b1/2n1ppp2/p1pp3pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": -455,
+        "pv": [
+          "6h5g",
+          "7c6e",
+          "7g6h",
+          "6e5g",
+          "5h5g",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": 27,
+      "pv": [
+        "1g1f",
+        "3a3b",
+        "6g6f",
+        "3c3d",
+        "6h6g",
+        "6b6c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sgk1b1/2nppp3/p1p3ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -31,
+        "pv": [
+          "4g4f",
+          "3a3b",
+          "3g3f",
+          "4b3c",
+          "2g2f",
+          "3c2c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": -43,
+      "pv": [
+        "3g3f",
+        "4b3b",
+        "4g4f",
+        "5c5d",
+        "5h4g",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sgk1b1/2npppp2/p1p4pp/1p2P4/2P5P/PPBP1PPP1/4R1SK1/LNSG1G1NL b - 1|7i6h|3000000": {
+    "answers": [
+      {
+        "move": "7i6h",
+        "score": 63,
+        "pv": [
+          "7i6h",
+          "6c6d",
+          "6g6f",
+          "3c3d",
+          "6h6g",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": 93,
+      "pv": [
+        "6g6f",
+        "6c6d",
+        "7i6h",
+        "3c3d",
+        "6h6g",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "l4gsnl/1r1sgk1b1/p1npppp2/2p4pp/1p2P4/2P5P/PPBP1PPP1/4R2K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": 78,
+        "pv": [
+          "3i3h",
+          "6c6d",
+          "7i7h",
+          "4b3b",
+          "6g6f",
+          "3b2c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": 32,
+      "pv": [
+        "7i7h",
+        "4b3b",
+        "3i3h",
+        "6c6d",
+        "5h5i",
+        "3c3d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1g1gsnl/1ks2r3/ppp1p1bp1/3p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": -2,
+        "pv": [
+          "2g2f",
+          "4d4e",
+          "8h3c+",
+          "2a3c",
+          "B*5e",
+          "4a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": 33,
+      "pv": [
+        "7i6h",
+        "9c9d",
+        "9g9f",
+        "3a3b",
+        "3g3f",
+        "4a5b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1g1gsnl/1r1s1k1b1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": -146,
+        "pv": [
+          "3i3h",
+          "1d1e",
+          "6i5h",
+          "6a5b",
+          "5g5f",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": -63,
+      "pv": [
+        "1g1f",
+        "3a3b",
+        "7i7h",
+        "5c5d",
+        "3i3h",
+        "6b5c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1g1gsnl/1r1s1k1b1/3ppppp1/p1p5p/1p2P4/P1P5P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5i4h|3000000": {
+    "answers": [
+      {
+        "move": "5i4h",
+        "score": -128,
+        "pv": [
+          "5i4h",
+          "6b7c",
+          "7i6h",
+          "7c6d",
+          "4h3h",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": -75,
+      "pv": [
+        "7i6h",
+        "6b7c",
+        "6h5g",
+        "7c6d",
+        "5g6f",
+        "4b3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1g1gsnl/1r1s1k1b1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -104,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "6b6c",
+          "2f2e",
+          "2b3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 95,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "8d8e",
+        "6i7h",
+        "8e8f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1g1gsnl/1r1s2kb1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R2SK1/LNSG1G1NL b - 1|6i5h|3000000": {
+    "answers": [
+      {
+        "move": "6i5h",
+        "score": -113,
+        "pv": [
+          "6i5h",
+          "1d1e",
+          "3g3f",
+          "7c7d",
+          "7i7h",
+          "5c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": -42,
+      "pv": [
+        "1g1f",
+        "6a5b",
+        "6i5h",
+        "5c5d",
+        "3g3f",
+        "6b5c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/1ppppp1pp/p5p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -43,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "6b6c",
+          "3i4h",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 43,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "3i3h",
+        "8c8d",
+        "4g4f",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/3ppp2p/p1p3pp1/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": -63,
+        "pv": [
+          "3h2h",
+          "1c1d",
+          "1g1f",
+          "6a5b",
+          "7i7h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": -87,
+      "pv": [
+        "1g1f",
+        "1c1d",
+        "7i7h",
+        "6a5b",
+        "6f6e",
+        "6b7c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/3ppppp1/p1p5p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|3000000": {
+    "answers": [
+      {
+        "move": "5f5e",
+        "score": -144,
+        "pv": [
+          "5f5e",
+          "6b7c",
+          "5i4h",
+          "5a4b",
+          "7i6h",
+          "7c6d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5i4h",
+      "score": -75,
+      "pv": [
+        "5i4h",
+        "5a4b",
+        "4h3h",
+        "4b3b",
+        "7i6h",
+        "6a5b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/7R1/LNSGKGSNL b - 1|2h5h|3000000": {
+    "answers": [
+      {
+        "move": "2h5h",
+        "score": -72,
+        "pv": [
+          "2h5h",
+          "6b7c",
+          "1f1e",
+          "5a4b",
+          "5i4h",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": 6,
+      "pv": [
+        "7i7h",
+        "3c3d",
+        "6g6f",
+        "6b7c",
+        "2g2f",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/p1p1pp2p/3p2pp1/1p7/2PP4P/PPB1PPPP1/3R1K3/LNSG1GSNL b - 1|4h3h|3000000": {
+    "answers": [
+      {
+        "move": "4h3h",
+        "score": 0,
+        "pv": [
+          "4h3h",
+          "1c1d",
+          "7i7h",
+          "6b6c",
+          "7h6g",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": 18,
+      "pv": [
+        "1f1e",
+        "5a4b",
+        "7i7h",
+        "6b6c",
+        "7h6g",
+        "6c5d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pp1ppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -63,
+        "pv": [
+          "6g6f",
+          "8c8d",
+          "7i7h",
+          "8d8e",
+          "7h6g",
+          "8e8f"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 68,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "3i4h",
+        "8c8d",
+        "4g4f",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pp1pppp1p/2p4p1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|5g5f|3000000": {
+    "answers": [
+      {
+        "move": "5g5f",
+        "score": 173,
+        "pv": [
+          "5g5f",
+          "3c3d",
+          "2g2f",
+          "8c8d",
+          "2f2e",
+          "2d2e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 296,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "6i7h",
+        "6b7c",
+        "3i3h",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/ppp1pp1pp/3p2p2/9/2PP4P/PP2PPPP1/1B5R1/LNSGKGSNL b - 1|2h6h|3000000": {
+    "answers": [
+      {
+        "move": "2h6h",
+        "score": -42,
+        "pv": [
+          "2h6h",
+          "1c1d",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "2b8h+"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": -17,
+      "pv": [
+        "1f1e",
+        "6b6c",
+        "2h6h",
+        "6c5d",
+        "5i4h",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/ppp1pp1pp/3p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -58,
+        "pv": [
+          "6g6f",
+          "1c1d",
+          "6i7h",
+          "6b6c",
+          "3i4h",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 134,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "6b6c",
+        "6i7h",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pppppp1p1/6p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -37,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "6b6c",
+          "3i4h",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 71,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "4a3b",
+        "3i3h",
+        "8c8d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pppppp1p1/6p1p/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|3000000": {
+    "answers": [
+      {
+        "move": "2h6h",
+        "score": -153,
+        "pv": [
+          "2h6h",
+          "1d1e",
+          "2g2f",
+          "6c6d",
+          "6h2h",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": -63,
+      "pv": [
+        "2g2f",
+        "6c6d",
+        "2f2e",
+        "3a3b",
+        "2e2d",
+        "2c2d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pppppp1pp/6p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -12,
+        "pv": [
+          "6g6f",
+          "8c8d",
+          "7i6h",
+          "8d8e",
+          "6h6g",
+          "8e8f"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 83,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "3i3h",
+        "8c8d",
+        "4g4f",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pppppp1pp/6p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -46,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "6b6c",
+          "5g5f",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 64,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "4a3b",
+        "7i7h",
+        "8c8d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pppppp2p/6pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 154,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "2b4d",
+          "3i4h",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 286,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "6i7h",
+        "6c6d",
+        "2f2e",
+        "2d2e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln1gkgsnl/1r1s3b1/pppppp2p/6pp1/9/P1PP5/1P2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|3000000": {
+    "answers": [
+      {
+        "move": "2h6h",
+        "score": -8,
+        "pv": [
+          "2h6h",
+          "6c6d",
+          "7i7h",
+          "6b6c",
+          "7h6g",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 210,
+      "pv": [
+        "2g2f",
+        "2b3c",
+        "5g5f",
+        "6c6d",
+        "7i6h",
+        "6b6c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln2kgsnl/1r1sg2b1/3pppppp/p1p6/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|3000000": {
+    "answers": [
+      {
+        "move": "5f5e",
+        "score": -113,
+        "pv": [
+          "5f5e",
+          "1c1d",
+          "7i6h",
+          "5a4b",
+          "5i4h",
+          "6b7c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": -52,
+      "pv": [
+        "1f1e",
+        "5a4b",
+        "5i4h",
+        "4b3b",
+        "4h3h",
+        "6b7c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln2kgsnl/1r1sg2b1/4pp3/p1pp2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -33,
+        "pv": [
+          "4g4f",
+          "5a4b",
+          "7i7h",
+          "4b3b",
+          "1g1f",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 313,
+      "pv": [
+        "6f6e",
+        "2b7g+",
+        "8i7g",
+        "7d7e",
+        "B*5e",
+        "B*4d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln2kgsnl/1r1sg2b1/p1p1pp1p1/3p2p1p/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": -111,
+        "pv": [
+          "3h2h",
+          "6b6c",
+          "1g1f",
+          "5a4b",
+          "7i7h",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": -93,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "5a4b",
+        "6i7h",
+        "4b3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln2kgsnl/1r1sg2b1/p2ppp2p/2p3pp1/1p7/P1PP4P/1PB1PPPP1/3R1K3/LNSG1GSNL b - 1|4h3h|3000000": {
+    "answers": [
+      {
+        "move": "4h3h",
+        "score": -93,
+        "pv": [
+          "4h3h",
+          "1c1d",
+          "7i7h",
+          "5c5d",
+          "6i5h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": -56,
+      "pv": [
+        "1f1e",
+        "5c5d",
+        "7i7h",
+        "5a4b",
+        "3i3h",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln2kgsnl/1r1sg2b1/p3pp2p/2pp2pp1/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": -78,
+        "pv": [
+          "3h2h",
+          "5a4b",
+          "6f6e",
+          "2b7g+",
+          "8i7g",
+          "7d7e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": 163,
+      "pv": [
+        "7i7h",
+        "6b7c",
+        "6f6e",
+        "6d6e",
+        "7g2b+",
+        "3a2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln2kgsnl/1r1sg2b1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -76,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "3i4h",
+          "5a4b",
+          "5g5f",
+          "8b7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 47,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "8c8d",
+        "7i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -25,
+        "pv": [
+          "4g4f",
+          "6b6c",
+          "7i7h",
+          "6c5d",
+          "3g3f",
+          "3b2c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": -41,
+      "pv": [
+        "7i7h",
+        "6b6c",
+        "3g3f",
+        "6c5d",
+        "4g4f",
+        "4a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/2p1ppp2/p2p3pp/1p2P4/2P6/PPBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": 41,
+        "pv": [
+          "6h5g",
+          "1d1e",
+          "5g5f",
+          "6b6c",
+          "3g3f",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": 98,
+      "pv": [
+        "1g1f",
+        "7c7d",
+        "6h5g",
+        "3c3d",
+        "5g5f",
+        "4a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/2p1pppp1/p2p4p/1p2P4/P1P5P/1PBP1PPP1/4R1K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": -62,
+        "pv": [
+          "3h2h",
+          "7c7d",
+          "6g6f",
+          "3c3d",
+          "7i6h",
+          "3a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": -57,
+      "pv": [
+        "7i6h",
+        "6b6c",
+        "6h5g",
+        "6d6e",
+        "5g5f",
+        "6c6d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/3pppppp/p1p6/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1|4h3h|3000000": {
+    "answers": [
+      {
+        "move": "4h3h",
+        "score": -100,
+        "pv": [
+          "4h3h",
+          "1c1d",
+          "7i6h",
+          "3a4b",
+          "6g6f",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": -108,
+      "pv": [
+        "1f1e",
+        "6b7c",
+        "7i7h",
+        "3c3d",
+        "4h3h",
+        "7c6d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/4pp1p1/p1pp2p1p/1p7/2PP1P2P/PPB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|3000000": {
+    "answers": [
+      {
+        "move": "5h4g",
+        "score": -68,
+        "pv": [
+          "5h4g",
+          "6b6c",
+          "7i7h",
+          "6c5d",
+          "5g5f",
+          "8b7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": -46,
+      "pv": [
+        "7i7h",
+        "6b6c",
+        "3g3f",
+        "6c5d",
+        "5g5f",
+        "4a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/4pp3/p1pp2ppp/1p7/P1PP1P2P/1PB1P1PP1/3RG1SK1/LNS2G1NL b - 1|5h4g|3000000": {
+    "answers": [
+      {
+        "move": "5h4g",
+        "score": -43,
+        "pv": [
+          "5h4g",
+          "3b2c",
+          "3g3f",
+          "8a7c",
+          "2g2f",
+          "2c1b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": -22,
+      "pv": [
+        "7i7h",
+        "6b6c",
+        "3g3f",
+        "6c5d",
+        "5g5f",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/2P5P/PPBP1PPP1/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": 113,
+        "pv": [
+          "6h5g",
+          "6b6c",
+          "5g5f",
+          "4a4b",
+          "2g2f",
+          "3c3d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5h5i",
+      "score": 47,
+      "pv": [
+        "5h5i",
+        "3c3d",
+        "6h5g",
+        "2b3c",
+        "2g2f",
+        "3a2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sg1kb1/4ppp2/p1pp3pp/1p2P4/P1P6/1PBP1PPPP/3SR1SK1/LN1G1G1NL b - 1|6h5g|3000000": {
+    "answers": [
+      {
+        "move": "6h5g",
+        "score": 34,
+        "pv": [
+          "6h5g",
+          "1d1e",
+          "3g3f",
+          "3c3d",
+          "2g2f",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": 47,
+      "pv": [
+        "1g1f",
+        "8a7c",
+        "6g6f",
+        "6d6e",
+        "6f6e",
+        "7c6e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|3000000": {
+    "answers": [
+      {
+        "move": "6i5h",
+        "score": -44,
+        "pv": [
+          "6i5h",
+          "6b6c",
+          "7i7h",
+          "4b3b",
+          "6f6e",
+          "6d6e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 22,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "6b6c",
+        "7g2b+",
+        "3a2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sgk1b1/2p1pp3/p2p2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -38,
+        "pv": [
+          "4g4f",
+          "4b3b",
+          "1g1f",
+          "7c7d",
+          "7i7h",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": -72,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "4b3b",
+        "P*6d",
+        "P*6c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sgk1b1/4pp3/p1pp2ppp/1p7/P1PP4P/1PB1PPPP1/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": -35,
+        "pv": [
+          "4g4f",
+          "4b3b",
+          "7i7h",
+          "6b6c",
+          "3g3f",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 4,
+      "pv": [
+        "6f6e",
+        "2b7g+",
+        "8i7g",
+        "7d7e",
+        "B*5e",
+        "B*3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sgk1b1/4ppp1p/p1pp3p1/1p2P4/P1P6/1PBP1PPPP/4R2K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": 8,
+        "pv": [
+          "3i3h",
+          "3a3b",
+          "7i6h",
+          "1c1d",
+          "1g1f",
+          "8a7c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": 14,
+      "pv": [
+        "1g1f",
+        "3a3b",
+        "3i3h",
+        "1c1d",
+        "7i6h",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sgk1b1/p1ppppp2/7pp/1p2P4/2P6/PPBP1PPPP/4R1K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": -1,
+        "pv": [
+          "3h2h",
+          "1d1e",
+          "7i6h",
+          "7c7d",
+          "6h5g",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": 20,
+      "pv": [
+        "1g1f",
+        "7c7d",
+        "7i6h",
+        "3a3b",
+        "6h5g",
+        "6b7c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "ln3gsnl/1r1sgk1b1/p3pp3/2pp2ppp/1p7/P1PP4P/1PB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|3000000": {
+    "answers": [
+      {
+        "move": "6i5h",
+        "score": -84,
+        "pv": [
+          "6i5h",
+          "4b3b",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 53,
+      "pv": [
+        "6f6e",
+        "2b7g",
+        "8i7g",
+        "8e8f",
+        "8g8f",
+        "7d7e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/1ppppp1pp/p5p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -20,
+        "pv": [
+          "6g6f",
+          "7c7d",
+          "2g2f",
+          "8b7b",
+          "2f2e",
+          "2b3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 73,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "8c8d",
+        "3i4h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/2p1pp3/p2p2ppp/1p7/P1PP4P/1PB1PPPP1/3R2K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": 44,
+        "pv": [
+          "3h2h",
+          "5a4b",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": -56,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "7a6b",
+        "7i7h",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/2p1pppp1/p2p4p/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|3000000": {
+    "answers": [
+      {
+        "move": "5f5e",
+        "score": -58,
+        "pv": [
+          "5f5e",
+          "7c7d",
+          "7i6h",
+          "8a7c",
+          "5i4h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": -13,
+      "pv": [
+        "7i6h",
+        "5a4b",
+        "5i4h",
+        "7a6b",
+        "6h5g",
+        "4b3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/3ppp1pp/p1p3p2/1p7/P1PP4P/1PB1PPPP1/3R5/LNSGKGSNL b - 1|5i4h|3000000": {
+    "answers": [
+      {
+        "move": "5i4h",
+        "score": -116,
+        "pv": [
+          "5i4h",
+          "1c1d",
+          "7i7h",
+          "7a6b",
+          "3i3h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": -18,
+      "pv": [
+        "1f1e",
+        "5a4b",
+        "7i7h",
+        "4b3b",
+        "5i4h",
+        "2b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/3pppp1p/p1p4p1/1p2P4/2P5P/PPBP1PPP1/4R4/LNSGKGSNL b - 1|5i4h|3000000": {
+    "answers": [
+      {
+        "move": "5i4h",
+        "score": 53,
+        "pv": [
+          "5i4h",
+          "5a4b",
+          "1f1e",
+          "3a3b",
+          "7i6h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5e5d",
+      "score": 197,
+      "pv": [
+        "5e5d",
+        "5c5d",
+        "5h5d",
+        "8e8f",
+        "8g8f",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/p1pppp1pp/6p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1|8h7g|3000000": {
+    "answers": [
+      {
+        "move": "8h7g",
+        "score": -85,
+        "pv": [
+          "8h7g",
+          "1c1d",
+          "3i3h",
+          "5a4b",
+          "5i4h",
+          "5c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5i4h",
+      "score": -61,
+      "pv": [
+        "5i4h",
+        "1c1d",
+        "8h7g",
+        "5c5d",
+        "3i3h",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/p1pppppp1/8p/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1|2h5h|3000000": {
+    "answers": [
+      {
+        "move": "2h5h",
+        "score": -85,
+        "pv": [
+          "2h5h",
+          "5a4b",
+          "5i4h",
+          "7a6b",
+          "7i6h",
+          "7c7d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": -28,
+      "pv": [
+        "6g6f",
+        "3c3d",
+        "7i6h",
+        "9c9d",
+        "9g9f",
+        "4c4d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/p1ppppppp/9/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1|2h5h|3000000": {
+    "answers": [
+      {
+        "move": "2h5h",
+        "score": -61,
+        "pv": [
+          "2h5h",
+          "1c1d",
+          "1g1f",
+          "5a4b",
+          "5i4h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6g6f",
+      "score": 54,
+      "pv": [
+        "6g6f",
+        "3c3d",
+        "2g2f",
+        "7a6b",
+        "7i7h",
+        "7c7d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/p3pp1p1/2pp2p1p/1p7/P1PP5/1PB1PPPPP/3R2K2/LNSG1GSNL b - 1|3h2h|3000000": {
+    "answers": [
+      {
+        "move": "3h2h",
+        "score": 47,
+        "pv": [
+          "3h2h",
+          "7a6b",
+          "7i7h",
+          "8a7c",
+          "6f6e",
+          "6d6e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 206,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "7i7h",
+        "6e6f",
+        "6h6f",
+        "7a6b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/pp1ppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -60,
+        "pv": [
+          "6g6f",
+          "8c8d",
+          "2g2f",
+          "8d8e",
+          "8h7g",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 162,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "3b3c",
+        "8h5e",
+        "8b9b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/ppp1pp1pp/3p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -84,
+        "pv": [
+          "6g6f",
+          "5a4b",
+          "6i7h",
+          "7a6b",
+          "3i4h",
+          "7c7d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 76,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "8c8d",
+        "7i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/pppppp1p1/6p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -38,
+        "pv": [
+          "6g6f",
+          "7c7d",
+          "2g2f",
+          "8b7b",
+          "2f2e",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 85,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "5i6h",
+        "8c8d",
+        "7i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -43,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "8b6b",
+          "6i7h",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 53,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "3i3h",
+        "8c8d",
+        "4g4f",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|3000000": {
+    "answers": [
+      {
+        "move": "2h6h",
+        "score": -72,
+        "pv": [
+          "2h6h",
+          "1c1d",
+          "1g1f",
+          "7a6b",
+          "5i4h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 4,
+      "pv": [
+        "2g2f",
+        "6c6d",
+        "2f2e",
+        "3a3b",
+        "2e2d",
+        "2c2d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/pppppp1pp/6p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -48,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "3a3b",
+          "2f2e",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 93,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "8c8d",
+        "7i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/pppppp2p/6pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 166,
+        "pv": [
+          "6g6f",
+          "3a3b",
+          "2g2f",
+          "3b2c",
+          "7i6h",
+          "6c6d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 295,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "2d2e",
+        "2h2e",
+        "P*2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns1kgsnl/1r2g2b1/ppppppp1p/7p1/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|5g5f|3000000": {
+    "answers": [
+      {
+        "move": "5g5f",
+        "score": 227,
+        "pv": [
+          "5g5f",
+          "3c3d",
+          "2g2f",
+          "4a3b",
+          "2f2e",
+          "2d2e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 294,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "3i3h",
+        "8c8d",
+        "6i7h",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns2gsnl/1r2g1kb1/2p1pp1p1/p2p2p1p/1p7/P1PP4P/1PB1PPPP1/3R3K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": -36,
+        "pv": [
+          "3i3h",
+          "7a7b",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "7b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": -123,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "7a6b",
+        "6i7h",
+        "6b6c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns2gsnl/1r2g1kb1/2ppppp2/p6pp/1p2P4/P1P5P/1PBP1PPP1/4RK3/LNSG1GSNL b - 1|4h3h|3000000": {
+    "answers": [
+      {
+        "move": "4h3h",
+        "score": 31,
+        "pv": [
+          "4h3h",
+          "7a6b",
+          "7i6h",
+          "3c3d",
+          "6h5g",
+          "3b2c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": 21,
+      "pv": [
+        "7i6h",
+        "3c3d",
+        "3i3h",
+        "7a6b",
+        "4h3i",
+        "2b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns2gsnl/1r2g1kb1/p3pp1p1/2pp2p1p/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|3000000": {
+    "answers": [
+      {
+        "move": "6i5h",
+        "score": -43,
+        "pv": [
+          "6i5h",
+          "7a6b",
+          "7i7h",
+          "6b6c",
+          "4g4f",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 46,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "7a6b",
+        "7i7h",
+        "8e8f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns2gsnl/1r2gk1b1/2p1pp3/p2p2ppp/1p7/2PP4P/PPB1PPPP1/3R2SK1/LNSG1G1NL b - 1|6i5h|3000000": {
+    "answers": [
+      {
+        "move": "6i5h",
+        "score": 75,
+        "pv": [
+          "6i5h",
+          "7a6b",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "8e8f"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 15,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "7a6b",
+        "6i7h",
+        "4b3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns2gsnl/1r2gk1b1/2pppp3/p5ppp/1p7/P1PP5/1PB1PPPPP/3R3K1/LNSG1GSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": -224,
+        "pv": [
+          "3i3h",
+          "1d1e",
+          "6h8h",
+          "7a6b",
+          "8g8f",
+          "8e8f"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": -77,
+      "pv": [
+        "1g1f",
+        "4b3b",
+        "7i7h",
+        "5c5d",
+        "6i5h",
+        "7a6b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lns2gsnl/1r2gk1b1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -108,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "7a6b",
+          "3i4h",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 161,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "8c8d",
+        "6i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/1ppppp1pp/p5p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -34,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "7a6b",
+          "3i4h",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 105,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "8d8e",
+        "6i7h",
+        "8e8f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/2pppp1pp/p5p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1|5i4h|3000000": {
+    "answers": [
+      {
+        "move": "5i4h",
+        "score": -106,
+        "pv": [
+          "5i4h",
+          "1c1d",
+          "1g1f",
+          "6a5b",
+          "3i3h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": -76,
+      "pv": [
+        "1g1f",
+        "1c1d",
+        "7i7h",
+        "7a6b",
+        "5i4h",
+        "6a5b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1|5f5e|3000000": {
+    "answers": [
+      {
+        "move": "5f5e",
+        "score": -7,
+        "pv": [
+          "5f5e",
+          "7a6b",
+          "1g1f",
+          "1c1d",
+          "5i4h",
+          "7c7d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": 52,
+      "pv": [
+        "7i6h",
+        "3c3d",
+        "6g6f",
+        "3a3b",
+        "5h2h",
+        "3b2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/p1ppppp1p/7p1/1p7/P1P1P4/1PBP1PPPP/7R1/LNSGKGSNL b - 1|2h5h|3000000": {
+    "answers": [
+      {
+        "move": "2h5h",
+        "score": 24,
+        "pv": [
+          "2h5h",
+          "3c3d",
+          "6g6f",
+          "7c7d",
+          "7i6h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": 227,
+      "pv": [
+        "7i6h",
+        "3c3d",
+        "6g6f",
+        "2b3c",
+        "6i7h",
+        "4b3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/p2pppp2/2p4pp/1p7/P1P1P3P/1PBP1PPP1/4R4/LNSGKGSNL b - 1|5f5e|3000000": {
+    "answers": [
+      {
+        "move": "5f5e",
+        "score": -64,
+        "pv": [
+          "5f5e",
+          "7a6b",
+          "5i4h",
+          "6a5b",
+          "7i6h",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7g5e",
+      "score": 216,
+      "pv": [
+        "7g5e",
+        "8b9b",
+        "7i8h",
+        "3c3d",
+        "5e4f",
+        "2b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/pp1ppp1pp/2p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -63,
+        "pv": [
+          "6g6f",
+          "8c8d",
+          "7i6h",
+          "8d8e",
+          "6i7h",
+          "8e8f"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 45,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "6i7h",
+        "4a3b",
+        "6g6f",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/ppp1pp1pp/3p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -108,
+        "pv": [
+          "6g6f",
+          "8b6b",
+          "6i7h",
+          "7a7b",
+          "2g2f",
+          "7b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "8h2b+",
+      "score": 98,
+      "pv": [
+        "8h2b+",
+        "3a2b",
+        "B*6c",
+        "2b3c",
+        "7i8h",
+        "7a6b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/pppppp1p1/6p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -63,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "7a6b",
+          "3i4h",
+          "7c7d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6i7h",
+      "score": 53,
+      "pv": [
+        "6i7h",
+        "8c8d",
+        "2g2f",
+        "8d8e",
+        "2f2e",
+        "8e8f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -17,
+        "pv": [
+          "6g6f",
+          "7a6b",
+          "2g2f",
+          "6c6d",
+          "2f2e",
+          "6b6c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 100,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "8d8e",
+        "6i7h",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|3000000": {
+    "answers": [
+      {
+        "move": "2h6h",
+        "score": -73,
+        "pv": [
+          "2h6h",
+          "1c1d",
+          "1g1f",
+          "5c5d",
+          "3i3h",
+          "6a5b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": -2,
+      "pv": [
+        "2g2f",
+        "3a3b",
+        "2f2e",
+        "6c6d",
+        "2e2d",
+        "2c2d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/pppppp1pp/6p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -58,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "7a7b",
+          "2f2e",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 104,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "8d8e",
+        "6i7h",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r3k1b1/pppppp2p/6pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 81,
+        "pv": [
+          "6g6f",
+          "3a3b",
+          "2g2f",
+          "6c6d",
+          "2f2e",
+          "2d2e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 316,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "2d2e",
+        "2h2e",
+        "P*2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r4kb1/4pp3/p1pp2ppp/1p7/P1PP5/1PB1PPPPP/3RG1SK1/LNS2G1NL b - 1|4g4f|3000000": {
+    "answers": [
+      {
+        "move": "4g4f",
+        "score": 57,
+        "pv": [
+          "4g4f",
+          "7a6b",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "6a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6f6e",
+      "score": 256,
+      "pv": [
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "7a6b",
+        "7g2b",
+        "3a2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1r4kb1/pppppp1pp/6p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -82,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "6i7h",
+          "8b6b",
+          "2g2f",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 110,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "2f2e",
+        "6a5b",
+        "3i3h",
+        "5b4c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/1rk4b1/ppppppppp/9/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": 294,
+        "pv": [
+          "2g2f",
+          "4a3b",
+          "2f2e",
+          "8c8d",
+          "2e2d",
+          "2c2d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5i6h",
+      "score": 286,
+      "pv": [
+        "5i6h",
+        "3c3d",
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/2k2r3/1pppp1bp1/p4pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|3h2g|3000000": {
+    "answers": [
+      {
+        "move": "3h2g",
+        "score": 61,
+        "pv": [
+          "3h2g",
+          "9d9e",
+          "3g3f",
+          "4d4e",
+          "8h3c",
+          "2a3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9g9f",
+      "score": 126,
+      "pv": [
+        "9g9f",
+        "3a3b",
+        "3g3f",
+        "7b8b",
+        "8g8f",
+        "7a7b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg1gsnl/3k1r1b1/ppppp2p1/5pp1p/9/2P4P1/PP1PPPP1P/1BK3SR1/LNSG1G1NL b - 1|5g5f|3000000": {
+    "answers": [
+      {
+        "move": "5g5f",
+        "score": 124,
+        "pv": [
+          "5g5f",
+          "2b3c",
+          "3g3f",
+          "9c9d",
+          "3h3g",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9g9f",
+      "score": 120,
+      "pv": [
+        "9g9f",
+        "9c9d",
+        "4g4f",
+        "3a3b",
+        "4i5h",
+        "7a7b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/1k2gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PPS1/1BK1G2R1/LNSG3NL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": 38,
+        "pv": [
+          "2g2f",
+          "4d4e",
+          "8h3c",
+          "2a3c",
+          "B*5e",
+          "3a2b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 163,
+      "pv": [
+        "3g3f",
+        "4d4e",
+        "8h3c",
+        "2a3c",
+        "2g3h",
+        "4b2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P3P/PP1P1PPS1/1BK1G2R1/LNSG3NL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": 40,
+        "pv": [
+          "2g2f",
+          "3a3b",
+          "3g3f",
+          "4d4e",
+          "3f3e",
+          "7b8b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 137,
+      "pv": [
+        "3g3f",
+        "4d4e",
+        "8h3c",
+        "2a3c",
+        "2g3h",
+        "4b2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/2k1gr3/1pp1p1bp1/p2p1pp1p/7P1/P1P1P3P/1P1P1PP2/1BK1G1SR1/LNSG3NL b - 1|3h2g|3000000": {
+    "answers": [
+      {
+        "move": "3h2g",
+        "score": 38,
+        "pv": [
+          "3h2g",
+          "3a3b",
+          "7i6h",
+          "7c7d",
+          "3g3f",
+          "4d4e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 113,
+      "pv": [
+        "3g3f",
+        "7b8b",
+        "3h3g",
+        "3a3b",
+        "3f3e",
+        "3d3e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/3kgr1b1/1pp1p2pp/p2p1pp2/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|2f2e|3000000": {
+    "answers": [
+      {
+        "move": "2f2e",
+        "score": 172,
+        "pv": [
+          "2f2e",
+          "2b3c",
+          "3g3f",
+          "3a3b",
+          "3h3g",
+          "4d4e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 203,
+      "pv": [
+        "3g3f",
+        "4d4e",
+        "2f2e",
+        "2b8h",
+        "7i8h",
+        "B*8d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/3kgr1b1/1pppp2p1/p4pp1p/9/P1P4PP/1P1PPPP2/1BK3SR1/LNSG1G1NL b - 1|5g5f|3000000": {
+    "answers": [
+      {
+        "move": "5g5f",
+        "score": 107,
+        "pv": [
+          "5g5f",
+          "7a7b",
+          "3g3f",
+          "6b7a",
+          "2f2e",
+          "2b3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "4g4f",
+      "score": 127,
+      "pv": [
+        "4g4f",
+        "7a7b",
+        "3h4g",
+        "6b7a",
+        "4i5h",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/3kgr1b1/ppp1p2p1/3p1pp1p/9/2P1P2PP/PP1P1PP2/1BK3SR1/LNSG1G1NL b - 1|4i5h|3000000": {
+    "answers": [
+      {
+        "move": "4i5h",
+        "score": 106,
+        "pv": [
+          "4i5h",
+          "7a7b",
+          "3g3f",
+          "6b7a",
+          "3h3g",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 94,
+      "pv": [
+        "3g3f",
+        "7a7b",
+        "3h3g",
+        "3a3b",
+        "3g4f",
+        "6b7a"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/3kgr1b1/ppppp2pp/5pp2/9/P1P4PP/1P1PPPP2/1B4SR1/LNSGKG1NL b - 1|5i6h|3000000": {
+    "answers": [
+      {
+        "move": "5i6h",
+        "score": 97,
+        "pv": [
+          "5i6h",
+          "9c9d",
+          "2f2e",
+          "2b3c",
+          "3g3f",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9f9e",
+      "score": 193,
+      "pv": [
+        "9f9e",
+        "2b3c",
+        "2f2e",
+        "3a3b",
+        "3g3f",
+        "7a7b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsg2snl/3kgr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P4/PP1P1PPSP/1BK1G2R1/LNSG3NL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": 121,
+        "pv": [
+          "2g2f",
+          "3a3b",
+          "3g3f",
+          "4d4e",
+          "8h3c",
+          "3b3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 184,
+      "pv": [
+        "3g3f",
+        "3a2b",
+        "3f3e",
+        "3d3e",
+        "2g2f",
+        "3e3f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgk1snl/1r2g2b1/1pppppppp/p8/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": 233,
+        "pv": [
+          "2g2f",
+          "5b4b",
+          "2f2e",
+          "4b3b",
+          "5i6h",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3i3h",
+      "score": 146,
+      "pv": [
+        "3i3h",
+        "3c3d",
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "5b4c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgk1snl/1r2g2b1/ppp1ppppp/3p5/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": 263,
+        "pv": [
+          "3i3h",
+          "3c3d",
+          "2f2e",
+          "2b8h+",
+          "7i8h",
+          "3a2b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2f2e",
+      "score": 451,
+      "pv": [
+        "2f2e",
+        "3a3b",
+        "3i3h",
+        "8c8d",
+        "3h2g",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/2P1P2P1/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|2f2e|3000000": {
+    "answers": [
+      {
+        "move": "2f2e",
+        "score": 256,
+        "pv": [
+          "2f2e",
+          "2b3c",
+          "3g3f",
+          "3a3b",
+          "3h3g",
+          "4d4e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 211,
+      "pv": [
+        "3g3f",
+        "3a3b",
+        "3h3g",
+        "5a6b",
+        "2f2e",
+        "3b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgk1snl/4gr1b1/1pp1p2p1/p2p1pp1p/9/P1P1P2P1/1P1P1PP1P/1BK3SR1/LNSG1G1NL b - 1|4i5h|3000000": {
+    "answers": [
+      {
+        "move": "4i5h",
+        "score": 241,
+        "pv": [
+          "4i5h",
+          "2b3c",
+          "3g3f",
+          "5a6b",
+          "3h3g",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 246,
+      "pv": [
+        "3g3f",
+        "5a6b",
+        "2f2e",
+        "2b3c",
+        "3h3g",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgk1snl/4gr1b1/1pp1p2pp/p2p1pp2/9/P1P4PP/1P1PPPP2/1B1K2SR1/LNSG1G1NL b - 1|6h7h|3000000": {
+    "answers": [
+      {
+        "move": "6h7h",
+        "score": 113,
+        "pv": [
+          "6h7h",
+          "5a6b",
+          "3g3f",
+          "3a3b",
+          "3h3g",
+          "2b3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2f2e",
+      "score": 98,
+      "pv": [
+        "2f2e",
+        "2b3c",
+        "3g3f",
+        "5a6b",
+        "6h7h",
+        "7a7b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgk1snl/4gr3/1pp1p1bp1/p2p1pp1p/7P1/2P1P4/PP1P1PP1P/1BK1G1SR1/LNSG3NL b - 1|3h2g|3000000": {
+    "answers": [
+      {
+        "move": "3h2g",
+        "score": 175,
+        "pv": [
+          "3h2g",
+          "3a2b",
+          "9g9f",
+          "7a7b",
+          "2g3f",
+          "5a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3g3f",
+      "score": 243,
+      "pv": [
+        "3g3f",
+        "3a3b",
+        "3h3g",
+        "4d4e",
+        "8h3c",
+        "3b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1p1ppp1pp/p1p3p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -43,
+        "pv": [
+          "6g6f",
+          "7a6b",
+          "2g2f",
+          "2b3c",
+          "7i6h",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 110,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "1c1d",
+        "5i6h",
+        "8c8d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1pp1pp1pp/p2p2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -23,
+        "pv": [
+          "6g6f",
+          "7a7b",
+          "1f1e",
+          "7b6c",
+          "2h6h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 75,
+      "pv": [
+        "2g2f",
+        "7a7b",
+        "2f2e",
+        "7b6c",
+        "5i6h",
+        "2b8h"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1ppppp1p1/p5p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -22,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "8b6b",
+          "6i7h",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 91,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "4a3b",
+        "3i4h",
+        "8c8d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1ppppp1pp/p5p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -14,
+        "pv": [
+          "6g6f",
+          "8b3b",
+          "2g2f",
+          "3d3e",
+          "2f2e",
+          "3e3f"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 66,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "3i4h",
+        "4a3b",
+        "4g4f",
+        "3a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1ppppp1pp/p5p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -14,
+        "pv": [
+          "6g6f",
+          "6c6d",
+          "2g2f",
+          "8b6b",
+          "6i7h",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 93,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "4g4f",
+        "4a3b",
+        "3i4h",
+        "8c8d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1ppppp2p/p5pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 35,
+        "pv": [
+          "6g6f",
+          "2b4d",
+          "2g2f",
+          "8b2b",
+          "4g4f",
+          "3a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5i6h",
+      "score": 198,
+      "pv": [
+        "5i6h",
+        "8b4b",
+        "2g2f",
+        "5a6b",
+        "6h7h",
+        "6b7b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": 121,
+        "pv": [
+          "3i3h",
+          "8c8d",
+          "2f2e",
+          "8d8e",
+          "2e2d",
+          "2c2d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2f2e",
+      "score": 102,
+      "pv": [
+        "2f2e",
+        "4a3b",
+        "6i7h",
+        "7a7b",
+        "3g3f",
+        "6c6d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1ppppppp1/p7p/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|5g5f|3000000": {
+    "answers": [
+      {
+        "move": "5g5f",
+        "score": 35,
+        "pv": [
+          "5g5f",
+          "3c3d",
+          "3i4h",
+          "8c8d",
+          "6g6f",
+          "6c6d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 77,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "4a3b",
+        "6i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/1pppppppp/p8/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1|5g5f|3000000": {
+    "answers": [
+      {
+        "move": "5g5f",
+        "score": 35,
+        "pv": [
+          "5g5f",
+          "3c3d",
+          "3i4h",
+          "8c8d",
+          "6g6f",
+          "6c6d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 80,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "8c8d",
+        "7i7h",
+        "3c3d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/2p1pp1pp/p2p2p2/1p7/P1PP5/1PB1PPPPP/3R5/LNSGKGSNL b - 1|5i4h|3000000": {
+    "answers": [
+      {
+        "move": "5i4h",
+        "score": -81,
+        "pv": [
+          "5i4h",
+          "7a6b",
+          "1g1f",
+          "1c1d",
+          "6f6e",
+          "6d6e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1g1f",
+      "score": -27,
+      "pv": [
+        "1g1f",
+        "1c1d",
+        "6f6e",
+        "6d6e",
+        "6h6e",
+        "6a5b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/2p1ppppp/p2p5/1p7/2P1P3P/PPBP1PPP1/7R1/LNSGKGSNL b - 1|2h5h|3000000": {
+    "answers": [
+      {
+        "move": "2h5h",
+        "score": 46,
+        "pv": [
+          "2h5h",
+          "1c1d",
+          "7i6h",
+          "5a4b",
+          "5f5e",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": 33,
+      "pv": [
+        "1f1e",
+        "7a6b",
+        "2h5h",
+        "3c3d",
+        "5f5e",
+        "7c7d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/3ppp1pp/p1p3p2/1p7/2PP5/PPB1PPPPP/3R1K3/LNSG1GSNL b - 1|4h3h|3000000": {
+    "answers": [
+      {
+        "move": "4h3h",
+        "score": -75,
+        "pv": [
+          "4h3h",
+          "7a6b",
+          "7i7h",
+          "5a4b",
+          "6f6e",
+          "6b7c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i7h",
+      "score": -35,
+      "pv": [
+        "7i7h",
+        "7a6b",
+        "1g1f",
+        "1c1d",
+        "6f6e",
+        "6b7c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/3pppppp/p1p6/1p7/2P1P4/PPBP1PPPP/4R4/LNSGKGSNL b - 1|5f5e|3000000": {
+    "answers": [
+      {
+        "move": "5f5e",
+        "score": -14,
+        "pv": [
+          "5f5e",
+          "1c1d",
+          "5i4h",
+          "7a6b",
+          "1g1f",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7g5e",
+      "score": 21,
+      "pv": [
+        "7g5e",
+        "8b9b",
+        "5i4h",
+        "7a6b",
+        "8g8f",
+        "5c5d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/p1p1pp1pp/3p2p2/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1|8h7g|3000000": {
+    "answers": [
+      {
+        "move": "8h7g",
+        "score": -22,
+        "pv": [
+          "8h7g",
+          "1c1d",
+          "6f6e",
+          "6d6e",
+          "6h6e",
+          "6a5b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "1f1e",
+      "score": 5,
+      "pv": [
+        "1f1e",
+        "7a6b",
+        "5i4h",
+        "6b6c",
+        "4h3h",
+        "6c5d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P3P/PP1P1PPP1/1B5R1/LNSGKGSNL b - 1|8h7g|3000000": {
+    "answers": [
+      {
+        "move": "8h7g",
+        "score": 2,
+        "pv": [
+          "8h7g",
+          "3c3d",
+          "6g6f",
+          "5a4b",
+          "7i6h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "6i7h",
+      "score": -50,
+      "pv": [
+        "6i7h",
+        "8e8f",
+        "8g8f",
+        "8b8f",
+        "2g2f",
+        "3c3d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/p1p1ppppp/3p5/1p7/2P1P4/PPBP1PPPP/7R1/LNSGKGSNL b - 1|2h5h|3000000": {
+    "answers": [
+      {
+        "move": "2h5h",
+        "score": -5,
+        "pv": [
+          "2h5h",
+          "1c1d",
+          "1g1f",
+          "7a6b",
+          "7i6h",
+          "6a5b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "7i6h",
+      "score": 31,
+      "pv": [
+        "7i6h",
+        "3c3d",
+        "6g6f",
+        "7a6b",
+        "2g2f",
+        "3a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/p1pppp1p1/6p1p/1p7/2PP4P/PP2PPPP1/1B1R5/LNSGKGSNL b - 1|8h7g|3000000": {
+    "answers": [
+      {
+        "move": "8h7g",
+        "score": -81,
+        "pv": [
+          "8h7g",
+          "6a5b",
+          "7i7h",
+          "5a4b",
+          "5i4h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3i3h",
+      "score": -60,
+      "pv": [
+        "3i3h",
+        "5a4b",
+        "8h7g",
+        "7a6b",
+        "5i4h",
+        "6a5b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1|8h7g|3000000": {
+    "answers": [
+      {
+        "move": "8h7g",
+        "score": -77,
+        "pv": [
+          "8h7g",
+          "1c1d",
+          "1g1f",
+          "5c5d",
+          "3i3h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5i4h",
+      "score": -83,
+      "pv": [
+        "5i4h",
+        "1c1d",
+        "1g1f",
+        "8e8f",
+        "8g8f",
+        "8b8f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1|8h7g|3000000": {
+    "answers": [
+      {
+        "move": "8h7g",
+        "score": 31,
+        "pv": [
+          "8h7g",
+          "3c3d",
+          "6g6f",
+          "7c7d",
+          "2g2f",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": -66,
+      "pv": [
+        "2g2f",
+        "8e8f",
+        "8g8f",
+        "8b8f",
+        "6i7h",
+        "8f7f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pp1ppp1p1/2p3p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -42,
+        "pv": [
+          "6g6f",
+          "8b7b",
+          "2g2f",
+          "7d7e",
+          "7f7e",
+          "7b7e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 104,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "8c8d",
+        "6i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -45,
+        "pv": [
+          "6g6f",
+          "8b7b",
+          "2h6h",
+          "5a4b",
+          "5i4h",
+          "7a6b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 126,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "8c8d",
+        "2e2d",
+        "2c2d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1|2h6h|3000000": {
+    "answers": [
+      {
+        "move": "2h6h",
+        "score": -85,
+        "pv": [
+          "2h6h",
+          "5a4b",
+          "5i4h",
+          "4b3b",
+          "1g1f",
+          "1c1d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": -12,
+      "pv": [
+        "2g2f",
+        "3a3b",
+        "4i5h",
+        "8b7b",
+        "5h6g",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pp1ppp1pp/2p3p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -34,
+        "pv": [
+          "6g6f",
+          "8b7b",
+          "2g2f",
+          "3a3b",
+          "4i5h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 121,
+      "pv": [
+        "2g2f",
+        "4c4d",
+        "8h5e",
+        "8b9b",
+        "3g3f",
+        "5c5d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pp1ppp2p/2p3pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 128,
+        "pv": [
+          "6g6f",
+          "8b7b",
+          "2g2f",
+          "2b4d",
+          "7i7h",
+          "7d7e"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 295,
+      "pv": [
+        "2g2f",
+        "4a3b",
+        "2f2e",
+        "2d2e",
+        "2h2e",
+        "P*2c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pp2pp1pp/2pp2p2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -18,
+        "pv": [
+          "6g6f",
+          "5a4b",
+          "1f1e",
+          "6a5b",
+          "2h6h",
+          "4b3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "8h2b+",
+      "score": 312,
+      "pv": [
+        "8h2b+",
+        "3a2b",
+        "B*6c",
+        "B*6e",
+        "6c3f+",
+        "6e7f"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/ppp1pp1p1/3p2p1p/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -12,
+        "pv": [
+          "6g6f",
+          "8b6b",
+          "6i7h",
+          "4a3b",
+          "3i4h",
+          "5a4a"
+        ]
+      }
+    ],
+    "other": {
+      "move": "8h2b+",
+      "score": 100,
+      "pv": [
+        "8h2b+",
+        "3a2b",
+        "B*6c",
+        "8c8d",
+        "6c4e+",
+        "2b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/ppp1pp1pp/3p2p2/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -36,
+        "pv": [
+          "6g6f",
+          "7a6b",
+          "6i7h",
+          "6b6c",
+          "3i4h",
+          "6c5d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "8h2b+",
+      "score": 107,
+      "pv": [
+        "8h2b+",
+        "3a2b",
+        "B*6c",
+        "7a6b",
+        "6c4e+",
+        "2b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/ppp1pp1pp/3p2p2/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -41,
+        "pv": [
+          "6g6f",
+          "7a6b",
+          "6i7h",
+          "6b6c",
+          "3i4h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "8h2b+",
+      "score": 115,
+      "pv": [
+        "8h2b+",
+        "3a2b",
+        "B*6c",
+        "8c8d",
+        "6c4e+",
+        "2b3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/ppp1pp2p/3p2pp1/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 113,
+        "pv": [
+          "6g6f",
+          "8b6b",
+          "6i7h",
+          "3a3b",
+          "2g2f",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "8h2b+",
+      "score": 267,
+      "pv": [
+        "8h2b+",
+        "3a2b",
+        "B*6c",
+        "8c8d",
+        "6c4e+",
+        "2a3c"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pppppp1p1/6p1p/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -11,
+        "pv": [
+          "6g6f",
+          "8b6b",
+          "6i7h",
+          "6c6d",
+          "2g2f",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 105,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "4a3b",
+        "6i7h",
+        "8d8e"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pppppp1p1/6p1p/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": -42,
+        "pv": [
+          "6g6f",
+          "3a3b",
+          "2g2f",
+          "6c6d",
+          "2f2e",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 98,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "6i7h",
+        "4a3b",
+        "2f2e",
+        "5a4b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 22,
+        "pv": [
+          "6g6f",
+          "8b6b",
+          "2g2f",
+          "6c6d",
+          "6i7h",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 117,
+      "pv": [
+        "2g2f",
+        "8c8d",
+        "2f2e",
+        "8d8e",
+        "6i7h",
+        "4a3b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pppppp2p/6pp1/9/2P5P/PP1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 61,
+        "pv": [
+          "6g6f",
+          "2b4d",
+          "9g9f",
+          "9c9d",
+          "2g2f",
+          "8b2b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5i6h",
+      "score": 215,
+      "pv": [
+        "5i6h",
+        "8b3b",
+        "8h2b",
+        "3b2b",
+        "B*6e",
+        "B*7d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pppppp2p/6pp1/9/P1P6/1P1PPPPPP/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 138,
+        "pv": [
+          "6g6f",
+          "3a3b",
+          "2g2f",
+          "3b2c",
+          "3i4h",
+          "5a4b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "3i3h",
+      "score": 296,
+      "pv": [
+        "3i3h",
+        "8b3b",
+        "2g2f",
+        "3a4b",
+        "9f9e",
+        "2b8h"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/1r5b1/pppppp3/6ppp/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|6g6f|3000000": {
+    "answers": [
+      {
+        "move": "6g6f",
+        "score": 152,
+        "pv": [
+          "6g6f",
+          "3a3b",
+          "2g2f",
+          "3b2c",
+          "3i4h",
+          "6c6d"
+        ]
+      }
+    ],
+    "other": {
+      "move": "2g2f",
+      "score": 224,
+      "pv": [
+        "2g2f",
+        "2b3c",
+        "8h3c+",
+        "2a3c",
+        "5i6h",
+        "8b2b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/5r1b1/1pppp2pp/p4pp2/9/P1P4P1/1P1PPPP1P/1B4SR1/LNSGKG1NL b - 1|5i6h|3000000": {
+    "answers": [
+      {
+        "move": "5i6h",
+        "score": 155,
+        "pv": [
+          "5i6h",
+          "7a7b",
+          "4g4f",
+          "5a6b",
+          "3h4g",
+          "2b3c"
+        ]
+      }
+    ],
+    "other": {
+      "move": "5g5f",
+      "score": 114,
+      "pv": [
+        "5g5f",
+        "2b3c",
+        "4i5h",
+        "7a7b",
+        "5i6h",
+        "5a6b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/5r1b1/ppp1p2p1/3p1pp1p/9/P1P4PP/1P1PPPP2/1B4SR1/LNSGKG1NL b - 1|5i6h|3000000": {
+    "answers": [
+      {
+        "move": "5i6h",
+        "score": 168,
+        "pv": [
+          "5i6h",
+          "9c9d",
+          "4g4f",
+          "5a6b",
+          "3h4g",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9f9e",
+      "score": 194,
+      "pv": [
+        "9f9e",
+        "7a7b",
+        "5i6h",
+        "7b6c",
+        "4i5h",
+        "6c5d"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P4PP/PP1PPPP2/1B5R1/LNSGKGSNL b - 1|3i3h|3000000": {
+    "answers": [
+      {
+        "move": "3i3h",
+        "score": 111,
+        "pv": [
+          "3i3h",
+          "9c9d",
+          "9g9f",
+          "5a6b",
+          "4i5h",
+          "7a7b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9g9f",
+      "score": 135,
+      "pv": [
+        "9g9f",
+        "9c9d",
+        "5i6h",
+        "7a7b",
+        "4i5h",
+        "5a6b"
+      ]
+    },
+    "nodes": 3000000
+  },
+  "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/P1P5P/1P1PPPPP1/1B5R1/LNSGKGSNL b - 1|2g2f|3000000": {
+    "answers": [
+      {
+        "move": "2g2f",
+        "score": 112,
+        "pv": [
+          "2g2f",
+          "9c9d",
+          "3i4h",
+          "5a6b",
+          "4i5h",
+          "3a3b"
+        ]
+      }
+    ],
+    "other": {
+      "move": "9f9e",
+      "score": 215,
+      "pv": [
+        "9f9e",
+        "2b3c",
+        "3i4h",
+        "3a3b",
+        "5i6h",
+        "7a7b"
+      ]
+    },
+    "nodes": 3000000
+  }
+}
