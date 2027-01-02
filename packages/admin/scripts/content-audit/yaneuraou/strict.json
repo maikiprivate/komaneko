@@ -1,4 +1,154 @@
 {
+  "0081570cbea11970": {
+    "sfen": "ln1g5/1ks6/ppp1n3n/9/1R3s3/4G4/PPP3S1G/2K1G4/L1S6 b - 1",
+    "readSfen": "ln1g5/1ks6/ppp1n3n/9/1R3s3/4G4/PPP3S1G/2K1G4/L1S6 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5f4e"
+        ],
+        "answer": {
+          "move": "5f4e",
+          "score": 2122
+        },
+        "other": {
+          "move": "5f5e",
+          "score": 830
+        }
+      },
+      {
+        "prefix": [
+          "5f4e",
+          "5c4e"
+        ],
+        "listed": [
+          "8e4e"
+        ],
+        "answer": {
+          "move": "8e4e",
+          "score": 2165
+        },
+        "other": {
+          "move": "3g4f",
+          "score": 1300
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "00855cd9a3e234c8": {
+    "sfen": "9/2k5s/8b/9/9/9/8P/9/9 b L 1",
+    "readSfen": "9/2k5s/8b/9/9/9/8P/9/K8 b L 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "L*1d",
+          "L*1e",
+          "L*1f"
+        ],
+        "answer": {
+          "move": "L*1f",
+          "score": -4334
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*1d",
+          "1c3e"
+        ],
+        "listed": [
+          "1d1b",
+          "1d1b+"
+        ],
+        "answer": {
+          "move": "1d1b+",
+          "score": -2036
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*1e",
+          "1c3e"
+        ],
+        "listed": [
+          "1e1b",
+          "1e1b+"
+        ],
+        "answer": {
+          "move": "1e1b+",
+          "score": -2113
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*1f",
+          "1c3e"
+        ],
+        "listed": [
+          "1f1b",
+          "1f1b+"
+        ],
+        "answer": {
+          "move": "1f1b+",
+          "score": -2384
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "00fb8807c060d43f": {
+    "sfen": "7nl/6k2/1s4pp1/4s4/9/3S5/1P1P2PPP/6SK1/5G1NL b R 1",
+    "readSfen": "7nl/6k2/1s4pp1/4s4/9/3S5/1P1P2PPP/6SK1/5G1NL b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*8b"
+        ],
+        "answer": {
+          "move": "R*8b",
+          "score": 4960
+        },
+        "other": {
+          "move": "R*5c",
+          "score": 4900
+        }
+      },
+      {
+        "prefix": [
+          "R*8b",
+          "3b4c"
+        ],
+        "listed": [
+          "8b8c+",
+          "8b8c"
+        ],
+        "answer": {
+          "move": "8b8c",
+          "score": 5064
+        },
+        "other": {
+          "move": "8b2b+",
+          "score": 4804
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "0249b2e8f7eff607": {
     "sfen": "9/9/9/9/2r6/9/g1S6/9/9 b - 1",
     "readSfen": "8k/9/9/9/2r6/9/g1S6/9/7K1 b - 1",
@@ -73,6 +223,92 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "034669290889c788": {
+    "sfen": "1k7/1sg6/1ppp5/3g1p3/9/1B2N4/5GPP1/6GS1/7K1 b - 1",
+    "readSfen": "1k7/1sg6/1ppp5/3g1p3/9/1B2N4/5GPP1/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5f6d"
+        ],
+        "answer": {
+          "move": "5f6d",
+          "score": 3156
+        },
+        "other": {
+          "move": "4g4h",
+          "score": 2246
+        }
+      },
+      {
+        "prefix": [
+          "5f6d",
+          "6c6d"
+        ],
+        "listed": [
+          "8f6d"
+        ],
+        "answer": {
+          "move": "8f6d",
+          "score": 3316
+        },
+        "other": {
+          "move": "8f7g",
+          "score": 2933
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "036af3e64dcced82": {
+    "sfen": "7nl/7k1/5gs1p/3g2pp1/3Rr4/2p6/1S4PPP/1S2G1SK1/5G2L b P 1",
+    "readSfen": "7nl/7k1/5gs1p/3g2pp1/3Rr4/2p6/1S4PPP/1S2G1SK1/5G2L b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6e6d"
+        ],
+        "answer": {
+          "move": "6e6d",
+          "score": 2951
+        },
+        "other": {
+          "move": "6e5e",
+          "score": 2595
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "04d751126879ca5a": {
+    "sfen": "k8/sg7/pp7/5npg1/7R1/2R1b4/1PP1P4/1SG6/1K7 b - 1",
+    "readSfen": "k8/sg7/pp7/5npg1/7R1/2R1b4/1PP1P4/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2e2d"
+        ],
+        "answer": {
+          "move": "2e2d",
+          "score": 4241
+        },
+        "other": {
+          "move": "2e2h",
+          "score": 3404
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "088ff9e54d3c6ac6": {
     "sfen": "9/9/9/9/7r1/5s3/9/9/9 b G 1",
     "readSfen": "k8/9/9/9/7r1/5s3/9/9/K8 b G 1",
@@ -105,6 +341,69 @@
           "score": -4068
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "089428357d88ce73": {
+    "sfen": "8k/7gs/6ppp/5n3/9/4nn3/PPP6/SG1N5/K3R4 b - 1",
+    "readSfen": "8k/7gs/6ppp/5n3/9/4nn3/PPP6/SG1N5/K3R4 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6h5f"
+        ],
+        "answer": {
+          "move": "6h5f",
+          "score": 3947
+        },
+        "other": {
+          "move": "8h7h",
+          "score": 2330
+        }
+      },
+      {
+        "prefix": [
+          "6h5f",
+          "4d5f"
+        ],
+        "listed": [
+          "5i5f"
+        ],
+        "answer": {
+          "move": "5i5f",
+          "score": 4337
+        },
+        "other": {
+          "move": "N*3d",
+          "score": 2490
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "093d72371417e111": {
+    "sfen": "ln1g5/1ks6/ppp6/9/5l3/2P1sL3/P2G1B3/1KG1P4/LN7 b P 1",
+    "readSfen": "ln1g5/1ks6/ppp6/9/5l3/2P1sL3/P2G1B3/1KG1P4/LN7 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6g5f"
+        ],
+        "answer": {
+          "move": "6g5f",
+          "score": 2281
+        },
+        "other": {
+          "move": "4g5f",
+          "score": 1522
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -150,6 +449,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "09f2c1f5e3c46942": {
+    "sfen": "5gsnl/6k2/3ps1ppp/5p3/4pb3/2P1S4/P1SG1R3/1KG6/L8 b - 1",
+    "readSfen": "5gsnl/6k2/3ps1ppp/5p3/4pb3/2P1S4/P1SG1R3/1KG6/L8 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5f4e"
+        ],
+        "answer": {
+          "move": "5f4e",
+          "score": 2047
+        },
+        "other": {
+          "move": "5f5e",
+          "score": 682
+        }
+      },
+      {
+        "prefix": [
+          "5f4e",
+          "4d4e"
+        ],
+        "listed": [
+          "4g4e"
+        ],
+        "answer": {
+          "move": "4g4e",
+          "score": 2090
+        },
+        "other": {
+          "move": "8h8g",
+          "score": 1752
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "0a130d6bb9ad2db8": {
     "sfen": "9/9/9/9/1Ssp5/1p1R5/9/9/9 b - 1",
     "readSfen": "8k/9/9/9/1Ssp5/1p1R5/9/9/8K b - 1",
@@ -187,6 +526,52 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "0b835392ad6cab75": {
+    "sfen": "5gsnl/4g1k2/4n3p/2s6/2S1P4/9/PPP1b4/2K1G4/LNSG2B2 b P 1",
+    "readSfen": "5gsnl/4g1k2/4n3p/2s6/2S1P4/9/PPP1b4/2K1G4/LNSG2B2 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3i5g"
+        ],
+        "answer": {
+          "move": "3i5g",
+          "score": 2965
+        },
+        "other": {
+          "move": "5h5g",
+          "score": 2061
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "0b9bb7b73698a54d": {
+    "sfen": "7nl/6gk1/2s2gs1p/6pp1/2l2p3/1P7/P1SG5/1KGB5/LN7 b P 1",
+    "readSfen": "7nl/6gk1/2s2gs1p/6pp1/2l2p3/1P7/P1SG5/1KGB5/LN7 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*7f"
+        ],
+        "answer": {
+          "move": "P*7f",
+          "score": 736
+        },
+        "other": {
+          "move": "6h5g",
+          "score": 300
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "0bba462a50438741": {
     "sfen": "9/9/9/4r4/9/6g2/9/9/9 b S 1",
     "readSfen": "k8/9/9/4r4/9/6g2/9/9/K8 b S 1",
@@ -219,6 +604,29 @@
           "score": -3525
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "0c369ab2dd6413ae": {
+    "sfen": "8k/7gs/2n4pp/2p2p1s1/3b2g2/5PBS1/1PPRP4/1SG6/1K7 b - 1",
+    "readSfen": "8k/7gs/2n4pp/2p2p1s1/3b2g2/5PBS1/1PPRP4/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2f3e"
+        ],
+        "answer": {
+          "move": "2f3e",
+          "score": 1958
+        },
+        "other": {
+          "move": "3f6c+",
+          "score": 712
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -327,6 +735,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "0f6fd37be205fd08": {
+    "sfen": "5g1nl/4g1k2/6p1p/2np1s3/3R2b2/P3P4/6PPP/4G1SK1/5G1NL b - 1",
+    "readSfen": "5g1nl/4g1k2/6p1p/2np1s3/3R2b2/P3P4/6PPP/4G1SK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6e6d"
+        ],
+        "answer": {
+          "move": "6e6d",
+          "score": 1744
+        },
+        "other": {
+          "move": "6e7e",
+          "score": 1281
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "0ffbc9d61a411fb2": {
     "sfen": "9/6gk1/6spp/2p1n1p2/3Np4/2gb4R/PP3S1n1/1SG1NG3/1K7 b - 1",
     "readSfen": "9/6gk1/6spp/2p1n1p2/3Np4/2gb4R/PP3S1n1/1SG1NG3/1K7 b - 1",
@@ -361,6 +792,29 @@
         "other": {
           "move": "4h5g",
           "score": 1004
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "10a5f0c886658fa4": {
+    "sfen": "8k/7gs/7pp/9/6n2/5lP2/1PPPPR3/1SG6/1K7 b - 1",
+    "readSfen": "8k/7gs/7pp/9/6n2/5lP2/1PPPPR3/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4g4f"
+        ],
+        "answer": {
+          "move": "4g4f",
+          "score": 4241
+        },
+        "other": {
+          "move": "4g1g",
+          "score": 825
         }
       }
     ],
@@ -696,6 +1150,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "1afa49f76bd387c7": {
+    "sfen": "7k1/6gs1/4pppp1/5l3/9/5SP2/PPP6/SG7/K8 b GP 1",
+    "readSfen": "7k1/6gs1/4pppp1/5l3/9/5SP2/PPP6/SG7/K8 b GP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*4e"
+        ],
+        "answer": {
+          "move": "P*4e",
+          "score": 2960
+        },
+        "other": {
+          "move": "4f5e",
+          "score": 2176
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "1b20fcb420bf1bdf": {
     "sfen": "9/9/9/r8/2s6/9/9/9/9 b G 1",
     "readSfen": "8k/9/9/r8/2s6/9/9/9/7K1 b G 1",
@@ -728,6 +1205,47 @@
           "score": -3096
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "1b27b1a2503fa39f": {
+    "sfen": "1k7/1sg2g3/1pp6/9/8s/9/1PPPP4/1SG3P2/1K7 b BP 1",
+    "readSfen": "1k7/1sg2g3/1pp6/9/8s/9/1PPPP4/1SG3P2/1K7 b BP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*5a"
+        ],
+        "answer": {
+          "move": "B*5a",
+          "score": 2574
+        },
+        "other": {
+          "move": "P*9d",
+          "score": 1975
+        }
+      },
+      {
+        "prefix": [
+          "B*5a",
+          "4b4c"
+        ],
+        "listed": [
+          "5a1e+",
+          "5a1e"
+        ],
+        "answer": {
+          "move": "5a1e+",
+          "score": 3295
+        },
+        "other": {
+          "move": "P*4d",
+          "score": 2283
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -890,6 +1408,52 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "1fe9b6a3c093010a": {
+    "sfen": "5g1nl/6k2/4n1ppp/2S3s2/2lg3b1/1P1B5/P1SG5/1K5R1/LN7 b - 1",
+    "readSfen": "5g1nl/6k2/4n1ppp/2S3s2/2lg3b1/1P1B5/P1SG5/1K5R1/LN7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "7d6e"
+        ],
+        "answer": {
+          "move": "7d6e",
+          "score": 737
+        },
+        "other": {
+          "move": "2h2e",
+          "score": 17
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "20303fadeef90fe3": {
+    "sfen": "l8/1k2g4/1pp6/7ns/4p2P1/4RpS2/1PP6/2K1GL3/LNSG5 b P 1",
+    "readSfen": "l8/1k2g4/1pp6/7ns/4p2P1/4RpS2/1PP6/2K1GL3/LNSG5 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5f5e"
+        ],
+        "answer": {
+          "move": "5f5e",
+          "score": 5138
+        },
+        "other": {
+          "move": "5f6f",
+          "score": 3716
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "20fee86097921fa7": {
     "sfen": "9/9/9/8r/6b2/9/9/9/9 b G 1",
     "readSfen": "k8/9/9/8r/6b2/9/9/9/K8 b G 1",
@@ -920,6 +1484,96 @@
         "answer": {
           "move": "2e3e",
           "score": -1735
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "24a316ec7781fceb": {
+    "sfen": "k8/sg7/pppnp4/6p2/3BN4/4l4/6PP1/6GS1/7K1 b P 1",
+    "readSfen": "k8/sg7/pppnp4/6p2/3BN4/4l4/6PP1/6GS1/7K1 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e6c+"
+        ],
+        "answer": {
+          "move": "5e6c+",
+          "score": 4768
+        },
+        "other": {
+          "move": "5e4c+",
+          "score": 2244
+        },
+        "variants": [
+          {
+            "move": "5e6c",
+            "of": "5e6c+",
+            "score": -1728
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "24fb4a996c738127": {
+    "sfen": "k8/sg7/pp5r1/4ps1g1/4B4/4P4/1PPP1S3/1SG6/1K7 b P 1",
+    "readSfen": "k8/sg7/pp5r1/4ps1g1/4B4/4P4/1PPP1S3/1SG6/1K7 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e4d"
+        ],
+        "answer": {
+          "move": "5e4d",
+          "score": 1167
+        },
+        "other": {
+          "move": "5e8b+",
+          "score": -21
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "24fd0adfa7dfea73": {
+    "sfen": "9/9/9/rb7/9/1S7/9/9/9 b - 1",
+    "readSfen": "8k/9/9/rb7/9/1S7/9/9/8K b - 1",
+    "added": [
+      "先玉１九",
+      "後玉１一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "8f8e"
+        ],
+        "answer": {
+          "move": "8f8e",
+          "score": -99992
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "8f8e",
+          "9d9a"
+        ],
+        "listed": [
+          "8e8d"
+        ],
+        "answer": {
+          "move": "8e8d",
+          "score": -254
         },
         "other": null
       }
@@ -1044,6 +1698,53 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "27e5b3fa021fc8d7": {
+    "sfen": "1k7/1sg6/1ppp5/4gpr2/9/9/5PPP1/5GGS1/7K1 b S 1",
+    "readSfen": "1k7/1sg6/1ppp5/4gpr2/9/9/5PPP1/5GGS1/7K1 b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*4c"
+        ],
+        "answer": {
+          "move": "S*4c",
+          "score": 1004
+        },
+        "other": {
+          "move": "4h5g",
+          "score": -784
+        }
+      },
+      {
+        "prefix": [
+          "S*4c",
+          "3d3e"
+        ],
+        "listed": [
+          "4c5d+"
+        ],
+        "answer": {
+          "move": "4c5d+",
+          "score": 871
+        },
+        "other": {
+          "move": "2g2f",
+          "score": -1111
+        },
+        "variants": [
+          {
+            "move": "4c5d",
+            "of": "4c5d+",
+            "score": -597
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "2924c1e17fdebf5d": {
     "sfen": "9/1kg6/pps6/n1p1n1pp1/3b2b2/1S2S1PP1/L4l1SP/3l3GK/9 b - 1",
     "readSfen": "9/1kg6/pps6/n1p1n1pp1/3b2b2/1S2S1PP1/L4l1SP/3l3GK/9 b - 1",
@@ -1078,6 +1779,69 @@
         "other": {
           "move": "6e5d",
           "score": 841
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "29983c3fa2f41f1c": {
+    "sfen": "1k7/1sg6/1ppp5/9/4gpg2/3P5/4P1PPP/5S1GS/8K b S 1",
+    "readSfen": "1k7/1sg6/1ppp5/9/4gpg2/3P5/4P1PPP/5S1GS/8K b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*4d"
+        ],
+        "answer": {
+          "move": "S*4d",
+          "score": 1046
+        },
+        "other": {
+          "move": "S*7e",
+          "score": -185
+        }
+      },
+      {
+        "prefix": [
+          "S*4d",
+          "5e6f"
+        ],
+        "listed": [
+          "4d3e"
+        ],
+        "answer": {
+          "move": "4d3e",
+          "score": 1251
+        },
+        "other": {
+          "move": "4d5c+",
+          "score": -744
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "299bb3dfabb7bd13": {
+    "sfen": "k8/sg7/pp2b4/4l2r1/7N1/4Rp2B/1PP1S4/1SG6/1K7 b P 1",
+    "readSfen": "k8/sg7/pp2b4/4l2r1/7N1/4Rp2B/1PP1S4/1SG6/1K7 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*5e"
+        ],
+        "answer": {
+          "move": "P*5e",
+          "score": -845
+        },
+        "other": {
+          "move": "5f4f",
+          "score": -1755
         }
       }
     ],
@@ -1159,6 +1923,36 @@
           "move": "5f6e",
           "score": 1612
         }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "2d4bbaf9662cdaf2": {
+    "sfen": "8k/7gs/4lnppp/9/B3N4/l8/1G5PP/7GS/8K b - 1",
+    "readSfen": "8k/7gs/4lnppp/9/B3N4/l8/1G5PP/7GS/8K b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e4c+"
+        ],
+        "answer": {
+          "move": "5e4c+",
+          "score": 4381
+        },
+        "other": {
+          "move": "5e6c+",
+          "score": 2041
+        },
+        "variants": [
+          {
+            "move": "5e4c",
+            "of": "5e4c+",
+            "score": -1385
+          }
+        ]
       }
     ],
     "how": "水匠5 3000000局面",
@@ -1400,6 +2194,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "36f43a1ca49d2398": {
+    "sfen": "k8/sg7/pp2b2p1/6p2/5PR2/7Np/PP7/SG7/K8 b P 1",
+    "readSfen": "k8/sg7/pp2b2p1/6p2/5PR2/7Np/PP7/SG7/K8 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3e2e"
+        ],
+        "answer": {
+          "move": "3e2e",
+          "score": 1615
+        },
+        "other": {
+          "move": "3e3f",
+          "score": 1304
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "37a3c8e83d3c71f8": {
     "sfen": "9/9/9/8s/5P3/9/7B1/4s4/9 b - 1",
     "readSfen": "k8/9/9/8s/5P3/9/7B1/4s4/K8 b - 1",
@@ -1527,6 +2344,72 @@
         "answer": {
           "move": "6i9i",
           "score": 99981
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "3bf54bce266a2deb": {
+    "sfen": "3k3g1/7b1/9/9/9/7P1/9/9/9 b L 1",
+    "readSfen": "3k3g1/7b1/9/9/9/7P1/9/K8/9 b L 1",
+    "added": [
+      "先玉９八"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "L*2c",
+          "L*2d",
+          "L*2e"
+        ],
+        "answer": {
+          "move": "L*2d",
+          "score": -2123
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2c",
+          "2b4d"
+        ],
+        "listed": [
+          "2c2a+"
+        ],
+        "answer": {
+          "move": "2c2a+",
+          "score": -1605
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2d",
+          "2b4d"
+        ],
+        "listed": [
+          "2d2a+"
+        ],
+        "answer": {
+          "move": "2d2a+",
+          "score": -1545
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2e",
+          "2b4d"
+        ],
+        "listed": [
+          "2e2a+"
+        ],
+        "answer": {
+          "move": "2e2a+",
+          "score": -1836
         },
         "other": null
       }
@@ -1765,6 +2648,53 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "46ef0d71643f1839": {
+    "sfen": "1k7/1sg6/1ppp1b3/8s/9/8G/1PP6/1SG2G3/1K7 b R 1",
+    "readSfen": "1k7/1sg6/1ppp1b3/8s/9/8G/1PP6/1SG2G3/1K7 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*4a"
+        ],
+        "answer": {
+          "move": "R*4a",
+          "score": 4351
+        },
+        "other": {
+          "move": "R*1a",
+          "score": 2360
+        }
+      },
+      {
+        "prefix": [
+          "R*4a",
+          "8a9b"
+        ],
+        "listed": [
+          "4a4c"
+        ],
+        "answer": {
+          "move": "4a4c",
+          "score": 4644
+        },
+        "other": {
+          "move": "1f1e",
+          "score": 2422
+        },
+        "variants": [
+          {
+            "move": "4a4c+",
+            "of": "4a4c",
+            "score": -44
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "49ec9be671794765": {
     "sfen": "9/7gk/5g1sp/3g2Pp1/5s3/1P7/PSR5l/KG7/9 b - 1",
     "readSfen": "9/7gk/5g1sp/3g2Pp1/5s3/1P7/PSR5l/KG7/9 b - 1",
@@ -1869,6 +2799,46 @@
         "other": {
           "move": "8f8e",
           "score": -246
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "4f61eca96f029d9b": {
+    "sfen": "1k7/1sg6/1pp1p4/4n4/4P3n/6B2/1PPP5/1SG6/1K7 b - 1",
+    "readSfen": "1k7/1sg6/1pp1p4/4n4/4P3n/6B2/1PPP5/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e5d"
+        ],
+        "answer": {
+          "move": "5e5d",
+          "score": 3954
+        },
+        "other": {
+          "move": "3f2e",
+          "score": 2803
+        }
+      },
+      {
+        "prefix": [
+          "5e5d",
+          "5c5d"
+        ],
+        "listed": [
+          "3f5d"
+        ],
+        "answer": {
+          "move": "3f5d",
+          "score": 4122
+        },
+        "other": {
+          "move": "N*6e",
+          "score": 3414
         }
       }
     ],
@@ -2003,6 +2973,80 @@
         "answer": {
           "move": "6h7h",
           "score": 101
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "532be2454df3c670": {
+    "sfen": "9/9/9/9/9/5r3/9/7g1/9 b S 1",
+    "readSfen": "k8/9/9/9/9/5r3/9/7g1/K8 b S 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*3g"
+        ],
+        "answer": {
+          "move": "S*3g",
+          "score": -99978
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "S*3g",
+          "4f1f"
+        ],
+        "listed": [
+          "3g2h"
+        ],
+        "answer": {
+          "move": "3g2h",
+          "score": -3376
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "53310075b8e12b74": {
+    "sfen": "9/9/9/9/9/g1g6/9/9/9 b N 1",
+    "readSfen": "8k/9/9/9/9/g1g6/9/9/8K b N 1",
+    "added": [
+      "先玉１九",
+      "後玉１一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "N*8h"
+        ],
+        "answer": {
+          "move": "N*8h",
+          "score": -2
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "N*8h",
+          "7f8f"
+        ],
+        "listed": [
+          "8h9f"
+        ],
+        "answer": {
+          "move": "8h9f",
+          "score": -2
         },
         "other": null
       }
@@ -2161,6 +3205,47 @@
         "other": {
           "move": "S*7a",
           "score": -712
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "57155f12fa44aa90": {
+    "sfen": "k8/sg3r3/ppp6/3n5/4sp2b/2G6/7PP/5G1GS/8K b RP 1",
+    "readSfen": "k8/sg3r3/ppp6/3n5/4sp2b/2G6/7PP/5G1GS/8K b RP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*1a"
+        ],
+        "answer": {
+          "move": "R*1a",
+          "score": 980
+        },
+        "other": {
+          "move": "4h3h",
+          "score": 336
+        }
+      },
+      {
+        "prefix": [
+          "R*1a",
+          "9b8a"
+        ],
+        "listed": [
+          "1a1e+",
+          "1a1e"
+        ],
+        "answer": {
+          "move": "1a1e+",
+          "score": 745
+        },
+        "other": {
+          "move": "4h3h",
+          "score": 480
         }
       }
     ],
@@ -2415,6 +3500,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "5b7a1743ed1e7419": {
+    "sfen": "7nl/6gk1/8p/7p1/1nr1g4/s2P5/1P4PPP/2P1G1SK1/5G1NL b S 1",
+    "readSfen": "7nl/6gk1/8p/7p1/1nr1g4/s2P5/1P4PPP/2P1G1SK1/5G1NL b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*6d"
+        ],
+        "answer": {
+          "move": "S*6d",
+          "score": 782
+        },
+        "other": {
+          "move": "8g8f",
+          "score": 206
+        }
+      },
+      {
+        "prefix": [
+          "S*6d",
+          "7e7h+"
+        ],
+        "listed": [
+          "6d5e"
+        ],
+        "answer": {
+          "move": "6d5e",
+          "score": 615
+        },
+        "other": {
+          "move": "8g8f",
+          "score": -1106
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "5ce139c6c1985e35": {
     "sfen": "9/1kg6/pps6/l1pPR4/2P1n4/6NP1/1g5SP/3p3GK/9 b P 1",
     "readSfen": "9/1kg6/pps6/l1pPR4/2P1n4/6NP1/1g5SP/3p3GK/9 b P 1",
@@ -2643,6 +3768,69 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "648805422f987d79": {
+    "sfen": "1k7/1sg6/1ppp5/4b1g2/8p/4S1P2/PPP2P3/SG7/K8 b N 1",
+    "readSfen": "1k7/1sg6/1ppp5/4b1g2/8p/4S1P2/PPP2P3/SG7/K8 b N 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "N*4f"
+        ],
+        "answer": {
+          "move": "N*4f",
+          "score": -603
+        },
+        "other": {
+          "move": "9g9f",
+          "score": -610
+        }
+      },
+      {
+        "prefix": [
+          "N*4f",
+          "5d4c"
+        ],
+        "listed": [
+          "4f3d"
+        ],
+        "answer": {
+          "move": "4f3d",
+          "score": -716
+        },
+        "other": {
+          "move": "5f5e",
+          "score": -848
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "64af80972314c431": {
+    "sfen": "1k7/1sg6/1ppp5/3n2Bs1/6g2/2b3S1P/PP7/SGR6/K8 b - 1",
+    "readSfen": "1k7/1sg6/1ppp5/3n2Bs1/6g2/2b3S1P/PP7/SGR6/K8 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3f3e"
+        ],
+        "answer": {
+          "move": "3f3e",
+          "score": 1533
+        },
+        "other": {
+          "move": "3d6a+",
+          "score": -262
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "6536557a79a99d03": {
     "sfen": "9/9/9/7n1/9/6ppp/9/9/7L1 b - 1",
     "readSfen": "k8/9/9/7n1/9/6ppp/9/9/K6L1 b - 1",
@@ -2717,6 +3905,86 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "661111a850786ad6": {
+    "sfen": "5gsnl/6k2/2p1p1ppp/2g1sp3/2S6/4B4/PPP6/2KSG4/LN7 b - 1",
+    "readSfen": "5gsnl/6k2/2p1p1ppp/2g1sp3/2S6/4B4/PPP6/2KSG4/LN7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "7e7d"
+        ],
+        "answer": {
+          "move": "7e7d",
+          "score": 1253
+        },
+        "other": {
+          "move": "7e6f",
+          "score": 256
+        }
+      },
+      {
+        "prefix": [
+          "7e7d",
+          "7c7d"
+        ],
+        "listed": [
+          "5f7d"
+        ],
+        "answer": {
+          "move": "5f7d",
+          "score": 1217
+        },
+        "other": {
+          "move": "9g9f",
+          "score": 1034
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "6662c6c3038808fb": {
+    "sfen": "7k1/6gs1/6pp1/9/1n2gp3/4bs3/5GPP1/3S2GS1/4R2K1 b - 1",
+    "readSfen": "7k1/6gs1/6pp1/9/1n2gp3/4bs3/5GPP1/3S2GS1/4R2K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4g5f"
+        ],
+        "answer": {
+          "move": "4g5f",
+          "score": 2932
+        },
+        "other": {
+          "move": "5i5f",
+          "score": 578
+        }
+      },
+      {
+        "prefix": [
+          "4g5f",
+          "5e5f"
+        ],
+        "listed": [
+          "5i5f"
+        ],
+        "answer": {
+          "move": "5i5f",
+          "score": 3064
+        },
+        "other": {
+          "move": "B*7d",
+          "score": 1343
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "667b5d38640b8e57": {
     "sfen": "9/7gk/7sp/7p1/6g1s/2P3p2/PPS3n2/1KG1B1L2/6N2 b - 1",
     "readSfen": "9/7gk/7sp/7p1/6g1s/2P3p2/PPS3n2/1KG1B1L2/6N2 b - 1",
@@ -2757,6 +4025,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "671019279737a9d3": {
+    "sfen": "k8/sg7/pp7/3g5/4n4/5nnG1/1PP6/1SG1P4/1K7 b R 1",
+    "readSfen": "k8/sg7/pp7/3g5/4n4/5nnG1/1PP6/1SG1P4/1K7 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*6a"
+        ],
+        "answer": {
+          "move": "R*6a",
+          "score": 4144
+        },
+        "other": {
+          "move": "R*4a",
+          "score": 2784
+        }
+      },
+      {
+        "prefix": [
+          "R*6a",
+          "9b8a"
+        ],
+        "listed": [
+          "6a6d+"
+        ],
+        "answer": {
+          "move": "6a6d+",
+          "score": 4143
+        },
+        "other": {
+          "move": "2f3f",
+          "score": 3587
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "67261d7f8df17cee": {
     "sfen": "9/kl7/1s7/3B5/3+B5/7n1/8S/9/8K b g 1",
     "readSfen": "9/kl7/1s7/3B5/3+B5/7n1/8S/9/8K b g 1",
@@ -2774,6 +4082,47 @@
         "other": {
           "move": "1i2h",
           "score": 2510
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "679f5b8edad840aa": {
+    "sfen": "6p1n/6s2/4r3k/8s/9/8P/1PP6/1SG6/1K7 b B 1",
+    "readSfen": "6p1n/6s2/4r3k/8s/9/8P/1PP6/1SG6/1K7 b B 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*3e"
+        ],
+        "answer": {
+          "move": "B*3e",
+          "score": 4994
+        },
+        "other": {
+          "move": "1f1e",
+          "score": -2
+        }
+      },
+      {
+        "prefix": [
+          "B*3e",
+          "1c2c"
+        ],
+        "listed": [
+          "3e5c+",
+          "3e5c"
+        ],
+        "answer": {
+          "move": "3e5c+",
+          "score": 5154
+        },
+        "other": {
+          "move": "7h7i",
+          "score": -585
         }
       }
     ],
@@ -2952,6 +4301,107 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "6d92fdb685ec63e3": {
+    "sfen": "k8/sg7/ppp6/3g1p3/2n6/2gP5/4P1PP1/6GS1/7K1 b R 1",
+    "readSfen": "k8/sg7/ppp6/3g1p3/2n6/2gP5/4P1PP1/6GS1/7K1 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*6a"
+        ],
+        "answer": {
+          "move": "R*6a",
+          "score": 2078
+        },
+        "other": {
+          "move": "6f6e",
+          "score": 1375
+        }
+      },
+      {
+        "prefix": [
+          "R*6a",
+          "9b8a"
+        ],
+        "listed": [
+          "6a6d+",
+          "6a6d"
+        ],
+        "answer": {
+          "move": "6a6d",
+          "score": 1987
+        },
+        "other": {
+          "move": "6f6e",
+          "score": 740
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "6df0f890f06846f4": {
+    "sfen": "ln7/1ks6/pp4n2/9/9/5s3/1P4N2/2K1G4/LNSG5 b - 1",
+    "readSfen": "ln7/1ks6/pp4n2/9/9/5s3/1P4N2/2K1G4/LNSG5 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5h4h"
+        ],
+        "answer": {
+          "move": "5h4h",
+          "score": 304
+        },
+        "other": {
+          "move": "7h8h",
+          "score": -276
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "6f2be0457e1309da": {
+    "sfen": "9/9/9/9/9/4r1r2/9/9/9 b N 1",
+    "readSfen": "k8/9/9/9/9/4r1r2/9/9/K8 b N 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "N*4h"
+        ],
+        "answer": {
+          "move": "N*4h",
+          "score": -99994
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "N*4h",
+          "3f1f"
+        ],
+        "listed": [
+          "4h5f"
+        ],
+        "answer": {
+          "move": "4h5f",
+          "score": -763
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "6f448819a66f08f4": {
     "sfen": "1n4k2/4pgs2/2l2pp2/1s7/1L7/3GB4/S1K6/1p7/9 b SPp 1",
     "readSfen": "1n4k2/4pgs2/2l2pp2/1s7/1L7/3GB4/S1K6/1p7/9 b SPp 1",
@@ -2969,6 +4419,117 @@
         "other": {
           "move": "7g6h",
           "score": -1
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "6fc8263ee41b83d4": {
+    "sfen": "1k7/1sg6/1ppp5/6n2/3g5/3gB4/PP2P4/SG7/K5B2 b - 1",
+    "readSfen": "1k7/1sg6/1ppp5/6n2/3g5/3gB4/PP2P4/SG7/K5B2 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5f3d"
+        ],
+        "answer": {
+          "move": "5f3d",
+          "score": 1702
+        },
+        "other": {
+          "move": "5f6e",
+          "score": -263
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "7049ae6622639bba": {
+    "sfen": "k8/sg7/ppp5n/9/4s3p/5P3/1PP2G3/1SG2G3/1K7 b R 1",
+    "readSfen": "k8/sg7/ppp5n/9/4s3p/5P3/1PP2G3/1SG2G3/1K7 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*5a"
+        ],
+        "answer": {
+          "move": "R*5a",
+          "score": 4180
+        },
+        "other": {
+          "move": "4h5g",
+          "score": 3813
+        }
+      },
+      {
+        "prefix": [
+          "R*5a",
+          "9b8a"
+        ],
+        "listed": [
+          "5a5e"
+        ],
+        "answer": {
+          "move": "5a5e",
+          "score": 4323
+        },
+        "other": {
+          "move": "5a5c+",
+          "score": 3576
+        },
+        "variants": [
+          {
+            "move": "5a5e+",
+            "of": "5a5e",
+            "score": -80
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "705a47e0a77644cb": {
+    "sfen": "1k7/1sg6/1pp6/4s4/9/9/PPP6/SG2P4/K8 b R 1",
+    "readSfen": "1k7/1sg6/1pp6/4s4/9/9/PPP6/SG2P4/K8 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*5a"
+        ],
+        "answer": {
+          "move": "R*5a",
+          "score": 4267
+        },
+        "other": {
+          "move": "R*6a",
+          "score": 2023
+        }
+      },
+      {
+        "prefix": [
+          "R*5a",
+          "8a9b"
+        ],
+        "listed": [
+          "5a5d+",
+          "5a5d"
+        ],
+        "answer": {
+          "move": "5a5d+",
+          "score": 4436
+        },
+        "other": {
+          "move": "5h5g",
+          "score": 2391
         }
       }
     ],
@@ -3029,6 +4590,46 @@
         "other": {
           "move": "7h6h",
           "score": -792
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "7341d814075915d3": {
+    "sfen": "8k/7gs/1g5pp/9/5s3/4g3R/4S1PP1/6GS1/7K1 b - 1",
+    "readSfen": "8k/7gs/1g5pp/9/5s3/4g3R/4S1PP1/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5g5f"
+        ],
+        "answer": {
+          "move": "5g5f",
+          "score": 3632
+        },
+        "other": {
+          "move": "1f1e",
+          "score": 1925
+        }
+      },
+      {
+        "prefix": [
+          "5g5f",
+          "4e5f"
+        ],
+        "listed": [
+          "1f5f"
+        ],
+        "answer": {
+          "move": "1f5f",
+          "score": 4013
+        },
+        "other": {
+          "move": "1f3f",
+          "score": 2048
         }
       }
     ],
@@ -3116,6 +4717,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "75a2b51d7964c2b6": {
+    "sfen": "7k1/6gs1/6pp1/9/4s4/1S1gp4/3G2PP1/6GS1/6BK1 b - 1",
+    "readSfen": "7k1/6gs1/6pp1/9/4s4/1S1gp4/3G2PP1/6GS1/6BK1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6g6f"
+        ],
+        "answer": {
+          "move": "6g6f",
+          "score": 2328
+        },
+        "other": {
+          "move": "6g6h",
+          "score": 856
+        }
+      },
+      {
+        "prefix": [
+          "6g6f",
+          "5e6f"
+        ],
+        "listed": [
+          "3i6f"
+        ],
+        "answer": {
+          "move": "3i6f",
+          "score": 2564
+        },
+        "other": {
+          "move": "G*4b",
+          "score": 0
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "769ceb2156b0156f": {
     "sfen": "9/9/9/s1G6/1p7/9/6P2/9/6R2 b - 1",
     "readSfen": "8k/9/9/s1G6/1p7/9/6P2/1K7/6R2 b - 1",
@@ -3193,6 +4834,43 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "77bfc9cfb83b8948": {
+    "sfen": "9/9/9/9/7br/9/9/9/9 b G 1",
+    "readSfen": "k8/9/9/9/7br/9/9/9/K8 b G 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "G*2f"
+        ],
+        "answer": {
+          "move": "G*2f",
+          "score": -99986
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "G*2f",
+          "1e1a"
+        ],
+        "listed": [
+          "2f2e"
+        ],
+        "answer": {
+          "move": "2f2e",
+          "score": -1581
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "7903cee4a50f0c6f": {
     "sfen": "9/9/9/2l1l4/9/4S4/9/9/9 b - 1",
     "readSfen": "8k/9/9/2l1l4/9/4S4/9/9/K8 b - 1",
@@ -3225,6 +4903,47 @@
           "score": 1057
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "7911326bdff17adc": {
+    "sfen": "1n1g1n3/1ks6/ppp6/2s6/6g2/1PP1P4/2SG2PP1/1KG6/LN7 b RP 1",
+    "readSfen": "1n1g1n3/1ks6/ppp6/2s6/6g2/1PP1P4/2SG2PP1/1KG6/LN7 b RP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*3a"
+        ],
+        "answer": {
+          "move": "R*3a",
+          "score": 3631
+        },
+        "other": {
+          "move": "R*4c",
+          "score": 3458
+        }
+      },
+      {
+        "prefix": [
+          "R*3a",
+          "3e4f"
+        ],
+        "listed": [
+          "3a4a+",
+          "3a4a"
+        ],
+        "answer": {
+          "move": "3a4a+",
+          "score": 3924
+        },
+        "other": {
+          "move": "P*9d",
+          "score": 3363
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -3264,6 +4983,29 @@
         "other": {
           "move": "4g3e",
           "score": -331
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "795ea9032158dd82": {
+    "sfen": "8k/7gs/6ppp/4ps2b/4g4/4GS2R/1PP6/1SG6/1K7 b - 1",
+    "readSfen": "8k/7gs/6ppp/4ps2b/4g4/4GS2R/1PP6/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4f5e"
+        ],
+        "answer": {
+          "move": "4f5e",
+          "score": 0
+        },
+        "other": {
+          "move": "5f5g",
+          "score": -242
         }
       }
     ],
@@ -3467,6 +5209,87 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "7f82691bdfa09e5f": {
+    "sfen": "k8/sg3n3/ppp6/8s/7n1/6G2/PP5S1/SG7/K8 b R 1",
+    "readSfen": "k8/sg3n3/ppp6/8s/7n1/6G2/PP5S1/SG7/K8 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*1a"
+        ],
+        "answer": {
+          "move": "R*1a",
+          "score": 4156
+        },
+        "other": {
+          "move": "R*1f",
+          "score": 3057
+        }
+      },
+      {
+        "prefix": [
+          "R*1a",
+          "9b8a"
+        ],
+        "listed": [
+          "1a1d+",
+          "1a1d"
+        ],
+        "answer": {
+          "move": "1a1d+",
+          "score": 4484
+        },
+        "other": {
+          "move": "2g1h",
+          "score": 3528
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "7fa57810a951723b": {
+    "sfen": "k8/sg7/pp7/9/4p2s1/5g3/PP7/SG4P2/K2s5 b R 1",
+    "readSfen": "k8/sg7/pp7/9/4p2s1/5g3/PP7/SG4P2/K2s5 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*4a"
+        ],
+        "answer": {
+          "move": "R*4a",
+          "score": 3455
+        },
+        "other": {
+          "move": "R*6a",
+          "score": 2702
+        }
+      },
+      {
+        "prefix": [
+          "R*4a",
+          "9b8a"
+        ],
+        "listed": [
+          "4a4f+"
+        ],
+        "answer": {
+          "move": "4a4f+",
+          "score": 3850
+        },
+        "other": {
+          "move": "9h8i",
+          "score": 601
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "803f8374ea5e671f": {
     "sfen": "9/6gk1/6spp/p5p2/gg1pl4/S3S3n/PPPG5/1KSL4L/9 b - 1",
     "readSfen": "9/6gk1/6spp/p5p2/gg1pl4/S3S3n/PPPG5/1KSL4L/9 b - 1",
@@ -3501,6 +5324,46 @@
         "other": {
           "move": "9g9f",
           "score": 658
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "80794441bc0e4662": {
+    "sfen": "ln1g5/1ks6/ppp6/9/5p1p1/1RP2g1bs/P1SGSP3/1KG6/L8 b - 1",
+    "readSfen": "ln1g5/1ks6/ppp6/9/5p1p1/1RP2g1bs/P1SGSP3/1KG6/L8 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4g4f"
+        ],
+        "answer": {
+          "move": "4g4f",
+          "score": 1617
+        },
+        "other": {
+          "move": "5g4f",
+          "score": 390
+        }
+      },
+      {
+        "prefix": [
+          "4g4f",
+          "4e4f"
+        ],
+        "listed": [
+          "5g4f"
+        ],
+        "answer": {
+          "move": "5g4f",
+          "score": 1837
+        },
+        "other": {
+          "move": "8f8e",
+          "score": 470
         }
       }
     ],
@@ -3596,6 +5459,52 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "8388193a78bd0608": {
+    "sfen": "8l/6gk1/3l1gs1p/2p3p2/p1b6/P3P4/B2N2PP1/4G1SK1/5G1NL b - 1",
+    "readSfen": "8l/6gk1/3l1gs1p/2p3p2/p1b6/P3P4/B2N2PP1/4G1SK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6g7e"
+        ],
+        "answer": {
+          "move": "6g7e",
+          "score": 2000
+        },
+        "other": {
+          "move": "9g7e",
+          "score": 1012
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "840402c8ed1b3728": {
+    "sfen": "1k7/1sg6/1pp2n3/9/4b2g1/4P2R1/1PPPR3P/1SG6/1K7 b - 1",
+    "readSfen": "1k7/1sg6/1pp2n3/9/4b2g1/4P2R1/1PPPR3P/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2f2e"
+        ],
+        "answer": {
+          "move": "2f2e",
+          "score": 4478
+        },
+        "other": {
+          "move": "2f2i",
+          "score": 2656
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "843770c202c320cf": {
     "sfen": "9/9/9/9/5P3/9/5R3/9/2g4g1 b - 1",
     "readSfen": "k8/9/9/9/5P3/9/5R3/9/K1g4g1 b - 1",
@@ -3628,6 +5537,69 @@
           "score": 99991
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "845e3edca45852b4": {
+    "sfen": "l2g5/1ks1g4/pp7/9/5n3/4sg3/PP2BLR2/2K5B/LNSG5 b - 1",
+    "readSfen": "l2g5/1ks1g4/pp7/9/5n3/4sg3/PP2BLR2/2K5B/LNSG5 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5g4f"
+        ],
+        "answer": {
+          "move": "5g4f",
+          "score": 35281
+        },
+        "other": {
+          "move": "1h4e",
+          "score": -853
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "85ac72c89f1314c9": {
+    "sfen": "ln1g5/1ks1g4/ppp6/9/4p4/3ss4/6PP1/2BNGPSK1/5G1NL b - 1",
+    "readSfen": "ln1g5/1ks1g4/ppp6/9/4p4/3ss4/6PP1/2BNGPSK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6h5f"
+        ],
+        "answer": {
+          "move": "6h5f",
+          "score": 883
+        },
+        "other": {
+          "move": "7h8g",
+          "score": -98
+        }
+      },
+      {
+        "prefix": [
+          "6h5f",
+          "5e5f"
+        ],
+        "listed": [
+          "7h5f"
+        ],
+        "answer": {
+          "move": "7h5f",
+          "score": 1102
+        },
+        "other": {
+          "move": "S*6h",
+          "score": 625
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -3777,6 +5749,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "879b529f62468667": {
+    "sfen": "7k1/6gs1/6pp1/4n4/4g4/3G1B3/P5PP1/6GS1/7K1 b - 1",
+    "readSfen": "7k1/6gs1/6pp1/4n4/4g4/3G1B3/P5PP1/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4f5e"
+        ],
+        "answer": {
+          "move": "4f5e",
+          "score": 2822
+        },
+        "other": {
+          "move": "6f5e",
+          "score": -1020
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "8949de2a4603c37c": {
     "sfen": "9/9/9/1l1l5/9/9/9/1N7/9 b - 1",
     "readSfen": "8k/9/9/1l1l5/9/9/9/1N7/6K2 b - 1",
@@ -3850,6 +5845,69 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "8a431acc8a610057": {
+    "sfen": "8l/6gk1/2p2gs1p/2gl2pp1/2R2p3/2R2b3/6PPP/6SK1/5G1NL b - 1",
+    "readSfen": "8l/6gk1/2p2gs1p/2gl2pp1/2R2p3/2R2b3/6PPP/6SK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "7e4e"
+        ],
+        "answer": {
+          "move": "7e4e",
+          "score": 864
+        },
+        "other": {
+          "move": "7e9e",
+          "score": 473
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "8aaced8d0999f639": {
+    "sfen": "1k7/1sg6/1pp3g2/3p2s2/5pG2/8B/6PPP/7GS/8K b - 1",
+    "readSfen": "1k7/1sg6/1pp3g2/3p2s2/5pG2/8B/6PPP/7GS/8K b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3e3d"
+        ],
+        "answer": {
+          "move": "3e3d",
+          "score": 2326
+        },
+        "other": {
+          "move": "1f3d",
+          "score": 567
+        }
+      },
+      {
+        "prefix": [
+          "3e3d",
+          "3c3d"
+        ],
+        "listed": [
+          "1f3d"
+        ],
+        "answer": {
+          "move": "1f3d",
+          "score": 2425
+        },
+        "other": {
+          "move": "S*6a",
+          "score": 961
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "8b98d260d4f8c7b5": {
     "sfen": "9/9/9/2n6/3p5/1pK6/9/9/9 b - 1",
     "readSfen": "8k/9/9/2n6/3p5/1pK6/9/9/9 b - 1",
@@ -3879,6 +5937,103 @@
         "answer": {
           "move": "6e6f",
           "score": 2054
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "8bec64614289ebe0": {
+    "sfen": "8k/7gs/3l2ppp/3lg4/1s7/1RBB5/7PP/7GS/8K b - 1",
+    "readSfen": "8k/7gs/3l2ppp/3lg4/1s7/1RBB5/7PP/7GS/8K b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "8f8e"
+        ],
+        "answer": {
+          "move": "8f8e",
+          "score": 4037
+        },
+        "other": {
+          "move": "7f8e",
+          "score": 3461
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "8c31612096f358b8": {
+    "sfen": "9/9/9/9/6r2/4s4/6G2/9/9 b - 1",
+    "readSfen": "k8/9/9/9/6r2/4s4/6G2/9/K8 b - 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3g4f"
+        ],
+        "answer": {
+          "move": "3g4f",
+          "score": -99982
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "3g4f",
+          "3e1e"
+        ],
+        "listed": [
+          "4f5f"
+        ],
+        "answer": {
+          "move": "4f5f",
+          "score": -2553
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "8ce444ab21468a10": {
+    "sfen": "9/9/9/9/rb7/9/S8/9/9 b - 1",
+    "readSfen": "8k/9/9/9/rb7/9/S8/9/8K b - 1",
+    "added": [
+      "先玉１九",
+      "後玉１一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "9g8f"
+        ],
+        "answer": {
+          "move": "9g8f",
+          "score": -99986
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "9g8f",
+          "9e9a"
+        ],
+        "listed": [
+          "8f8e"
+        ],
+        "answer": {
+          "move": "8f8e",
+          "score": -1721
         },
         "other": null
       }
@@ -3918,6 +6073,69 @@
           "score": 0
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "8fe88a8bfa5ef884": {
+    "sfen": "1n1g5/1ks6/pp7/6pn1/9/1P4B1B/P1SG5/1KG4L1/LN7 b - 1",
+    "readSfen": "1n1g5/1ks6/pp7/6pn1/9/1P4B1B/P1SG5/1KG4L1/LN7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2h2d"
+        ],
+        "answer": {
+          "move": "2h2d",
+          "score": 4468
+        },
+        "other": {
+          "move": "3f7b+",
+          "score": 3548
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "90e3a7b72266d290": {
+    "sfen": "ln1g5/1ks6/p1p6/5g3/9/4npP1P/P1P2P3/2K1G4/LN1G5 b R 1",
+    "readSfen": "ln1g5/1ks6/p1p6/5g3/9/4npP1P/P1P2P3/2K1G4/LN1G5 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*8d"
+        ],
+        "answer": {
+          "move": "R*8d",
+          "score": 3760
+        },
+        "other": {
+          "move": "4g4f",
+          "score": 2354
+        }
+      },
+      {
+        "prefix": [
+          "R*8d",
+          "8b9b"
+        ],
+        "listed": [
+          "8d4d"
+        ],
+        "answer": {
+          "move": "8d4d",
+          "score": 4175
+        },
+        "other": {
+          "move": "4g4f",
+          "score": 1811
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -3970,6 +6188,53 @@
           "score": 99989
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "926513b3b4fadb55": {
+    "sfen": "1k7/1sg6/1ppp5/5p3/4g2s1/9/PP7/SG5G1/K8 b RP 1",
+    "readSfen": "1k7/1sg6/1ppp5/5p3/4g2s1/9/PP7/SG5G1/K8 b RP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*5a"
+        ],
+        "answer": {
+          "move": "R*5a",
+          "score": 4020
+        },
+        "other": {
+          "move": "R*2b",
+          "score": 3060
+        }
+      },
+      {
+        "prefix": [
+          "R*5a",
+          "8a9b"
+        ],
+        "listed": [
+          "5a5e"
+        ],
+        "answer": {
+          "move": "5a5e",
+          "score": 4495
+        },
+        "other": {
+          "move": "5a5b+",
+          "score": 4204
+        },
+        "variants": [
+          {
+            "move": "5a5e+",
+            "of": "5a5e",
+            "score": -22
+          }
+        ]
       }
     ],
     "how": "水匠5 3000000局面",
@@ -4078,6 +6343,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "9475335215ff4113": {
+    "sfen": "7k1/6gs1/1p4pp1/4gBn2/3pR4/4P2g1/5PPP1/6GS1/7K1 b - 1",
+    "readSfen": "7k1/6gs1/1p4pp1/4gBn2/3pR4/4P2g1/5PPP1/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e5d"
+        ],
+        "answer": {
+          "move": "5e5d",
+          "score": 4538
+        },
+        "other": {
+          "move": "2g2f",
+          "score": 114
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "94cbeb3a0bf74b91": {
     "sfen": "4k4/7gp/9/7r1/6p2/9/9/7P1/9 b L 1",
     "readSfen": "4k4/7gp/9/7r1/6p2/9/9/7P1/K8 b L 1",
@@ -4150,6 +6438,120 @@
           "move": "2h3h",
           "score": 1692
         }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "96c16f07052d845c": {
+    "sfen": "9/9/9/9/7r1/5s3/9/9/9 b G 1",
+    "readSfen": "k8/9/9/9/7r1/5s3/9/9/K8 b G 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "G*3f"
+        ],
+        "answer": {
+          "move": "G*3f",
+          "score": -99980
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "G*3f",
+          "2e1e"
+        ],
+        "listed": [
+          "3f4f"
+        ],
+        "answer": {
+          "move": "3f4f",
+          "score": -2395
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "98080afaaa883c1a": {
+    "sfen": "1k7/1sg4g1/1ppp1p3/6g2/9/4p4/1PPP4S/1SG4S1/1K7 b R 1",
+    "readSfen": "1k7/1sg4g1/1ppp1p3/6g2/9/4p4/1PPP4S/1SG4S1/1K7 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*3a"
+        ],
+        "answer": {
+          "move": "R*3a",
+          "score": 3701
+        },
+        "other": {
+          "move": "R*5a",
+          "score": 3143
+        }
+      },
+      {
+        "prefix": [
+          "R*3a",
+          "8a9b"
+        ],
+        "listed": [
+          "3a3d+",
+          "3a3d"
+        ],
+        "answer": {
+          "move": "3a3d+",
+          "score": 3994
+        },
+        "other": {
+          "move": "3a5a+",
+          "score": 2983
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "994af7d777cb596d": {
+    "sfen": "9/b1k6/9/9/9/9/9/9/9 b N 1",
+    "readSfen": "9/b1k6/9/9/9/9/9/9/K8 b N 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "N*8d"
+        ],
+        "answer": {
+          "move": "N*8d",
+          "score": 3063
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "N*8d",
+          "7b8a"
+        ],
+        "listed": [
+          "8d9b+"
+        ],
+        "answer": {
+          "move": "8d9b+",
+          "score": 3371
+        },
+        "other": null
       }
     ],
     "how": "水匠5 3000000局面",
@@ -4268,6 +6670,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "9a19b7b294be5413": {
+    "sfen": "5gsnl/6k2/4p2pp/4g4/4S4/6B2/9/4G1SK1/5G1NL b - 1",
+    "readSfen": "5gsnl/6k2/4p2pp/4g4/4S4/6B2/9/4G1SK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e5d"
+        ],
+        "answer": {
+          "move": "5e5d",
+          "score": 2708
+        },
+        "other": {
+          "move": "3f5d",
+          "score": 1982
+        }
+      },
+      {
+        "prefix": [
+          "5e5d",
+          "5c5d"
+        ],
+        "listed": [
+          "3f5d"
+        ],
+        "answer": {
+          "move": "3f5d",
+          "score": 2946
+        },
+        "other": {
+          "move": "G*4d",
+          "score": 2427
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "9c07d2f36e3b0c4f": {
     "sfen": "9/7k1/s8/b8/9/9/9/P8/9 b L 1",
     "readSfen": "9/7k1/s8/b8/9/9/9/P8/7K1 b L 1",
@@ -4356,6 +6798,43 @@
           "move": "2d3e",
           "score": 585
         }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "9d85a41da890febc": {
+    "sfen": "k8/9/4p2g1/7r1/9/9/9/7P1/9 b L 1",
+    "readSfen": "k8/9/4p2g1/7r1/9/9/9/7P1/K8 b L 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "L*2g"
+        ],
+        "answer": {
+          "move": "L*2g",
+          "score": -4017
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2g",
+          "2d1d"
+        ],
+        "listed": [
+          "2g2c",
+          "2g2c+"
+        ],
+        "answer": {
+          "move": "2g2c+",
+          "score": -3547
+        },
+        "other": null
       }
     ],
     "how": "水匠5 3000000局面",
@@ -4511,6 +6990,29 @@
         "other": {
           "move": "N*4e",
           "score": -677
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "9fa24d454a17e213": {
+    "sfen": "k6l1/sg7/ppp6/9/7Gp/7N1/1PP2N3/1SG6/1K7 b P 1",
+    "readSfen": "k6l1/sg7/ppp6/9/7Gp/7N1/1PP2N3/1SG6/1K7 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*2d"
+        ],
+        "answer": {
+          "move": "P*2d",
+          "score": 2214
+        },
+        "other": {
+          "move": "2e3e",
+          "score": 1645
         }
       }
     ],
@@ -4726,6 +7228,36 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "a2cef1f975bc846a": {
+    "sfen": "7k1/6gs1/ln1s1ppp1/9/1pR1N4/1L7/6PP1/6GS1/7K1 b - 1",
+    "readSfen": "7k1/6gs1/ln1s1ppp1/9/1pR1N4/1L7/6PP1/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "7e7a"
+        ],
+        "answer": {
+          "move": "7e7a",
+          "score": 3807
+        },
+        "other": {
+          "move": "7e8e",
+          "score": 2820
+        },
+        "variants": [
+          {
+            "move": "7e7a+",
+            "of": "7e7a",
+            "score": -90
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "a31638fb111fd96d": {
     "sfen": "ln1gkgsnl/1rs4b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR3K1/LN1G1GSNL b - 1",
     "readSfen": "ln1gkgsnl/1rs4b1/ppppppppp/9/9/2PPPP3/PPB3PPP/2SR3K1/LN1G1GSNL b - 1",
@@ -4768,6 +7300,43 @@
         "answer": {
           "move": "6i5h",
           "score": 450
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "a33c23c2d229df82": {
+    "sfen": "8r/9/2k6/9/9/9/9/9/9 b B 1",
+    "readSfen": "8r/9/2k6/9/9/9/9/9/K8 b B 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*5e"
+        ],
+        "answer": {
+          "move": "B*5e",
+          "score": 99983
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "B*5e",
+          "7c6b"
+        ],
+        "listed": [
+          "5e1a",
+          "5e1a+"
+        ],
+        "answer": {
+          "move": "5e1a+",
+          "score": 99987
         },
         "other": null
       }
@@ -4873,6 +7442,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "a5c0bce69c5ef9b9": {
+    "sfen": "7nl/6gk1/5gs1p/3n3p1/9/1n2s2R1/5S1P1/4G1SK1/5G1NL b - 1",
+    "readSfen": "7nl/6gk1/5gs1p/3n3p1/9/1n2s2R1/5S1P1/4G1SK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4g5f"
+        ],
+        "answer": {
+          "move": "4g5f",
+          "score": 2227
+        },
+        "other": {
+          "move": "2f4f",
+          "score": 1562
+        }
+      },
+      {
+        "prefix": [
+          "4g5f",
+          "6d5f"
+        ],
+        "listed": [
+          "2f5f"
+        ],
+        "answer": {
+          "move": "2f5f",
+          "score": 2291
+        },
+        "other": {
+          "move": "5h4g",
+          "score": 2193
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "a7b6d05a466bd623": {
     "sfen": "8n/8k/5R3/8N/9/9/2s6/9/3K5 b GSg 1",
     "readSfen": "8n/8k/5R3/8N/9/9/2s6/9/3K5 b GSg 1",
@@ -4890,6 +7499,69 @@
         "other": {
           "move": "G*1c",
           "score": 99997
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "a81c5e9bde325b99": {
+    "sfen": "8l/6gk1/6s1p/3l2p2/Bl7/3S5/6P1P/6SK1/5G1NL b GP 1",
+    "readSfen": "8l/6gk1/6s1p/3l2p2/Bl7/3S5/6P1P/6SK1/5G1NL b GP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*6e"
+        ],
+        "answer": {
+          "move": "P*6e",
+          "score": 4307
+        },
+        "other": {
+          "move": "6f5e",
+          "score": 4262
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "a86d3ae2f519b69b": {
+    "sfen": "1k7/1sg6/1pp5p/6p1s/6g2/7Ng/1PP2BP2/1SG6/1K7 b - 1",
+    "readSfen": "1k7/1sg6/1pp5p/6p1s/6g2/7Ng/1PP2BP2/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2f1d"
+        ],
+        "answer": {
+          "move": "2f1d",
+          "score": 2160
+        },
+        "other": {
+          "move": "2f3d",
+          "score": 885
+        }
+      },
+      {
+        "prefix": [
+          "2f1d",
+          "1c1d"
+        ],
+        "listed": [
+          "4g1d"
+        ],
+        "answer": {
+          "move": "4g1d",
+          "score": 2340
+        },
+        "other": {
+          "move": "4g3h",
+          "score": 1585
         }
       }
     ],
@@ -4970,6 +7642,36 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "a9f0769bbe344241": {
+    "sfen": "8k/7gs/3p1b1pp/9/4s4/2l2R3/1PP3S2/1SG3P2/1K7 b - 1",
+    "readSfen": "8k/7gs/3p1b1pp/9/4s4/2l2R3/1PP3S2/1SG3P2/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4f4c"
+        ],
+        "answer": {
+          "move": "4f4c",
+          "score": 4051
+        },
+        "other": {
+          "move": "4f4e",
+          "score": 2082
+        },
+        "variants": [
+          {
+            "move": "4f4c+",
+            "of": "4f4c",
+            "score": -128
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "abe4cddff9a5147c": {
     "sfen": "1k7/1sg4n1/pp4G2/6s2/6l2/5N3/5GPPP/6SK1/9 b - 1",
     "readSfen": "1k7/1sg4n1/pp4G2/6s2/6l2/5N3/5GPPP/6SK1/9 b - 1",
@@ -5044,6 +7746,29 @@
         "other": {
           "move": "4f4c+",
           "score": 3194
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "acca7063608e782d": {
+    "sfen": "5g2l/4g1k2/6ppp/p8/B8/Pg7/1P5PP/6SK1/5G1NL b - 1",
+    "readSfen": "5g2l/4g1k2/6ppp/p8/B8/Pg7/1P5PP/6SK1/5G1NL b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "9e8f"
+        ],
+        "answer": {
+          "move": "9e8f",
+          "score": 3663
+        },
+        "other": {
+          "move": "9e7c+",
+          "score": 1834
         }
       }
     ],
@@ -5173,6 +7898,53 @@
           "score": 5695
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "b170297b4c5c5c16": {
+    "sfen": "9/4k4/b2n5/4s4/9/9/PPP2P3/SG3G3/K8 b R 1",
+    "readSfen": "9/4k4/b2n5/4s4/9/9/PPP2P3/SG3G3/K8 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*9b"
+        ],
+        "answer": {
+          "move": "R*9b",
+          "score": 5421
+        },
+        "other": {
+          "move": "4h5h",
+          "score": 2898
+        }
+      },
+      {
+        "prefix": [
+          "R*9b",
+          "5b4c"
+        ],
+        "listed": [
+          "9b9c"
+        ],
+        "answer": {
+          "move": "9b9c",
+          "score": 99975
+        },
+        "other": {
+          "move": "4h5h",
+          "score": 2572
+        },
+        "variants": [
+          {
+            "move": "9b9c+",
+            "of": "9b9c",
+            "score": 0
+          }
+        ]
       }
     ],
     "how": "水匠5 3000000局面",
@@ -5578,6 +8350,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "bad0c53532e15fff": {
+    "sfen": "1k7/1sg6/1pp5p/9/5g1g1/9/PPP2P3/SG2P4/K8 b S 1",
+    "readSfen": "1k7/1sg6/1pp5p/9/5g1g1/9/PPP2P3/SG2P4/K8 b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*3d"
+        ],
+        "answer": {
+          "move": "S*3d",
+          "score": -948
+        },
+        "other": {
+          "move": "9g9f",
+          "score": -953
+        }
+      },
+      {
+        "prefix": [
+          "S*3d",
+          "4e3e"
+        ],
+        "listed": [
+          "3d2e"
+        ],
+        "answer": {
+          "move": "3d2e",
+          "score": -765
+        },
+        "other": {
+          "move": "3d4c+",
+          "score": -1810
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "bb739c83fb98b373": {
     "sfen": "7k1/6gs1/6pp1/9/9/1gS2n3/4BS3/4K4/9 b - 1",
     "readSfen": "7k1/6gs1/6pp1/9/9/1gS2n3/4BS3/4K4/9 b - 1",
@@ -5684,6 +8496,166 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "be8597b40a351e50": {
+    "sfen": "7n1/6gk1/6s1p/1p7/3rng3/9/6PPP/PP1PG1SK1/5G1NL b SP 1",
+    "readSfen": "7n1/6gk1/6s1p/1p7/3rng3/9/6PPP/PP1PG1SK1/5G1NL b SP 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*5d"
+        ],
+        "answer": {
+          "move": "S*5d",
+          "score": 1598
+        },
+        "other": {
+          "move": "1g1f",
+          "score": 500
+        }
+      },
+      {
+        "prefix": [
+          "S*5d",
+          "6e8e"
+        ],
+        "listed": [
+          "5d4e"
+        ],
+        "answer": {
+          "move": "5d4e",
+          "score": 1753
+        },
+        "other": {
+          "move": "1g1f",
+          "score": -222
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "c00121ef77ccd312": {
+    "sfen": "7sg/6sk1/9/6p2/5s3/9/PP7/SG4P2/K8 b R 1",
+    "readSfen": "7sg/6sk1/9/6p2/5s3/9/PP7/SG4P2/K8 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*2e"
+        ],
+        "answer": {
+          "move": "R*2e",
+          "score": 2402
+        },
+        "other": {
+          "move": "R*4d",
+          "score": 1802
+        }
+      },
+      {
+        "prefix": [
+          "R*2e",
+          "3b2c"
+        ],
+        "listed": [
+          "2e4e"
+        ],
+        "answer": {
+          "move": "2e4e",
+          "score": 2386
+        },
+        "other": {
+          "move": "3h3g",
+          "score": 728
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "c0b9fc34b9c8d99f": {
+    "sfen": "k8/sg7/ppg6/3p5/3s2p2/3S5/1B4PPP/7GS/8K b - 1",
+    "readSfen": "k8/sg7/ppg6/3p5/3s2p2/3S5/1B4PPP/7GS/8K b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6f6e"
+        ],
+        "answer": {
+          "move": "6f6e",
+          "score": 1940
+        },
+        "other": {
+          "move": "6f5e",
+          "score": 1352
+        }
+      },
+      {
+        "prefix": [
+          "6f6e",
+          "6d6e"
+        ],
+        "listed": [
+          "8g6e"
+        ],
+        "answer": {
+          "move": "8g6e",
+          "score": 2061
+        },
+        "other": {
+          "move": "8g7h",
+          "score": 1115
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "c0c63461b7d8e3cd": {
+    "sfen": "7nl/7k1/1n4s1p/7p1/2s6/2gG5/BPP3P2/2K1G4/LNSG5 b - 1",
+    "readSfen": "7nl/7k1/1n4s1p/7p1/2s6/2gG5/BPP3P2/2K1G4/LNSG5 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6f7f"
+        ],
+        "answer": {
+          "move": "6f7f",
+          "score": 3742
+        },
+        "other": {
+          "move": "7g7f",
+          "score": 2952
+        }
+      },
+      {
+        "prefix": [
+          "6f7f",
+          "7e7f"
+        ],
+        "listed": [
+          "7g7f"
+        ],
+        "answer": {
+          "move": "7g7f",
+          "score": 3840
+        },
+        "other": {
+          "move": "9g5c+",
+          "score": 2870
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "c13b6fb13308a23d": {
     "sfen": "9/9/9/6k1g/9/9/9/6N2/9 b - 1",
     "readSfen": "9/9/9/6k1g/9/9/9/6N2/K8 b - 1",
@@ -5713,6 +8685,43 @@
         "answer": {
           "move": "2f1d",
           "score": 0
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "c221051747edee42": {
+    "sfen": "9/9/9/9/7br/9/7G1/9/9 b - 1",
+    "readSfen": "k8/9/9/9/7br/9/7G1/9/K8 b - 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2g2f"
+        ],
+        "answer": {
+          "move": "2g2f",
+          "score": -99986
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "2g2f",
+          "1e1a"
+        ],
+        "listed": [
+          "2f2e"
+        ],
+        "answer": {
+          "move": "2f2e",
+          "score": -1865
         },
         "other": null
       }
@@ -5757,6 +8766,46 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "c3884c579c4f24d6": {
+    "sfen": "9/3s5/2k1s4/4s4/8b/9/1P5PP/3G3GS/8K b R 1",
+    "readSfen": "9/3s5/2k1s4/4s4/8b/9/1P5PP/3G3GS/8K b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*7e"
+        ],
+        "answer": {
+          "move": "R*7e",
+          "score": 4522
+        },
+        "other": {
+          "move": "6h6g",
+          "score": 1724
+        }
+      },
+      {
+        "prefix": [
+          "R*7e",
+          "7c6d"
+        ],
+        "listed": [
+          "7e1e"
+        ],
+        "answer": {
+          "move": "7e1e",
+          "score": 4637
+        },
+        "other": {
+          "move": "7e7b+",
+          "score": 1476
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "c3dadb53531af020": {
     "sfen": "9/8r/1k7/9/9/9/9/9/9 b B 1",
     "readSfen": "9/8r/1k7/9/9/9/9/9/K8 b B 1",
@@ -5789,6 +8838,29 @@
           "score": 99985
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "c4e5f77a7d0e55a0": {
+    "sfen": "7k1/6gs1/6pp1/3sp2gb/l3gB3/4S4/P4PPPR/6GS1/7K1 b - 1",
+    "readSfen": "7k1/6gs1/6pp1/3sp2gb/l3gB3/4S4/P4PPPR/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5f5e"
+        ],
+        "answer": {
+          "move": "5f5e",
+          "score": 1622
+        },
+        "other": {
+          "move": "1g1d",
+          "score": 354
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -5838,6 +8910,46 @@
           "score": 440
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "c547842a42ae0d52": {
+    "sfen": "7nl/6gk1/8p/9/3g5/3P1p3/P1P6/2K1G1b2/LNSG5 b R 1",
+    "readSfen": "7nl/6gk1/8p/9/3g5/3P1p3/P1P6/2K1G1b2/LNSG5 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*2h"
+        ],
+        "answer": {
+          "move": "R*2h",
+          "score": 4641
+        },
+        "other": {
+          "move": "6f6e",
+          "score": 2427
+        }
+      },
+      {
+        "prefix": [
+          "R*2h",
+          "3b2c"
+        ],
+        "listed": [
+          "2h3h"
+        ],
+        "answer": {
+          "move": "2h3h",
+          "score": 4691
+        },
+        "other": {
+          "move": "5h5g",
+          "score": 1918
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -6059,6 +9171,79 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "c9db1d3ab8ac7392": {
+    "sfen": "9/9/9/6k1g/9/9/9/6N2/9 b - 1",
+    "readSfen": "9/9/9/6k1g/9/9/9/6N2/K8 b - 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3h2f"
+        ],
+        "answer": {
+          "move": "3h2f",
+          "score": 0
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "3h2f",
+          "3d2c"
+        ],
+        "listed": [
+          "2f1d"
+        ],
+        "answer": {
+          "move": "2f1d",
+          "score": 0
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "cb28edc3b073a747": {
+    "sfen": "1k3r3/9/9/9/9/9/9/9/9 b B 1",
+    "readSfen": "1k3r3/9/9/9/9/9/9/9/K8 b B 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*6c"
+        ],
+        "answer": {
+          "move": "B*6c",
+          "score": 99987
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "B*6c",
+          "8a7a"
+        ],
+        "listed": [
+          "6c4a",
+          "6c4a+"
+        ],
+        "answer": {
+          "move": "6c4a+",
+          "score": 99989
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "cb70d458b2ebc46e": {
     "sfen": "8r/9/2k6/9/9/9/9/9/9 b B 1",
     "readSfen": "8r/9/2k6/9/9/9/9/9/K8 b B 1",
@@ -6128,6 +9313,153 @@
           "score": -1927
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ccbbcd14d34b047c": {
+    "sfen": "b4g1nl/6k2/3b2ppp/9/4N4/4s4/7PP/1R2G1SK1/5G1NL b S 1",
+    "readSfen": "b4g1nl/6k2/3b2ppp/9/4N4/4s4/7PP/1R2G1SK1/5G1NL b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*8b"
+        ],
+        "answer": {
+          "move": "S*8b",
+          "score": 4592
+        },
+        "other": {
+          "move": "S*4d",
+          "score": 2775
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ce1b291a11270b65": {
+    "sfen": "9/2k5s/9/8r/6p2/9/8P/9/9 b L 1",
+    "readSfen": "9/2k5s/9/8r/6p2/9/8P/9/K8 b L 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "L*1f"
+        ],
+        "answer": {
+          "move": "L*1f",
+          "score": -4453
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*1f",
+          "1d2d"
+        ],
+        "listed": [
+          "1f1b",
+          "1f1b+"
+        ],
+        "answer": {
+          "move": "1f1b+",
+          "score": -3506
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ce303c1e56915e73": {
+    "sfen": "k8/sg7/pppg5/5ps2/9/9/2P1P1PP1/6GS1/7K1 b R 1",
+    "readSfen": "k8/sg7/pppg5/5ps2/9/9/2P1P1PP1/6GS1/7K1 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*6a"
+        ],
+        "answer": {
+          "move": "R*6a",
+          "score": 3318
+        },
+        "other": {
+          "move": "R*3a",
+          "score": 2720
+        }
+      },
+      {
+        "prefix": [
+          "R*6a",
+          "9b8a"
+        ],
+        "listed": [
+          "6a6c"
+        ],
+        "answer": {
+          "move": "6a6c",
+          "score": 3481
+        },
+        "other": {
+          "move": "6a3a+",
+          "score": 668
+        },
+        "variants": [
+          {
+            "move": "6a6c+",
+            "of": "6a6c",
+            "score": -79
+          }
+        ]
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ce55bf31abc58ba7": {
+    "sfen": "5g1nl/4n1k2/7pp/1g7/2n6/9/6PP1/4G1SK1/5G1NL b R 1",
+    "readSfen": "5g1nl/4n1k2/7pp/1g7/2n6/9/6PP1/4G1SK1/5G1NL b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*3d"
+        ],
+        "answer": {
+          "move": "R*3d",
+          "score": 4476
+        },
+        "other": {
+          "move": "3g3f",
+          "score": 3890
+        }
+      },
+      {
+        "prefix": [
+          "R*3d",
+          "2a3c"
+        ],
+        "listed": [
+          "3d8d"
+        ],
+        "answer": {
+          "move": "3d8d",
+          "score": 4603
+        },
+        "other": {
+          "move": "2i1g",
+          "score": 3614
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -6334,6 +9666,43 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "d1fa7fa3ee56077d": {
+    "sfen": "9/9/9/9/9/7r1/9/5g3/9 b S 1",
+    "readSfen": "k8/9/9/9/9/7r1/9/5g3/K8 b S 1",
+    "added": [
+      "先玉９九",
+      "後玉９一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*3g"
+        ],
+        "answer": {
+          "move": "S*3g",
+          "score": -99978
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "S*3g",
+          "2f1f"
+        ],
+        "listed": [
+          "3g4h"
+        ],
+        "answer": {
+          "move": "3g4h",
+          "score": -503
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "d2224d24a235f9ae": {
     "sfen": "9/6gk1/6spp/6p2/4g1g2/9/PPPG5/1KS3R2/9 b NP 1",
     "readSfen": "9/6gk1/6spp/6p2/4g1g2/9/PPPG5/1KS3R2/9 b NP 1",
@@ -6429,6 +9798,46 @@
           "score": 99967
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "d301f51e554170cd": {
+    "sfen": "1k7/1sg6/1pp6/9/5gpg1/4P4/2PP1PPP1/6GS1/7K1 b S 1",
+    "readSfen": "1k7/1sg6/1pp6/9/5gpg1/4P4/2PP1PPP1/6GS1/7K1 b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*3d"
+        ],
+        "answer": {
+          "move": "S*3d",
+          "score": 190
+        },
+        "other": {
+          "move": "6g6f",
+          "score": -1020
+        }
+      },
+      {
+        "prefix": [
+          "S*3d",
+          "4e5f"
+        ],
+        "listed": [
+          "3d2e"
+        ],
+        "answer": {
+          "move": "3d2e",
+          "score": 241
+        },
+        "other": {
+          "move": "2i1h",
+          "score": -1914
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -6548,6 +9957,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "d46693c68b1c3258": {
+    "sfen": "1k7/1sg6/1ppp5/4n4/3G4b/5l3/6PPP/5S1GS/8K b P 1",
+    "readSfen": "1k7/1sg6/1ppp5/4n4/3G4b/5l3/6PPP/5S1GS/8K b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*4g"
+        ],
+        "answer": {
+          "move": "P*4g",
+          "score": 700
+        },
+        "other": {
+          "move": "4h3i",
+          "score": 0
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "d47a36b48b1c6ba8": {
     "sfen": "ln1gkgsnl/1rs4b1/1pppppppp/p8/9/2P1P2P1/PP1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
     "readSfen": "ln1gkgsnl/1rs4b1/1pppppppp/p8/9/2P1P2P1/PP1P1PP1P/1B1K3R1/LNSG1GSNL b - 1",
@@ -6590,6 +10022,58 @@
         "answer": {
           "move": "6h7h",
           "score": 195
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "d4b1014f3fe5a7b8": {
+    "sfen": "4k4/9/9/9/r8/9/9/9/9 b B 1",
+    "readSfen": "4k4/9/9/9/r8/9/9/9/8K b B 1",
+    "added": [
+      "先玉１九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*7c",
+          "B*8d"
+        ],
+        "answer": {
+          "move": "B*7c",
+          "score": 99981
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "B*7c",
+          "5a4a"
+        ],
+        "listed": [
+          "7c9e",
+          "7c9e+"
+        ],
+        "answer": {
+          "move": "7c9e+",
+          "score": 99987
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "B*8d",
+          "5a4a"
+        ],
+        "listed": [
+          "8d9e"
+        ],
+        "answer": {
+          "move": "8d9e",
+          "score": 99989
         },
         "other": null
       }
@@ -6661,6 +10145,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "d65837eaecfa0ff4": {
+    "sfen": "7k1/6gs1/4p1pp1/4gS1gb/4Pp3/9/1PPP4R/1SG6/1K7 b - 1",
+    "readSfen": "7k1/6gs1/4p1pp1/4gS1gb/4Pp3/9/1PPP4R/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "5e5d"
+        ],
+        "answer": {
+          "move": "5e5d",
+          "score": 1646
+        },
+        "other": {
+          "move": "1g1d",
+          "score": 755
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "d6e1adb5890faac7": {
     "sfen": "7nl/2l3gk1/7p1/9/B8/9/PP1P5/2K1G4/LNS6 b SPp 1",
     "readSfen": "7nl/2l3gk1/7p1/9/B8/9/PP1P5/2K1G4/LNS6 b SPp 1",
@@ -6678,6 +10185,46 @@
         "other": {
           "move": "P*7g",
           "score": 2852
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "d71709077fb91e5c": {
+    "sfen": "1k7/1sg6/1pp6/9/9/2gpg4/5PPPP/7GS/8K b S 1",
+    "readSfen": "1k7/1sg6/1pp6/9/9/2gpg4/5PPPP/7GS/8K b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "S*6e"
+        ],
+        "answer": {
+          "move": "S*6e",
+          "score": -125
+        },
+        "other": {
+          "move": "1g1f",
+          "score": -1817
+        }
+      },
+      {
+        "prefix": [
+          "S*6e",
+          "5f4g"
+        ],
+        "listed": [
+          "6e7f"
+        ],
+        "answer": {
+          "move": "6e7f",
+          "score": -297
+        },
+        "other": {
+          "move": "1g1f",
+          "score": -1814
         }
       }
     ],
@@ -6882,6 +10429,70 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "da6aa102d2c799fa": {
+    "sfen": "1k7/1sg6/1ppp5/5pp2/5B3/9/1PPP2P2/1SG6/1K7 b - 1",
+    "readSfen": "1k7/1sg6/1ppp5/5pp2/5B3/9/1PPP2P2/1SG6/1K7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "4e3d"
+        ],
+        "answer": {
+          "move": "4e3d",
+          "score": 3993
+        },
+        "other": {
+          "move": "4e5f",
+          "score": 3304
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "dc039766be89d178": {
+    "sfen": "5s3/9/3k5/g3n4/9/9/P5PPP/G1S4GS/8K b B 1",
+    "readSfen": "5s3/9/3k5/g3n4/9/9/P5PPP/G1S4GS/8K b B 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*9f"
+        ],
+        "answer": {
+          "move": "B*9f",
+          "score": 4582
+        },
+        "other": {
+          "move": "9h8g",
+          "score": 3920
+        }
+      },
+      {
+        "prefix": [
+          "B*9f",
+          "6c6d"
+        ],
+        "listed": [
+          "9f4a+",
+          "9f4a"
+        ],
+        "answer": {
+          "move": "9f4a+",
+          "score": 4678
+        },
+        "other": {
+          "move": "9h8g",
+          "score": 4175
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "dc164fa4e7065e1b": {
     "sfen": "k8/1n7/9/9/3+B5/3b5/9/9/5K3 b Sgp 1",
     "readSfen": "k8/1n7/9/9/3+B5/3b5/9/9/5K3 b Sgp 1",
@@ -6905,6 +10516,29 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "dc4484cd114a2b0d": {
+    "sfen": "7nl/6gk1/3p2p1p/6b2/5B3/7N1/1PP6/2K6/LNSG5 b - 1",
+    "readSfen": "7nl/6gk1/3p2p1p/6b2/5B3/7N1/1PP6/2K6/LNSG5 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "2f3d"
+        ],
+        "answer": {
+          "move": "2f3d",
+          "score": 4470
+        },
+        "other": {
+          "move": "4e3d",
+          "score": 2034
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "dc81c86cec66f179": {
     "sfen": "8k/7gs/7pp/9/3p3P1/1+r2K4/1B1G5/9/9 b - 1",
     "readSfen": "8k/7gs/7pp/9/3p3P1/1+r2K4/1B1G5/9/9 b - 1",
@@ -6917,11 +10551,11 @@
         ],
         "answer": {
           "move": "8g7f",
-          "score": -1335
+          "score": -1502
         },
         "other": {
           "move": "5f6e",
-          "score": -4777
+          "score": -4793
         }
       }
     ],
@@ -7045,6 +10679,106 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "dff7eedfe02c5b9a": {
+    "sfen": "9/4r4/2b6/3P5/9/9/9/9/9 b - 1",
+    "readSfen": "8k/4r4/2b6/3P5/9/9/9/9/K8 b - 1",
+    "added": [
+      "先玉９九",
+      "後玉１一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6d6c+"
+        ],
+        "answer": {
+          "move": "6d6c+",
+          "score": -99988
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "6d6c+",
+          "5b1b"
+        ],
+        "listed": [
+          "6c7c"
+        ],
+        "answer": {
+          "move": "6c7c",
+          "score": -2
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "e1e7780dcfd308ca": {
+    "sfen": "7k1/6gs1/4p1pp1/Sp1s5/pb2b1R2/9/3G3PP/7GS/8K b - 1",
+    "readSfen": "7k1/6gs1/4p1pp1/Sp1s5/pb2b1R2/9/3G3PP/7GS/8K b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "9d8e"
+        ],
+        "answer": {
+          "move": "9d8e",
+          "score": 763
+        },
+        "other": {
+          "move": "3e5e",
+          "score": -50
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "e2b41eed7586a056": {
+    "sfen": "4s1n2/5k3/9/9/9/7r1/PP2P4/SG7/K8 b B 1",
+    "readSfen": "4s1n2/5k3/9/9/9/7r1/PP2P4/SG7/K8 b B 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*1e"
+        ],
+        "answer": {
+          "move": "B*1e",
+          "score": 5127
+        },
+        "other": {
+          "move": "8h8i",
+          "score": 1121
+        }
+      },
+      {
+        "prefix": [
+          "B*1e",
+          "4b4c"
+        ],
+        "listed": [
+          "1e2f"
+        ],
+        "answer": {
+          "move": "1e2f",
+          "score": 5500
+        },
+        "other": {
+          "move": "1e5a+",
+          "score": 2385
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "e44338d3d74c5b31": {
     "sfen": "9/9/9/9/9/5r3/9/5S1g1/9 b - 1",
     "readSfen": "k8/9/9/9/9/5r3/9/5S1g1/K8 b - 1",
@@ -7077,6 +10811,29 @@
           "score": -3197
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "e4c1a31da94c898d": {
+    "sfen": "7n1/6gk1/8p/g2l2pp1/2b6/1b2N4/3R2P1P/4G1SK1/5G1N1 b P 1",
+    "readSfen": "7n1/6gk1/8p/g2l2pp1/2b6/1b2N4/3R2P1P/4G1SK1/5G1N1 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "P*6e"
+        ],
+        "answer": {
+          "move": "P*6e",
+          "score": 2020
+        },
+        "other": {
+          "move": "5f6d",
+          "score": 1463
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -7151,6 +10908,53 @@
           "score": 99989
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "e5f3de53a437740a": {
+    "sfen": "k8/sg7/pp1g5/6s2/9/8P/1PP6/1SG6/1K7 b R 1",
+    "readSfen": "k8/sg7/pp1g5/6s2/9/8P/1PP6/1SG6/1K7 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*6a"
+        ],
+        "answer": {
+          "move": "R*6a",
+          "score": 3035
+        },
+        "other": {
+          "move": "R*3a",
+          "score": 2198
+        }
+      },
+      {
+        "prefix": [
+          "R*6a",
+          "9b8a"
+        ],
+        "listed": [
+          "6a6c"
+        ],
+        "answer": {
+          "move": "6a6c",
+          "score": 3247
+        },
+        "other": {
+          "move": "6a4a+",
+          "score": 1085
+        },
+        "variants": [
+          {
+            "move": "6a6c+",
+            "of": "6a6c",
+            "score": -126
+          }
+        ]
       }
     ],
     "how": "水匠5 3000000局面",
@@ -7288,6 +11092,70 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "ed5aea59c032e6a6": {
+    "sfen": "1k7/1sg6/1ppp2B2/5sp2/6S2/4nLB1n/PP2R4/SG7/K8 b P 1",
+    "readSfen": "1k7/1sg6/1ppp2B2/5sp2/6S2/4nLB1n/PP2R4/SG7/K8 b P 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3e4d"
+        ],
+        "answer": {
+          "move": "3e4d",
+          "score": 4983
+        },
+        "other": {
+          "move": "3c4d+",
+          "score": 4646
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "edb2b64b2fe4e89b": {
+    "sfen": "8s/9/6k2/1s3s2p/9/9/PPP6/SG2P4/K8 b B 1",
+    "readSfen": "8s/9/6k2/1s3s2p/9/9/PPP6/SG2P4/K8 b B 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*5a"
+        ],
+        "answer": {
+          "move": "B*5a",
+          "score": 3532
+        },
+        "other": {
+          "move": "B*5g",
+          "score": 2118
+        }
+      },
+      {
+        "prefix": [
+          "B*5a",
+          "3c3d"
+        ],
+        "listed": [
+          "5a8d+",
+          "5a8d"
+        ],
+        "answer": {
+          "move": "5a8d+",
+          "score": 3551
+        },
+        "other": {
+          "move": "5a4b+",
+          "score": 2470
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "edbbf0f57ad5c10c": {
     "sfen": "9/6sk1/5gppp/1s3p3/1sG6/2P6/PPS1l4/1KG4G1/5N3 b - 1",
     "readSfen": "9/6sk1/5gppp/1s3p3/1sG6/2P6/PPS1l4/1KG4G1/5N3 b - 1",
@@ -7323,6 +11191,193 @@
           "move": "4i5g",
           "score": 1681
         }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "edde6f54891578fe": {
+    "sfen": "l2g5/1ks6/p1p2p3/4g4/9/5Ss2/PP7/2K4PP/LNSG5 b R 1",
+    "readSfen": "l2g5/1ks6/p1p2p3/4g4/9/5Ss2/PP7/2K4PP/LNSG5 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*8d"
+        ],
+        "answer": {
+          "move": "R*8d",
+          "score": 3686
+        },
+        "other": {
+          "move": "R*3d",
+          "score": 1971
+        }
+      },
+      {
+        "prefix": [
+          "R*8d",
+          "8b9b"
+        ],
+        "listed": [
+          "8d5d"
+        ],
+        "answer": {
+          "move": "8d5d",
+          "score": 3832
+        },
+        "other": {
+          "move": "9g9f",
+          "score": 2033
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ef8463b180c41130": {
+    "sfen": "ln1g5/1k7/pp4n2/6Sp1/6pb1/1PP1P1P1B/P1SG5/1KG6/LN7 b - 1",
+    "readSfen": "ln1g5/1k7/pp4n2/6Sp1/6pb1/1PP1P1P1B/P1SG5/1KG6/LN7 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "3d2e"
+        ],
+        "answer": {
+          "move": "3d2e",
+          "score": 3313
+        },
+        "other": {
+          "move": "1f2e",
+          "score": 2587
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "f1ed98ec470c04cc": {
+    "sfen": "9/9/9/2b6/9/1gS6/9/9/9 b - 1",
+    "readSfen": "8k/9/9/2b6/9/1gS6/9/9/8K b - 1",
+    "added": [
+      "先玉１九",
+      "後玉１一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "7f7e"
+        ],
+        "answer": {
+          "move": "7f7e",
+          "score": -950
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "7f7e",
+          "7d2i"
+        ],
+        "listed": [
+          "7e8f"
+        ],
+        "answer": {
+          "move": "7e8f",
+          "score": -836
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "f21e82b7e25a2e2a": {
+    "sfen": "7k1/6gs1/5ppp1/n8/4g4/pn2g4/2SP2PP1/1R4GS1/7K1 b - 1",
+    "readSfen": "7k1/6gs1/5ppp1/n8/4g4/pn2g4/2SP2PP1/1R4GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "7g8f"
+        ],
+        "answer": {
+          "move": "7g8f",
+          "score": 537
+        },
+        "other": {
+          "move": "3h3i",
+          "score": -88
+        }
+      },
+      {
+        "prefix": [
+          "7g8f",
+          "9d8f"
+        ],
+        "listed": [
+          "8h8f"
+        ],
+        "answer": {
+          "move": "8h8f",
+          "score": 635
+        },
+        "other": {
+          "move": "8h8g",
+          "score": -248
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "f22ed34184e8db73": {
+    "sfen": "3n5/5g3/3k1n3/b8/9/3G5/1PPG5/1SG6/1K7 b R 1",
+    "readSfen": "3n5/5g3/3k1n3/b8/9/3G5/1PPG5/1SG6/1K7 b R 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "R*9c"
+        ],
+        "answer": {
+          "move": "R*9c",
+          "score": 5140
+        },
+        "other": {
+          "move": "R*9b",
+          "score": 4664
+        }
+      },
+      {
+        "prefix": [
+          "R*9c",
+          "6a7c"
+        ],
+        "listed": [
+          "9c9d"
+        ],
+        "answer": {
+          "move": "9c9d",
+          "score": 5365
+        },
+        "other": {
+          "move": "9c9b+",
+          "score": 4452
+        },
+        "variants": [
+          {
+            "move": "9c9d+",
+            "of": "9c9d",
+            "score": 4
+          }
+        ]
       }
     ],
     "how": "水匠5 3000000局面",
@@ -7368,6 +11423,43 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "f2f5c28f0aedd979": {
+    "sfen": "9/9/9/9/1b1b5/9/9/9/1N7 b - 1",
+    "readSfen": "8k/9/9/9/1b1b5/9/9/9/1N6K b - 1",
+    "added": [
+      "先玉１九",
+      "後玉１一"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "8i7g"
+        ],
+        "answer": {
+          "move": "8i7g",
+          "score": -713
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "8i7g",
+          "6e7d"
+        ],
+        "listed": [
+          "7g8e"
+        ],
+        "answer": {
+          "move": "7g8e",
+          "score": -700
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "f428c2a4c6faa50b": {
     "sfen": "9/9/9/8n/9/7pp/9/8L/9 b - 1",
     "readSfen": "k8/9/9/8n/9/7pp/9/8L/K8 b - 1",
@@ -7400,6 +11492,46 @@
           "score": 1850
         },
         "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "f45a15fb163074fb": {
+    "sfen": "8k/7gs/1s4ppp/ng2R4/G8/9/5PPP1/6GS1/7K1 b - 1",
+    "readSfen": "8k/7gs/1s4ppp/ng2R4/G8/9/5PPP1/6GS1/7K1 b - 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "9e8d"
+        ],
+        "answer": {
+          "move": "9e8d",
+          "score": 3853
+        },
+        "other": {
+          "move": "5d5a+",
+          "score": 2377
+        }
+      },
+      {
+        "prefix": [
+          "9e8d",
+          "8c8d"
+        ],
+        "listed": [
+          "5d8d"
+        ],
+        "answer": {
+          "move": "5d8d",
+          "score": 4112
+        },
+        "other": {
+          "move": "G*4c",
+          "score": 2914
+        }
       }
     ],
     "how": "水匠5 3000000局面",
@@ -7446,6 +11578,43 @@
           "move": "S*7e",
           "score": 706
         }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "f59468538589df45": {
+    "sfen": "9/3s3k1/3r5/p4p3/9/9/3P5/9/9 b L 1",
+    "readSfen": "9/3s3k1/3r5/p4p3/9/9/3P5/9/7K1 b L 1",
+    "added": [
+      "先玉２九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "L*6f"
+        ],
+        "answer": {
+          "move": "L*6f",
+          "score": -3942
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*6f",
+          "6c1c"
+        ],
+        "listed": [
+          "6f6b",
+          "6f6b+"
+        ],
+        "answer": {
+          "move": "6f6b+",
+          "score": -3172
+        },
+        "other": null
       }
     ],
     "how": "水匠5 3000000局面",
@@ -7688,6 +11857,112 @@
     "how": "水匠5 3000000局面",
     "v": 2
   },
+  "fc433db89c002a2e": {
+    "sfen": "4p2b1/1k7/7b1/5p3/9/9/7P1/9/9 b L 1",
+    "readSfen": "4p2b1/1k7/7b1/5p3/9/9/7P1/9/K8 b L 1",
+    "added": [
+      "先玉９九"
+    ],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "L*2d",
+          "L*2e",
+          "L*2f"
+        ],
+        "answer": {
+          "move": "L*2f",
+          "score": -2144
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2d",
+          "2c1b"
+        ],
+        "listed": [
+          "2d2a+"
+        ],
+        "answer": {
+          "move": "2d2a+",
+          "score": -971
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2e",
+          "2c1b"
+        ],
+        "listed": [
+          "2e2a+"
+        ],
+        "answer": {
+          "move": "2e2a+",
+          "score": -843
+        },
+        "other": null
+      },
+      {
+        "prefix": [
+          "L*2f",
+          "2c1b"
+        ],
+        "listed": [
+          "2f2a+"
+        ],
+        "answer": {
+          "move": "2f2a+",
+          "score": -911
+        },
+        "other": null
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "fd421c582fbb1ecf": {
+    "sfen": "5gsnl/6k2/6ppp/s1g6/9/9/P1SG5/1KGPS4/L8 b N 1",
+    "readSfen": "5gsnl/6k2/6ppp/s1g6/9/9/P1SG5/1KGPS4/L8 b N 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "N*8f"
+        ],
+        "answer": {
+          "move": "N*8f",
+          "score": 715
+        },
+        "other": {
+          "move": "6g6f",
+          "score": 75
+        }
+      },
+      {
+        "prefix": [
+          "N*8f",
+          "7d8d"
+        ],
+        "listed": [
+          "8f9d"
+        ],
+        "answer": {
+          "move": "8f9d",
+          "score": 861
+        },
+        "other": {
+          "move": "6g6f",
+          "score": 243
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
   "fda3be87819247f2": {
     "sfen": "9/9/9/s1G6/5P3/4B4/9/9/5s3 b - 1",
     "readSfen": "6k2/9/9/s1G6/5P3/4B4/9/9/K4s3 b - 1",
@@ -7759,6 +12034,69 @@
         "other": {
           "move": "8c7b",
           "score": 2487
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ff047474d07134cc": {
+    "sfen": "5gsnl/4g1k2/9/9/1RSR5/1ps6/6PP1/4G2K1/5G1N1 b S 1",
+    "readSfen": "5gsnl/4g1k2/9/9/1RSR5/1ps6/6PP1/4G2K1/5G1N1 b S 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "6e3e"
+        ],
+        "answer": {
+          "move": "6e3e",
+          "score": 3783
+        },
+        "other": {
+          "move": "S*2c",
+          "score": 1685
+        }
+      }
+    ],
+    "how": "水匠5 3000000局面",
+    "v": 2
+  },
+  "ff3492febf42d64e": {
+    "sfen": "3gg4/1pk6/9/9/9/4r4/3P2PPP/7GS/8K b B 1",
+    "readSfen": "3gg4/1pk6/9/9/9/4r4/3P2PPP/7GS/8K b B 1",
+    "added": [],
+    "nodes": [
+      {
+        "prefix": [],
+        "listed": [
+          "B*4e"
+        ],
+        "answer": {
+          "move": "B*4e",
+          "score": 4521
+        },
+        "other": {
+          "move": "1h2i",
+          "score": 164
+        }
+      },
+      {
+        "prefix": [
+          "B*4e",
+          "7b7c"
+        ],
+        "listed": [
+          "4e5f"
+        ],
+        "answer": {
+          "move": "4e5f",
+          "score": 4591
+        },
+        "other": {
+          "move": "1h2i",
+          "score": -47
         }
       }
     ],

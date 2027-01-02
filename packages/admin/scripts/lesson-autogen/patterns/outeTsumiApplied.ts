@@ -119,7 +119,7 @@ export function moveText(ctx: PatternContext, m: LegalMove): string {
 }
 
 /** 相手の駒の言い方（同じ種類が2枚以上なら、マスの名前を付ける） */
-interface Extra {
+export interface Extra {
   types: PieceType[]
   rows: [number, number]
   cols: [number, number]
@@ -427,7 +427,7 @@ function mateReason(ctx: PatternContext, m: LegalMove): string {
   return `${take}${run}`
 }
 
-interface AppliedMateSpec {
+export interface AppliedMateSpec {
   id: string
   description: string
   level: Level
@@ -471,7 +471,7 @@ function hasHand(ctx: PatternContext): boolean {
   return Object.values(ctx.state.capturedPieces.sente).some((n) => (n ?? 0) > 0)
 }
 
-function appliedMate(spec: AppliedMateSpec): Pattern {
+export function appliedMate(spec: AppliedMateSpec): Pattern {
   const kingOf = (ctx: PatternContext) => findKing(ctx, G) ?? sq(0, 0)
   // まぎれ: 詰まない王手のうち、型の「自然な王手」に当たるもの（詰む手の成る・成らないちがいは除く）
   const trapsOf = (ctx: PatternContext) => {
@@ -588,7 +588,7 @@ const CLUTTER_SENTE: Extra = {
 }
 
 /** 1段目か2段目の玉と、まわりの駒（持ち駒は hands から1つ選ぶ） */
-function mateSample(
+export function mateSample(
   hands: CapturedPieces[],
   own: Extra,
   opts: { kingRows?: [number, number]; defenders?: Extra; guards?: Extra } = {},
@@ -619,7 +619,7 @@ const isHead = (m: LegalMove, king: Position) => samePos(m.move.to, headOf(king)
 const capturesPiece = (ctx: PatternContext, m: LegalMove) =>
   ctx.state.board[m.move.to.row][m.move.to.col]?.owner === G
 
-const MATE_INSTRUCTION = (ctx: PatternContext) =>
+export const MATE_INSTRUCTION = (ctx: PatternContext) =>
   hasHand(ctx)
     ? '1手で相手の玉を詰ませるにゃ！持ち駒も使えるにゃ。'
     : '1手で相手の玉を詰ませるにゃ！'
