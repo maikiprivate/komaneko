@@ -127,7 +127,7 @@
 | `audit:yaneuraou`（盤の問題 968 問） | 直すべき 0・要確認 0（このままでよいと決めた 5 は前から。第7章はなし） |
 | `audit:strict` 第7章 | 149 問のうち差を問う 68 問で lost 0・close 0・promo 0（81 問は指示文が形を決める型で、数から外れる） |
 | `audit:text` 第7章 | 286 か所 指摘 0 |
-| テスト | TESTS_RESULT |
+| テスト | 管理画面の `npx vitest run` 全部: 36 ファイル・852 件 すべて通る（senpo.test.ts は 36 件。応用・実戦の問題の確かめを5件足した） |
 | 型の確かめ | `tsc -p tsconfig.scripts.json`・`tsc -b` とも エラー 0 |
 | biome | このブランチで変えたファイルは エラー 0（`content-audit/output/daily-results.json` の書式は main から） |
 
