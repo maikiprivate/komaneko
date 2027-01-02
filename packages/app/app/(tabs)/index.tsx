@@ -13,6 +13,7 @@ import { WeeklyStreakProgress } from '@/components/WeeklyStreakProgress'
 import { HeartsBadge } from '@/components/hearts/HeartsBadge'
 import { ChevronIcon, GearIcon } from '@/components/icons/AppIcons'
 import { SettingsModal } from '@/components/settings/SettingsModal'
+import { StreakBadge } from '@/components/streak/StreakBadge'
 import {
   Card,
   IconButton,
@@ -20,7 +21,6 @@ import {
   ProgressBar,
   ScreenHeader,
   SpeechBubble,
-  StatusBadge,
   Text,
 } from '@/components/ui'
 import Colors from '@/constants/Colors'
@@ -84,7 +84,7 @@ export default function HomeScreen() {
       <ScreenHeader
         right={
           <>
-            <StatusBadge kind="streak" value={streakInfo.currentStreak} />
+            <StreakBadge streak={streakInfo} />
             <HeartsBadge hearts={hearts} />
             <IconButton accessibilityLabel="設定" onPress={() => setIsSettingsVisible(true)}>
               <GearIcon />
